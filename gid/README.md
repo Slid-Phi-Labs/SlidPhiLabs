@@ -31,15 +31,31 @@ python SlidPhiLabs/gid/gid.py --no-fix
 |------|------|
 | `gid.py` | The GID runner: scores, finds gaps, applies safe smart fixes, writes standings |
 | `products.registry.json` | Product list (name + path, `focus`, out-of-root `../` paths). Edit to add/remove products |
-| `rubric.md` | The 1–100 rubric: 5 dimensions x 20 pts, 10 checks x 10 pts |
+| `known-gaps.jsonl` | Known small fixes / regression guards (one JSON object per line). Betterment applies `safe` patches and penalizes open `KG:*` gaps |
+| `rubric.md` | The 1–100 rubric: 5 dimensions x 20 pts, 20 checks x 5 pts |
 | `standings.jsonl` | Append-only, one JSON object per product per run (history is never rewritten; retired registry names simply leave the table) |
 | `STANDINGS.md` | Generated league table ( standings, deltas, open gaps). Do not hand-edit |
 
+## Known gaps (small needed fixes)
+
+Append a line to `known-gaps.jsonl` when a walk, review, or Corey note names a concrete fix that should keep failing the betterment loop until closed:
+
+```json
+{"id":"site-llms-no-once-per-ip","product":"site","file":"docs/site/llms.txt","check":"absent","pattern":"once per IP","safe":true,"fix":{"find":"once per IP","replace":"once per address"},"note":"Free meter wording is once per address"}
+```
+
+- `check`: `present` | `absent` | `regex_present` | `regex_absent`
+- `safe: true` + `fix.find`/`fix.replace` → auto-applied on betterment passes (literal replace)
+- `safe: false` → listed as `KG:<id>` with a human next step; score drops 5 pts per open KG (cap 15)
+- Products with no rows in the feed are unchanged
+
 ## Smart-fix policy
 
-- `safe` fixes create only additive boilerplate the repo already requires
+- `safe` rubric fixes create only additive boilerplate the repo already requires
   (`NOTICE`, `CHANGELOG.md`, minimal `README.md` stub). They never touch
   source logic, secrets, pricing, or versions.
+- `safe` known-gap fixes may do an exact find→replace in a named file (walk-gap
+  copy, once-per-address wording). They never invent prices or secrets.
 - `proposed` gaps (missing tests, secrets hygiene, stale docs, unversioned
   packages) are written into the standings record with a concrete next step
   but left for a human. The runner never invents credentials, never publishes,

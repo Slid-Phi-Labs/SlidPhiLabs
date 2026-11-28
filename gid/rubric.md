@@ -54,6 +54,16 @@ manifest sits beside it; `.rs` files count as entry sources.
 | Versioned past scaffold | G-OPS-01 | Manifest version is not bare `0.1.0`, or a CHANGELOG exists | `proposed`: cut version + changelog entry, logged |
 | No scaffold placeholders | G-OPS-02 | No `TODO` / `PLACEHOLDER` / `TBD` in manifest + README top 40 lines | `proposed`: fill-or-file-issue step logged |
 
+## Known small fixes (overlay)
+
+Not a 21st rubric check (keeps the 20×5=100 scale). Rows in `known-gaps.jsonl` for a product are evaluated every pass:
+
+| Overlay | Gap ID | Pass when | Smart fix |
+|---------|--------|-----------|-----------|
+| Known gap closed | `KG:<id>` | `check`/`pattern` holds on `file` | `safe`: exact find→replace from the row; else human note |
+
+Open `KG:*` ids appear in `open_gaps` and subtract 5 pts each (cap 15) so a product at rubric 100 with one open known gap stands at 95 until fixed. Add walk-gap and copy regressions here so `--passes N` keeps closing them.
+
 ## Score bands
 
 - 90–100: shippable lead — fix remaining `proposed` gaps on sight

@@ -30,6 +30,11 @@ DEFAULT_REGISTRY = HERE / "products.registry.json"
 DEFAULT_ROOT = HERE.parent  # SlidPhiLabs/
 STANDINGS_JSONL = HERE / "standings.jsonl"
 STANDINGS_MD = HERE / "STANDINGS.md"
+KNOWN_GAPS_JSONL = HERE / "known-gaps.jsonl"
+# Open known-gap ids hit the score this hard (capped). Keeps the 20-check
+# rubric at 100 pts while still failing the betterment loop on known debt.
+KNOWN_GAP_PENALTY = 5
+KNOWN_GAP_PENALTY_CAP = 15
 
 SECRET_RE = re.compile(
     r"(api[_-]?key|secret|password)\s*=\s*['\"]([^'\"]{4,})['\"]",
@@ -99,6 +104,124 @@ SAFE_FIXABLE = {"G-DOC-01", "G-DOC-02"}
 _VENDOR_TODO_NAME = re.compile(
     r"(livekit-client|\.min\.js$|\.bundle\.js$|\.umd\.js$)", re.IGNORECASE
 )
+
+
+def load_known_gaps(path: Path = KNOWN_GAPS_JSONL) -> list[dict]:
+    """Load known-gap recipes. One JSON object per line; blank/# skipped."""
+    if not path.is_file():
+        return []
+    rows: list[dict] = []
+    try:
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(rec, dict) and rec.get("id") and rec.get("product"):
+                rows.append(rec)
+    except OSError:
+        pass
+    return rows
+
+
+def known_gaps_for(product: str, rows: list[dict] | None = None) -> list[dict]:
+    rows = load_known_gaps() if rows is None else rows
+    return [r for r in rows if r.get("product") == product]
+
+
+def eval_known_gap(root: Path, entry: dict) -> bool:
+    """True when the known-gap check passes (debt closed)."""
+    rel = str(entry.get("file") or "").strip()
+    if not rel:
+        return False
+    path = root / rel
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    pattern = str(entry.get("pattern") or "")
+    kind = str(entry.get("check") or "absent").lower()
+    if kind == "present":
+        return pattern in text
+    if kind == "absent":
+        return pattern not in text
+    if kind == "regex_present":
+        try:
+            return bool(re.search(pattern, text, re.MULTILINE))
+        except re.error:
+            return False
+    if kind == "regex_absent":
+        try:
+            return not bool(re.search(pattern, text, re.MULTILINE))
+        except re.error:
+            return False
+    return False
+
+
+def fix_known_gap(root: Path, entry: dict) -> str | None:
+    """Apply a safe known-gap patch. Returns description or None.
+
+    `fix` may be `{find, replace}` or `{replaces: [{find, replace}, ...]}`.
+    Longer finds should be listed first when one string is a prefix of another
+    (e.g. "once per IP address" before "once per IP").
+    """
+    if not entry.get("safe"):
+        return None
+    fix = entry.get("fix") or {}
+    pairs: list[tuple[str, str]] = []
+    if isinstance(fix.get("replaces"), list):
+        for row in fix["replaces"]:
+            if isinstance(row, dict) and isinstance(row.get("find"), str) and isinstance(row.get("replace"), str):
+                pairs.append((row["find"], row["replace"]))
+    elif isinstance(fix.get("find"), str) and isinstance(fix.get("replace"), str):
+        pairs.append((fix["find"], fix["replace"]))
+    if not pairs:
+        return None
+    rel = str(entry.get("file") or "").strip()
+    path = root / rel
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return f"FAILED ({exc})"
+    total = 0
+    new = text
+    for find, replace in pairs:
+        if find not in new:
+            continue
+        n = new.count(find)
+        new = new.replace(find, replace)
+        total += n
+    if total == 0 or new == text:
+        return None
+    path.write_text(new, encoding="utf-8")
+    return f"replaced {total}x in {rel}"
+
+
+def apply_known_gaps(
+    root: Path,
+    product: str,
+    *,
+    apply_fixes: bool,
+    catalog: list[dict] | None = None,
+) -> tuple[list[str], list[str]]:
+    """Return (open KG:* ids, fix descriptions applied this pass)."""
+    open_ids: list[str] = []
+    fixes: list[str] = []
+    for entry in known_gaps_for(product, catalog):
+        kid = f"KG:{entry['id']}"
+        if eval_known_gap(root, entry):
+            continue
+        if apply_fixes and entry.get("safe"):
+            msg = fix_known_gap(root, entry)
+            if msg and not msg.startswith("FAILED"):
+                fixes.append(f"{kid}: {msg}")
+                if eval_known_gap(root, entry):
+                    continue
+        open_ids.append(kid)
+    return open_ids, fixes
 
 
 def find_manifest(
@@ -876,6 +999,10 @@ FIX_GUIDANCE = {
     "G-TODO-01": (
         "Fill each source TODO/FIXME or file an issue and drop the marker."
     ),
+    "G-KNOWN-01": (
+        "Close the matching row in gid/known-gaps.jsonl (safe rows auto-fix "
+        "on betterment passes; unsafe rows need a human patch)."
+    ),
 }
 
 
@@ -1104,12 +1231,34 @@ def _run_once(
                 checks, meta = check_product(pdir, manifest, root,
                                              manifest_file,
                                              focus)  # re-score post-fix
+        # Known small fixes (walk gaps, copy regressions): apply safe
+        # patches even for focus products when the target file is named
+        # explicitly — these never stub shared dirs.
+        kg_open, kg_fixes = apply_known_gaps(
+            root, name, apply_fixes=apply_fixes,
+        )
+        fixes_applied.extend(kg_fixes)
         s, dims = score(checks)
+        if kg_open:
+            penalty = min(KNOWN_GAP_PENALTY_CAP, KNOWN_GAP_PENALTY * len(kg_open))
+            s = max(1, s - penalty)
+            dims = dict(dims)
+            dims["Ops"] = max(0, dims.get("Ops", 0) - penalty)
         open_gaps = [gid for gid, _, _ in CHECKS if checks[gid] < POINTS]
+        open_gaps.extend(kg_open)
         steps = []
         exec_reason = str(meta.get("exec", {}).get("reason", "") or "")
         exec_reason = " ".join(exec_reason.split())
         for g in open_gaps:
+            if g.startswith("KG:"):
+                kid = g[3:]
+                note = FIX_GUIDANCE["G-KNOWN-01"]
+                for entry in known_gaps_for(name):
+                    if entry.get("id") == kid and entry.get("note"):
+                        note = str(entry["note"])
+                        break
+                steps.append(f"{g}: {note}")
+                continue
             note = FIX_GUIDANCE[g]
             if g.startswith("G-EXEC") and exec_reason:
                 note += f" [suite: {exec_reason[-160:]}]"
