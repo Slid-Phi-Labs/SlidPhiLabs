@@ -45,7 +45,7 @@ test("same-site links resolve", () => {
   const rewriteSrc = new Set(
     (vercel.rewrites || []).map((r) => String(r.source || "").replace(/\/$/, "")));
   const serverSrc = readFileSync(join(site, "server.mjs"), "utf8");
-  const ROUTES = ["/stand", "/codex/history", "/the-word"];
+  const ROUTES = ["/stand", "/codex/history", "/the-word", "/acn", "/gitdepot"];
   for (const r of ROUTES) {
     assert.ok(rewriteSrc.has(r) || rewriteSrc.has(r + "/") || serverSrc.includes(`"${r}"`),
       `${r} allowlisted but missing from routing config`);
