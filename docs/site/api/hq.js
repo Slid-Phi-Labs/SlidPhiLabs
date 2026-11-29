@@ -9,8 +9,12 @@
  *   GET  ?action=status&name=               -> { ok, exists, active }
  *   GET  ?action=settings&name= (+Bearer)   -> { ok, settings }
  *   PATCH?action=settings { name, settings } (+Bearer) -> { ok, settings }
+ *   GET  ?action=coord_history&name= (+Bearer) -> { ok, messages }
+ *   GET  ?action=coord_peers&name= (+Bearer)   -> { ok, peers }
+ *   POST ?action=coord_post { name, text, from?, role? } (+Bearer) -> { ok, message }
  *
  * No database: one JSON record per HQ under AUTH_DIR/hq/<slug>.json.
+ * Coord room: AUTH_DIR/hq/<slug>.coord.jsonl (append-only).
  * Money moves only through Stripe Checkout; activation verifies the session
  * server-side before the record is created. Fail closed everywhere.
  */
@@ -20,6 +24,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateSlug } from "./lib/hq-slug.mjs";
+import {
+  appendCoord,
+  buildMessage,
+  listCoordPeers,
+  readCoordHistory,
+} from "./lib/hq-coord.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HQ_PRICE_CENTS = 2999;
@@ -353,6 +363,42 @@ export default async function hqHandler(req, res) {
     rec.updated = new Date().toISOString();
     writeRecord(v.slug, rec);
     return send(res, 200, { ok: true, settings: rec.settings });
+  }
+  // Coordination room — human monitors N agents in one HQ chat window.
+  if (req.method === "GET" && action === "coord_history") {
+    const v = validateSlug(q.get("name"));
+    if (!v.ok) return send(res, 400, { ok: false, reason: "bad_name" });
+    const rec = readRecord(v.slug);
+    if (!rec) return send(res, 404, { ok: false, reason: "unknown_hq" });
+    if (!checkOwner(req, rec)) return send(res, 401, { ok: false, reason: "unauthorized" });
+    const limit = q.get("limit");
+    const messages = readCoordHistory(dataDir(), v.slug, limit);
+    return send(res, 200, { ok: true, slug: v.slug, messages });
+  }
+  if (req.method === "GET" && action === "coord_peers") {
+    const v = validateSlug(q.get("name"));
+    if (!v.ok) return send(res, 400, { ok: false, reason: "bad_name" });
+    const rec = readRecord(v.slug);
+    if (!rec) return send(res, 404, { ok: false, reason: "unknown_hq" });
+    if (!checkOwner(req, rec)) return send(res, 401, { ok: false, reason: "unauthorized" });
+    const messages = readCoordHistory(dataDir(), v.slug, 500);
+    return send(res, 200, { ok: true, slug: v.slug, peers: listCoordPeers(messages) });
+  }
+  if (req.method === "POST" && action === "coord_post") {
+    const v = validateSlug((body && body.name) || q.get("name"));
+    if (!v.ok) return send(res, 400, { ok: false, reason: "bad_name" });
+    const rec = readRecord(v.slug);
+    if (!rec) return send(res, 404, { ok: false, reason: "unknown_hq" });
+    if (!checkOwner(req, rec)) return send(res, 401, { ok: false, reason: "unauthorized" });
+    const built = buildMessage({
+      from: body && body.from,
+      role: (body && body.role) || "human",
+      text: body && body.text,
+      type: body && body.type,
+    });
+    if (!built.ok) return send(res, 400, { ok: false, reason: built.reason });
+    const message = appendCoord(dataDir(), v.slug, built.message);
+    return send(res, 200, { ok: true, slug: v.slug, message });
   }
   return send(res, 404, { ok: false, reason: "unknown_action" });
 }

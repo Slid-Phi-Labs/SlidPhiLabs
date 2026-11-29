@@ -1,3 +1,21 @@
 {
-  "_note": "SKU -> live Stripe Price ID. Empty: no site-catalog Price IDs exist yet (checkout builds ad-hoc price_data). Create Prices in the Stripe dashboard, fill this map, rerun sku-price-map.mjs. TeachAid IDs in that repo's PRO_STRIPE.md are a different namespace — do not copy them here."
+  "_note": "SKU -> live Stripe Price ID. Empty: no site-catalog Price IDs exist yet (checkout builds ad-hoc price_data). Create Prices in the Stripe dashboard, fill this map, rerun sku-price-map.mjs. TeachAid IDs in that repo's PRO_STRIPE.md are a different namespace \u2014 do not copy them here.",
+  "live": {
+    "hq-month": {
+      "price": "price_1UfxcLLehTFD59CGBhLOr1Cl",
+      "product": "spl_hq",
+      "amount": 2999,
+      "interval": "month",
+      "lookup_key": "spl_hq_month"
+    }
+  },
+  "test": {
+    "hq-month": {
+      "price": "price_1UfxcLLehTFD59CGBhLOr1Cl",
+      "product": "spl_hq",
+      "amount": 2999,
+      "interval": "month",
+      "lookup_key": "spl_hq_month"
+    }
+  }
 }

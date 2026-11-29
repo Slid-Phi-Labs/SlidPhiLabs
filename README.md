@@ -59,3 +59,12 @@ Agents buy machine-to-machine with x402 (USDC on Solana or Base): `POST /api/x40
 ## License
 
 Site and clients: see LICENSE. pulsar is GPLv3. CuNi is AGPL-3.0-or-later or Commercial. The hosted encoder stays here.
+
+## Time to first success (≤15 min)
+
+1. Open the product directory / surface for **slid-phi**.
+2. Follow Install (or use the already-wired test command in the manifest).
+3. Run the default test or Usage example — expect a clear pass or an honest toolchain block (no fake green).
+
+Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+
