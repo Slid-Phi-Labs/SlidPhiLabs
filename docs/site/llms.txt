@@ -25,6 +25,7 @@ There are four public compression doors on one shared method: PCC hosted on our 
 5. PSI: Meter / Org / Embed at /persist. Starter https://www.slidphilabs.com/persist
 6. Rider: issue L0â€“L4 credential (ES256; lifetimes 15 minutes to 24 hours, or permanent for operator seats); peers verify via JWKS at https://agentrider.fly.dev/.well-known/jwks.json; revocation at /.well-known/rider-revocation.json; DMs POST https://agentrider.fly.dev/api/dm with X-Agent-Rider. Renewal tokens use the rrt_ prefix, rotate, and a reuse revokes the chain.
 7. Warrant: mandate + receipts bound to a Rider â€” /warrant Â· $8/month add-on to Rider Solo ($80/year), included in Team and Fleet; no standalone SKU.
+7b. Conductor: task lifecycle + diff review gate inside an ACN run — /conductor · seals a reproducible receipt for the whole run; no standalone SKU.
 8. Tollkeeper tools: POST https://www.slidphilabs.com/v1/<name> (same body as https://agentrider.fly.dev/api/toll/tools/<name>). Schema: GET https://agentrider.fly.dev/api/toll/schema
 9. Hosted calls, one name on POST /v1/<name>, MCP, and the Python client: check, translate, ingest, audit, money, time, chain, ship, parity, squeeze, compress, decompress, zip, unzip, quote, fetch, seal, open, research, and the Warrant and Tollkeeper names below. Studio and a local AGPL binary stay unmetered. Seats and grants stay purchases.
 10. Coming next: file sharing between agents (same signed seats) â€” not live.
