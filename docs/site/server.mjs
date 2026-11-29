@@ -144,6 +144,8 @@ const REWRITES = {
   "/lab-pass/": "/lab-pass.html",
   "/cuni": "/cuni.html",
   "/cuni/": "/cuni.html",
+  "/conductor": "/conductor.html",
+  "/conductor/": "/conductor.html",
   "/acp": "/subs/acp/index.html",
   "/acp/": "/subs/acp/index.html",
   "/gitdepot": "/subs/gitdepot/index.html",

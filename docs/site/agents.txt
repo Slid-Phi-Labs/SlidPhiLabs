@@ -16,6 +16,7 @@
 5. PSI: Meter / Org / Embed at /persist · PERsiST not on sale.
 6. Rider: issue L0–L4; JWKS https://agentrider.fly.dev/.well-known/jwks.json; DMs POST https://agentrider.fly.dev/api/dm with X-Agent-Rider.
 7. Warrant: /warrant · $8/mo add-on to Rider Solo ($80/yr), SKU warrant-addon or warrant-addon-year. Included in Team and Fleet.
+7b. Conductor: /conductor · task lifecycle (intent → pushed → in review → approved/rejected) with SHA-256 receipts + diff review gate; an ACN stage, no standalone SKU.
 8. Tollkeeper: GET https://www.slidphilabs.com/tollkeeper · GET https://agentrider.fly.dev/api/toll/schema
 9. Calls: POST https://www.slidphilabs.com/v1/<name>. CuNi check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress, decompress, zip, unzip, quote. squeeze $0.10. fetch $0.02. seal and open. List: https://www.slidphilabs.com/llms.txt
 10. Coming next: file sharing between agents (same signed seats) — not live.
