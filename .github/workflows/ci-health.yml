@@ -18,6 +18,9 @@ jobs:
       issues: write
       actions: read
     steps:
+      # gh shells out to git for repo context even with GH_REPO set;
+      # without a checkout every run died with "not a git repository".
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
       - name: Ensure ci-health label exists
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

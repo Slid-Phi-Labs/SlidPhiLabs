@@ -40,3 +40,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # init/analyze must bump together or CodeQL fails on version mismatch.
+    groups:
+      codeql:
+        patterns:
+          - "github/codeql-action"
