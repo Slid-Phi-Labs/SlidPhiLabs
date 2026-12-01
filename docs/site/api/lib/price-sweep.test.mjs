@@ -45,7 +45,7 @@ const cases = [
   ["pay.html", /Fleet \$199/, "pay rider fleet"],
   ["api/agent.js", /\$0\.25\/GB of input/, "agent PCC meter"],
   ["api/agent.js", /\$120\/year/, "agent rider solo annual"],
-  ["api/agent.js", /bundle \$495/, "agent lab pass"],
+  ["api/agent.js", /bundle \$899/, "agent lab pass"],
   ["api/agent.js", /\$0\.05 per check/, "agent cuni check"],
   ["api/agent.js", /\$0\.02 per fetch/, "agent quikgater"],
 ];
@@ -81,7 +81,7 @@ test("spl-pay-per-suite copy matches pricing.json suite (LAB50 step 41)", () => 
 test("mcp-service page carries current prices", () => {
   const page = text("mcp-service.html");
   assert.match(page, /Chamber \$20\/mo · \$200\/yr/);
-  assert.match(page, /Lab Pass \$495\/yr/);
+  assert.match(page, /Lab Pass — $899\/yr/);
   assert.ok(!page.includes("2 GB/month") && !page.includes("8¢") && !page.includes("100 GB free"),
     "stale meter copy must not return");
 });

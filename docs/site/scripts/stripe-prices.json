@@ -1,6 +1,83 @@
 {
-  "_note": "SKU -> live Stripe Price ID. Empty: no site-catalog Price IDs exist yet (checkout builds ad-hoc price_data). Create Prices in the Stripe dashboard, fill this map, rerun sku-price-map.mjs. TeachAid IDs in that repo's PRO_STRIPE.md are a different namespace \u2014 do not copy them here.",
-  "live": {
+  "_note": "Saved Stripe recurring Price ids per mode (Slid Phi Labs, Inc.). Not secrets. Filled after the products and prices are created; empty means one-time checkout fallback.",
+  "test": {
+    "chamber-month": {
+      "price": "price_1UdYhvLehTFD59CGKBywOwAP",
+      "product": "spl_chamber",
+      "amount": 2000,
+      "interval": "month",
+      "lookup_key": "spl_chamber_month"
+    },
+    "chamber-year": {
+      "price": "price_1UdYhxLehTFD59CGcUiIWnVv",
+      "product": "spl_chamber",
+      "amount": 20000,
+      "interval": "year",
+      "lookup_key": "spl_chamber_year"
+    },
+    "pcc-pro": {
+      "price": "price_1UdYi4LehTFD59CG0ClpVbV4",
+      "product": "spl_pcc_pro",
+      "amount": 2500,
+      "interval": "month",
+      "lookup_key": "spl_pcc_pro"
+    },
+    "pcc-pro-year": {
+      "price": "price_1UdYi6LehTFD59CGV6rp1X90",
+      "product": "spl_pcc_pro",
+      "amount": 25000,
+      "interval": "year",
+      "lookup_key": "spl_pcc_pro_year"
+    },
+    "psi-meter": {
+      "price": "price_1UdYiKLehTFD59CGzRmZpKKf",
+      "product": "spl_psi_meter",
+      "amount": 2500,
+      "interval": "month",
+      "lookup_key": "spl_psi_meter"
+    },
+    "psi-meter-year": {
+      "price": "price_1UdYiKLehTFD59CG9ls51aO1",
+      "product": "spl_psi_meter",
+      "amount": 25000,
+      "interval": "year",
+      "lookup_key": "spl_psi_meter_year"
+    },
+    "psi-org": {
+      "price": "price_1UdYiLLehTFD59CGEHkvEDbq",
+      "product": "spl_psi_org",
+      "amount": 7900,
+      "interval": "month",
+      "lookup_key": "spl_psi_org"
+    },
+    "rider-solo": {
+      "price": "price_1UdYi0LehTFD59CGNW2ivDaz",
+      "product": "spl_rider_solo",
+      "amount": 1200,
+      "interval": "month",
+      "lookup_key": "spl_rider_solo"
+    },
+    "rider-solo-year": {
+      "price": "price_1UdYi2LehTFD59CGgnhVCVi4",
+      "product": "spl_rider_solo",
+      "amount": 12000,
+      "interval": "year",
+      "lookup_key": "spl_rider_solo_year"
+    },
+    "warrant-addon": {
+      "price": "price_1UdYiKLehTFD59CGanpg514A",
+      "product": "spl_warrant_addon",
+      "amount": 800,
+      "interval": "month",
+      "lookup_key": "spl_warrant_addon"
+    },
+    "warrant-addon-year": {
+      "price": "price_1UdYiULehTFD59CGwlufJ6yS",
+      "product": "spl_warrant_addon",
+      "amount": 8000,
+      "interval": "year",
+      "lookup_key": "spl_warrant_addon_year"
+    },
     "hq-month": {
       "price": "price_1UfxcLLehTFD59CGBhLOr1Cl",
       "product": "spl_hq",
@@ -9,13 +86,64 @@
       "lookup_key": "spl_hq_month"
     }
   },
-  "test": {
+  "live": {
     "hq-month": {
       "price": "price_1UfxcLLehTFD59CGBhLOr1Cl",
       "product": "spl_hq",
       "amount": 2999,
       "interval": "month",
       "lookup_key": "spl_hq_month"
+    },
+    "psi-meter": {
+      "price": "price_1UhdqpLehTFD59CGfVQchmjp",
+      "product": "spl_psi_meter",
+      "amount": 7900,
+      "interval": "month",
+      "lookup_key": "spl_psi_meter_v2"
+    },
+    "psi-meter-year": {
+      "price": "price_1UhdqqLehTFD59CG9OGdv2AG",
+      "product": "spl_psi_meter",
+      "amount": 79000,
+      "interval": "year",
+      "lookup_key": "spl_psi_meter_year_v2"
+    },
+    "psi-org": {
+      "price": "price_1UhdqrLehTFD59CG7TBrzlhH",
+      "product": "spl_psi_org",
+      "amount": 19900,
+      "interval": "month",
+      "lookup_key": "spl_psi_org_v2"
+    },
+    "persist-session": {
+      "price": "price_1UhdqsLehTFD59CGjbOyn83h",
+      "product": "spl_persist_session",
+      "amount": 25,
+      "interval": null
+    },
+    "persist-saved-1m": {
+      "price": "price_1UhdqtLehTFD59CGDf2Tn0gk",
+      "product": "spl_persist_saved_1m",
+      "amount": 100,
+      "interval": null
+    },
+    "psi-embed-grant": {
+      "price": "price_1UhdquLehTFD59CGliFuUql1",
+      "product": "spl_psi_embed_grant",
+      "amount": 99000,
+      "interval": null
+    },
+    "lab-pass": {
+      "price": "price_1UhdqvLehTFD59CGJFlCTdZv",
+      "product": "spl_lab_pass",
+      "amount": 89900,
+      "interval": null
+    },
+    "psi-grant": {
+      "price": "price_1UhdquLehTFD59CGliFuUql1",
+      "product": "spl_psi_embed_grant",
+      "amount": 99000,
+      "interval": null
     }
   }
 }

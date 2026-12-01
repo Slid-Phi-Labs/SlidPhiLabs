@@ -31,10 +31,10 @@ const STANDING = [
   { sku: "cuni-exception", name: "CuNi · closed-app grant", usd: "490", kind: "exception", blurb: "Unified grant $490/app/year: ship CuNi inside one closed product for one year. Not the compressor." },
   { sku: "chamber-month", name: "Chamber · monthly cloak license", usd: "20", kind: "chamber", blurb: "License to seal new JSON for 30 days. 24-hour try. Open already-sealed blobs with both keys; opening is free forever." },
   { sku: "chamber-year", name: "Chamber · annual cloak license", usd: "200", kind: "chamber", blurb: "License to seal new JSON for a year. Stored secrets do not expire." },
-  { sku: "psi-meter", name: "PSI · Meter seat", usd: "25", kind: "psi", blurb: "Lead memory/meter seat. $25/seat/month or $250/year. 250,000 logged calls/month included, then $2 per additional 100,000. Free edge: 1 seat, 10,000 calls/month, 7-day retention. PERsiST is not on sale." },
-  { sku: "psi-meter-year", name: "PSI · Meter seat · annual", usd: "250", kind: "psi", blurb: "Year of PSI Meter. Same included calls as monthly. PERsiST is not on sale." },
-  { sku: "psi-org", name: "PSI · Org", usd: "79", kind: "psi", blurb: "PSI Org seat at $79/month. Spend log + org controls. PERsiST is not on sale." },
-  { sku: "psi-embed-grant", name: "PSI · Embed grant", usd: "490", kind: "psi", blurb: "PSI Embed unified grant $490/product/year for shipped code. Commercial-only." },
+  { sku: "psi-meter", name: "PSI — Meter seat", usd: "79", kind: "psi", blurb: "Lead memory/meter seat. $79/seat/month or $790/year. Includes 500 sessions + 50M tokens saved/mo. PERsiST on sale: $0.25/session + $1.00 per 1M tokens saved." },
+  { sku: "psi-meter-year", name: "PSI — Meter seat — annual", usd: "790", kind: "psi", blurb: "Year of PSI Meter ($790). Same allotments as monthly. PERsiST on sale." },
+  { sku: "psi-org", name: "PSI — Org", usd: "199", kind: "psi", blurb: "PSI Org seat at $199/month. Spend log + org controls. PERsiST on sale." },
+  { sku: "psi-embed-grant", name: "PSI — Embed grant", usd: "990", kind: "psi", blurb: "PSI Embed unified grant $990/product/year for shipped code. Commercial-only." },
   { sku: "pcc-pro", name: "PCC Pro · monthly", usd: "25", kind: "pcc", blurb: "Compression through your tools. 100 GB included this month, then $0.20/GB. Meter: first 1 GB free once per address, then $0.25/GB of input; customer-set cap (default $25), alert at 80%." },
   { sku: "suite", name: "PCC usage", usd: "meter", kind: "pcc", blurb: "First 1 GB free once per address, then $0.25/GB of input. Customer-set monthly spend cap (default $25), alert at 80%." },
   { sku: "lab-check", name: "CuNi check", usd: "0.05", kind: "cuni", blurb: "One exactness check. First 100 checks/month free, then $0.05 per check." },
@@ -54,7 +54,7 @@ const STANDING = [
   { sku: "rider-ops-year", name: "Rider Ops · annual fleet watch", usd: "369", kind: "rider-ops", blurb: "Year of fleet watch. Needs a Rider seat." },
   { sku: "warrant-addon", name: "Warrant · add-on to Rider Solo · monthly", usd: "8", kind: "warrant", blurb: "Signed mandate + receipts for a Rider. Add-on to Solo; included in Team and Fleet. Not identity. Pair X-Agent-Rider with X-Agent-Warrant." },
   { sku: "warrant-addon-year", name: "Warrant · add-on to Rider Solo · annual", usd: "80", kind: "warrant", blurb: "Year of mandates and receipts. Add-on to Solo; included in Team and Fleet. Needs a Rider token." },
-  { sku: "lab-pass", name: "Lab Pass · annual", usd: "495", kind: "seat", blurb: "Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year). Parts sum $650; bundle $495. PCC/compression out. No monthly version." },
+  { sku: "lab-pass", name: "Lab Pass — annual", usd: "899", kind: "seat", blurb: "Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year). Parts sum $1,190; bundle $899. PCC/compression out. No monthly version." },
   { sku: "quikgater", name: "Quikgater · pay-per-fact fetch", usd: "usage", kind: "usage", blurb: "$0.02 per fetch; first 100 fetches/month free; customer-set monthly cap (default $10), alert at 80%. Not a seat. Unpaid URL → HTTP 402. Worker: quikgater-worker.ceedotrock.workers.dev" },
   { sku: "oss-support", name: "OSS support", usd: "199.00", kind: "support-oss", blurb: OSS_BLURB },
   { sku: "consulting", name: "Consulting", usd: "350.00", kind: "service", blurb: "$175/hour, 2-hour minimum, scoped SOW." },
@@ -151,7 +151,7 @@ export default async function handler(req, res) {
       return row;
     }),
     agent_roster: [
-      { id: "psi", name: "PSI", url: "https://www.slidphilabs.com/persist", note: "Lead memory/meter; PERsiST not on sale" },
+      { id: "psi", name: "PSI", url: "https://www.slidphilabs.com/persist", note: "Lead memory/meter; PERsiST on sale" },
       { id: "rider", name: "Agent-Rider", url: "https://agentrider.fly.dev/", mcp: "https://agentrider.fly.dev/api/mcp" },
       { id: "pcc", name: "PCC", url: "https://www.slidphilabs.com/pcc" },
       { id: "trustream", name: "TRUSTREAM", url: "https://www.slidphilabs.com/trustream" },
@@ -198,7 +198,7 @@ export default async function handler(req, res) {
       prove: "https://www.slidphilabs.com/standings.json",
     },
     one_liner:
-      "PSI first (Meter $25/seat/mo · Org $79 · Embed $490/product/yr; PERsiST not on sale), then Rider Solo $12–Fleet $199. PCC metered $0.25/GB of input, first 1 GB free once per address; Pro $25/month including 100 GB, then $0.20/GB. Chamber $20/mo · $200/yr. CuNi $0; closed-app grant $490/app/year. Lab Pass $495/year.",
+      "PSI first (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale), then Rider Solo $12–Fleet $199. PCC metered $0.25/GB of input, first 1 GB free once per address; Pro $25/month including 100 GB, then $0.20/GB. Chamber $20/mo · $200/yr. CuNi $0; closed-app grant $490/app/year. Lab Pass $899/year.",
     starter_path: "https://www.slidphilabs.com/persist",
     suite_pricing: {
       free_cap_gb: 1,

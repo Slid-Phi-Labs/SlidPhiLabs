@@ -1,6 +1,6 @@
 # GID-SUE Standings (v2 lab assessment)
 
-Last run: 2026-11-29 01:26 UTC. Scores 1-100 per `SUE.md` (Secure / Usable / Efficient / Superior).
+Last run: 2026-11-29 06:28 UTC. Scores 1–100 per `SUE.md` (Secure / Usable / Efficient / Superior).
 GID column is latest hygiene score from `standings.jsonl` (not blended).
 
 Lab SUE: **50 products**, mean **100.0**, median **100**, 50 excellence (>=90), 50 credible (>=70), 0 below superior bar.

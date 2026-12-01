@@ -1,6 +1,9 @@
 # @slidphi/lab-identity
 
-> GID starter README (0.1.0). Ed25519 agent identity issuer + verifier.
+Ed25519 agent identity issuer + verifier. Tokens are self-issued (the
+public key travels inside the token), so verification proves signature
+integrity and expiry only — never trusted issuance or authorization. See
+`SECURITY.md` for the full trust model before gating anything on it.
 
 ## Usage
 
@@ -16,8 +19,25 @@ verifyIdentity({ ...id, sig: "AA" + id.sig.slice(2) });
 // { ok: false, reason: "bad_signature" }
 ```
 
-Expired tokens refuse with `expired`. Run the suite: `npm test`
-(`node --test ed25519.test.mjs`, 2 pass).
+Expired tokens refuse with `expired`; malformed tokens refuse with
+`malformed` (verification never throws). Issuing with an empty
+`agent_id` or a non-finite `ttl_seconds` is a programmer error and throws
+`TypeError`. Run the suite: `npm test` (`node --test ed25519.test.mjs`).
+
+## Recovery
+
+Nothing persists in this package, so recovery is re-issue: discard an
+expired, tampered, or malformed token and mint a fresh one. Revocation
+and backup/restore live at the ledger layer (`@slidphi/db`), not here.
+
+## See also
+
+- [`@slidphi/db`](../monorepo/packages/db/README.md) — Postgres ledger
+  schema for filed identities and receipts (revocation lives there).
+- [`@slidphi/sdk`](../monorepo/packages/sdk/README.md) — monorepo facade
+  re-exporting this issuer/verifier with observability receipts.
+- [`@slidphi/rider-api`](../monorepo/apps/rider-api/README.md) — rider
+  package surface with the never-throws safe verifier.
 
 ## License
 

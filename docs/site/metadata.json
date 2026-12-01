@@ -16,7 +16,7 @@
     "PCC": "lossless compressor through your tools. POST /v1/compress. Metered $0.25/GB of input, first 1 GB free once per IP (lifetime); Pro $25/mo (100 GB included, then $0.20/GB). squeeze is $0.10.",
     "TRUSTREAM": "live logs on the PCC plan.",
     "Suite": "First 1 GB free once per address (lifetime), then $0.05/GB (bulk $0.04/GB), min $0.05. Customer-set cap (default $25), alert at 80%.",
-    "Lab Pass": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year for 365 days, $495. PCC/compression out.",
+    "Lab Pass": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year for 365 days, $899. PCC/compression out.",
     "Access": "entitlement claim after Stripe or x402. Not a codec dump.",
     "pulsar": "free GPLv3 compressor you run on your own machine. Closed embed via unified grant $490/product/year.",
     "Warrant": "signed mandate and receipts bound to a Rider. $8/month add-on to Solo ($80/year); included in Team and Fleet. No standalone SKU."
@@ -146,7 +146,7 @@
     },
     "/pricing": {
       "title": "Pricing \u2014 Slid Phi Labs",
-      "description": "CuNi $0, grant $490. Chamber $20/$200. Rider Solo $12-Fleet $199. PCC metered $0.25/GB, Pro $25/mo. Lab Pass $495. Stripe card checkout.",
+      "description": "CuNi $0, grant $490. Chamber $20/$200. Rider Solo $12-Fleet $199. PCC metered $0.25/GB, Pro $25/mo. Lab Pass $899. Stripe card checkout.",
       "canonical": "https://www.slidphilabs.com/pricing"
     },
     "/pay": {
@@ -184,13 +184,13 @@
       "product_line": "CuNi"
     },
     "/lab-pass": {
-      "title": "Lab Pass \u2014 Chamber + Rider Solo + PSI Meter + Warrant \u00b7 $495",
+      "title": "Lab Pass \u2014 Chamber + Rider Solo + PSI Meter + Warrant \u00b7 $899",
       "description": "One year: Chamber, Rider Solo, PSI Meter 1 seat, Warrant add-on. PCC/compression out.",
       "canonical": "https://www.slidphilabs.com/lab-pass"
     },
     "/license": {
       "title": "License \u2014 every product, every checkout \u00b7 Slid Phi Labs",
-      "description": "CuNi $0, grant $490. Chamber $20/$200. PCC metered $0.25/GB, Pro $25/mo. Rider Solo $12-Fleet $199. Lab Pass $495.",
+      "description": "CuNi $0, grant $490. Chamber $20/$200. PCC metered $0.25/GB, Pro $25/mo. Rider Solo $12-Fleet $199. Lab Pass $899.",
       "canonical": "https://www.slidphilabs.com/license"
     },
     "/about": {

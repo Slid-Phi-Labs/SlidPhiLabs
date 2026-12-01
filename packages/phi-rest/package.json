@@ -1,5 +1,6 @@
 {
   "name": "@slidphi/phi-rest",
+  "main": "./src/phi_rest.mjs",
   "version": "0.1.0",
   "private": true,
   "type": "module",

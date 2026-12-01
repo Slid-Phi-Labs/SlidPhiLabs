@@ -1,8 +1,14 @@
 {
   "description": "Re-exports the lab identity issuer and the CuNi silent-error rules.",
   "name": "@slidphi/sdk",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "main": "index.mjs",
-  "scripts": { "test": "node --test sdk.test.mjs" }
+  "scripts": {
+    "test": "node --test sdk.test.mjs"
+  },
+  "exports": {
+    ".": "./index.mjs"
+  }
 }

@@ -192,3 +192,19 @@ Full records in `pulls.jsonl`. Rule in `README.md`.
 - Tavily best-methods pass for the agent-data compression harness (Corey order 2026-11-12): 10 basic queries, 50 pulls, 12 full-text reads; synthesis in [corpora/agent-data-compression-methods-2026-11-12.md](corpora/agent-data-compression-methods-2026-11-12.md) — see pulls.jsonl 2026-11-12
 - Top methods: trained preset dictionary + schema shredding over zstd-19 (most promising; PMTiles 8 KB dict 13.3% over zstd; DebugBear prior-version dict 76.5% over zstd-19); cross-turn delta / prior-turn-as-dictionary (Cloudflare DCZ 272 KB → 2.6 KB, 97% smaller than gzip); DeLog-style pattern-grouped token encoding (1.09–1.45x over baselines); PPM/context mixing ratio ceiling (LTCB enwik9 cmix 108.0 MB vs xz 197.3 MB vs zstd 215.7 MB, at 20–50x xz time); small neural LM + arithmetic coding REJECTED (SMLL JSON 7.86x vs zstd 2.66x but 10,000x slower, 200 MB model, UUIDs 0.94x)
 - Rejected by scope: lossy history summarization (Koog/mem0/StateComp) — changes bytes, violates exact round-trip. Dropped snippet-only: BTH/Ericsson thesis numbers (PDF 403), Lemire Brotli 5–30% claim (absent from full text)
+
+## Agentic-inference app pulls 2026-12-01 (56 records)
+
+- Demand: Gartner/Futurum/IDC coverage says agentic workflows multiply tokens per task (5–30x chatbot baseline; up to 100x in Futurum), inference cost per agentic workflow >5x through 2028 despite falling token prices.
+- Pain: attribution before optimization — enterprises cannot reliably assign spend by agent, workflow, customer, or successful outcome; Fiddler/Cisco/Bigeye converge on trace-level cost observability and runaway-loop control.
+- Landscape: generic LLM gateways/observability are crowded (LiteLLM, Portkey, OpenRouter, Helicone, Cloudflare/Vercel, LangSmith/Langfuse); caching/routing exists, but outcome-denominated budget enforcement is the thinner wedge.
+- Techniques: provider prompt/prefix cache, app semantic/exact cache, context compression/folding, model routing, loop/retry budgets — levers must stack with quality/eval gates.
+- Buyers: support and other outcome-priced agents already think in cost per resolution/task, making them the clearest first buyer for cost-per-success control.
+
+## Autonomous-agent frameworks + governance/control pulls 2026-12-01 (114 records)
+
+- Framework convergence: LangGraph explicit state graphs/checkpoints, OpenAI Agents SDK handoffs/guardrails/sessions/tracing, Microsoft Agent Framework unifies AutoGen + Semantic Kernel, Google ADK separates sessions from long-term memory and supports A2A.
+- Architecture pattern: constrain autonomy with code-defined routes and checkpoints; models decide inside bounded nodes/tools, not across the whole system.
+- Governance: unique non-human identity, least-privilege short-lived credentials, human principal/actor chain, policy-as-code, approval gates, trajectory audit, continuous monitoring and red-teaming. NIST/CSA coverage says end-to-end monitoring remains uncommon.
+- MCP/tool control: OAuth authenticates but does not authorize intent; per-tool/task authorization, audience-bound short-lived tokens, sandboxing and prompt-injection defenses must sit outside the model.
+- Inference control: attribute every call to tenant/agent/task; hard step/tool/token budgets fail closed; route by step complexity; judge routing with cost per successful task, including retries and failed runs.

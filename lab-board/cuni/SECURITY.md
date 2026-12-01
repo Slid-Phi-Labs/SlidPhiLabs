@@ -1,28 +1,28 @@
-# Security notes — cuni
+# Security notes — lab-board/cuni (silent-rules)
 
-Product: **cuni** (lab-board/cuni). SUE-ATTACK Wave A (lab stamp 2026-11-29).
+Product: **`@slidphi/cuni-silent-rules`** (`lab-board/cuni`). Pure local library: scans source text for silent money/time/crypto float hazards. No network, no auth, no mutate API.
 
 ## Threats and mitigations
 
-1. **Secret leakage** — API keys or tokens committed or logged.  
-   *Mitigation:* load secrets from env/vault only; tests use dummies; fail closed if key missing (no charge / no open mutate).
+1. **False confidence** — treating a clean scan as proof the program is exact.  
+   *Mitigation:* rules are heuristic pattern checks only; they do not replace `cuni check` / exactness. Documented in README.
 
-2. **Unauthorized mutate** — stranger calls write/admin surfaces.  
-   *Mitigation:* Bearer / rider / warrant / session checks; missing creds → 401/403 or documented local-anon seat with explicit flag.
+2. **Bypass patterns** — `bigint`, `Decimal`, nullish→`[]`, or timezone-shifted dates that look “clean” to the scanner.  
+   *Mitigation:* keep tests for known bypasses; expand corpus when a bypass is found; never claim complete coverage.
 
-3. **Supply-chain / dependency abuse** — compromised lockfile or http:// deps.  
-   *Mitigation:* lockfile present where applicable; prefer HTTPS registries; review upgrades.
+3. **Supply-chain** — compromised `node_modules` if this package is ever published.  
+   *Mitigation:* package is `private: true`; lockfile present; no runtime deps beyond Node’s test runner.
 
-4. **Data exfil via agents** — agent memory or HQ settings leak customer context.  
-   *Mitigation:* least privilege; no secrets in chat; PSI/HQ tokens never pasted into public channels.
+4. **Source exfil via logging wrappers** — callers logging full source next to scan results.  
+   *Mitigation:* library itself logs nothing; callers should hash source (see cuni-parse SECURITY) if they emit receipts.
 
-5. **Prove theater** — claiming green EXEC without a real run.  
-   *Mitigation:* record honest prove in \gid/evidence/sue/cuni/secure.md\; blocked toolchains stay blocked in writing.
+5. **Prove theater** — claiming EXEC green without `npm test`.  
+   *Mitigation:* `npm test` (`node --test silent-rules.test.mjs`) is the local prove; record duration in PERF.md.
 
 ## Auth path
 
-Mutating surfaces for **cuni** must fail closed without credentials, or document the anonymous local seat and how to require auth in production.
+None. There is no HTTP surface and no credentials. If a future CLI/service wraps this package, that wrapper must fail closed without auth for any mutate path.
 
 ## Owner
 
-SUE-ATTACK tandem (muse even / grok odd). Support: corey@slidphilabs.com / lab board.
+Lab board / CuNi silent-rules. Support: corey@slidphilabs.com

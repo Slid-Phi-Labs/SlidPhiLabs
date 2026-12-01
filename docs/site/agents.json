@@ -70,7 +70,7 @@
       "role": "memory_meter",
       "url": "https://www.slidphilabs.com/persist",
       "product": "https://www.slidphilabs.com/persist",
-      "price": "Meter $25/seat/mo \u00b7 $250/seat/yr; Org $79/mo; Embed grant $490/product/yr.",
+      "price": "Meter $79/seat/mo \u00b7 $790/seat/yr; Org $199/mo; Embed grant $990/product/yr.",
       "note": "Lead commercial memory/meter line. Free edge: 1 seat, 10,000 calls/month, 7-day retention."
     },
     {
@@ -285,13 +285,13 @@
     "sku_cheat_sheet": [
       {
         "sku": "psi-meter",
-        "usd": 25,
+        "usd": 79,
         "human": "/pay?sku=psi-meter",
         "note": "PSI Meter monthly lead seat"
       },
       {
         "sku": "psi-meter-year",
-        "usd": 250,
+        "usd": 790,
         "human": "/pay?sku=psi-meter-year",
         "note": "PSI Meter annual"
       },
@@ -365,13 +365,13 @@
       },
       {
         "sku": "pcc-pro",
-        "usd": 25,
+        "usd": 79,
         "human": "/pay?sku=pcc-pro",
         "note": "PCC Pro"
       },
       {
         "sku": "pcc-pro-year",
-        "usd": 250,
+        "usd": 790,
         "human": "/pay?sku=pcc-pro-year",
         "note": "PCC Pro annual"
       },

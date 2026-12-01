@@ -103,7 +103,7 @@ export default async function handler(req, res) {
       security_txt: "https://www.slidphilabs.com/.well-known/security.txt",
     },
     one_liner:
-      "CuNi $0. Chamber cloak $20/mo · $200/yr. PCC metered $0.25/GB of input, first 1 GB free once per IP; Pro $25/month. Rider Solo $12–Fleet $199. Lab Pass $495. GET /api/agent.",
+      "CuNi $0. Chamber cloak $20/mo · $200/yr. PCC metered $0.25/GB of input, first 1 GB free once per IP; Pro $25/month. Rider Solo $12–Fleet $199. Lab Pass $899. GET /api/agent.",
   };
 
   res.statusCode = 200;

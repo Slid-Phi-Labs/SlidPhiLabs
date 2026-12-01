@@ -86,7 +86,7 @@ WHAT IT IS
 PSI tags every model call with hours, memories, dollars, tokens, carbon, and time, then names the three biggest leaks first. The 23-rule cut plan (cache defense, turn discipline, bounded reads, model routing) holds the cache share that the fifth depends on. Method and figures in psi/token-economy practice; per-provider arithmetic dated October 28, 2026.
 
 PRICE
-PSI Meter $25 per seat a month ($250 a year), PSI Org $79/month (team seats, quarterly audits, enforced caps). First audit free: send session logs, get your ratio, cache share, and three leaks. x402 and Stripe at https://www.slidphilabs.com/pricing . (Price update, Nov 2026: this release first said $19/month. The live price is $25 per seat.)
+PSI Meter $25 per seat a month ($250 a year), PSI Org $199/month (team seats, quarterly audits, enforced caps). First audit free: send session logs, get your ratio, cache share, and three leaks. x402 and Stripe at https://www.slidphilabs.com/pricing . (Price update, Nov 2026: this release first said $19/month. The live price is $25 per seat.)
 
 BOILERPLATE
 Slid Phi Labs is a computation lab in Cherry Hill, New Jersey. This release claims no percentage beyond the profiled-cost arithmetic stated above and reports no customer counts or revenue.

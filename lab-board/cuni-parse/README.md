@@ -8,7 +8,7 @@ discovery hint, not a real parser — see `SECURITY.md` before trusting output.
 ## Quick start — time-to-first-success ≤ 15 min (cold start)
 
 1. **Step 1 — toolchain.** Install Rust (rustup) so the pinned toolchain in
-   `rust-toolchain.toml` resolves; a working linker is required to run tests.
+   `rust-toolchain.toml` resolves (needs a working linker such as MSVC `link.exe` or the GNU toolchain pin).
 2. **Step 2 — depend on it.** From a sibling crate in this repo:
    `cuni-parse = { path = "../cuni-parse" }` in your `Cargo.toml`
    (adjust the relative path to where you checked it out).
@@ -34,16 +34,13 @@ assert!(parse_decl("rust", "fn spend() {}").is_none());
 ```
 
 Run the suite: `cargo test` (needs the Rust toolchain in
-`rust-toolchain.toml`; native builds are blocked on boxes without a
-linker, including this one).
+`rust-toolchain.toml`).
 
 ## Testing
 
 `cargo test` runs the in-crate `four_languages` test (one pinned case per
 supported language). Unsupported languages return `None`, as shown in Usage.
-On hosts where the linker is blocked, the suite cannot run locally — run it
-in CI or on the first host with a working toolchain and record the result in
-`PERF.md`.
+Record timed proves in `PERF.md` when you change the hot path.
 
 ## Correctness contract
 

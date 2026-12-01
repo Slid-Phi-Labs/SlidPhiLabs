@@ -52,9 +52,9 @@ const EXPECT = [
   ["pricing.html", "Solo $12", "Rider Solo"],
   ["pricing.html", "Team $49", "Rider Team"],
   ["pricing.html", "Fleet $199", "Rider Fleet"],
-  ["pricing.html", "$495 / yr", "Lab Pass year"],
+  ["pricing.html", "$899 / yr", "Lab Pass year"],
   ["pricing.html", "$369 / yr grant", "TNSSRC grant"],
-  ["pricing.html", "$25/seat/month", "PSI Meter seat"],
+  ["pricing.html", "$79/seat/month", "PSI Meter seat"],
   ["pricing.html", "$79 / month", "PSI Org"],
   // NEW 2026-11-22: Rider annuals + Merchant Gate pointer on /pricing
   ["pricing.html", "Solo $120/yr", "Rider Solo year"],
@@ -68,7 +68,7 @@ const EXPECT = [
   // index.html — homepage cards
   ["index.html", "Solo $12/mo · Team $49/mo · Fleet $199/mo", "Rider card"],
   ["index.html", "$20/mo · $200/yr", "Chamber card"],
-  ["index.html", "The parts sum to $650. The pass is $495.", "Lab Pass card"],
+  ["index.html", "The parts sum to $1,190. The pass is $899.", "Lab Pass card"],
   ["index.html", "check $0.05, translate $0.10, audit $1.00", "CuNi calls"],
   ["index.html", "$0.25 per GB", "PCC meter"],
   ["index.html", "Pro is $25 a month for 100 GB", "PCC Pro"],
@@ -86,8 +86,8 @@ const EXPECT = [
   // warrant.html
   ["warrant.html", "$8/month add-on to Rider Solo ($80/year)", "Warrant add-on"],
   // lab-pass.html — composition verbatim from the live page
-  ["lab-pass.html", "Lab Pass $495/year: Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year)", "Lab Pass composition"],
-  ["lab-pass.html", "Parts sum $650; the bundle is $495 (24% off)", "Lab Pass parts sum"],
+  ["lab-pass.html", "Lab Pass $899/year: Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year)", "Lab Pass composition"],
+  ["lab-pass.html", "Parts sum $1,190; the bundle is $899 (24% off)", "Lab Pass parts sum"],
   // tollkeeper.html — Toll 5 at the ruled $0.05; attest-exactness tool excluded too
   ["tollkeeper.html", "$0.005 <span class=\"spl-note\">per check · 100/mo free</span>", "Toll 1 identity"],
   ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per lookup · listing free</span>", "Toll 2 lookup"],
