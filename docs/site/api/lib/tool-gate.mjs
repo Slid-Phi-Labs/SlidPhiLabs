@@ -16,6 +16,9 @@
  * into via-key.
  */
 import { seatFromClaimHeader } from "./claim-seat.mjs";
+import { decide, authorizeToolCall } from "./policy-decision.mjs";
+
+export { decide, authorizeToolCall };
 
 const KEY_RE = /^(Bearer\s+\S{8,}|[\w\-.~+/=]{8,})$/;
 
@@ -32,6 +35,21 @@ export function toolGate(req, seat) {
     return { ok: true, via: "key" };
   }
   return { ok: false, reason: "no_tool_credential" };
+}
+
+/**
+ * Per-tool/action HTTP gateway: tool credential first, then the pure policy
+ * decision (warrant actions/hosts/caps, sandbox, approval). Dispatch stays
+ * downstream of an allow — callers use authorizeToolCall to enforce that.
+ */
+export function warrantToolGate(req, input = {}, adapters = {}) {
+  const gate = toolGate(req);
+  if (!gate.ok) return { ok: false, reason: gate.reason, decision: null };
+  const { decision } = decide(input, adapters);
+  if (decision.decision !== "allow") {
+    return { ok: false, reason: decision.reason_code, decision, via: gate.via };
+  }
+  return { ok: true, via: gate.via, decision };
 }
 
 /** 402 body for anonymous (non-tool) calls to hosted compression. */

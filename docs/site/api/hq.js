@@ -30,6 +30,10 @@ import {
   listCoordPeers,
   readCoordHistory,
 } from "./lib/hq-coord.mjs";
+import { createAgentRegistry, RISK_TIERS } from "./lib/hq-agents.mjs";
+import { createApprovalQueue } from "./lib/hq-approvals.mjs";
+import { checkKill } from "./lib/hq-kill.mjs";
+import { createRunManager, createFileStore } from "./lib/async-runs.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HQ_PRICE_CENTS = 2999;
@@ -190,6 +194,7 @@ export function validateSettings(input) {
     "dailyCapCents",
     "webhookUrl",
     "psiEnabled",
+    "killAll",
   ];
   for (const k of Object.keys(input)) {
     if (!allowed.includes(k)) return { ok: false, reason: "unknown_key" };
@@ -223,6 +228,12 @@ export function validateSettings(input) {
     }
     out.psiEnabled = input.psiEnabled;
   }
+  if (input.killAll !== undefined) {
+    if (typeof input.killAll !== "boolean") {
+      return { ok: false, reason: "bad_kill_all" };
+    }
+    out.killAll = input.killAll;
+  }
   return { ok: true, settings: out };
 }
 
@@ -255,6 +266,32 @@ function originOf(req) {
   const proto = req.headers?.["x-forwarded-proto"] || "https";
   const host = req.headers?.host || "www.slidphilabs.com";
   return `${proto}://${host}`;
+}
+
+// --- Control tower (WS6): per-HQ file-backed registries/queues/runs. ---
+function agentsFor(slug) {
+  const reg = createAgentRegistry({ path: path.join(dataDir(), `${slug}.agents.jsonl`) });
+  reg.load();
+  return reg;
+}
+function approvalsFor(slug) {
+  const q = createApprovalQueue({ path: path.join(dataDir(), `${slug}.approvals.jsonl`) });
+  q.load();
+  return q;
+}
+function runsFor(slug) {
+  return createRunManager({
+    store: createFileStore({ path: path.join(dataDir(), `${slug}.runs.json`) }),
+  });
+}
+/** Shared owner gate for control-tower actions; sends and returns rec/null. */
+function ownerGate(req, res, body, q) {
+  const v = validateSlug((body && body.name) || q.get("name"));
+  if (!v.ok) { send(res, 400, { ok: false, reason: "bad_name" }); return null; }
+  const rec = readRecord(v.slug);
+  if (!rec) { send(res, 404, { ok: false, reason: "unknown_hq" }); return null; }
+  if (!checkOwner(req, rec)) { send(res, 401, { ok: false, reason: "unauthorized" }); return null; }
+  return { slug: v.slug, rec };
 }
 
 function readInput(req) {
@@ -399,6 +436,93 @@ export default async function hqHandler(req, res) {
     if (!built.ok) return send(res, 400, { ok: false, reason: built.reason });
     const message = appendCoord(dataDir(), v.slug, built.message);
     return send(res, 200, { ok: true, slug: v.slug, message });
+  }
+  // --- Control tower actions (owner Bearer on every one) ---
+  const TOWER = new Set([
+    "agents_list", "agents_register", "agents_set_tier", "agents_kill",
+    "agents_revoke", "agents_revive", "runs_list", "run_submit",
+    "run_approve", "run_reject", "run_kill", "approvals_list",
+    "incidents_list", "incident_open", "incident_resolve", "kill_status",
+  ]);
+  if (TOWER.has(action)) {
+    const gate = ownerGate(req, res, body, q);
+    if (!gate) return;
+    const { slug, rec } = gate;
+    const libOut = (r, extra = {}) =>
+      r && r.ok ? send(res, 200, { ok: true, slug, ...extra, ...r })
+        : send(res, 400, { ok: false, reason: (r && (r.reason || r.error)) || "failed" });
+    try { fs.mkdirSync(dataDir(), { recursive: true }); } catch { /* load() fails closed */ }
+    if (action === "agents_list") {
+      return send(res, 200, { ok: true, slug, agents: agentsFor(slug).list({ hq_slug: slug }), risk_tiers: RISK_TIERS });
+    }
+    if (action === "agents_register") {
+      return libOut(agentsFor(slug).register({ ...(body.agent || body), hq_slug: slug }));
+    }
+    if (action === "agents_set_tier") {
+      return libOut(agentsFor(slug).setTier(body.agent_id, body.risk_tier));
+    }
+    if (action === "agents_kill") return libOut(agentsFor(slug).kill(body.agent_id));
+    if (action === "agents_revoke") return libOut(agentsFor(slug).revoke(body.agent_id));
+    if (action === "agents_revive") return libOut(agentsFor(slug).revive(body.agent_id));
+    if (action === "kill_status") {
+      const agent = body.agent_id ? agentsFor(slug).get(body.agent_id) : null;
+      const verdict = checkKill({ settings: rec.settings || {}, agent: agent && agent.ok ? agent.agent : null });
+      return send(res, 200, { ok: true, slug, ...verdict });
+    }
+    if (action === "runs_list") {
+      return send(res, 200, { ok: true, slug, runs: runsFor(slug).listRuns() });
+    }
+    if (action === "run_submit") {
+      const verdict = checkKill({ settings: rec.settings || {} });
+      if (verdict.killed) return send(res, 403, { ok: false, reason: verdict.reason });
+      const spec = (body && body.spec) || {};
+      const bodyAgentId = String(body.agent_id || "");
+      const specAgentId = String((spec && spec.agent_id) || "");
+      const agentId = specAgentId || bodyAgentId;
+      if (!agentId) return send(res, 400, { ok: false, reason: "agent_id_required" });
+      if (bodyAgentId && specAgentId && bodyAgentId !== specAgentId) {
+        return send(res, 400, { ok: false, reason: "agent_id_mismatch" });
+      }
+      let awaiting = body.awaiting_approval === true;
+      const got = agentsFor(slug).get(agentId);
+      if (!got.ok) return send(res, 403, { ok: false, reason: "unknown_agent" });
+      const av = checkKill({ agent: got.agent });
+      if (av.killed) return send(res, 403, { ok: false, reason: av.reason });
+      if (got.agent.risk_tier === "act" || got.agent.risk_tier === "spend") awaiting = true;
+      const mgr = runsFor(slug);
+      const sub = mgr.submitRun(spec, { awaitingApproval: awaiting });
+      if (!sub.ok) return libOut(sub);
+      let approval = null;
+      if (awaiting) {
+        const enq = approvalsFor(slug).enqueue({
+          run_id: sub.run_id, agent_id: agentId,
+          verdict: String(body.verdict || "review"),
+          findings: Array.isArray(body.findings) ? body.findings : [],
+          expires_at: String(body.expires_at || ""),
+        });
+        approval = enq.ok ? enq.approval : null;
+      }
+      return send(res, 200, { ok: true, slug, run_id: sub.run_id, status: sub.status, approval });
+    }
+    if (action === "run_approve" || action === "run_reject") {
+      const queue = approvalsFor(slug);
+      const decided = action === "run_approve"
+        ? queue.approve(body.approval_id, "owner") : queue.reject(body.approval_id, "owner");
+      if (!decided.ok) return libOut(decided);
+      const mgr = runsFor(slug);
+      const moved = action === "run_approve"
+        ? mgr.approveRun(decided.approval.run_id) : mgr.rejectRun(decided.approval.run_id);
+      return libOut(moved, { approval: decided.approval });
+    }
+    if (action === "run_kill") return libOut(runsFor(slug).killRun(body.run_id));
+    if (action === "approvals_list") {
+      return send(res, 200, { ok: true, slug, approvals: approvalsFor(slug).listApprovals() });
+    }
+    if (action === "incidents_list") {
+      return send(res, 200, { ok: true, slug, incidents: approvalsFor(slug).listIncidents(body.open_only === true) });
+    }
+    if (action === "incident_open") return libOut(approvalsFor(slug).openIncident(body.incident || body));
+    if (action === "incident_resolve") return libOut(approvalsFor(slug).resolveIncident(body.incident_id || body.id, "owner"));
   }
   return send(res, 404, { ok: false, reason: "unknown_action" });
 }

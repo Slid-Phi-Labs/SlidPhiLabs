@@ -14,8 +14,10 @@ export const RUN_QUEUED = "queued";
 export const RUN_RUNNING = "running";
 export const RUN_COMPLETED = "completed";
 export const RUN_FAILED = "failed";
+export const RUN_AWAITING_APPROVAL = "awaiting_approval";
+export const RUN_KILLED = "killed";
 
-const TERMINAL = new Set([RUN_COMPLETED, RUN_FAILED]);
+const TERMINAL = new Set([RUN_COMPLETED, RUN_FAILED, RUN_KILLED]);
 
 import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -141,13 +143,14 @@ export function createRunManager(opts = {}) {
   if (!store.byId) store.byId = new Map();
   if (!Number.isSafeInteger(store.next) || store.next < 1) store.next = 1;
 
-  function submitRun(spec) {
+  function submitRun(spec, submitOpts = {}) {
     if (!isPlainObject(spec)) return fail("invalid_spec");
     const n = store.next;
     store.next = n + 1;
+    const awaiting = isPlainObject(submitOpts) && submitOpts.awaitingApproval === true;
     const run = {
       run_id: `run_${String(n).padStart(4, "0")}`,
-      status: RUN_QUEUED,
+      status: awaiting ? RUN_AWAITING_APPROVAL : RUN_QUEUED,
       spec: copy(spec),
       receipts: [],
       submitted_at: now(),
@@ -156,6 +159,41 @@ export function createRunManager(opts = {}) {
     store.byId.set(run.run_id, run);
     persist(store);
     return { ok: true, run_id: run.run_id, status: run.status };
+  }
+
+  function approveRun(run_id) {
+    if (typeof run_id !== "string" || run_id === "") return fail("invalid_run_id");
+    const run = store.byId.get(run_id);
+    if (!run) return fail("not_found");
+    if (run.status !== RUN_AWAITING_APPROVAL) return fail("not_awaiting_approval");
+    run.status = RUN_QUEUED;
+    run.updated_at = now();
+    persist(store);
+    return { ok: true, run: copy(run) };
+  }
+
+  function rejectRun(run_id, error = "rejected") {
+    if (typeof run_id !== "string" || run_id === "") return fail("invalid_run_id");
+    const run = store.byId.get(run_id);
+    if (!run) return fail("not_found");
+    if (run.status !== RUN_AWAITING_APPROVAL) return fail("not_awaiting_approval");
+    run.status = RUN_FAILED;
+    run.error = String(error || "rejected");
+    run.updated_at = now();
+    persist(store);
+    return { ok: true, run: copy(run) };
+  }
+
+  function killRun(run_id) {
+    if (typeof run_id !== "string" || run_id === "") return fail("invalid_run_id");
+    const run = store.byId.get(run_id);
+    if (!run) return fail("not_found");
+    if (TERMINAL.has(run.status)) return fail("already_terminal");
+    run.status = RUN_KILLED;
+    run.error = "killed";
+    run.updated_at = now();
+    persist(store);
+    return { ok: true, run: copy(run) };
   }
 
   function pollRun(run_id) {
@@ -222,7 +260,7 @@ export function createRunManager(opts = {}) {
     return completeRun(run_id, { receipts: out.receipts || [] });
   }
 
-  return { submitRun, pollRun, completeRun, executeRun, listRuns, store };
+  return { submitRun, pollRun, completeRun, executeRun, listRuns, approveRun, rejectRun, killRun, store };
 }
 
 const DEFAULT_MANAGER = createRunManager();

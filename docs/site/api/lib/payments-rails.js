@@ -150,6 +150,46 @@ export const PRODUCT_CATALOG = {
     list: true,
     blurb: "PSI Org $199/month: 2500 sessions + 250M tokens saved/mo, 90-day retention, audits. First audit free.",
   },
+  "arn-builder": {
+    recurring: "month",
+    lookup_key: "spl_arn_builder",
+    name: "ArN Builder · free seat",
+    amount_cents: 0,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-builder",
+    kind: "arn",
+    list: true,
+    sell: false,
+    blurb: "Agent Rider Network Builder seat — free local/dev. Upgrade to Team for paid human seats + agent escrow.",
+  },
+  "arn-team": {
+    recurring: "month",
+    lookup_key: "spl_arn_team",
+    name: "ArN Team · monthly platform seat",
+    amount_cents: 7900,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-team",
+    kind: "arn",
+    list: true,
+    blurb: "Agent Rider Network Team $79/mo — humans + agents on one platform: mandates, budgets, approvals, outcomes, replay. Same lab Stripe rails as other seats.",
+  },
+  "arn-team-year": {
+    recurring: "year",
+    lookup_key: "spl_arn_team_year",
+    name: "ArN Team · annual platform seat",
+    amount_cents: 79000,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-team-year",
+    kind: "arn",
+    list: true,
+    blurb: "Agent Rider Network Team $790/yr — annual seat for the agents+humans platform.",
+  },
+  "arn-enterprise": {
+    name: "ArN Enterprise · custom",
+    amount_cents: 0,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-enterprise",
+    kind: "arn",
+    list: true,
+    sell: false,
+    blurb: "Enterprise ArN — invoice/wire via lab checkout rail=invoice. Contact corey@slidphilabs.com.",
+  },
   "psi-month": retired("psi-grant", "psi commercial seat, monthly (retired → unified grant)"),
   "psi-year": retired("psi-grant", "psi commercial seat, yearly (retired → unified grant)"),
   "unified-grant": {
@@ -602,6 +642,12 @@ export const SKU_ALIASES = {
   "pcc-meter": "suite",
   "psi-commercial": "psi-grant",
   "psi-seat": "psi-grant",
+  arn: "arn-team",
+  "arn-month": "arn-team",
+  "arn-year": "arn-team-year",
+  "agent-rider-network": "arn-team",
+  "agent-rider-network-team": "arn-team",
+  "arn-hq": "arn-team",
   residual: "consulting",
   "residual-governance": "consulting",
   twin: "consulting",
@@ -752,7 +798,7 @@ export function stripePriceBook() {
 
 export function subscriptionPriceId(sku, mode = stripeKeyMode()) {
   const p = PRODUCT_CATALOG[sku];
-  if (!p || !p.recurring) return null;
+  if (!p || !p.recurring || p.sell === false || (p.amount_cents || 0) < 50) return null;
   const envKey = "STRIPE_PRICE_" + String(sku).toUpperCase().replace(/[^A-Z0-9]/g, "_");
   const fromEnv = (process.env[envKey] || "").trim();
   if (/^price_[A-Za-z0-9]+$/.test(fromEnv)) return fromEnv;
@@ -765,7 +811,9 @@ export function subscriptionInterval(sku) {
 }
 
 export const SUBSCRIPTION_SKUS = () =>
-  Object.keys(PRODUCT_CATALOG).filter((k) => PRODUCT_CATALOG[k].recurring);
+  Object.keys(PRODUCT_CATALOG).filter(
+    (k) => PRODUCT_CATALOG[k].recurring && PRODUCT_CATALOG[k].sell !== false && (PRODUCT_CATALOG[k].amount_cents || 0) >= 50,
+  );
 
 export function contactEmail() {
   return process.env.PAYMENTS_CONTACT || "corey@slidphilabs.com";

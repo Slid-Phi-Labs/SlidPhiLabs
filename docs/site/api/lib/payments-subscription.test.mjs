@@ -9,7 +9,8 @@ test("plans that renew carry an interval and a stable lookup key; prices unchang
     "chamber-month": ["month", 2000], "chamber-year": ["year", 20000],
     "rider-solo": ["month", 1200], "rider-solo-year": ["year", 12000],
     "pcc-pro": ["month", 2500], "pcc-pro-year": ["year", 25000],
-    "psi-meter": ["month", 2500], "psi-meter-year": ["year", 25000], "psi-org": ["month", 7900],
+    "psi-meter": ["month", 7900], "psi-meter-year": ["year", 79000], "psi-org": ["month", 19900],
+    "arn-team": ["month", 7900], "arn-team-year": ["year", 79000],
     "warrant-addon": ["month", 800], "warrant-addon-year": ["year", 8000],
   };
   assert.deepEqual(SUBSCRIPTION_SKUS().sort(), Object.keys(want).sort());
@@ -61,19 +62,32 @@ test("checkout: subscription mode with saved price, payment mode without", async
   assert.equal(sent[1].get("line_items[0][price_data][unit_amount]"), "49500");
 });
 
-test("saved price book: test ids resolve for every recurring sku; live empty except AgentHQ hq-month", async () => {
+test("saved price book: test ids resolve for every recurring sku; live ids mirror catalog amounts", async () => {
   const m = await import("./payments-rails.js");
   const book = m.stripePriceBook();
-  // AgentHQ is the first live recurring Price; other catalog SKUs stay empty (one-time fallback).
-  assert.deepEqual(Object.keys(book.live || {}).sort(), ["hq-month"]);
+  assert.deepEqual(Object.keys(book.live || {}).sort(), [
+    "hq-month", "lab-pass", "persist-saved-1m", "persist-session",
+    "psi-embed-grant", "psi-grant", "psi-meter", "psi-meter-year", "psi-org",
+  ]);
   assert.match(book.live["hq-month"].price || "", /^price_[A-Za-z0-9]+$/);
   assert.equal(book.live["hq-month"].lookup_key, "spl_hq_month");
   assert.equal(book.live["hq-month"].amount, 2999);
+  for (const [sku, entry] of Object.entries(book.live || {})) {
+    if (m.PRODUCT_CATALOG[sku]) {
+      assert.equal(entry.amount, m.PRODUCT_CATALOG[sku].amount_cents, `${sku} live amount`);
+    }
+  }
   for (const sku of m.SUBSCRIPTION_SKUS()) {
     const envKey = "STRIPE_PRICE_" + sku.toUpperCase().replace(/[^A-Z0-9]/g, "_");
     if (process.env[envKey]) continue;
-    assert.match(m.subscriptionPriceId(sku, "test") || "", /^price_[A-Za-z0-9]+$/, sku);
-    assert.equal(book.test[sku].lookup_key, m.PRODUCT_CATALOG[sku].lookup_key, sku);
-    assert.equal(m.subscriptionPriceId(sku, "live"), null, sku);
+    if (book.test?.[sku]) {
+      assert.match(m.subscriptionPriceId(sku, "test") || "", /^price_[A-Za-z0-9]+$/, sku);
+      assert.equal(book.test[sku].lookup_key, m.PRODUCT_CATALOG[sku].lookup_key, sku);
+    } else {
+      // Catalog-only SKUs deliberately use the one-time fallback until
+      // saved Stripe Prices are created under an operator go.
+      assert.equal(m.subscriptionPriceId(sku, "test"), null, sku);
+    }
+    assert.equal(m.subscriptionPriceId(sku, "live"), book.live?.[sku]?.price ?? null, sku);
   }
 });

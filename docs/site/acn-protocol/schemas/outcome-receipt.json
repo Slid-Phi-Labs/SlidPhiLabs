@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/outcome-receipt.json",
+  "title": "ACN outcome receipt",
+  "description": "Run-receipt superset filed to the outcome ledger. Mirrors api/lib/outcome-ledger.mjs.",
+  "type": "object",
+  "required": ["v", "id", "stage", "ok", "tool", "toolVersion", "task_id", "verdict", "input_digest", "output_digest"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "stage": { "type": "string", "minLength": 1 },
+    "ok": { "type": "boolean" },
+    "tool": { "type": "string", "minLength": 1 },
+    "toolVersion": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": ["string", "null"] },
+    "agent_id": { "type": ["string", "null"] },
+    "at": { "type": "string" },
+    "input_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "output_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "verdict": { "type": "string", "enum": ["pass", "fail", "refused", "error"] },
+    "metrics": { "type": "object" },
+    "evidence_ids": { "type": "array", "maxItems": 16, "items": { "type": "string" } },
+    "parent_receipt": { "type": ["string", "null"] },
+    "actor": { "type": ["string", "null"] }
+  }
+}

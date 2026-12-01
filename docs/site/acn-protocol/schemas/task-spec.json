@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/task-spec.json",
+  "title": "ACN task spec",
+  "description": "Task submitted to the gateway; joins to usage/outcome records by task_id.",
+  "type": "object",
+  "required": ["v", "task_id", "agent_id", "tool", "input_digest"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": ["string", "null"] },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "operator_id": { "type": ["string", "null"] },
+    "stage": { "type": "string" },
+    "tool": { "type": "string", "minLength": 1 },
+    "input_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "budget": { "type": "object", "properties": { "max_usd": { "type": "number", "minimum": 0 }, "max_calls": { "type": "integer", "minimum": 0 } } },
+    "policy_ref": { "type": "object" },
+    "idempotency_key": { "type": ["string", "null"] },
+    "submitted_at": { "type": "string" }
+  }
+}

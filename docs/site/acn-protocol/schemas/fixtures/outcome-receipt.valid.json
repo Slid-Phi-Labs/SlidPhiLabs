@@ -1,0 +1,7 @@
+{
+  "v": 1, "id": "out_fixture1", "stage": "run", "ok": true, "tool": "spl_a", "toolVersion": "0.1.0",
+  "task_id": "task_fixture", "run_id": null, "agent_id": "agent_fixture", "at": "2026-01-01T00:00:00Z",
+  "input_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verdict": "pass", "metrics": {}, "evidence_ids": [], "parent_receipt": null, "actor": "agent_fixture"
+}

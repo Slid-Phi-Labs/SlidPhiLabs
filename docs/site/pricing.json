@@ -107,7 +107,8 @@
     "psi_org_persist_sessions": 2500,
     "psi_org_persist_tokens_saved": 250000000,
     "psi_embed_fair_use_tokens_saved_year": 1000000000,
-    "lab_pass": 899
+    "lab_pass": 899,
+    "hq_month": 29.99
   },
   "products": {
     "pcc": {
@@ -417,6 +418,14 @@
       "per": "public library",
       "stripe": "https://www.slidphilabs.com/pay?sku=oss-support",
       "plain": "OSS support $199/year per public library. Commercial support for an already-public GPLv3 library; no engine or secret extra engine is included."
+    },
+    "agenthq": {
+      "name": "AgentHQ",
+      "sku": "hq-month",
+      "lookup_key": "spl_hq_month",
+      "usd_month": 29.99,
+      "page": "https://www.slidphilabs.com/hq",
+      "plain": "AgentHQ hosted dashboard $29.99/mo, cancel anytime."
     },
     "trustream": {
       "name": "TRUSTREAM",

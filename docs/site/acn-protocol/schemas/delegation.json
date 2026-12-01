@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/delegation.json",
+  "title": "Task credential + delegation mapping (psi credentials.py / warrant.mjs cleanChain)",
+  "type": "object",
+  "required": ["v", "jti", "task_id", "agent_id", "operator_id", "scopes", "actions", "allow_hosts", "chain", "max_calls", "iat", "exp"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "jti": { "type": "string", "pattern": "^cred_[0-9a-f]+$" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "operator_id": { "type": "string", "minLength": 1, "description": "human operator; chain root" },
+    "scopes": { "type": "array", "items": { "type": "string" }, "description": "interlink msg types" },
+    "actions": { "type": "array", "items": { "type": "string", "enum": ["spend", "fetch", "publish", "compress", "invoke"] } },
+    "allow_hosts": { "type": "array", "items": { "type": "string" } },
+    "chain": {
+      "type": "array", "maxItems": 8,
+      "items": { "type": "object", "required": ["actor", "mode"],
+        "properties": { "actor": { "type": "string" }, "mode": { "type": "string", "enum": ["self", "act-for", "act-as"] } } },
+      "description": "root first, root actor == operator_id, root mode self"
+    },
+    "max_calls": { "type": "integer", "minimum": 1 },
+    "iat": { "type": "integer", "minimum": 0 },
+    "exp": { "type": "integer", "minimum": 0, "description": "short-lived: ttl 30..86400s, default 900" }
+  },
+  "x-mapping": {
+    "note": "interlink msg_type -> {rider_scope, warrant_action}; send->publish is interim [assumption]",
+    "chat": { "rider_scope": "dm.send", "warrant_action": "publish" },
+    "model.route": { "rider_scope": "model.invoke", "warrant_action": "invoke" },
+    "receipt": { "rider_scope": "receipt.file", "warrant_action": "publish" }
+  }
+}

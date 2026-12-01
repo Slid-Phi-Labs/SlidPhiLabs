@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/cap-exception.json",
+  "title": "ACN signed cap-exception payload",
+  "description": "HMAC-signed (cx1) narrow-only expiring cap raise for one warrant. Mirrors api/lib/cap-exception.mjs.",
+  "type": "object",
+  "required": ["v", "kind", "warrant_id", "extra_usd", "extra_calls", "approver", "iat", "exp"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "kind": { "type": "string", "const": "cap_exception" },
+    "warrant_id": { "type": "string", "minLength": 1 },
+    "extra_usd": { "type": "number", "minimum": 0 },
+    "extra_calls": { "type": "integer", "minimum": 0 },
+    "approver": { "type": "string", "minLength": 1 },
+    "iat": { "type": "integer", "minimum": 0 },
+    "exp": { "type": "integer", "minimum": 0 }
+  }
+}

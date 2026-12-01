@@ -45,6 +45,8 @@ const DEFAULT_READERS = {
   readSpend: () => ({ spend_cents: 0 }),
   listDisputes: () => [],
   listReceipts: () => [],
+  listOutcomes: () => [],
+  listTrajectories: () => [],
 };
 
 /**
@@ -57,26 +59,36 @@ export async function buildAuditPack(query = {}, opts = {}) {
   const id = text(q.rider_id || q.operator || q.operator_id);
   if (id === "") return { ok: false, error: "missing_identity" };
   const readers = { ...DEFAULT_READERS, ...(isPlainObject(opts.readers) ? opts.readers : {}) };
+  // Additive sections appear only when the caller wired those readers, so
+  // the default pack shape stays byte-stable for existing consumers.
+  const hasOutcomes = isPlainObject(opts.readers) && typeof opts.readers.listOutcomes === "function";
+  const hasTrajectories = isPlainObject(opts.readers) && typeof opts.readers.listTrajectories === "function";
 
   let identity;
   let runs;
   let spend;
   let disputes;
   let receipts;
+  let outcomes;
+  let trajectories;
   try {
     identity = await readers.readIdentity(id);
     runs = await readers.listRuns(id);
     spend = await readers.readSpend(id);
     disputes = await readers.listDisputes(id);
     receipts = await readers.listReceipts(id);
+    outcomes = typeof readers.listOutcomes === "function" ? await readers.listOutcomes(id) : [];
+    trajectories = typeof readers.listTrajectories === "function" ? await readers.listTrajectories(id) : [];
   } catch {
-    return { ok: false, error: "reader_failed" };
+    return { ok: false, error: "reader_failed", display: "Audit export failed (reader_failed). No audit pack was produced." };
   }
 
   if (!isPlainObject(identity)) identity = { id };
   if (!Array.isArray(runs)) return { ok: false, error: "bad_runs" };
   if (!Array.isArray(disputes)) return { ok: false, error: "bad_disputes" };
   if (!Array.isArray(receipts)) return { ok: false, error: "bad_receipts" };
+  if (!Array.isArray(outcomes)) return { ok: false, error: "bad_outcomes" };
+  if (!Array.isArray(trajectories)) return { ok: false, error: "bad_trajectories" };
   const spendCents = isPlainObject(spend) ? cents(spend.spend_cents) : cents(spend);
 
   let digests;
@@ -86,14 +98,17 @@ export async function buildAuditPack(query = {}, opts = {}) {
     return { ok: false, error: "digest_failed" };
   }
 
-  return {
-    ok: true,
-    pack: {
-      identity: { ...identity, id: text(identity.id) || id },
-      runs: JSON.parse(JSON.stringify(runs)),
-      spend_cents: spendCents,
-      disputes: JSON.parse(JSON.stringify(disputes)),
-      receipts_digests: digests,
-    },
+  const pack = {
+    identity: { ...identity, id: text(identity.id) || id },
+    runs: JSON.parse(JSON.stringify(runs)),
+    spend_cents: spendCents,
+    disputes: JSON.parse(JSON.stringify(disputes)),
+    receipts_digests: digests,
   };
+  if (hasOutcomes) pack.outcomes = JSON.parse(JSON.stringify(outcomes));
+  if (hasTrajectories) {
+    pack.trajectories = JSON.parse(JSON.stringify(trajectories));
+    pack.trajectory_heads = trajectories.map((t) => (t && typeof t === "object" ? t.head_digest || null : null));
+  }
+  return { ok: true, pack };
 }

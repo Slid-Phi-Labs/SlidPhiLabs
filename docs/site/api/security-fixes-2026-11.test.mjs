@@ -97,8 +97,8 @@ test("C2: ?product= cannot upgrade a cheap claim", async () => {
 
 test("C2: skuPriceCheck refuses underpaid catalog SKUs", () => {
   assert.equal(verify.skuPriceCheck({ sku: "lab-pass", amountTotal: 50, mode: "payment" }).ok, false);
-  assert.equal(verify.skuPriceCheck({ sku: "lab-pass", amountTotal: 49500, mode: "payment" }).ok, true);
-  assert.equal(verify.skuPriceCheck({ sku: "lab-pass", amountTotal: 40000, amountSubtotal: 49500, mode: "payment" }).ok, true, "promo codes discount total, not subtotal");
+  assert.equal(verify.skuPriceCheck({ sku: "lab-pass", amountTotal: 89900, mode: "payment" }).ok, true);
+  assert.equal(verify.skuPriceCheck({ sku: "lab-pass", amountTotal: 40000, amountSubtotal: 89900, mode: "payment" }).ok, true, "promo codes discount total, not subtotal");
   assert.equal(verify.skuPriceCheck({ sku: "chamber-month", amountTotal: 0, mode: "subscription", fromMetadata: true }).ok, true, "server-set trial");
   assert.equal(verify.skuPriceCheck({ sku: "chamber-month", amountTotal: 0, mode: "subscription", fromMetadata: false }).ok, false, "buyer-set reference cannot claim a trial");
   assert.equal(verify.skuPriceCheck({ sku: "", amountTotal: 0 }).ok, true);
