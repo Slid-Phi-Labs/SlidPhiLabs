@@ -9,7 +9,7 @@ Public specialist machine: https://www.slidphilabs.com/specialist
 
 **Dual-licensed products** (copyleft or a paid commercial grant) include pulsar, PCC, CuNi, Chamber SDK, Agent-Rider source, Warrant source, TNSSRC, and related public trees. You pick the open license, or you pay a commercial grant and ship closed. Compression through your tools runs every pathway we own on that grant. npm and MCP are clients.
 
-**Exception — PSI is commercial-only.** PSI Meter, PSI Org, and PSI Embed are seats / grants, not an AGPL offer. Pre-2026-10-28 AGPL copies of psi stay AGPL; new use is commercial. PERsiST is not on sale (session + token-saved rates unset). Do not advertise an AGPL lane for PSI.
+**Exception — PSI is commercial-only.** PSI Meter, PSI Org, and PSI Embed are seats / grants, not an AGPL offer. Pre-2026-10-28 AGPL copies of psi stay AGPL for those versions only; current tree = Slid Phi Labs Commercial License. PERsiST usage rates are set: **$0.25/session** + **$1.00 per 1M tokens saved**. Meter **$79/mo · $790/yr**; Org **$199/mo**; Embed **$990/product/yr**; Lab Pass **$899/yr**. Free: 5,000 folded tokens/day. Do not advertise an AGPL lane for current PSI. Full machine terms: `/licensing.json`. Repo: https://github.com/ceedot-rock/psi/blob/main/LICENSE
 
 pulsar is GPL-3.0-or-later, or SKU `pulsar-exception` at **$490/year** for one closed product, one year, via the unified grant. CuNi is AGPL-3.0-or-later, or SKU `cuni-exception` at **$490/app/year** via the unified grant. Chamber SDK, Warrant, and Agent-Rider source are AGPL-3.0-or-later, or the unified grant at **$490/product/year**. Chooser files live in each repo as `LICENSE`.
 
@@ -30,7 +30,7 @@ The production engine is private. A $199 OSS-support SKU is help, not a license,
 
 ## Unified closed-use grant schedule
 
-One schedule for all shipped code (TNSSRC, pulsar, CuNi, Chamber SDK, Agent-Rider source, Warrant source, PSI Embed): **$490 per product per year**; **$190 for the first 10 grants** (founding rate); **$390 each for 3+ products**. Written grant, human-fulfilled, one product + one year per grant. Renewal at the then-current schedule price. Each grant names the exact build it covers: TNSSRC grants cover **0.1.0 only**.
+Unified closed-use grant schedule for dual-licensed trees (TNSSRC, pulsar, CuNi, Chamber SDK, Agent-Rider source, Warrant source): **$490 per product per year**; **$190 for the first 10 grants** (founding rate); **$390 each for 3+ products**. **PSI Embed is separate:** **$990/product/year** (SKU `psi-embed-grant` / `psi-grant`), fair-use 1B tokens saved/year. Written grant, human-fulfilled, one product + one year per grant. Renewal at the then-current schedule price. TNSSRC grants cover **0.1.0 only**.
 
    The public tree stays GPL / public. The exception is extra permission for one closed product, one year.
 
@@ -55,7 +55,12 @@ Without a matching invoice, you do not receive PCC encoder source, the Chamber k
 | PCC meter | `pcc-meter` | $0.25 / GB of input (first 1 GB free once per IP address (lifetime, no monthly reset); cap default $25, alert at 80%) |
 | PCC Pro | `pcc-pro` | $25 / month (100 GB included, then $0.20/GB) |
 | PCC Pro year | `pcc-pro-year` | $250 / year |
-| Lab Pass year | `lab-pass` | $495 (Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; PCC out) |
+| Lab Pass year | `lab-pass` | $899 (Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts $1,190; PCC out) |
+| PSI Meter | `psi-meter` / `psi-meter-year` | $79 / month · $790 / year |
+| PSI Org | `psi-org` | $199 / month |
+| PSI Embed | `psi-embed-grant` | $990 / product / year |
+| PERsiST session | `persist-session` | $0.25 / session |
+| PERsiST tokens saved | `persist-saved-1m` | $1.00 / 1,000,000 tokens saved |
 | Chamber month / year | `chamber-month` / `chamber-year` | $20 / $200 |
 | Agent-Rider Solo / Team / Fleet | `rider-solo` / `rider-team` / `rider-fleet` | $12 / $49 / $199 per month |
 | Warrant add-on | `warrant-addon` | $8 / month to Solo ($80/year); included in Team and Fleet |
