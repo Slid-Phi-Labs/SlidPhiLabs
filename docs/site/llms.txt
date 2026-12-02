@@ -1,7 +1,6 @@
-
 # Unit of account
 Lab meter tokens (ARN): 1 token = $0.01 USD. All lab prices settle in tokens. Stripe/x402 buy packs or seat refills. Packs: arn-tokens-1k (1,000/$10), arn-tokens-10k (10,000/$79), arn-tokens-100k (100,000/$690).
-﻿# Slid Phi Labs
+# Slid Phi Labs
 # Updated 2026-12-02
 # Tools that check. Cherry Hill, New Jersey. Corey Ptaszenski. corey@slidphilabs.com
 # Lead order: PSI (memory/meter), then Rider (signed name). Product OS for running agents with a team: ArN.

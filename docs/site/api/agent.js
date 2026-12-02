@@ -98,7 +98,7 @@ export default async function handler(req, res) {
       status: "/api/box",
       law: "Every product POST is 24h black box, then a paid seat.",
     },
-    updated: "2026-11-28",
+    updated: "2026-12-02",
     rails: {
       human: "POST /api/checkout { sku } or /pay?sku=",
       agent: "POST /api/x402-products { sku }",
@@ -199,14 +199,15 @@ export default async function handler(req, res) {
     },
     one_liner:
       "PSI first (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale), then Rider Solo $12–Fleet $199. PCC metered $0.25/GB of input, first 1 GB free once per address; Pro $25/month including 100 GB, then $0.20/GB. Chamber $20/mo · $200/yr. CuNi $0; closed-app grant $490/app/year. Lab Pass $899/year.",
+    token_note: "Seats settle in lab meter tokens (1 token = $0.01 USD). Stripe/x402 buy packs or seat refills.",
     starter_path: "https://www.slidphilabs.com/persist",
     suite_pricing: {
       free_cap_gb: 1,
       free_window: "lifetime-per-address",
       window: "lifetime-per-address",
-      min_paid_usd: 0.05,
-      usd_per_gb_after_free: 0.05,
-      usd_per_gb_bulk: 0.04,
+      min_paid_usd: 0.25,
+      usd_per_gb_after_free: 0.25,
+      usd_per_gb_bulk: 0.2,
       pro_usd_per_gb: 0.2,
       pro_included_gb: 100,
       cap_default_cents: 2500,
@@ -215,7 +216,7 @@ export default async function handler(req, res) {
       try_gate: "retired",
       quote: "POST /api/ppp-quote",
       mcp_quote: "spl_quote on https://www.slidphilabs.com/mcp",
-      note: "First 1 GB free once per address (lifetime). Then $0.05/GB (bulk $0.04/GB), min $0.05. Pro plan: 100 GB included, then $0.20/GB.",
+      note: "First 1 GB free once per address (lifetime). Then $0.25/GB (bulk $0.20/GB after 100 paid GB), min $0.25. Pro plan: 100 GB included, then $0.20/GB. Seats settle in lab meter tokens (1 token = $0.01).",
     },
     npm: {
       catalog: "https://www.slidphilabs.com/npm",
