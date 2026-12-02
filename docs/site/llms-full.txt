@@ -35,7 +35,7 @@ One-liner: Tools that check. PSI first (memory/meter at /persist), then Agent Ri
 - Page: https://www.slidphilabs.com/persist
 - PSI Meter: $25/seat/month · $250/seat/year; free edge 1 seat / 10,000 calls/month / 7-day retention
 - PSI Org $79 · Embed grant $490/product/year (SKU path via /pay)
-- PERsiST is not on sale (rates unset)
+- PERsiST is on sale ($0.25/session + $1.00 per 1M tokens saved; free 5,000 folded tokens/day)
 - Buy Meter: https://www.slidphilabs.com/pay?sku=psi-meter
 
 ### Identity · Agent-Rider
@@ -92,7 +92,7 @@ https://www.slidphilabs.com/projects.json
 - Chamber = cloak license. $20/mo · $200/yr. Open is keys-only.
 - PCC = compression through your tools. meter $0.25/GB after 1 GB once per IP address · Pro $25/mo · $250/yr.
 - PCC meter = first 1 GB free once per IP address (lifetime), then $0.25/GB. Pro is $25/mo with 100 GB, then $0.20/GB. Not a fifth product.
-- Lab Pass = Chamber year + Rider Solo year + PSI Meter 1 seat + Warrant add-on year, $495/yr. Parts sum $650. PCC is out.
+- Lab Pass = Chamber year + Rider Solo year + PSI Meter 1 seat + Warrant add-on year, $899/yr. Parts sum $1,190. PCC is out.
 - Access = entitlement claim. Not a codec dump.
 
 ## Scope

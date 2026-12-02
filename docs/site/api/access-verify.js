@@ -11,7 +11,7 @@
  *   Chamber: chamber-month $20 | chamber-year $200  (open is keys-only)
  *   PCC: metered $0.25/GB input, 1 GB free once per IP · Pro $25/mo (100 GB incl., then $0.20/GB)
  *   Rider: Solo $12 · Team $49 · Fleet $199 (per month; annual 10x) · Ops $37/$369 (unchanged)
- *   Lab Pass $495 (Chamber + Rider Solo + PSI Meter seat + Warrant add-on; NO compression)
+ *   Lab Pass $899 (Chamber + Rider Solo + PSI Meter seat + Warrant add-on; parts $1,190; NO compression)
  *   Legacy gc-day/month/year, tru8, and old-rider entries stay below for old receipts only.
  *
  * One email only: corey@slidphilabs.com
@@ -273,9 +273,9 @@ const SEATS = {
   },
   "lab-pass": {
     name: "Lab Pass · annual",
-    list_usd: 495,
+    list_usd: 899,
     unit: "calendar year",
-    amount_cents: 49500,
+    amount_cents: 89900,
     product: "seat",
     stack: "seat",
     includes: ["Chamber", "Rider Solo", "PSI Meter 1 seat", "Warrant add-on"],
@@ -305,10 +305,10 @@ const SEATS = {
   },
   "psi-meter": {
     name: "PSI Meter, monthly spend log",
-    list_usd: 25,
+    list_usd: 79,
     unit: "calendar month",
     valid_days: 30,
-    amount_cents: 2500,
+    amount_cents: 7900,
     product: "psi",
     stack: "psi",
     includes: ["Meter every model call", "250,000 logged calls/month included, then $2 per 100,000 calls"],
@@ -316,10 +316,10 @@ const SEATS = {
   },
   "psi-meter-year": {
     name: "PSI Meter · annual, per seat",
-    list_usd: 250,
+    list_usd: 790,
     unit: "calendar year",
     valid_days: 365,
-    amount_cents: 25000,
+    amount_cents: 79000,
     product: "psi",
     stack: "psi",
     includes: ["Meter every model call", "250,000 logged calls/month included, then $2 per 100,000 calls"],

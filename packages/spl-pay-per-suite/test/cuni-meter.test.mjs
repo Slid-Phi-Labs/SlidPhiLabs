@@ -5,11 +5,11 @@ import { computeQuote, FREE_BYTES, usageFeeCents } from "../src/quote.mjs";
 
 const GiB = 1024 ** 3;
 
-/** First 1 GB free once per address (lifetime) gold — then 5¢/GB, min $0.05. */
+/** First 1 GB free once per address (lifetime) gold — then 25¢/GB, min $0.25. */
 const CASES = [
   { bytes: 0, expect: 0 },
   { bytes: FREE_BYTES, expect: 0 },
-  { bytes: FREE_BYTES + 1 * GiB, expect: 5 },
+  { bytes: FREE_BYTES + 1 * GiB, expect: 25 },
   { bytes: 20 * GiB, expect: usageFeeCents(20 * GiB - FREE_BYTES) },
 ];
 

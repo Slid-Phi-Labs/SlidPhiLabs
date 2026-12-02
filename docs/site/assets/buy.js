@@ -112,9 +112,9 @@
     "warrant-addon": 800, "warrant-addon-year": 8000,
     "chamber-month": 2000, "chamber-year": 20000,
     "pcc-pro": 2500, "pcc-pro-year": 25000,
-    "psi-meter": 2500, "psi-org": 7900, "psi-meter-year": 25000,
+    "psi-meter": 7900, "psi-org": 19900, "psi-meter-year": 79000,
     "cuni-exception": 49000, "teachaid-student": 600, "teachaid-student-year": 6000,
-    "lab-pass": 49500, "pulsar-exception": 49000, "tnssrc-grant": 36900, "tnssrc-bakeoff": 1931,
+    "lab-pass": 89900, "pulsar-exception": 49000, "tnssrc-grant": 36900, "tnssrc-bakeoff": 1931,
     consulting: 35000, "acp-certification": 99000, "rider-ops-month": 3700, "rider-ops-year": 36900,
   };
   const PER = {

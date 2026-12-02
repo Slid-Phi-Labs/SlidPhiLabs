@@ -7,7 +7,7 @@
   "terms": "https://www.slidphilabs.com/COMMERCIAL-LICENSE.md",
   "machine": "https://www.slidphilabs.com/specialist",
   "api": "https://www.slidphilabs.com/api/specialist",
-  "plain": "Most public trees are dual-licensed: copyleft, or a paid grant to ship closed. PSI (Meter/Org/Embed) is commercial-only — not an AGPL offer. PERsiST is not on sale (rates unset). Compression through your tools runs every pathway we own and keeps the smallest file that still restores. Signing keys, Chamber kernel secrets, and live customer data stay operator-only.",
+  "plain": "Most public trees are dual-licensed: copyleft, or a paid grant to ship closed. PSI (Meter/Org/Embed) is commercial-only — not an AGPL offer. PERsiST is on sale ($0.25/session + $1.00 per 1M tokens saved). Compression through your tools runs every pathway we own and keeps the smallest file that still restores. Signing keys, Chamber kernel secrets, and live customer data stay operator-only.",
   "rule": "Dual-license where listed in dual.copyleft_or_commercial. PSI is commercial-only. PERsiST rates unset — no PERsiST charge. Compression through your tools uses every own pathway. Keys, kernel secrets, and AUTH_DIR stay operator-only.",
   "dual": {
     "chooser": "You pick copyleft or the commercial grant. Both are written.",
@@ -121,7 +121,7 @@
     "pcc-pro": { "usd": 25, "plain": "PCC Pro through your tools, one month of access, 100 GB included, then $0.20/GB. No source.", "pay": "https://www.slidphilabs.com/pay?sku=pcc-pro" },
     "pcc-pro-year": { "usd": 250, "plain": "PCC Pro through your tools, one year of access, 100 GB/month included, then $0.20/GB. No source.", "pay": "https://www.slidphilabs.com/pay?sku=pcc-pro-year" },
     "unified-grant": { "usd": 490, "period": "year", "plain": "Unified closed-use grant: $490/product/year; founding $190 for the first 10 grants; 3+ products $390 each. Written grant, human-fulfilled, one product + one year per grant, renewal at then-current schedule price. Build-named: TNSSRC grants cover 0.1.0 only.", "pay": "https://www.slidphilabs.com/pay?sku=unified-grant" },
-    "lab-pass": { "usd": 495, "plain": "One year of Chamber + Rider Solo + PSI Meter 1 seat + Warrant add-on for $495. PCC/compression out.", "pay": "https://www.slidphilabs.com/pay?sku=lab-pass", "includes": ["chamber", "rider-solo", "psi-meter", "warrant-addon"], "excludes": ["pcc"] },
+    "lab-pass": { "usd": 899, "plain": "One year of Chamber + Rider Solo + PSI Meter 1 seat + Warrant add-on for $899 (parts $1,190). PCC/compression out.", "pay": "https://www.slidphilabs.com/pay?sku=lab-pass", "includes": ["chamber", "rider-solo", "psi-meter", "warrant-addon"], "excludes": ["pcc"] },
     "oss-support": {
       "usd": 199,
       "plain": "$199 for help with an already-public GPLv3 library.",

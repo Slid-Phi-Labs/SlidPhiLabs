@@ -9,7 +9,7 @@ test("plans that renew carry an interval and a stable lookup key; prices unchang
     "chamber-month": ["month", 2000], "chamber-year": ["year", 20000],
     "rider-solo": ["month", 1200], "rider-solo-year": ["year", 12000],
     "pcc-pro": ["month", 2500], "pcc-pro-year": ["year", 25000],
-    "psi-meter": ["month", 2500], "psi-meter-year": ["year", 25000], "psi-org": ["month", 7900],
+    "psi-meter": ["month", 7900], "psi-meter-year": ["year", 79000], "psi-org": ["month", 19900],
     "warrant-addon": ["month", 800], "warrant-addon-year": ["year", 8000],
   };
   assert.deepEqual(SUBSCRIPTION_SKUS().sort(), Object.keys(want).sort());
@@ -47,7 +47,7 @@ test("checkout: subscription mode with saved price, payment mode without", async
   process.env.STRIPE_SECRET_KEY = "sk_test_dummy";
   try {
     await createStripeCheckoutSession({ priceId: "price_ABC", sku: "chamber-month", origin: "https://x", name: "n" });
-    await createStripeCheckoutSession({ amountCents: 49500, sku: "lab-pass", origin: "https://x", name: "Lab Pass" });
+    await createStripeCheckoutSession({ amountCents: 89900, sku: "lab-pass", origin: "https://x", name: "Lab Pass" });
   } finally {
     globalThis.fetch = realFetch;
     delete process.env.STRIPE_SECRET_KEY;
@@ -58,7 +58,7 @@ test("checkout: subscription mode with saved price, payment mode without", async
   assert.equal(sent[0].get("submit_type"), null);
   assert.equal(sent[0].get("line_items[0][price_data][unit_amount]"), null);
   assert.equal(sent[1].get("mode"), "payment");
-  assert.equal(sent[1].get("line_items[0][price_data][unit_amount]"), "49500");
+  assert.equal(sent[1].get("line_items[0][price_data][unit_amount]"), "89900");
 });
 
 test("saved price book: test ids resolve for every recurring sku; live empty except AgentHQ hq-month", async () => {
