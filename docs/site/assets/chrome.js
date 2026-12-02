@@ -9,6 +9,7 @@
   ];
   const MORE = [
     ["/hq", "AgentHQ"],
+    ["https://spl-arn.fly.dev/", "ArN OS"],
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
     ["/persist", "PERsiST"],
@@ -70,6 +71,7 @@
       <div>
         <h4>Agents</h4>
         <a href="/hq">AgentHQ</a>
+        <a href="https://spl-arn.fly.dev/">ArN OS</a>
         <a href="/rider">Agent-Rider</a>
         <a href="/warrant">Warrant</a>
         <a href="/persist">PERsiST</a>
