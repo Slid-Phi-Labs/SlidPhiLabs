@@ -713,3 +713,57 @@ body.spl-chrome .wl-mission .spl-btn-line:hover { background: #ffffff; color: va
   .spl-carousel-prev { left: 4px; }
   .spl-carousel-next { right: 4px; }
 }
+
+
+/* Betterment: token meter + hero pill — visible at a glance */
+.spl-token-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 0.75rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--l-rule);
+  background: #141413;
+  color: #f5c85a;
+  font-family: var(--l-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+body.spl-chrome .spl-nav a.spl-token-meter {
+  background: #141413 !important;
+  color: #f5c85a !important;
+  border: 1px solid #141413 !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  max-width: 260px;
+}
+body.spl-chrome .spl-nav a.spl-token-meter:hover {
+  background: #0f766e !important;
+  color: #fff !important;
+  border-color: #0f766e !important;
+}
+body.spl-chrome a.spl-btn-gold,
+.spl-btn-gold {
+  background: #f5c85a;
+  color: #141413;
+  border: 1px solid #f5c85a;
+  font-weight: 700;
+}
+body.spl-chrome a.spl-btn-gold:hover,
+.spl-btn-gold:hover {
+  background: #141413;
+  color: #f5c85a;
+  border-color: #141413;
+}
+body.spl-chrome .spl-nav a.spl-buy-cta {
+  background: #0f766e !important;
+  color: #fff !important;
+}
+body.spl-chrome .spl-nav a.spl-buy-cta:hover {
+  background: #141413 !important;
+}
