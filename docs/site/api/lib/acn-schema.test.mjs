@@ -54,6 +54,30 @@ test("error envelope accepts both dialects, rejects ok:true", () => {
   assert.ok(validate(schema, { ok: false }).length > 0);
 });
 
+test("frozen schemas: deployment-evidence + memory-record valid/invalid", () => {
+  const evSchema = load(path.join(proto, "schemas", "deployment-evidence.json"));
+  const evGood = load(path.join(proto, "schemas", "fixtures", "deployment-evidence.valid.json"));
+  assert.deepEqual(validate(evSchema, evGood), []);
+  assert.ok(validate(evSchema, { ...evGood, platform: "nitro" }).length > 0);
+  assert.ok(validate(evSchema, { ...evGood, measurement: "x" }).length > 0);
+  assert.ok(validate(evSchema, { ...evGood, build_hash: "zz" }).length > 0);
+  const memSchema = load(path.join(proto, "schemas", "memory-record.json"));
+  assert.deepEqual(validate(memSchema, { d: "2026-01-01", c: "obs", o: "x" }), []);
+  assert.deepEqual(validate(memSchema, { d: "2026-01-01", c: "obs", o: "x", v: 2, id: "m1", f: 0.5 }), []);
+  assert.ok(validate(memSchema, { d: "2026-01-01", c: "obs" }).length > 0);
+  assert.ok(validate(memSchema, { d: "2026-01-01", c: "obs", o: "x", f: 2 }).length > 0);
+  const cardSchema = load(path.join(proto, "schemas", "agent-card.json"));
+  const cardGood = load(path.join(proto, "schemas", "fixtures", "agent-card.valid.json"));
+  assert.deepEqual(validate(cardSchema, cardGood), []);
+  assert.ok(validate(cardSchema, { ...cardGood, admin: true }).length > 0);
+});
+
+test("manifest covers every schema file on disk", () => {
+  const manifest = load(path.join(proto, "index.json"));
+  const onDisk = fs.readdirSync(path.join(proto, "schemas")).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort();
+  assert.deepEqual(Object.keys(manifest.schemas).sort(), onDisk);
+});
+
 test("negatives fail: anchorless receipt, bad warrant, wild quote", () => {
   const receipt = load(path.join(proto, "schemas", "run-receipt.json"));
   assert.ok(validate(receipt, { stage: "run", ok: true, tool: "x", toolVersion: "1" }).length > 0);

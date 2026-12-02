@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/deployment-evidence.json",
+  "title": "Deployment evidence (psi evidence.py EVIDENCE_FIELDS / Agent-Rider verifyDeploymentEvidence)",
+  "type": "object",
+  "required": ["agent_id", "bound_receipt", "build_hash", "env", "evidence_id", "file_count", "issued_at", "measurement", "platform", "v", "sig"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "bound_receipt": { "type": "string", "minLength": 1 },
+    "build_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "env": { "type": "object", "description": "fail-closed: secret-named keys rejected by verifiers" },
+    "evidence_id": { "type": "string", "minLength": 1 },
+    "file_count": { "type": "integer", "minimum": 1 },
+    "issued_at": { "type": "string" },
+    "measurement": { "type": "null" },
+    "platform": { "const": "none" },
+    "sig": { "type": "string", "description": "base64url Ed25519 over canonical EVIDENCE_FIELDS" }
+  },
+  "additionalProperties": false
+}
