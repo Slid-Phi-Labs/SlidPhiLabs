@@ -56,9 +56,50 @@
           <span>Slid Phi Labs</span>
         </a>
         <button class="spl-nav-toggle" type="button" aria-expanded="false" aria-controls="spl-nav" aria-label="Menu"></button>
-        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-buy-cta" href="/pay">Buy →</a></nav>
+        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens — 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Tokens</span></a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens →</a></nav>
       </div>
     </header>`;
+  }
+
+  function formatTokens(n) {
+    const t = Math.max(0, Math.round(Number(n) || 0));
+    const dollars = (t / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+    return t.toLocaleString("en-US") + " tokens (" + dollars + ")";
+  }
+
+  async function paintTokenMeter() {
+    const el = document.querySelector("[data-spl-token-count]");
+    if (!el) return;
+    let bal = null;
+    try {
+      const cached = localStorage.getItem("spl_meter_tokens");
+      if (cached != null && cached !== "" && Number.isFinite(Number(cached))) bal = Number(cached);
+    } catch { /* ignore */ }
+    // Prefer live ArN balance when the desk session is present (CORS * on spl-arn).
+    try {
+      const arnTok = localStorage.getItem("arn_token");
+      if (arnTok) {
+        const r = await fetch("https://spl-arn.fly.dev/api/tokens/balance", {
+          headers: { Authorization: "Bearer " + arnTok },
+          cache: "no-store",
+        });
+        if (r.ok) {
+          const j = await r.json();
+          if (j && (j.meter_unlimited || j.unlimited)) {
+            el.textContent = "∞ tokens";
+            el.closest(".spl-token-meter")?.setAttribute("data-unlimited", "1");
+            return;
+          }
+          if (typeof j.balance === "number") bal = j.balance;
+        }
+      }
+    } catch { /* ArN unreachable — keep cache / placeholder */ }
+    if (bal == null) {
+      el.textContent = "Tokens";
+      return;
+    }
+    try { localStorage.setItem("spl_meter_tokens", String(bal)); } catch { /* ignore */ }
+    el.textContent = formatTokens(bal);
   }
 
   function footer() {
@@ -165,6 +206,10 @@
         document.querySelector(".spl-header")?.classList.toggle("open", !open);
       });
     }
+    paintTokenMeter();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") paintTokenMeter();
+    });
   }
 
   function loadGa4() {

@@ -142,6 +142,19 @@ body.spl-chrome .spl-nav a:hover,
 body.spl-chrome .spl-nav a[aria-current="page"],
 .spl-drop > summary:hover,
 .spl-drop[open] > summary { color: var(--l-ink); border-bottom-color: var(--l-ink); background: none; }
+body.spl-chrome .spl-nav a.spl-token-meter {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; margin-left: 6px; max-width: 240px;
+  border: 1px solid var(--l-rule); border-radius: 999px; border-bottom: 1px solid var(--l-rule);
+  background: var(--l-paper-2); color: var(--l-ink); font-size: 12px; font-weight: 600;
+  text-decoration: none; white-space: nowrap;
+}
+body.spl-chrome .spl-nav a.spl-token-meter:hover {
+  border-color: var(--l-signal); background: #fff; color: var(--l-ink);
+}
+body.spl-chrome .spl-nav a.spl-token-meter .spl-token-count {
+  overflow: hidden; text-overflow: ellipsis;
+}
 body.spl-chrome .spl-nav a.spl-buy-cta {
   background: var(--l-ink); color: #fff; padding: 10px 16px; margin-left: 8px; border: 0; font-weight: 600;
 }
