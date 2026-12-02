@@ -92,7 +92,7 @@ https://www.slidphilabs.com/projects.json
 - Chamber = cloak license. $20/mo · $200/yr. Open is keys-only.
 - PCC = compression through your tools. meter $0.25/GB after 1 GB once per IP address · Pro $25/mo · $250/yr.
 - PCC meter = first 1 GB free once per IP address (lifetime), then $0.25/GB. Pro is $25/mo with 100 GB, then $0.20/GB. Not a fifth product.
-- Lab Pass = Chamber year + Rider Solo year + PSI Meter 1 seat + Warrant add-on year, $495/yr. Parts sum $650. PCC is out.
+- Lab Pass = Chamber year + Rider Solo year + PSI Meter 1 seat + Warrant add-on year, 89,900 tokens ($899)/yr. Parts sum $1,190. PCC is out.
 - Access = entitlement claim. Not a codec dump.
 
 ## Scope

@@ -121,7 +121,7 @@
     "pcc-pro": { "usd": 25, "plain": "PCC Pro through your tools, one month of access, 100 GB included, then $0.20/GB. No source.", "pay": "https://www.slidphilabs.com/pay?sku=pcc-pro" },
     "pcc-pro-year": { "usd": 250, "plain": "PCC Pro through your tools, one year of access, 100 GB/month included, then $0.20/GB. No source.", "pay": "https://www.slidphilabs.com/pay?sku=pcc-pro-year" },
     "unified-grant": { "usd": 490, "period": "year", "plain": "Unified closed-use grant: $490/product/year; founding $190 for the first 10 grants; 3+ products $390 each. Written grant, human-fulfilled, one product + one year per grant, renewal at then-current schedule price. Build-named: TNSSRC grants cover 0.1.0 only.", "pay": "https://www.slidphilabs.com/pay?sku=unified-grant" },
-    "lab-pass": { "usd": 495, "plain": "One year of Chamber + Rider Solo + PSI Meter 1 seat + Warrant add-on for $495. PCC/compression out.", "pay": "https://www.slidphilabs.com/pay?sku=lab-pass", "includes": ["chamber", "rider-solo", "psi-meter", "warrant-addon"], "excludes": ["pcc"] },
+    "lab-pass": { "usd": 899, "tokens": 89900, "plain": "One year of Chamber + Rider Solo + PSI Meter 1 seat + Warrant add-on for 89,900 tokens ($899). Parts sum $1,190. PCC/compression out.", "pay": "https://www.slidphilabs.com/pay?sku=lab-pass", "includes": ["chamber", "rider-solo", "psi-meter", "warrant-addon"], "excludes": ["pcc"] },
     "oss-support": {
       "usd": 199,
       "plain": "$199 for help with an already-public GPLv3 library.",
