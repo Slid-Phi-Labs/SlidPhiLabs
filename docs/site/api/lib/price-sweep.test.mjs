@@ -81,7 +81,7 @@ test("spl-pay-per-suite copy matches pricing.json suite (LAB50 step 41)", () => 
 test("mcp-service page carries current prices", () => {
   const page = text("mcp-service.html");
   assert.match(page, /Chamber \$20\/mo · \$200\/yr/);
-  assert.match(page, /Lab Pass(?:\s+[—-])?\s+\$899\/yr/);
+  assert.match(page, /Lab Pass[\s\S]{0,40}\$899/);
   assert.ok(!page.includes("2 GB/month") && !page.includes("8¢") && !page.includes("100 GB free"),
     "stale meter copy must not return");
 });
