@@ -33,7 +33,7 @@ test("every page has a real og:description", () => {
 const PRODUCTS = {
   "chamber.html": ["20", "200"],
   "rider.html": ["12", "49", "199"],
-  "lab-pass.html": ["495"],
+  "lab-pass.html": ["899"],
   "pps.html": ["0.05", "25"],
   "warrant.html": ["8", "80"],
   "cuni.html": ["0.05"],
