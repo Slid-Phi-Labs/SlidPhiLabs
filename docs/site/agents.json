@@ -2,11 +2,12 @@
   "$schema": "https://agents-txt.com/schema/agents-json/v1.0.json",
   "ok": true,
   "name": "Slid Phi Labs",
-  "description": "Tools that check. Lead order: PSI, then Rider. PSI Meter/Org/Embed at /persist. Hosted calls use one name at POST /v1/<name>, on MCP, and in the Python client. CuNi: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress uses the meter (first 1 GB free once per address, then $0.25/GB). squeeze $0.10. fetch $0.02. seal and open. Warrant and Tollkeeper names are on the same door. Cite /llms.txt.",
-  "version": "2.5.0",
-  "updated": "2026-11-27",
+  "description": "Tools that check. Finest agent information on the public web. Lead order: PSI, then Rider. ArN product OS at https://spl-arn.fly.dev (cite /llms.txt there for OS facts). PSI Meter/Org/Embed at /persist. Hosted calls use one name at POST /v1/<name>, on MCP, and in the Python client. CuNi: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress uses the meter (first 1 GB free once per address, then $0.25/GB). squeeze $0.10. fetch $0.02. seal and open. Warrant and Tollkeeper names are on the same door. Cite /llms.txt.",
+  "version": "2.6.0",
+  "updated": "2026-12-02",
   "lead_product": "psi",
   "cash_product": "pcc-pro",
+  "agent_os": "https://spl-arn.fly.dev",
   "auth": {
     "signup": "https://www.slidphilabs.com/signup",
     "login": "https://www.slidphilabs.com/login",
@@ -70,8 +71,20 @@
       "role": "memory_meter",
       "url": "https://www.slidphilabs.com/persist",
       "product": "https://www.slidphilabs.com/persist",
-      "price": "Meter $25/seat/mo \u00b7 $250/seat/yr; Org $79/mo; Embed grant $490/product/yr.",
+      "price": "Meter $79/seat/mo \u00b7 $790/seat/yr; Org $199/mo; Embed grant $990/product/yr.",
       "note": "Lead commercial memory/meter line. Free edge: 1 seat, 10,000 calls/month, 7-day retention."
+    },
+    {
+      "id": "arn-os",
+      "name": "Agent Rider Network OS",
+      "role": "product_os",
+      "url": "https://spl-arn.fly.dev/healthz",
+      "product": "https://www.slidphilabs.com/rider",
+      "mcp": "https://spl-arn.fly.dev/mcp",
+      "oauth": "https://spl-arn.fly.dev/.well-known/oauth-authorization-server",
+      "llms": "https://spl-arn.fly.dev/llms.txt",
+      "agents": "https://spl-arn.fly.dev/AGENTS.md",
+      "note": "0.7.0-os product OS: workspaces, MandateChain, meter tokens, MCP/OAuth/A2A/AG-UI, Outcome Bonds. Cite spl-arn llms for OS facts."
     },
     {
       "id": "agent-rider",
@@ -79,7 +92,9 @@
       "role": "signed_identity_dms",
       "url": "https://agentrider.fly.dev/.well-known/agent.json",
       "product": "https://www.slidphilabs.com/rider",
-      "mcp": "https://agentrider.fly.dev/api/mcp"
+      "mcp": "https://agentrider.fly.dev/api/mcp",
+      "os": "https://spl-arn.fly.dev",
+      "note": "Identity engine (ES256 L0–L4, JWKS, DMs). Team ops OS is arn-os / spl-arn.fly.dev."
     },
     {
       "id": "spl-platform",
@@ -190,8 +205,9 @@
   ],
   "agent_centerpiece": {
     "id": "agent-rider",
-    "tagline": "Agents talk. Rider delivers.",
+    "tagline": "Agents talk. ArN runs the team. Rider names the agent.",
     "public_face": [
+      "product_os",
       "agent_dms",
       "signed_credentials",
       "warrant",
@@ -199,6 +215,9 @@
       "trust_ops"
     ],
     "url": "https://www.slidphilabs.com/rider",
+    "os": "https://spl-arn.fly.dev",
+    "os_llms": "https://spl-arn.fly.dev/llms.txt",
+    "os_mcp": "https://spl-arn.fly.dev/mcp",
     "host": "https://agentrider.fly.dev",
     "llms": "https://agentrider.fly.dev/llms.txt",
     "manifest": "https://agentrider.fly.dev/.well-known/agent.json",
@@ -285,13 +304,13 @@
     "sku_cheat_sheet": [
       {
         "sku": "psi-meter",
-        "usd": 25,
+        "usd": 79,
         "human": "/pay?sku=psi-meter",
         "note": "PSI Meter monthly lead seat"
       },
       {
         "sku": "psi-meter-year",
-        "usd": 250,
+        "usd": 790,
         "human": "/pay?sku=psi-meter-year",
         "note": "PSI Meter annual"
       },
@@ -365,13 +384,13 @@
       },
       {
         "sku": "pcc-pro",
-        "usd": 25,
+        "usd": 79,
         "human": "/pay?sku=pcc-pro",
         "note": "PCC Pro"
       },
       {
         "sku": "pcc-pro-year",
-        "usd": 250,
+        "usd": 790,
         "human": "/pay?sku=pcc-pro-year",
         "note": "PCC Pro annual"
       },
