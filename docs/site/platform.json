@@ -101,7 +101,7 @@
       ],
       "lead": "PSI",
       "agent_os": "https://spl-arn.fly.dev",
-      "note": "Lead order: PSI, then Rider. ArN is the product OS (0.9.7-os live; 0.9.8-os engines landing: Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Lab meter tokens 1=$0.01; packs arn-tokens-1k/10k/100k."
+      "note": "Lead order: PSI, then Rider. ArN is the product OS (0.9.8-os live: Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Lab meter tokens 1=$0.01; packs arn-tokens-1k/10k/100k."
     },
     "toy_store": {
       "name": "Toy Store",
