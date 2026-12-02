@@ -22,7 +22,7 @@ export const CATALOGS = [
       { id: "rider-ops-month", name: "Rider Ops month", price: "$37/mo", note: "Fleet watch when a signed agent goes quiet. Needs a Rider seat.", url: SITE + "/pay?sku=rider-ops-month", related: ["rider"] },
       { id: "rider-ops-year", name: "Rider Ops year", price: "$369/yr", note: "Fleet watch when a signed agent goes quiet. Needs a Rider seat.", url: SITE + "/pay?sku=rider-ops-year", related: ["rider"] },
       { id: "suite", name: "Suite metered jobs", price: "First 1 GB free once per address (lifetime), then $0.05/GB", note: "First 1 GB free once per address (lifetime). Then $0.05/GB (bulk $0.04/GB), min $0.05. Pro plan: 100 GB included, then $0.20/GB. Compare: /compare. Quote: POST /api/ppp-quote.", url: SITE + "/pps", related: ["pcc", "rail"] },
-      { id: "lab-pass", name: "Lab Pass", price: "$495/yr", note: "One year of Chamber + Rider Solo + PSI Meter seat + Warrant add-on for $495. No compression.", url: SITE + "/lab-pass", related: ["chamber", "pcc"] },
+      { id: "lab-pass", name: "Lab Pass", price: "$899/yr", note: "One year of Chamber + Rider Solo + PSI Meter seat + Warrant add-on for $899 (parts $1,190). No compression.", url: SITE + "/lab-pass", related: ["chamber", "pcc"] },
       { id: "consulting", name: "Consulting", price: "$350", note: "Two hours of lab time, $175/hour, 2-hour minimum.", url: SITE + "/pay?sku=consulting", related: ["sku"] },
       { id: "oss-support", name: "OSS support", price: "$199", note: "Help with an already-public GPLv3 library.", url: SITE + "/pay?sku=oss-support", related: ["npm"] },
     ],
