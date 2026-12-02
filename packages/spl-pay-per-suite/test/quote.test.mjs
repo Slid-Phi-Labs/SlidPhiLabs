@@ -26,12 +26,12 @@ test("1 GB lifetime free edge is free", () => {
   assert.equal(q.free, true);
 });
 
-test("just over unpaid cap bills at 5¢/GB with $0.05 min", () => {
+test("just over unpaid cap bills at 25¢/GB with $0.25 min", () => {
   const q = computeQuote({ bytes: FREE_BYTES + 1 * GiB, product: "auto" });
   assert.equal(q.free, false);
-  assert.equal(q.breakdown.usage_cents, 5, "1 GB over × 5¢ = 5");
-  assert.equal(q.amount_cents, 5, "$0.05 min");
-  assert.equal(q.breakdown.rates.usd_per_gb, 0.05);
+  assert.equal(q.breakdown.usage_cents, 25, "1 GB over × 25¢ = 25");
+  assert.equal(q.amount_cents, 25, "$0.25 min");
+  assert.equal(q.breakdown.rates.usd_per_gb, 0.25);
 });
 
 test("FREE_BYTES is the 1 GB lifetime free edge", () => {
@@ -41,7 +41,7 @@ test("FREE_BYTES is the 1 GB lifetime free edge", () => {
   assert.equal(computeQuote({ bytes: FREE_BYTES }).amount_cents, 0);
 });
 
-test("20 GB bills unpaid overage at 5¢/GB", () => {
+test("20 GB bills unpaid overage at 25¢/GB", () => {
   const q = computeQuote({ bytes: 20 * GiB, product: "auto" });
   const billable = 20 * GiB - FREE_BYTES;
   const expect = usageFeeCents(billable);
@@ -50,13 +50,13 @@ test("20 GB bills unpaid overage at 5¢/GB", () => {
   assert.equal(q.amount_cents, expect);
 });
 
-test("usageFeeCents prices unpaid at 5¢ then 4¢ bulk", () => {
+test("usageFeeCents prices unpaid at 25¢ then 20¢ bulk", () => {
   assert.equal(usageFeeCents(0), 0);
-  assert.equal(usageFeeCents(1 * GiB), 5);
-  assert.equal(CENTS_PER_GB, 5);
-  assert.equal(BULK_CENTS_PER_GB, 4);
+  assert.equal(usageFeeCents(1 * GiB), 25);
+  assert.equal(CENTS_PER_GB, 25);
+  assert.equal(BULK_CENTS_PER_GB, 20);
   assert.equal(PRO_CENTS_PER_GB, 20);
-  assert.equal(usageFeeCents(150 * GiB), 100 * 5 + 50 * 4);
+  assert.equal(usageFeeCents(150 * GiB), 100 * 25 + 50 * 20);
 });
 
 test("op does not change the price (single input rate)", () => {
@@ -92,8 +92,8 @@ test("lab-pass and retired gc-year fall back to the unpaid free cap", () => {
   assert.equal(q.breakdown.usage_cents, usageFeeCents(10 * GiB - FREE_BYTES));
 });
 
-test("min paid is $0.05 with $25 default cap and 80% alert", () => {
-  assert.equal(MIN_PAID_CENTS, 5);
+test("min paid is $0.25 with $25 default cap and 80% alert", () => {
+  assert.equal(MIN_PAID_CENTS, 25);
   assert.equal(DEFAULT_CAP_CENTS, 2500);
   assert.equal(ALERT_FRACTION, 0.8);
   const cap = capStatus({ spent_cents: 2000 });
@@ -105,15 +105,15 @@ test("min paid is $0.05 with $25 default cap and 80% alert", () => {
 test("SUITE_PRICING is the 1 GB free once per address (lifetime) model", () => {
   assert.equal(SUITE_PRICING.model, "free_1gb_lifetime");
   assert.equal(SUITE_PRICING.free_cap_gb, 1);
-  assert.equal(SUITE_PRICING.usd_per_gb_after_free, 0.05);
-  assert.equal(SUITE_PRICING.usd_per_gb_bulk, 0.04);
+  assert.equal(SUITE_PRICING.usd_per_gb_after_free, 0.25);
+  assert.equal(SUITE_PRICING.usd_per_gb_bulk, 0.20);
   assert.equal(SUITE_PRICING.window, "lifetime-per-address");
 });
 
 test("used_bytes consumes the unpaid allowance", () => {
   const q = computeQuote({ bytes: 1 * GiB, used_bytes: FREE_BYTES });
   assert.equal(q.free, false);
-  assert.equal(q.amount_cents, 5, "1 GB over is 5¢");
+  assert.equal(q.amount_cents, 25, "1 GB over is 25¢");
 });
 
 test("classify zeros", () => {

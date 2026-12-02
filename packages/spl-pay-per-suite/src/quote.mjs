@@ -1,7 +1,7 @@
 /**
  * SPL Pay Per Suite — local quote (matches site API suite-pricing.js).
- * Unpaid free edge: 1 GB free once per address (lifetime), then $0.05/GB (bulk $0.04/GB after 100
- * paid GB), min $0.05. Time window enforced on the host; this quote is
+ * Unpaid free edge: 1 GB free once per address (lifetime), then $0.25/GB (bulk $0.20/GB after 100
+ * paid GB), min $0.25. Time window enforced on the host; this quote is
  * bytes-only. Pro plan SKUs (pcc-pro, pcc-pro-year): 100 GB included each
  * month, then $0.20/GB. Customer-set monthly spend cap (default $25), 80% alert.
  *
@@ -15,10 +15,10 @@ export const FREE_WINDOW = "lifetime-per-address";
 export const FREE_BYTES = Math.round(FREE_GB * 1024 * 1024 * 1024);
 export const MAX_BYTES = 1024 * 1024 * 1024 * 1024;
 export const MAX_CENTS = 1_000_000;
-export const MIN_PAID_CENTS = 5;
+export const MIN_PAID_CENTS = 25;
 export const MIN_CENTS = 0;
-export const CENTS_PER_GB = 5;
-export const BULK_CENTS_PER_GB = 4;
+export const CENTS_PER_GB = 25;
+export const BULK_CENTS_PER_GB = 20;
 export const BULK_AFTER_PAID_GB = 100;
 export const PRO_CENTS_PER_GB = 20;
 export const PRO_INCLUDED_GB = 100;
@@ -31,16 +31,16 @@ export const SUITE_PRICING = {
   free_cap_gb: FREE_GB,
   free_window: FREE_WINDOW,
   free_cap_bytes: FREE_BYTES,
-  usd_per_gb_after_free: 0.05,
-  usd_per_gb_bulk: 0.04,
+  usd_per_gb_after_free: 0.25,
+  usd_per_gb_bulk: 0.20,
   pro_usd_per_gb: PRO_CENTS_PER_GB / 100,
   pro_included_gb: PRO_INCLUDED_GB,
-  min_paid_usd: 0.05,
+  min_paid_usd: 0.25,
   min_paid_cents: MIN_PAID_CENTS,
   window: FREE_WINDOW,
   try_gate: "retired",
   human_one_liner:
-    "First 1 GB free once per address (lifetime) · then $0.05/GB · bulk $0.04/GB · min $0.05 · Pro: 100 GB included, then $0.20/GB",
+    "First 1 GB free once per address (lifetime) · then $0.25/GB · bulk $0.20/GB · min $0.25 · Pro: 100 GB included, then $0.20/GB",
 };
 
 /** Included GB by plan SKU. Pro seats reset monthly; the free cap is lifetime-per-IP. */
