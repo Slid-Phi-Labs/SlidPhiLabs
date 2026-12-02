@@ -8,11 +8,12 @@
     ["/agents", "Agents"],
   ];
   const MORE = [
-    ["/hq", "AgentHQ"],
     ["https://spl-arn.fly.dev/", "ArN OS"],
+    ["/hq", "AgentHQ"],
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
-    ["/persist", "PERsiST"],
+    ["/tollkeeper", "Tollkeeper"],
+    ["/persist", "PSI"],
     ["/chamber", "Chamber"],
     ["/cuni", "CuNi"],
     ["/pcc", "PCC"],
@@ -20,7 +21,6 @@
     ["/awlpay", "AwLPay"],
     ["/teachaid", "TEACHAiD"],
     ["/quikgater", "Quikgater"],
-    ["/tollkeeper", "Tollkeeper"],
     ["/lab-pass", "Lab Pass"],
     ["/silesia", "Silesia"],
     ["/mcp-service", "MCP"],
@@ -70,11 +70,12 @@
       </div>
       <div>
         <h4>Agents</h4>
-        <a href="/hq">AgentHQ</a>
         <a href="https://spl-arn.fly.dev/">ArN OS</a>
+        <a href="/hq">AgentHQ</a>
         <a href="/rider">Agent-Rider</a>
         <a href="/warrant">Warrant</a>
-        <a href="/persist">PERsiST</a>
+        <a href="/tollkeeper">Tollkeeper</a>
+        <a href="/persist">PSI</a>
         <a href="/chamber">Chamber</a>
         <a href="/awlpay">AwLPay</a>
       </div>
