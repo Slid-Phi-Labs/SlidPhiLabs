@@ -413,9 +413,10 @@
       },
       {
         "sku": "lab-pass",
-        "usd": 495,
+        "usd": 899,
+        "tokens": 89900,
         "human": "/pay?sku=lab-pass",
-        "note": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; PCC out"
+        "note": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,190; PCC out"
       }
     ],
     "x402_resource": "same sku via POST /api/x402-products",
