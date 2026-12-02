@@ -45,7 +45,7 @@ const cases = [
   ["pay.html", /Fleet \$199/, "pay rider fleet"],
   ["api/agent.js", /\$0\.25\/GB of input/, "agent PCC meter"],
   ["api/agent.js", /\$120\/year/, "agent rider solo annual"],
-  ["api/agent.js", /bundle \$495/, "agent lab pass"],
+  ["api/agent.js", /bundle \$899/, "agent lab pass"],
   ["api/agent.js", /\$0\.05 per check/, "agent cuni check"],
   ["api/agent.js", /\$0\.02 per fetch/, "agent quikgater"],
 ];
@@ -71,17 +71,17 @@ test("spl-pay-per-suite copy matches pricing.json suite (LAB50 step 41)", () => 
   const readme = readFileSync(join(pkgRoot, "README.md"), "utf8");
   const quote = readFileSync(join(pkgRoot, "src", "quote.mjs"), "utf8");
   assert.match(readme, /\*\*1 GB free once per address \(lifetime\)\*\*/, "README unpaid free edge");
-  assert.match(readme, /\$0\.05\/GB/, "README meter");
+  assert.match(readme, /\$0\.25\/GB/, "README meter");
   assert.match(quote, /export const FREE_GB = 1;/, "quote FREE_GB");
   assert.match(quote, /export const FREE_WINDOW = "lifetime-per-address";/, "quote FREE_WINDOW");
-  assert.ok(!readme.includes("2 GB/month") && !readme.includes("8¢") && !readme.includes("100 GB free") && !readme.includes("6.9 GB"),
-    "stale 2 GB / 8c / 100 GB free / 6.9 GB copy must not return");
+  assert.ok(!readme.includes("2 GB/month") && !readme.includes("8¢") && !readme.includes("100 GB free") && !readme.includes("6.9 GB") && !readme.includes("$0.05/GB"),
+    "stale 2 GB / 8c / 100 GB free / 6.9 GB / 5c copy must not return");
 });
 
 test("mcp-service page carries current prices", () => {
   const page = text("mcp-service.html");
   assert.match(page, /Chamber \$20\/mo · \$200\/yr/);
-  assert.match(page, /Lab Pass \$495\/yr/);
+  assert.match(page, /Lab Pass \$899\/yr/);
   assert.ok(!page.includes("2 GB/month") && !page.includes("8¢") && !page.includes("100 GB free"),
     "stale meter copy must not return");
 });
