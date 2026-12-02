@@ -38,6 +38,9 @@
 | pulsar-exception | 490 | unified grant closed embed · /pay?sku=pulsar-exception |
 | cuni-exception | 490 | /pay?sku=cuni-exception |
 | lab-pass | 899 | Chamber year + Rider Solo year + PSI Meter + Warrant |
+| arn-tokens-1k | 10 | lab meter · 1 token = $0.01 · /pay?sku=arn-tokens-1k |
+| arn-tokens-10k | 79 | /pay?sku=arn-tokens-10k |
+| arn-tokens-100k | 690 | /pay?sku=arn-tokens-100k |
 x402 resource = same sku via POST /api/x402-products.
 
 # --- PSI (lead) ---

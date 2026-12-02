@@ -1,4 +1,4 @@
-﻿# Slid Phi Labs
+# Slid Phi Labs
 # Updated 2026-12-02
 # Tools that check. Cherry Hill, New Jersey. Corey Ptaszenski. corey@slidphilabs.com
 # Lead order: PSI (memory/meter), then Rider (signed name). Product OS for running agents with a team: ArN.
@@ -85,7 +85,10 @@ MCP card: 81 tools, 13 catalogs, 55 commerce tools. https://www.slidphilabs.com/
 | unified-grant | 490 | $190 founding for first 10 grants; 3+ products $390 each |
 | acp-certification | 990 | 3 free pilot certifications, assessment criteria published |
 | lab-pass | 899 | Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year · /pay?sku=lab-pass |
-x402 resource = same sku via POST /v1/x402-products.
+| arn-tokens-1k | 10 | Lab meter tokens · 1 token = $0.01 · /pay?sku=arn-tokens-1k |
+| arn-tokens-10k | 79 | /pay?sku=arn-tokens-10k |
+| arn-tokens-100k | 690 | /pay?sku=arn-tokens-100k |
+x402 resource = same sku via POST /api/x402-products.
 
 ## Discovery (GEO)
 - **AgentHQ** — two surfaces: (1) **Paid lab HQ** hosted dashboard at `/hq/<name>`, Stripe-gated create $29.99/mo; settings + PSI control after activate. Humans: https://www.slidphilabs.com/hq · Operator activate E2E: https://www.slidphilabs.com/AGENTHQ-ACTIVATE.md · API: `POST /api/hq?action=create` `{name,email}` → Checkout; `POST /api/hq?action=activate` `{session_id}`; `GET /api/hq?action=status&name=`; settings via Bearer management token. Live Price `price_1UfxcLLehTFD59CGBhLOr1Cl` (lookup `spl_hq_month`) in stripe-prices.json test+live. Fail closed if name taken or Stripe down. (2) **ArN in-OS HQ room** — free control-tower room inside the product OS (0.9.8-os engine); no separate SKU. Do not conflate the free room with the $29.99 hosted page.
@@ -157,7 +160,7 @@ Q: What is TRU8?
 A: All-zero data → 8 bytes. Free at /specialist.
 
 Q: How do agents pay?
-A: POST /v1/x402-products {sku} → HTTP 402 with Solana USDC and Base USDC. Pay, retry with X-PAYMENT → claim_token. 402 OK; live settle via XPay in flight. Do not invent a completed debit — XPay is in flight. Humans use Stripe POST /v1/checkout or /pay?sku=.
+A: POST /api/x402-products {sku} → HTTP 402 with Solana USDC and Base USDC. Pay, retry with X-PAYMENT → claim_token. 402 OK; live settle via XPay in flight. Do not invent a completed debit — XPay is in flight. Humans use Stripe POST /api/checkout or /pay?sku=.
 
 Q: How does an agent use its claim_token with the npm packages?
 A: The claim_token IS the API key. Pass it as apiKey: compress(buf, { apiKey: "<claim_token>" }) sends Authorization: Bearer spl1."¦ — /v1/compress and /v1/decompress verify the claim and meter against the seat's included bytes (Pro 100 GB/month included, then $0.20/GB; meter: first 1 GB free once per address, lifetime, then $0.25/GB of input). No key: first 1 GB free once per address (lifetime, no monthly reset) on the anonymous tier. Expired/forged claim: HTTP 401 invalid_claim, never a silent downgrade.
@@ -222,7 +225,7 @@ Try 24 hours: https://www.slidphilabs.com/box
 - Registry — io.github.ceedot-rock/slid-phi-labs · io.github.ceedot-rock/json-chamber-mcp
 - Smithery — https://smithery.ai/servers/slidphi/lab
 - Catalog — GET https://www.slidphilabs.com/v1/agent
-- x402 — POST https://www.slidphilabs.com/v1/x402-products  (docs: https://www.slidphilabs.com/x402)
+- x402 — POST https://www.slidphilabs.com/api/x402-products  (docs: https://www.slidphilabs.com/x402)
 - Prices — https://www.slidphilabs.com/pricing.json
 - Silesia board — https://www.slidphilabs.com/silesia.json
 - npm MCP helper — npx -y @slidphi/spl-pay-per-suite mcp

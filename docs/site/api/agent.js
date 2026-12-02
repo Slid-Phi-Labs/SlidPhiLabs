@@ -78,18 +78,22 @@ export default async function handler(req, res) {
   const body = {
     ok: true,
     name: "Slid Phi Labs — Platform Discovery",
-    version: "1.27.0",
+    version: "1.28.0",
     lead_product: "psi",
     cash_product: "pcc-pro",
     lead_order: ["psi", "rider"],
+    agent_os: "https://spl-arn.fly.dev",
+    agent_os_llms: "https://spl-arn.fly.dev/llms.txt",
+    agent_os_note:
+      "0.9.7-os live; 0.9.8-os engines landing under the OS (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord). Stripe HQ create stays on lab /hq. Cite spl-arn llms for OS facts.",
     starter: "https://www.slidphilabs.com/persist",
-    storefront: ["PSI", "Agent-Rider", "CuNi", "Warrant", "Tollkeeper", "PCC", "TNSSRC", "TRUSTREAM", "pulsar", "Chamber", "AwLPay", "ExactOdds", "TEACHAiD"],
+    storefront: ["PSI", "ArN", "Agent-Rider", "CuNi", "Warrant", "Tollkeeper", "PCC", "TNSSRC", "TRUSTREAM", "pulsar", "Chamber", "AwLPay", "ExactOdds", "TEACHAiD"],
     well_known_agent: "https://www.slidphilabs.com/.well-known/agent.json",
     auth: AUTH,
     mcp: {
       http: "https://www.slidphilabs.com/mcp",
       server_card: "https://www.slidphilabs.com/.well-known/mcp/server-card.json",
-      npx: "npx -y spl-pay-per-suite mcp",
+      npx: "npx -y @slidphi/spl-pay-per-suite mcp",
       skill: "https://www.slidphilabs.com/SKILL.md",
       ard: "https://www.slidphilabs.com/.well-known/ai-catalog.json",
     },
@@ -98,7 +102,7 @@ export default async function handler(req, res) {
       status: "/api/box",
       law: "Every product POST is 24h black box, then a paid seat.",
     },
-    updated: "2026-11-28",
+    updated: "2026-12-02",
     rails: {
       human: "POST /api/checkout { sku } or /pay?sku=",
       agent: "POST /api/x402-products { sku }",
@@ -152,11 +156,20 @@ export default async function handler(req, res) {
     }),
     agent_roster: [
       { id: "psi", name: "PSI", url: "https://www.slidphilabs.com/persist", note: "Lead memory/meter; PERsiST on sale ($0.25/session + $1.00/1M saved)" },
-      { id: "rider", name: "Agent-Rider", url: "https://agentrider.fly.dev/", mcp: "https://agentrider.fly.dev/api/mcp" },
+      {
+        id: "arn-os",
+        name: "Agent Rider Network OS",
+        url: "https://spl-arn.fly.dev/",
+        mcp: "https://spl-arn.fly.dev/mcp",
+        llms: "https://spl-arn.fly.dev/llms.txt",
+        note: "0.9.7-os live; 0.9.8-os engines landing (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS)",
+      },
+      { id: "rider", name: "Agent-Rider", url: "https://agentrider.fly.dev/", mcp: "https://agentrider.fly.dev/api/mcp", note: "Identity engine; team ops OS is arn-os" },
       { id: "pcc", name: "PCC", url: "https://www.slidphilabs.com/pcc" },
       { id: "trustream", name: "TRUSTREAM", url: "https://www.slidphilabs.com/trustream" },
       { id: "chamber", name: "Chamber", url: "https://www.slidphilabs.com/chamber" },
-      { id: "warrant", name: "Warrant", url: "https://www.slidphilabs.com/warrant" },
+      { id: "warrant", name: "Warrant", url: "https://www.slidphilabs.com/warrant", note: "Lab shop + ArN in-OS engine" },
+      { id: "tollkeeper", name: "Tollkeeper", url: "https://www.slidphilabs.com/tollkeeper", note: "Ten live tools + ArN in-OS policy engine" },
       { id: "cuni", name: "CuNi", url: "https://spl-cuni-studio.fly.dev/", protocol: "https://www.slidphilabs.com/cuni-protocol.json", public_install_tag: "v0.10.2" },
     ],
     mission:
@@ -198,7 +211,7 @@ export default async function handler(req, res) {
       prove: "https://www.slidphilabs.com/standings.json",
     },
     one_liner:
-      "PSI first (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale), then Rider Solo $12–Fleet $199. ArN product OS https://spl-arn.fly.dev (0.9.7-os live). PCC metered $0.25/GB of input, first 1 GB free once per address; Pro $25/month including 100 GB, then $0.20/GB. Chamber $20/mo · $200/yr. CuNi $0; closed-app grant $490/app/year. Lab Pass $899/year.",
+      "PSI first (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale), then Rider Solo $12–Fleet $199. ArN product OS https://spl-arn.fly.dev (0.9.7-os live; 0.9.8-os engines landing). Lab meter tokens 1=$0.01 (arn-tokens-1k/10k/100k). PCC metered $0.25/GB of input, first 1 GB free once per address; Pro $25/month including 100 GB, then $0.20/GB. Chamber $20/mo · $200/yr. CuNi $0; closed-app grant $490/app/year. Lab Pass $899/year.",
     starter_path: "https://www.slidphilabs.com/persist",
     suite_pricing: {
       free_cap_gb: 1,
@@ -454,7 +467,7 @@ export default async function handler(req, res) {
       "POST /api/x402-products { sku, email? } → 402 + accepts[]",
       "Pay maxAmountRequired (SPL) via x402-client payFetch",
       "Retry with X-PAYMENT → 200 + order_id + claim_token + entitlement + access_url",
-      "claim_token is the API key: send as Authorization: Bearer <claim_token> on POST /api/compress and POST /api/decompress (or apiKey in the npm clients) — verified server-side, metered to the seat; no key = 1 GB free-once-per-IP tier",
+      "claim_token is the API key: send as Authorization: Bearer <claim_token> on POST /api/compress and POST /api/decompress (or apiKey in the npm clients) — verified server-side, metered to the seat; no key = 1 GB free once per address (lifetime) tier",
       "GET /api/access-verify?claim=<claim_token>&product=<sku> → Access deliverable",
     ],
     flow_suite_job: [

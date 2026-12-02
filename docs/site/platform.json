@@ -88,16 +88,20 @@
     "agent_platform": {
       "products": [
         "PSI",
+        "ArN",
         "Agent-Rider",
         "CuNi",
-        "Warrant"
+        "Warrant",
+        "Tollkeeper"
       ],
       "also": [
         "Quikgater",
-        "ArP"
+        "ArP",
+        "AgentHQ"
       ],
       "lead": "PSI",
-      "note": "Lead order: PSI, then Rider."
+      "agent_os": "https://spl-arn.fly.dev",
+      "note": "Lead order: PSI, then Rider. ArN is the product OS (0.9.7-os live; 0.9.8-os engines landing: Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Lab meter tokens 1=$0.01; packs arn-tokens-1k/10k/100k."
     },
     "toy_store": {
       "name": "Toy Store",
