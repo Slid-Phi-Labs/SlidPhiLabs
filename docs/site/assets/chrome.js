@@ -56,7 +56,7 @@
           <span>Slid Phi Labs</span>
         </a>
         <button class="spl-nav-toggle" type="button" aria-expanded="false" aria-controls="spl-nav" aria-label="Menu"></button>
-        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens — 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Tokens</span></a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens →</a></nav>
+        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens — 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens</a></nav>
       </div>
     </header>`;
   }
@@ -95,7 +95,7 @@
       }
     } catch { /* ArN unreachable — keep cache / placeholder */ }
     if (bal == null) {
-      el.textContent = "Tokens";
+      el.textContent = "Lab tokens · Buy";
       return;
     }
     try { localStorage.setItem("spl_meter_tokens", String(bal)); } catch { /* ignore */ }
