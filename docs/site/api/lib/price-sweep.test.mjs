@@ -32,20 +32,20 @@ test("suite meter constants match pricing.json suite", () => {
 
 const cases = [
   ["pricing.html", /\$0\.25\s*\/\s*GB input/, "PCC meter 25c"],
-  ["pricing.html", /\$25\s*\/\s*month/, "PCC Pro 25"],
+  ["pricing.html", /\$25\s*\/\s*(month|mo)/, "PCC Pro 25"],
   ["pricing.html", /\$369\s*\/\s*yr grant/, "TNSSRC grant 369"],
   ["pricing.html", /founding \$190/, "TNSSRC founding 190"],
   ["docs.html", /\$0\.25\/GB of input/, "docs PCC meter"],
   ["docs.html", /first 1 GB free once per IP address \(lifetime/, "docs lifetime"],
-  ["pay.html", /Chamber \$20\/mo/, "pay chamber month"],
-  ["pay.html", /\$200\/yr/, "pay chamber year"],
-  ["pay.html", /PCC Pro \$25\/mo/, "pay pro month"],
-  ["pay.html", /Rider Solo \$12/, "pay rider solo"],
-  ["pay.html", /Team \$49/, "pay rider team"],
-  ["pay.html", /Fleet \$199/, "pay rider fleet"],
+  ["pay.html", /Chamber[\s\S]{0,60}\$20/, "pay chamber month"],
+  ["pay.html", /\$200\)?\/yr/, "pay chamber year"],
+  ["pay.html", /PCC Pro[\s\S]{0,60}\$25/, "pay pro month"],
+  ["pay.html", /Rider Solo[\s\S]{0,60}\$12/, "pay rider solo"],
+  ["pay.html", /Team[\s\S]{0,60}\$49/, "pay rider team"],
+  ["pay.html", /Fleet[\s\S]{0,60}\$199/, "pay rider fleet"],
   ["api/agent.js", /\$0\.25\/GB of input/, "agent PCC meter"],
   ["api/agent.js", /\$120\/year/, "agent rider solo annual"],
-  ["api/agent.js", /bundle \$495/, "agent lab pass"],
+  ["api/agent.js", /bundle \$899/, "agent lab pass"],
   ["api/agent.js", /\$0\.05 per check/, "agent cuni check"],
   ["api/agent.js", /\$0\.02 per fetch/, "agent quikgater"],
 ];
@@ -71,7 +71,7 @@ test("spl-pay-per-suite copy matches pricing.json suite (LAB50 step 41)", () => 
   const readme = readFileSync(join(pkgRoot, "README.md"), "utf8");
   const quote = readFileSync(join(pkgRoot, "src", "quote.mjs"), "utf8");
   assert.match(readme, /\*\*1 GB free once per address \(lifetime\)\*\*/, "README unpaid free edge");
-  assert.match(readme, /\$0\.05\/GB/, "README meter");
+  assert.match(readme, new RegExp(`\\$${Number(pricing.suite.usd_per_gb_after_free).toFixed(2)}\\/GB`), "README meter");
   assert.match(quote, /export const FREE_GB = 1;/, "quote FREE_GB");
   assert.match(quote, /export const FREE_WINDOW = "lifetime-per-address";/, "quote FREE_WINDOW");
   assert.ok(!readme.includes("2 GB/month") && !readme.includes("8¢") && !readme.includes("100 GB free") && !readme.includes("6.9 GB"),
@@ -81,7 +81,7 @@ test("spl-pay-per-suite copy matches pricing.json suite (LAB50 step 41)", () => 
 test("mcp-service page carries current prices", () => {
   const page = text("mcp-service.html");
   assert.match(page, /Chamber \$20\/mo · \$200\/yr/);
-  assert.match(page, /Lab Pass \$495\/yr/);
+  assert.match(page, /Lab Pass(?:\s+[—-])?\s+\$899\/yr/);
   assert.ok(!page.includes("2 GB/month") && !page.includes("8¢") && !page.includes("100 GB free"),
     "stale meter copy must not return");
 });
@@ -93,3 +93,17 @@ test("openapi carries no rogue price", () => {
     assert.ok(allowed.has(Number(m[1])), `openapi price $${m[1]} not in pricing.json math`);
   }
 });
+
+test("pricing.json declares lab meter token peg", () => {
+  assert.equal(pricing.token.usd_cents_per_token, 1);
+  assert.equal(pricing.token.peg_usd, 0.01);
+  assert.ok(pricing.math_tokens, "math_tokens present");
+  assert.equal(pricing.math_tokens.psi_meter_seat, Math.round(Number(math.psi_meter_seat) * 100));
+});
+
+test("public surfaces mention lab meter tokens", () => {
+  assert.match(text("pricing.html"), /lab meter tokens/i);
+  assert.match(text("pay.html"), /lab meter tokens/i);
+  assert.match(text("llms.txt"), /lab meter token/i);
+});
+

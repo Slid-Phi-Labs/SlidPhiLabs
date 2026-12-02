@@ -39,10 +39,10 @@
     pcc: {
       name: "PCC Pro",
       plans: [
-        { sku: "pcc-pro", cycle: "m", label: "PCC Pro", sub: "100 GB included, then $0.20/GB" },
-        { sku: "pcc-pro-year", cycle: "y", label: "PCC Pro", sub: "100 GB included each month, then $0.20/GB" },
+        { sku: "pcc-pro", cycle: "m", label: "PCC Pro", sub: "100 GB included, then 20 tokens ($0.20)/GB" },
+        { sku: "pcc-pro-year", cycle: "y", label: "PCC Pro", sub: "100 GB included each month, then 20 tokens ($0.20)/GB" },
       ],
-      note: "Or pay as you go: first 1 GB free once per address, then $0.25/GB.",
+      note: "Or pay as you go: first 1 GB free once per address, then 25 tokens ($0.25)/GB. Settles in lab meter tokens (1 token = $0.01).",
     },
     trustream: {
       name: "TRUSTREAM",
@@ -92,8 +92,8 @@
     },
     acp: {
       name: "ArP",
-      plans: [{ sku: "acp-certification", label: "ArP Conformant assessment", sub: "One-time $990" }],
-      note: "ArP is $0 open standard. Conformant certification is $990 once. /acp is the page alias.",
+      plans: [{ sku: "acp-certification", label: "ArP Conformant assessment", sub: "One-time 99,000 tokens ($990)" }],
+      note: "ArP is $0 open standard. Conformant certification is 99,000 tokens ($990) once. /acp is the page alias.",
     },
     "rider-ops": {
       name: "Rider Ops",
@@ -102,8 +102,24 @@
         { sku: "rider-ops-year", cycle: "y", label: "Rider Ops", sub: "Fleet watch. Included in Fleet." },
       ],
     },
+    tokens: {
+      name: "Lab meter tokens",
+      plans: [
+        { sku: "arn-tokens-1k", label: "1,000 tokens", sub: "$10 · lab-wide unit of account" },
+        { sku: "arn-tokens-10k", label: "10,000 tokens", sub: "$79 · same as Team seat refill" },
+        { sku: "arn-tokens-100k", label: "100,000 tokens", sub: "$690" },
+      ],
+      note: "1 token = $0.01. Seats and usage settle in these tokens across ArN and lab engines.",
+    },
+    arn: {
+      name: "ArN Team",
+      plans: [
+        { sku: "arn-team", cycle: "m", label: "ArN Team", sub: "7,900 tokens credited / mo" },
+        { sku: "arn-team-year", cycle: "y", label: "ArN Team", sub: "79,000 tokens credited / yr" },
+      ],
+    },
   };
-  const ALL_ORDER = ["rider", "warrant", "chamber", "pcc", "persist", "teachaid", "lab-pass", "cuni", "pulsar", "tnssrc", "rider-ops", "acp", "consulting"];
+  const ALL_ORDER = ["tokens", "arn", "rider", "warrant", "chamber", "pcc", "persist", "teachaid", "lab-pass", "cuni", "pulsar", "tnssrc", "rider-ops", "acp", "consulting"];
 
   // Fallback prices (cents) if /api/payments is unreachable. The server's catalog wins.
   const FALLBACK = {
@@ -112,10 +128,12 @@
     "warrant-addon": 800, "warrant-addon-year": 8000,
     "chamber-month": 2000, "chamber-year": 20000,
     "pcc-pro": 2500, "pcc-pro-year": 25000,
-    "psi-meter": 2500, "psi-org": 7900, "psi-meter-year": 25000,
+    "psi-meter": 7900, "psi-org": 19900, "psi-meter-year": 79000,
     "cuni-exception": 49000, "teachaid-student": 600, "teachaid-student-year": 6000,
-    "lab-pass": 49500, "pulsar-exception": 49000, "tnssrc-grant": 36900, "tnssrc-bakeoff": 1931,
+    "lab-pass": 89900, "pulsar-exception": 49000, "tnssrc-grant": 36900, "tnssrc-bakeoff": 1931,
     consulting: 35000, "acp-certification": 99000, "rider-ops-month": 3700, "rider-ops-year": 36900,
+    "arn-tokens-1k": 1000, "arn-tokens-10k": 7900, "arn-tokens-100k": 69000,
+    "arn-team": 7900, "arn-team-year": 79000,
   };
   const PER = {
     "rider-solo": "/mo", "rider-team": "/mo", "rider-fleet": "/mo",
@@ -125,6 +143,8 @@
     "cuni-exception": "/yr", "teachaid-student": "/mo", "teachaid-student-year": "/yr", "lab-pass": "/yr",
     "pulsar-exception": "/yr", "tnssrc-grant": "/yr", "tnssrc-bakeoff": "/mo", consulting: "", "acp-certification": "",
     "rider-ops-month": "/mo", "rider-ops-year": "/yr",
+    "arn-tokens-1k": "", "arn-tokens-10k": "", "arn-tokens-100k": "",
+    "arn-team": "/mo", "arn-team-year": "/yr",
   };
 
   let matrixPromise = null;
@@ -149,8 +169,18 @@
     (kids || []).forEach((c) => c && n.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
     return n;
   }
-  const usd = (c) => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
-  const usd2 = (c) => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // Lab meter tokens: 1 token ≡ $0.01 (amount_cents). Always show tokens with dollars.
+  const tokensOf = (c) => Math.max(0, Math.round(Number(c) || 0));
+  const usd = (c) => {
+    const t = tokensOf(c);
+    const money = "$" + (t / 100).toLocaleString("en-US", { minimumFractionDigits: t % 100 ? 2 : 0, maximumFractionDigits: 2 });
+    return t.toLocaleString("en-US") + " tokens (" + money + ")";
+  };
+  const usd2 = (c) => {
+    const t = tokensOf(c);
+    const money = "$" + (t / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return t.toLocaleString("en-US") + " tokens (" + money + ")";
+  };
 
   function railsFrom(m) {
     const by = {};
