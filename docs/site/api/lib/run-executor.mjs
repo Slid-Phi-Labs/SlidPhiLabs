@@ -135,6 +135,7 @@ export function createRunExecutor(opts = {}) {
     typeof o.setTimer === "function" ? o.setTimer : (fn, ms) => setTimeout(fn, ms);
   const clearTimer =
     typeof o.clearTimer === "function" ? o.clearTimer : (h) => clearTimeout(h);
+  const isKilled = typeof o.isKilled === "function" ? o.isKilled : null;
 
   async function executor(spec) {
     try {
@@ -148,6 +149,12 @@ export function createRunExecutor(opts = {}) {
       const args = "args" in spec ? spec.args : {};
       let lastError = "executor_failed";
       for (let attempt = 0; attempt <= retries; attempt += 1) {
+        // Kill check per attempt: a killed run never starts another try.
+        try {
+          if (isKilled && (await isKilled(spec))) return { error: "killed", receipts: [] };
+        } catch {
+          return { error: "killed", receipts: [] }; // unreadable kill state = killed
+        }
         if (attempt > 0) {
           try {
             await sleep(backoffMs * 2 ** (attempt - 1));

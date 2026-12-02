@@ -1,0 +1,7 @@
+{
+  "v": 1, "decision": "allow", "reason_code": "allowed",
+  "subject": { "agent_id": "agent_fixture", "task_id": "task_fixture", "run_id": null, "tool": "spl_a", "action": "invoke", "host": null },
+  "policy_id": "tool-gateway", "policy_version": 1,
+  "inputs_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "caps_checked": {}, "findings": [], "decided_by": "system", "label": "assumption", "at": "2026-01-01T00:00:00Z"
+}

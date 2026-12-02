@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/policy-decision.json",
+  "title": "ACN policy decision",
+  "description": "Pure per-tool/action gateway decision. Mirrors api/lib/policy-decision.mjs decide().",
+  "type": "object",
+  "required": ["v", "decision", "reason_code", "subject", "label"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "decision": { "type": "string", "enum": ["allow", "deny", "awaiting_approval"] },
+    "reason_code": { "type": "string", "minLength": 1 },
+    "subject": {
+      "type": "object",
+      "required": ["tool", "action"],
+      "properties": {
+        "agent_id": { "type": ["string", "null"] },
+        "task_id": { "type": ["string", "null"] },
+        "run_id": { "type": ["string", "null"] },
+        "tool": { "type": "string" },
+        "action": { "type": "string" },
+        "host": { "type": ["string", "null"] }
+      }
+    },
+    "policy_id": { "type": "string" },
+    "policy_version": { "type": "integer" },
+    "inputs_digest": { "type": "string" },
+    "caps_checked": { "type": "object" },
+    "findings": { "type": "array" },
+    "decided_by": { "type": "string", "enum": ["system", "owner"] },
+    "label": { "type": "string", "enum": ["measured", "assumption", "hypothesis"] },
+    "at": { "type": "string" }
+  }
+}

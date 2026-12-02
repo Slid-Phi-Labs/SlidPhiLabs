@@ -11,7 +11,7 @@
  *   Chamber: chamber-month $20 | chamber-year $200  (open is keys-only)
  *   PCC: metered $0.25/GB input, 1 GB free once per IP · Pro $25/mo (100 GB incl., then $0.20/GB)
  *   Rider: Solo $12 · Team $49 · Fleet $199 (per month; annual 10x) · Ops $37/$369 (unchanged)
- *   Lab Pass $899 (Chamber + Rider Solo + PSI Meter seat + Warrant add-on; parts $1,190; NO compression)
+ *   Lab Pass $899 (Chamber + Rider Solo + PSI Meter seat + Warrant add-on; NO compression)
  *   Legacy gc-day/month/year, tru8, and old-rider entries stay below for old receipts only.
  *
  * One email only: corey@slidphilabs.com
@@ -327,10 +327,10 @@ const SEATS = {
   },
   "psi-grant": {
     name: "PSI Embed · closed-use grant, one year",
-    list_usd: 490,
+    list_usd: 990,
     unit: "calendar year",
     valid_days: 365,
-    amount_cents: 49000,
+    amount_cents: 99000,
     product: "exception",
     stack: "exception",
     includes: ["Written grant: use, modify, and deploy psi in one closed product for one year"],
@@ -592,6 +592,17 @@ export function skuPriceCheck({ sku, amountTotal, amountSubtotal, mode, fromMeta
     return { ok: false, reason: "amount_below_price", need, got: Number.isFinite(got) ? got : null };
   }
   return { ok: true };
+}
+
+/** Retrieve a Checkout Session from Stripe. fetchImpl is injectable for
+ * local mocked tests (mirrors billing-portal openPortal); creates nothing. */
+export async function fetchStripeSession(sessionId, key, fetchImpl = fetch) {
+  const r = await fetchImpl(
+    `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+    { headers: { Authorization: `Bearer ${key}` } }
+  );
+  const body = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, body };
 }
 
 export function normalizeSku(raw) {
@@ -1122,11 +1133,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const r = await fetch(
-      `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
-      { headers: { Authorization: `Bearer ${key}` } }
-    );
-    const body = await r.json();
+    const r = await fetchStripeSession(sessionId, key);
+    const body = r.body;
     if (!r.ok) {
       return res.status(r.status === 404 ? 404 : 502).json({
         ok: false,

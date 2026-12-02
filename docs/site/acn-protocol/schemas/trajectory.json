@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/trajectory.json",
+  "title": "ACN signed trajectory evidence",
+  "description": "Hash-chained run steps; each step digest binds prev_digest. Mirrors api/lib/trajectory.mjs.",
+  "type": "object",
+  "required": ["v", "trajectory_id", "task_id", "steps", "head_digest"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "trajectory_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "signer": { "type": ["string", "null"] },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["i", "stage", "tool", "input_digest", "output_digest", "prev_digest", "digest"],
+        "properties": {
+          "i": { "type": "integer", "minimum": 0 },
+          "stage": { "type": "string", "minLength": 1 },
+          "tool": { "type": "string", "minLength": 1 },
+          "input_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "output_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "prev_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "receipt_id": { "type": ["string", "null"] },
+          "at": { "type": "string" }
+        }
+      }
+    },
+    "head_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "sig": { "type": "string" }
+  }
+}

@@ -17,6 +17,7 @@
 import { createRunManager } from "./lib/async-runs.mjs";
 import { logInternal } from "./lib/http-fail.mjs";
 import { createRunExecutor } from "./lib/run-executor.mjs";
+import { detectLoops } from "./lib/loop-breaker.mjs";
 import { policyFor, getPolicy, listPolicies } from "./lib/run-policies.mjs";
 import { createScheduleStore } from "./lib/scheduled-runs.mjs";
 import { specHash, createQuote, honorQuote } from "./lib/binding-quotes.mjs";
@@ -36,6 +37,7 @@ const WRITE = new Set([
   "submit",
   "complete",
   "execute",
+  "kill",
   "schedule-add",
   "schedule-remove",
   "quote-create",
@@ -43,13 +45,26 @@ const WRITE = new Set([
   "dry-run",
 ]);
 
-async function echoExecutor(spec) {
-  if (!spec || typeof spec !== "object" || spec.fn !== "echo") {
-    return { error: "unknown_fn", receipts: [] };
-  }
-  return { receipts: [{ ok: true, echoed: spec.args !== undefined ? spec.args : {} }] };
+// Registry fns receive spec.args (run-executor contract), not the spec.
+async function echoExecutor(args) {
+  return { receipts: [{ ok: true, echoed: args !== undefined ? args : {} }] };
 }
-const runs = createRunManager({ executor: createRunExecutor({ registry: { echo: echoExecutor } }) });
+// LoopBreaker abort wiring: a spec carrying a looping trace/steps list
+// is treated as killed by the executor (checked per attempt), and the
+// execute action below killRun()s it so the stored run shows killed.
+function loopTripped(spec) {
+  const trace = Array.isArray(spec && spec.trace) ? spec.trace
+    : Array.isArray(spec && spec.steps) ? spec.steps : null;
+  if (!trace || !trace.length) return false;
+  const r = detectLoops({ trace });
+  return !!(r && r.ok && r.tripped);
+}
+const runs = createRunManager({
+  executor: createRunExecutor({
+    registry: { echo: echoExecutor },
+    isKilled: (spec) => loopTripped(spec),
+  }),
+});
 // File-backed schedule book when SCHEDULES_FILE is set, else in-process
 // memory (see lib/scheduled-runs.mjs file option).
 const schedules = createScheduleStore(
@@ -142,8 +157,17 @@ export default async function handler(req, res) {
         return out(res, runs.pollRun(input.run_id));
       case "complete":
         return out(res, runs.completeRun(input.run_id, input.result || {}));
-      case "execute":
+      case "kill":
+        return out(res, runs.killRun(input.run_id));
+      case "execute": {
+        const before = runs.pollRun(input.run_id);
+        const spec = before && before.ok ? (before.spec || (before.run && before.run.spec)) : null;
+        if (spec && loopTripped(spec)) {
+          const killed = runs.killRun(input.run_id);
+          return out(res, { ok: false, error: "loop_detected", killed: !!(killed && killed.ok), run_id: input.run_id });
+        }
         return out(res, await runs.executeRun(input.run_id));
+      }
       case "runs-list":
         return send(res, 200, { ok: true, runs: runs.listRuns() });
       case "policies":
