@@ -705,14 +705,14 @@
     }
   },
   "suite": {
-    "plain": "First 1 GB free once per address (lifetime), then $0.05 per GB of input (bulk $0.04/GB after 100 paid GB), min $0.05. Customer-set monthly spend cap (default $25), alert at 80% of cap/allowance. Pro $25/month including 100 GB, then $0.20/GB. x402 per-call for agents; Stripe monthly for humans.",
+    "plain": "First 1 GB free once per address (lifetime), then \\.25 per GB of input (bulk \\.20/GB after 100 paid GB), min \\.25. Customer-set monthly spend cap (default \\), alert at 80% of cap/allowance. Pro \\/month including 100 GB, then \\.20/GB. x402 per-call for agents; Stripe monthly for humans.",
     "free_cap_gb": 1,
     "window": "lifetime-per-address",
     "free_window": "lifetime-per-address",
     "free_scope": "job",
     "usd_per_gb_after_free": 0.25,
-    "usd_per_gb_bulk": 0.04,
-    "min_paid_usd": 0.05,
+    "usd_per_gb_bulk": 0.2,
+    "min_paid_usd": 0.25,
     "cap_default_usd": 25,
     "alert_at_pct": 80,
     "included_gb": {
@@ -721,7 +721,7 @@
     },
     "page": "https://www.slidphilabs.com/pps",
     "tokens_per_gb_after_free": 25,
-    "tokens_per_gb_bulk": 4,
+    "tokens_per_gb_bulk": 20,
     "cap_default_tokens": 2500,
     "token_note": "PCC and suite meters settle in lab meter tokens at 1 token = $0.01."
   },

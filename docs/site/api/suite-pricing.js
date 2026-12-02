@@ -2,7 +2,7 @@
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Suite free edge (canonical, 2026-11-27): first 1 GB free once per
  * address (lifetime, no monthly reset) — same story as the PCC meter —
- * then $0.05/GB, bulk $0.04/GB after 100 paid GB, min $0.05.
+ * then $0.25/GB, bulk $0.20/GB after 100 paid GB, min $0.25.
  * Pro plan $25/month includes 100 GB, then $0.20/GB.
  * Customer-set monthly spend cap (default $25 pay-as-you-go), alert at
  * 80% of the cap and of the included allowance.
@@ -14,12 +14,12 @@ export const FREE_GB = 1;
 export const FREE_WINDOW_HOURS = null;
 export const FREE_BYTES = Math.round(FREE_GB * 1024 * 1024 * 1024);
 export const FREE_WINDOW = "lifetime-per-address";
-export const CENTS_PER_GB = 5;
-export const BULK_CENTS_PER_GB = 4;
+export const CENTS_PER_GB = 25;
+export const BULK_CENTS_PER_GB = 20;
 export const BULK_AFTER_PAID_GB = 100;
 export const PRO_CENTS_PER_GB = 20;
 export const PRO_INCLUDED_GB = 100;
-export const MIN_PAID_CENTS = 5;
+export const MIN_PAID_CENTS = 25;
 export const MAX_BYTES = 1024 * 1024 * 1024 * 1024;
 export const MAX_CENTS = 1_000_000;
 export const DEFAULT_CAP_CENTS = 2500;

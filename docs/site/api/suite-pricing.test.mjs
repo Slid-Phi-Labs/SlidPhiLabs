@@ -8,7 +8,7 @@ import { PRODUCT_CATALOG, SKU_ALIASES, resolveSku } from "./lib/payments-rails.j
 
 const gib = 1024 * 1024 * 1024;
 
-// ---- Suite unpaid: 1 GB free once per address (lifetime), then 5¢/GB (4¢ bulk) ----
+// ---- Suite unpaid: 1 GB free once per address (lifetime), then 25¢/GB (20¢ bulk) ----
 const under = computeQuote({ bytes: FREE_BYTES, used_bytes: 0 });
 assert.equal(under.free, true);
 assert.equal(under.amount_cents, 0);
@@ -18,19 +18,19 @@ assert.equal(atCap.free, true);
 
 const oneOver = computeQuote({ bytes: 1 * gib, used_bytes: FREE_BYTES });
 assert.equal(oneOver.free, false);
-assert.equal(oneOver.amount_cents, MIN_PAID_CENTS, "1 GB over is 5¢, min $0.05");
-assert.equal(oneOver.breakdown.rates.usd_per_gb, 0.05);
+assert.equal(oneOver.amount_cents, MIN_PAID_CENTS, "1 GB over is 25¢, min $0.25");
+assert.equal(oneOver.breakdown.rates.usd_per_gb, 0.25);
 
 const twenty = computeQuote({ bytes: 20 * gib, used_bytes: 0 });
 assert.equal(twenty.free, false);
 {
-  const expect = Math.round(((20 * gib - FREE_BYTES) / gib) * 5);
-  assert.equal(twenty.breakdown.usage_cents, expect, "over first 1 GB free at 5¢");
+  const expect = Math.round(((20 * gib - FREE_BYTES) / gib) * 25);
+  assert.equal(twenty.breakdown.usage_cents, expect, "over first 1 GB free at 25¢");
   assert.equal(twenty.amount_cents, expect);
 }
 
 assert.equal(FREE_BYTES, Math.round(1 * gib));
-assert.equal(CENTS_PER_GB, 5);
+assert.equal(CENTS_PER_GB, 25);
 assert.equal(PRO_CENTS_PER_GB, 20);
 
 // Pro plan: 100 GB included, then 20¢/GB
@@ -45,7 +45,7 @@ assert.equal(proYear.free, true, "Pro annual includes 100 GB/month");
 // Lab Pass carries NO included GB (compression out of the bundle)
 const labPass = computeQuote({ bytes: 10 * gib, used_bytes: 0, sku: "lab-pass" });
 assert.equal(labPass.free, false, "Lab Pass unlocks no Pro allowance");
-assert.equal(labPass.breakdown.usage_cents, Math.round(((10 * gib - FREE_BYTES) / gib) * 5), "over first 1 GB free at 5¢");
+assert.equal(labPass.breakdown.usage_cents, Math.round(((10 * gib - FREE_BYTES) / gib) * 25), "over first 1 GB free at 25¢");
 assert.equal(includedBytesForSku("lab-pass"), FREE_BYTES);
 
 // Retired gc-* SKUs fall back to the unpaid free cap
@@ -59,7 +59,7 @@ const d40 = computeQuote({ bytes: 40 * gib, op: "decompress" }).amount_cents;
 const r40 = computeQuote({ bytes: 40 * gib, op: "roundtrip" }).amount_cents;
 assert.equal(c40, d40);
 assert.equal(d40, r40);
-assert.equal(c40, Math.round(((40 * gib - FREE_BYTES) / gib) * 5), "over first 1 GB free at 5¢");
+assert.equal(c40, Math.round(((40 * gib - FREE_BYTES) / gib) * 25), "over first 1 GB free at 25¢");
 
 // Cap / alert: default $25 cap, alert at 80% ($20)
 const cap = capStatus({ spent_cents: 2000, cap_cents: DEFAULT_CAP_CENTS });
@@ -77,19 +77,19 @@ assert.equal(capDefault.cap_cents, DEFAULT_CAP_CENTS);
 const price = (sku) => PRODUCT_CATALOG[sku].amount_cents;
 assert.equal(price("chamber-month"), 2000);
 assert.equal(price("chamber-year"), 20000);
-assert.equal(price("lab-pass"), 49500);
+assert.equal(price("lab-pass"), 89900);
 assert.equal(price("rider-solo"), 1200);
 assert.equal(price("rider-team"), 4900);
 assert.equal(price("rider-fleet"), 19900);
-assert.equal(price("psi-meter"), 2500);
-assert.equal(price("psi-meter-year"), 25000);
+assert.equal(price("psi-meter"), 7900);
+assert.equal(price("psi-meter-year"), 79000);
 assert.equal(price("lab-check"), 5);
 assert.equal(price("pcc-pro"), 2500);
 assert.equal(price("pcc-pro-year"), 25000);
 assert.equal(price("cuni-exception"), 49000);
 assert.equal(price("pulsar-exception"), 49000);
 assert.equal(price("tnssrc-grant"), 36900);
-assert.equal(price("psi-grant"), 49000);
+assert.equal(price("psi-grant"), 99000);
 assert.equal(price("warrant-addon"), 800);
 assert.equal(price("warrant-addon-year"), 8000);
 assert.equal(price("consulting"), 35000);
@@ -148,7 +148,7 @@ assert.equal(price("lab-audit"), 100);
 assert.equal(price("lab-squeeze"), 10);
 assert.equal(price("rider-ops-month"), 3700);
 assert.equal(price("rider-ops-year"), 36900);
-assert.equal(price("psi-org"), 7900);
+assert.equal(price("psi-org"), 19900);
 assert.equal(price("tnssrc-bakeoff"), 1931);
 assert.equal(price("oss-support"), 19900);
 assert.equal(price("sponsor"), 2900);
@@ -156,11 +156,11 @@ assert.equal(price("donate"), 2999);
 assert.equal(price("gao-entry"), 100);
 
 // Meter fields: unpaid free edge + Pro overage + cap default + 80% alert
-assert.equal(PRODUCT_CATALOG.suite.meter.rate_cents, 5);
+assert.equal(PRODUCT_CATALOG.suite.meter.rate_cents, 25);
 assert.equal(PRODUCT_CATALOG.suite.meter.free_gb, 1);
 assert.equal(PRODUCT_CATALOG.suite.meter.free_window, "lifetime-per-address");
-assert.equal(PRODUCT_CATALOG.suite.meter.bulk_rate_cents, 4);
-assert.equal(PRODUCT_CATALOG.suite.meter.min_paid_cents, 5);
+assert.equal(PRODUCT_CATALOG.suite.meter.bulk_rate_cents, 20);
+assert.equal(PRODUCT_CATALOG.suite.meter.min_paid_cents, 25);
 assert.equal(PRODUCT_CATALOG.suite.meter.cap_default_cents, 2500);
 assert.equal(PRODUCT_CATALOG.suite.meter.alert_fraction, 0.8);
 assert.equal(FREE_GB, 1);
