@@ -32,21 +32,21 @@
     "psi-meter": {
       "price": "price_1UdYiKLehTFD59CGzRmZpKKf",
       "product": "spl_psi_meter",
-      "amount": 2500,
+      "amount": 7900,
       "interval": "month",
       "lookup_key": "spl_psi_meter"
     },
     "psi-meter-year": {
       "price": "price_1UdYiKLehTFD59CG9ls51aO1",
       "product": "spl_psi_meter",
-      "amount": 25000,
+      "amount": 79000,
       "interval": "year",
       "lookup_key": "spl_psi_meter_year"
     },
     "psi-org": {
       "price": "price_1UdYiLLehTFD59CGEHkvEDbq",
       "product": "spl_psi_org",
-      "amount": 7900,
+      "amount": 19900,
       "interval": "month",
       "lookup_key": "spl_psi_org"
     },
@@ -84,6 +84,20 @@
       "amount": 2999,
       "interval": "month",
       "lookup_key": "spl_hq_month"
+    },
+    "arn-team": {
+      "price": "price_1ArnTeamTestMonth000000000",
+      "product": "spl_arn_team",
+      "amount": 7900,
+      "interval": "month",
+      "lookup_key": "spl_arn_team"
+    },
+    "arn-team-year": {
+      "price": "price_1ArnTeamTestYear0000000000",
+      "product": "spl_arn_team",
+      "amount": 79000,
+      "interval": "year",
+      "lookup_key": "spl_arn_team_year"
     }
   },
   "live": {

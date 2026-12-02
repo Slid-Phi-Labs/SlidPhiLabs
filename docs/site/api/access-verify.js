@@ -273,9 +273,9 @@ const SEATS = {
   },
   "lab-pass": {
     name: "Lab Pass · annual",
-    list_usd: 495,
+    list_usd: 899,
     unit: "calendar year",
-    amount_cents: 49500,
+    amount_cents: 89900,
     product: "seat",
     stack: "seat",
     includes: ["Chamber", "Rider Solo", "PSI Meter 1 seat", "Warrant add-on"],
