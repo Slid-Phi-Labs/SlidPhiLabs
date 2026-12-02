@@ -6,6 +6,7 @@ import {
 
 test("plans that renew carry an interval and a stable lookup key; prices unchanged", () => {
   const want = {
+    "arn-team": ["month", 7900], "arn-team-year": ["year", 79000],
     "chamber-month": ["month", 2000], "chamber-year": ["year", 20000],
     "rider-solo": ["month", 1200], "rider-solo-year": ["year", 12000],
     "pcc-pro": ["month", 2500], "pcc-pro-year": ["year", 25000],

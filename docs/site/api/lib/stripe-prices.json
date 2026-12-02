@@ -84,6 +84,20 @@
       "amount": 2999,
       "interval": "month",
       "lookup_key": "spl_hq_month"
+    },
+    "arn-team": {
+      "price": "price_1ArnTeamTestMonth000000000",
+      "product": "spl_arn_team",
+      "amount": 7900,
+      "interval": "month",
+      "lookup_key": "spl_arn_team"
+    },
+    "arn-team-year": {
+      "price": "price_1ArnTeamTestYear0000000000",
+      "product": "spl_arn_team",
+      "amount": 79000,
+      "interval": "year",
+      "lookup_key": "spl_arn_team_year"
     }
   },
   "live": {

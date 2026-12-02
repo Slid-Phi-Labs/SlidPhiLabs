@@ -83,6 +83,17 @@ function parked(name, blurb) {
   };
 }
 
+export function tokensFromCents(cents) {
+  const n = Number(cents) || 0;
+  return Math.max(0, Math.round(n));
+}
+export function formatPriceTokens(cents) {
+  const t = tokensFromCents(cents);
+  const usd = (t / 100).toFixed(t % 100 === 0 ? 0 : 2);
+  return `${t.toLocaleString('en-US')} tokens (${usd})`;
+}
+export const TOKEN_PEG = { usd_cents_per_token: 1, note: "1 lab meter token \u2261 $0.01 USD (pack purchase). Seats and usage settle in tokens; Stripe/x402 buy token packs or seat refills." };
+
 export const PRODUCT_CATALOG = {
   "chamber-month": {
     recurring: "month",
@@ -179,7 +190,7 @@ export const PRODUCT_CATALOG = {
     blurb: "PSI Meter for 12 months, per seat. Same included sessions + tokens saved as monthly ($79 → $790).",
     meter: { unit: "sessions + tokens saved", included_sessions: 500, included_tokens_saved: 50000000, alert_fraction: 0.8 },
   },
-"lab-check": {
+  "lab-check": {
     name: "CuNi check",
     amount_cents: 5,
     stripe: "https://www.slidphilabs.com/pay?sku=lab-check",
@@ -187,6 +198,126 @@ export const PRODUCT_CATALOG = {
     list: true,
     blurb: "One exactness check. First 100 checks/month free, then $0.05 per check. x402 on the verb.",
     meter: { unit: "check", free: 100, rate_cents: 5 },
+  },
+  "arn-builder": {
+    name: "ArN Builder · free seat",
+    amount_cents: 0,
+    tokens: 0,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-builder",
+    kind: "arn",
+    list: true,
+    sell: false,
+    blurb: "Agent Rider Network Builder seat — free local/dev. Upgrade to Team for paid human seats + agent escrow. Settles in lab meter tokens (1 token = $0.01).",
+  },
+  "arn-team": {
+    recurring: "month",
+    lookup_key: "spl_arn_team",
+    name: "ArN Team · monthly platform seat",
+    amount_cents: 7900,
+    tokens: 7900,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-team",
+    kind: "arn",
+    list: true,
+    blurb: "Agent Rider Network Team $79/mo — humans + agents on one platform: mandates, budgets, approvals, outcomes, replay. Same lab Stripe rails as other seats. 7,900 lab meter tokens (1 token = $0.01).",
+  },
+  "arn-team-year": {
+    recurring: "year",
+    lookup_key: "spl_arn_team_year",
+    name: "ArN Team · annual platform seat",
+    amount_cents: 79000,
+    tokens: 79000,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-team-year",
+    kind: "arn",
+    list: true,
+    blurb: "Agent Rider Network Team $790/yr — annual seat for the agents+humans platform. 79,000 lab meter tokens (1 token = $0.01).",
+  },
+  "arn-enterprise": {
+    name: "ArN Enterprise · custom",
+    amount_cents: 0,
+    tokens: 0,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-enterprise",
+    kind: "arn",
+    list: true,
+    sell: false,
+    blurb: "Enterprise ArN — invoice/wire via lab checkout rail=invoice. Contact corey@slidphilabs.com. Settles in lab meter tokens (1 token = $0.01).",
+  },
+  "arn-tokens-1k": {
+    name: "ArN Tokens · 1,000",
+    amount_cents: 1000,
+    tokens: 1000,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-tokens-1k",
+    kind: "arn",
+    list: true,
+    blurb: "1,000 ArN meter tokens ($10). 1 token = $0.01. Lab-wide unit of account (ArN + lab engines). Seats and usage settle in these tokens.",
+  },
+  "arn-tokens-10k": {
+    name: "ArN Tokens · 10,000",
+    amount_cents: 7900,
+    tokens: 7900,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-tokens-10k",
+    kind: "arn",
+    list: true,
+    blurb: "10,000 ArN meter tokens ($79).",
+  },
+  "arn-tokens-100k": {
+    name: "ArN Tokens · 100,000",
+    amount_cents: 69000,
+    tokens: 69000,
+    stripe: "https://www.slidphilabs.com/pay?sku=arn-tokens-100k",
+    kind: "arn",
+    list: true,
+    blurb: "100,000 ArN meter tokens ($690).",
+  },
+  "psi-month": retired("psi-grant", "psi commercial seat, monthly (retired → unified grant)"),
+  "psi-year": retired("psi-grant", "psi commercial seat, yearly (retired → unified grant)"),
+  "unified-grant": {
+    name: "Unified closed-use grant",
+    amount_cents: 49000,
+    tokens: 49000,
+    stripe: "https://www.slidphilabs.com/pay?sku=unified-grant",
+    kind: "license",
+    list: true,
+    blurb: "Unified closed-use grant: $490/product/year (founding $190 for the first 10 grants; 3+ products $390 each). Written grant, human-fulfilled, one product + one year per grant; the build is named in the grant document. TNSSRC grants cover 0.1.0 only. 49,000 lab meter tokens (1 token = $0.01).",
+  },
+  "psi-grant": {
+    name: "PSI Embed · closed-use grant, one year",
+    amount_cents: 99000,
+    tokens: 99000,
+    stripe: "https://www.slidphilabs.com/pay?sku=psi-grant",
+    kind: "exception",
+    list: true,
+    blurb: "Unified closed-use grant: use, modify, and deploy psi in one closed product for one year. Written grant, human-fulfilled. No redistribution of psi source. 99,000 lab meter tokens (1 token = $0.01).",
+  },
+  
+  "persist-session": {
+    name: "PERsiST session",
+    amount_cents: 25,
+    tokens: 25,
+    stripe: "https://www.slidphilabs.com/pay?sku=persist-session",
+    kind: "psi",
+    list: true,
+    blurb: "PERsiST $0.25 per session (naive→slice path). Free daily fold path exempt. 25 lab meter tokens (1 token = $0.01).",
+  },
+  "persist-saved-1m": {
+    name: "PERsiST tokens saved (1M)",
+    amount_cents: 100,
+    tokens: 100,
+    stripe: "https://www.slidphilabs.com/pay?sku=persist-saved-1m",
+    kind: "psi",
+    list: true,
+    blurb: "PERsiST $1.00 per 1,000,000 tokens saved (naive load minus loaded slice).",
+  },
+"psi-meter-year": {
+    recurring: "year",
+    lookup_key: "spl_psi_meter_year",
+    name: "PSI Meter · annual, per seat",
+    amount_cents: 79000,
+    tokens: 79000,
+    stripe: "https://www.slidphilabs.com/pay?sku=psi-meter-year",
+    kind: "psi",
+    list: true,
+    blurb: "PSI Meter $790/seat/year. 250,000 calls/month, 500 sessions + 50M tokens saved included.",
+    meter: { unit: "logged calls", included: 250000, overage_cents_per_100k: 200, alert_fraction: 0.8 },
   },
   "lab-translate": {
     name: "CuNi translate",
@@ -617,6 +748,15 @@ export const SKU_ALIASES = {
   "gate-month": "pcc-pro",
   "gate-year": "pcc-pro-year",
   "lab-pass-year": "lab-pass",
+  arn: "arn-team",
+  "arn-month": "arn-team",
+  "arn-year": "arn-team-year",
+  "agent-rider-network": "arn-team",
+  "agent-rider-network-team": "arn-team",
+  "arn-hq": "arn-team",
+  "arn-tokens": "arn-tokens-10k",
+  tokens: "arn-tokens-10k",
+  "meter-tokens": "arn-tokens-10k",
   pass: "lab-pass",
   support: "consulting",
   integration: "consulting",
