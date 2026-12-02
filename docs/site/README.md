@@ -1,36 +1,26 @@
 # slidphilabs-site
 
-> GID starter README (1.0.0). Flesh out each section below with the product's real behavior before calling this doc done.
+Public Fly host for https://www.slidphilabs.com (`server.mjs` + `api/*.js`). Dual-licensed AGPL-3.0-or-later OR Slid Phi Labs Commercial.
 
-## What slidphilabs-site does
+## Discovery (SEO · GEO · DEO · NEO)
 
-Short paragraph: who it serves, what it computes or serves, and where it sits in the lab stack.
+Updated 2026-12-02. Cite `/llms.txt` and `/pricing.json`. ArN OS facts: https://spl-arn.fly.dev/llms.txt.
 
-## Install
+| Surface | Path |
+|---|---|
+| Agent brief | `llms.txt` · `llms-full.txt` · `ai.txt` · `agents.txt` |
+| Machine cards | `agents.json` · `platform.json` · `GET /api/agent` |
+| Crawl | `robots.txt` · `sitemap.xml` · `.well-known/agents.*` |
+| Humans | `humans.txt` · `/humans` |
+| Map | `DISCOVERY.md` |
 
-Commands to install, required runtimes, and environment variables. Keep secrets in the vault, never here.
+Lead order: **PSI**, then **Rider**. Product OS: **ArN** (`0.9.7-os` live; `0.9.8-os` engines landing). Prices SoT: PSI Meter $79/$790 · Org $199 · Lab Pass $899 · suite $0.25/GB · lab meter tokens 1=$0.01 (packs `arn-tokens-*`).
 
-## Usage
+## Run
 
-Entry point: `server.mjs` (Fly.io host: static files + `/api/*.js`
-handlers). Route table lives in `api/lib/call-doors.mjs`.
-
-```js
-import { siteRewrite, aliasTool } from "./api/lib/call-doors.mjs";
-
-siteRewrite("/v1/warrant/revoke"); // "/api/warrant/revoke"
-siteRewrite("/nope-xyz");          // null — no rewrite, falls to static
-aliasTool("compress");             // "spl_compress"
-aliasTool("bogus-tool");          // null — refused without any network
+```bash
+npm start   # PORT default 8080
+npm test    # site suites + test/site-smoke.test.mjs
 ```
 
-Run it: `npm start` (serves `PORT`, default 8080). Run the gate:
-`npm test` (site suites + `test/site-smoke.test.mjs`).
-
-## Testing
-
-How to run the suite and what it covers.
-
-## License
-
-Dual-licensed AGPL-3.0-or-later OR the Slid Phi Labs, Inc Commercial License. See the LICENSE files at the owning project root.
+Route table: `api/lib/call-doors.mjs`. Deploy app: `spl-slidphilabs` (`fly.toml`).
