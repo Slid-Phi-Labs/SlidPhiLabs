@@ -155,10 +155,28 @@ body.spl-chrome .spl-nav a.spl-token-meter:hover {
 body.spl-chrome .spl-nav a.spl-token-meter .spl-token-count {
   overflow: hidden; text-overflow: ellipsis;
 }
+body.spl-chrome .spl-nav a.spl-claim-cta {
+  display: inline-flex; align-items: center;
+  padding: 8px 12px; margin-left: 6px;
+  border: 1px solid var(--l-signal, #0f766e); border-radius: 999px;
+  background: #fff; color: var(--l-signal, #0f766e); font-size: 12px; font-weight: 600;
+  text-decoration: none; white-space: nowrap;
+}
+body.spl-chrome .spl-nav a.spl-claim-cta:hover {
+  background: var(--l-signal, #0f766e); color: #fff;
+}
 body.spl-chrome .spl-nav a.spl-buy-cta {
   background: var(--l-ink); color: #fff; padding: 10px 16px; margin-left: 8px; border: 0; font-weight: 600;
 }
 body.spl-chrome .spl-nav a.spl-buy-cta:hover { background: var(--l-signal); color: #fff; }
+.spl-pilot-claim {
+  max-width: 36rem; margin: 1.25rem 0 1.75rem; padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line, #d6d4cc); border-radius: 10px; background: var(--white, #fff);
+}
+.spl-pilot-claim .spl-pilot-form { margin-top: .35rem; }
+.spl-pilot-claim .pay-msg { margin-top: 12px; }
+.spl-pilot-claim .pay-msg.ok { border-color: #0f766e; }
+.spl-pilot-claim .pay-msg.err { border-color: #b45309; }
 .spl-nav [data-spl-auth] { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; padding: 0 6px; }
 .spl-nav [data-spl-auth] button { color: var(--l-ink) !important; min-height: 44px; }
 .spl-nav-toggle {

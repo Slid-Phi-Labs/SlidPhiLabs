@@ -56,7 +56,7 @@
           <span>Slid Phi Labs</span>
         </a>
         <button class="spl-nav-toggle" type="button" aria-expanded="false" aria-controls="spl-nav" aria-label="Menu"></button>
-        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens — 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens</a></nav>
+        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens — 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-claim-cta" href="/claim" title="Pilot trial SPL-ArN-pilot2026 — $20 tokens once">Claim $20</a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens</a></nav>
       </div>
     </header>`;
   }
@@ -70,6 +70,7 @@
   async function paintTokenMeter() {
     const el = document.querySelector("[data-spl-token-count]");
     if (!el) return;
+    // Expose for claim widget refresh after redeem.
     let bal = null;
     try {
       const cached = localStorage.getItem("spl_meter_tokens");
@@ -130,6 +131,7 @@
       </div>
       <div>
         <h4>Buy</h4>
+        <a href="/claim">Claim $20 tokens</a>
         <a href="/hq">AgentHQ</a>
         <a href="/pay">Checkout</a>
         <a href="/pricing">Pricing</a>
@@ -207,6 +209,7 @@
         document.querySelector(".spl-header")?.classList.toggle("open", !open);
       });
     }
+    window.splPaintTokenMeter = paintTokenMeter;
     paintTokenMeter();
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") paintTokenMeter();
