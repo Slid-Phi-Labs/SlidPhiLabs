@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from slid_llm.corpus import build_records, find_repo_root, write_corpus
+from slid_llm import SYSTEM_PROMPT, __version__
+from slid_llm.corpus import build_records, find_repo_root, priced_lab_qas, write_corpus
 
 
 class CorpusTests(unittest.TestCase):
@@ -34,6 +35,33 @@ class CorpusTests(unittest.TestCase):
             row = json.loads(lines[0])
             self.assertIn("messages", row)
             self.assertEqual(row["messages"][0]["role"], "system")
+
+    def test_priced_qas_locked_book(self):
+        blob = json.dumps(priced_lab_qas())
+        self.assertIn("$79", blob)
+        self.assertIn("$790", blob)
+        self.assertIn("$199", blob)
+        self.assertIn("$990", blob)
+        self.assertIn("$899", blob)
+        self.assertIn("$0.25", blob)
+        self.assertIn("on sale", blob.lower())
+        self.assertNotIn("$25/seat", blob)
+        self.assertNotIn("not on sale", blob.lower())
+        self.assertIn("spl-arn.fly.dev", blob)
+        self.assertIn("SPL-ArN-pilot2026", blob)
+
+    def test_built_corpus_rejects_stale_meter_and_persist(self):
+        root = find_repo_root(Path(__file__))
+        blob = json.dumps(build_records(root)).lower()
+        self.assertNotIn("persist is not on sale", blob)
+        self.assertNotIn("psi meter is $25", blob)
+        self.assertIn("$79", json.dumps(build_records(root)))
+
+    def test_system_prompt_version_and_arn(self):
+        self.assertEqual(__version__, "0.2.1")
+        self.assertIn("$79", SYSTEM_PROMPT)
+        self.assertIn("ArN", SYSTEM_PROMPT)
+        self.assertIn("never invent provider cache", SYSTEM_PROMPT.lower())
 
 
 if __name__ == "__main__":

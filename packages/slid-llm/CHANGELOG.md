@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 — 2026-12-03
+
+- Price honesty ×37 betterment: corpus Q&A locked to Meter **$79/$790**, Org **$199**,
+  Embed **$990**, Lab Pass **$899**, PERsiST **on sale** ($0.25 / $1/1M); strip stale
+  discovery chunks (`not on sale`, Meter `$25`).
+- ArN OS framing in SYSTEM_PROMPT / Modelfile (PSI engine under ArN; pilot promo;
+  thrift headlines separate; never invent cache hits).
+- Host: refuse invent-cache/thrift strings; optional headers; `--health`; `max_tokens`.
+- Tests + `scripts/smoke_prices.py`; SECURITY.md / PERF.md; README SoT table.
+
 ## 0.2.0 — 2026-11-27
 
 - First shippable slid-llm package: corpus builder from public discovery files,

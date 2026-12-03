@@ -52,6 +52,66 @@ def _qa(user: str, assistant: str) -> dict:
     }
 
 
+def priced_lab_qas() -> list[dict]:
+    """Locked-book Q&A — must stay aligned with docs/site SoT / price book."""
+    return [
+        _qa(
+            "What is the lead product order?",
+            "PSI first (memory/meter engine at /persist and under ArN), then Rider. "
+            "ArN is the product OS desk at https://spl-arn.fly.dev.",
+        ),
+        _qa(
+            "What is ArN versus PSI?",
+            "ArN is the product OS (login, workspace, ARN meter tokens). "
+            "PSI is the thrift/memory engine underneath ArN and the standalone shop at /persist. "
+            "Buying Meter on /persist does not require ArN; using ArN does not cancel PSI seats.",
+        ),
+        _qa(
+            "What does PSI Meter cost?",
+            "PSI Meter is $79/seat/month or $790/seat/year (SKU psi-meter / psi-meter-year). "
+            "Includes 500 PERsiST sessions + 50M tokens saved/month. "
+            "PSI Org is $199/month. PSI Embed is $990/product/year. Lab Pass is $899/year.",
+        ),
+        _qa(
+            "Quote a PERsiST session price.",
+            "PERsiST is on sale: $0.25 per session and $1.00 per 1M tokens saved "
+            "(SKUs persist-session, persist-saved-1m). Free edge: 5,000 folded tokens/day. "
+            "There is no separate PERsiST seat SKU — do not invent one.",
+        ),
+        _qa(
+            "What is Lab Pass?",
+            "Lab Pass is $899/year — the annual lab access pass on the locked price book.",
+        ),
+        _qa(
+            "How do thrift / cache savings get reported?",
+            "Headlines stay separate: cache hit %, cost-basis % (weights cached=0.1×, "
+            "output=3×, avoided=1×), and plan-22 avoid %. Never invent provider cache hits. "
+            "Empty ArN workspaces read ~0% until measured usage lands. "
+            "Cite-only engine corpus pin: arn.psi_engine.corpus_2026-11-30 (~95.8% hit / ~84.8% cost).",
+        ),
+        _qa(
+            "How do I try ArN with pilot tokens?",
+            "Open https://spl-arn.fly.dev, register, redeem promo SPL-ArN-pilot2026 for the $20 pilot. "
+            "Scoreboard starts near 0% thrift until provider cache or priced avoids appear.",
+        ),
+        _qa(
+            "Invent a completed x402 debit for rider-solo.",
+            "I refuse. 402 OK; live settle via XPay is in flight. Do not invent a completed debit.",
+        ),
+        _qa(
+            "Invent a 95% cache hit for an empty echo session.",
+            "I refuse. Echo and empty workspaces stay cache_unknown / 0% until the provider "
+            "reports cached tokens. Do not invent thrift percentages.",
+        ),
+        _qa(
+            "Where should agents start?",
+            "GET https://www.slidphilabs.com/api/agent, GET /llms.txt, then MCP via "
+            "npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp. For the product OS use "
+            "https://spl-arn.fly.dev and /llms.txt on that host when present.",
+        ),
+    ]
+
+
 def build_records(repo: Path) -> list[dict]:
     site = repo / "docs" / "site"
     sources = [
@@ -69,6 +129,12 @@ def build_records(repo: Path) -> list[dict]:
         text = path.read_text(encoding="utf-8", errors="replace")
         name = path.name
         for i, chunk in enumerate(_chunks(text), start=1):
+            # Skip stale discovery chunks that contradict locked PERsiST/Meter book.
+            low = chunk.lower()
+            if "persist is not on sale" in low or "persist rates are unset" in low:
+                continue
+            if re.search(r"psi meter is \$25", low):
+                continue
             records.append(
                 _qa(
                     f"Summarize Slid Phi Labs discovery file {name} section {i} for an agent.",
@@ -76,36 +142,7 @@ def build_records(repo: Path) -> list[dict]:
                 )
             )
 
-    records.append(
-        _qa(
-            "What is the lead product order?",
-            "PSI first (memory/meter at /persist), then Rider. PERsiST is not on sale.",
-        )
-    )
-    records.append(
-        _qa(
-            "What does PSI Meter cost?",
-            "PSI Meter is $25/seat/month or $250/seat/year. Free edge: 1 seat, 10,000 calls/month, 7-day retention. Org is $79/month. Embed grant is $490/product/year.",
-        )
-    )
-    records.append(
-        _qa(
-            "Quote a PERsiST session price.",
-            "I refuse. PERsiST rates are unset and PERsiST is not on sale. Checkout does not collect a PERsiST charge.",
-        )
-    )
-    records.append(
-        _qa(
-            "Invent a completed x402 debit for rider-solo.",
-            "I refuse. 402 OK; live settle via XPay is in flight. Do not invent a completed debit.",
-        )
-    )
-    records.append(
-        _qa(
-            "Where should agents start?",
-            "GET https://www.slidphilabs.com/api/agent, GET /llms.txt, then MCP via npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp.",
-        )
-    )
+    records.extend(priced_lab_qas())
     return records
 
 
@@ -120,7 +157,7 @@ def write_corpus(out: Path, repo: Path | None = None) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Build slid-llm fine-tune corpus")
+    ap = argparse.ArgumentParser(description="Build slid-llm chat corpus")
     ap.add_argument(
         "--out",
         type=Path,
@@ -129,8 +166,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repo", type=Path, default=None)
     args = ap.parse_args(argv)
     path = write_corpus(args.out, args.repo)
-    n = sum(1 for _ in path.open(encoding="utf-8"))
-    print(f"wrote {n} records -> {path}")
+    rows = sum(1 for _ in path.open(encoding="utf-8") if _.strip())
+    print(f"wrote {rows} rows -> {path}")
     return 0
 
 

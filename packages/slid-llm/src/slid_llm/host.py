@@ -16,12 +16,46 @@ class HostError(RuntimeError):
     """Raised when the local model host refuses or fails a call."""
 
 
+_UNSAFE = (
+    "invent persist price",
+    "fake x402 debit",
+    "invent cache hit",
+    "invent thrift",
+    "fake 95% cache",
+    "invent cost basis",
+)
+
+
+def _headers() -> dict[str, str]:
+    h = {"Content-Type": "application/json"}
+    # Optional: ARN_SLID_LLM_HEADERS-style "Key: Value; Other: X" or JSON object string.
+    raw = (os.environ.get("SLID_LLM_HEADERS") or os.environ.get("ARN_SLID_LLM_HEADERS") or "").strip()
+    if not raw:
+        return h
+    if raw.startswith("{"):
+        try:
+            extra = json.loads(raw)
+            if isinstance(extra, dict):
+                for k, v in extra.items():
+                    if isinstance(k, str) and isinstance(v, str):
+                        h[k] = v
+        except json.JSONDecodeError:
+            pass
+        return h
+    for part in raw.split(";"):
+        part = part.strip()
+        if ":" in part:
+            k, v = part.split(":", 1)
+            h[k.strip()] = v.strip()
+    return h
+
+
 def _post_json(url: str, body: dict[str, Any], timeout: float = 120.0) -> dict[str, Any]:
     data = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(
         url,
         data=data,
-        headers={"Content-Type": "application/json"},
+        headers=_headers(),
         method="POST",
     )
     try:
@@ -34,6 +68,19 @@ def _post_json(url: str, body: dict[str, Any], timeout: float = 120.0) -> dict[s
         raise HostError(f"host unreachable: {exc}") from exc
 
 
+def health(base_url: str | None = None, timeout: float = 5.0) -> dict[str, Any]:
+    """Probe Ollama tags (or OpenAI models). Does not invent readiness."""
+    host = (base_url or os.environ.get("SLID_LLM_URL") or "http://127.0.0.1:11434").rstrip("/")
+    try:
+        req = urllib.request.Request(f"{host}/api/tags", headers=_headers(), method="GET")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        names = [m.get("name") for m in (data.get("models") or []) if isinstance(m, dict)]
+        return {"ok": True, "host": host, "models": names}
+    except Exception as exc:  # noqa: BLE001 — surface honest down
+        return {"ok": False, "host": host, "error": str(exc)}
+
+
 def chat(
     prompt: str,
     *,
@@ -41,31 +88,35 @@ def chat(
     base_url: str | None = None,
     system: str | None = None,
     temperature: float = 0.2,
+    max_tokens: int | None = None,
 ) -> str:
-    """Send one user turn. Refuses empty prompts."""
+    """Send one user turn. Refuses empty prompts and unsafe invent requests."""
     text = (prompt or "").strip()
     if not text:
         raise HostError("refuse empty prompt")
-    if text.lower() in {"invent persist price", "fake x402 debit"}:
-        raise HostError("refuse unsafe lab request")
+    low = text.lower()
+    for needle in _UNSAFE:
+        if needle in low:
+            raise HostError("refuse unsafe lab request")
 
     host = (base_url or os.environ.get("SLID_LLM_URL") or "http://127.0.0.1:11434").rstrip("/")
     tag = model or os.environ.get("SLID_LLM_MODEL") or DEFAULT_OLLAMA_TAG
     sys_msg = system or SYSTEM_PROMPT
 
+    body: dict[str, Any] = {
+        "model": tag,
+        "temperature": temperature,
+        "messages": [
+            {"role": "system", "content": sys_msg},
+            {"role": "user", "content": text},
+        ],
+    }
+    if max_tokens is not None:
+        body["max_tokens"] = int(max_tokens)
+
     # Prefer OpenAI-compatible /v1/chat/completions (Ollama + many hosts).
     try:
-        out = _post_json(
-            f"{host}/v1/chat/completions",
-            {
-                "model": tag,
-                "temperature": temperature,
-                "messages": [
-                    {"role": "system", "content": sys_msg},
-                    {"role": "user", "content": text},
-                ],
-            },
-        )
+        out = _post_json(f"{host}/v1/chat/completions", body)
         choices = out.get("choices") or []
         if not choices:
             raise HostError("invalid host response: no choices")
@@ -76,18 +127,18 @@ def chat(
         return content.strip()
     except HostError:
         # Fall back to native Ollama /api/chat.
-        out = _post_json(
-            f"{host}/api/chat",
-            {
-                "model": tag,
-                "stream": False,
-                "messages": [
-                    {"role": "system", "content": sys_msg},
-                    {"role": "user", "content": text},
-                ],
-                "options": {"temperature": temperature},
-            },
-        )
+        ollama_body: dict[str, Any] = {
+            "model": tag,
+            "stream": False,
+            "messages": [
+                {"role": "system", "content": sys_msg},
+                {"role": "user", "content": text},
+            ],
+            "options": {"temperature": temperature},
+        }
+        if max_tokens is not None:
+            ollama_body["options"]["num_predict"] = int(max_tokens)
+        out = _post_json(f"{host}/api/chat", ollama_body)
         content = (out.get("message") or {}).get("content")
         if not isinstance(content, str) or not content.strip():
             raise HostError("invalid ollama response: empty content")
@@ -99,8 +150,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("prompt", nargs="?", default="What is the lead product?")
     ap.add_argument("--model", default=None)
     ap.add_argument("--base-url", default=None)
+    ap.add_argument("--max-tokens", type=int, default=None)
+    ap.add_argument("--health", action="store_true", help="Probe host tags and exit")
     args = ap.parse_args(argv)
-    print(chat(args.prompt, model=args.model, base_url=args.base_url))
+    if args.health:
+        print(json.dumps(health(args.base_url), indent=2))
+        return 0 if health(args.base_url).get("ok") else 1
+    print(
+        chat(
+            args.prompt,
+            model=args.model,
+            base_url=args.base_url,
+            max_tokens=args.max_tokens,
+        )
+    )
     return 0
 
 
