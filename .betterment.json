@@ -1,0 +1,19 @@
+{
+    "higher_is_better":  [
+
+                         ],
+    "gate_cmds":  [
+
+                  ],
+    "test_cmd":  [
+                     "node",
+                     "docs/site/scripts/check-prices.mjs"
+                 ],
+    "branch":  "betterment/x22-lab",
+    "timeout_sec":  180,
+    "bench_cmd":  [
+                      "node",
+                      "--test",
+                      "docs/site/api/lib/price-sweep.test.mjs"
+                  ]
+}
