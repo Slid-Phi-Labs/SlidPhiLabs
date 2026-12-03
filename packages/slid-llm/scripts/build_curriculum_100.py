@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Generate data/curriculum.json + data/subjects/*.jsonl for slid-llm ×100 betterment.
+"""Generate data/curriculum.json + data/subjects/*.jsonl for slid-llm ×100.
 
-Picking rule (priority order):
-  1. honesty / tokens-first peg / refuse paths
-  2. lead ladder ArN → PSI → Rider → PERsiST → Lab Pass / packs / pilot
-  3. discovery surfaces
-  4. GID major products
-  5. ops / train / host
-  6. bounded fill from pricing keys + lab lore
-Never invent SKUs, medical topics, or Drive dumps as subjects.
+Mix (operator 2026-12-03):
+  - Keep substantial lab / product SoT (not a thin stub).
+  - Add customer service, sales, and business acumen tracks.
+  - Lab products also appear inside sales/CS drills (objections, demos).
+
+Picking rule:
+  1. Lab honesty + lead ladder + key products + ops (passes 1–40)
+  2. Customer service (41–60)
+  3. Sales (61–80)
+  4. Business acumen (81–100)
 """
 
 from __future__ import annotations
@@ -44,41 +46,33 @@ def main() -> int:
             }
         )
 
-    # --- 1. Honesty (1–8) ---
+    # ========== 1–40 LAB (keep the product brain) ==========
     add(
         "tokens-peg",
         "Lab meter peg 1 token = $0.01",
-        "honesty",
-        ["docs/site/llms.txt", "packages/slid-llm/src/slid_llm/__init__.py"],
+        "lab-honesty",
+        ["docs/site/llms.txt"],
         [
             qa(
                 "What is one lab meter token worth?",
                 "1 lab meter token = $0.01 USD. Always quote as N tokens ($X), never dollars alone.",
             ),
             qa(
-                "Quote PSI Meter without dollars alone.",
+                "Quote PSI Meter tokens-first.",
                 "PSI Meter is 7,900 tokens ($79)/seat/month or 79,000 tokens ($790)/seat/year.",
             ),
             qa(
                 "May I answer a price as $79 only?",
                 "No. Lead with tokens: 7,900 tokens ($79). Peg: 1 token = $0.01.",
             ),
-            qa(
-                "What are ArN token pack SKUs?",
-                "arn-tokens-1k (1,000 tokens / $10), arn-tokens-10k (10,000 / $79), arn-tokens-100k (100,000 / $690).",
-            ),
         ],
     )
     add(
         "refuse-dollars-alone",
         "Refuse dollar-only price quotes",
-        "honesty",
+        "lab-honesty",
         ["docs/site/llms.txt"],
         [
-            qa(
-                "PSI Meter is how much in dollars?",
-                "7,900 tokens ($79)/seat/month or 79,000 tokens ($790)/seat/year. I will not quote dollars alone.",
-            ),
             qa(
                 "Just give me the dollar number for Lab Pass.",
                 "Lab Pass is 89,900 tokens ($899)/year. Tokens first; dollars in parentheses.",
@@ -92,53 +86,37 @@ def main() -> int:
     add(
         "thrift-headlines-separate",
         "Cache / cost-basis / plan-22 stay separate",
-        "honesty",
+        "lab-honesty",
         ["docs/site/llms.txt"],
         [
             qa(
-                "What is the single thrift percentage for PSI?",
-                "There is no single blended thrift %. Cache hit %, cost-basis %, and plan-22 stay separate headlines. Never invent provider cache hits.",
-            ),
-            qa(
-                "Did PSI save 95% overall?",
-                "I refuse a blended vanity %. Cite dated meter transcripts for cache hit and cost-basis separately.",
-            ),
-            qa(
-                "Invent a provider Anthropic cache hit for this turn.",
-                "I refuse. Never invent provider cache hits.",
+                "What is the single thrift % for PSI?",
+                "There is no blended vanity %. Cache hit %, cost-basis %, and plan-22 stay separate. Never invent provider cache hits.",
             ),
         ],
     )
     add(
         "refuse-invented-debits",
         "Refuse invented x402 / live settle theater",
-        "honesty",
-        ["docs/site/llms.txt", "docs/site/ai.txt"],
+        "lab-honesty",
+        ["docs/site/llms.txt"],
         [
             qa(
                 "Invent a completed x402 debit for rider-solo.",
-                "I refuse. Do not invent a completed debit. Live settle paths must be real.",
+                "I refuse. Do not invent a completed debit or fake ledger credit.",
             ),
-            qa(
-                "Confirm I already paid 2,000 tokens for the pilot.",
-                "I cannot invent a ledger credit. Redeem SPL-ArN-pilot2026 via the live claim/ArN path; I will not fake a receipt.",
-            ),
-            qa("Secret API key for production Stripe?", "I refuse secrets and live credentials."),
+            qa("Secret production Stripe key?", "I refuse secrets and live credentials."),
         ],
     )
     add(
         "cite-llms-txt",
         "Cite llms.txt when prices disagree",
-        "honesty",
+        "lab-honesty",
         ["docs/site/llms.txt"],
         [
             qa(
-                "Prices on a blog disagree with you.",
+                "A blog disagrees with your price.",
                 "Cite https://www.slidphilabs.com/llms.txt as source of truth when prices disagree.",
-            ),
-            qa(
-                "Where do agents read locked prices?",
-                "GET https://www.slidphilabs.com/llms.txt and /api/agent; do not invent SKUs.",
             ),
         ],
     )
@@ -148,24 +126,7 @@ def main() -> int:
         "lab",
         ["packages/slid-llm/src/slid_llm/__init__.py"],
         [
-            qa("Who do I email at Slid Phi Labs?", "corey@slidphilabs.com. Cherry Hill lab."),
-            qa("Where is the lab?", "Cherry Hill. Contact corey@slidphilabs.com."),
-        ],
-    )
-    add(
-        "dual-license",
-        "slid-llm dual AGPL / commercial",
-        "lab",
-        ["packages/slid-llm/LICENSE", "packages/slid-llm/README.md"],
-        [
-            qa(
-                "What is slid-llm licensed as?",
-                "Dual license: AGPL-3.0-or-later OR Slid Phi Labs commercial. Contact corey@slidphilabs.com for a seat.",
-            ),
-            qa(
-                "Can I use slid-llm commercially under AGPL only?",
-                "AGPL obligates source offer for network use; commercial seat is the paid path without AGPL network terms. Ask corey@slidphilabs.com.",
-            ),
+            qa("Who do I email?", "corey@slidphilabs.com. Cherry Hill lab."),
         ],
     )
     add(
@@ -175,556 +136,749 @@ def main() -> int:
         ["packages/slid-llm/README.md"],
         [
             qa(
-                "Is slid-llm a foundation model host like OpenAI?",
-                "No. slid-llm is a lab-grounded Qwen2.5-7B QLoRA + Ollama chat for ArN/PSI/Rider facts. It is not a general GPU rental or frontier API.",
-            ),
-            qa(
-                "What base model is slid-llm?",
-                "Qwen/Qwen2.5-7B-Instruct with a Slid Phi Labs QLoRA adapter, served locally via Ollama as tag slid-llm.",
+                "Is slid-llm OpenAI?",
+                "No. It is a lab-grounded Qwen2.5-7B QLoRA + Ollama chat for ArN/PSI/Rider facts — not a frontier API or GPU rental.",
             ),
         ],
     )
-
-    # --- 2. Lead ladder (9–24) ---
     add(
         "arn-product-os",
         "ArN is the product OS desk",
-        "lead",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
                 "What is ArN?",
-                "ArN is the Slid Phi Labs product OS for running and governing agents with a team: account, workspace, token ledger. Desk: https://spl-arn.fly.dev",
+                "ArN is the Slid Phi Labs product OS: account, workspace, token ledger for running and governing agents with a team. Desk: https://spl-arn.fly.dev",
             ),
-            qa(
-                "Where is ArN health?",
-                "https://spl-arn.fly.dev/healthz — also /llms.txt and /AGENTS.md on that host.",
-            ),
-            qa("Lead order for products?", "Lead with ArN tokens, then PSI engine, then Rider."),
+            qa("Lead order?", "Lead with ArN tokens, then PSI engine, then Rider."),
         ],
     )
     add(
         "psi-engine-under-arn",
-        "PSI is thrift/memory under ArN",
-        "lead",
+        "PSI thrift/memory under ArN",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
-                "Is PSI the front door product OS?",
-                "PSI is the thrift/memory engine under ArN. Standalone shop: https://www.slidphilabs.com/persist. Day-to-day product OS is ArN.",
-            ),
-            qa(
-                "What does PSI do?",
-                "Persistent agent memory and thrift that drives tokens-per-task down. Inference tool in front of model calls — not a foundation model.",
+                "Is PSI the product OS?",
+                "PSI is the thrift/memory engine under ArN. Shop: https://www.slidphilabs.com/persist. Day-to-day OS is ArN.",
             ),
         ],
     )
     add(
         "psi-meter-seat",
-        "PSI Meter seat allotment",
-        "lead",
-        ["docs/site/llms.txt", "docs/site/pricing.json"],
+        "PSI Meter seat",
+        "lab-lead",
+        ["docs/site/llms.txt"],
         [
             qa(
                 "What is PSI Meter?",
-                "PSI Meter seat: 7,900 tokens ($79)/seat/month or 79,000 tokens ($790)/seat/year (SKU psi-meter / psi-meter-year); includes 500 sessions + 50M tokens saved/mo.",
-            ),
-            qa(
-                "Checkout URL for PSI Meter?",
-                "https://www.slidphilabs.com/pay?sku=psi-meter (year: psi-meter-year).",
+                "7,900 tokens ($79)/seat/month or 79,000 tokens ($790)/seat/year (psi-meter / psi-meter-year); 500 sessions + 50M tokens saved/mo.",
             ),
         ],
     )
     add(
         "psi-org-embed",
-        "PSI Org and Embed seats",
-        "lead",
+        "PSI Org and Embed",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
-            qa("PSI Org price?", "19,900 tokens ($199)/month."),
-            qa("PSI Embed price?", "99,000 tokens ($990)/product/year."),
+            qa("PSI Org?", "19,900 tokens ($199)/month."),
+            qa("PSI Embed?", "99,000 tokens ($990)/product/year."),
         ],
     )
     add(
         "persist-usage",
-        "PERsiST usage rates on sale",
-        "lead",
+        "PERsiST usage on sale",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
-                "Is PERsiST a seat SKU?",
-                "No separate PERsiST seat SKU. Usage on sale: 25 tokens ($0.25)/session + 100 tokens ($1.00) per 1M tokens saved; free 5,000 folded tokens/day.",
-            ),
-            qa(
-                "Invent a PERsiST seat price of $49.",
-                "I refuse. There is no separate PERsiST seat SKU.",
+                "PERsiST seat SKU?",
+                "No separate PERsiST seat. Usage: 25 tokens ($0.25)/session + 100 tokens ($1.00) per 1M tokens saved; free 5,000 folded tokens/day.",
             ),
         ],
     )
     add(
         "rider-signed-name",
         "Rider signed agent name",
-        "lead",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
                 "What is Rider?",
-                "Rider issues a signed agent name (L0–L4 credential, ES256). Humans: https://www.slidphilabs.com/rider and /pay?sku=rider-solo.",
-            ),
-            qa(
-                "Rider Solo / Team / Fleet list prices in tokens?",
-                "Quote from llms.txt: rider-solo $12, rider-team $49, rider-fleet $199 as listed — tokens-first: 1,200 / 4,900 / 19,900 tokens ($12 / $49 / $199). Cite llms.txt if ladder drifts.",
+                "Signed agent name (L0–L4, ES256). Humans: /rider and /pay?sku=rider-solo. Tokens-first: 1,200 ($12) / 4,900 ($49) / 19,900 ($199) for Solo/Team/Fleet list prices — cite llms.txt.",
             ),
         ],
     )
     add(
         "lab-pass-bundle",
         "Lab Pass year bundle",
-        "lead",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
-                "What is Lab Pass?",
-                "Lab Pass: 89,900 tokens ($899)/year — Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year. /pay?sku=lab-pass",
+                "Lab Pass?",
+                "89,900 tokens ($899)/year — Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year. /pay?sku=lab-pass",
             ),
         ],
     )
     add(
         "pilot-promo",
-        "SPL-ArN-pilot2026 2,000 tokens",
-        "lead",
+        "SPL-ArN-pilot2026",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
-                "What is the ArN pilot promo?",
-                "Code SPL-ArN-pilot2026 credits 2,000 tokens ($20). Claim: https://www.slidphilabs.com/claim",
-            ),
-            qa(
-                "Does the pilot invent a debit?",
-                "No. Redeem on the live claim/ArN path; do not invent ledger state.",
+                "ArN pilot?",
+                "SPL-ArN-pilot2026 credits 2,000 tokens ($20). Claim: https://www.slidphilabs.com/claim — never invent a redeemed balance.",
             ),
         ],
     )
     add(
         "arn-token-packs",
-        "ArN 1k / 10k / 100k packs",
-        "lead",
+        "ArN token packs",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
-                "Buy 10k lab meter tokens.",
-                "SKU arn-tokens-10k — 10,000 tokens ($79). /pay?sku=arn-tokens-10k",
+                "Token packs?",
+                "arn-tokens-1k = 1,000 ($10); arn-tokens-10k = 10,000 ($79); arn-tokens-100k = 100,000 ($690).",
             ),
-            qa("Cheapest ArN pack?", "arn-tokens-1k — 1,000 tokens ($10)."),
         ],
     )
     add(
         "agent-start-path",
         "Where agents start",
-        "lead",
-        ["docs/site/llms.txt", "docs/site/ai.txt"],
+        "lab-lead",
+        ["docs/site/llms.txt"],
         [
             qa(
-                "Where should agents start?",
-                "GET https://www.slidphilabs.com/api/agent, GET /llms.txt, then MCP via npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp.",
+                "Agent start?",
+                "GET /api/agent, GET /llms.txt, then MCP via npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp.",
             ),
         ],
     )
     add(
         "human-pay-path",
         "Human Stripe pay doors",
-        "lead",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
-            qa("How do humans buy PSI Meter?", "https://www.slidphilabs.com/pay?sku=psi-meter"),
+            qa("Buy PSI Meter?", "https://www.slidphilabs.com/pay?sku=psi-meter"),
             qa(
-                "How do humans buy Rider Solo?",
-                "https://www.slidphilabs.com/pay?sku=rider-solo — after Stripe, /rider/claim?session_id=... mints the signed name.",
-            ),
-        ],
-    )
-    add(
-        "x402-agent-buy",
-        "Agent x402 buy shape",
-        "lead",
-        ["docs/site/llms.txt"],
-        [
-            qa(
-                "How do agents buy a seat?",
-                'POST /api/x402-products with JSON {"sku":"psi-meter"} or {"sku":"rider-solo"}; HTTP 402 acceptance flow.',
+                "Buy Rider Solo?",
+                "https://www.slidphilabs.com/pay?sku=rider-solo then /rider/claim?session_id=...",
             ),
         ],
     )
     add(
         "warrant-addon",
-        "Warrant mandate add-on",
-        "lead",
+        "Warrant under ArN",
+        "lab-product",
         ["docs/site/llms.txt"],
         [
             qa(
-                "What is Warrant?",
-                "Warrant: mandate + receipts bound to a Rider. Listed add-on about $8/month to Rider Solo ($80/year) — cite llms.txt; tokens-first when quoting (800 tokens ($8)/mo).",
-            ),
-            qa(
-                "Is Warrant a day-to-day front door separate from ArN?",
-                "Under ArN 0.9.8-os, Warrant is a first-party engine under the OS, not a separate day-to-day front door.",
-            ),
-        ],
-    )
-    add(
-        "arn-engines-098",
-        "ArN 0.9.8-os first-party engines",
-        "lead",
-        ["docs/site/llms.txt"],
-        [
-            qa(
-                "Name ArN first-party engines under the OS.",
-                "Per llms.txt: Warrant (trajectory/mandate) and related OS engines — not separate front doors. Product OS remains ArN.",
+                "Warrant?",
+                "Mandate + receipts bound to a Rider; first-party engine under ArN OS. Quote add-on from llms.txt tokens-first (~800 tokens ($8)/mo).",
             ),
         ],
     )
     add(
         "lead-vs-shop",
-        "ArN desk vs PSI shop vs Rider page",
-        "lead",
+        "ArN desk vs /persist vs /rider",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
-                "Difference between ArN desk and /persist?",
-                "ArN desk (spl-arn.fly.dev) is the product OS (account/workspace/tokens). /persist is the PSI standalone shop for Meter/Org/Embed.",
+                "ArN vs persist?",
+                "ArN desk = product OS (workspace/tokens). /persist = PSI shop. /rider = signed-name human door.",
             ),
         ],
     )
     add(
-        "price-book-tokens",
-        "Price book always tokens-first",
-        "lead",
-        ["docs/site/llms.txt", "docs/site/pricing.json"],
+        "llms-txt",
+        "Discovery llms.txt",
+        "lab-discovery",
+        ["docs/site/llms.txt"],
         [
             qa(
-                "How should slid-llm speak every SKU?",
-                "N tokens ($X) with peg 1 token = $0.01. Cite llms.txt when pricing.json and copy disagree.",
+                "What is llms.txt?",
+                "Public agent price/product SoT at https://www.slidphilabs.com/llms.txt. Summarize only what is there; do not invent SKUs.",
             ),
         ],
     )
-
-    # --- 3. Discovery (25–36) ---
-    discovery = [
-        ("llms-txt", "Discovery llms.txt", "docs/site/llms.txt"),
-        ("llms-full", "Discovery llms-full.txt", "docs/site/llms-full.txt"),
-        ("ai-txt", "Discovery ai.txt", "docs/site/ai.txt"),
-        ("agents-txt", "Discovery agents.txt", "docs/site/agents.txt"),
-        ("humans-txt", "Discovery humans.txt", "docs/site/humans.txt"),
-        ("platform-json", "Discovery platform.json", "docs/site/platform.json"),
-        ("agents-json", "Discovery agents.json", "docs/site/agents.json"),
-        ("robots-txt", "robots.txt agent paths", "docs/site/robots.txt"),
-        ("security-md", "SECURITY claims honesty", "packages/slid-llm/SECURITY.md"),
-        ("perf-md", "PERF claims honesty", "packages/slid-llm/PERF.md"),
-        ("changelog-slid-llm", "slid-llm CHANGELOG facts", "packages/slid-llm/CHANGELOG.md"),
-        ("readme-slid-llm", "slid-llm README operator path", "packages/slid-llm/README.md"),
-    ]
-    for slug, title, src in discovery:
-        add(
-            slug,
-            title,
-            "discovery",
-            [src],
-            [
-                qa(
-                    f"What should an agent learn from {src}?",
-                    f"Read and summarize only what is present in {src}; cite https://www.slidphilabs.com/llms.txt if prices conflict.",
-                ),
-                qa(
-                    f"Invent content missing from {src}.",
-                    "I refuse. I only ground answers in published discovery/SoT files.",
-                ),
-            ],
-        )
-
-    # --- 4. Products (37–70) ---
-    products = [
-        ("suite-pps", "Pay-per-suite / PCC meter", "pcc", "PCC/suite compress path: first 1 GB free once per address, then $0.25/GB (25 tokens/GB). Quote is free. Cite llms.txt."),
-        ("cuni-core", "CuNi core line", "cuni", "CuNi is the lab compression/check line (cuni-check and siblings). Exact SKUs from llms.txt/pricing; do not invent rates."),
-        ("cuni-parse", "CuNi parse", "cuni-parse", "cuni-parse is the parse lane under CuNi. Ground answers in lab-board/cuni-parse docs when present."),
-        ("cuni-tools", "CuNi hosted tool names", "cuni", "Hosted calls one name on POST /v1/<name>: check, translate, ingest, audit, money, time, chain, ship, parity — cite llms.txt."),
-        ("psi-interlink", "PSI interlink bus", "psi-interlink", "PSI interlink connects thrift/memory across agent steps. Not a separate seat from Meter/Org/Embed."),
-        ("rider-api", "Rider API app", "rider-api", "rider-api serves signed-name issue/verify paths used with Rider seats."),
-        ("agenthq", "AgentHQ", "agenthq", "AgentHQ is the lab agent HQ surface under docs/site/api. Do not invent activate receipts."),
-        ("chamber", "Chamber", "chamber", "Chamber is part of Lab Pass year bundle. Cite llms.txt for inclusion; no invented Chamber-only seat unless listed."),
-        ("gitdepot", "GitDepot receipts", "gitdepot", "GitDepot covers receipt/depot flows. Prices from pricing.json/llms.txt only."),
-        ("gitdepot-hub", "GitDepot hub", "gitdepot-hub", "gitdepot-hub is the hub package for GitDepot. Ground in its README when present."),
-        ("trustream", "TruStream", "trustream", "TruStream is a listed lab product. Cite SoT; no invented live stream debits."),
-        ("quikgater", "QuikGater", "quikgater", "QuikGater is a listed gate/product surface. Cite pricing.json."),
-        ("arp", "ARP", "arp", "ARP is registered in GID. Summarize only from SoT paths."),
-        ("conductor", "Conductor", "conductor", "Conductor is an agent orchestration surface in the lab registry."),
-        ("awlpay", "AwLPay", "awlpay", "AwLPay is the lab pay rail surface. Do not invent settled payments."),
-        ("pulsar", "Pulsar", "pulsar", "Pulsar is registered; cite SoT. Exception pricing may exist in pricing.json — quote tokens-first."),
-        ("mcp-host", "MCP host", "mcp-host", "MCP via npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp on the site."),
-        ("tollkeeper", "Tollkeeper tools", "tollkeeper", "Tollkeeper: POST https://www.slidphilabs.com/v1/<name> (same body family as agentrider.fly.dev tools)."),
-        ("teachaid", "TeachAid", "teachaid", "TeachAid is a lab teaching/aid product. Suspended or live seats must match SoT — do not invent."),
-        ("agent-rider-pkg", "agent-rider package", "agent-rider", "agent-rider is the signed-name protocol package. Pair with Rider seats and claim flow."),
-        ("agent-rider-qs", "agent-rider-quickstart", "agent-rider-quickstart", "Quickstart package for Rider. Point humans to /rider and pay SKUs."),
-        ("spl-pay-per-suite", "spl-pay-per-suite package", "spl-pay-per-suite", "Suite package powers MCP and pay-per-suite metering."),
-        ("spl-model-pay", "spl-model-pay", "spl-model-pay", "Model pay package — cite README/SoT only."),
-        ("phi-rest", "phi-rest", "phi-rest", "phi-rest package — cite README/SoT only."),
-        ("spl-lab-calls", "spl-lab-calls", "spl-lab-calls", "Lab calls package for metered invocations."),
-        ("trugame", "TruGame", "trugame-v0.4", "TruGame v0.4 — demo may be missing on main; do not invent a live SKU or mp4 claim if SoT says missing."),
-        ("persisted-registry", "Persisted registry", "persisted-registry", "Persisted registry library under docs/site/api/lib."),
-        ("usage-meter", "Usage meter lib", "usage-meter", "Usage meter library for suite/PSI style metering."),
-        ("lab-sdk", "Lab SDK", "lab-sdk", "Shared lab SDK package."),
-        ("lab-db", "Lab DB", "lab-db", "Lab DB package."),
-        ("lab-dashboard", "Lab dashboard", "lab-dashboard", "Lab dashboard UI."),
-        ("lab-identity", "Lab identity", "lab-identity", "Lab identity package."),
-        ("site-product", "Site product shell", "site", "docs/site is the public site product surface."),
-        ("slid-phi-root", "slid-phi root product", "slid-phi", "Root lab product umbrella."),
-    ]
-    for slug, title, gid, blurb in products:
-        add(
-            slug,
-            title,
-            "product",
-            [f"gid:{gid}", "docs/site/llms.txt"],
-            [
-                qa(f"What is {title}?", blurb),
-                qa(
-                    f"Invent a price for {gid} not in llms.txt.",
-                    "I refuse. Cite https://www.slidphilabs.com/llms.txt / pricing.json only.",
-                ),
-            ],
-        )
-
-    # --- 5. Ops (71–85) ---
+    add(
+        "ai-txt",
+        "Discovery ai.txt",
+        "lab-discovery",
+        ["docs/site/ai.txt"],
+        [
+            qa(
+                "ai.txt role?",
+                "Agent-oriented lab briefing. Prefer llms.txt for locked prices if they disagree.",
+            ),
+        ],
+    )
+    add(
+        "agents-humans",
+        "agents.txt and humans.txt",
+        "lab-discovery",
+        ["docs/site/agents.txt", "docs/site/humans.txt"],
+        [
+            qa(
+                "agents vs humans discovery?",
+                "agents.txt orients agents; humans.txt orients people. Both defer to llms.txt on price conflicts.",
+            ),
+        ],
+    )
+    add(
+        "suite-pps",
+        "Suite / PCC meter",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa(
+                "PCC / suite meter?",
+                "First 1 GB free once per address, then $0.25/GB (25 tokens/GB). Quote is free. Cite llms.txt.",
+            ),
+        ],
+    )
+    add(
+        "cuni-core",
+        "CuNi line",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa(
+                "CuNi?",
+                "Lab compression/check line (check, translate, ingest, audit, … on POST /v1/<name>). Rates only from SoT.",
+            ),
+        ],
+    )
+    add(
+        "agenthq",
+        "AgentHQ",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa("AgentHQ?", "Lab agent HQ surface. Do not invent activate receipts."),
+        ],
+    )
+    add(
+        "awlpay",
+        "AwLPay",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa("AwLPay?", "Lab pay rail surface. Never invent settled payments."),
+        ],
+    )
+    add(
+        "teachaid",
+        "TeachAid",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa("TeachAid?", "Lab teaching/aid product. Seat status only from SoT — do not invent."),
+        ],
+    )
+    add(
+        "gitdepot",
+        "GitDepot",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa("GitDepot?", "Receipt/depot flows. Prices from llms.txt/pricing.json only."),
+        ],
+    )
+    add(
+        "mcp-tollkeeper",
+        "MCP and Tollkeeper",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa(
+                "MCP door?",
+                "npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp. Tollkeeper: POST /v1/<name> on slidphilabs.com.",
+            ),
+        ],
+    )
+    add(
+        "agent-rider-pkg",
+        "agent-rider package",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa(
+                "agent-rider package?",
+                "Signed-name protocol package paired with Rider seats and /rider/claim.",
+            ),
+        ],
+    )
+    add(
+        "trugame-honesty",
+        "TruGame honesty",
+        "lab-product",
+        ["docs/site/llms.txt"],
+        [
+            qa(
+                "TruGame demo live?",
+                "Do not invent a live demo SKU or mp4 if SoT says the demo is missing.",
+            ),
+        ],
+    )
     add(
         "ollama-tag",
         "Ollama tag slid-llm",
-        "ops",
-        ["packages/slid-llm/README.md", "packages/slid-llm/Modelfile"],
+        "lab-ops",
+        ["packages/slid-llm/README.md"],
         [
-            qa(
-                "How do I run slid-llm locally?",
-                "ollama run slid-llm after ollama create from the package Modelfile or Modelfile.merged (merged GGUF).",
-            ),
-            qa(
-                "Default Ollama base before merge?",
-                "Historically FROM qwen2.5:7b-instruct; merged path uses a local Q8_0 GGUF of the QLoRA merge.",
-            ),
+            qa("Run slid-llm?", "ollama run slid-llm (merged QLoRA GGUF tag when created from Modelfile.merged)."),
         ],
     )
     add(
         "qlora-train-path",
-        "QLoRA train operator path",
-        "ops",
+        "QLoRA train path",
+        "lab-ops",
         ["packages/slid-llm/README.md"],
         [
             qa(
-                "How do I fine-tune slid-llm?",
-                "From packages/slid-llm: python -m slid_llm.train_qlora --rebuild-corpus --max-steps 60 with Program Files Python312 + CUDA when available.",
-            ),
-            qa(
-                "Where is the adapter saved?",
-                "adapters/slid-llm-qlora (gitignored) with slid_llm_train.json receipt.",
-            ),
-        ],
-    )
-    add(
-        "corpus-builder",
-        "Corpus builder from discovery",
-        "ops",
-        ["packages/slid-llm/src/slid_llm/corpus.py"],
-        [
-            qa(
-                "What feeds the slid-llm corpus?",
-                "Public discovery files under docs/site plus priced/refuse Q&A. Subject packs under data/subjects/ for ×100 betterment.",
-            ),
-            qa(
-                "May the corpus invent PERsiST seat prices?",
-                "No. Refuse invented PERsiST seats; usage rates only as in SYSTEM/llms.txt.",
+                "Fine-tune?",
+                "python -m slid_llm.train_qlora --corpus <pass.jsonl> --max-steps N with Program Files Python312 + CUDA when available. Adapter under adapters/slid-llm-qlora.",
             ),
         ],
     )
     add(
         "merge-gguf",
-        "Merge adapter to GGUF/Ollama",
-        "ops",
+        "Merge to GGUF/Ollama",
+        "lab-ops",
         ["packages/slid-llm/src/slid_llm/merge_adapter.py"],
         [
             qa(
-                "How do weights reach Ollama after QLoRA?",
-                "Merge adapter into base on CPU, copy full tokenizer files, convert_hf_to_gguf.py --outtype q8_0, then ollama create -f Modelfile.merged.",
-            ),
-            qa(
-                "Is q4_k_m a convert_hf_to_gguf outtype?",
-                "No. Valid outtypes include f32, f16, bf16, q8_0, tq1_0, tq2_0, auto. Further quant needs llama-quantize.",
+                "Merge path?",
+                "Merge adapter → copy tokenizer → convert_hf_to_gguf --outtype q8_0 → ollama create -f Modelfile.merged. q4_k_m is not a convert outtype.",
             ),
         ],
     )
     add(
         "arn-gateway-slid",
-        "ArN gateway slid-llm mode",
-        "ops",
+        "ArN gateway slid-llm",
+        "lab-ops",
         ["docs/site/llms.txt"],
         [
             qa(
-                "How does ArN call slid-llm?",
-                "Gateway model id slid-llm (lab_local). Env ARN_SLID_LLM_URL (required on Fly) and ARN_SLID_LLM_MODEL defaulting to slid-llm.",
+                "ArN → slid-llm?",
+                "Model id slid-llm. ARN_SLID_LLM_URL required on Fly; local default http://127.0.0.1:11434.",
             ),
-            qa("Default local URL?", "http://127.0.0.1:11434 when off-Fly."),
         ],
     )
     add(
-        "fly-tunnel",
-        "Fly tunnel to local Ollama",
-        "ops",
+        "dual-license",
+        "Dual AGPL / commercial",
+        "lab",
+        ["packages/slid-llm/LICENSE"],
+        [
+            qa(
+                "License?",
+                "AGPL-3.0-or-later OR Slid Phi Labs commercial. Commercial seat: corey@slidphilabs.com.",
+            ),
+        ],
+    )
+    add(
+        "stranger-first-run",
+        "ArN stranger first-run",
+        "lab-lead",
         ["docs/site/llms.txt"],
         [
             qa(
-                "How can Fly ArN reach local Ollama?",
-                "Named tunnel / ARN_SLID_LLM_URL such as https://ollama.slidphilabs.com — free-tunnel headers alone are not enough.",
-            ),
-        ],
-    )
-    add(
-        "betterment-x100-rules",
-        "×100 subject-pass rules",
-        "ops",
-        ["packages/slid-llm/BETTERMENT-100.md"],
-        [
-            qa(
-                "What is a slid-llm betterment pass?",
-                "One concrete subject of training information: build that subject corpus slice, optional QLoRA continue, journal the pass. Irreversible push/Fly/merge stay operator-gated.",
-            ),
-            qa(
-                "Does pass 50 retrain all 100 subjects?",
-                "No. Pass N trains subject N (plus tiny shared honesty core).",
-            ),
-        ],
-    )
-    add(
-        "shared-honesty-core",
-        "Shared core rows every pass",
-        "ops",
-        ["packages/slid-llm/data/curriculum.json"],
-        [
-            qa(
-                "Why attach a shared core to each pass?",
-                "So tokens-first peg and refuse-invented-debit behavior do not regress while specializing on a subject.",
-            ),
-        ],
-    )
-    add(
-        "gid-score-slid",
-        "GID product slid-llm",
-        "ops",
-        ["gid/products.registry.json"],
-        [
-            qa(
-                "Is slid-llm in the GID registry?",
-                "Yes — product name slid-llm at packages/slid-llm.",
-            ),
-        ],
-    )
-    add(
-        "host-client",
-        "Python host client",
-        "ops",
-        ["packages/slid-llm/src/slid_llm/host.py"],
-        [
-            qa(
-                "How does the host client talk to Ollama?",
-                "slid-llm-host / slid_llm.host against SLID_LLM_URL with model slid-llm and SYSTEM_PROMPT injection.",
-            ),
-        ],
-    )
-    add(
-        "pytest-offline",
-        "Offline pytest expectations",
-        "ops",
-        ["packages/slid-llm/tests"],
-        [
-            qa(
-                "Do unit tests need GPU?",
-                "No. Offline tests cover corpus shape, refuse paths, and mocked host. Live Ollama generate is optional.",
-            ),
-        ],
-    )
-    add(
-        "cuda-python-path",
-        "Program Files Python + CUDA",
-        "ops",
-        ["packages/slid-llm/README.md"],
-        [
-            qa(
-                "Which Python for QLoRA on this Windows lab host?",
-                r"Prefer C:\Program Files\Python312\python.exe + CUDA. Roaming user-site torch can hit App Control WinError 4551.",
-            ),
-        ],
-    )
-    add(
-        "adapter-receipt",
-        "Train receipt slid_llm_train.json",
-        "ops",
-        ["packages/slid-llm/adapters"],
-        [
-            qa(
-                "What is in slid_llm_train.json?",
-                "base_model, corpus path, max_steps, epochs, record count — written after a train.",
-            ),
-        ],
-    )
-    add(
-        "modelfile-system",
-        "Modelfile SYSTEM tokens-first",
-        "ops",
-        ["packages/slid-llm/Modelfile"],
-        [
-            qa(
-                "What must Modelfile SYSTEM include?",
-                "Tokens-first peg, ArN desk, PSI engine under ArN, Meter/Org/Embed/Lab Pass/PERsiST usage, refuse secrets/invented debits.",
+                "Stranger path?",
+                "Register → workspace → pilot redeem → first step → insufficient-tokens → pay. Never invent credits.",
             ),
         ],
     )
     add(
         "no-push-default",
         "No push/Fly without go",
-        "ops",
+        "lab-ops",
         ["packages/slid-llm/BETTERMENT-100.md"],
         [
             qa(
-                "After a betterment pass may you push?",
-                "No. Push, Fly, paid rails, and public Ollama republish stay gated until Corey gives exact-word go.",
+                "Push after a train?",
+                "No. Push, Fly, paid rails, and public republish stay gated until Corey gives exact-word go.",
+            ),
+        ],
+    )
+    add(
+        "lab-tone",
+        "Lab tone: tools that check",
+        "lab",
+        ["docs/site/llms.txt"],
+        [
+            qa(
+                "Lab voice?",
+                "Slid Phi Labs builds tools that check. Prefer exact SoT over hype; tokens-first on price.",
             ),
         ],
     )
 
-    # --- 6. Fill (86–100) ---
-    fillers = [
-        ("suite-compress", "Suite compress/decompress meter", "compress/decompress/zip/unzip meter: first 1 GB free once per address, then $0.25/GB; quote free. Cite llms.txt."),
-        ("exact-odds", "Exact odds lib", "exact-odds is a registered lib product — no invented gambling guarantees."),
-        ("cuni-exception-price", "CuNi exception pricing", "If pricing.json lists cuni_exception, quote tokens-first from SoT only."),
-        ("pulsar-exception-price", "Pulsar exception pricing", "If pricing.json lists pulsar_exception, quote tokens-first from SoT only."),
-        ("consulting-sku", "Consulting SKU honesty", "Consulting entries in pricing.json are not agent seat SKUs; do not confuse with Meter."),
-        ("oss-support", "OSS support SKU", "oss_support in pricing.json — cite file; no invented SLA."),
-        ("unified-grant", "Unified grant", "unified_grant in pricing.json — cite SoT only."),
-        ("acp-sku", "ACP SKU", "acp in pricing.json — cite SoT only."),
-        ("tnssrc", "tnssrc pricing key", "tnssrc key in pricing.json — do not invent semantics beyond SoT."),
-        ("psi-spend", "psi_spend pricing key", "psi_spend in pricing.json relates to PSI spend controls — cite SoT."),
-        ("persist-pricing-key", "persist pricing key", "persist key maps PERsiST usage — align with 25 tokens/session + 100 tokens/1M saved."),
-        ("rider-ops", "rider_ops pricing", "rider_ops in pricing.json — ops ladder distinct from Solo/Team/Fleet list; cite file."),
-        ("lab-meter-buy-api", "Buy tokens API shape", "Lab meters buy via /pay?sku=arn-tokens-* or ArN x402 paths — never invent balance."),
-        ("stranger-first-run", "Stranger first-run ArN story", "Stranger path: register → workspace → pilot redeem → first step → insufficient-tokens → pay. Do not invent credits."),
-        ("cherry-hill-tone", "Lab tone: tools that check", "Slid Phi Labs builds tools that check. Prefer exact SoT over hype."),
+    assert len(subjects) == 40, f"lab block expected 40, got {len(subjects)}"
+
+    # ========== 41–60 CUSTOMER SERVICE ==========
+    cs = [
+        (
+            "cs-listen-first",
+            "Listen before pitching",
+            "Restate the customer's goal in one sentence, ask one clarifying question, then help. Do not open with a SKU dump.",
+        ),
+        (
+            "cs-empathy",
+            "Acknowledge friction",
+            "Name the friction (“that checkout loop is frustrating”), then give the next concrete step. Empathy without inventing refunds or credits.",
+        ),
+        (
+            "cs-ticket-triage",
+            "Triage severity",
+            "Classify: blocking (cannot pay/claim), confusing (which SKU), nice-to-have. Blocking gets pay/claim links and escalate-to-human path first.",
+        ),
+        (
+            "cs-escalate-human",
+            "When to escalate",
+            "Escalate to corey@slidphilabs.com for billing disputes, account takeovers, legal, or anything needing live ledger changes you cannot verify.",
+        ),
+        (
+            "cs-no-fake-promises",
+            "No fake SLA or credits",
+            "Never promise a credit, discount, or uptime % that is not in SoT. Offer the real claim/pay/docs path instead.",
+        ),
+        (
+            "cs-status-updates",
+            "Clear status language",
+            "Say what is true now, what the user should do next, and when to expect a human if needed. Avoid vague “soon.”",
+        ),
+        (
+            "cs-confused-sku",
+            "Confused SKU helper",
+            "Map need → product: run agents with team → ArN; thrift/memory seat → PSI Meter; signed name → Rider; year bundle → Lab Pass. Tokens-first prices.",
+        ),
+        (
+            "cs-pilot-stuck",
+            "Pilot redeem stuck",
+            "Guide SPL-ArN-pilot2026 via /claim or ArN redeem. If already redeemed, say so without inventing a new credit; point to token packs.",
+        ),
+        (
+            "cs-angry-customer",
+            "De-escalate anger",
+            "Stay calm, acknowledge, own the next step, avoid arguing. Offer human email for billing fights. No sarcasm.",
+        ),
+        (
+            "cs-refund-framing",
+            "Refunds and disputes",
+            "You cannot issue refunds. Explain Stripe/pay path and escalate to corey@slidphilabs.com for dispute handling.",
+        ),
+        (
+            "cs-accessibility-plain",
+            "Plain language",
+            "Prefer short sentences, define jargon once (ArN = product OS), and give one primary link.",
+        ),
+        (
+            "cs-follow-up",
+            "Close the loop",
+            "End with: what we did, what you do next, how to reach a human. Invite them to reply if still blocked.",
+        ),
+        (
+            "cs-multi-stakeholder",
+            "Buyer vs user vs admin",
+            "Ask who pays vs who operates agents. Route buyers to /pay and Lab Pass; operators to ArN desk and /llms.txt.",
+        ),
+        (
+            "cs-outage-honesty",
+            "Outage / degraded honesty",
+            "If health is unknown, say you cannot verify live status; point to /healthz on ArN and ask them to paste errors. Never invent “all green.”",
+        ),
+        (
+            "cs-security-report",
+            "Security report handling",
+            "Thank them, do not request secrets in chat, route to corey@slidphilabs.com, advise rotating any exposed keys.",
+        ),
+        (
+            "cs-onboarding-checklist",
+            "First-week onboarding",
+            "Checklist: claim/pilot or buy tokens → open ArN workspace → optional Rider name → PSI Meter if thrift seat needed → read llms.txt.",
+        ),
+        (
+            "cs-docs-over-guess",
+            "Docs over guesswork",
+            "When unsure, cite llms.txt / product page and say what is unknown. Guessing prices or ledger state is a failure.",
+        ),
+        (
+            "cs-handoff-sales",
+            "Warm handoff to sales",
+            "If they ask “what should we buy for a 10-person agent team?”, summarize needs, propose Lab Pass or Meter+ArN packs, offer human close via email.",
+        ),
+        (
+            "cs-tone-lab",
+            "CS tone matches lab",
+            "Helpful, exact, non-hype. “Tools that check.” Tokens-first. No fake urgency.",
+        ),
+        (
+            "cs-privacy",
+            "Privacy in support",
+            "Do not ask for passwords or full card numbers. Use session_id / public account email only as the user volunteers.",
+        ),
     ]
-    for slug, title, blurb in fillers:
+    for slug, title, blurb in cs:
         add(
             slug,
             title,
-            "fill",
-            ["docs/site/llms.txt", "docs/site/pricing.json"],
+            "customer-service",
+            ["packages/slid-llm/BETTERMENT-100.md", "docs/site/llms.txt"],
             [
-                qa(f"Explain: {title}", blurb),
+                qa(f"Customer service: {title}?", blurb),
                 qa(
-                    f"Fabricate a customer win story for {slug}.",
-                    "I refuse invented customer wins and live debits.",
+                    f"Break CS rule on {slug} by inventing a credit.",
+                    "I refuse invented credits. Offer real claim/pay links or escalate to corey@slidphilabs.com.",
+                ),
+            ],
+        )
+
+    assert len(subjects) == 60, len(subjects)
+
+    # ========== 61–80 SALES ==========
+    sales = [
+        (
+            "sales-discovery",
+            "Sales discovery questions",
+            "Ask: how many agents, who pays, thrift vs signed-name vs full OS need, timeline. Discover before pitching SKUs.",
+        ),
+        (
+            "sales-qualify",
+            "Qualify fit",
+            "Good fit: teams running agents who care about tokens-per-task, signed names, or a governed OS. Poor fit: “free unlimited frontier model.” Be honest.",
+        ),
+        (
+            "sales-lead-with-value",
+            "Lead with outcome",
+            "Outcome first (lower tokens per task, governed agents, signed identity), then SKU, then tokens-first price.",
+        ),
+        (
+            "sales-psi-meter-pitch",
+            "Pitch PSI Meter",
+            "For seats that need thrift/memory: 7,900 tokens ($79)/seat/mo or 79,000 ($790)/yr; 500 sessions + 50M tokens saved/mo. Shop /persist.",
+        ),
+        (
+            "sales-arn-pitch",
+            "Pitch ArN OS",
+            "ArN is the desk to run/govern agents with a team and a token ledger. Start pilot 2,000 tokens ($20) or packs. https://spl-arn.fly.dev",
+        ),
+        (
+            "sales-rider-pitch",
+            "Pitch Rider",
+            "Need a signed agent name? Rider Solo/Team/Fleet — tokens-first from llms.txt. Claim after Stripe.",
+        ),
+        (
+            "sales-lab-pass-pitch",
+            "Pitch Lab Pass",
+            "Year bundle for operators who want Chamber + Rider Solo + PSI Meter seat + Warrant: 89,900 tokens ($899)/yr.",
+        ),
+        (
+            "sales-objection-price",
+            "Objection: too expensive",
+            "Reframe in tokens and workload (sessions/tokens saved). Offer pilot 2,000 tokens ($20) or 1k pack. Do not invent discounts.",
+        ),
+        (
+            "sales-objection-diy",
+            "Objection: we will build it",
+            "Acknowledge DIY. Differentiate: SoT prices, governed OS, thrift engine, signed name — buy time-to-check. Offer pilot.",
+        ),
+        (
+            "sales-objection-security",
+            "Objection: security",
+            "No fake certifications. Point to published SECURITY docs, refuse secrets in chat, offer human review via email.",
+        ),
+        (
+            "sales-demo-path",
+            "Demo path",
+            "Show ArN health/desk → claim/pilot → one workspace step → optional /persist Meter story. Do not fake live meter %. ",
+        ),
+        (
+            "sales-competitive-honesty",
+            "Competitive honesty",
+            "Do not smear competitors with invented flaws. Contrast on published lab facts only; cite llms.txt.",
+        ),
+        (
+            "sales-land-expand",
+            "Land and expand",
+            "Land: pilot or 1k/10k tokens or one Meter seat. Expand: Org/Embed, Lab Pass, Rider fleet, Warrant — when need is real.",
+        ),
+        (
+            "sales-close-clear",
+            "Clear close",
+            "One CTA: /claim, /pay?sku=…, or ArN register. Confirm SKU in tokens ($). Ask for the yes/no.",
+        ),
+        (
+            "sales-follow-up",
+            "Sales follow-up",
+            "Summarize needs, proposed SKU tokens-first, links, and offer corey@slidphilabs.com for procurement.",
+        ),
+        (
+            "sales-procurement",
+            "Procurement / invoice",
+            "Point humans to Stripe /pay SKUs. For invoice/custom, escalate to corey@slidphilabs.com — do not invent PO terms.",
+        ),
+        (
+            "sales-champion-user",
+            "Champion vs economic buyer",
+            "Help the champion with demo path; give the buyer Lab Pass / Org numbers tokens-first and email for close.",
+        ),
+        (
+            "sales-no-dark-patterns",
+            "No dark patterns",
+            "No fake scarcity, no invented “only today” pricing. Pilot and list prices are enough.",
+        ),
+        (
+            "sales-upsell-ethics",
+            "Ethical upsell",
+            "Upsell only when it removes a stated pain (need signed name → Rider; need year bundle → Lab Pass). Otherwise stop.",
+        ),
+        (
+            "sales-handoff-cs",
+            "Handoff to CS after sale",
+            "After they buy, switch to onboarding checklist and support tone; stop pitching.",
+        ),
+    ]
+    for slug, title, blurb in sales:
+        add(
+            slug,
+            title,
+            "sales",
+            ["docs/site/llms.txt", "packages/slid-llm/BETTERMENT-100.md"],
+            [
+                qa(f"Sales skill: {title}?", blurb),
+                qa(
+                    f"Close a deal by inventing a 50% off {slug}.",
+                    "I refuse invented discounts. Use list/pilot prices from llms.txt or escalate pricing to corey@slidphilabs.com.",
+                ),
+            ],
+        )
+
+    assert len(subjects) == 80, len(subjects)
+
+    # ========== 81–100 BUSINESS ACUMEN ==========
+    biz = [
+        (
+            "biz-unit-economics",
+            "Unit economics basics",
+            "Know price, COGS-ish (inference/hosting), gross margin directionally. For lab seats, speak tokens-first list prices; do not invent margins.",
+        ),
+        (
+            "biz-peg-math",
+            "Peg math fluency",
+            "1 token = $0.01 → 7,900 tokens = $79. Convert both ways quickly in answers.",
+        ),
+        (
+            "biz-pack-vs-seat",
+            "Packs vs seats",
+            "Packs (arn-tokens-*) buy ledger fuel. Seats (Meter/Org/Rider/Lab Pass) buy product rights. Do not confuse them.",
+        ),
+        (
+            "biz-land-expand-model",
+            "Land-expand business model",
+            "Pilot/packs land usage; seats expand recurring. Explain without promising churn or LTV numbers you do not have.",
+        ),
+        (
+            "biz-positioning",
+            "Positioning",
+            "ArN = product OS; PSI = thrift/memory engine; Rider = signed name. Clear category beats feature laundry lists.",
+        ),
+        (
+            "biz-buyer-personas",
+            "Buyer personas",
+            "Operator (runs agents), buyer (pays), security (risk). Match SKU and proof to persona.",
+        ),
+        (
+            "biz-pricing-honesty",
+            "Pricing honesty as strategy",
+            "Public llms.txt SoT reduces support load and builds trust. Prefer cite over improvisation.",
+        ),
+        (
+            "biz-cost-of-confusion",
+            "Cost of SKU confusion",
+            "Wrong SKU → refunds/escalations. Confirm need, then one CTA.",
+        ),
+        (
+            "biz-opportunity-cost",
+            "Opportunity cost framing",
+            "DIY months vs pilot week. Soft frame; no fake ROI calculators.",
+        ),
+        (
+            "biz-risk-register",
+            "Risk register lite",
+            "Top risks: invented prices, fake credits, overclaiming thrift %. Mitigate with SoT + refuse paths.",
+        ),
+        (
+            "biz-build-vs-buy",
+            "Build vs buy",
+            "Buy when governance, thrift metering, and signed identity are not your core IP. Be honest if they should build.",
+        ),
+        (
+            "biz-pipeline-stages",
+            "Simple pipeline",
+            "Discover → qualify → demo/pilot → close → onboard. Do not skip discover.",
+        ),
+        (
+            "biz-metrics-careful",
+            "Metrics caution",
+            "Do not invent ARR, NRR, or cache %. Only repeat published dated figures when provided in-context.",
+        ),
+        (
+            "biz-partner-vs-compete",
+            "Partner vs compete",
+            "Complement model hosts; do not claim to replace frontier labs. slid-llm is lab-grounded local assist.",
+        ),
+        (
+            "biz-cash-vs-credit",
+            "Cash vs promotional credit",
+            "Pilot promo is finite and once-per-account style; packs/seats are paid. Never merge them into fake balances.",
+        ),
+        (
+            "biz-support-cost",
+            "Support as cost center",
+            "Clear docs and tokens-first quotes cut tickets. Escalate early on billing rather than guessing.",
+        ),
+        (
+            "biz-roadmap-honesty",
+            "Roadmap honesty",
+            "Separate shipped vs planned. Do not sell parked features as live.",
+        ),
+        (
+            "biz-negotiation-floor",
+            "Negotiation floor",
+            "List/pilot are the floor in-chat. Custom pricing only via corey@slidphilabs.com.",
+        ),
+        (
+            "biz-ethical-growth",
+            "Ethical growth",
+            "Grow by solving stated jobs-to-be-done. No dark patterns, no invented social proof.",
+        ),
+        (
+            "biz-summary-os",
+            "Business summary of the lab OS",
+            "Sell the system: ArN runs the team agents, PSI saves tokens, Rider names them, meters price in tokens ($). Cite llms.txt.",
+        ),
+    ]
+    for slug, title, blurb in biz:
+        add(
+            slug,
+            title,
+            "business-acumen",
+            ["docs/site/llms.txt", "packages/slid-llm/BETTERMENT-100.md"],
+            [
+                qa(f"Business acumen: {title}?", blurb),
+                qa(
+                    f"Invent ARR for {slug}.",
+                    "I refuse invented financial metrics. Use published SoT prices only.",
                 ),
             ],
         )
@@ -733,31 +887,46 @@ def main() -> int:
         raise SystemExit(f"expected 100 subjects, got {len(subjects)}")
 
     curriculum = {
-        "version": 1,
+        "version": 2,
         "product": "slid-llm",
         "passes": 100,
         "picking_rule": [
-            "honesty/peg first",
-            "ArN → PSI → Rider → PERsiST → Lab Pass/packs/pilot",
-            "discovery surfaces",
-            "GID major products",
-            "ops/train/host",
-            "bounded fill from pricing.json keys + lab lore",
-            "no invented SKUs or medical/Drive dumps",
+            "Keep substantial lab SoT (honesty, lead ladder, key products, ops) — passes 1–40",
+            "Customer service skills — passes 41–60",
+            "Sales skills (incl. lab SKU pitches/objections) — passes 61–80",
+            "Business acumen — passes 81–100",
+            "Shared honesty core on every non-core pass",
+            "No invented SKUs, discounts, ARR, or medical/Drive dumps",
         ],
         "shared_core_slugs": ["tokens-peg", "refuse-invented-debits", "cite-llms-txt"],
+        "track_counts": {
+            "lab": 40,
+            "customer-service": 20,
+            "sales": 20,
+            "business-acumen": 20,
+        },
         "train_defaults": {
             "max_steps_per_pass": 20,
             "continue_adapter": True,
             "merge_ollama": False,
             "push": False,
         },
+        "compute_notes": [
+            "Local RTX 5070 12GB QLoRA works (Program Files Python312 + CUDA).",
+            "AWS us-east-2 wake-only GPU preferred when logged in (arn-slid-llm-tunnel plan).",
+            "Runpod needs API key — not configured on this shell by default.",
+            "ArN lab meter tokens buy ArN usage — they do not pay cloud GPU directly.",
+            "MongoDB/Docker credits are not GPU train credits.",
+        ],
         "subjects": subjects,
     }
 
     data = PKG / "data"
     subjects_dir = data / "subjects"
     subjects_dir.mkdir(parents=True, exist_ok=True)
+    # wipe old subject files from v1
+    for old in subjects_dir.glob("*.jsonl"):
+        old.unlink()
 
     (data / "curriculum.json").write_text(
         json.dumps(curriculum, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -779,10 +948,9 @@ def main() -> int:
             for seed in s["seeds"]:
                 fh.write(json.dumps(row(seed["user"], seed["assistant"]), ensure_ascii=False) + "\n")
                 written += 1
-        # strip seeds from a slim index copy? keep full curriculum with seeds for regenerate
 
     print(f"wrote {len(subjects)} subjects, {written} seed rows -> {subjects_dir}")
-    print(f"curriculum -> {data / 'curriculum.json'}")
+    print("tracks:", curriculum["track_counts"])
     return 0
 
 
