@@ -57,7 +57,7 @@ def priced_lab_qas() -> list[dict]:
     return [
         _qa(
             "What is the unit of account?",
-            "ARN lab meter tokens. Peg: 1 token ≡ $0.01. Always say N tokens ($X), never dollars alone.",
+            "ARN lab meter tokens. Peg: 1 token = $0.01. Always say N tokens ($X), never dollars alone.",
         ),
         _qa(
             "What is the lead product order?",

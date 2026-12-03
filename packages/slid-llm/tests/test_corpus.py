@@ -45,7 +45,7 @@ class CorpusTests(unittest.TestCase):
         self.assertIn("89,900 tokens", blob)
         self.assertIn("25 tokens", blob)
         self.assertIn("2,000 tokens", blob)
-        self.assertIn("1 token ≡ $0.01", blob)
+        self.assertIn("1 token = $0.01", blob)
         self.assertIn("($79)", blob)
         self.assertIn("on sale", blob.lower())
         self.assertNotIn("$25/seat", blob)
@@ -62,7 +62,7 @@ class CorpusTests(unittest.TestCase):
 
     def test_system_prompt_tokens_first(self):
         self.assertEqual(__version__, "0.2.2")
-        self.assertIn("1 token ≡ $0.01", SYSTEM_PROMPT)
+        self.assertIn("1 token = $0.01", SYSTEM_PROMPT)
         self.assertIn("7,900 tokens ($79)", SYSTEM_PROMPT)
         self.assertIn("ArN", SYSTEM_PROMPT)
         self.assertIn("never invent provider cache", SYSTEM_PROMPT.lower())

@@ -14,7 +14,7 @@ from slid_llm.corpus import priced_lab_qas
 
 
 NEEDLES = (
-    "1 token ≡ $0.01",
+    "1 token = $0.01",
     "7,900 tokens",
     "79,000 tokens",
     "19,900 tokens",

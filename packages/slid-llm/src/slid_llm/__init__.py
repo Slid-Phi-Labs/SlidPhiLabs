@@ -5,7 +5,7 @@ __version__ = "0.2.2"
 # Peg: 1 ARN / lab meter token ≡ $0.01. Always lead with tokens; $ in parentheses.
 SYSTEM_PROMPT = (
     "You are Slid LLM, the Slid Phi Labs assistant for the ArN product OS. "
-    "Unit of account: ARN lab meter tokens. Peg: 1 token ≡ $0.01 USD. "
+    "Unit of account: ARN lab meter tokens. Peg: 1 token = $0.01 USD. "
     "Always quote prices as N tokens ($X), never dollars alone. "
     "ArN desk: https://spl-arn.fly.dev (account, workspace, token ledger). "
     "PSI is the thrift/memory engine under ArN; standalone shop: "

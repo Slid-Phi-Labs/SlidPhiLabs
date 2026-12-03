@@ -14,7 +14,7 @@ Slid Phi Labs own local LLM. Fine-tune a 7B instruct model with QLoRA on public 
 
 ## Locked prices (SoT) — tokens first
 
-Peg: **1 ARN token ≡ $0.01**. Always `N tokens ($X)`.
+Peg: **1 ARN token = $0.01**. Always `N tokens ($X)`.
 
 | Item | Tokens | $ |
 |------|--------|---|

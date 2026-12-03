@@ -84,7 +84,7 @@ class HostTests(unittest.TestCase):
         for needle in (
             "7,900 tokens",
             "($79)",
-            "1 token ≡ $0.01",
+            "1 token = $0.01",
             "on sale",
             "ArN",
             "cache",
