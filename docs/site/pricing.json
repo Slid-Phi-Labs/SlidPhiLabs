@@ -543,16 +543,16 @@
       "status": "live and functional",
       "invite_only": true,
       "contact": "mailto:corey@slidphilabs.com",
-      "page": "https://www.slidphilabs.com/products",
+      "page": "https://www.slidphilabs.com/gitdepot",
       "plans": {
         "seat_month": {
-          "sku": "gitdepot-seat",
+          "sku": "gitdepot",
           "usd": 15,
           "included_storage_gb_pooled": 100,
           "overage_usd_per_gb_per_month": 0.1
         },
         "seat_year": {
-          "sku": "gitdepot-seat-year",
+          "sku": "gitdepot-year",
           "usd": 150,
           "included_storage_gb_pooled": 100,
           "overage_usd_per_gb_per_month": 0.1
