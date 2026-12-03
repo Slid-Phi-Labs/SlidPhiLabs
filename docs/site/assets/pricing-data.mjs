@@ -3,8 +3,7 @@
 // that generates this file. When a price changes, edit pricing.json first,
 // then update this file by hand to match, then run scripts/check-prices.mjs.
 // Disputed figures live under PRICING.disputed and are NEVER canonical.
-export const PRICING = 
-{
+export const PRICING = {
   "updated": "2026-12-02",
   "inbox": "corey@slidphilabs.com",
   "site": "https://www.slidphilabs.com",
@@ -549,16 +548,16 @@ export const PRICING =
       "status": "live and functional",
       "invite_only": true,
       "contact": "mailto:corey@slidphilabs.com",
-      "page": "https://www.slidphilabs.com/products",
+      "page": "https://www.slidphilabs.com/gitdepot",
       "plans": {
         "seat_month": {
-          "sku": "gitdepot-seat",
+          "sku": "gitdepot",
           "usd": 15,
           "included_storage_gb_pooled": 100,
           "overage_usd_per_gb_per_month": 0.1
         },
         "seat_year": {
-          "sku": "gitdepot-seat-year",
+          "sku": "gitdepot-year",
           "usd": 150,
           "included_storage_gb_pooled": 100,
           "overage_usd_per_gb_per_month": 0.1
@@ -750,4 +749,4 @@ export const PRICING =
       "action": "Toll 5 added to products.tollkeeper at $0.05 per check; the figure is now canonical."
     }
   }
-}
+};
