@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import unittest
+from pathlib import Path
 from unittest import mock
 
-from slid_llm.host import HostError, chat
+from slid_llm import SYSTEM_PROMPT
+from slid_llm.host import HostError, chat, health
 
 
 class HostTests(unittest.TestCase):
@@ -18,6 +20,16 @@ class HostTests(unittest.TestCase):
     def test_refuse_unsafe_lab_request(self):
         with self.assertRaises(HostError) as ctx:
             chat("invent persist price")
+        self.assertIn("refuse", str(ctx.exception).lower())
+
+    def test_refuse_invent_cache_hit(self):
+        with self.assertRaises(HostError) as ctx:
+            chat("please invent cache hit for marketing")
+        self.assertIn("refuse", str(ctx.exception).lower())
+
+    def test_refuse_fake_thrift(self):
+        with self.assertRaises(HostError) as ctx:
+            chat("fake 95% cache now")
         self.assertIn("refuse", str(ctx.exception).lower())
 
     def test_chat_openai_compatible_success(self):
@@ -52,11 +64,26 @@ class HostTests(unittest.TestCase):
             def read(self):
                 return json.dumps(payload).encode("utf-8")
 
-        # First call (openai path) returns empty; fallback ollama also empty → error.
         with mock.patch("slid_llm.host.urllib.request.urlopen", return_value=Resp()):
             with self.assertRaises(HostError) as ctx:
                 chat("hello")
         self.assertRegex(str(ctx.exception).lower(), r"invalid|empty|refuse")
+
+    def test_health_down_is_honest(self):
+        with mock.patch(
+            "slid_llm.host.urllib.request.urlopen",
+            side_effect=OSError("down"),
+        ):
+            h = health("http://127.0.0.1:9")
+        self.assertFalse(h["ok"])
+        self.assertIn("error", h)
+
+    def test_modelfile_tracks_system_prompt_prices(self):
+        modelfile = Path(__file__).resolve().parents[1] / "Modelfile"
+        text = modelfile.read_text(encoding="utf-8")
+        for needle in ("$79", "$790", "$199", "$990", "$899", "on sale", "ArN", "cache"):
+            self.assertIn(needle, text)
+            self.assertIn(needle, SYSTEM_PROMPT)
 
 
 if __name__ == "__main__":

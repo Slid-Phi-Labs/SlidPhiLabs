@@ -1,0 +1,13 @@
+{
+  "name": "slid-llm",
+  "version": "0.2.1",
+  "test_cmd": "python -m pytest tests -q",
+  "bench_cmd": "python scripts/smoke_prices.py",
+  "gate_cmds": [
+    "python scripts/smoke_prices.py",
+    "python -m pytest tests -q"
+  ],
+  "higher_is_better": true,
+  "timeout_sec": 120,
+  "notes": "ArN OS chat model; PSI engine prices must stay locked-book honest."
+}
