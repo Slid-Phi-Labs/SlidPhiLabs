@@ -26,6 +26,8 @@ train = [
 slid-llm-host = "slid_llm.host:main"
 slid-llm-corpus = "slid_llm.corpus:main"
 slid-llm-train = "slid_llm.train_qlora:main"
+slid-llm-curriculum = "slid_llm.curriculum:main"
+slid-llm-betterment-x100 = "slid_llm.betterment_x100:main"
 
 [build-system]
 requires = ["setuptools>=68"]

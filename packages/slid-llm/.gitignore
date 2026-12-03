@@ -5,6 +5,8 @@ __pycache__/
 adapters/**
 !adapters/.gitkeep
 data/corpus.jsonl
+data/passes/
+data/betterment-x100-state.json
 *.safetensors
 *.bin
 *.gguf
