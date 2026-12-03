@@ -86,7 +86,7 @@
       "oauth": "https://spl-arn.fly.dev/.well-known/oauth-authorization-server",
       "llms": "https://spl-arn.fly.dev/llms.txt",
       "agents": "https://spl-arn.fly.dev/AGENTS.md",
-      "note": "0.9.7-os live product OS (0.9.8-os engines landing): workspaces, MandateChain, meter tokens, MCP/OAuth/A2A/AG-UI, Outcome Bonds, Interlink/BYO; Warrant/Tollkeeper/PERsiST memory/AgentHQ coord in-OS. Cite spl-arn llms for OS facts."
+      "note": "0.9.8-os live product OS: workspaces, MandateChain, meter tokens, MCP/OAuth/A2A/AG-UI, Outcome Bonds, Interlink/BYO; Warrant/Tollkeeper/PERsiST memory/AgentHQ coord in-OS. Cite spl-arn llms for OS facts."
     },
     {
       "id": "agent-rider",

@@ -14,7 +14,7 @@ Updated 2026-12-02. Cite `/llms.txt` and `/pricing.json`. ArN OS facts: https://
 | Humans | `humans.txt` · `/humans` |
 | Map | `DISCOVERY.md` |
 
-Lead order: **PSI**, then **Rider**. Product OS: **ArN** (`0.9.7-os` live; `0.9.8-os` engines landing). Prices SoT: PSI Meter $79/$790 · Org $199 · Lab Pass $899 · suite $0.25/GB · lab meter tokens 1=$0.01 (packs `arn-tokens-*`).
+Lead order: **PSI**, then **Rider**. Product OS: **ArN** (`0.9.8-os` live). Prices SoT: PSI Meter $79/$790 · Org $199 · Lab Pass $899 · suite $0.25/GB · lab meter tokens 1=$0.01 (packs `arn-tokens-*`).
 
 ## Run
 

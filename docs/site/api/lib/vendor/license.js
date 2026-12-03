@@ -93,7 +93,7 @@ export function assertLicense(_opts = {}) {
   const box = openLocalBox();
   if (box.open) return true;
   throw new Error(
-    `black box closed — buy a seat. Lab Pass $495 ${BUY.lab_pass} · PCC Pro $25/mo https://www.slidphilabs.com/pay?sku=pcc-pro`,
+    `black box closed — buy a seat. Lab Pass $899 ${BUY.lab_pass} · PCC Pro $25/mo https://www.slidphilabs.com/pay?sku=pcc-pro`,
   );
 }
 

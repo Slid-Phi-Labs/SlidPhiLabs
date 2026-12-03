@@ -441,7 +441,7 @@ async function callPcc(op, args, req, deps) {
   if (op === "card") {
     return cardFor("pcc", {
       free: "first 1 GB once per address (lifetime)",
-      after: "$0.05/GB suite after-rate on pps; compress door may differ — use spl_quote",
+      after: "$0.25/GB suite after-rate on pps; compress door may differ — use spl_quote",
     });
   }
   if (op === "quote") {
@@ -720,8 +720,10 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
       if (op === "card" || op === "seats") {
         return cardFor("psi", {
           seats: {
-            "psi-meter": { usd: 25, period: "month", pay: SITE + "/pay?sku=psi-meter" },
-            "psi-meter-year": { usd: 250, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
+            "psi-meter": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-meter" },
+            "psi-meter-year": { usd: 790, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
+            "psi-org": { usd: 199, period: "month", pay: SITE + "/pay?sku=psi-org" },
+            "psi-embed-grant": { usd: 990, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
           },
           source: "private commercial — https://github.com/Slid-Phi-Labs/psi (private)",
           interlink: "local mesh under ~/.psi/a2a — not exposed on this MCP host",
