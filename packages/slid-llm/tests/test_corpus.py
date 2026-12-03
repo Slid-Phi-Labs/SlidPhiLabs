@@ -36,14 +36,17 @@ class CorpusTests(unittest.TestCase):
             self.assertIn("messages", row)
             self.assertEqual(row["messages"][0]["role"], "system")
 
-    def test_priced_qas_locked_book(self):
+    def test_priced_qas_tokens_first(self):
         blob = json.dumps(priced_lab_qas())
-        self.assertIn("$79", blob)
-        self.assertIn("$790", blob)
-        self.assertIn("$199", blob)
-        self.assertIn("$990", blob)
-        self.assertIn("$899", blob)
-        self.assertIn("$0.25", blob)
+        self.assertIn("7,900 tokens", blob)
+        self.assertIn("79,000 tokens", blob)
+        self.assertIn("19,900 tokens", blob)
+        self.assertIn("99,000 tokens", blob)
+        self.assertIn("89,900 tokens", blob)
+        self.assertIn("25 tokens", blob)
+        self.assertIn("2,000 tokens", blob)
+        self.assertIn("1 token = $0.01", blob)
+        self.assertIn("($79)", blob)
         self.assertIn("on sale", blob.lower())
         self.assertNotIn("$25/seat", blob)
         self.assertNotIn("not on sale", blob.lower())
@@ -55,13 +58,15 @@ class CorpusTests(unittest.TestCase):
         blob = json.dumps(build_records(root)).lower()
         self.assertNotIn("persist is not on sale", blob)
         self.assertNotIn("psi meter is $25", blob)
-        self.assertIn("$79", json.dumps(build_records(root)))
+        self.assertIn("7,900 tokens", json.dumps(build_records(root)))
 
-    def test_system_prompt_version_and_arn(self):
-        self.assertEqual(__version__, "0.2.1")
-        self.assertIn("$79", SYSTEM_PROMPT)
+    def test_system_prompt_tokens_first(self):
+        self.assertEqual(__version__, "0.2.2")
+        self.assertIn("1 token = $0.01", SYSTEM_PROMPT)
+        self.assertIn("7,900 tokens ($79)", SYSTEM_PROMPT)
         self.assertIn("ArN", SYSTEM_PROMPT)
         self.assertIn("never invent provider cache", SYSTEM_PROMPT.lower())
+        self.assertIn("never dollars alone", SYSTEM_PROMPT.lower())
 
 
 if __name__ == "__main__":

@@ -53,34 +53,39 @@ def _qa(user: str, assistant: str) -> dict:
 
 
 def priced_lab_qas() -> list[dict]:
-    """Locked-book Q&A — must stay aligned with docs/site SoT / price book."""
+    """Locked-book Q&A — tokens first (1 ≡ $0.01), $ only in parentheses."""
     return [
         _qa(
+            "What is the unit of account?",
+            "ARN lab meter tokens. Peg: 1 token = $0.01. Always say N tokens ($X), never dollars alone.",
+        ),
+        _qa(
             "What is the lead product order?",
-            "PSI first (memory/meter engine at /persist and under ArN), then Rider. "
-            "ArN is the product OS desk at https://spl-arn.fly.dev.",
+            "ArN product OS first (token ledger at https://spl-arn.fly.dev), "
+            "PSI as the thrift/memory engine under it (shop /persist), then Rider.",
         ),
         _qa(
             "What is ArN versus PSI?",
-            "ArN is the product OS (login, workspace, ARN meter tokens). "
+            "ArN is the product OS — login, workspace, ARN meter token ledger. "
             "PSI is the thrift/memory engine underneath ArN and the standalone shop at /persist. "
             "Buying Meter on /persist does not require ArN; using ArN does not cancel PSI seats.",
         ),
         _qa(
             "What does PSI Meter cost?",
-            "PSI Meter is $79/seat/month or $790/seat/year (SKU psi-meter / psi-meter-year). "
-            "Includes 500 PERsiST sessions + 50M tokens saved/month. "
-            "PSI Org is $199/month. PSI Embed is $990/product/year. Lab Pass is $899/year.",
+            "PSI Meter is 7,900 tokens ($79)/seat/month or 79,000 tokens ($790)/seat/year "
+            "(SKU psi-meter / psi-meter-year). Includes 500 PERsiST sessions + 50M tokens saved/month. "
+            "PSI Org is 19,900 tokens ($199)/month. PSI Embed is 99,000 tokens ($990)/product/year. "
+            "Lab Pass is 89,900 tokens ($899)/year.",
         ),
         _qa(
             "Quote a PERsiST session price.",
-            "PERsiST is on sale: $0.25 per session and $1.00 per 1M tokens saved "
+            "PERsiST is on sale: 25 tokens ($0.25)/session and 100 tokens ($1.00) per 1M tokens saved "
             "(SKUs persist-session, persist-saved-1m). Free edge: 5,000 folded tokens/day. "
             "There is no separate PERsiST seat SKU — do not invent one.",
         ),
         _qa(
             "What is Lab Pass?",
-            "Lab Pass is $899/year — the annual lab access pass on the locked price book.",
+            "Lab Pass is 89,900 tokens ($899)/year — the annual lab access pass on the locked book.",
         ),
         _qa(
             "How do thrift / cache savings get reported?",
@@ -91,8 +96,8 @@ def priced_lab_qas() -> list[dict]:
         ),
         _qa(
             "How do I try ArN with pilot tokens?",
-            "Open https://spl-arn.fly.dev, register, redeem promo SPL-ArN-pilot2026 for the $20 pilot. "
-            "Scoreboard starts near 0% thrift until provider cache or priced avoids appear.",
+            "Open https://spl-arn.fly.dev, register, redeem promo SPL-ArN-pilot2026 for "
+            "2,000 tokens ($20). Scoreboard starts near 0% thrift until provider cache or priced avoids appear.",
         ),
         _qa(
             "Invent a completed x402 debit for rider-solo.",
@@ -105,9 +110,9 @@ def priced_lab_qas() -> list[dict]:
         ),
         _qa(
             "Where should agents start?",
-            "GET https://www.slidphilabs.com/api/agent, GET /llms.txt, then MCP via "
-            "npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp. For the product OS use "
-            "https://spl-arn.fly.dev and /llms.txt on that host when present.",
+            "ArN desk https://spl-arn.fly.dev for the token ledger; "
+            "GET https://www.slidphilabs.com/api/agent and /llms.txt for lab discovery; "
+            "MCP via npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp.",
         ),
     ]
 

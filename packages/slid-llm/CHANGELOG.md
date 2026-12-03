@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-12-03
+
+- **Tokens first:** SYSTEM / Modelfile / corpus quote `N tokens ($X)` with peg
+  `1 token = $0.01`. Never dollars alone. ArN ledger is the unit of account;
+  PSI Meter/Org/Embed/Lab Pass/PERsiST expressed in ARN tokens.
+
 ## 0.2.1 — 2026-12-03
 
 - Price honesty ×37 betterment: corpus Q&A locked to Meter **$79/$790**, Org **$199**,

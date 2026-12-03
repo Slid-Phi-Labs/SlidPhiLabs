@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline smoke: locked prices present in SYSTEM_PROMPT, Modelfile, and priced QAs."""
+"""Offline smoke: tokens-first locked book in SYSTEM_PROMPT, Modelfile, priced QAs."""
 
 from __future__ import annotations
 
@@ -13,7 +13,20 @@ from slid_llm import SYSTEM_PROMPT, __version__
 from slid_llm.corpus import priced_lab_qas
 
 
-NEEDLES = ("$79", "$790", "$199", "$990", "$899", "$0.25", "on sale", "ArN", "SPL-ArN-pilot2026")
+NEEDLES = (
+    "1 token = $0.01",
+    "7,900 tokens",
+    "79,000 tokens",
+    "19,900 tokens",
+    "99,000 tokens",
+    "89,900 tokens",
+    "25 tokens",
+    "2,000 tokens",
+    "($79)",
+    "on sale",
+    "ArN",
+    "SPL-ArN-pilot2026",
+)
 
 
 def main() -> int:
@@ -29,10 +42,13 @@ def main() -> int:
         stale.append("not on sale")
     if "$25/seat" in blob:
         stale.append("$25/seat")
+    # Dollars-alone Meter line without token count is a fail.
+    if "PSI Meter is $79" in blob and "7,900 tokens" not in blob:
+        stale.append("dollar-only Meter")
     if stale:
         print("FAIL stale:", ", ".join(stale))
         return 1
-    print(f"ok slid-llm {__version__} price smoke")
+    print(f"ok slid-llm {__version__} tokens-first smoke")
     return 0
 
 

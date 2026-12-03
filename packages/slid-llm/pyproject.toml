@@ -1,6 +1,6 @@
 [project]
 name = "slid-llm"
-version = "0.2.1"
+version = "0.2.2"
 description = "Slid Phi Labs own LLM: QLoRA fine-tune + local Ollama/host door for lab-grounded chat."
 readme = "README.md"
 requires-python = ">=3.10"
