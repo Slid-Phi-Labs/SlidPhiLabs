@@ -382,9 +382,9 @@ async function callTool(name, args = {}, req) {
   if (name === "spl_discover") {
     const products = await dispatchProductTool("spl_products", {});
     return {
-      lead_product: "psi",
+      lead_product: "arn",
       cash_product: "pcc-pro",
-      lead_order: ["psi", "rider"],
+      lead_order: ["arn", "cuni"],
       studio: "https://spl-cuni-studio.fly.dev/",
       psi: SITE + "/persist",
       rider: "https://agentrider.fly.dev/",
