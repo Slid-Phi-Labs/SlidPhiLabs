@@ -154,9 +154,17 @@
     buy.className = "btn btn-primary";
     buy.href = "/pay?sku=arn-tokens-10k";
     buy.textContent = "Buy tokens";
+    const claim = document.createElement("a");
+    claim.className = "btn";
+    claim.href = "/claim";
+    claim.title = "Pilot trial SPL-ArN-pilot2026 — $20 tokens once";
+    claim.textContent = "Claim $20";
     cta.insertBefore(meter, cta.firstChild);
+    if (!cta.querySelector('a[href="/claim"]')) {
+      cta.insertBefore(claim, meter.nextSibling);
+    }
     if (!cta.querySelector('a[href*="arn-tokens"], a[href="/pay"]')) {
-      cta.insertBefore(buy, meter.nextSibling);
+      cta.insertBefore(buy, claim.nextSibling || meter.nextSibling);
     }
     let bal = null;
     try {

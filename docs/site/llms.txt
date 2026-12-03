@@ -21,6 +21,7 @@ There are four public compression doors on one shared method: PCC hosted on our 
 2. MCP: npx -y @slidphi/spl-pay-per-suite mcp  OR  POST https://www.slidphilabs.com/mcp
 3. Buy seat (agents): POST /api/x402-products {"sku":"psi-meter"} or {"sku":"rider-solo"} → HTTP 402 accepts[] (USDC on Base) → pay → retry with X-PAYMENT → claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit — XPay is in flight.
 4. Humans: https://www.slidphilabs.com/pay?sku=psi-meter (Stripe) · Rider https://www.slidphilabs.com/pay?sku=rider-solo
+4a. Pilot trial: https://www.slidphilabs.com/claim · code SPL-ArN-pilot2026 → 2,000 lab meter tokens ($20) once per ArN account · redeem POST https://spl-arn.fly.dev/api/tokens/redeem (Bearer) or register with promo_code
 4b. Signup: /signup is browser/human (may return 403 to non-browser clients / bot challenges). Agents use POST /api/auth and x402 — do not treat signup 403 as a downed shop.
 4c. After Stripe pays for Rider, the buyer lands on /rider/claim?session_id=... — the page mints the signed name via POST /api/rider/claim {"session_id"} → {"ok","jwt","expires_in"}. The SKU comes from Stripe metadata on the session. Credential renders on slidphilabs.com.
 5. PSI: Meter / Org / Embed at /persist. Starter https://www.slidphilabs.com/persist

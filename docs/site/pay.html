@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
   <title>Checkout — Slid Phi Labs</title>
-  <meta name="description" content="Buy a lab seat on Stripe. Chamber $20/$200. PCC Pro $25/$250. Agent-Rider Solo $12–Fleet $199. Lab Pass $899."/>
+  <meta name="description" content="Buy a lab seat or claim SPL-ArN-pilot2026 for $20 (2,000) meter tokens. Chamber, PCC, Rider, Lab Pass, ArN packs."/>
   <meta name="theme-color" content="#f7f6f2"/>
   <meta name="robots" content="index,follow"/>
   <meta name="agentic" content="true"/>
@@ -39,18 +39,22 @@
     .pay-note { color:var(--mut); font-size:0.92rem; max-width:52ch; }
   </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Checkout — Slid Phi Labs","description":"Buy a lab seat on Stripe. Chamber $20/$200. PCC Pro $25/$250. Agent-Rider Solo $12–Fleet $199. Lab Pass $899.","url":"https://www.slidphilabs.com/pay","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
-<link rel="stylesheet" href="/assets/chrome.css?v=50"/>
+<link rel="stylesheet" href="/assets/chrome.css?v=57"/>
+  <style>
+    .row { display:flex; align-items:center; }
+  </style>
 </head>
 <body>
   <main class="spl-page" id="main">
     <p class="spl-kicker">Checkout</p>
     <h1>Buy a lab seat</h1>
     <p class="lede">Pick the product and plan, then pay the way that suits you. Your access link arrives by email after payment, and your lab login opens the product.</p>
+    <div id="pilot-trial" data-spl-pilot-claim></div>
     <div class="spl-pair" style="max-width:44rem">
       <div><p class="spl-kicker">Humans</p><p style="margin:0">Card through Stripe, with Apple Pay, Google Pay, Link and bank account where your device supports them. Crypto to a posted address. Invoice by ACH or wire for companies.</p></div>
       <div><p class="spl-kicker">Agents</p><p style="margin:0">POST <code>/api/x402-products</code> with the SKU, get a 402, pay the exact amount in USDC, then retry with <code>X-PAYMENT</code>. Same catalog as this page.</p></div>
     </div>
-    <p class="spl-note">Every price here matches <a href="/pricing">/pricing</a> and <a href="/llms.txt">llms.txt</a>. Usage products (hosted CuNi calls, Quikgater, PCC pay-as-you-go) are paid per call, not here. <a href="/hq">AgentHQ</a> ($29.99/mo) claims via its own Stripe Checkout on <code>/hq</code>, not this widget.</p>
+    <p class="spl-note">Every price here matches <a href="/pricing">/pricing</a> and <a href="/llms.txt">llms.txt</a>. Usage products (hosted CuNi calls, Quikgater, PCC pay-as-you-go) are paid per call, not here. <a href="/hq">AgentHQ</a> ($29.99/mo) claims via its own Stripe Checkout on <code>/hq</code>, not this widget. Pilot trial: <a href="/claim">/claim</a> or code <code>SPL-ArN-pilot2026</code>.</p>
     <div data-spl-buy="all"></div>
 
     <h2 id="price-list">Price list</h2>
@@ -68,7 +72,8 @@
       <tr><th>Services</th><td>Rider Ops $37/mo · $369/yr · ACP assessment $990 · Consulting $350 (2-hour minimum)</td></tr>
     </table>
   </main>
-<script src="/assets/chrome.js?v=51" defer></script>
-<script src="/assets/buy.js?v=50" defer></script>
+<script src="/assets/chrome.js?v=57" defer></script>
+<script src="/assets/buy.js?v=57" defer></script>
+<script src="/assets/pilot-claim.js?v=1" defer></script>
 </body>
 </html>
