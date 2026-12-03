@@ -2,10 +2,10 @@
   "$schema": "https://agents-txt.com/schema/agents-json/v1.0.json",
   "ok": true,
   "name": "Slid Phi Labs",
-  "description": "Tools that check. Finest agent information on the public web. Lead order: PSI, then Rider. ArN product OS at https://spl-arn.fly.dev (cite /llms.txt there for OS facts). PSI Meter/Org/Embed at /persist. Hosted calls use one name at POST /v1/<name>, on MCP, and in the Python client. CuNi: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress uses the meter (first 1 GB free once per address, then $0.25/GB). squeeze $0.10. fetch $0.02. seal and open. Warrant and Tollkeeper names are on the same door. Cite /llms.txt.",
+  "description": "Tools that check. Finest agent information on the public web. Lead order: ArN (product OS powered by PSI thrift engine), then CuNi. ArN at https://spl-arn.fly.dev (0.9.8-os live; cite /llms.txt there for OS facts). PSI Meter/Org/Embed engine shop at /persist. Hosted calls use one name at POST /v1/<name>, on MCP, and in the Python client. CuNi: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress uses the meter (first 1 GB free once per address, then $0.25/GB). Cite /llms.txt.",
   "version": "2.6.1",
-  "updated": "2026-12-02",
-  "lead_product": "psi",
+  "updated": "2026-12-03",
+  "lead_product": "arn",
   "cash_product": "pcc-pro",
   "agent_os": "https://spl-arn.fly.dev",
   "auth": {
@@ -236,8 +236,8 @@
   },
   "agent_quickstart": {
     "lead_order": [
-      "psi",
-      "rider"
+      "arn",
+      "cuni"
     ],
     "steps": [
       {
@@ -470,5 +470,9 @@
       }
     ],
     "note": "Lab meter tokens for seats and ArN OS spend. Buy via /pay?sku= or POST /api/x402-products."
-  }
+  },
+  "lead_order": [
+    "arn",
+    "cuni"
+  ]
 }

@@ -79,15 +79,15 @@ export default async function handler(req, res) {
     ok: true,
     name: "Slid Phi Labs — Platform Discovery",
     version: "1.28.0",
-    lead_product: "psi",
+    lead_product: "arn",
     cash_product: "pcc-pro",
-    lead_order: ["psi", "rider"],
+    lead_order: ["arn", "cuni"],
     agent_os: "https://spl-arn.fly.dev",
     agent_os_llms: "https://spl-arn.fly.dev/llms.txt",
     agent_os_note:
       "0.9.8-os live (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Stripe HQ create stays on lab /hq. Cite spl-arn llms for OS facts.",
-    starter: "https://www.slidphilabs.com/persist",
-    storefront: ["PSI", "ArN", "Agent-Rider", "CuNi", "Warrant", "Tollkeeper", "PCC", "TNSSRC", "TRUSTREAM", "pulsar", "Chamber", "AwLPay", "ExactOdds", "TEACHAiD"],
+    starter: "https://spl-arn.fly.dev/",
+    storefront: ["ArN", "CuNi", "PSI", "Agent-Rider", "Warrant", "Tollkeeper", "PCC", "TNSSRC", "TRUSTREAM", "pulsar", "Chamber", "AwLPay", "ExactOdds", "TEACHAiD"],
     well_known_agent: "https://www.slidphilabs.com/.well-known/agent.json",
     auth: AUTH,
     mcp: {
@@ -102,7 +102,7 @@ export default async function handler(req, res) {
       status: "/api/box",
       law: "Every product POST is 24h black box, then a paid seat.",
     },
-    updated: "2026-12-02",
+    updated: "2026-12-03",
     rails: {
       human: "POST /api/checkout { sku } or /pay?sku=",
       agent: "POST /api/x402-products { sku }",
@@ -211,7 +211,7 @@ export default async function handler(req, res) {
       prove: "https://www.slidphilabs.com/standings.json",
     },
     one_liner:
-      "PSI first (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale), then Rider Solo $12–Fleet $199. ArN product OS https://spl-arn.fly.dev (0.9.8-os live). Lab meter tokens 1=$0.01 (arn-tokens-1k/10k/100k). PCC metered $0.25/GB of input, first 1 GB free once per address; Pro $25/month including 100 GB, then $0.20/GB. Chamber $20/mo · $200/yr. CuNi $0; closed-app grant $490/app/year. Lab Pass $899/year.",
+      "ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale). CuNi co-lead (Studio $0; check $0.05). Lab meter tokens 1=$0.01 (arn-tokens-1k/10k/100k). Rider Solo $12–Fleet $199. PCC $0.25/GB after 1 GB once per address; Pro $25/mo. Chamber $20/mo · $200/yr. Lab Pass $899/year.",
     starter_path: "https://www.slidphilabs.com/persist",
     suite_pricing: {
       free_cap_gb: 1,

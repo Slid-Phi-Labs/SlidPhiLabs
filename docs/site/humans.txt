@@ -2,10 +2,11 @@ Team: Slid Phi Labs
 From: Cherry Hill, NJ, US
 Contact: corey@slidphilabs.com
 Site: https://www.slidphilabs.com
-Updated: 2026-12-02
-Lead order: PSI, then Rider. Product OS for team agent ops: ArN.
+Updated: 2026-12-03
+Lead order: ArN (powered by PSI thrift engine), then CuNi. Engines/catalog under ArN.
 
-PSI — lead memory/meter — Meter $79/seat/mo · $790/seat/yr · Org $199/mo · Embed grant $990/product/yr — https://www.slidphilabs.com/persist
+ArN — product OS powered by PSI — https://spl-arn.fly.dev · Team $79/mo · packs arn-tokens-* · https://spl-arn.fly.dev/llms.txt
+PSI — thrift engine under ArN — Meter $79/seat/mo · $790/seat/yr · Org $199/mo · Embed $990/product/yr — https://www.slidphilabs.com/persist
 ArN — product OS (workspaces, mandates, meter tokens, MCP/OAuth, Outcome Bonds) — https://spl-arn.fly.dev · https://spl-arn.fly.dev/llms.txt
 Agent-Rider — signed agent name — Solo $12/mo · Team $49/mo · Fleet $199/mo — https://www.slidphilabs.com/rider · https://agentrider.fly.dev
 CuNi — CLI v0.10.2, 53 targets, same stdout or refuse — Studio $0 · hosted calls $0.05 to $1.00 · closed-app exception $490/yr — https://www.slidphilabs.com/cuni
