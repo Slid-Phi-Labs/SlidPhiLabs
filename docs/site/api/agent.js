@@ -85,7 +85,7 @@ export default async function handler(req, res) {
     agent_os: "https://spl-arn.fly.dev",
     agent_os_llms: "https://spl-arn.fly.dev/llms.txt",
     agent_os_note:
-      "0.9.7-os live; 0.9.8-os engines landing under the OS (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord). Stripe HQ create stays on lab /hq. Cite spl-arn llms for OS facts.",
+      "0.9.8-os live (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Stripe HQ create stays on lab /hq. Cite spl-arn llms for OS facts.",
     starter: "https://www.slidphilabs.com/persist",
     storefront: ["PSI", "ArN", "Agent-Rider", "CuNi", "Warrant", "Tollkeeper", "PCC", "TNSSRC", "TRUSTREAM", "pulsar", "Chamber", "AwLPay", "ExactOdds", "TEACHAiD"],
     well_known_agent: "https://www.slidphilabs.com/.well-known/agent.json",
@@ -162,7 +162,7 @@ export default async function handler(req, res) {
         url: "https://spl-arn.fly.dev/",
         mcp: "https://spl-arn.fly.dev/mcp",
         llms: "https://spl-arn.fly.dev/llms.txt",
-        note: "0.9.7-os live; 0.9.8-os engines landing (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS)",
+        note: "0.9.8-os live (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS)",
       },
       { id: "rider", name: "Agent-Rider", url: "https://agentrider.fly.dev/", mcp: "https://agentrider.fly.dev/api/mcp", note: "Identity engine; team ops OS is arn-os" },
       { id: "pcc", name: "PCC", url: "https://www.slidphilabs.com/pcc" },
@@ -211,7 +211,7 @@ export default async function handler(req, res) {
       prove: "https://www.slidphilabs.com/standings.json",
     },
     one_liner:
-      "PSI first (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale), then Rider Solo $12–Fleet $199. ArN product OS https://spl-arn.fly.dev (0.9.7-os live; 0.9.8-os engines landing). Lab meter tokens 1=$0.01 (arn-tokens-1k/10k/100k). PCC metered $0.25/GB of input, first 1 GB free once per address; Pro $25/month including 100 GB, then $0.20/GB. Chamber $20/mo · $200/yr. CuNi $0; closed-app grant $490/app/year. Lab Pass $899/year.",
+      "PSI first (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale), then Rider Solo $12–Fleet $199. ArN product OS https://spl-arn.fly.dev (0.9.8-os live). Lab meter tokens 1=$0.01 (arn-tokens-1k/10k/100k). PCC metered $0.25/GB of input, first 1 GB free once per address; Pro $25/month including 100 GB, then $0.20/GB. Chamber $20/mo · $200/yr. CuNi $0; closed-app grant $490/app/year. Lab Pass $899/year.",
     starter_path: "https://www.slidphilabs.com/persist",
     suite_pricing: {
       free_cap_gb: 1,

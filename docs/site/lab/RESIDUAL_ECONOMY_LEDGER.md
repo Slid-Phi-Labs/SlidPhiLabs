@@ -54,7 +54,7 @@
 
 | Product | Free edge | Paid edge | Source |
 |---------|-----------|-----------|--------|
-| **SPL Pay Per Suite** | **1 GB free once per address (lifetime)** | **$0.05/GB** first 100 billable GiB · **$0.04/GB** after · min **$0.05** | `api/suite-pricing.js` |
+| **SPL Pay Per Suite** | **1 GB free once per address (lifetime)** | **$0.25/GB** first 100 billable GiB · **$0.20/GB** after · min **$0.25** | `api/suite-pricing.js` |
 | CDDG-split add | — | +$0.25 when billable | same |
 | ZRW Starting Gate / Pro / L33t | Stripe Payment Links | fixed SKUs | `ZRW_STRIPE_*` |
 | TEACHAiD Pro / tuition | pricing page | Stripe | teachaid |
