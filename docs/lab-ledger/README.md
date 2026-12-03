@@ -22,7 +22,7 @@ One index + three areas. Each area holds one file per project.
 | spl-pay-per-suite | Metered suite client v1.2.3 | `packages/spl-pay-per-suite` |
 | spl-model-pay | Model-metered billing v0.1.0 | `packages/spl-model-pay` |
 | phi-rest | RAM-serve toy v0.1.0 | `packages/phi-rest` |
-| warrant | Receipted warrants, $290/yr | `docs/site/licensing.json` |
+| warrant | Receipted warrants, $8/mo · $80/yr add-on | `docs/site/pricing.json` |
 | tnssrc | Closed grant $369/yr | `docs/site/licensing.json` |
 | tollkeeper | Rider metered protection tools (posted prices on `/tollkeeper`) | [development/tollkeeper.md](./development/tollkeeper.md) |
 | quikgater | Named pay-per-fetch face · $0.02 after 100 free/mo (kept, not archived) | [development/quikgater.md](./development/quikgater.md) · `pricing.json` |
@@ -65,9 +65,9 @@ One index + three areas. Each area holds one file per project.
 ## Known doc conflicts (recorded, not resolved)
 
 - Suite free edge: **resolved** — quote unpaid **1 GB free once per address (lifetime)**, then
-  **$0.05/GB** (bulk **$0.04/GB**), min **$0.05** (`licensing.json` caps.suite,
-  `pricing.json` suite, `/pps`, `spl-pay-per-suite`). Old 2 GB / 100 GB free
-  claims retired (TOP100 #8, 2026-11-26).
+  **$0.25/GB** (bulk **$0.20/GB**), min **$0.25** (`pricing.json` suite, `/pps`,
+  `spl-pay-per-suite`). Old $0.05/$0.04 and 2 GB / 100 GB free claims retired
+  (TOP100 #8; raised book 2026-11-30 / BETTERMENT-LAB-10-098).
 - PCC year: **resolved** — quote **$250/yr** (`pcc-pro-year` in `licensing.json` /
   `pricing.json` / funding). Old $369 vs $390 / gc-year conflict retired
   (TOP100 #6, 2026-11-26).
