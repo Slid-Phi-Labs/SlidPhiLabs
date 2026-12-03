@@ -78,10 +78,17 @@ class HostTests(unittest.TestCase):
         self.assertFalse(h["ok"])
         self.assertIn("error", h)
 
-    def test_modelfile_tracks_system_prompt_prices(self):
+    def test_modelfile_tracks_system_prompt_tokens(self):
         modelfile = Path(__file__).resolve().parents[1] / "Modelfile"
         text = modelfile.read_text(encoding="utf-8")
-        for needle in ("$79", "$790", "$199", "$990", "$899", "on sale", "ArN", "cache"):
+        for needle in (
+            "7,900 tokens",
+            "($79)",
+            "1 token ≡ $0.01",
+            "on sale",
+            "ArN",
+            "cache",
+        ):
             self.assertIn(needle, text)
             self.assertIn(needle, SYSTEM_PROMPT)
 

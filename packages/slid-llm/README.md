@@ -12,16 +12,18 @@ Slid Phi Labs own local LLM. Fine-tune a 7B instruct model with QLoRA on public 
 - Serves via Ollama tag `slid-llm` or any `SLID_LLM_URL` OpenAI-compatible endpoint.
 - Refuses empty prompts, invented PERsiST seat prices, fake x402 debits, and invented cache/thrift %.
 
-## Locked prices (SoT)
+## Locked prices (SoT) — tokens first
 
-| Item | Price |
-|------|--------|
-| PSI Meter | **$79**/seat/mo · **$790**/seat/yr |
-| PSI Org | **$199**/mo |
-| PSI Embed | **$990**/product/yr |
-| Lab Pass | **$899**/yr |
-| PERsiST | **on sale** · **$0.25**/session + **$1**/1M saved |
-| ArN pilot | promo `SPL-ArN-pilot2026` |
+Peg: **1 ARN token ≡ $0.01**. Always `N tokens ($X)`.
+
+| Item | Tokens | $ |
+|------|--------|---|
+| PSI Meter | **7,900**/seat/mo · **79,000**/seat/yr | ($79) · ($790) |
+| PSI Org | **19,900**/mo | ($199) |
+| PSI Embed | **99,000**/product/yr | ($990) |
+| Lab Pass | **89,900**/yr | ($899) |
+| PERsiST | **25**/session + **100**/1M saved | ($0.25) · ($1) |
+| ArN pilot | **2,000** via `SPL-ArN-pilot2026` | ($20) |
 
 When discovery files disagree, cite `https://www.slidphilabs.com/llms.txt`.
 
