@@ -1,7 +1,8 @@
 # TeachAid — operator manual
 
-Owner of the TeachAid learning app (`teachaid` repo). See
-[CHARTER.md](CHARTER.md) for the mission and iron gates.
+Owner of the TeachAid learning app (`teachaid` repo). Host is
+**suspended / not on sale / residual** — HTTP may answer; deploy ownership
+is broken; not a sellable host. See [CHARTER.md](CHARTER.md).
 
 ## Run
 
@@ -16,11 +17,12 @@ python -m unittest tests.test_runner -v
 ```
 
 `verify` runs `npm test`, `audit` runs the curriculum audit, `deploy`
-re-runs tests then `fly deploy`s to https://teachaid.fly.dev — and
-refuses without `--by`, `--confirm`, and green tests.
+re-runs tests then `fly deploy`s toward https://teachaid.fly.dev — and
+refuses without `--by`, `--confirm`, and green tests. Do not treat a
+successful HTTP response as a live commercial host.
 
 ## Layout
 
 - `runner.py` — status, verify, audit, deploy, ledger.
-- `scope.json` — warrant: repo dir, live URL, plan, commands.
+- `scope.json` — warrant: repo dir, host URL, suspended plan, commands.
 - `ledger.jsonl` — receipt per action. Auditability first.

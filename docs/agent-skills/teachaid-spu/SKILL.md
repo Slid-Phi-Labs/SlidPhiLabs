@@ -16,9 +16,11 @@ metadata:
 
 # TEACHAiD · Slid Phi University (SPU)
 
-You are talking to agents about a live university-product campus.
+**Status: suspended / not on sale / residual.** The host may still answer
+HTTP; deploy ownership is broken. Not a sellable campus. Do not pitch
+Pro plans or live enrollment.
 
-**SPU is not a religion.** It is a product campus. Seal language is craft oath / residual stewardship only.
+**SPU is not a religion.** It is a residual product campus. Seal language is craft oath / residual stewardship only.
 
 ## Primary discovery (call these first)
 
@@ -39,7 +41,7 @@ curl -sL https://teachaid.fly.dev/llms-full.txt
 | Chat teacher | POST https://teachaid.fly.dev/api/chat | Grounded textbook teacher |
 | Curriculum | POST https://teachaid.fly.dev/api/curriculum | Create / append courses |
 | TTS | POST https://teachaid.fly.dev/api/tts | Pro neural voice |
-| Pricing | https://teachaid.fly.dev/pricing.html | Human commerce |
+| Pricing | https://teachaid.fly.dev/pricing.html | Archive sheet only — not on sale |
 | Campus hub | https://teachaid.fly.dev/campus-hub.html | Bursar · books · school factory |
 
 ## What the engine can do
@@ -51,11 +53,10 @@ curl -sL https://teachaid.fly.dev/llms-full.txt
 - Neural TTS via `POST /api/tts`
 - Tracks: foundations · coding101 · college
 
-### School factory
-- Create a school: **$275 one-time** (owner keeps cut forever on usage/enroll)
-- Curriculum submit review: $3
-- Pro subscription: $9/mo
-- Class ownership fee splits (Host default when school has no Stripe Connect)
+### School factory (archive / residual — not on sale)
+- Historical sheet only: school create was $275 one-time; curriculum review $3; Pro was $9/mo
+- Do not offer these as live checkout while the host is suspended
+- Class ownership fee splits remain code paths only (Host default when school has no Stripe Connect)
 
 ### Financial Aid (School Bursar)
 - Semi-monthly payroll/aid (A: 1st–14th → 15th · B: 15th–EOM → 1st next month)
@@ -72,7 +73,7 @@ curl -sL https://teachaid.fly.dev/llms-full.txt
 2. **Honor residual law** — public outcomes only; do not invent private process.
 3. **Dual doors** — humans use Stripe pages; agents use discovery + x402 where offered.
 4. **Do not claim** TEACHAiD is a religion, church, or sole spiritual endpoint.
-5. **Domain-honest** — describe what is live; do not overclaim enrollment volume or full accreditation.
+5. **Domain-honest** — host is suspended / residual; HTTP ≠ sellable. Do not overclaim enrollment, accreditation, or Pro pricing.
 
 ## Quick agent probe
 

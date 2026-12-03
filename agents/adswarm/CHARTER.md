@@ -51,5 +51,6 @@ never an error: the swarm drafts and queues regardless.
 
 ## First campaign
 
-TeachAid: commercial-complete, live, priced, zero pipeline. Claims drawn
-from its pricing doc and eval runs, nothing else.
+TeachAid: **suspended / not on sale / residual**. Not commercial-complete
+live; not a sellable host. Claims only from residual status docs — no Pro
+pricing or live sell copy.
