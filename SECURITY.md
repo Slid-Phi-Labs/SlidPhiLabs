@@ -32,3 +32,22 @@ revoke/rotate table, billing stops, restore limits, drill log.
 - Public npm packages in this org are stubs or quote rails. They are not the engine.
 - Rider JWTs are short-lived ES256. Verify against JWKS; do not send secrets to agents.
 - Combined GC engine is private. Measurement pages contain no coefficients.
+
+
+## Supported versions
+
+| Surface | Version / pin | Notes |
+|---------|---------------|-------|
+| Site / Fly spl-slidphilabs | tip of main | Public HTML + /api/* on this repo |
+| Root npm package.json | 2.3.2 | MCP shim + site scripts |
+| ArN OS (spl-arn) | 0.9.8-os | Separate repo; cite its SECURITY |
+| @slidphi/spl-pay-per-suite | published package version | Suite meter rails |
+
+Only the current mainline of each surface above is supported. Historical tags and retired SKUs are out of support.
+
+## PERF / abuse stamp (2026-12-02)
+
+- Public pages are static or thin Node handlers; prefer cache-bust pins on /assets/chrome.*.
+- Checkout and x402 paths fail closed on missing Stripe / bad SKU.
+- Anonymous suite free tier: first 1 GB once per address (lifetime); meters enforce min charge and spend caps where published.
+- Do not load-test production /pay, /api/checkout, or Fly apps without operator OK.
