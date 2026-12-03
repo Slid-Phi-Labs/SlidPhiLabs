@@ -1,8 +1,8 @@
 # psi — B2B
 
-Updated 2026-11-02. Source: SELL-KIT.md, licensing.json.
+Updated 2026-11-30. Source: SELL-KIT.md, `docs/site/pricing.json` (raised book).
 
-- Buyer: solo devs / agent teams. PSI Meter is $25/seat/mo or $250/seat/yr.
+- Buyer: solo devs / agent teams. PSI Meter is **$79/seat/mo** or **$790/seat/yr**. PSI Org **$199/mo**. PSI Embed **$990/product/yr**. Lab Pass **$899/yr** (parts $1,190). Old $25/$250 Meter, $79 Org, $490 Embed, $495 Lab Pass retired.
 - Enterprise: on request only (invoice/wire/Stripe). None quoted yet.
 - Channels: HN Show HN drafted (unposted); dev.to/Hashnode/X/Reddit need
   owner accounts + keys (see CONNECTIONS.md missing list).

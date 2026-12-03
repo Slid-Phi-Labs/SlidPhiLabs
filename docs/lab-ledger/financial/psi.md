@@ -1,9 +1,11 @@
 # psi — financial
 
-Updated 2026-11-02. Source: `~/psi/SELL-KIT.md`, `licensing.json` SKUs.
+Updated 2026-11-30. Source: `docs/site/pricing.json`, `psi/reports/psi-package-plan.md` (raised book).
 
-- PSI Meter is **$25/seat/mo** or **$250/seat/yr** (250,000 logged calls included, then $2 per 100,000). `psi-month` and `psi-year` are retired.
-- Lab Pass is $495/yr and includes one PSI Meter seat. Foundry Plus is retired.
+- PSI Meter is **$79/seat/mo** or **$790/seat/yr** (includes 500 sessions + 50M tokens saved/mo; default cap $150). SKU `psi-meter`. Old $25/$250 Meter retired.
+- PSI Org is **$199/mo** (2500 sessions + 250M tokens saved; cap $500). SKU `psi-org`. Old $79 Org retired.
+- PSI Embed is **$990/product/yr** (fair-use 1B tokens saved/yr). SKU `psi-embed-grant`. Old $490 Embed retired.
+- Lab Pass is **$899/yr** (parts $1,190) and includes one PSI Meter seat. Foundry Plus is retired. Old $495 Lab Pass retired.
 - Revenue to date: $0. No seats sold. HN Show HN drafted, unposted.
 - Cost to carry: ~4k tokens/session load; prevents 0.1–1M-token dead ends.
 - Cost-basis savings metered 83.71% (assumptions on file); plan-22 0.05%.
@@ -19,3 +21,4 @@ Updated 2026-11-02. Source: `~/psi/SELL-KIT.md`, `licensing.json` SKUs.
   commercial-only (`d3a5dbe`); sell kit (`e43408e`); fifth market post.
 - 2026-11-02: HN draft built, unposted; doctor re-verified green.
 - No seat ever sold. No price change since birth: $37 / $369.
+- 2026-11-30: raised book locked — Meter $79/$790, Org $199, Embed $990, Lab Pass $899 (parts $1,190).
