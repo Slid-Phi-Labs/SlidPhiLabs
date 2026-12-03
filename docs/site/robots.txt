@@ -100,7 +100,7 @@ Disallow: /account
 Disallow: /access
 Disallow: /login
 Disallow: /signup
-Disallow: /pay
+# /pay is in sitemap and marks index,follow — allow crawl of the public checkout catalog
 
 Sitemap: https://www.slidphilabs.com/sitemap.xml
 # IndexNow key: https://www.slidphilabs.com/6ad6371582d44dcdb023883f84035004.txt
