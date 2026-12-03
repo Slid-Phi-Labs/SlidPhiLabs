@@ -79,19 +79,19 @@ def build_records(repo: Path) -> list[dict]:
     records.append(
         _qa(
             "What is the lead product order?",
-            "PSI first (memory/meter at /persist), then Rider. PERsiST is not on sale.",
+            "PSI first (memory/meter at /persist), then Rider. PERsiST is on sale.",
         )
     )
     records.append(
         _qa(
             "What does PSI Meter cost?",
-            "PSI Meter is $25/seat/month or $250/seat/year. Free edge: 1 seat, 10,000 calls/month, 7-day retention. Org is $79/month. Embed grant is $490/product/year.",
+            "PSI Meter is $79/seat/month or $790/seat/year (7,900 / 79,000 tokens). Each Meter seat includes 500 PERsiST sessions and 50M tokens saved per month. Org is $199/month. Embed grant is $990/product/year. Lab Pass is $899/year.",
         )
     )
     records.append(
         _qa(
             "Quote a PERsiST session price.",
-            "I refuse. PERsiST rates are unset and PERsiST is not on sale. Checkout does not collect a PERsiST charge.",
+            "PERsiST is on sale at $0.25 per session plus $1.00 per 1M tokens saved; free 5,000 folded tokens/day. SKUs persist-session and persist-saved-1m.",
         )
     )
     records.append(
