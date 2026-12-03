@@ -59,7 +59,7 @@
         { sku: "psi-meter-year", cycle: "y", label: "PSI Meter", sub: "The call log, per seat" },
         { sku: "psi-embed-grant", label: "PSI Embed grant", sub: "Shipped code, one product / year" },
       ],
-      note: "PERsiST session rates are unset, so PERsiST itself does not check out. Buy PSI Meter / Org / Embed here.",
+      note: "PERsiST on sale: $0.25/session + $1.00 per 1M tokens saved (SKUs persist-session / persist-saved-1m). Buy PSI Meter / Org / Embed for seat allotments.",
     },
     cuni: {
       name: "CuNi",
