@@ -17,7 +17,7 @@ import { reviewChanges, diffStat } from "./conductor-review.mjs";
 import { validateSlug } from "./hq-slug.mjs";
 import { ACP_LAYERS, missingAcpLayers } from "./acp-layers.mjs";
 import { pulsarEncode, pulsarDecode, pulsarBin } from "./pulsar-host.mjs";
-import { dispatchFetch } from "./call-doors.mjs";
+import { dispatchFetch, riderOrigin } from "./call-doors.mjs";
 import { computeQuote } from "../suite-pricing.js";
 
 export const PRODUCT_MCP_VERSION = "1.0.0";
@@ -684,7 +684,7 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
     case "rider":
       if (op === "card") {
         return cardFor("rider", {
-          host: process.env.RIDER_URL || "https://spl-agentrider.fly.dev",
+          host: riderOrigin(),
           related_tools: ["spl_warrant_issue", "spl_agentic_plan", "spl_agentic_run"],
         });
       }

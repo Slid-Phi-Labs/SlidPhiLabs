@@ -1,10 +1,8 @@
 /** Post-deploy smoke gate. Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Usage: node docs/site/scripts/smoke.mjs <base-url>
- * Probes health (contract), catalog, and one paid verb. A bad deploy fails
- * loudly: any probe returning 5xx, a wrong shape, or a timeout exits non-zero.
- * The paid probe compresses 8 zero bytes (free fill frame): it exercises the
- * paid path without spending quota.
+ * Probes readiness, discovery, the public checkout catalog, and the
+ * unauthenticated compression response without submitting a payment.
  */
 const base = (process.argv[2] || "").replace(/\/+$/, "");
 if (!base) {
@@ -60,18 +58,39 @@ function check(name, cond, detail = "") {
 
 const health = await get("/api/health");
 check("health 200", health.status === 200, `got ${health.status}`);
-check("health contract", !!health.json && typeof health.json.ok === "boolean",
-  health.text);
+check("health ready", health.json?.ok === true, health.text);
 
 const agent = await get("/api/agent");
 check("agent discovery 200", agent.status === 200, `got ${agent.status}`);
+check("agent discovery contract",
+  agent.json?.ok === true && typeof agent.json.lead_product === "string" &&
+  typeof agent.json.agent_os === "string" && agent.json.agent_os.startsWith("https://"),
+  agent.text);
 
-const catalog = await get("/api/x402-products");
+const [catalog, pricing] = await Promise.all([
+  get("/api/x402-products"),
+  get("/pricing.json"),
+]);
 check("catalog 200", catalog.status === 200, `got ${catalog.status}`);
+check("public pricing 200", pricing.status === 200, `got ${pricing.status}`);
+const products = Array.isArray(catalog.json?.products) ? catalog.json.products : [];
+for (const [sku, priceField] of [
+  ["psi-meter", "psi_meter_seat"],
+  ["psi-meter-year", "psi_meter_year"],
+  ["psi-org", "psi_org"],
+]) {
+  const dollars = pricing.json?.math?.[priceField];
+  const catalogCents = products.find((product) => product.sku === sku)?.amount_cents;
+  check(`price parity: ${sku}`, Number.isFinite(dollars) && dollars > 0 &&
+    catalogCents === Math.round(dollars * 100),
+  `public USD ${dollars}, catalog cents ${catalogCents}`);
+}
 
 const paid = await post("/api/compress", { data_b64: Buffer.alloc(8).toString("base64") });
-check("paid verb not 5xx", paid.status < 500, `got ${paid.status} ${paid.text}`);
-check("paid verb JSON", !!paid.json, paid.text);
+check("compression response",
+  (paid.status === 200 && paid.json?.ok === true) ||
+  (paid.status === 402 && paid.json?.ok === false && paid.json.error === "tool_called_only"),
+  `got ${paid.status} ${paid.text}`);
 
 if (failures.length) {
   console.error(`smoke FAILED: ${failures.join(", ")}`);

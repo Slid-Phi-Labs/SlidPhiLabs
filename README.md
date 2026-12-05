@@ -3,7 +3,7 @@
 [![Audited checks](https://github.com/Slid-Phi-Labs/SlidPhiLabs/actions/workflows/audited-checks.yml/badge.svg)](https://github.com/Slid-Phi-Labs/SlidPhiLabs/actions/workflows/audited-checks.yml)
 [![License: AGPL-3.0-or-later / Commercial](https://img.shields.io/badge/license-AGPL--3.0--or--later%20%2F%20Commercial-blue)](LICENSE)
 
-We build tools that check. **Lead order: PSI** (memory/meter), then **Rider** (signed agent name). **ArN** is the product OS for team agent ops (https://spl-arn.fly.dev — 0.9.7-os live; 0.9.8-os engines landing). CuNi takes one program and makes sure it prints the same result everywhere you run it, or it refuses.
+We build tools that check. **ArN** is the product OS for team agent operations, with workspaces, mandates, metering, and receipts. **CuNi** runs one program across language targets and checks that the output matches byte for byte. **PSI/PERsiST** provides governed memory and token measurement in ArN and through PSI Meter seats.
 
 This repository is our public website, its API, and the npm clients. It is dual-licensed: AGPL-3.0-or-later, or a paid commercial grant. If you are an agent, start with https://www.slidphilabs.com/llms.txt · discovery map https://www.slidphilabs.com/DISCOVERY.md · machine card https://www.slidphilabs.com/agents.json.
 
@@ -24,11 +24,11 @@ Prices below match https://www.slidphilabs.com/pricing.json as of 2026-12-02. If
 
 | Product | What it is | Price |
 |---------|------------|-------|
-| **PSI** | Lead memory/meter line (Meter seats, Org, Embed). | Meter $79/seat/mo · $790/seat/yr · Org $199/mo · Embed $990/product/yr |
 | **ArN** | Product OS: workspaces, MandateChain, meter tokens, MCP/OAuth, Outcome Bonds. Engines under 0.9.8-os: Warrant, Tollkeeper, PERsiST memory, AgentHQ coord. | https://spl-arn.fly.dev · lab meter tokens 1 = $0.01 (packs 1k/$10 · 10k/$79 · 100k/$690) |
+| **CuNi** | Write one program. Python, Go, and JavaScript must print the same result, or it refuses. | Studio $0 · hosted checks from $0.05 · closed-app grant $490/yr |
+| **PSI** | Governed memory and token measurement powered by PERsiST. | Meter $79/seat/mo · $790/seat/yr · Org $199/mo · Embed $990/product/yr |
 | **Agent Rider** | A signed name for any agent, so you know which agent acted. Anyone can check it on the public keys. | Solo $12/mo · Team $49/mo · Fleet $199/mo |
 | **Warrant** | Writes down what an agent may do (hosts, actions, spend cap), then files the receipt. Also an ArN in-OS engine. | $8/mo add-on to Rider Solo ($80/yr) · included in Team and Fleet |
-| **CuNi** | Write one program. Python, Go, and JavaScript must print the same result, or it refuses. | Studio $0 · hosted checks from $0.05 · closed-app grant $490/yr |
 | **Chamber** | A two-key lock for JSON. One key alone opens nothing. You keep the sealed file. | $20/mo · $200/yr · opening a sealed file is free |
 | **Lab Pass** | Chamber, Rider Solo, a PSI Meter seat, and the Warrant add-on, all for a year. Compression is not included. | $899/yr (parts sum $1,190) |
 | **PCC** | Hosted lossless compression. Send a file, get a smaller one back, restore every byte. | First 1 GB free once per address, then $0.25/GB · Pro $25/mo (100 GB, then $0.20/GB) |

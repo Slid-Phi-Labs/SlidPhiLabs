@@ -33,7 +33,7 @@ Config:
   }
 }
 
-Chamber stdio MCP: npx -y json-chamber-mcp
+Chamber stdio MCP: npx -y @slidphi/json-chamber-mcp
 Agent-Rider MCP: https://agentrider.fly.dev/api/mcp
 npm MCP helper: npx -y @slidphi/spl-pay-per-suite mcp
 

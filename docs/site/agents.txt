@@ -87,7 +87,7 @@ GET https://www.slidphilabs.com/awlpay
 GET https://www.slidphilabs.com/cuni-protocol.json
 GET https://www.slidphilabs.com/warrant
 
-npx -y json-chamber-mcp
+npx -y @slidphi/json-chamber-mcp
 npx -y @slidphi/spl-pay-per-suite mcp
 GET https://spl-cuni-studio.fly.dev/llms.txt
 brew tap ceedot-rock/cuni && brew install cuni
