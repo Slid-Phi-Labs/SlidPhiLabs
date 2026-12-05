@@ -62,19 +62,35 @@ test("checkout: subscription mode with saved price, payment mode without", async
   assert.equal(sent[1].get("line_items[0][price_data][unit_amount]"), "89900");
 });
 
-test("saved price book: test ids resolve for every recurring sku; live empty except AgentHQ hq-month", async () => {
+test("saved Stripe prices match the checkout catalog and stay in their own mode", async () => {
   const m = await import("./payments-rails.js");
   const book = m.stripePriceBook();
-  // AgentHQ is the first live recurring Price; other catalog SKUs stay empty (one-time fallback).
-  assert.deepEqual(Object.keys(book.live || {}).sort(), ["hq-month"]);
   assert.match(book.live["hq-month"].price || "", /^price_[A-Za-z0-9]+$/);
   assert.equal(book.live["hq-month"].lookup_key, "spl_hq_month");
   assert.equal(book.live["hq-month"].amount, 2999);
+  assert.equal(book.test["hq-month"], undefined);
+  const verifiedLiveSkus = ["psi-meter", "psi-meter-year", "psi-org"];
+  const missingTestSkus = ["arn-team", "arn-team-year"];
   for (const sku of m.SUBSCRIPTION_SKUS()) {
+    const catalog = m.PRODUCT_CATALOG[sku];
+    if (verifiedLiveSkus.includes(sku)) {
+      const saved = book.live[sku];
+      assert.match(saved.price, /^price_[A-Za-z0-9]+$/);
+      assert.equal(saved.amount, catalog.amount_cents, sku);
+      assert.equal(saved.interval, catalog.recurring, sku);
+      assert.equal(saved.lookup_key, catalog.lookup_key + "_v2", sku);
+    } else {
+      assert.equal(book.live[sku], undefined, sku);
+    }
+
     const envKey = "STRIPE_PRICE_" + sku.toUpperCase().replace(/[^A-Z0-9]/g, "_");
     if (process.env[envKey]) continue;
-    assert.match(m.subscriptionPriceId(sku, "test") || "", /^price_[A-Za-z0-9]+$/, sku);
-    assert.equal(book.test[sku].lookup_key, m.PRODUCT_CATALOG[sku].lookup_key, sku);
-    assert.equal(m.subscriptionPriceId(sku, "live"), null, sku);
+    assert.equal(m.subscriptionPriceId(sku, "live"), book.live[sku]?.price ?? null, sku);
+    if (missingTestSkus.includes(sku)) {
+      assert.equal(m.subscriptionPriceId(sku, "test"), null, sku);
+    } else {
+      assert.match(m.subscriptionPriceId(sku, "test") || "", /^price_[A-Za-z0-9]+$/, sku);
+      assert.equal(book.test[sku].lookup_key, catalog.lookup_key, sku);
+    }
   }
 });

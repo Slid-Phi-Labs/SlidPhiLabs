@@ -22,7 +22,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { validateSlug } from "./lib/hq-slug.mjs";
 import {
   appendCoord,
@@ -36,11 +35,10 @@ import { checkKill } from "./lib/hq-kill.mjs";
 import { createRunManager, createFileStore } from "./lib/async-runs.mjs";
 import { createRunExecutor } from "./lib/run-executor.mjs";
 import { detectLoops } from "./lib/loop-breaker.mjs";
+import { stripeKeyMode, stripePriceBook, stripeSecret } from "./lib/payments-rails.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HQ_PRICE_CENTS = 2999;
 const HQ_INTERVAL = "month";
-const HQ_LOOKUP_KEY = "spl_hq_month";
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const TOKEN_RE = /^[0-9a-f]{64}$/;
@@ -92,21 +90,10 @@ export function sessionAlreadyUsed(sessionId) {
   return false;
 }
 
-/** Stripe price id for AgentHQ from stripe-prices.json (test/live by env). */
-export function lookupHqPriceId() {
-  try {
-    const raw = JSON.parse(
-      fs.readFileSync(path.join(__dirname, "lib", "stripe-prices.json"), "utf-8")
-    );
-    const section = process.env.STRIPE_MODE === "live" ? raw.live : raw.test;
-    const entry = section && section["hq-month"];
-    const id = entry && entry.price;
-    if (typeof id === "string" && id.startsWith("price_")) return id;
-    if (entry && entry.lookup_key === HQ_LOOKUP_KEY && id) return id;
-    return null;
-  } catch {
-    return null;
-  }
+/** Stripe Price for AgentHQ in the same mode as the checkout credential. */
+export function lookupHqPriceId(mode = stripeKeyMode()) {
+  const id = stripePriceBook()?.[mode]?.["hq-month"]?.price;
+  return typeof id === "string" && /^price_[A-Za-z0-9]+$/.test(id) ? id : null;
 }
 
 /** Pure builder: subscription checkout params for an HQ claim. Tested. */
@@ -139,12 +126,8 @@ export function buildHqCheckoutParams({ origin, slug, email, priceId }) {
   return params;
 }
 
-function stripeKey() {
-  return process.env.STRIPE_SECRET_KEY || process.env.STRIPE_RESTRICTED_KEY || "";
-}
-
 async function stripeFetch(pathname, params, method = "POST") {
-  const key = stripeKey();
+  const key = stripeSecret();
   if (!key) return { ok: false, reason: "no_key" };
   const url = `https://api.stripe.com/v1${pathname}${
     method === "GET" ? `?${params.toString()}` : ""
@@ -171,7 +154,7 @@ export async function createCheckoutSession({ origin, slug, email }) {
 }
 
 export async function retrieveCheckoutSession(sessionId) {
-  if (!/^cs_[A-Za-z0-9]+$/.test(String(sessionId || ""))) {
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(String(sessionId || ""))) {
     return { ok: false, reason: "bad_session_id" };
   }
   const r = await stripeFetch(`/checkout/sessions/${sessionId}`, new URLSearchParams(), "GET");
