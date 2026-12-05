@@ -51,6 +51,23 @@ class HostTests(unittest.TestCase):
             out = chat("lead product?")
         self.assertIn("PSI", out)
 
+    def test_native_fallback_after_malformed_compatible_response(self):
+        from io import BytesIO
+
+        for first in (b"not json", b"[]", b'{"choices":[null]}', b'{"choices":{}}'):
+            with self.subTest(first=first):
+                responses = [BytesIO(first), BytesIO(b'{"message":{"content":"native reply"}}')]
+                with mock.patch("slid_llm.host.urllib.request.urlopen", side_effect=responses):
+                    self.assertEqual(chat("hello"), "native reply")
+
+    def test_bad_native_message_raises_host_error(self):
+        from io import BytesIO
+
+        responses = [BytesIO(b"{}"), BytesIO(b'{"message":"bad"}')]
+        with mock.patch("slid_llm.host.urllib.request.urlopen", side_effect=responses):
+            with self.assertRaises(HostError):
+                chat("hello")
+
     def test_invalid_response_rejected(self):
         payload = {"choices": [{"message": {"content": ""}}]}
 

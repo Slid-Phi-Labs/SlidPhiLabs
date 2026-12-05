@@ -60,7 +60,13 @@ def _post_json(url: str, body: dict[str, Any], timeout: float = 120.0) -> dict[s
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            try:
+                reply = json.loads(resp.read().decode("utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+                raise HostError("invalid host response: expected JSON") from exc
+            if not isinstance(reply, dict):
+                raise HostError("invalid host response: expected an object")
+            return reply
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
         raise HostError(f"host HTTP {exc.code}: {detail}") from exc
@@ -118,10 +124,10 @@ def chat(
     try:
         out = _post_json(f"{host}/v1/chat/completions", body)
         choices = out.get("choices") or []
-        if not choices:
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
             raise HostError("invalid host response: no choices")
         msg = choices[0].get("message") or {}
-        content = msg.get("content")
+        content = msg.get("content") if isinstance(msg, dict) else None
         if not isinstance(content, str) or not content.strip():
             raise HostError("invalid host response: empty content")
         return content.strip()
@@ -139,7 +145,8 @@ def chat(
         if max_tokens is not None:
             ollama_body["options"]["num_predict"] = int(max_tokens)
         out = _post_json(f"{host}/api/chat", ollama_body)
-        content = (out.get("message") or {}).get("content")
+        msg = out.get("message")
+        content = msg.get("content") if isinstance(msg, dict) else None
         if not isinstance(content, str) or not content.strip():
             raise HostError("invalid ollama response: empty content")
         return content.strip()

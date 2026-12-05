@@ -132,7 +132,7 @@ def call(
             body.setdefault("status", response.status)
             return body
     except urllib.error.HTTPError as err:
-        raw = err.read().decode("utf-8")
+        raw = err.read().decode("utf-8", errors="replace")
         try:
             body = json.loads(raw or "{}")
         except json.JSONDecodeError:

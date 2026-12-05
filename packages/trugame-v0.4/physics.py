@@ -1,8 +1,11 @@
-from .ecs import WorldECS, Transform, RigidBody
+if __package__:
+    from .ecs import WorldECS, Transform, RigidBody
+else:
+    from ecs import WorldECS, Transform, RigidBody
 
 class PhysicsSystem:
-    def __init__(self, gravity=[0, -9.81, 0]):
-        self.gravity = gravity
+    def __init__(self, gravity=None):
+        self.gravity = [0, -9.81, 0] if gravity is None else gravity
 
     def tick(self, ecs: WorldECS, dt: float):
         for _, (trans, body) in ecs.query(Transform, RigidBody):
