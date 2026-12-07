@@ -8,7 +8,7 @@
       "label": "measured",
       "source": "pricing.json:math.arn_team",
       "value": 79,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.arn_team_year",
@@ -16,7 +16,7 @@
       "label": "measured",
       "source": "pricing.json:math.arn_team_year",
       "value": 790,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.arn_tokens_100k",
@@ -24,7 +24,7 @@
       "label": "measured",
       "source": "pricing.json:math.arn_tokens_100k",
       "value": 690,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.arn_tokens_10k",
@@ -32,7 +32,7 @@
       "label": "measured",
       "source": "pricing.json:math.arn_tokens_10k",
       "value": 79,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.arn_tokens_1k",
@@ -40,7 +40,7 @@
       "label": "measured",
       "source": "pricing.json:math.arn_tokens_1k",
       "value": 10,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.awlpay_free_pct",
@@ -48,7 +48,7 @@
       "label": "measured",
       "source": "pricing.json:math.awlpay_free_pct",
       "value": 0.5,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.awlpay_l33t",
@@ -56,7 +56,7 @@
       "label": "measured",
       "source": "pricing.json:math.awlpay_l33t",
       "value": 799,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.awlpay_min_send",
@@ -64,7 +64,7 @@
       "label": "measured",
       "source": "pricing.json:math.awlpay_min_send",
       "value": 1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.awlpay_pro",
@@ -72,7 +72,7 @@
       "label": "measured",
       "source": "pricing.json:math.awlpay_pro",
       "value": 39,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.chamber_month",
@@ -80,7 +80,7 @@
       "label": "measured",
       "source": "pricing.json:math.chamber_month",
       "value": 20,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.chamber_year",
@@ -88,7 +88,7 @@
       "label": "measured",
       "source": "pricing.json:math.chamber_year",
       "value": 200,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.consulting_hour",
@@ -96,7 +96,7 @@
       "label": "measured",
       "source": "pricing.json:math.consulting_hour",
       "value": 175,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_audit",
@@ -104,7 +104,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_audit",
       "value": 1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_chain",
@@ -112,7 +112,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_chain",
       "value": 0.5,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_check",
@@ -120,7 +120,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_check",
       "value": 0.05,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_exception_year",
@@ -128,7 +128,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_exception_year",
       "value": 490,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_ingest",
@@ -136,7 +136,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_ingest",
       "value": 0.1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_money",
@@ -144,7 +144,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_money",
       "value": 0.25,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_parity",
@@ -152,7 +152,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_parity",
       "value": 0.25,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_ship",
@@ -160,7 +160,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_ship",
       "value": 0.5,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_squeeze",
@@ -168,7 +168,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_squeeze",
       "value": 0.1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_time",
@@ -176,7 +176,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_time",
       "value": 0.25,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.cuni_translate",
@@ -184,7 +184,7 @@
       "label": "measured",
       "source": "pricing.json:math.cuni_translate",
       "value": 0.1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.gitdepot_seat",
@@ -192,7 +192,7 @@
       "label": "measured",
       "source": "pricing.json:math.gitdepot_seat",
       "value": 15,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.gitdepot_seat_year",
@@ -200,7 +200,7 @@
       "label": "measured",
       "source": "pricing.json:math.gitdepot_seat_year",
       "value": 150,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.grant_3plus",
@@ -208,7 +208,7 @@
       "label": "measured",
       "source": "pricing.json:math.grant_3plus",
       "value": 390,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.grant_founding",
@@ -216,7 +216,7 @@
       "label": "measured",
       "source": "pricing.json:math.grant_founding",
       "value": 190,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.grant_year",
@@ -224,7 +224,7 @@
       "label": "measured",
       "source": "pricing.json:math.grant_year",
       "value": 490,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.hq_month",
@@ -232,7 +232,7 @@
       "label": "measured",
       "source": "pricing.json:math.hq_month",
       "value": 29.99,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.lab_pass",
@@ -240,7 +240,7 @@
       "label": "measured",
       "source": "pricing.json:math.lab_pass",
       "value": 899,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.lab_pass_parts_sum",
@@ -248,7 +248,7 @@
       "label": "measured",
       "source": "pricing.json:math.lab_pass_parts_sum",
       "value": 1190,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.lab_pass_year",
@@ -256,7 +256,7 @@
       "label": "measured",
       "source": "pricing.json:math.lab_pass_year",
       "value": 899,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.oss_support_year",
@@ -264,7 +264,7 @@
       "label": "measured",
       "source": "pricing.json:math.oss_support_year",
       "value": 199,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.pcc_meter_gb",
@@ -272,7 +272,7 @@
       "label": "measured",
       "source": "pricing.json:math.pcc_meter_gb",
       "value": 0.25,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.pcc_pro_month",
@@ -280,7 +280,7 @@
       "label": "measured",
       "source": "pricing.json:math.pcc_pro_month",
       "value": 25,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.pcc_pro_overage_gb",
@@ -288,7 +288,7 @@
       "label": "measured",
       "source": "pricing.json:math.pcc_pro_overage_gb",
       "value": 0.2,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.pcc_pro_year",
@@ -296,7 +296,7 @@
       "label": "measured",
       "source": "pricing.json:math.pcc_pro_year",
       "value": 250,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.persist_saved_per_1m_usd",
@@ -304,7 +304,7 @@
       "label": "measured",
       "source": "pricing.json:math.persist_saved_per_1m_usd",
       "value": 1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.persist_session_usd",
@@ -312,7 +312,7 @@
       "label": "measured",
       "source": "pricing.json:math.persist_session_usd",
       "value": 0.25,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_embed_fair_use_tokens_saved_year",
@@ -320,7 +320,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_embed_fair_use_tokens_saved_year",
       "value": 1000000000,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_embed_year",
@@ -328,7 +328,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_embed_year",
       "value": 990,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_meter_persist_sessions",
@@ -336,7 +336,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_meter_persist_sessions",
       "value": 500,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_meter_persist_tokens_saved",
@@ -344,7 +344,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_meter_persist_tokens_saved",
       "value": 50000000,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_meter_seat",
@@ -352,7 +352,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_meter_seat",
       "value": 79,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_meter_year",
@@ -360,7 +360,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_meter_year",
       "value": 790,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_org",
@@ -368,7 +368,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_org",
       "value": 199,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_org_persist_sessions",
@@ -376,7 +376,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_org_persist_sessions",
       "value": 2500,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.psi_org_persist_tokens_saved",
@@ -384,7 +384,7 @@
       "label": "measured",
       "source": "pricing.json:math.psi_org_persist_tokens_saved",
       "value": 250000000,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.pulsar_binary",
@@ -392,7 +392,7 @@
       "label": "measured",
       "source": "pricing.json:math.pulsar_binary",
       "value": 0,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.pulsar_embed_year",
@@ -400,7 +400,7 @@
       "label": "measured",
       "source": "pricing.json:math.pulsar_embed_year",
       "value": 490,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.quikgater_fetch",
@@ -408,7 +408,7 @@
       "label": "measured",
       "source": "pricing.json:math.quikgater_fetch",
       "value": 0.02,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.rider_fleet",
@@ -416,7 +416,7 @@
       "label": "measured",
       "source": "pricing.json:math.rider_fleet",
       "value": 199,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.rider_fleet_year",
@@ -424,7 +424,7 @@
       "label": "measured",
       "source": "pricing.json:math.rider_fleet_year",
       "value": 1990,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.rider_ops_month",
@@ -432,7 +432,7 @@
       "label": "measured",
       "source": "pricing.json:math.rider_ops_month",
       "value": 37,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.rider_ops_year",
@@ -440,7 +440,7 @@
       "label": "measured",
       "source": "pricing.json:math.rider_ops_year",
       "value": 369,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.rider_solo",
@@ -448,7 +448,7 @@
       "label": "measured",
       "source": "pricing.json:math.rider_solo",
       "value": 12,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.rider_solo_year",
@@ -456,7 +456,7 @@
       "label": "measured",
       "source": "pricing.json:math.rider_solo_year",
       "value": 120,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.rider_team",
@@ -464,7 +464,7 @@
       "label": "measured",
       "source": "pricing.json:math.rider_team",
       "value": 49,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.rider_team_year",
@@ -472,7 +472,7 @@
       "label": "measured",
       "source": "pricing.json:math.rider_team_year",
       "value": 490,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_classroom",
@@ -480,7 +480,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_classroom",
       "value": 599,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_district",
@@ -488,7 +488,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_district",
       "value": 16,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_district_per_student",
@@ -496,7 +496,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_district_per_student",
       "value": 16,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_extra_seat",
@@ -504,7 +504,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_extra_seat",
       "value": 25,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_live_classroom",
@@ -512,7 +512,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_live_classroom",
       "value": 200,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_pilot",
@@ -520,7 +520,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_pilot",
       "value": 2500,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_pilot_seats",
@@ -528,7 +528,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_pilot_seats",
       "value": 80,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_school",
@@ -536,7 +536,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_school",
       "value": 20,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_school_per_student",
@@ -544,7 +544,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_school_per_student",
       "value": 20,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_student",
@@ -552,7 +552,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_student",
       "value": 6,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_student_voice",
@@ -560,7 +560,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_student_voice",
       "value": 12,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_student_voice_year",
@@ -568,7 +568,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_student_voice_year",
       "value": 120,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_student_year",
@@ -576,7 +576,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_student_year",
       "value": 60,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_trial",
@@ -584,7 +584,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_trial",
       "value": 0.99,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.teachaid_voice_pack",
@@ -592,7 +592,7 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_voice_pack",
       "value": 8,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tnssrc_bakeoff_month",
@@ -600,7 +600,7 @@
       "label": "measured",
       "source": "pricing.json:math.tnssrc_bakeoff_month",
       "value": 19.31,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tnssrc_grant_year",
@@ -608,7 +608,7 @@
       "label": "measured",
       "source": "pricing.json:math.tnssrc_grant_year",
       "value": 369,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_attest_notarize",
@@ -616,7 +616,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_attest_notarize",
       "value": 0.01,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_awlpay_quote",
@@ -624,7 +624,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_awlpay_quote",
       "value": 0.005,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_bond_pct",
@@ -632,7 +632,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_bond_pct",
       "value": 1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_chamber_seal",
@@ -640,7 +640,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_chamber_seal",
       "value": 0.02,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_cuni_proof",
@@ -648,7 +648,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_cuni_proof",
       "value": 0.1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_escrow_pct",
@@ -656,7 +656,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_escrow_pct",
       "value": 1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_exactodds_draw",
@@ -664,7 +664,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_exactodds_draw",
       "value": 0.01,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_exactodds_resolve",
@@ -672,7 +672,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_exactodds_resolve",
       "value": 0.02,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_grant_check",
@@ -680,7 +680,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_grant_check",
       "value": 0.005,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_grant_issue",
@@ -688,7 +688,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_grant_issue",
       "value": 0.01,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_identity",
@@ -696,7 +696,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_identity",
       "value": 0.005,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_lookup",
@@ -704,7 +704,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_lookup",
       "value": 0.02,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_memory_transfer",
@@ -712,7 +712,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_memory_transfer",
       "value": 0.02,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_pcc_compress",
@@ -720,7 +720,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_pcc_compress",
       "value": 0.01,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_pcc_verify",
@@ -728,7 +728,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_pcc_verify",
       "value": 0.02,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_promote",
@@ -736,7 +736,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_promote",
       "value": 9,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_toll_5_exactness",
@@ -744,7 +744,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_toll_5_exactness",
       "value": 0.05,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.tollkeeper_trustream_pack",
@@ -752,7 +752,7 @@
       "label": "measured",
       "source": "pricing.json:math.tollkeeper_trustream_pack",
       "value": 0.01,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.usd_cents_per_token",
@@ -760,7 +760,7 @@
       "label": "measured",
       "source": "pricing.json:math.usd_cents_per_token",
       "value": 1,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.warrant_addon",
@@ -768,7 +768,7 @@
       "label": "measured",
       "source": "pricing.json:math.warrant_addon",
       "value": 8,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "math.warrant_addon_year",
@@ -776,7 +776,7 @@
       "label": "measured",
       "source": "pricing.json:math.warrant_addon_year",
       "value": 80,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.aware_xz1_retired",
@@ -784,7 +784,7 @@
       "label": "measured",
       "source": "pricing.json:measured.aware_xz1_retired",
       "value": 47752368,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.bzip29",
@@ -792,7 +792,7 @@
       "label": "measured",
       "source": "pricing.json:measured.bzip29",
       "value": 54506769,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.calgary_raw",
@@ -800,7 +800,7 @@
       "label": "measured",
       "source": "pricing.json:measured.calgary_raw",
       "value": 3141622,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.champ",
@@ -808,7 +808,7 @@
       "label": "measured",
       "source": "pricing.json:measured.champ",
       "value": 50541135,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.gzip9",
@@ -816,7 +816,7 @@
       "label": "measured",
       "source": "pricing.json:measured.gzip9",
       "value": 67631990,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.gzip9_calgary",
@@ -824,7 +824,7 @@
       "label": "measured",
       "source": "pricing.json:measured.gzip9_calgary",
       "value": 1017680,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.loom_hangry",
@@ -832,7 +832,7 @@
       "label": "measured",
       "source": "pricing.json:measured.loom_hangry",
       "value": 980769,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.pcc",
@@ -840,7 +840,7 @@
       "label": "measured",
       "source": "pricing.json:measured.pcc",
       "value": 51498645,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.pulsar",
@@ -848,7 +848,7 @@
       "label": "measured",
       "source": "pricing.json:measured.pulsar",
       "value": 55745438,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.silesia_raw",
@@ -856,7 +856,7 @@
       "label": "measured",
       "source": "pricing.json:measured.silesia_raw",
       "value": 211938580,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.xz9",
@@ -864,7 +864,7 @@
       "label": "measured",
       "source": "pricing.json:measured.xz9",
       "value": 48795480,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "measured.zpaq_m5",
@@ -872,7 +872,7 @@
       "label": "measured",
       "source": "pricing.json:measured.zpaq_m5",
       "value": 39112870,
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.acp",
@@ -880,7 +880,7 @@
       "label": "measured",
       "source": "pricing.json:products.acp",
       "value": "acp",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.agenthq",
@@ -888,7 +888,7 @@
       "label": "measured",
       "source": "pricing.json:products.agenthq",
       "value": "hq-month",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.arn",
@@ -896,7 +896,7 @@
       "label": "assumption",
       "source": "pricing.json:products.arn",
       "value": "arn",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.awlpay",
@@ -904,7 +904,7 @@
       "label": "measured",
       "source": "pricing.json:products.awlpay",
       "value": "awlpay",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.chamber",
@@ -912,7 +912,7 @@
       "label": "measured",
       "source": "pricing.json:products.chamber",
       "value": "chamber",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.consulting",
@@ -920,7 +920,7 @@
       "label": "assumption",
       "source": "pricing.json:products.consulting",
       "value": "consulting",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.cuni",
@@ -928,7 +928,7 @@
       "label": "assumption",
       "source": "pricing.json:products.cuni",
       "value": "cuni",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.cuni_exception",
@@ -936,7 +936,7 @@
       "label": "measured",
       "source": "pricing.json:products.cuni_exception",
       "value": "cuni-exception",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.gitdepot",
@@ -944,15 +944,15 @@
       "label": "measured",
       "source": "pricing.json:products.gitdepot",
       "value": "gitdepot",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.lab_pass",
-      "text": ",190L,190a,190b,190 ,190P,190a,190s,190s,190 ,190i,190s,190 ,190C,190h,190a,190m,190b,190e,190r,190 ,190(,1901,190 ,190y,190e,190a,190r,190),190 ,190+,190 ,190R,190i,190d,190e,190r,190 ,190S,190o,190l,190o,190 ,190(,1901,190 ,190y,190e,190a,190r,190),190 ,190+,190 ,190P,190S,190I,190 ,190M,190e,190t,190e,190r,190 ,1901,190 ,190s,190e,190a,190t,190 ,190(,1901,190 ,190y,190e,190a,190r,190),190 ,190+,190 ,190W,190a,190r,190r,190a,190n,190t,190 ,190a,190d,190d,190-,190o,190n,190 ,190(,1901,190 ,190y,190e,190a,190r,190),190.,190 ,190P,190a,190r,190t,190s,190 ,190s,190u,190m,190 ,190$,1901,190,,1901,1909,1900,190;,190 ,190b,190u,190n,190d,190l,190e,190 ,190$,1908,1909,1909,190 ,190(,190~,1902,1905,190%,190 ,190o,190f,190f,190),190.,190 ,190P,190C,190C,190/,190c,190o,190m,190p,190r,190e,190s,190s,190i,190o,190n,190 ,190i,190s,190 ,190o,190u,190t,190.,190 ,190N,190o,190 ,190m,190o,190n,190t,190h,190l,190y,190 ,190v,190e,190r,190s,190i,190o,190n,190.,190",
-      "label": "measured",
+      "text": "Lab Pass Year",
+      "label": "assumption",
       "source": "pricing.json:products.lab_pass",
       "value": "lab-pass",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.oss_support",
@@ -960,7 +960,7 @@
       "label": "measured",
       "source": "pricing.json:products.oss_support",
       "value": "oss-support",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.pcc",
@@ -968,7 +968,7 @@
       "label": "assumption",
       "source": "pricing.json:products.pcc",
       "value": "pcc",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.persist",
@@ -976,7 +976,7 @@
       "label": "assumption",
       "source": "pricing.json:products.persist",
       "value": "persist",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.psi_spend",
@@ -984,7 +984,7 @@
       "label": "assumption",
       "source": "pricing.json:products.psi_spend",
       "value": "psi_spend",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.pulsar_exception",
@@ -992,7 +992,7 @@
       "label": "assumption",
       "source": "pricing.json:products.pulsar_exception",
       "value": "pulsar-exception",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.quikgater",
@@ -1000,7 +1000,7 @@
       "label": "measured",
       "source": "pricing.json:products.quikgater",
       "value": "quikgater",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.rider",
@@ -1008,7 +1008,7 @@
       "label": "assumption",
       "source": "pricing.json:products.rider",
       "value": "rider",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.rider_ops",
@@ -1016,7 +1016,7 @@
       "label": "assumption",
       "source": "pricing.json:products.rider_ops",
       "value": "rider_ops",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.tnssrc",
@@ -1024,7 +1024,7 @@
       "label": "assumption",
       "source": "pricing.json:products.tnssrc",
       "value": "tnssrc",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.tollkeeper",
@@ -1032,7 +1032,7 @@
       "label": "measured",
       "source": "pricing.json:products.tollkeeper",
       "value": "tollkeeper",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.trustream",
@@ -1040,7 +1040,7 @@
       "label": "measured",
       "source": "pricing.json:products.trustream",
       "value": "trustream",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.unified_grant",
@@ -1048,7 +1048,7 @@
       "label": "measured",
       "source": "pricing.json:products.unified_grant",
       "value": "unified-grant",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     },
     {
       "id": "product.warrant",
@@ -1056,7 +1056,7 @@
       "label": "assumption",
       "source": "pricing.json:products.warrant",
       "value": "warrant",
-      "updated": "2026-12-06"
+      "updated": "2026-12-07"
     }
   ]
 }
