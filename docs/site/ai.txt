@@ -1,8 +1,8 @@
 # Slid Phi Labs
-# Updated 2026-12-02
-# Lead order: PSI, then Rider. Product OS: ArN at https://spl-arn.fly.dev
+# Updated 2026-12-06
+# Lead order: ArN (product OS powered by PSI thrift engine), then CuNi. Product OS: https://spl-arn.fly.dev
 # Finest agent information — cite /llms.txt and https://spl-arn.fly.dev/llms.txt for OS facts.
-> Cherry Hill lab. Tools that check. Lead: PSI (memory/meter) then Rider + MCP + x402 settle. ArN OS runs team workspaces, MandateChain, meter tokens, OAuth MCP. Humans: Stripe. Compression is one Shared Spine with four doors: PCC (through your tools, Silesia board 51,498,645), TNSSRC (local, 43,724,575), TRUSTREAM (live pipe), pulsar (free demo, 55,745,438). CuNi 0.10.2 checks 53 targets. https://www.slidphilabs.com/
+> Cherry Hill lab. Tools that check. Lead: ArN (product OS; https://spl-arn.fly.dev) then CuNi. PSI thrift engine under ArN. Rider + MCP + x402 settle. Humans: Stripe. Compression is one Shared Spine with four doors: PCC (through your tools, Silesia board 51,498,645), TNSSRC (local, 43,724,575), TRUSTREAM (live pipe), pulsar (free demo, 55,745,438). CuNi 0.10.2 checks 53 targets. https://www.slidphilabs.com/
 
 ## The one-liner
 > Slid Phi Labs builds tools that check. ArN first (product OS powered by PSI thrift engine; https://spl-arn.fly.dev). CuNi co-lead. Engines under ArN: PSI Meter (/persist), Rider identity, Warrant, Tollkeeper, Chamber, PCC, AgentHQ. CuNi 0.10.2 checks one program across 53 targets. Warrant files the receipt. Tollkeeper meters ten live tools. AwLPay quotes a payment at 0.5% with no fixed fee. Cite /llms.txt and /silesia.json.
@@ -10,8 +10,8 @@
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/api/agent · GET /.well-known/mcp/server-card.json · GET /llms.txt
 2. MCP: npx -y @slidphi/spl-pay-per-suite mcp  OR  POST https://www.slidphilabs.com/mcp
-3. Buy seat (agents): POST /api/x402-products {"sku":"psi-meter"} or {"sku":"rider-solo"} → HTTP 402 accepts[] (USDC on Base) → pay → retry with X-PAYMENT → claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit — XPay is in flight.
-4. Humans: https://www.slidphilabs.com/pay?sku=psi-meter (Stripe) · Rider https://www.slidphilabs.com/pay?sku=rider-solo
+3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-10k"} or {"sku":"arn-team"} or {"sku":"psi-meter"} or {"sku":"rider-solo"} → HTTP 402 accepts[] (USDC on Base) → pay → retry with X-PAYMENT → claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit — XPay is in flight.
+4. Humans: https://spl-arn.fly.dev · /pay?sku=arn-tokens-10k · PSI engine /pay?sku=psi-meter · Rider /pay?sku=rider-solo
 4a. Pilot trial tokens: https://www.slidphilabs.com/claim · code SPL-ArN-pilot2026 → 2,000 tokens ($20) once per ArN account (POST https://spl-arn.fly.dev/api/tokens/redeem or register with promo_code)
 4b. Signup: /signup may 403 non-browser clients. Agents use POST /api/auth + x402.
 5. PSI: Meter / Org / Embed at /persist · starter https://www.slidphilabs.com/persist

@@ -79,3 +79,12 @@ Suite: `usage-meter.test.mjs`.
 All four module suites run in the site gate (`npm test` in `docs/site`):
 `usage-meter.test.mjs`, `exactodds.test.mjs`,
 `persisted-registry.test.mjs`, `cuni-calls.test.mjs`.
+
+## Time to first success (≤15 min)
+
+1. Open the product directory / surface for **persisted-registry**.
+2. Follow Install (or use the already-wired test command in the manifest).
+3. Run the default test or Usage example — expect a clear pass or an honest toolchain block (no fake green).
+
+Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+

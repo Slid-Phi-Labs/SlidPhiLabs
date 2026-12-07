@@ -1,0 +1,22 @@
+{
+  "id": "lab-pass-outreach-6c43c9e8",
+  "cycle": "cycle-20261207T011150Z",
+  "product": "lab-pass",
+  "artifact": "outreach",
+  "score": 0.72,
+  "price": "$899/yr (parts $1,190)",
+  "checkout": "https://www.slidphilabs.com/pay?sku=lab-pass",
+  "channels": [
+    "lab-blog",
+    "email"
+  ],
+  "claims": [
+    "lab_pass_899",
+    "parts_1190"
+  ],
+  "gaps": [],
+  "status": "queued",
+  "flags": [],
+  "draft": "drafts/lab-pass-outreach-6c43c9e8.md",
+  "next_owner": "Approve then hand to AdSwarm publish, or edit and re-cycle."
+}

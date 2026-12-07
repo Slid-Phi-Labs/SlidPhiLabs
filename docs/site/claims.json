@@ -1,0 +1,1062 @@
+{
+  "version": "0.1.0",
+  "generated_from": "pricing.json",
+  "claims": [
+    {
+      "id": "math.arn_team",
+      "text": "pricing math arn_team = 79",
+      "label": "measured",
+      "source": "pricing.json:math.arn_team",
+      "value": 79,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.arn_team_year",
+      "text": "pricing math arn_team_year = 790",
+      "label": "measured",
+      "source": "pricing.json:math.arn_team_year",
+      "value": 790,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.arn_tokens_100k",
+      "text": "pricing math arn_tokens_100k = 690",
+      "label": "measured",
+      "source": "pricing.json:math.arn_tokens_100k",
+      "value": 690,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.arn_tokens_10k",
+      "text": "pricing math arn_tokens_10k = 79",
+      "label": "measured",
+      "source": "pricing.json:math.arn_tokens_10k",
+      "value": 79,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.arn_tokens_1k",
+      "text": "pricing math arn_tokens_1k = 10",
+      "label": "measured",
+      "source": "pricing.json:math.arn_tokens_1k",
+      "value": 10,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.awlpay_free_pct",
+      "text": "pricing math awlpay_free_pct = 0.5",
+      "label": "measured",
+      "source": "pricing.json:math.awlpay_free_pct",
+      "value": 0.5,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.awlpay_l33t",
+      "text": "pricing math awlpay_l33t = 799",
+      "label": "measured",
+      "source": "pricing.json:math.awlpay_l33t",
+      "value": 799,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.awlpay_min_send",
+      "text": "pricing math awlpay_min_send = 1",
+      "label": "measured",
+      "source": "pricing.json:math.awlpay_min_send",
+      "value": 1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.awlpay_pro",
+      "text": "pricing math awlpay_pro = 39",
+      "label": "measured",
+      "source": "pricing.json:math.awlpay_pro",
+      "value": 39,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.chamber_month",
+      "text": "pricing math chamber_month = 20",
+      "label": "measured",
+      "source": "pricing.json:math.chamber_month",
+      "value": 20,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.chamber_year",
+      "text": "pricing math chamber_year = 200",
+      "label": "measured",
+      "source": "pricing.json:math.chamber_year",
+      "value": 200,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.consulting_hour",
+      "text": "pricing math consulting_hour = 175",
+      "label": "measured",
+      "source": "pricing.json:math.consulting_hour",
+      "value": 175,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_audit",
+      "text": "pricing math cuni_audit = 1",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_audit",
+      "value": 1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_chain",
+      "text": "pricing math cuni_chain = 0.5",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_chain",
+      "value": 0.5,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_check",
+      "text": "pricing math cuni_check = 0.05",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_check",
+      "value": 0.05,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_exception_year",
+      "text": "pricing math cuni_exception_year = 490",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_exception_year",
+      "value": 490,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_ingest",
+      "text": "pricing math cuni_ingest = 0.1",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_ingest",
+      "value": 0.1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_money",
+      "text": "pricing math cuni_money = 0.25",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_money",
+      "value": 0.25,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_parity",
+      "text": "pricing math cuni_parity = 0.25",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_parity",
+      "value": 0.25,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_ship",
+      "text": "pricing math cuni_ship = 0.5",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_ship",
+      "value": 0.5,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_squeeze",
+      "text": "pricing math cuni_squeeze = 0.1",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_squeeze",
+      "value": 0.1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_time",
+      "text": "pricing math cuni_time = 0.25",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_time",
+      "value": 0.25,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.cuni_translate",
+      "text": "pricing math cuni_translate = 0.1",
+      "label": "measured",
+      "source": "pricing.json:math.cuni_translate",
+      "value": 0.1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.gitdepot_seat",
+      "text": "pricing math gitdepot_seat = 15",
+      "label": "measured",
+      "source": "pricing.json:math.gitdepot_seat",
+      "value": 15,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.gitdepot_seat_year",
+      "text": "pricing math gitdepot_seat_year = 150",
+      "label": "measured",
+      "source": "pricing.json:math.gitdepot_seat_year",
+      "value": 150,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.grant_3plus",
+      "text": "pricing math grant_3plus = 390",
+      "label": "measured",
+      "source": "pricing.json:math.grant_3plus",
+      "value": 390,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.grant_founding",
+      "text": "pricing math grant_founding = 190",
+      "label": "measured",
+      "source": "pricing.json:math.grant_founding",
+      "value": 190,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.grant_year",
+      "text": "pricing math grant_year = 490",
+      "label": "measured",
+      "source": "pricing.json:math.grant_year",
+      "value": 490,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.hq_month",
+      "text": "pricing math hq_month = 29.99",
+      "label": "measured",
+      "source": "pricing.json:math.hq_month",
+      "value": 29.99,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.lab_pass",
+      "text": "pricing math lab_pass = 899",
+      "label": "measured",
+      "source": "pricing.json:math.lab_pass",
+      "value": 899,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.lab_pass_parts_sum",
+      "text": "pricing math lab_pass_parts_sum = 1190",
+      "label": "measured",
+      "source": "pricing.json:math.lab_pass_parts_sum",
+      "value": 1190,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.lab_pass_year",
+      "text": "pricing math lab_pass_year = 899",
+      "label": "measured",
+      "source": "pricing.json:math.lab_pass_year",
+      "value": 899,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.oss_support_year",
+      "text": "pricing math oss_support_year = 199",
+      "label": "measured",
+      "source": "pricing.json:math.oss_support_year",
+      "value": 199,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.pcc_meter_gb",
+      "text": "pricing math pcc_meter_gb = 0.25",
+      "label": "measured",
+      "source": "pricing.json:math.pcc_meter_gb",
+      "value": 0.25,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.pcc_pro_month",
+      "text": "pricing math pcc_pro_month = 25",
+      "label": "measured",
+      "source": "pricing.json:math.pcc_pro_month",
+      "value": 25,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.pcc_pro_overage_gb",
+      "text": "pricing math pcc_pro_overage_gb = 0.2",
+      "label": "measured",
+      "source": "pricing.json:math.pcc_pro_overage_gb",
+      "value": 0.2,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.pcc_pro_year",
+      "text": "pricing math pcc_pro_year = 250",
+      "label": "measured",
+      "source": "pricing.json:math.pcc_pro_year",
+      "value": 250,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.persist_saved_per_1m_usd",
+      "text": "pricing math persist_saved_per_1m_usd = 1",
+      "label": "measured",
+      "source": "pricing.json:math.persist_saved_per_1m_usd",
+      "value": 1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.persist_session_usd",
+      "text": "pricing math persist_session_usd = 0.25",
+      "label": "measured",
+      "source": "pricing.json:math.persist_session_usd",
+      "value": 0.25,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_embed_fair_use_tokens_saved_year",
+      "text": "pricing math psi_embed_fair_use_tokens_saved_year = 1000000000",
+      "label": "measured",
+      "source": "pricing.json:math.psi_embed_fair_use_tokens_saved_year",
+      "value": 1000000000,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_embed_year",
+      "text": "pricing math psi_embed_year = 990",
+      "label": "measured",
+      "source": "pricing.json:math.psi_embed_year",
+      "value": 990,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_meter_persist_sessions",
+      "text": "pricing math psi_meter_persist_sessions = 500",
+      "label": "measured",
+      "source": "pricing.json:math.psi_meter_persist_sessions",
+      "value": 500,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_meter_persist_tokens_saved",
+      "text": "pricing math psi_meter_persist_tokens_saved = 50000000",
+      "label": "measured",
+      "source": "pricing.json:math.psi_meter_persist_tokens_saved",
+      "value": 50000000,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_meter_seat",
+      "text": "pricing math psi_meter_seat = 79",
+      "label": "measured",
+      "source": "pricing.json:math.psi_meter_seat",
+      "value": 79,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_meter_year",
+      "text": "pricing math psi_meter_year = 790",
+      "label": "measured",
+      "source": "pricing.json:math.psi_meter_year",
+      "value": 790,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_org",
+      "text": "pricing math psi_org = 199",
+      "label": "measured",
+      "source": "pricing.json:math.psi_org",
+      "value": 199,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_org_persist_sessions",
+      "text": "pricing math psi_org_persist_sessions = 2500",
+      "label": "measured",
+      "source": "pricing.json:math.psi_org_persist_sessions",
+      "value": 2500,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.psi_org_persist_tokens_saved",
+      "text": "pricing math psi_org_persist_tokens_saved = 250000000",
+      "label": "measured",
+      "source": "pricing.json:math.psi_org_persist_tokens_saved",
+      "value": 250000000,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.pulsar_binary",
+      "text": "pricing math pulsar_binary = 0",
+      "label": "measured",
+      "source": "pricing.json:math.pulsar_binary",
+      "value": 0,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.pulsar_embed_year",
+      "text": "pricing math pulsar_embed_year = 490",
+      "label": "measured",
+      "source": "pricing.json:math.pulsar_embed_year",
+      "value": 490,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.quikgater_fetch",
+      "text": "pricing math quikgater_fetch = 0.02",
+      "label": "measured",
+      "source": "pricing.json:math.quikgater_fetch",
+      "value": 0.02,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.rider_fleet",
+      "text": "pricing math rider_fleet = 199",
+      "label": "measured",
+      "source": "pricing.json:math.rider_fleet",
+      "value": 199,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.rider_fleet_year",
+      "text": "pricing math rider_fleet_year = 1990",
+      "label": "measured",
+      "source": "pricing.json:math.rider_fleet_year",
+      "value": 1990,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.rider_ops_month",
+      "text": "pricing math rider_ops_month = 37",
+      "label": "measured",
+      "source": "pricing.json:math.rider_ops_month",
+      "value": 37,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.rider_ops_year",
+      "text": "pricing math rider_ops_year = 369",
+      "label": "measured",
+      "source": "pricing.json:math.rider_ops_year",
+      "value": 369,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.rider_solo",
+      "text": "pricing math rider_solo = 12",
+      "label": "measured",
+      "source": "pricing.json:math.rider_solo",
+      "value": 12,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.rider_solo_year",
+      "text": "pricing math rider_solo_year = 120",
+      "label": "measured",
+      "source": "pricing.json:math.rider_solo_year",
+      "value": 120,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.rider_team",
+      "text": "pricing math rider_team = 49",
+      "label": "measured",
+      "source": "pricing.json:math.rider_team",
+      "value": 49,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.rider_team_year",
+      "text": "pricing math rider_team_year = 490",
+      "label": "measured",
+      "source": "pricing.json:math.rider_team_year",
+      "value": 490,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_classroom",
+      "text": "pricing math teachaid_classroom = 599",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_classroom",
+      "value": 599,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_district",
+      "text": "pricing math teachaid_district = 16",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_district",
+      "value": 16,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_district_per_student",
+      "text": "pricing math teachaid_district_per_student = 16",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_district_per_student",
+      "value": 16,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_extra_seat",
+      "text": "pricing math teachaid_extra_seat = 25",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_extra_seat",
+      "value": 25,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_live_classroom",
+      "text": "pricing math teachaid_live_classroom = 200",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_live_classroom",
+      "value": 200,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_pilot",
+      "text": "pricing math teachaid_pilot = 2500",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_pilot",
+      "value": 2500,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_pilot_seats",
+      "text": "pricing math teachaid_pilot_seats = 80",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_pilot_seats",
+      "value": 80,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_school",
+      "text": "pricing math teachaid_school = 20",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_school",
+      "value": 20,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_school_per_student",
+      "text": "pricing math teachaid_school_per_student = 20",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_school_per_student",
+      "value": 20,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_student",
+      "text": "pricing math teachaid_student = 6",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_student",
+      "value": 6,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_student_voice",
+      "text": "pricing math teachaid_student_voice = 12",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_student_voice",
+      "value": 12,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_student_voice_year",
+      "text": "pricing math teachaid_student_voice_year = 120",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_student_voice_year",
+      "value": 120,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_student_year",
+      "text": "pricing math teachaid_student_year = 60",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_student_year",
+      "value": 60,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_trial",
+      "text": "pricing math teachaid_trial = 0.99",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_trial",
+      "value": 0.99,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.teachaid_voice_pack",
+      "text": "pricing math teachaid_voice_pack = 8",
+      "label": "measured",
+      "source": "pricing.json:math.teachaid_voice_pack",
+      "value": 8,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tnssrc_bakeoff_month",
+      "text": "pricing math tnssrc_bakeoff_month = 19.31",
+      "label": "measured",
+      "source": "pricing.json:math.tnssrc_bakeoff_month",
+      "value": 19.31,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tnssrc_grant_year",
+      "text": "pricing math tnssrc_grant_year = 369",
+      "label": "measured",
+      "source": "pricing.json:math.tnssrc_grant_year",
+      "value": 369,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_attest_notarize",
+      "text": "pricing math tollkeeper_attest_notarize = 0.01",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_attest_notarize",
+      "value": 0.01,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_awlpay_quote",
+      "text": "pricing math tollkeeper_awlpay_quote = 0.005",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_awlpay_quote",
+      "value": 0.005,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_bond_pct",
+      "text": "pricing math tollkeeper_bond_pct = 1",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_bond_pct",
+      "value": 1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_chamber_seal",
+      "text": "pricing math tollkeeper_chamber_seal = 0.02",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_chamber_seal",
+      "value": 0.02,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_cuni_proof",
+      "text": "pricing math tollkeeper_cuni_proof = 0.1",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_cuni_proof",
+      "value": 0.1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_escrow_pct",
+      "text": "pricing math tollkeeper_escrow_pct = 1",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_escrow_pct",
+      "value": 1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_exactodds_draw",
+      "text": "pricing math tollkeeper_exactodds_draw = 0.01",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_exactodds_draw",
+      "value": 0.01,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_exactodds_resolve",
+      "text": "pricing math tollkeeper_exactodds_resolve = 0.02",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_exactodds_resolve",
+      "value": 0.02,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_grant_check",
+      "text": "pricing math tollkeeper_grant_check = 0.005",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_grant_check",
+      "value": 0.005,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_grant_issue",
+      "text": "pricing math tollkeeper_grant_issue = 0.01",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_grant_issue",
+      "value": 0.01,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_identity",
+      "text": "pricing math tollkeeper_identity = 0.005",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_identity",
+      "value": 0.005,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_lookup",
+      "text": "pricing math tollkeeper_lookup = 0.02",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_lookup",
+      "value": 0.02,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_memory_transfer",
+      "text": "pricing math tollkeeper_memory_transfer = 0.02",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_memory_transfer",
+      "value": 0.02,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_pcc_compress",
+      "text": "pricing math tollkeeper_pcc_compress = 0.01",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_pcc_compress",
+      "value": 0.01,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_pcc_verify",
+      "text": "pricing math tollkeeper_pcc_verify = 0.02",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_pcc_verify",
+      "value": 0.02,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_promote",
+      "text": "pricing math tollkeeper_promote = 9",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_promote",
+      "value": 9,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_toll_5_exactness",
+      "text": "pricing math tollkeeper_toll_5_exactness = 0.05",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_toll_5_exactness",
+      "value": 0.05,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.tollkeeper_trustream_pack",
+      "text": "pricing math tollkeeper_trustream_pack = 0.01",
+      "label": "measured",
+      "source": "pricing.json:math.tollkeeper_trustream_pack",
+      "value": 0.01,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.usd_cents_per_token",
+      "text": "pricing math usd_cents_per_token = 1",
+      "label": "measured",
+      "source": "pricing.json:math.usd_cents_per_token",
+      "value": 1,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.warrant_addon",
+      "text": "pricing math warrant_addon = 8",
+      "label": "measured",
+      "source": "pricing.json:math.warrant_addon",
+      "value": 8,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "math.warrant_addon_year",
+      "text": "pricing math warrant_addon_year = 80",
+      "label": "measured",
+      "source": "pricing.json:math.warrant_addon_year",
+      "value": 80,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.aware_xz1_retired",
+      "text": "measured aware_xz1_retired = 47752368",
+      "label": "measured",
+      "source": "pricing.json:measured.aware_xz1_retired",
+      "value": 47752368,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.bzip29",
+      "text": "measured bzip29 = 54506769",
+      "label": "measured",
+      "source": "pricing.json:measured.bzip29",
+      "value": 54506769,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.calgary_raw",
+      "text": "measured calgary_raw = 3141622",
+      "label": "measured",
+      "source": "pricing.json:measured.calgary_raw",
+      "value": 3141622,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.champ",
+      "text": "measured champ = 50541135",
+      "label": "measured",
+      "source": "pricing.json:measured.champ",
+      "value": 50541135,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.gzip9",
+      "text": "measured gzip9 = 67631990",
+      "label": "measured",
+      "source": "pricing.json:measured.gzip9",
+      "value": 67631990,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.gzip9_calgary",
+      "text": "measured gzip9_calgary = 1017680",
+      "label": "measured",
+      "source": "pricing.json:measured.gzip9_calgary",
+      "value": 1017680,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.loom_hangry",
+      "text": "measured loom_hangry = 980769",
+      "label": "measured",
+      "source": "pricing.json:measured.loom_hangry",
+      "value": 980769,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.pcc",
+      "text": "measured pcc = 51498645",
+      "label": "measured",
+      "source": "pricing.json:measured.pcc",
+      "value": 51498645,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.pulsar",
+      "text": "measured pulsar = 55745438",
+      "label": "measured",
+      "source": "pricing.json:measured.pulsar",
+      "value": 55745438,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.silesia_raw",
+      "text": "measured silesia_raw = 211938580",
+      "label": "measured",
+      "source": "pricing.json:measured.silesia_raw",
+      "value": 211938580,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.xz9",
+      "text": "measured xz9 = 48795480",
+      "label": "measured",
+      "source": "pricing.json:measured.xz9",
+      "value": 48795480,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "measured.zpaq_m5",
+      "text": "measured zpaq_m5 = 39112870",
+      "label": "measured",
+      "source": "pricing.json:measured.zpaq_m5",
+      "value": 39112870,
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.acp",
+      "text": "No direct price ($0, open standard). ACP Conformant certification $990 one-time.",
+      "label": "measured",
+      "source": "pricing.json:products.acp",
+      "value": "acp",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.agenthq",
+      "text": "AgentHQ hosted dashboard $29.99/mo, cancel anytime.",
+      "label": "measured",
+      "source": "pricing.json:products.agenthq",
+      "value": "hq-month",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.arn",
+      "text": "Agent Rider Network (ArN) product OS",
+      "label": "assumption",
+      "source": "pricing.json:products.arn",
+      "value": "arn",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.awlpay",
+      "text": "AwLPay free 0.5%/payment, no fixed fee · Pro $39/mo · L33t $799/mo · $1 minimum send.",
+      "label": "measured",
+      "source": "pricing.json:products.awlpay",
+      "value": "awlpay",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.chamber",
+      "text": "24-hour try. Opening already-sealed blobs free forever. Sealing not metered.",
+      "label": "measured",
+      "source": "pricing.json:products.chamber",
+      "value": "chamber",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.consulting",
+      "text": "Lab consulting ($175/hour, 2-hour minimum, scoped SOW)",
+      "label": "assumption",
+      "source": "pricing.json:products.consulting",
+      "value": "consulting",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.cuni",
+      "text": "CuNi",
+      "label": "assumption",
+      "source": "pricing.json:products.cuni",
+      "value": "cuni",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.cuni_exception",
+      "text": "Unified grant $490/app/year. Written grant, human-fulfilled, one product + one year per grant.",
+      "label": "measured",
+      "source": "pricing.json:products.cuni_exception",
+      "value": "cuni-exception",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.gitdepot",
+      "text": "$15/seat/month, $150/seat/year; 100 GB pooled storage included, then $0.10/GB/month overage. Free: 1 team, 3 seats, 10 GB, 30-day audit retention. Invite-only.",
+      "label": "measured",
+      "source": "pricing.json:products.gitdepot",
+      "value": "gitdepot",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.lab_pass",
+      "text": "Lab Pass Year",
+      "label": "assumption",
+      "source": "pricing.json:products.lab_pass",
+      "value": "lab-pass",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.oss_support",
+      "text": "OSS support $199/year per public library. Commercial support for an already-public GPLv3 library; no engine or secret extra engine is included.",
+      "label": "measured",
+      "source": "pricing.json:products.oss_support",
+      "value": "oss-support",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.pcc",
+      "text": "PCC",
+      "label": "assumption",
+      "source": "pricing.json:products.pcc",
+      "value": "pcc",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.persist",
+      "text": "PERsiST",
+      "label": "assumption",
+      "source": "pricing.json:products.persist",
+      "value": "persist",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.psi_spend",
+      "text": "PSI Meter + Org",
+      "label": "assumption",
+      "source": "pricing.json:products.psi_spend",
+      "value": "psi_spend",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.pulsar_exception",
+      "text": "pulsar closed-embed exception",
+      "label": "assumption",
+      "source": "pricing.json:products.pulsar_exception",
+      "value": "pulsar-exception",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.quikgater",
+      "text": "$0.02 per fetch; first 100 fetches/month free; customer-set monthly cap (default $10), alert at 80%.",
+      "label": "measured",
+      "source": "pricing.json:products.quikgater",
+      "value": "quikgater",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.rider",
+      "text": "Agent Rider Network",
+      "label": "assumption",
+      "source": "pricing.json:products.rider",
+      "value": "rider",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.rider_ops",
+      "text": "Rider Ops",
+      "label": "assumption",
+      "source": "pricing.json:products.rider_ops",
+      "value": "rider_ops",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.tnssrc",
+      "text": "TNSSRC",
+      "label": "assumption",
+      "source": "pricing.json:products.tnssrc",
+      "value": "tnssrc",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.tollkeeper",
+      "text": "Tollkeeper protection tolls 1-7 and nine metered tools as listed.",
+      "label": "measured",
+      "source": "pricing.json:products.tollkeeper",
+      "value": "tollkeeper",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.trustream",
+      "text": "Live logs on the PCC plan. Not a second bill.",
+      "label": "measured",
+      "source": "pricing.json:products.trustream",
+      "value": "trustream",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.unified_grant",
+      "text": "$490/product/year; founding $190 for the first 10 grants; 3+ products $390 each. Written grant, human-fulfilled, one product + one year per grant, renewal at then-current schedule price. Build-named: TNSSRC grants cover 0.1.0 only.",
+      "label": "measured",
+      "source": "pricing.json:products.unified_grant",
+      "value": "unified-grant",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "product.warrant",
+      "text": "Warrant",
+      "label": "assumption",
+      "source": "pricing.json:products.warrant",
+      "value": "warrant",
+      "updated": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "S064",
+  "at": "2026-12-07T00:42:46Z",
+  "how": "code check",
+  "surfaces": [
+    "docs/site/api/lib/payment-gateway.mjs",
+    "docs/site/api/lib/agentic-commerce-drop.mjs",
+    "docs/site/api/hq.js"
+  ],
+  "empty_env_probe": {
+    "configuredProtocols": [],
+    "settleStripeRail_mpp": {"ok": false, "reason": "protocol_not_configured"},
+    "settleX402": {"ok": false, "reason": "protocol_not_configured"},
+    "settleAp2": {"ok": false, "reason": "protocol_not_configured"},
+    "railReadiness_missing_names_only": {
+      "x402": ["X402_PAY_TO"],
+      "mpp": ["STRIPE_SECRET_KEY", "GW_MPP_ENABLED=1"],
+      "acp": ["STRIPE_SECRET_KEY", "GW_ACP_ENABLED=1"],
+      "ap2": ["AP2_ISSUER_PUBLIC_KEY", "GW_AP2_MERCHANT_ID"]
+    }
+  },
+  "tests": {
+    "files": ["api/payment-gateway.test.mjs", "api/agentic-commerce-drop.test.mjs", "api/hq.test.mjs"],
+    "pass": 26,
+    "fail": 0,
+    "notes": [
+      "gateway card rails: fails closed when not configured",
+      "drop: refuses an unconfigured rail instead of faking settlement",
+      "drop: reports missing env names, never values",
+      "hq create with no Stripe key fails closed, no charge (503 no_key)"
+    ]
+  }
+}

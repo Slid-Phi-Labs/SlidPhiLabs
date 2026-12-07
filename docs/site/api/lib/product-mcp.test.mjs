@@ -107,6 +107,34 @@ test("ArP layers and psi seats cards", async () => {
   assert.equal(psi.seats["psi-meter"].usd, 79);
 });
 
+test("catalog page depth: rider/warrant/cuni/arn/labpass/persist ops", async () => {
+  const rider = await dispatchProductTool("spl_rider", { op: "seats" });
+  assert.equal(rider.ok, true);
+  assert.equal(rider.seats["rider-solo"].usd, 12);
+  const warrant = await dispatchProductTool("spl_warrant", { op: "tools" });
+  assert.equal(warrant.ok, true);
+  assert.ok(warrant.tools.includes("spl_warrant_verify"));
+  assert.equal(warrant.seats["warrant-addon"].usd, 8);
+  const cuni = await dispatchProductTool("spl_cuni", { op: "studio" });
+  assert.equal(cuni.ok, true);
+  assert.match(cuni.studio, /cuni-studio/);
+  assert.ok(cuni.tools.includes("translate"));
+  const arn = await dispatchProductTool("spl_arn", { op: "discover" });
+  assert.equal(arn.ok, true);
+  assert.equal(arn.brand, "ArN");
+  assert.match(arn.endpoint, /\/mcp$/);
+  const labpass = await dispatchProductTool("spl_labpass", { op: "seats" });
+  assert.equal(labpass.ok, true);
+  assert.equal(labpass.seats["lab-pass"].usd, 899);
+  const persist = await dispatchProductTool("spl_persist", { op: "seats" });
+  assert.equal(persist.ok, true);
+  assert.equal(persist.seats["psi-meter"].usd, 25);
+  const teach = await dispatchProductTool("spl_teachaid", { op: "card" });
+  assert.equal(teach.ok, true);
+  assert.equal(teach.on_sale, false);
+  assert.equal(teach.status, "suspended");
+});
+
 test("conductor intent + list offline", async () => {
   const intent = await dispatchProductTool("spl_conductor", {
     op: "intent",

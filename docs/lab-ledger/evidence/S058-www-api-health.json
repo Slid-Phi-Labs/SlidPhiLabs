@@ -1,0 +1,23 @@
+{
+    "id":  "S058",
+    "also":  {
+                 "https://spl-slidphilabs.fly.dev/api/health":  200,
+                 "https://slidphilabs.fly.dev/api/health":  200
+             },
+    "at":  "2026-12-07T00:36:55.1341638Z",
+    "body":  {
+                 "ok":  true,
+                 "stages":  [
+                                {
+                                    "ok":  true,
+                                    "stage":  "ledger_writable"
+                                },
+                                {
+                                    "ok":  true,
+                                    "stage":  "digests_verify"
+                                }
+                            ]
+             },
+    "url":  "https://www.slidphilabs.com/api/health",
+    "status":  200
+}

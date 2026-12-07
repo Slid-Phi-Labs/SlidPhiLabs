@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
+  <title>Warrants only get narrower — the attenuation thesis · Slid Phi Labs Blog</title>
+  <meta name="description" content="Agent spend slips that can only shrink down the chain: 100¢ → 40¢ → 15¢, widen refused, over-budget denied. Why attenuation is the liability shape for agent commerce."/>
+  <link rel="canonical" href="https://www.slidphilabs.com/blog/2026-12-07-warrant-attenuation"/>
+  <meta name="robots" content="index,follow"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Slid Phi Labs"/>
+  <meta property="og:title" content="Warrants only get narrower — the attenuation thesis"/>
+  <meta property="og:description" content="100¢ root → 40¢ child → 15¢ grandchild. Widen denied. Over budget fail-closed."/>
+  <meta property="og:url" content="https://www.slidphilabs.com/blog/2026-12-07-warrant-attenuation"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <meta property="article:published_time" content="2026-12-07"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Warrants only get narrower"/>
+  <meta name="twitter:description" content="Attenuation is the liability shape for agent spend."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Warrants only get narrower — the attenuation thesis","datePublished":"2026-12-07","author":{"@type":"Organization","name":"Slid Phi Labs"},"publisher":{"@type":"Organization","name":"Slid Phi Labs"},"mainEntityOfPage":"https://www.slidphilabs.com/blog/2026-12-07-warrant-attenuation","description":"Why agent spend slips must only shrink down the delegation chain."}</script>
+  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+<link rel="stylesheet" href="/assets/chrome.css?v=50"/>
+</head>
+<body>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">Blog · 2026-12-07 · Warrant</p>
+    <h1>Warrants only get narrower — the attenuation thesis</h1>
+    <div class="spl-prose">
+      <p>An agent with a credit card and no written ceiling is a liability story waiting for a plaintiff. Warrant is our answer: a <strong>pre-action spend slip</strong> — max cents, expiry, holder — where the default is deny and every hop down the chain can only shrink authority.</p>
+      <p>We call that rule <strong>attenuation</strong>. Budgets never widen. Scopes never grow. A child warrant that tries to raise the parent's ceiling is refused closed.</p>
+      <h2>The 100 → 40 → 15 demo</h2>
+      <p>On ArN we recorded a narrow-warrant chain (evidence dated 2026-12-06):</p>
+      <ol>
+        <li>Issue root warrant at <strong>100¢</strong> for a root agent.</li>
+        <li>Attenuate to a child at <strong>40¢</strong> — one hop, assert ok.</li>
+        <li>Attenuate again to a grandchild at <strong>15¢</strong> — still ok.</li>
+        <li>Attempt to <strong>widen</strong> back up — denied (<code>warrant_widen_cents</code>).</li>
+        <li>Gate a 16¢ action against the 15¢ tip — <strong>OVER_BUDGET</strong>, fail-closed.</li>
+      </ol>
+      <p>That is the whole thesis in one receipt: authority flows downhill, never uphill, and the gate believes the tip of the chain.</p>
+      <h2>Why this shape</h2>
+      <ul>
+        <li><strong>Liability.</strong> Regulators and counterparties will ask what the agent was allowed to spend. A monotonic lattice answers with math, not vibes.</li>
+        <li><strong>Composition.</strong> MandateChain grants and Warrant spend slips stay complementary — grants for scope/budget fences, warrants for narrow cents slips at the tool edge.</li>
+        <li><strong>Exactness.</strong> The same attenuation invariant shows up in CuNi-shaped laws: same program, same refuse — budgets only shrink.</li>
+      </ul>
+      <h2>Where it lives</h2>
+      <p>Live product OS: <a href="https://spl-arn.fly.dev">spl-arn.fly.dev</a> (<code>/api/warrant/*</code>, MandateChain at <code>/api/grants</code>). Lab Warrant routes and ledger: site API under <code>/api/warrant</code>. Facts contract: <a href="https://spl-arn.fly.dev/llms.txt">/llms.txt</a>.</p>
+      <p>We do not invent settled crypto or blended savings percentages. A warrant is a ceiling with a clock — nothing more, nothing less.</p>
+    </div>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="https://spl-arn.fly.dev">Open ArN</a>
+      <a class="spl-btn spl-btn-line" href="/products">Products</a>
+      <a class="spl-btn spl-btn-line" href="/pricing">Pricing</a>
+      <a class="spl-btn spl-btn-line" href="/blog">Blog</a>
+    </p>
+  </main>
+  <script src="/assets/chrome.js?v=50" defer></script>
+</body>
+</html>

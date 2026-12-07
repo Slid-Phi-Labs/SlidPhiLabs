@@ -11,6 +11,7 @@ test("plans that renew carry an interval and a stable lookup key; prices unchang
     "rider-solo": ["month", 1200], "rider-solo-year": ["year", 12000],
     "pcc-pro": ["month", 2500], "pcc-pro-year": ["year", 25000],
     "psi-meter": ["month", 7900], "psi-meter-year": ["year", 79000], "psi-org": ["month", 19900],
+    "arn-team": ["month", 7900], "arn-team-year": ["year", 79000],
     "warrant-addon": ["month", 800], "warrant-addon-year": ["year", 8000],
   };
   assert.deepEqual(SUBSCRIPTION_SKUS().sort(), Object.keys(want).sort());

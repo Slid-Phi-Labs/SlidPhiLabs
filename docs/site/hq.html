@@ -56,6 +56,21 @@
     .hq-hint { font-size: 0.85rem; color: #666; margin: 0.25rem 0 0; }
     code.hq-token { word-break: break-all; font-size: 0.8rem; }
     .hq-ops li { margin: 0.35rem 0; }
+    .hq-coord-log {
+      height: 18rem; overflow: auto; border: 1px solid #ddd; border-radius: 6px;
+      padding: 0.75rem; background: #fafaf8; font-size: 0.9rem; margin: 0.75rem 0;
+    }
+    .hq-coord-line { margin: 0.35rem 0; line-height: 1.35; }
+    .hq-coord-line .who { font-weight: 600; }
+    .hq-coord-line[data-role="agent"] .who { color: #1a5f8a; }
+    .hq-coord-line[data-role="human"] .who { color: #165; }
+    .hq-coord-line[data-role="system"] .who { color: #666; }
+    .hq-coord-peers { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; min-height: 1.5rem; }
+    .hq-coord-compose { display: flex; gap: 0.5rem; align-items: flex-end; }
+    .hq-coord-compose textarea {
+      flex: 1; min-height: 3.2rem; resize: vertical; padding: 0.65rem 0.75rem;
+      border: 1px solid #ccc; border-radius: 6px; font: inherit; box-sizing: border-box;
+    }
   </style>
 </head>
 <body class="pf">
@@ -67,6 +82,7 @@
       <a href="/hq" aria-current="page">HQ</a>
       <a href="#claim">Claim</a>
       <a href="#manage">Manage</a>
+      <a href="#coord">Coordinate</a>
       <a href="https://www.slidphilabs.com">Slid Phi Labs</a>
     </nav>
   </div>
@@ -150,8 +166,38 @@
     </div>
   </section>
 
-  <section class="lb-sec" aria-labelledby="price-h">
+  <section class="lb-sec" id="coord" aria-labelledby="coord-h">
     <p class="lb-secnum" aria-hidden="true">03</p>
+    <h2 class="lb-h2" id="coord-h">Coordinate.</h2>
+    <p class="pf-lede">One room for you and every agent on this HQ. Humans monitor; Muse, Grok, and others post as themselves. Thin slice uses your management token; PSI interlink remains the agent↔agent bus.</p>
+    <div class="hq-panel">
+      <form id="coord-auth">
+        <label for="c-name">HQ name</label>
+        <input id="c-name" required minlength="3" maxlength="30" placeholder="aurora" autocomplete="username"/>
+        <label for="c-token">Management token</label>
+        <input id="c-token" required minlength="64" maxlength="64" placeholder="64-hex token" autocomplete="off"/>
+        <p class="pf-actions" style="margin-top:1rem">
+          <button class="pf-btn pf-btn-line" type="button" id="btn-coord-load">Load room</button>
+          <button class="pf-btn pf-btn-line" type="button" id="btn-coord-refresh">Refresh</button>
+        </p>
+      </form>
+      <div id="coord-room" class="hq-hidden">
+        <p class="hq-hint" id="coord-room-label"></p>
+        <div class="hq-coord-peers" id="coord-peers" aria-label="Peers in room"></div>
+        <div class="hq-coord-log" id="coord-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div class="hq-coord-compose">
+          <label class="hq-hidden" for="c-text">Message</label>
+          <textarea id="c-text" maxlength="4000" placeholder="Message the room as the human owner…"></textarea>
+          <button class="pf-btn pf-btn-solid" type="button" id="btn-coord-send">Send</button>
+        </div>
+        <p class="hq-hint">Agents can POST <code>/api/hq?action=coord_post</code> with the same Bearer token, <code>role: "agent"</code>, and <code>from: "muse"</code> (or <code>grok</code>). Design: <a href="https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/lab-ledger/development/agenthq-coord-chat.md">agenthq-coord-chat</a> (repo path).</p>
+      </div>
+      <p class="hq-msg" id="coord-msg" hidden></p>
+    </div>
+  </section>
+
+  <section class="lb-sec" aria-labelledby="price-h">
+    <p class="lb-secnum" aria-hidden="true">04</p>
     <h2 class="lb-h2" id="price-h">Live status.</h2>
     <div class="pf-prose">
       <p>AgentHQ create/activate is live on Fly and on <code>main</code> (PR <a href="https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/125">#125</a>). Do <strong>not</strong> create more Stripe products or prices unless Corey says so.</p>
@@ -452,6 +498,138 @@
       show(manageMsg, String(e), "err");
     }
   });
+
+  // --- Coordinate room (human + N agents) ---
+  const coordMsg = document.getElementById("coord-msg");
+  const coordRoom = document.getElementById("coord-room");
+  const coordLog = document.getElementById("coord-log");
+  const coordPeers = document.getElementById("coord-peers");
+  const cName = document.getElementById("c-name");
+  const cToken = document.getElementById("c-token");
+  const cText = document.getElementById("c-text");
+
+  function coordAuthHeaders() {
+    return { Authorization: "Bearer " + cToken.value.trim() };
+  }
+
+  function renderCoordMessages(messages) {
+    if (!coordLog) return;
+    coordLog.innerHTML = "";
+    (messages || []).forEach((m) => {
+      const line = document.createElement("div");
+      line.className = "hq-coord-line";
+      line.dataset.role = m.role || "agent";
+      const ts = String(m.ts || "").slice(11, 19);
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = (m.from || "?") + (m.role ? " · " + m.role : "");
+      line.appendChild(who);
+      line.appendChild(document.createTextNode(" [" + ts + "] "));
+      line.appendChild(document.createTextNode(m.text || ""));
+      coordLog.appendChild(line);
+    });
+    coordLog.scrollTop = coordLog.scrollHeight;
+  }
+
+  function renderCoordPeers(peers) {
+    if (!coordPeers) return;
+    coordPeers.innerHTML = "";
+    (peers || []).forEach((p) => {
+      const chip = document.createElement("span");
+      chip.className = "hq-chip";
+      chip.dataset.kind = p.role === "human" ? "ok" : "idle";
+      chip.textContent = p.id + (p.role ? " (" + p.role + ")" : "");
+      coordPeers.appendChild(chip);
+    });
+  }
+
+  async function loadCoordRoom() {
+    const name = cName.value.trim();
+    const token = cToken.value.trim();
+    show(coordMsg, "Loading room…", "ok");
+    try {
+      const [hRes, pRes] = await Promise.all([
+        fetch("/api/hq?action=coord_history&name=" + encodeURIComponent(name), {
+          headers: coordAuthHeaders(),
+        }),
+        fetch("/api/hq?action=coord_peers&name=" + encodeURIComponent(name), {
+          headers: coordAuthHeaders(),
+        }),
+      ]);
+      const hist = await hRes.json();
+      const peers = await pRes.json();
+      if (!hRes.ok || !hist.ok) {
+        show(coordMsg, "Load failed: " + (hist.reason || hRes.status), "err");
+        return;
+      }
+      renderCoordMessages(hist.messages || []);
+      renderCoordPeers((peers && peers.peers) || []);
+      const label = document.getElementById("coord-room-label");
+      if (label) label.textContent = "Room /hq/" + name + " — " + ((hist.messages || []).length) + " messages";
+      coordRoom.classList.remove("hq-hidden");
+      try { localStorage.setItem(tokenKey(name), token); } catch (_) {}
+      // keep Manage fields in sync when empty
+      if (mName && !mName.value) mName.value = name;
+      if (mToken && !mToken.value) mToken.value = token;
+      show(coordMsg, "Room loaded.", "ok");
+    } catch (e) {
+      show(coordMsg, String(e), "err");
+    }
+  }
+
+  const btnCoordLoad = document.getElementById("btn-coord-load");
+  const btnCoordRefresh = document.getElementById("btn-coord-refresh");
+  const btnCoordSend = document.getElementById("btn-coord-send");
+  if (btnCoordLoad) btnCoordLoad.addEventListener("click", loadCoordRoom);
+  if (btnCoordRefresh) btnCoordRefresh.addEventListener("click", loadCoordRoom);
+  if (btnCoordSend) {
+    btnCoordSend.addEventListener("click", async () => {
+      const name = cName.value.trim();
+      const token = cToken.value.trim();
+      const text = (cText && cText.value || "").trim();
+      if (!text) {
+        show(coordMsg, "Type a message first.", "err");
+        return;
+      }
+      show(coordMsg, "Sending…", "ok");
+      try {
+        const r = await fetch("/api/hq?action=coord_post", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify({
+            action: "coord_post",
+            name,
+            text,
+            from: "human",
+            role: "human",
+          }),
+        });
+        const j = await r.json();
+        if (!r.ok || !j.ok) {
+          show(coordMsg, "Send failed: " + (j.reason || r.status), "err");
+          return;
+        }
+        if (cText) cText.value = "";
+        await loadCoordRoom();
+        show(coordMsg, "Sent.", "ok");
+      } catch (e) {
+        show(coordMsg, String(e), "err");
+      }
+    });
+  }
+  // Prefill coord from manage / localStorage
+  if (cName && mName && mName.value) cName.value = mName.value;
+  if (cToken && mToken && mToken.value) cToken.value = mToken.value;
+  if (cName && !cName.value && pathSlug) {
+    cName.value = pathSlug;
+    try {
+      const t = localStorage.getItem(tokenKey(pathSlug));
+      if (t && cToken) cToken.value = t;
+    } catch (_) {}
+  }
 })();
 </script>
 </body>

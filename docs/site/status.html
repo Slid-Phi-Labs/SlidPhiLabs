@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
 <title>Slid Phi Labs — System status</title>
 <style>:root { --bg:#ffffff; --fg:#141413; --muted:#5c5c57; --ok:#166534;
- --warn:#7a5a12; --down:#b42318; --nodata:#d6d4cc; --card:#ffffff; }
+ --warn:#7a5a12; --down:#b42318; --card:#ffffff; }
 body { background:var(--bg); color:var(--fg);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
  margin:0; padding:2rem 1rem; }
@@ -28,90 +28,109 @@ h1 { font-size:1.6rem; margin:0 0 .25rem; }
 .badge.warn { background:#fff7e6; color:var(--warn); border:1px solid #d6d4cc; }
 .badge.down { background:rgba(248,81,73,.15); color:var(--down); border:1px solid rgba(248,81,73,.4); }
 .badge.none { background:#efede6; color:var(--muted); border:1px solid #141413; }
-.grid { display:grid; grid-template-columns:repeat(30, 1fr); gap:3px; margin-top:.75rem; }
-.day { aspect-ratio:1; border-radius:2px; background:var(--nodata); }
-.day.ok { background:var(--ok); } .day.warn { background:var(--warn); }
-.day.down { background:var(--down); }
 .meta { color:var(--muted); font-size:.8rem; margin-top:.5rem; }
 .legend { display:flex; gap:1rem; color:var(--muted); font-size:.8rem; margin:1.5rem 0; flex-wrap:wrap; }
 .sw { display:inline-block; width:.7rem; height:.7rem; border-radius:2px;
  vertical-align:baseline; margin-right:.3rem; }
 footer { color:var(--muted); font-size:.8rem; margin-top:2rem;
  border-top:1px solid #141413; padding-top:1rem; }
-a { color:#0f766e; }</style>
-  <meta name="description" content="Live status for Slid Phi Labs services."/>
+a { color:#0f766e; }
+.hist { color:var(--muted); font-size:.85rem; margin:0 0 1.25rem; }
+</style>
+  <meta name="description" content="Live status for Slid Phi Labs services. Probes run in the browser; no hand-painted uptime chart."/>
   <link rel="canonical" href="https://www.slidphilabs.com/status"/>
   <meta property="og:title" content="Slid Phi Labs — System status"/>
-  <meta property="og:description" content="Live status for Slid Phi Labs services."/>
+  <meta property="og:description" content="Live status for Slid Phi Labs services. Probes run in the browser."/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Slid Phi Labs — System status"/>
-  <meta name="twitter:description" content="Live status for Slid Phi Labs services."/>
+  <meta name="twitter:description" content="Live status for Slid Phi Labs services. Probes run in the browser."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Slid Phi Labs — System status","description":"Live status for Slid Phi Labs services.","url":"https://www.slidphilabs.com/status","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
-<link rel="stylesheet" href="/assets/chrome.css?v=54"/>
+<link rel="stylesheet" href="/assets/chrome.css?v=58"/>
 </head>
 <body>
 <div class="wrap">
   <h1>Slid Phi Labs — System status</h1>
-  <p class="sub">The chart in this file stopped on 2026-09-27. It is a history, not a live board.</p>
+  <p class="sub">Live probes only. No hand-painted history chart.</p>
   <div class="note" id="live-health">Checking /api/health…</div>
+  <p class="hist">The old 90-day chart ended 2026-09-27 and was removed so this page cannot be read as a live board with frozen tiles. Archive ask: <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a>.</p>
   <script>
     fetch("/api/health").then(function (r) { return r.json(); }).then(function (j) {
       var el = document.getElementById("live-health");
       var ok = j && j.ok;
       el.textContent = ok
-        ? "Live check ok at " + (j.at || "just now") + ". The chart below is history and ends 2026-09-27."
-        : "Live check did not return ok. The chart below is history and ends 2026-09-27.";
+        ? "Lab /api/health ok at " + (j.at || new Date().toISOString()) + "."
+        : "Lab /api/health did not return ok.";
     }).catch(function () {
-      document.getElementById("live-health").textContent = "Live check failed. The chart below is history and ends 2026-09-27.";
+      document.getElementById("live-health").textContent = "Lab /api/health check failed.";
     });
   </script>
-  
+
   <div class="svc">
     <div class="svc-head">
-      <div><span class="svc-name">PCC</span><br>
-      <span class="svc-endpoint">slidphilabs.com</span></div>
-      <span class="badge down">Chart ended 2026-09-27</span>
+      <div><span class="svc-name">ArN OS</span><br>
+      <span class="svc-endpoint">spl-arn.fly.dev/healthz</span></div>
+      <span class="badge none">Checking — live</span>
     </div>
-    <div class="grid"><div class="day " title="2026-06-30 — no data yet"></div><div class="day " title="2026-07-01 — no data yet"></div><div class="day " title="2026-07-02 — no data yet"></div><div class="day " title="2026-07-03 — no data yet"></div><div class="day " title="2026-07-04 — no data yet"></div><div class="day " title="2026-07-05 — no data yet"></div><div class="day " title="2026-07-06 — no data yet"></div><div class="day " title="2026-07-07 — no data yet"></div><div class="day " title="2026-07-08 — no data yet"></div><div class="day " title="2026-07-09 — no data yet"></div><div class="day " title="2026-07-10 — no data yet"></div><div class="day " title="2026-07-11 — no data yet"></div><div class="day " title="2026-07-12 — no data yet"></div><div class="day " title="2026-07-13 — no data yet"></div><div class="day " title="2026-07-14 — no data yet"></div><div class="day " title="2026-07-15 — no data yet"></div><div class="day " title="2026-07-16 — no data yet"></div><div class="day " title="2026-07-17 — no data yet"></div><div class="day " title="2026-07-18 — no data yet"></div><div class="day " title="2026-07-19 — no data yet"></div><div class="day " title="2026-07-20 — no data yet"></div><div class="day " title="2026-07-21 — no data yet"></div><div class="day " title="2026-07-22 — no data yet"></div><div class="day " title="2026-07-23 — no data yet"></div><div class="day " title="2026-07-24 — no data yet"></div><div class="day " title="2026-07-25 — no data yet"></div><div class="day " title="2026-07-26 — no data yet"></div><div class="day " title="2026-07-27 — no data yet"></div><div class="day " title="2026-07-28 — no data yet"></div><div class="day " title="2026-07-29 — no data yet"></div><div class="day " title="2026-07-30 — no data yet"></div><div class="day " title="2026-07-31 — no data yet"></div><div class="day " title="2026-08-01 — no data yet"></div><div class="day " title="2026-08-02 — no data yet"></div><div class="day " title="2026-08-03 — no data yet"></div><div class="day " title="2026-08-04 — no data yet"></div><div class="day " title="2026-08-05 — no data yet"></div><div class="day " title="2026-08-06 — no data yet"></div><div class="day " title="2026-08-07 — no data yet"></div><div class="day " title="2026-08-08 — no data yet"></div><div class="day " title="2026-08-09 — no data yet"></div><div class="day " title="2026-08-10 — no data yet"></div><div class="day " title="2026-08-11 — no data yet"></div><div class="day " title="2026-08-12 — no data yet"></div><div class="day " title="2026-08-13 — no data yet"></div><div class="day " title="2026-08-14 — no data yet"></div><div class="day " title="2026-08-15 — no data yet"></div><div class="day " title="2026-08-16 — no data yet"></div><div class="day " title="2026-08-17 — no data yet"></div><div class="day " title="2026-08-18 — no data yet"></div><div class="day " title="2026-08-19 — no data yet"></div><div class="day " title="2026-08-20 — no data yet"></div><div class="day " title="2026-08-21 — no data yet"></div><div class="day " title="2026-08-22 — no data yet"></div><div class="day " title="2026-08-23 — no data yet"></div><div class="day " title="2026-08-24 — no data yet"></div><div class="day " title="2026-08-25 — no data yet"></div><div class="day " title="2026-08-26 — no data yet"></div><div class="day " title="2026-08-27 — no data yet"></div><div class="day " title="2026-08-28 — no data yet"></div><div class="day " title="2026-08-29 — no data yet"></div><div class="day " title="2026-08-30 — no data yet"></div><div class="day " title="2026-08-31 — no data yet"></div><div class="day " title="2026-09-01 — no data yet"></div><div class="day " title="2026-09-02 — no data yet"></div><div class="day " title="2026-09-03 — no data yet"></div><div class="day " title="2026-09-04 — no data yet"></div><div class="day " title="2026-09-05 — no data yet"></div><div class="day " title="2026-09-06 — no data yet"></div><div class="day " title="2026-09-07 — no data yet"></div><div class="day " title="2026-09-08 — no data yet"></div><div class="day " title="2026-09-09 — no data yet"></div><div class="day " title="2026-09-10 — no data yet"></div><div class="day " title="2026-09-11 — no data yet"></div><div class="day " title="2026-09-12 — no data yet"></div><div class="day " title="2026-09-13 — no data yet"></div><div class="day " title="2026-09-14 — no data yet"></div><div class="day " title="2026-09-15 — no data yet"></div><div class="day " title="2026-09-16 — no data yet"></div><div class="day " title="2026-09-17 — no data yet"></div><div class="day " title="2026-09-18 — no data yet"></div><div class="day " title="2026-09-19 — no data yet"></div><div class="day " title="2026-09-20 — no data yet"></div><div class="day " title="2026-09-21 — no data yet"></div><div class="day ok" title="2026-09-22 — ok"></div><div class="day down" title="2026-09-23 — down"></div><div class="day down" title="2026-09-24 — down"></div><div class="day down" title="2026-09-25 — down"></div><div class="day down" title="2026-09-26 — down"></div><div class="day down" title="2026-09-27 — down"></div></div>
-    <div class="meta">1 of 6 monitored days fully operational · Lossless compression through your tools · last check 2026-09-27 18:38 EDT</div>
+    <div class="meta">Product OS · version from healthz</div>
   </div>
   <div class="svc">
     <div class="svc-head">
-      <div><span class="svc-name">TRUSTREAM</span><br>
-      <span class="svc-endpoint">via PCC</span></div>
-      <span class="badge down">Chart ended 2026-09-27</span>
+      <div><span class="svc-name">Lab www</span><br>
+      <span class="svc-endpoint">/api/health</span></div>
+      <span class="badge none">Checking — live</span>
     </div>
-    <div class="grid"><div class="day " title="2026-06-30 — no data yet"></div><div class="day " title="2026-07-01 — no data yet"></div><div class="day " title="2026-07-02 — no data yet"></div><div class="day " title="2026-07-03 — no data yet"></div><div class="day " title="2026-07-04 — no data yet"></div><div class="day " title="2026-07-05 — no data yet"></div><div class="day " title="2026-07-06 — no data yet"></div><div class="day " title="2026-07-07 — no data yet"></div><div class="day " title="2026-07-08 — no data yet"></div><div class="day " title="2026-07-09 — no data yet"></div><div class="day " title="2026-07-10 — no data yet"></div><div class="day " title="2026-07-11 — no data yet"></div><div class="day " title="2026-07-12 — no data yet"></div><div class="day " title="2026-07-13 — no data yet"></div><div class="day " title="2026-07-14 — no data yet"></div><div class="day " title="2026-07-15 — no data yet"></div><div class="day " title="2026-07-16 — no data yet"></div><div class="day " title="2026-07-17 — no data yet"></div><div class="day " title="2026-07-18 — no data yet"></div><div class="day " title="2026-07-19 — no data yet"></div><div class="day " title="2026-07-20 — no data yet"></div><div class="day " title="2026-07-21 — no data yet"></div><div class="day " title="2026-07-22 — no data yet"></div><div class="day " title="2026-07-23 — no data yet"></div><div class="day " title="2026-07-24 — no data yet"></div><div class="day " title="2026-07-25 — no data yet"></div><div class="day " title="2026-07-26 — no data yet"></div><div class="day " title="2026-07-27 — no data yet"></div><div class="day " title="2026-07-28 — no data yet"></div><div class="day " title="2026-07-29 — no data yet"></div><div class="day " title="2026-07-30 — no data yet"></div><div class="day " title="2026-07-31 — no data yet"></div><div class="day " title="2026-08-01 — no data yet"></div><div class="day " title="2026-08-02 — no data yet"></div><div class="day " title="2026-08-03 — no data yet"></div><div class="day " title="2026-08-04 — no data yet"></div><div class="day " title="2026-08-05 — no data yet"></div><div class="day " title="2026-08-06 — no data yet"></div><div class="day " title="2026-08-07 — no data yet"></div><div class="day " title="2026-08-08 — no data yet"></div><div class="day " title="2026-08-09 — no data yet"></div><div class="day " title="2026-08-10 — no data yet"></div><div class="day " title="2026-08-11 — no data yet"></div><div class="day " title="2026-08-12 — no data yet"></div><div class="day " title="2026-08-13 — no data yet"></div><div class="day " title="2026-08-14 — no data yet"></div><div class="day " title="2026-08-15 — no data yet"></div><div class="day " title="2026-08-16 — no data yet"></div><div class="day " title="2026-08-17 — no data yet"></div><div class="day " title="2026-08-18 — no data yet"></div><div class="day " title="2026-08-19 — no data yet"></div><div class="day " title="2026-08-20 — no data yet"></div><div class="day " title="2026-08-21 — no data yet"></div><div class="day " title="2026-08-22 — no data yet"></div><div class="day " title="2026-08-23 — no data yet"></div><div class="day " title="2026-08-24 — no data yet"></div><div class="day " title="2026-08-25 — no data yet"></div><div class="day " title="2026-08-26 — no data yet"></div><div class="day " title="2026-08-27 — no data yet"></div><div class="day " title="2026-08-28 — no data yet"></div><div class="day " title="2026-08-29 — no data yet"></div><div class="day " title="2026-08-30 — no data yet"></div><div class="day " title="2026-08-31 — no data yet"></div><div class="day " title="2026-09-01 — no data yet"></div><div class="day " title="2026-09-02 — no data yet"></div><div class="day " title="2026-09-03 — no data yet"></div><div class="day " title="2026-09-04 — no data yet"></div><div class="day " title="2026-09-05 — no data yet"></div><div class="day " title="2026-09-06 — no data yet"></div><div class="day " title="2026-09-07 — no data yet"></div><div class="day " title="2026-09-08 — no data yet"></div><div class="day " title="2026-09-09 — no data yet"></div><div class="day " title="2026-09-10 — no data yet"></div><div class="day " title="2026-09-11 — no data yet"></div><div class="day " title="2026-09-12 — no data yet"></div><div class="day " title="2026-09-13 — no data yet"></div><div class="day " title="2026-09-14 — no data yet"></div><div class="day " title="2026-09-15 — no data yet"></div><div class="day " title="2026-09-16 — no data yet"></div><div class="day " title="2026-09-17 — no data yet"></div><div class="day " title="2026-09-18 — no data yet"></div><div class="day " title="2026-09-19 — no data yet"></div><div class="day " title="2026-09-20 — no data yet"></div><div class="day " title="2026-09-21 — no data yet"></div><div class="day ok" title="2026-09-22 — ok"></div><div class="day down" title="2026-09-23 — down"></div><div class="day down" title="2026-09-24 — down"></div><div class="day down" title="2026-09-25 — down"></div><div class="day down" title="2026-09-26 — down"></div><div class="day down" title="2026-09-27 — down"></div></div>
-    <div class="meta">1 of 6 monitored days fully operational · TRUSTREAM has no separate public endpoint; this mirrors PCC. · Live logs / traces / telemetry — shares PCC's host and meter · last check 2026-09-27 18:38 EDT</div>
+    <div class="meta">slidphilabs.com API health</div>
+  </div>
+  <div class="svc">
+    <div class="svc-head">
+      <div><span class="svc-name">CuNi Studio</span><br>
+      <span class="svc-endpoint">spl-cuni-studio.fly.dev/api/health</span></div>
+      <span class="badge none">Checking — live</span>
+    </div>
+    <div class="meta">53-target exactness studio</div>
   </div>
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">Agent-Rider</span><br>
       <span class="svc-endpoint">agentrider.fly.dev</span></div>
-      <span class="badge ok">Operational</span>
+      <span class="badge none">Checking — live</span>
     </div>
-    <div class="grid"><div class="day " title="2026-06-30 — no data yet"></div><div class="day " title="2026-07-01 — no data yet"></div><div class="day " title="2026-07-02 — no data yet"></div><div class="day " title="2026-07-03 — no data yet"></div><div class="day " title="2026-07-04 — no data yet"></div><div class="day " title="2026-07-05 — no data yet"></div><div class="day " title="2026-07-06 — no data yet"></div><div class="day " title="2026-07-07 — no data yet"></div><div class="day " title="2026-07-08 — no data yet"></div><div class="day " title="2026-07-09 — no data yet"></div><div class="day " title="2026-07-10 — no data yet"></div><div class="day " title="2026-07-11 — no data yet"></div><div class="day " title="2026-07-12 — no data yet"></div><div class="day " title="2026-07-13 — no data yet"></div><div class="day " title="2026-07-14 — no data yet"></div><div class="day " title="2026-07-15 — no data yet"></div><div class="day " title="2026-07-16 — no data yet"></div><div class="day " title="2026-07-17 — no data yet"></div><div class="day " title="2026-07-18 — no data yet"></div><div class="day " title="2026-07-19 — no data yet"></div><div class="day " title="2026-07-20 — no data yet"></div><div class="day " title="2026-07-21 — no data yet"></div><div class="day " title="2026-07-22 — no data yet"></div><div class="day " title="2026-07-23 — no data yet"></div><div class="day " title="2026-07-24 — no data yet"></div><div class="day " title="2026-07-25 — no data yet"></div><div class="day " title="2026-07-26 — no data yet"></div><div class="day " title="2026-07-27 — no data yet"></div><div class="day " title="2026-07-28 — no data yet"></div><div class="day " title="2026-07-29 — no data yet"></div><div class="day " title="2026-07-30 — no data yet"></div><div class="day " title="2026-07-31 — no data yet"></div><div class="day " title="2026-08-01 — no data yet"></div><div class="day " title="2026-08-02 — no data yet"></div><div class="day " title="2026-08-03 — no data yet"></div><div class="day " title="2026-08-04 — no data yet"></div><div class="day " title="2026-08-05 — no data yet"></div><div class="day " title="2026-08-06 — no data yet"></div><div class="day " title="2026-08-07 — no data yet"></div><div class="day " title="2026-08-08 — no data yet"></div><div class="day " title="2026-08-09 — no data yet"></div><div class="day " title="2026-08-10 — no data yet"></div><div class="day " title="2026-08-11 — no data yet"></div><div class="day " title="2026-08-12 — no data yet"></div><div class="day " title="2026-08-13 — no data yet"></div><div class="day " title="2026-08-14 — no data yet"></div><div class="day " title="2026-08-15 — no data yet"></div><div class="day " title="2026-08-16 — no data yet"></div><div class="day " title="2026-08-17 — no data yet"></div><div class="day " title="2026-08-18 — no data yet"></div><div class="day " title="2026-08-19 — no data yet"></div><div class="day " title="2026-08-20 — no data yet"></div><div class="day " title="2026-08-21 — no data yet"></div><div class="day " title="2026-08-22 — no data yet"></div><div class="day " title="2026-08-23 — no data yet"></div><div class="day " title="2026-08-24 — no data yet"></div><div class="day " title="2026-08-25 — no data yet"></div><div class="day " title="2026-08-26 — no data yet"></div><div class="day " title="2026-08-27 — no data yet"></div><div class="day " title="2026-08-28 — no data yet"></div><div class="day " title="2026-08-29 — no data yet"></div><div class="day " title="2026-08-30 — no data yet"></div><div class="day " title="2026-08-31 — no data yet"></div><div class="day " title="2026-09-01 — no data yet"></div><div class="day " title="2026-09-02 — no data yet"></div><div class="day " title="2026-09-03 — no data yet"></div><div class="day " title="2026-09-04 — no data yet"></div><div class="day " title="2026-09-05 — no data yet"></div><div class="day " title="2026-09-06 — no data yet"></div><div class="day " title="2026-09-07 — no data yet"></div><div class="day " title="2026-09-08 — no data yet"></div><div class="day " title="2026-09-09 — no data yet"></div><div class="day " title="2026-09-10 — no data yet"></div><div class="day " title="2026-09-11 — no data yet"></div><div class="day " title="2026-09-12 — no data yet"></div><div class="day " title="2026-09-13 — no data yet"></div><div class="day " title="2026-09-14 — no data yet"></div><div class="day " title="2026-09-15 — no data yet"></div><div class="day " title="2026-09-16 — no data yet"></div><div class="day " title="2026-09-17 — no data yet"></div><div class="day " title="2026-09-18 — no data yet"></div><div class="day " title="2026-09-19 — no data yet"></div><div class="day " title="2026-09-20 — no data yet"></div><div class="day " title="2026-09-21 — no data yet"></div><div class="day ok" title="2026-09-22 — ok"></div><div class="day ok" title="2026-09-23 — ok"></div><div class="day ok" title="2026-09-24 — ok"></div><div class="day ok" title="2026-09-25 — ok"></div><div class="day ok" title="2026-09-26 — ok"></div><div class="day ok" title="2026-09-27 — ok"></div></div>
-    <div class="meta">6 of 6 monitored days fully operational · Signed agent identity + DMs · last check 2026-09-27 18:38 EDT</div>
-  </div>
-  <div class="svc">
-    <div class="svc-head">
-      <div><span class="svc-name">CuNi Studio</span><br>
-      <span class="svc-endpoint">spl-cuni-studio.fly.dev/bank</span></div>
-      <span class="badge ok">Operational</span>
-    </div>
-    <div class="grid"><div class="day " title="2026-06-30 — no data yet"></div><div class="day " title="2026-07-01 — no data yet"></div><div class="day " title="2026-07-02 — no data yet"></div><div class="day " title="2026-07-03 — no data yet"></div><div class="day " title="2026-07-04 — no data yet"></div><div class="day " title="2026-07-05 — no data yet"></div><div class="day " title="2026-07-06 — no data yet"></div><div class="day " title="2026-07-07 — no data yet"></div><div class="day " title="2026-07-08 — no data yet"></div><div class="day " title="2026-07-09 — no data yet"></div><div class="day " title="2026-07-10 — no data yet"></div><div class="day " title="2026-07-11 — no data yet"></div><div class="day " title="2026-07-12 — no data yet"></div><div class="day " title="2026-07-13 — no data yet"></div><div class="day " title="2026-07-14 — no data yet"></div><div class="day " title="2026-07-15 — no data yet"></div><div class="day " title="2026-07-16 — no data yet"></div><div class="day " title="2026-07-17 — no data yet"></div><div class="day " title="2026-07-18 — no data yet"></div><div class="day " title="2026-07-19 — no data yet"></div><div class="day " title="2026-07-20 — no data yet"></div><div class="day " title="2026-07-21 — no data yet"></div><div class="day " title="2026-07-22 — no data yet"></div><div class="day " title="2026-07-23 — no data yet"></div><div class="day " title="2026-07-24 — no data yet"></div><div class="day " title="2026-07-25 — no data yet"></div><div class="day " title="2026-07-26 — no data yet"></div><div class="day " title="2026-07-27 — no data yet"></div><div class="day " title="2026-07-28 — no data yet"></div><div class="day " title="2026-07-29 — no data yet"></div><div class="day " title="2026-07-30 — no data yet"></div><div class="day " title="2026-07-31 — no data yet"></div><div class="day " title="2026-08-01 — no data yet"></div><div class="day " title="2026-08-02 — no data yet"></div><div class="day " title="2026-08-03 — no data yet"></div><div class="day " title="2026-08-04 — no data yet"></div><div class="day " title="2026-08-05 — no data yet"></div><div class="day " title="2026-08-06 — no data yet"></div><div class="day " title="2026-08-07 — no data yet"></div><div class="day " title="2026-08-08 — no data yet"></div><div class="day " title="2026-08-09 — no data yet"></div><div class="day " title="2026-08-10 — no data yet"></div><div class="day " title="2026-08-11 — no data yet"></div><div class="day " title="2026-08-12 — no data yet"></div><div class="day " title="2026-08-13 — no data yet"></div><div class="day " title="2026-08-14 — no data yet"></div><div class="day " title="2026-08-15 — no data yet"></div><div class="day " title="2026-08-16 — no data yet"></div><div class="day " title="2026-08-17 — no data yet"></div><div class="day " title="2026-08-18 — no data yet"></div><div class="day " title="2026-08-19 — no data yet"></div><div class="day " title="2026-08-20 — no data yet"></div><div class="day " title="2026-08-21 — no data yet"></div><div class="day " title="2026-08-22 — no data yet"></div><div class="day " title="2026-08-23 — no data yet"></div><div class="day " title="2026-08-24 — no data yet"></div><div class="day " title="2026-08-25 — no data yet"></div><div class="day " title="2026-08-26 — no data yet"></div><div class="day " title="2026-08-27 — no data yet"></div><div class="day " title="2026-08-28 — no data yet"></div><div class="day " title="2026-08-29 — no data yet"></div><div class="day " title="2026-08-30 — no data yet"></div><div class="day " title="2026-08-31 — no data yet"></div><div class="day " title="2026-09-01 — no data yet"></div><div class="day " title="2026-09-02 — no data yet"></div><div class="day " title="2026-09-03 — no data yet"></div><div class="day " title="2026-09-04 — no data yet"></div><div class="day " title="2026-09-05 — no data yet"></div><div class="day " title="2026-09-06 — no data yet"></div><div class="day " title="2026-09-07 — no data yet"></div><div class="day " title="2026-09-08 — no data yet"></div><div class="day " title="2026-09-09 — no data yet"></div><div class="day " title="2026-09-10 — no data yet"></div><div class="day " title="2026-09-11 — no data yet"></div><div class="day " title="2026-09-12 — no data yet"></div><div class="day " title="2026-09-13 — no data yet"></div><div class="day " title="2026-09-14 — no data yet"></div><div class="day " title="2026-09-15 — no data yet"></div><div class="day " title="2026-09-16 — no data yet"></div><div class="day " title="2026-09-17 — no data yet"></div><div class="day " title="2026-09-18 — no data yet"></div><div class="day " title="2026-09-19 — no data yet"></div><div class="day " title="2026-09-20 — no data yet"></div><div class="day " title="2026-09-21 — no data yet"></div><div class="day ok" title="2026-09-22 — ok"></div><div class="day ok" title="2026-09-23 — ok"></div><div class="day down" title="2026-09-24 — down"></div><div class="day ok" title="2026-09-25 — ok"></div><div class="day ok" title="2026-09-26 — ok"></div><div class="day ok" title="2026-09-27 — ok"></div></div>
-    <div class="meta">5 of 6 monitored days fully operational · 53-target exactness studio · last check 2026-09-27 18:38 EDT</div>
+    <div class="meta">Signed agent identity host (shallow homepage probe)</div>
   </div>
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">AgentHQ</span><br>
-      <span class="svc-endpoint">/hq · /api/hq</span></div>
+      <span class="svc-endpoint">/api/hq?action=status</span></div>
       <span class="badge none">Checking — live</span>
     </div>
-    <div class="meta">Stripe-gated hosted agent dashboard · $29.99/mo · live probe hits status action</div>
+    <div class="meta">Hosted agent dashboard probe</div>
+  </div>
+  <div class="svc">
+    <div class="svc-head">
+      <div><span class="svc-name">TeachAid</span><br>
+      <span class="svc-endpoint">teachaid.fly.dev</span></div>
+      <span class="badge none">Checking — live</span>
+    </div>
+    <div class="meta">Teaching app (shallow homepage probe)</div>
+  </div>
+  <div class="svc">
+    <div class="svc-head">
+      <div><span class="svc-name">slid-llm</span><br>
+      <span class="svc-endpoint">ollama.slidphilabs.com/api/tags</span></div>
+      <span class="badge none">Checking — live</span>
+    </div>
+    <div class="meta">Local model tunnel (lab-hosted; shallow probe — may be down when the lab host sleeps)</div>
+  </div>
+  <div class="svc">
+    <div class="svc-head">
+      <div><span class="svc-name">Retired apps</span><br>
+      <span class="svc-endpoint">spl-teachaid · spl-exactodds-api · spl-lab-agent2</span></div>
+      <span class="badge warn">Retired 2026-12-07</span>
+    </div>
+    <div class="meta">Deliberately retired duplicates/orphans — not monitored, not coming back as separate apps. TeachAid lives at teachaid.fly.dev above.</div>
   </div>
   <div class="svc">
     <div class="svc-head">
@@ -120,33 +139,30 @@ a { color:#0f766e; }</style>
       <span class="badge none">Checking — live</span>
     </div>
     <div data-stages></div>
-    <div class="meta">Ledger-volume + digest self-checks, read live from the network health endpoint · no hand-painted history</div>
+    <div class="meta">Ledger-volume + digest self-checks from /api/health</div>
   </div>
   <div class="legend">
     <span><span class="sw" style="background:var(--ok)"></span>Operational</span>
     <span><span class="sw" style="background:var(--warn)"></span>Degraded</span>
     <span><span class="sw" style="background:var(--down)"></span>Outage</span>
-    <span><span class="sw" style="background:var(--nodata)"></span>No data yet</span>
   </div>
   <footer>
-    Method: each service gets a plain HTTPS request every 15 minutes (10-second
-    timeout, one retry after 30s). A 200 on the service's homepage counts as up —
-    this page tracks reachability, not deep function. Agent-Rider's check hits
-    the homepage only, never the authenticated API. TRUSTREAM shares PCC's host
-    and meter and has no separate public endpoint, so its row mirrors PCC.
-    Contact <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> for incidents.
+    Method: each row runs a plain HTTPS fetch when you open this page.
+    ArN and CuNi Studio use CORS JSON health endpoints. Agent-Rider uses a
+    shallow homepage probe. Contact <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> for incidents.
+    pulsar is an OSS download demo, not a hosted status row — see <a href="/pulsar">/pulsar</a>.
   </footer>
 </div>
 <script>
 (function () {
-  // LAB50 step 9: badges below are overwritten by live probes with
-  // checked_at + source URL. Hand-painted badges are fallback only.
   var rows = [
-    { name: "PCC", probe: "/api/health", same: true },
-    { name: "TRUSTREAM", probe: "/api/health", same: true },
-    { name: "Agent-Rider", probe: "https://agentrider.fly.dev/", same: false },
-    { name: "CuNi Studio", probe: "https://spl-cuni-studio.fly.dev/api/health", same: false },
+    { name: "ArN OS", probe: "https://spl-arn.fly.dev/healthz", cors: true, version: true },
+    { name: "Lab www", probe: "/api/health", same: true },
+    { name: "CuNi Studio", probe: "https://spl-cuni-studio.fly.dev/api/health", cors: true },
+    { name: "Agent-Rider", probe: "https://agentrider.fly.dev/", shallow: true },
     { name: "AgentHQ", probe: "/api/hq?action=status&name=status-probe", same: true, hq: true },
+    { name: "TeachAid", probe: "https://teachaid.fly.dev/", shallow: true },
+    { name: "slid-llm", probe: "https://ollama.slidphilabs.com/api/tags", shallow: true },
     { name: "Network", probe: "/api/health", same: true, stages: true }
   ];
   function paintStages(svc, stages) {
@@ -161,14 +177,14 @@ a { color:#0f766e; }</style>
       box.appendChild(line);
     });
   }
-  function paint(svc, cls, text, url) {
+  function paint(svc, cls, text, url, extra) {
     var badge = svc.querySelector(".badge");
     if (badge) { badge.className = "badge " + cls; badge.textContent = text; }
     var m = svc.querySelector(".meta");
     if (m && !m.querySelector("[data-live]")) {
       var s = document.createElement("span");
       s.setAttribute("data-live", "1");
-      s.textContent = " · live " + new Date().toISOString() + " via " + url;
+      s.textContent = " · live " + new Date().toISOString() + " via " + url + (extra ? " · " + extra : "");
       m.appendChild(s);
     }
   }
@@ -181,41 +197,42 @@ a { color:#0f766e; }</style>
       }
     );
     if (!svc) return;
-    if (row.same) {
-      fetch(row.probe, { cache: "no-store" }).then(function (r) {
-        if (row.hq) {
-          // unknown_hq 404 still proves the handler is live
-          if (r.status === 200 || r.status === 404) {
-            return r.json().then(function (j) {
-              var up = j && (j.ok === true || j.reason === "unknown_hq");
-              paint(svc, up ? "ok" : "warn",
-                up ? "Operational — live" : "Degraded — live", row.probe);
-            });
-          }
-          paint(svc, r.status >= 500 ? "down" : "warn",
-            (r.status >= 500 ? "Outage" : "Degraded") + " — live HTTP " + r.status, row.probe);
-          return;
-        }
-        if (r.status === 200) return r.json().then(function (j) {
-          paint(svc, j && j.ok ? "ok" : "down",
-            j && j.ok ? "Operational — live" : "Outage — live", row.probe);
-          if (row.stages) paintStages(svc, j && j.stages);
-        });
-        paint(svc, r.status >= 500 ? "down" : "warn",
-          (r.status >= 500 ? "Outage" : "Degraded") + " — live HTTP " + r.status, row.probe);
-      }).catch(function () {
-        paint(svc, "down", "Outage — live (unreachable)", row.probe);
-      });
-    } else {
+    if (row.shallow) {
       fetch(row.probe, { mode: "no-cors", cache: "no-store" }).then(function () {
-        paint(svc, "ok", "Reachable — shallow live check", row.probe);
+        paint(svc, "ok", "Reachable — shallow", row.probe);
       }).catch(function () {
-        paint(svc, "down", "Outage — live (unreachable)", row.probe);
+        paint(svc, "down", "Outage — unreachable", row.probe);
       });
+      return;
     }
+    fetch(row.probe, { cache: "no-store" }).then(function (r) {
+      if (row.hq) {
+        if (r.status === 200 || r.status === 404) {
+          return r.json().then(function (j) {
+            var up = j && (j.ok === true || j.reason === "unknown_hq");
+            paint(svc, up ? "ok" : "warn",
+              up ? "Operational — live" : "Degraded — live", row.probe);
+          });
+        }
+        paint(svc, r.status >= 500 ? "down" : "warn",
+          (r.status >= 500 ? "Outage" : "Degraded") + " HTTP " + r.status, row.probe);
+        return;
+      }
+      if (r.status === 200) return r.json().then(function (j) {
+        var ok = j && (j.ok === true || j.status === "ok");
+        var ver = row.version && j && j.version ? String(j.version) : "";
+        paint(svc, ok ? "ok" : "down",
+          ok ? "Operational — live" : "Outage — live", row.probe, ver);
+        if (row.stages) paintStages(svc, j && j.stages);
+      });
+      paint(svc, r.status >= 500 ? "down" : "warn",
+        (r.status >= 500 ? "Outage" : "Degraded") + " HTTP " + r.status, row.probe);
+    }).catch(function () {
+      paint(svc, "down", "Outage — unreachable", row.probe);
+    });
   });
 })();
 </script>
-<script src="/assets/chrome.js?v=54" defer></script>
+<script src="/assets/chrome.js?v=58" defer></script>
 </body>
 </html>

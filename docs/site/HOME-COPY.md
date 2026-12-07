@@ -79,7 +79,7 @@ The homepage no longer carries the full shipped ledger (it carries the four line
 | **CuNi** | One program, 53 targets. Python, Go, and JS must print the same stdout, or it refuses. Studio $0 · signed Ed25519 audit receipts |
 | **ExactOdds** | Provably-fair game rules — commit-reveal dice with identical rules on six runtimes. Open source · AGPL / commercial |
 | **AwLPay** | Any token, any chain, converted through checkable value — or refused. x402 rails. Tron · BTC · Lightning · XLM · BSC |
-| **Quikgater** | Pay-per-fact web fetching for agents. No subscription for a snippet. Pay per fetch |
+| **Quikgater** | Pay for the page. Receive the page. — $0.02/fetch for agents; unpaid → HTTP 402; 100 free/mo |
 | **TEACHAiD** | Campus app with a personal teacher that cites the textbook. Suspended · not on sale · residual (host stopped) |
 | **Chamber** | Two-key JSON seal. One share is useless; every envelope carries its custody stamp. $20/mo · $200/yr · 33/33 tests green — per `pricing.json` |
 

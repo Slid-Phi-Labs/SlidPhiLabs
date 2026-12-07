@@ -1,0 +1,22 @@
+{
+  "id": "S025",
+  "at": "2026-12-07T00:09:00Z",
+  "how": "docs",
+  "doc": "CuNIverse/docs/ERROR_ENVELOPES.md",
+  "cross_link": "CuNIverse/docs/EXACTNESS_REFUSAL_EXAMPLES.md -> ERROR_ENVELOPES.md",
+  "covers": [
+    "fallible ? / fail / ?? fail-closed",
+    "per-seat error envelope table (py/go/js/ts/sql)",
+    "parse / spend / handler propagate examples",
+    "link JSON {error} envelope",
+    "dec/time overflow refuse",
+    "exactness exit 1 vs toolchain exit 2"
+  ],
+  "fixtures_cited": [
+    "examples/enums.cuni",
+    "tests/fail_in_unwrap_handler.rs",
+    "docs/DECIMAL.md",
+    "docs/TIME.md"
+  ],
+  "ship": "local docs only; no push (ship_go empty)"
+}

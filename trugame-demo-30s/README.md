@@ -1,5 +1,12 @@
 # TruGame 30-second demo (standalone)
 
+> **Honesty (2026-12-07):** `demo_30s.py` is restored on the lab work branch
+> and verified: `python demo_30s.py` renders 900 frames, exit 0 (mp4 encode
+> needs ffmpeg on PATH; frames render without it). PR #135 to main is
+> conflicted and superseded by this restore. **Product-or-archive** decision
+> is still open — no invented SKU.
+
+
 ## Requirements
 ```bash
 pip install matplotlib numpy

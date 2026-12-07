@@ -1,0 +1,70 @@
+{
+  "id": "S020",
+  "at": "2026-12-07T00:06:19Z",
+  "ok": true,
+  "book_updated": "2026-12-02",
+  "studio": 0,
+  "exception_usd": 490,
+  "calls": [
+    {
+      "call": "check",
+      "book_usd": 0.05,
+      "page_needle": "$0.05",
+      "on_live_cuni": true
+    },
+    {
+      "call": "translate",
+      "book_usd": 0.1,
+      "page_needle": "$0.10",
+      "on_live_cuni": true
+    },
+    {
+      "call": "ingest",
+      "book_usd": 0.1,
+      "page_needle": "$0.10",
+      "on_live_cuni": true
+    },
+    {
+      "call": "money",
+      "book_usd": 0.25,
+      "page_needle": "$0.25",
+      "on_live_cuni": true
+    },
+    {
+      "call": "time",
+      "book_usd": 0.25,
+      "page_needle": "$0.25",
+      "on_live_cuni": true
+    },
+    {
+      "call": "parity",
+      "book_usd": 0.25,
+      "page_needle": "$0.25",
+      "on_live_cuni": true
+    },
+    {
+      "call": "chain",
+      "book_usd": 0.5,
+      "page_needle": "$0.50",
+      "on_live_cuni": true
+    },
+    {
+      "call": "ship",
+      "book_usd": 0.5,
+      "page_needle": "$0.50",
+      "on_live_cuni": true
+    },
+    {
+      "call": "audit",
+      "book_usd": 1.0,
+      "page_needle": "$1.00",
+      "on_live_cuni": true
+    },
+    {
+      "call": "squeeze",
+      "book_usd": 0.1,
+      "page_needle": "$0.10",
+      "on_live_cuni": true
+    }
+  ]
+}

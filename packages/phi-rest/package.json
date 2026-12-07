@@ -1,9 +1,10 @@
 {
   "name": "@slidphi/phi-rest",
+  "main": "./src/phi_rest.mjs",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "φ-rest — after fire, rest. Open once, serve from RAM.",
+  "description": "\u03c6-rest \u2014 after fire, rest. Open once, serve from RAM.",
   "license": "(AGPL-3.0-or-later OR LicenseRef-SlidPhiLabs-Commercial)",
   "scripts": {
     "test": "node --test test/"
@@ -12,5 +13,13 @@
     ".": "./src/phi_rest.mjs",
     "./vite": "./src/vite-plugin.mjs",
     "./cjs": "./src/phi_rest.cjs"
-  }
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "NOTICE",
+    "PERF.md"
+  ]
 }

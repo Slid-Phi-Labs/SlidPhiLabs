@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
+  <title>CuNi silent-rules sample — money, time, crypto floats | Slid Phi Labs</title>
+  <meta name="description" content="Public sample for CuNi silent-rules: three regex heuristics that flag money floats, timezone-free new Date(), and crypto amounts as floats. Advisory findings, not proofs."/>
+  <link rel="canonical" href="https://www.slidphilabs.com/cuni-silent-rules"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Slid Phi Labs"/>
+  <meta property="og:title" content="CuNi silent-rules sample — money, time, crypto floats | Slid Phi Labs"/>
+  <meta property="og:description" content="Public sample for CuNi silent-rules: three regex heuristics that flag money floats, timezone-free new Date(), and crypto amounts as floats. Advisory findings, not proofs."/>
+  <meta property="og:url" content="https://www.slidphilabs.com/cuni-silent-rules"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="CuNi silent-rules sample — money, time, crypto floats | Slid Phi Labs"/>
+  <meta name="twitter:description" content="Public sample for CuNi silent-rules: three regex heuristics that flag money floats, timezone-free new Date(), and crypto amounts as floats."/>
+  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CuNi silent-rules sample","description":"Public sample for CuNi silent-rules: money-float, time-local, crypto-float. Advisory findings, not proofs.","url":"https://www.slidphilabs.com/cuni-silent-rules","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=57"/>
+</head>
+<body>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">CuNi · silent-rules · public sample</p>
+    <h1>Silent rules: catch quiet money, time, and crypto bugs</h1>
+    <p class="lede">Before exactness across seats, a short scanner flags three silent-error patterns in a source snippet: money written as a float, <code>new Date()</code> with no UTC/timezone handling, and crypto amounts as floats. Findings are advisory prompts to inspect — a clean scan proves only that no pattern matched.</p>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="https://spl-cuni-studio.fly.dev/">Open Studio</a>
+      <a class="spl-btn spl-btn-line" href="/cuni">Back to CuNi</a>
+      <a class="spl-btn spl-btn-line" href="/cuni-money">Money use case</a>
+    </p>
+    <section class="spl-prose spl-full">
+      <h2>What it scans</h2>
+      <ul>
+        <li><strong>money-float</strong> — a money word (<code>usd</code>, <code>price</code>, <code>amount</code>, <code>balance</code>, <code>fee</code>) plus a decimal literal, without <code>bigint</code>, <code>Decimal</code>, or <code>cents</code>.</li>
+        <li><strong>time-local</strong> — <code>new Date(…)</code> with no <code>timeZone</code>, <code>toISOString</code>, or <code>UTC</code> nearby.</li>
+        <li><strong>crypto-float</strong> — <code>wei</code> / <code>lamports</code> / <code>satoshi</code> / <code>token_amount</code> written as a float.</li>
+      </ul>
+      <p>Implementation lives in the private lab package <code>@slidphi/cuni-silent-rules</code> (<code>lab-board/cuni</code>). <code>@slidphi/sdk</code> and <code>@slidphi/cuni-api</code> re-export the same <code>silentErrors</code> — no forked rules.</p>
+      <h2>Sample (copy / run)</h2>
+      <pre><code>import { silentErrors } from "@slidphi/cuni-silent-rules";
+// monorepo: import { silentErrors } from "./silent-rules.mjs";
+
+silentErrors("const price = 19.99");
+// [{ rule: "money-float",
+//    detail: "A money field uses a decimal literal without bigint, Decimal, or cents." }]
+
+silentErrors("const priceCents = 1999");
+// []
+
+silentErrors("const t = new Date(); const lamports = 1.5");
+// [{ rule: "time-local", … }, { rule: "crypto-float", … }]
+</code></pre>
+      <p>Runnable twin in-repo: <code>lab-board/cuni/samples/public-sample.mjs</code> (<code>node samples/public-sample.mjs</code>). Suite: <code>npm test</code> in <code>lab-board/cuni</code> (3/3).</p>
+      <h2>Honesty</h2>
+      <p>Regex heuristics, not a parser. A finding means “look here.” A clean result is not a proof of correctness — pair with <code>cuni check</code> / Studio exactness when you need the receipt. Pure local scan: no network, no mutate API.</p>
+    </section>
+    <section class="spl-prose spl-full">
+      <h2>More CuNi</h2>
+      <ul>
+        <li><a href="/cuni">CuNi overview</a> — same stdout or refuse.</li>
+        <li><a href="/cuni-money">Money</a> — settlement and Warrant budget trees.</li>
+        <li><a href="/cuni-audit-source">Audit source</a> — foreign implementations vs a gold law.</li>
+        <li><a href="https://spl-cuni-studio.fly.dev/">Studio</a> — free py / go / js gate.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="/assets/chrome.js?v=57" defer></script>
+</body>
+</html>

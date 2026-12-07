@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · PERsiST audit trail</title>
+<link rel="stylesheet" href="styles.css">
+<main>
+<header class="site"><a href="index.html">Slid Phi Labs</a> <span>/ ideas / 05</span></header>
+<h1>PERsiST audit trail</h1>
+<p class="dek">Signed, replayable receipts for every agent action that touches money or infrastructure.</p>
+<dl class="meta">
+<dt>Theory root</dt><dd>PERsiST signed receipts + depot-state refs + conductor digests (the GovCloud wedge)</dd>
+<dt>Shape</dt><dd>Append-only receipt log with third-party verification, sold standalone</dd>
+<dt>Price sketch</dt><dd>Per-seat or per-receipt-volume, enterprise lane on request</dd>
+<dt>Status</dt><dd>Receipt machinery runs; needs the standalone pack</dd>
+</dl>
+<section>
+<h2>How it works</h2>
+<p>Every handoff — a payment, a deploy, a grant — emits a signed receipt binding repo, tag, and digest, verifiable by anyone holding the receipt. Tampered bindings fail closed; corrupted ledgers refuse to load rather than lying. It is auditability first and automation second, which is exactly the order a compliance officer buys in.</p>
+</section>
+<section>
+<h2>Why now</h2>
+<p>Agents are about to move real money and real infrastructure with no paper trail. The first buyer who gets audited will pay anything for a log that proves what happened. PERsiST is that log, already running in the lab.</p>
+</section>
+<nav class="back"><a href="index.html">&larr; All eight ideas</a></nav>
+</main>

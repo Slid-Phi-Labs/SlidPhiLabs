@@ -27,9 +27,9 @@
 </head>
 <body>
   <main class="spl-page" id="main">
-    <p class="spl-kicker">Door 4 · Dual license · GPL-3.0-or-later or commercial · v2.5.0</p>
+    <p class="spl-kicker">OSS demo · Dual license · GPL-3.0-or-later or commercial · v2.5.0 · not a lead product</p>
     <h1>Free proof on your machine.</h1>
-    <p class="lede">pulsar is a free demo binary you run locally.</p>
+    <p class="lede">pulsar is a free open-source compressor demo you run locally. Day-to-day compression shop is <a href="/pcc">PCC</a>; the product OS is <a href="https://spl-arn.fly.dev/">ArN</a>.</p>
     <div class="spl-prose">
       <p>Dual license: GPL-3.0-or-later, or SKU <code>pulsar-exception</code> to ship it in a closed product. Release: <a href="https://github.com/ceedot-rock/pulsar-best/releases/tag/v2.5.0">github.com/ceedot-rock/pulsar-best v2.5.0</a>.</p>
       <p>To put pulsar inside a closed commercial product, pay $490/year (SKU <code>pulsar-exception</code>) for one product, one year, via the unified grant (founding $190 for the first 10 grants; 3+ products $390 each). $199 support is help on top of that. Terms: <a href="/COMMERCIAL-LICENSE.md">COMMERCIAL-LICENSE.md</a>.</p>
@@ -50,6 +50,18 @@
   <p>It is genuinely good at the job. On the public Silesia benchmark — twelve files, about 212&nbsp;MB in — pulsar packed them to 55.7&nbsp;MB with every file restored exactly. For comparison, gzip at maximum managed 67.6&nbsp;MB and bzip2 54.5&nbsp;MB on the same files. The numbers are published and the method is open.</p>
   <p>It is free under GPL-3.0 — Linux binary and full source on GitHub, currently at version 2.5.0. If you want to ship it inside a closed commercial product, a $490-a-year grant covers one product.</p>
   <p>Think of it as the demo disc: the real show is PCC, the door through your tools — but pulsar lets you verify the ideas yourself, on your machine, for free.</p>
+  <h2 id="matrix-h">Round-trip matrix (2026-11-06)</h2>
+  <p>Every cell below is a real compress → decompress → byte-compare round-trip; the harness exits nonzero on any mismatch. Numbers are compressed size as a share of the original (smaller is better). Raw data: <a href="/llm/compression-matrix.json">compression-matrix.json</a>.</p>
+  <table>
+    <thead><tr><th>Compressor</th><th>Judicial XML (1.9&nbsp;MB)</th><th>Financial CSV (12&nbsp;MB)</th><th>Medical CSV (98&nbsp;MB)</th></tr></thead>
+    <tbody>
+      <tr><td>gzip-9</td><td>10.22%</td><td>20.85%</td><td>9.92%</td></tr>
+      <tr><td>xz-6</td><td>4.81%</td><td>15.68%</td><td>7.30%</td></tr>
+      <tr><td>TNSSRC (lab, grant-gated)</td><td><strong>4.53%</strong></td><td>17.86%</td><td>9.37%</td></tr>
+      <tr><td>pulsar 2.5.0 (this page, free)</td><td>5.92%</td><td>18.65%</td><td>9.80%</td></tr>
+    </tbody>
+  </table>
+  <p>Honest reading: free pulsar beats gzip everywhere here and stays in reach of xz; the grant-gated TNSSRC leads on legal XML. Full matrix — including the research codecs that lose — is in the JSON above.</p>
 </section>
   <p class="spl-note"><span>© 2026 Slid Phi Labs, Inc. All rights reserved.</span></p>
 </main>

@@ -1,13 +1,17 @@
-# YC Winter 2027 · draft answers
+# YC Winter 2027 · draft answers (SUPERSEDED)
 
-**Live draft (not submitted):** https://apply.ycombinator.com/apps/0d081c3f-fc53-477d-a625-ea389b783989/edit  
+**Superseded by growth re-apply:** [`YC_W27_REAPPLY_ARN.md`](./YC_W27_REAPPLY_ARN.md)  
+**Live draft (overwrite in progress):** https://apply.ycombinator.com/apps/0d081c3f-fc53-477d-a625-ea389b783989/edit  
 **YC login shown:** agentrider (founder account). Company on the form is **Slid Phi Labs**.  
-**On-time deadline:** 2 Nov 2026, 8pm PT  
-**Batch:** Jan–Mar 2027, San Francisco (must be there)
+**On-time deadline:** 2 Nov 2026, 8pm PT — **late applications still accepted** as of Dec 2026.  
+**Batch:** Jan–Mar 2027, San Francisco (**YES** confirmed).  
+**SF attendance:** YES.
 
-Submit is disabled until the 1-minute founder video is on the form. Do not click Submit until Host records that video and confirms Stripe / entity.
+This file is the **first** compression-led draft. Do not paste it into the live form. Use the ArN/PSI re-apply doc.
 
-Do not paste Combined GC internals. Do not write “#1.” Host fills `[STRIPE]` and `[ENTITY]`.
+Submit stays off until the 1-minute founder video is on the form + Corey exact-word **submit**.
+
+Do not paste Combined GC internals. Do not write “#1.” Do not invent ARR.
 
 ---
 

@@ -1,0 +1,26 @@
+{
+  "id": "agent-rider-ad-51b6820a",
+  "cycle": "cycle-20261207T011150Z",
+  "product": "agent-rider",
+  "artifact": "ad",
+  "score": 0.86,
+  "price": "Solo $12 \u00b7 Team $49 \u00b7 Fleet $199 /mo",
+  "checkout": "https://www.slidphilabs.com/pay?sku=rider-solo",
+  "channels": [
+    "x",
+    "linkedin",
+    "lab-blog"
+  ],
+  "claims": [
+    "rider_solo_12",
+    "rider_team_49",
+    "rider_fleet_199"
+  ],
+  "gaps": [
+    "integration_gallery"
+  ],
+  "status": "queued",
+  "flags": [],
+  "draft": "drafts/agent-rider-ad-51b6820a.md",
+  "next_owner": "Approve then hand to AdSwarm publish, or edit and re-cycle."
+}

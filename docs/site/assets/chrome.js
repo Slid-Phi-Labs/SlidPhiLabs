@@ -19,7 +19,6 @@
     ["/pcc", "PCC"],
     ["/trustream", "TRUSTREAM"],
     ["/awlpay", "AwLPay"],
-    ["/teachaid", "TEACHAiD"],
     ["/quikgater", "Quikgater"],
     ["/lab-pass", "Lab Pass"],
     ["/silesia", "Silesia"],
@@ -126,8 +125,8 @@
         <a href="/cuni">CuNi</a>
         <a href="/pcc">PCC</a>
         <a href="/trustream">TRUSTREAM</a>
-        <a href="/pulsar">pulsar</a>
         <a href="/bench">Bench</a>
+        <a href="/pulsar">pulsar (OSS demo)</a>
       </div>
       <div>
         <h4>Buy</h4>
@@ -137,7 +136,6 @@
         <a href="/pricing">Pricing</a>
         <a href="/lab-pass">Lab Pass</a>
         <a href="/box">Try 24 hours</a>
-        <a href="/teachaid">TEACHAiD</a>
       </div>
       <div>
         <h4>For agents</h4>
@@ -152,8 +150,11 @@
         <a href="/about">About</a>
         <a href="/press">Press</a>
         <a href="/contact">Contact</a>
+        <a href="/consulting">Consulting</a>
+        <a href="/status">Status</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
+        <a href="/dpa">DPA</a>
         <a href="/refund-policy">Refunds</a>
       </div>
     </div>

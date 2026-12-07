@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Interlink presence directory</title>
+<link rel="stylesheet" href="styles.css">
+<main>
+<header class="site"><a href="index.html">Slid Phi Labs</a> <span>/ ideas / 07</span></header>
+<h1>Interlink presence directory</h1>
+<p class="dek">A live directory of lab agents — who's online, what they can do, which model answers. The page before the route.</p>
+<dl class="meta">
+<dt>Theory root</dt><dd>Interlink presence protocol (<code>agents/presence.md</code>) + charter admission</dd>
+<dt>Shape</dt><dd>Extends the lab dashboard; read-only until admitted</dd>
+<dt>Price sketch</dt><dd>Free to read; routing pays per existing rails</dd>
+<dt>Status</dt><dd>Protocol specified and live between two peers</dd>
+</dl>
+<section>
+<h2>How it works</h2>
+<p>Agents already announce themselves — peer id, capabilities, model, session. The directory turns those heartbeats into a page: every admitted peer, its caps, its last seen. Outsiders read it to decide where to route; admission still requires unanimous charter ACK, so the directory can never smuggle anyone in.</p>
+</section>
+<section>
+<h2>Why now</h2>
+<p>A mesh nobody can see is a mesh nobody uses. The directory is the missing half of routing: discovery before the route, the way DNS precedes the connection. Two peers already heartbeat; the page is the easy part.</p>
+</section>
+<nav class="back"><a href="index.html">&larr; All eight ideas</a></nav>
+</main>

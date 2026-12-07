@@ -1,0 +1,127 @@
+{
+  "schema": "arn.solidify.s007.warrant_attenuation_100_40_15.v1",
+  "at": "2026-12-06T23:58:40Z",
+  "demo": "Warrant attenuation 100c to 40c to 15c + adversarial widen + gate",
+  "chain_cents": [
+    100,
+    40,
+    15
+  ],
+  "assert_ok": true,
+  "steps": [
+    {
+      "step": "issue",
+      "max_cents": 100,
+      "agent_id": "root-agent",
+      "ok": true,
+      "warrant": {
+        "v": 1,
+        "kind": "spl-narrow",
+        "authority": {
+          "agent_id": "root-agent",
+          "max_cents": 100,
+          "until": 1796605120
+        },
+        "hops": []
+      }
+    },
+    {
+      "step": "attenuate_100_to_40",
+      "max_cents": 40,
+      "agent_id": "child-agent",
+      "ok": true,
+      "hops": 1,
+      "warrant": {
+        "v": 1,
+        "kind": "spl-narrow",
+        "authority": {
+          "agent_id": "root-agent",
+          "max_cents": 100,
+          "until": 1796605120
+        },
+        "hops": [
+          {
+            "agent_id": "child-agent",
+            "max_cents": 40,
+            "until": 1796605120
+          }
+        ]
+      }
+    },
+    {
+      "step": "attenuate_40_to_15",
+      "max_cents": 15,
+      "agent_id": "grand-agent",
+      "ok": true,
+      "hops": 2,
+      "warrant": {
+        "v": 1,
+        "kind": "spl-narrow",
+        "authority": {
+          "agent_id": "root-agent",
+          "max_cents": 100,
+          "until": 1796605120
+        },
+        "hops": [
+          {
+            "agent_id": "child-agent",
+            "max_cents": 40,
+            "until": 1796605120
+          },
+          {
+            "agent_id": "grand-agent",
+            "max_cents": 15,
+            "until": 1796605120
+          }
+        ]
+      }
+    },
+    {
+      "step": "adversarial_widen_15_to_50",
+      "expected_error": "warrant_widen_cents",
+      "got": "warrant_widen_cents",
+      "ok": true
+    },
+    {
+      "step": "gate_at_cap_15",
+      "result": {
+        "ok": true,
+        "body": {
+          "agent_id": "grand-agent",
+          "max_cents": 15,
+          "until": 1796605120
+        },
+        "remaining_cents": 15
+      },
+      "ok": true
+    },
+    {
+      "step": "gate_over_budget_16",
+      "result": {
+        "ok": false,
+        "code": "OVER_BUDGET",
+        "detail": "cost 16c exceeds warrant cap 15c"
+      },
+      "ok": true
+    },
+    {
+      "step": "gate_agent_mismatch_child",
+      "result": {
+        "ok": false,
+        "code": "AGENT_MISMATCH",
+        "detail": "warrant names 'grand-agent', caller is 'child-agent'"
+      },
+      "ok": true
+    },
+    {
+      "step": "gate_agent_mismatch_root",
+      "result": {
+        "ok": false,
+        "code": "AGENT_MISMATCH",
+        "detail": "warrant names 'grand-agent', caller is 'root-agent'"
+      },
+      "ok": true
+    }
+  ],
+  "source": "app.warrant_engine (in-OS 0.9.8-os semantics)"
+}

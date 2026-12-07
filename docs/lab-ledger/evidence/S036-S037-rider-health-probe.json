@@ -1,0 +1,43 @@
+﻿{
+    "http_parity":  true,
+    "id":  "S036-S037",
+    "spl":  {
+                "participants":  0,
+                "missing":  [
+                                "RIDER_PRIVATE_KEY",
+                                "SUPABASE_SERVICE_ROLE_KEY",
+                                "STRIPE_SECRET_KEY"
+                            ],
+                "http":  200,
+                "ready":  {
+                              "rider":  false,
+                              "db":  false,
+                              "stripe":  false
+                          },
+                "platform":  "AgentRider",
+                "url":  "https://spl-agentrider.fly.dev/api/health",
+                "status":  "ok"
+            },
+    "ready_parity":  false,
+    "as_of":  "2026-12-07T00:20:46Z",
+    "brand":  {
+                  "participants":  211,
+                  "missing":  [
+
+                              ],
+                  "http":  200,
+                  "ready":  {
+                                "rider":  true,
+                                "db":  true,
+                                "stripe":  true
+                            },
+                  "platform":  "AgentRider",
+                  "url":  "https://agentrider.fly.dev/api/health",
+                  "status":  "ok"
+              },
+    "bare_health":  {
+                        "spl":  404,
+                        "brand":  404
+                    },
+    "note":  "Both /api/health 200 same schema; brand ready rider/db/stripe true; spl missing RIDER_PRIVATE_KEY SUPABASE_SERVICE_ROLE_KEY STRIPE_SECRET_KEY (staging). Secret sync / brand cutover needs ship_go."
+}
