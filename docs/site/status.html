@@ -110,6 +110,30 @@ a { color:#0f766e; }
   </div>
   <div class="svc">
     <div class="svc-head">
+      <div><span class="svc-name">TeachAid</span><br>
+      <span class="svc-endpoint">teachaid.fly.dev</span></div>
+      <span class="badge none">Checking — live</span>
+    </div>
+    <div class="meta">Teaching app (shallow homepage probe)</div>
+  </div>
+  <div class="svc">
+    <div class="svc-head">
+      <div><span class="svc-name">slid-llm</span><br>
+      <span class="svc-endpoint">ollama.slidphilabs.com/api/tags</span></div>
+      <span class="badge none">Checking — live</span>
+    </div>
+    <div class="meta">Local model tunnel (lab-hosted; shallow probe — may be down when the lab host sleeps)</div>
+  </div>
+  <div class="svc">
+    <div class="svc-head">
+      <div><span class="svc-name">Retired apps</span><br>
+      <span class="svc-endpoint">spl-teachaid · spl-exactodds-api · spl-lab-agent2</span></div>
+      <span class="badge warn">Retired 2026-12-07</span>
+    </div>
+    <div class="meta">Deliberately retired duplicates/orphans — not monitored, not coming back as separate apps. TeachAid lives at teachaid.fly.dev above.</div>
+  </div>
+  <div class="svc">
+    <div class="svc-head">
       <div><span class="svc-name">Network</span><br>
       <span class="svc-endpoint">/api/health · stages</span></div>
       <span class="badge none">Checking — live</span>
@@ -137,6 +161,8 @@ a { color:#0f766e; }
     { name: "CuNi Studio", probe: "https://spl-cuni-studio.fly.dev/api/health", cors: true },
     { name: "Agent-Rider", probe: "https://agentrider.fly.dev/", shallow: true },
     { name: "AgentHQ", probe: "/api/hq?action=status&name=status-probe", same: true, hq: true },
+    { name: "TeachAid", probe: "https://teachaid.fly.dev/", shallow: true },
+    { name: "slid-llm", probe: "https://ollama.slidphilabs.com/api/tags", shallow: true },
     { name: "Network", probe: "/api/health", same: true, stages: true }
   ];
   function paintStages(svc, stages) {
