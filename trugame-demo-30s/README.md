@@ -1,9 +1,10 @@
 # TruGame 30-second demo (standalone)
 
-> **Honesty (2026-12-01):** On main, demo_30s.py and 	rugame_demo_30s.mp4 are **missing**
-> (only frames / __pycache__ may remain). Working restore lives on open PR
-> https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/135 (muse/trugame-demo-30s).
-> **Product-or-archive** decision is still open — no invented SKU.
+> **Honesty (2026-12-07):** `demo_30s.py` is restored on the lab work branch
+> and verified: `python demo_30s.py` renders 900 frames, exit 0 (mp4 encode
+> needs ffmpeg on PATH; frames render without it). PR #135 to main is
+> conflicted and superseded by this restore. **Product-or-archive** decision
+> is still open — no invented SKU.
 
 
 ## Requirements
