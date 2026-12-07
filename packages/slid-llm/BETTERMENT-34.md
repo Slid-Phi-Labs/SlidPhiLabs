@@ -71,7 +71,7 @@ python -m slid_llm.corpus --repo … → 52 rows (discovery + priced QAs)
 
 ## Deferred (operator)
 
-- [ ] `ollama create slid-llm -f Modelfile` (refresh live tag SYSTEM)
+- [x] `ollama create slid-llm -f Modelfile` (2026-12-07 — tag `slid-llm:latest` 4.7 GB from ×34 Modelfile; smoke Meter + packs/Rider Solo tokens-first OK)
 - [ ] QLoRA `--rebuild-corpus` retrain on GPU
 - [ ] Push `betterment/x34-slid-llm` / PR
 - [ ] Merge/GGUF recreate if weights should carry new Q&A
