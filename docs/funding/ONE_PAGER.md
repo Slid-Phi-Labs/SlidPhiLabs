@@ -10,13 +10,16 @@ Four paid surfaces, one free playground:
 
 | Product | What it is | Price |
 |---------|------------|-------|
-| **CuNi** | One source → Python, Go, JS match or refuse. Nine hosted calls. | Studio $0. check $0.05 (first 100/month free), translate and ingest $0.10, money, time, and parity $0.25, chain and ship $0.50, audit $1. Closed-app grant $490/yr |
+| **PSI Meter** | PERsiST seat: fold + meter for coding-agent teams | $79/seat/mo · $790/yr (500 sessions + 50M tokens saved/mo). Org $199/mo. Embed $990/yr |
+| **PERsiST usage** | Session + saved-token PAYG | $0.25/session + $1.00 per 1M tokens saved; free 5k folded tokens/day |
+| **ArN Team** | Lab meter tokens (1 ≡ $0.01) | $79/mo · $790/yr (7,900 tokens/mo) |
+| **CuNi** | One source → Python, Go, JS match or refuse. Hosted calls. | Studio $0. check $0.05 (first 100/month free), translate and ingest $0.10, money, time, and parity $0.25, chain and ship $0.50, audit $1. Closed-app grant $490/yr |
 | **Chamber** | Two-key JSON seal. Open is free once both keys meet. | $20/mo · $200/yr |
 | **PCC** | Hosted lossless compressor. Engine stays in the lab. | First 1 GB free once per address, then $0.25/GB. Pro $25/mo (100 GB, then $0.20/GB) · $250/yr |
 | **Agent-Rider** | Signed agent identity | Solo $12/mo · Team $49/mo · Fleet $199/mo |
 | **Warrant** | Mandate and receipt on a Rider | $8/mo · $80/yr on Solo. Included in Team and Fleet |
 | **Quikgater** | Fetch | $0.02 per fetch, first 100/month free |
-| **Lab Pass** | Chamber year + Rider Solo year + PSI Meter seat + Warrant add-on year. PCC is out. Parts sum $650. | $495/yr |
+| **Lab Pass** | Chamber year + Rider Solo year + PSI Meter seat + Warrant add-on year. PCC is out. Parts sum $1,190. | $899/yr |
 
 Humans: Stripe. Agents: x402 (USDC, Solana or Base) + hosted MCP `https://www.slidphilabs.com/mcp`.
 
@@ -30,7 +33,7 @@ We do not claim #1 on Silesia. Combined GC (the hosted PCC engine) is not on Git
 
 ## Why this is a company
 
-The PCC meter is $0.25 per GB of input after the first 1 GB, once per address. Pro is $25 a month for 100 GB, then $0.20 per GB. Agents already have a catalog and a 402. Identity (Rider) and secrets (Chamber) are seats. The lab is one person with live checkout. The price book is https://www.slidphilabs.com/pricing.json.
+Lead seats are PSI Meter ($79/$790) and Agent Rider, then CuNi. The PCC meter is $0.25 per GB of input after the first 1 GB, once per address. Pro is $25 a month for 100 GB, then $0.20 per GB. Agents already have a catalog and a 402. Identity (Rider) and secrets (Chamber) are seats. Lab Pass is $899/yr. The lab is one person with live checkout. The price book is https://www.slidphilabs.com/pricing.json.
 
 ## Ask
 

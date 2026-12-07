@@ -1,0 +1,18 @@
+{
+  "id": "S028",
+  "as_of": "2026-12-07T00:15:11Z",
+  "checkout": "C:\\Users\\ptasz\\psi",
+  "branch": "main",
+  "tip": "559819c",
+  "command": "bash scripts/psi-doctor.sh with SLIDPHILABS_ROOT=/c/Users/ptasz/SlidPhiLabs",
+  "result": "PSI-GREEN: quad complete, 116 wired",
+  "exit_code": 0,
+  "prior_red": "price-drift SYNC failed on suite min_paid 0.05 vs pps 0.25 + stale CuNi suite-meter/catalog + cuni-plans.json",
+  "fixes_applied_local": [
+    "docs/site/pricing.json suite min_paid_usd 0.25, bulk 0.20, plain; math.psi_embed_year=990; rule Embed conflation cleared",
+    "CuNIverse/examples/laws/suite-meter.cuni 1GiB/25c/min25",
+    "CuNIverse/examples/laws/catalog-plans.cuni state-of-truth cents",
+    "docs/site/api/cuni-plans.json matched catalog_want"
+  ],
+  "note": "Local trees fixed; Fly/git push of site+CuNi still needs ship_go to publish."
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Thrift accountant</title>
+<link rel="stylesheet" href="styles.css">
+<main>
+<header class="site"><a href="index.html">Slid Phi Labs</a> <span>/ ideas / 08</span></header>
+<h1>Thrift accountant</h1>
+<p class="dek">Per-model, per-agent spend tracking with budget caps and 80% alerts. The meter, generalized.</p>
+<dl class="meta">
+<dt>Theory root</dt><dd>psi token meter + token-budget stage + spend-guard (83.83% cost-basis savings observed)</dd>
+<dt>Shape</dt><dd>Sidecar library + dashboard card; alerts to the operator</dd>
+<dt>Price sketch</dt><dd>Bundled with seats; standalone for teams</dd>
+<dt>Status</dt><dd>Meter proven in-run; needs the standalone pack</dd>
+</dl>
+<section>
+<h2>How it works</h2>
+<p>The lab already meters every run: price-book classes per model, cache discipline tracked separately from modeled savings, honest about what's measured versus what's assumed. The accountant generalizes it — per-model and per-agent ledgers, customer-set monthly caps, an 80% alert that fires before the money does, and plans that refuse to boot when the cap is already spent.</p>
+</section>
+<section>
+<h2>Why now</h2>
+<p>Agent bills arrive as surprises: one runaway loop, one premium model left as default, and the invoice doubles. Nobody gets fired for buying the tool that makes spend visible before it happens — especially when it already proved 83.83% savings on its home turf.</p>
+</section>
+<nav class="back"><a href="index.html">&larr; All eight ideas</a></nav>
+</main>

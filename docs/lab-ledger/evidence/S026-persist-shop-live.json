@@ -1,0 +1,30 @@
+{
+  "id": "S026",
+  "as_of": "2026-12-07T00:14:02Z",
+  "probes": {
+    "https://www.slidphilabs.com/persist": {
+      "status": 200,
+      "len": 13706
+    },
+    "https://persist.slidphilabs.com/": {
+      "status": 200,
+      "len": 12625
+    },
+    "https://www.slidphilabs.com/pricing.json": {
+      "status": 200
+    },
+    "pay?sku=psi-meter": 200,
+    "pay?sku=psi-org": 200,
+    "pay?sku=psi-embed-grant": 200,
+    "pay?sku=persist-session": 200,
+    "pay?sku=persist-saved-1m": 200
+  },
+  "live_prices_seen": {
+    "meter": "7900 tokens ($79)/seat/mo \u00b7 79000 tokens ($790)/yr",
+    "org": "19900 tokens ($199)/mo",
+    "embed": "$990/product/yr",
+    "persist": "$0.25/session + $1.00/1M saved",
+    "lab_pass": "89900 tokens ($899)/yr"
+  },
+  "note": "Shop live and priced on raised ladder; no Fly deploy needed for this probe."
+}

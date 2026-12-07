@@ -389,13 +389,13 @@
       },
       {
         "sku": "pcc-pro",
-        "usd": 25,
+        "usd": 79,
         "human": "/pay?sku=pcc-pro",
         "note": "PCC Pro monthly · 100 GB included, then $0.20/GB"
       },
       {
         "sku": "pcc-pro-year",
-        "usd": 250,
+        "usd": 790,
         "human": "/pay?sku=pcc-pro-year",
         "note": "PCC Pro annual"
       },

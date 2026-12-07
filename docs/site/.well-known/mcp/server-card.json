@@ -2,7 +2,7 @@
   "name": "slid-phi-labs",
   "title": "Slid Phi Labs",
   "description": "Hosted Streamable HTTP MCP for Slid Phi Labs public catalog and commerce discovery. Lookup is public; engines and customer operations remain protected.",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "websiteUrl": "https://www.slidphilabs.com",
   "documentationUrl": "https://www.slidphilabs.com/mcp-service",
   "registry": "io.github.ceedot-rock/slid-phi-labs",
@@ -387,7 +387,7 @@
     },
     {
       "name": "spl_catalog",
-      "description": "List the standing SKUs agents can buy via x402 (live product list from /api/x402-products). Read-only; returns current prices and payment rails. Takes no arguments. Use for live purchase options; use sku_search and sku_get for the catalog's price notes and links.",
+      "description": "List the standing SKUs agents can buy via x402 (live product list from /v1/x402-products; pay Solana or Base USDC, retry with X-PAYMENT). Read-only; returns current prices and payment rails. Takes no arguments. Use for live purchase options; use sku_search and sku_get for the catalog's price notes and links.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -2246,13 +2246,13 @@
     },
     {
       "name": "spl_arn",
-      "description": "ArN product door (Agent Commerce Network). op=card. Alias: spl_acn.",
+      "description": "ArN product door (Agent Commerce Network). op=card|discover. Alias: spl_acn.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "op": {
             "type": "string",
-            "description": "Operation: card. Required."
+            "description": "Operation: card | discover. Required."
           }
         },
         "required": [
@@ -2275,7 +2275,7 @@
         "properties": {
           "op": {
             "type": "string",
-            "description": "Operation: card. Required."
+            "description": "Operation: card | discover. Required."
           }
         },
         "required": [
@@ -2338,13 +2338,13 @@
     },
     {
       "name": "spl_rider",
-      "description": "Rider product door. op=card. Issue/verify live on Agent-Rider; warrants use spl_warrant_*.",
+      "description": "Rider product door. op=card|seats. Issue/verify live on Agent-Rider; warrants use spl_warrant_*.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "op": {
             "type": "string",
-            "description": "Operation: card. Required."
+            "description": "Operation: card | seats. Required."
           }
         },
         "required": [
@@ -2361,13 +2361,13 @@
     },
     {
       "name": "spl_warrant",
-      "description": "Warrant product door. op=card. Runtime: spl_warrant_issue/verify/reserve/release/receipt.",
+      "description": "Warrant product door. op=card|tools|seats. Runtime: spl_warrant_issue/verify/reserve/release/receipt.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "op": {
             "type": "string",
-            "description": "Operation: card. Required."
+            "description": "Operation: card | tools | seats. Required."
           }
         },
         "required": [
@@ -2480,13 +2480,13 @@
     },
     {
       "name": "spl_cuni",
-      "description": "CuNi product door. op=card. Runtime verbs: translate, check, audit, cuni_bank, …",
+      "description": "CuNi product door. op=card|tools|studio. Runtime verbs: translate, check, audit, cuni_bank, …",
       "inputSchema": {
         "type": "object",
         "properties": {
           "op": {
             "type": "string",
-            "description": "Operation: card. Required."
+            "description": "Operation: card | tools | studio. Required."
           }
         },
         "required": [
@@ -2526,13 +2526,13 @@
     },
     {
       "name": "spl_persist",
-      "description": "PERsiST page door. op=card. Same seat story as spl_psi.",
+      "description": "PERsiST page door. op=card|seats. Same seat story as spl_psi.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "op": {
             "type": "string",
-            "description": "Operation: card. Required."
+            "description": "Operation: card | seats. Required."
           }
         },
         "required": [
@@ -2783,7 +2783,7 @@
     },
     {
       "name": "spl_teachaid",
-      "description": "TeachAid product door. op=card.",
+      "description": "TeachAid product door. op=card. Suspended residual — not on sale.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2806,13 +2806,13 @@
     },
     {
       "name": "spl_labpass",
-      "description": "Lab Pass product door. op=card.",
+      "description": "Lab Pass product door. op=card|seats.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "op": {
             "type": "string",
-            "description": "Operation: card. Required."
+            "description": "Operation: card | seats. Required."
           }
         },
         "required": [
@@ -2923,7 +2923,7 @@
     },
     {
       "name": "pcc_search",
-      "description": "Search the PCC catalog by free text — PCC hosted compression — the engine, the 4 KiB stream pipe, and the meter. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use pcc_get when you already know the entry id."
+      "description": "Search the PCC catalog by free text — PCC compression served through your tools — the engine, the 4 KiB stream pipe, and the meter. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use pcc_get when you already know the entry id."
     },
     {
       "name": "pcc_get",

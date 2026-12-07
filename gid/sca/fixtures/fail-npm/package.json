@@ -1,0 +1,1 @@
+{"name": "fail-npm", "version": "1.0.0", "dependencies": {"evil": "git+http://example.invalid/repo.git"}}

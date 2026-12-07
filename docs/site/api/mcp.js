@@ -29,7 +29,7 @@ import { governedDispatch } from "./lib/governed-dispatch.mjs";
 import { PRODUCT_TOOLS, isProductTool, dispatchProductTool } from "./lib/product-mcp.mjs";
 
 const SITE = "https://www.slidphilabs.com";
-const MCP_VERSION = "1.23.0";
+const MCP_VERSION = "1.24.0";
 
 export const COMMERCE = [
   {
@@ -385,6 +385,7 @@ async function callTool(name, args = {}, req) {
       lead_product: "arn",
       cash_product: "pcc-pro",
       lead_order: ["arn", "cuni"],
+      arn: "https://spl-arn.fly.dev/",
       studio: "https://spl-cuni-studio.fly.dev/",
       psi: SITE + "/persist",
       rider: "https://agentrider.fly.dev/",

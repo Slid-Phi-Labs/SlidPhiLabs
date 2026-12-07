@@ -1,0 +1,24 @@
+{
+  "id": "awlpay-landing-e7256a18",
+  "cycle": "cycle-20261207T011150Z",
+  "product": "awlpay",
+  "artifact": "landing",
+  "score": 0.6,
+  "price": "Free 0.5%/payment \u00b7 Pro $39/mo \u00b7 L33t $799/mo",
+  "checkout": "https://www.slidphilabs.com/awlpay",
+  "channels": [
+    "x",
+    "lab-blog"
+  ],
+  "claims": [
+    "awlpay_free_0_5pct",
+    "awlpay_pro_39"
+  ],
+  "gaps": [
+    "volume_proof"
+  ],
+  "status": "queued",
+  "flags": [],
+  "draft": "drafts/awlpay-landing-e7256a18.md",
+  "next_owner": "Approve then hand to AdSwarm publish, or edit and re-cycle."
+}

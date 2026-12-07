@@ -29,6 +29,7 @@ Prices below match https://www.slidphilabs.com/pricing.json as of 2026-12-02. If
 | **PSI** | Governed memory and token measurement powered by PERsiST. | Meter $79/seat/mo · $790/seat/yr · Org $199/mo · Embed $990/product/yr |
 | **Agent Rider** | A signed name for any agent, so you know which agent acted. Anyone can check it on the public keys. | Solo $12/mo · Team $49/mo · Fleet $199/mo |
 | **Warrant** | Writes down what an agent may do (hosts, actions, spend cap), then files the receipt. Also an ArN in-OS engine. | $8/mo add-on to Rider Solo ($80/yr) · included in Team and Fleet |
+| **AgentHQ** | Claim → pay → activate for agent seats on the lab site. | $29.99 activate path (see /hq) |
 | **Chamber** | A two-key lock for JSON. One key alone opens nothing. You keep the sealed file. | $20/mo · $200/yr · opening a sealed file is free |
 | **Lab Pass** | Chamber, Rider Solo, a PSI Meter seat, and the Warrant add-on, all for a year. Compression is not included. | $899/yr (parts sum $1,190) |
 | **PCC** | Hosted lossless compression. Send a file, get a smaller one back, restore every byte. | First 1 GB free once per address, then $0.25/GB · Pro $25/mo (100 GB, then $0.20/GB) |
@@ -63,3 +64,12 @@ Agents buy machine-to-machine with x402 (USDC on Solana or Base): `POST /api/x40
 ## License
 
 Site and clients: see LICENSE. pulsar is GPLv3. CuNi is AGPL-3.0-or-later or Commercial. The hosted encoder stays here.
+
+## Time to first success (≤15 min)
+
+1. Open the product directory / surface for **slid-phi**.
+2. Follow Install (or use the already-wired test command in the manifest).
+3. Run the default test or Usage example — expect a clear pass or an honest toolchain block (no fake green).
+
+Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+

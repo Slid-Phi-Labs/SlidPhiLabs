@@ -1,6 +1,7 @@
-# Lab status — 2026-11-05
+# Lab status — 2026-12-01
 
 Canonical public sentence lives in README.md. If a page disagrees, the page is wrong.
+Price book SoT: `docs/site/pricing.json` (raised 2026-11-30). Lab betterment ×10: `docs/lab-ledger/BETTERMENT-LAB-10.md`.
 
 ## Surfaces
 
@@ -8,11 +9,13 @@ Canonical public sentence lives in README.md. If a page disagrees, the page is w
 |------|-------|-------|
 | Brand domain | www.slidphilabs.com | Served from Fly app `slidphilabs`. Custom domain. |
 | Fly host | slidphilabs.fly.dev | Live prod for site |
+| Lead product | PSI / PERsiST | Meter $79/$790 · Org $199 · Embed $990 — see `/persist` |
 | Rider | agentrider.fly.dev | Live. Fly-only — `agentrider.vercel.app` is 402-dead |
 | CuNi Studio | spl-cuni-studio.fly.dev | Live |
 | Combined GC measurements | github.com/ceedot-rock/combined-gc-view | Public |
 | Combined GC engine | github.com/ceedot-rock/combined-gc | Private |
 | Storefront | slidphi-storefront | Measurements + pay |
+| Inbox | corey@slidphilabs.com | Google Workspace only (ImprovMX MX deleted 2026-12-01) |
 
 **Vercel:** account/projects 402-locked. Treat all `*.vercel.app` lab hosts as dead. Do not send traffic there. Prefer Fly secrets / private GH Actions for secrets — never public git or chat.
 
@@ -30,13 +33,15 @@ Private session dumps created 2026-08-29. **Not products.** Archive them in GitH
 1. Create GitHub org `slid-phi-labs` and pin Combined GC view, this site repo, Agent-Rider, Chamber.
 2. Archive every `host-*` dump.
 3. Tag combined-gc-view `v1.19.2` in the GitHub UI if API tag is missing.
+4. Deploy Fly after local sell-path greps are clean (see BETTERMENT-LAB-10).
+5. Stripe Price objects for raised PSI / Lab Pass if checkout still falls back.
 
-## Kickoff face kit (2026-09-11)
+## Kickoff face kit (updated 2026-12-01)
 
-- **Customer face:** PCC (hosted lossless compression). Chrome / compress / products lead with PCC.
+- **Customer face:** **PSI** (memory/meter) first, then Rider, then compression Door 1 (PCC) as tooling.
 - **Guts:** LBR1 / `lb aware` strong path behind `/api/compress` (unchanged bake-off preference).
 - **AWARE:** legacy alias / seat synonym only — not the main name.
 - **Crowns:** unchanged. Do not invent crowns. Do not sell Gale. Quiet doors 8/9 stay deep shelf.
-- **Silesia:** PCC board **51,498,645** (12/12) stays; honesty vs xz unchanged.
+- **Silesia:** PCC board **51,498,645** (12/12) stays; honesty vs xz unchanged. Total claim withdrawn pending re-proof.
 - Ship: merge/deploy https://github.com/ceedot-rock/SlidPhiLabs/pull/12 ; refresh `docs/site/bin/lb` from ceedot-rock/lbr1 if peels need seating.
 

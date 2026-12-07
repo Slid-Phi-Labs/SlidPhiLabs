@@ -12,8 +12,10 @@ Rule from TARGETS.md stands: one-pager only to people who asked or Corey names. 
 
 ## Company (lawyer to confirm)
 
-- Slid Phi Labs Inc (Inc confirmed 2026-11-16; old LLC references are stale).
-- State of incorporation: ___ / EIN: ___ / Board consent authorizing SAFEs: ___.
+- Slid Phi Labs, Inc. (Delaware C-corp; file **10826980**; formed ~2 Nov 2026; old LLC references are stale).
+- State of incorporation: **Delaware**.
+- EIN: **on file with company** (issued; do not paste digits into this repo / git). Counsel confirms on the signed packet.
+- Board consent authorizing SAFEs: ___ (still open — counsel).
 
 ## Round
 
@@ -28,7 +30,7 @@ Rule from TARGETS.md stands: one-pager only to people who asked or Corey names. 
 
 ## Lawyer checklist (theirs, not mine)
 
-1. Confirm entity, state, EIN, good standing, cap table, board consent.
+1. Confirm entity, state, good standing, cap table, board consent. EIN is on file with the company (counsel verifies; digits stay out of git).
 2. Exemption + filings (commonly Reg D 506(b), Form D, state blue-sky) and accredited-investor handling.
 3. Countersign flow: e-sign, company countersign, wire instructions, receipts filed.
 4. MFN monitoring: every later SAFE with better terms triggers upgrades — company must track and notify.

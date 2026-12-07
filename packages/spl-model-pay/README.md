@@ -30,3 +30,12 @@ spl-model-quote --model frontier --input 1000000 --cached 950000 --output 8000
 - Rounding is always down. Tests prove margin ≤ 0.19 on all models/shapes.
 - Seed rates are placeholders with effective dates — replace with contracted
   numbers or publish the remote card; never hand-edit a quote.
+
+## Time to first success (≤15 min)
+
+1. Open the product directory / surface for **spl-model-pay**.
+2. Follow Install (or use the already-wired test command in the manifest).
+3. Run the default test or Usage example — expect a clear pass or an honest toolchain block (no fake green).
+
+Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+

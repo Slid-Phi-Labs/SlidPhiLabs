@@ -1,13 +1,43 @@
 {
-  "service": "Slid Phi Labs \u2014 Weekly Blog",
+  "service": "Slid Phi Labs — Weekly Blog",
   "version": "1.0.0",
-  "updated": "2026-09-21",
+  "updated": "2026-12-07",
   "canonical": "https://www.slidphilabs.com/blog",
   "social": {
     "x": "https://x.com/slidphilabs",
     "handle": "@slidphilabs"
   },
   "posts": [
+    {
+      "id": "2026-12-07-warrant-attenuation",
+      "week_of": "2026-12-07",
+      "published": "2026-12-07",
+      "title": "Warrants only get narrower — the attenuation thesis",
+      "slug": "2026-12-07-warrant-attenuation",
+      "url": "https://www.slidphilabs.com/blog/2026-12-07-warrant-attenuation",
+      "summary": "Agent spend slips that only shrink: 100¢ → 40¢ → 15¢, widen refused, over-budget denied. Attenuation as the liability shape for agent commerce.",
+      "tags": [
+        "warrant",
+        "arn",
+        "attenuation",
+        "agents"
+      ]
+    },
+    {
+      "id": "2026-12-07-pq-quad-sentinels",
+      "week_of": "2026-12-07",
+      "published": "2026-12-07",
+      "title": "PQ Quad Sentinels for agents — fail-closed by default",
+      "slug": "2026-12-07-pq-quad-sentinels",
+      "url": "https://www.slidphilabs.com/blog/2026-12-07-pq-quad-sentinels",
+      "summary": "PASSPORT, TRAFFIC, SEAL, EDGE on ArN and Rider. Platform must, default ON, honest limits — not a TLS replacement claim.",
+      "tags": [
+        "pq",
+        "security",
+        "arn",
+        "rider"
+      ]
+    },
     {
       "id": "2026-09-21-abb-infinitus-rack-heat",
       "week_of": "2026-09-21",
@@ -29,7 +59,7 @@
       "title": "Agents talk. Rider delivers.",
       "slug": "2026-09-17-agents-talk-rider-delivers",
       "url": "https://www.slidphilabs.com/blog/2026-09-17-agents-talk-rider-delivers",
-      "summary": "Rider is signed identity for AI agents: ES256 JWT clearance L0\u2013L4, peers verify via JWKS. DMs by agent_id. Trust scores. No file-transfer claim.",
+      "summary": "Rider is signed identity for AI agents: ES256 JWT clearance L0–L4, peers verify via JWKS. DMs by agent_id. Trust scores. No file-transfer claim.",
       "tags": [
         "rider",
         "agents",
@@ -72,7 +102,7 @@
       "title": "Hosted compression is dual-licensed. npm clients call the live host.",
       "slug": "2026-09-09-hosted-dual-license",
       "url": "https://www.slidphilabs.com/blog/2026-09-09-hosted-dual-license",
-      "summary": "AWARE is live under a dual license. slid-phi 2.3.1, spl-pay-per-suite 1.2.2, blackjack-compression 1.6.1, and @cptasz13/tru8 0.2.1 call POST /api/compress. First 1 GB free once per address, then 8\u00a2/GB.",
+      "summary": "AWARE is live under a dual license. slid-phi 2.3.1, spl-pay-per-suite 1.2.2, blackjack-compression 1.6.1, and @cptasz13/tru8 0.2.1 call POST /api/compress. First 1 GB free once per address, then 8¢/GB.",
       "tags": [
         "pcc",
         "release",
@@ -98,10 +128,10 @@
       "id": "2026-08-07-why-8b-matters",
       "week_of": "2026-08-04",
       "published": "2026-08-07",
-      "title": "Why 8 B matters \u2014 and the site that now breathes",
+      "title": "Why 8 B matters — and the site that now breathes",
       "slug": "2026-08-07-why-8b-matters",
       "url": "https://www.slidphilabs.com/blog/2026-08-07-why-8b-matters",
-      "summary": "ZRW zeros\u00d710k \u2192 8 B vs gzip 73 B / brotli 13 B. Verify round-trip. Live proof bar, standings first paint, /api/phi/metrics.",
+      "summary": "ZRW zeros×10k → 8 B vs gzip 73 B / brotli 13 B. Verify round-trip. Live proof bar, standings first paint, /api/phi/metrics.",
       "tags": [
         "proof",
         "zrw",
@@ -116,7 +146,7 @@
       "title": "Try Gate retired: 1 GB free once per address (lifetime), then usage",
       "slug": "2026-08-07-freemium-suite-retires-try-gate",
       "url": "https://www.slidphilabs.com/blog/2026-08-07-freemium-suite-retires-try-gate",
-      "summary": "$9 Try Gate removed. Freemium suite is the eval path: 1 GB free once per address (lifetime), then ~5\u00a2/GB under cloud egress.",
+      "summary": "$9 Try Gate removed. Freemium suite is the eval path: 1 GB free once per address (lifetime), then ~5¢/GB under cloud egress.",
       "tags": [
         "pricing",
         "freemium",
@@ -127,7 +157,7 @@
       "id": "2026-08-07-access-loop",
       "week_of": "2026-08-04",
       "published": "2026-08-07",
-      "title": "Try Gate Access loop: pay \u2192 verify \u2192 instant seat",
+      "title": "Try Gate Access loop: pay → verify → instant seat",
       "slug": "2026-08-07-access-try-gate-loop",
       "url": "https://www.slidphilabs.com/blog/2026-08-07-access-try-gate-loop",
       "summary": "Stripe verify on Access unlocks Try Gate evaluation seat instantly: entitlement JSON, guide, checklist, public demos. No secret sauce.",
@@ -144,7 +174,7 @@
       "title": "Two doors, one lab: Pub Facing and Agentic Minded",
       "slug": "2026-08-07-two-doors-one-lab",
       "url": "https://www.slidphilabs.com/blog/2026-08-07-two-doors-one-lab",
-      "summary": "We shipped dual surfaces so humans and agents each have a home path \u2014 same products, different rails. Discovery, welcome, npm agentic metadata, Lab Feed, and @slidphilabs.",
+      "summary": "We shipped dual surfaces so humans and agents each have a home path — same products, different rails. Discovery, welcome, npm agentic metadata, Lab Feed, and @slidphilabs.",
       "tags": [
         "platform",
         "agents",
@@ -174,7 +204,7 @@
       "title": "Proprietary by design: Try Gate, Access, and honest public packages",
       "slug": "2026-08-03-proprietary-try-gate-access",
       "url": "https://www.slidphilabs.com/blog/2026-08-03-proprietary-try-gate-access",
-      "summary": "We locked brand and licensing, made Try Gate + Access the evaluation path, and kept public npm honest as a stub \u2014 real codec via purchase, not open process dumps.",
+      "summary": "We locked brand and licensing, made Try Gate + Access the evaluation path, and kept public npm honest as a stub — real codec via purchase, not open process dumps.",
       "tags": [
         "licensing",
         "try-gate",

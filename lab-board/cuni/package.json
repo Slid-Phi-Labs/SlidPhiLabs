@@ -1,1 +1,14 @@
-{"description": "CuNi silent-error rules on money, time, and crypto amounts.", "name": "@slidphi/cuni-silent-rules", "private": true, "type": "module", "scripts": {"test": "node --test silent-rules.test.mjs"}}
+{
+  "name": "@slidphi/cuni-silent-rules",
+  "version": "0.1.0",
+  "description": "CuNi silent-error rules on money, time, and crypto amounts.",
+  "private": true,
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "scripts": {
+    "test": "node --test silent-rules.test.mjs"
+  }
+}

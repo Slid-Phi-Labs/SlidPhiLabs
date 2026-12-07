@@ -47,6 +47,22 @@
       "destination": "/press.html"
     },
     {
+      "source": "/press-kit",
+      "destination": "/press-kit/index.html"
+    },
+    {
+      "source": "/press-kit/",
+      "destination": "/press-kit/index.html"
+    },
+    {
+      "source": "/pilots",
+      "destination": "/pilots.html"
+    },
+    {
+      "source": "/pilots/",
+      "destination": "/pilots.html"
+    },
+    {
       "source": "/pulsar",
       "destination": "/pulsar.html"
     },

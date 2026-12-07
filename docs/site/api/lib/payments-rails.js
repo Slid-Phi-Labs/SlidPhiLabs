@@ -179,7 +179,24 @@ export const PRODUCT_CATALOG = {
     list: true,
     blurb: "PSI Embed $990/product/year: use, modify, and deploy psi in one closed product for one year. Written grant, human-fulfilled. No redistribution of psi source.",
   },
-  "psi-meter-year": {
+  
+  "persist-session": {
+    name: "PERsiST session",
+    amount_cents: 25,
+    stripe: "https://www.slidphilabs.com/pay?sku=persist-session",
+    kind: "psi",
+    list: true,
+    blurb: "PERsiST $0.25 per session (naive→slice path). Free daily fold path exempt.",
+  },
+  "persist-saved-1m": {
+    name: "PERsiST tokens saved (1M)",
+    amount_cents: 100,
+    stripe: "https://www.slidphilabs.com/pay?sku=persist-saved-1m",
+    kind: "psi",
+    list: true,
+    blurb: "PERsiST $1.00 per 1,000,000 tokens saved (naive load minus loaded slice).",
+  },
+"psi-meter-year": {
     recurring: "year",
     lookup_key: "spl_psi_meter_year",
     name: "PSI Meter · annual, per seat",
@@ -716,6 +733,12 @@ export const SKU_ALIASES = {
   "pcc-meter": "suite",
   "psi-commercial": "psi-grant",
   "psi-seat": "psi-grant",
+  arn: "arn-team",
+  "arn-month": "arn-team",
+  "arn-year": "arn-team-year",
+  "agent-rider-network": "arn-team",
+  "agent-rider-network-team": "arn-team",
+  "arn-hq": "arn-team",
   residual: "consulting",
   "residual-governance": "consulting",
   twin: "consulting",
@@ -875,7 +898,7 @@ export function stripePriceBook() {
 
 export function subscriptionPriceId(sku, mode = stripeKeyMode()) {
   const p = PRODUCT_CATALOG[sku];
-  if (!p || !p.recurring) return null;
+  if (!p || !p.recurring || p.sell === false || (p.amount_cents || 0) < 50) return null;
   const envKey = "STRIPE_PRICE_" + String(sku).toUpperCase().replace(/[^A-Z0-9]/g, "_");
   const fromEnv = (process.env[envKey] || "").trim();
   if (/^price_[A-Za-z0-9]+$/.test(fromEnv)) return fromEnv;
@@ -888,7 +911,9 @@ export function subscriptionInterval(sku) {
 }
 
 export const SUBSCRIPTION_SKUS = () =>
-  Object.keys(PRODUCT_CATALOG).filter((k) => PRODUCT_CATALOG[k].recurring);
+  Object.keys(PRODUCT_CATALOG).filter(
+    (k) => PRODUCT_CATALOG[k].recurring && PRODUCT_CATALOG[k].sell !== false && (PRODUCT_CATALOG[k].amount_cents || 0) >= 50,
+  );
 
 export function contactEmail() {
   return process.env.PAYMENTS_CONTACT || "corey@slidphilabs.com";

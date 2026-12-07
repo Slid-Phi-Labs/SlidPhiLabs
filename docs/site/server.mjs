@@ -84,6 +84,8 @@ const REWRITES = {
   "/demos/": "/demos.html",
   "/license": "/license.html",
   "/license/": "/license.html",
+  "/licensing": "/licensing.html",
+  "/licensing/": "/licensing.html",
   "/specialist": "/specialist.html",
   "/specialist/": "/specialist.html",
   "/specialists": "/specialist.html",
