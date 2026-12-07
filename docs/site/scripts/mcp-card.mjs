@@ -33,13 +33,15 @@ const countsLine =
   `<strong>0 steps to start</strong></p>`;
 const page = join(site, "mcp-service.html");
 const html = readFileSync(page, "utf8");
-const next = html.replace(
-  /\s*<p><strong>\d+ tools<\/strong> · <strong>\d+ catalogs<\/strong> · <strong>\d+ commerce tools<\/strong> · <strong>0 steps to start<\/strong><\/p>/,
-  "\n    " + countsLine);
-if (next === html) {
+const countsRe =
+  /\s*<p><strong>\d+ tools<\/strong> · <strong>\d+ catalogs<\/strong> · <strong>\d+ commerce tools<\/strong> · <strong>0 steps to start<\/strong><\/p>/;
+if (!countsRe.test(html)) {
   console.error("counts line not found in mcp-service.html");
   process.exit(1);
 }
+// Already-current counts are success, not "not found": the replace below
+// is a no-op in that case.
+const next = html.replace(countsRe, "\n    " + countsLine);
 const withLede = next.replace(
   /<p class="lede">\d+ tools\./,
   `<p class="lede">${TOOLS.length} tools.`);
