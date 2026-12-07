@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.3 — 2026-12-07
+
+- **Betterment ×34:** ArN pack prices (1k/10k/100k), Rider Solo/Team/Fleet, Warrant add-on,
+  CuNi co-lead, `/claim` pilot funnel, Lab Pass parts composition, TeachAid suspended,
+  AgentHQ honesty in SYSTEM / Modelfile / corpus.
+- Host refuses invent Rider JWT / invent Warrant receipt; `--health` probes once;
+  `--temperature` / `--timeout` CLI flags; `chat(..., timeout=)`.
+- Broader stale-discovery filter (Org $79, Embed $490, Lab Pass $495).
+- Tests + smoke pin pack/Rider/Warrant/claim/CuNi needles. Encoding cleanup on docs.
+
 ## 0.2.2 — 2026-12-03
 
 - **Tokens first:** SYSTEM / Modelfile / corpus quote `N tokens ($X)` with peg
@@ -8,7 +18,7 @@
 
 ## 0.2.1 — 2026-12-03
 
-- Price honesty ×37 betterment: corpus Q&A locked to Meter **$79/$790**, Org **$199**,
+- Price honesty A-37 betterment: corpus Q&A locked to Meter **$79/$790**, Org **$199**,
   Embed **$990**, Lab Pass **$899**, PERsiST **on sale** ($0.25 / $1/1M); strip stale
   discovery chunks (`not on sale`, Meter `$25`).
 - ArN OS framing in SYSTEM_PROMPT / Modelfile (PSI engine under ArN; pilot promo;

@@ -22,10 +22,20 @@ NEEDLES = (
     "89,900 tokens",
     "25 tokens",
     "2,000 tokens",
+    "1,000 tokens ($10)",
+    "69,000 tokens ($690)",
+    "1,200 tokens ($12)",
+    "4,900 tokens ($49)",
+    "800 tokens ($8)",
     "($79)",
     "on sale",
     "ArN",
+    "CuNi",
+    "Rider",
+    "Warrant",
     "SPL-ArN-pilot2026",
+    "slidphilabs.com/claim",
+    "TEACHAiD is suspended",
 )
 
 
@@ -47,6 +57,9 @@ def main() -> int:
         stale.append("dollar-only Meter")
     if stale:
         print("FAIL stale:", ", ".join(stale))
+        return 1
+    if __version__ != "0.2.3":
+        print(f"FAIL version {__version__} != 0.2.3")
         return 1
     print(f"ok slid-llm {__version__} tokens-first smoke")
     return 0
