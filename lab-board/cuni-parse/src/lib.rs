@@ -10,21 +10,27 @@ pub struct Decl {
 }
 
 pub fn parse_decl(language: &str, source: &str) -> Option<Decl> {
-    let (kind, name) = match language {
-        "python" => after_keyword(source, "def ", "function")?,
-        "typescript" => after_keyword(source, "function ", "function")?,
-        "solidity" => after_keyword(source, "contract ", "contract")?,
-        "go" => after_keyword(source, "func ", "function")?,
+    let (lang, kind, name) = match language {
+        "python" => {
+            let (kind, name) = after_keyword(source, "def ", "function")?;
+            ("python", kind, name)
+        }
+        "typescript" => {
+            let (kind, name) = after_keyword(source, "function ", "function")?;
+            ("typescript", kind, name)
+        }
+        "solidity" => {
+            let (kind, name) = after_keyword(source, "contract ", "contract")?;
+            ("solidity", kind, name)
+        }
+        "go" => {
+            let (kind, name) = after_keyword(source, "func ", "function")?;
+            ("go", kind, name)
+        }
         _ => return None,
     };
     Some(Decl {
-        language: match language {
-            "python" => "python",
-            "typescript" => "typescript",
-            "solidity" => "solidity",
-            "go" => "go",
-            _ => "unknown",
-        },
+        language: lang,
         kind,
         name,
     })
