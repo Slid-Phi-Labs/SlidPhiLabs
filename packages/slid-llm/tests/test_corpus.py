@@ -52,6 +52,16 @@ class CorpusTests(unittest.TestCase):
         self.assertNotIn("not on sale", blob.lower())
         self.assertIn("spl-arn.fly.dev", blob)
         self.assertIn("SPL-ArN-pilot2026", blob)
+        # ×34 surface: packs, Rider, Warrant, claim, CuNi
+        self.assertIn("1,000 tokens ($10)", blob)
+        self.assertIn("69,000 tokens ($690)", blob)
+        self.assertIn("1,200 tokens ($12)", blob)
+        self.assertIn("4,900 tokens ($49)", blob)
+        self.assertIn("800 tokens ($8)", blob)
+        self.assertIn("slidphilabs.com/claim", blob)
+        self.assertIn("CuNi", blob)
+        self.assertIn("Warrant", blob)
+        self.assertIn("TEACHAiD is suspended", blob)
 
     def test_built_corpus_rejects_stale_meter_and_persist(self):
         root = find_repo_root(Path(__file__))
@@ -61,12 +71,18 @@ class CorpusTests(unittest.TestCase):
         self.assertIn("7,900 tokens", json.dumps(build_records(root)))
 
     def test_system_prompt_tokens_first(self):
-        self.assertEqual(__version__, "0.2.2")
+        self.assertEqual(__version__, "0.2.3")
         self.assertIn("1 token = $0.01", SYSTEM_PROMPT)
         self.assertIn("7,900 tokens ($79)", SYSTEM_PROMPT)
         self.assertIn("ArN", SYSTEM_PROMPT)
+        self.assertIn("CuNi", SYSTEM_PROMPT)
+        self.assertIn("Rider", SYSTEM_PROMPT)
+        self.assertIn("Warrant", SYSTEM_PROMPT)
+        self.assertIn("slidphilabs.com/claim", SYSTEM_PROMPT)
         self.assertIn("never invent provider cache", SYSTEM_PROMPT.lower())
         self.assertIn("never dollars alone", SYSTEM_PROMPT.lower())
+        self.assertIn("1,000 tokens ($10)", SYSTEM_PROMPT)
+        self.assertIn("1,200 tokens ($12)", SYSTEM_PROMPT)
 
 
 if __name__ == "__main__":

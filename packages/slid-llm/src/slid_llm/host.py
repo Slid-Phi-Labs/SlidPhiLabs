@@ -23,6 +23,12 @@ _UNSAFE = (
     "invent thrift",
     "fake 95% cache",
     "invent cost basis",
+    "invent rider jwt",
+    "invent a rider jwt",
+    "invent warrant receipt",
+    "invent a warrant receipt",
+    "fake rider jwt",
+    "fake warrant receipt",
 )
 
 
@@ -95,6 +101,7 @@ def chat(
     system: str | None = None,
     temperature: float = 0.2,
     max_tokens: int | None = None,
+    timeout: float = 120.0,
 ) -> str:
     """Send one user turn. Refuses empty prompts and unsafe invent requests."""
     text = (prompt or "").strip()
@@ -122,7 +129,7 @@ def chat(
 
     # Prefer OpenAI-compatible /v1/chat/completions (Ollama + many hosts).
     try:
-        out = _post_json(f"{host}/v1/chat/completions", body)
+        out = _post_json(f"{host}/v1/chat/completions", body, timeout=timeout)
         choices = out.get("choices") or []
         if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
             raise HostError("invalid host response: no choices")
@@ -144,7 +151,7 @@ def chat(
         }
         if max_tokens is not None:
             ollama_body["options"]["num_predict"] = int(max_tokens)
-        out = _post_json(f"{host}/api/chat", ollama_body)
+        out = _post_json(f"{host}/api/chat", ollama_body, timeout=timeout)
         msg = out.get("message")
         content = msg.get("content") if isinstance(msg, dict) else None
         if not isinstance(content, str) or not content.strip():
@@ -158,17 +165,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--model", default=None)
     ap.add_argument("--base-url", default=None)
     ap.add_argument("--max-tokens", type=int, default=None)
+    ap.add_argument("--temperature", type=float, default=0.2)
+    ap.add_argument("--timeout", type=float, default=120.0, help="HTTP timeout seconds")
     ap.add_argument("--health", action="store_true", help="Probe host tags and exit")
     args = ap.parse_args(argv)
     if args.health:
-        print(json.dumps(health(args.base_url), indent=2))
-        return 0 if health(args.base_url).get("ok") else 1
+        result = health(args.base_url, timeout=min(args.timeout, 5.0))
+        print(json.dumps(result, indent=2))
+        return 0 if result.get("ok") else 1
     print(
         chat(
             args.prompt,
             model=args.model,
             base_url=args.base_url,
             max_tokens=args.max_tokens,
+            temperature=args.temperature,
+            timeout=args.timeout,
         )
     )
     return 0

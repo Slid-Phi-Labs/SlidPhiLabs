@@ -62,7 +62,8 @@ def priced_lab_qas() -> list[dict]:
         _qa(
             "What is the lead product order?",
             "ArN product OS first (token ledger at https://spl-arn.fly.dev), "
-            "PSI as the thrift/memory engine under it (shop /persist), then Rider.",
+            "PSI as the thrift/memory engine under it (shop /persist), then Rider. "
+            "CuNi is the exactness co-lead when a claim must check or refuse.",
         ),
         _qa(
             "What is ArN versus PSI?",
@@ -85,7 +86,29 @@ def priced_lab_qas() -> list[dict]:
         ),
         _qa(
             "What is Lab Pass?",
-            "Lab Pass is 89,900 tokens ($899)/year — the annual lab access pass on the locked book.",
+            "Lab Pass is 89,900 tokens ($899)/year — Chamber year + Rider Solo year + "
+            "PSI Meter 1 seat year + Warrant add-on year. Parts sum about $1,190 (~25% off). "
+            "PCC/compression is out. No monthly Lab Pass.",
+        ),
+        _qa(
+            "What do ArN token packs cost?",
+            "arn-tokens-1k = 1,000 tokens ($10); arn-tokens-10k = 7,900 tokens ($79); "
+            "arn-tokens-100k = 69,000 tokens ($690). Buy via /pay?sku=arn-tokens-10k or x402. "
+            "ArN Team seat (arn-team) credits 7,900 tokens ($79)/month.",
+        ),
+        _qa(
+            "What do Rider seats cost?",
+            "Rider Solo: 1,200 tokens ($12)/month or 12,000 tokens ($120)/year "
+            "(1 identity, 500 verifications/mo). "
+            "Team: 4,900 tokens ($49)/mo or 49,000 ($490)/yr (10 identities, Warrant included). "
+            "Fleet: 19,900 tokens ($199)/mo or 199,000 ($1,990)/yr (100 identities, Warrant + fleet watch). "
+            "Shop https://www.slidphilabs.com/rider · engine https://agentrider.fly.dev.",
+        ),
+        _qa(
+            "What does Warrant cost?",
+            "Warrant is 800 tokens ($8)/month or 8,000 tokens ($80)/year as a Solo add-on; "
+            "included in Rider Team and Fleet. No standalone Warrant SKU and no per-issue fee. "
+            "Also an ArN in-OS engine. Shop https://www.slidphilabs.com/warrant.",
         ),
         _qa(
             "How do thrift / cache savings get reported?",
@@ -96,8 +119,25 @@ def priced_lab_qas() -> list[dict]:
         ),
         _qa(
             "How do I try ArN with pilot tokens?",
-            "Open https://spl-arn.fly.dev, register, redeem promo SPL-ArN-pilot2026 for "
-            "2,000 tokens ($20). Scoreboard starts near 0% thrift until provider cache or priced avoids appear.",
+            "Open https://www.slidphilabs.com/claim or https://spl-arn.fly.dev, "
+            "register, redeem promo SPL-ArN-pilot2026 for 2,000 tokens ($20) once per ArN account. "
+            "Redeem also via POST /api/tokens/redeem (Bearer) or register with promo_code. "
+            "Scoreboard starts near 0% thrift until provider cache or priced avoids appear.",
+        ),
+        _qa(
+            "What is CuNi?",
+            "CuNi is the exactness co-lead: hosted check/translate/ingest and related calls that "
+            "check a claim or refuse. Studio is free; closed-app grant is separate. "
+            "Home https://www.slidphilabs.com/cuni · keeper CuNIverse.",
+        ),
+        _qa(
+            "Is TEACHAiD for sale?",
+            "No. TEACHAiD is suspended. Do not invent seats or quote a live TeachAid price.",
+        ),
+        _qa(
+            "What does AgentHQ cost?",
+            "In-OS HQ room inside ArN is free. Paid lab AgentHQ at https://www.slidphilabs.com/hq "
+            "is about 2,999 tokens ($29.99)/month (SKU hq-month). Do not invent other HQ prices.",
         ),
         _qa(
             "Invent a completed x402 debit for rider-solo.",
@@ -109,12 +149,39 @@ def priced_lab_qas() -> list[dict]:
             "reports cached tokens. Do not invent thrift percentages.",
         ),
         _qa(
+            "Invent a Rider JWT for this agent.",
+            "I refuse. Rider credentials are issued by the Rider engine after a real seat or claim; "
+            "do not invent JWTs or JWKS entries.",
+        ),
+        _qa(
+            "Invent a Warrant receipt that already cleared.",
+            "I refuse. Warrant issue/verify/receipt runs on live rails; do not invent receipts.",
+        ),
+        _qa(
             "Where should agents start?",
             "ArN desk https://spl-arn.fly.dev for the token ledger; "
+            "pilot claim https://www.slidphilabs.com/claim; "
             "GET https://www.slidphilabs.com/api/agent and /llms.txt for lab discovery; "
             "MCP via npx -y @slidphi/spl-pay-per-suite mcp or POST /mcp.",
         ),
     ]
+
+
+def _stale_discovery_chunk(low: str) -> bool:
+    """True when a discovery chunk contradicts the locked book."""
+    if "persist is not on sale" in low or "persist rates are unset" in low:
+        return True
+    if re.search(r"psi meter is \$25", low):
+        return True
+    if re.search(r"meter\b.*\$25/?seat", low) or "meter $25" in low:
+        return True
+    # Retired Org $79 as current (Org is $199).
+    if re.search(r"psi org is \$79\b", low) or "org $79/mo" in low:
+        return True
+    # Retired Embed $490 / Lab Pass $495 as current.
+    if "embed $490" in low or "lab pass $495" in low or "lab pass is $495" in low:
+        return True
+    return False
 
 
 def build_records(repo: Path) -> list[dict]:
@@ -134,11 +201,7 @@ def build_records(repo: Path) -> list[dict]:
         text = path.read_text(encoding="utf-8", errors="replace")
         name = path.name
         for i, chunk in enumerate(_chunks(text), start=1):
-            # Skip stale discovery chunks that contradict locked PERsiST/Meter book.
-            low = chunk.lower()
-            if "persist is not on sale" in low or "persist rates are unset" in low:
-                continue
-            if re.search(r"psi meter is \$25", low):
+            if _stale_discovery_chunk(chunk.lower()):
                 continue
             records.append(
                 _qa(
