@@ -19,27 +19,32 @@ Segments: 12 inference at big players · 10 independent AI developers ·
 
 ## Pitch — state of truth (do not improvise past this)
 
-Canonical source: `docs/site/pricing.json` (`psi_spend`, rates raised
-2026-11-30). The 2026-11-26 glossary
+**Historical note:** messages already sent used the SoT of that day. For any
+**new** LinkedIn copy, use this block (tokens first; ArN desk framing).
+
+Canonical source: `docs/site/pricing.json` + `llms.txt`. The 2026-11-26 glossary
 (`docs/lab-ledger/development/psi-persist-glossary.md`) still quotes the
 old $25/$79/$490 prices — **stale, do not quote it.**
 
+- Lead desk: **ArN** (product OS + meter tokens). **PSI** is the thrift/memory
+  engine under ArN (shop `/persist`). Do not pitch Rider-only as the day desk.
 - **PSI Meter** is a per-model-call **spend log for agents** (usage-line
   meter + token-economy rules + quarterly audits). It is not PERsiST
   (the memory product); do not conflate them.
 - Free tier: 1 seat · 10,000 calls/month · 7-day retention.
   **First audit free.**
-- Paid (pricing.json, 2026-11-30): PSI Meter $79/seat/mo ($790/yr,
-  250k calls/mo, then $2/100k) · PSI Org $199/mo · PSI Embed
-  $990/product/yr.
-- **No savings-% claims in copy.** The "-83%" figure is prompt-cache
-  savings on marathon sessions under stated price assumptions, one
-  model family, estimates — not provider-counted PSI savings. "Better
-  output" is unmeasured. Pitch visibility (what each call/agent/customer
+- Paid (tokens first, peg 1 = $0.01): PSI Meter **7,900 tokens ($79)/seat/mo**
+  or **79,000 ($790)/yr** · PSI Org **19,900 ($199)/mo** · PSI Embed
+  **99,000 ($990)/product/yr**.
+- **No savings-% claims in copy** unless cite-only with basis. The "-83%" /
+  thrift-peak figures are measured pins under stated assumptions — not
+  every empty workspace. Pitch visibility (what each call/agent/customer
   cost), not promised savings.
 - Proof point that is on file: measured basis in pricing.json — 5
   sessions, 787.7M in / 6.35M out, Oct 2026, ~94% cached share. Use
   only if asked, with that basis attached.
+- Pilot soft CTA when useful: slidphilabs.com/claim · `SPL-ArN-pilot2026`
+  · 2,000 tokens ($20).
 
 ## Segment A — inference at big players (12)
 

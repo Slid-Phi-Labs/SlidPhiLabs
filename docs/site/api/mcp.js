@@ -26,7 +26,7 @@ import {
 import { PRODUCT_TOOLS, isProductTool, dispatchProductTool } from "./lib/product-mcp.mjs";
 
 const SITE = "https://www.slidphilabs.com";
-const MCP_VERSION = "1.23.0";
+const MCP_VERSION = "1.24.0";
 
 export const COMMERCE = [
   {

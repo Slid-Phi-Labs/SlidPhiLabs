@@ -35,4 +35,4 @@ Send `ONE_PAGER.md` only to people who asked or who Corey names. No spray. No �
 
 ## Entity
 
-Slid Phi Labs Inc (Corey 2026-11-16: we are an Inc). Applications use “Slid Phi Labs” as the working name. Confirm state of incorporation + EIN with counsel before any SAFE is signed.
+Slid Phi Labs, Inc. (Delaware C-corp, file 10826980). Applications use “Slid Phi Labs” as the working name. EIN is on file (2026-12-03). Counsel still reviews good standing + board consent before any SAFE is signed; do not commit EIN digits to git.

@@ -1,7 +1,19 @@
-﻿# Go.ai — pilot / internship follow-up
+# Go.ai — pilot / internship follow-up
 
-**Status:** SENT 2026-11-30 from `corey@slidphilabs.com` (lab Google Gmail)  
-**Note:** Same PERsiST trial body also resent to `david@go.ai` and `kaitlyn.bryan@go.ai` (earlier personal-Gmail copy superseded for From).
+**Status:** Historical send record. Body below was **SENT 2026-11-30** from
+`corey@slidphilabs.com`. Do **not** resend this file as a new blast.
+
+**Thread truth (do not invent):** personal PERsiST ask already went earlier from
+personal Gmail; lab From later duplicated and then Kaitlyn-direct / apology /
+PSI numbers report paths were handled separately. See memory topic
+`slidphi-outreach.md` before any new Go.ai compose.
+
+**Product frame for any new draft:** ArN product OS → PSI thrift/memory →
+Rider. Tokens first on seats. This archived body still leads with "psi" as
+written that day — keep it for the record; rewrite before any new send.
+
+**Note (archived):** Same PERsiST trial body also resent to `david@go.ai` and
+`kaitlyn.bryan@go.ai` (earlier personal-Gmail copy superseded for From).
 
 ## Headers
 

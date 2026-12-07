@@ -1,0 +1,21 @@
+{
+  "id": "S066",
+  "at": "2026-12-07T00:42:46Z",
+  "how": "steps",
+  "runbook": {
+    "path": "docs/site/AGENTHQ-ACTIVATE.md",
+    "live": "https://www.slidphilabs.com/AGENTHQ-ACTIVATE.md",
+    "http": 200,
+    "bytes": 1233
+  },
+  "linked_from": ["docs/site/hq.html", "docs/site/api/README.md"],
+  "steps_cover": [
+    "preconditions (Fly /hq+/api/hq, Price id, Stripe secret)",
+    "claim -> cs_live Checkout -> pay -> activate -> copy token",
+    "settings + status exists/active",
+    "cancel path",
+    "fail-closed 503 no_key",
+    "cleanup (cancel sub; no token paste)"
+  ],
+  "note": "Paid charge E2E itself remains owner-manual; this item is documentation of the path."
+}

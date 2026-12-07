@@ -53,8 +53,12 @@ Subject: -83.4% cost basis — who owns model spend?
 Operator instruction 2026-12-01: lead with **-83.4% cost basis** for this
 cohort. Do not turn it into a customer savings guarantee or add PERsiST
 pricing. The broader claim/pricing guardrails in
-[PSI LinkedIn InMail campaign — 32 targets](/C:/Users/ptasz/SlidPhiLabs/docs/outreach/psi-linkedin-inmail-32.md:12)
-still control.
+`psi-linkedin-inmail-32.md` still control.
+
+**Future waves (2026-12-07):** cite thrift % only with basis; empty
+workspaces stay ~0%. Prefer ArN desk + tokens-first Meter quotes
+(`7,900 tokens ($79)`). Relative link: `psi-linkedin-inmail-32.md` (avoid
+absolute `C:\Users\…` paths in pack docs).
 
 ## Send log (2026-12-01)
 

@@ -1,7 +1,7 @@
 {
-  "description": "Re-exports the lab identity issuer and the CuNi silent-error rules.",
+  "description": "Lab identity, CuNi silent-error rules, Warrant verify client, and Streamable-HTTP MCP client.",
   "name": "@slidphi/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "main": "index.mjs",

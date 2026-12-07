@@ -8,18 +8,18 @@
     ["/agents", "Agents"],
   ];
   const MORE = [
+    ["https://spl-arn.fly.dev/", "ArN OS"],
     ["/hq", "AgentHQ"],
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
-    ["/persist", "PERsiST"],
+    ["/tollkeeper", "Tollkeeper"],
+    ["/persist", "PSI"],
     ["/chamber", "Chamber"],
     ["/cuni", "CuNi"],
     ["/pcc", "PCC"],
     ["/trustream", "TRUSTREAM"],
     ["/awlpay", "AwLPay"],
-    ["/teachaid", "TEACHAiD"],
     ["/quikgater", "Quikgater"],
-    ["/tollkeeper", "Tollkeeper"],
     ["/lab-pass", "Lab Pass"],
     ["/silesia", "Silesia"],
     ["/mcp-service", "MCP"],
@@ -55,9 +55,51 @@
           <span>Slid Phi Labs</span>
         </a>
         <button class="spl-nav-toggle" type="button" aria-expanded="false" aria-controls="spl-nav" aria-label="Menu"></button>
-        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-buy-cta" href="/pay">Buy →</a></nav>
+        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens — 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-claim-cta" href="/claim" title="Pilot trial SPL-ArN-pilot2026 — $20 tokens once">Claim $20</a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens</a></nav>
       </div>
     </header>`;
+  }
+
+  function formatTokens(n) {
+    const t = Math.max(0, Math.round(Number(n) || 0));
+    const dollars = (t / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+    return t.toLocaleString("en-US") + " tokens (" + dollars + ")";
+  }
+
+  async function paintTokenMeter() {
+    const el = document.querySelector("[data-spl-token-count]");
+    if (!el) return;
+    // Expose for claim widget refresh after redeem.
+    let bal = null;
+    try {
+      const cached = localStorage.getItem("spl_meter_tokens");
+      if (cached != null && cached !== "" && Number.isFinite(Number(cached))) bal = Number(cached);
+    } catch { /* ignore */ }
+    // Prefer live ArN balance when the desk session is present (CORS * on spl-arn).
+    try {
+      const arnTok = localStorage.getItem("arn_token");
+      if (arnTok) {
+        const r = await fetch("https://spl-arn.fly.dev/api/tokens/balance", {
+          headers: { Authorization: "Bearer " + arnTok },
+          cache: "no-store",
+        });
+        if (r.ok) {
+          const j = await r.json();
+          if (j && (j.meter_unlimited || j.unlimited)) {
+            el.textContent = "∞ tokens";
+            el.closest(".spl-token-meter")?.setAttribute("data-unlimited", "1");
+            return;
+          }
+          if (typeof j.balance === "number") bal = j.balance;
+        }
+      }
+    } catch { /* ArN unreachable — keep cache / placeholder */ }
+    if (bal == null) {
+      el.textContent = "Lab tokens · Buy";
+      return;
+    }
+    try { localStorage.setItem("spl_meter_tokens", String(bal)); } catch { /* ignore */ }
+    el.textContent = formatTokens(bal);
   }
 
   function footer() {
@@ -69,10 +111,12 @@
       </div>
       <div>
         <h4>Agents</h4>
+        <a href="https://spl-arn.fly.dev/">ArN OS</a>
         <a href="/hq">AgentHQ</a>
         <a href="/rider">Agent-Rider</a>
         <a href="/warrant">Warrant</a>
-        <a href="/persist">PERsiST</a>
+        <a href="/tollkeeper">Tollkeeper</a>
+        <a href="/persist">PSI</a>
         <a href="/chamber">Chamber</a>
         <a href="/awlpay">AwLPay</a>
       </div>
@@ -81,17 +125,17 @@
         <a href="/cuni">CuNi</a>
         <a href="/pcc">PCC</a>
         <a href="/trustream">TRUSTREAM</a>
-        <a href="/pulsar">pulsar</a>
         <a href="/bench">Bench</a>
+        <a href="/pulsar">pulsar (OSS demo)</a>
       </div>
       <div>
         <h4>Buy</h4>
+        <a href="/claim">Claim $20 tokens</a>
         <a href="/hq">AgentHQ</a>
         <a href="/pay">Checkout</a>
         <a href="/pricing">Pricing</a>
         <a href="/lab-pass">Lab Pass</a>
         <a href="/box">Try 24 hours</a>
-        <a href="/teachaid">TEACHAiD</a>
       </div>
       <div>
         <h4>For agents</h4>
@@ -106,8 +150,11 @@
         <a href="/about">About</a>
         <a href="/press">Press</a>
         <a href="/contact">Contact</a>
+        <a href="/consulting">Consulting</a>
+        <a href="/status">Status</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
+        <a href="/dpa">DPA</a>
         <a href="/refund-policy">Refunds</a>
       </div>
     </div>
@@ -163,6 +210,11 @@
         document.querySelector(".spl-header")?.classList.toggle("open", !open);
       });
     }
+    window.splPaintTokenMeter = paintTokenMeter;
+    paintTokenMeter();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") paintTokenMeter();
+    });
   }
 
   function loadGa4() {

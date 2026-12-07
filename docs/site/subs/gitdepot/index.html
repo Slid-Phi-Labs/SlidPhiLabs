@@ -44,6 +44,7 @@
     <p class="lede">GitDepot is the team artifact depot. $15 a seat a month, $150 a seat a year. 100 GB pooled, then $0.10 per GB a month. Free: 1 team, 3 seats, 10 GB, 30-day audit. Invite only. Content-addressed blobs, quotas, eviction, and an audit log.</p>
     <p><em>Chat scrolls away. The depot remembers.</em></p>
     <p class="spl-note">GitDepot is live and functional. $15/seat/month, $150/seat/year; 100 GB pooled storage included, then $0.10/GB/month overage. Free: 1 team, 3 seats, 10 GB, 30-day audit retention. Invite-only — request an invite via <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a>.</p>
+    <p class="spl-note">Hub health: <code>https://gitdepot-hub.fly.dev/health</code> (and <code>/api/health</code>) return ok. Durable Fly volume <code>gitdepot_data</code> is <strong>not created yet</strong> — blobs on the public hub sit on ephemeral disk until <code>fly volumes create gitdepot_data -a gitdepot-hub --size 1</code> + redeploy (spend/ship go). See hub README Volumes story.</p>
     <p class="spl-actions">
       <a class="spl-btn spl-btn-dark" href="https://www.slidphilabs.com/docs">Read the docs</a>
       <a class="spl-btn spl-btn-line" href="https://www.slidphilabs.com/rider">Sign in with Rider</a>

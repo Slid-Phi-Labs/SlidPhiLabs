@@ -1,0 +1,3 @@
+# Local Tavily / research dumps — not part of the outreach pack
+.tavily/
+*.tmp

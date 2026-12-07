@@ -5,6 +5,10 @@ import {
   verifyIdentity,
   silentErrors,
   observeCall,
+  warrantVerify,
+  mcpListTools,
+  mcpCall,
+  SdkError,
 } from "./index.mjs";
 
 test("sdk re-exports a working identity roundtrip", () => {
@@ -75,4 +79,63 @@ test("sdk recovery: failed call is receipted, expired identity re-issues", () =>
   assert.equal(verifyIdentity(stale).reason, "expired");
   const fresh = issueIdentity({ agent_id: "lab-sdk" });
   assert.equal(verifyIdentity(fresh).ok, true);
+});
+
+test("sdk warrantVerify: missing token and mocked HTTP", async () => {
+  const missing = await warrantVerify({});
+  assert.equal(missing.ok, false);
+  assert.equal(missing.reason, "missing_warrant");
+
+  const fetchImpl = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    assert.equal(body.warrant, "w1.demo.sig");
+    return {
+      ok: true,
+      json: async () => ({ valid: true, warrant: { id: "wrt_demo" } }),
+    };
+  };
+  const ok = await warrantVerify({ warrant: "w1.demo.sig", fetchImpl });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.valid, true);
+  assert.equal(ok.warrant.id, "wrt_demo");
+});
+
+test("sdk MCP client: list + call with mocked fetch", async () => {
+  const fetchImpl = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    if (body.method === "tools/list") {
+      return {
+        ok: true,
+        headers: { get: () => "application/json" },
+        text: async () =>
+          JSON.stringify({ jsonrpc: "2.0", id: body.id, result: { tools: [{ name: "spl_discover" }] } }),
+      };
+    }
+    assert.equal(body.method, "tools/call");
+    assert.equal(body.params.name, "spl_discover");
+    return {
+      ok: true,
+      headers: { get: () => "application/json" },
+      text: async () =>
+        JSON.stringify({ jsonrpc: "2.0", id: body.id, result: { lead_product: "arn" } }),
+    };
+  };
+  const listed = await mcpListTools({ fetchImpl });
+  assert.equal(listed.ok, true);
+  assert.equal(listed.tools[0].name, "spl_discover");
+  const called = await mcpCall({ name: "spl_discover", arguments: {}, fetchImpl });
+  assert.equal(called.ok, true);
+  assert.equal(called.result.lead_product, "arn");
+  await assert.rejects(
+    () => mcpCall({ name: "" }),
+    (err) => err instanceof SdkError && err.code === "missing_tool",
+  );
+});
+
+test("sdk SdkError shape", () => {
+  const err = new SdkError("demo_code", "demo message", { n: 1 });
+  assert.equal(err.name, "SdkError");
+  assert.equal(err.code, "demo_code");
+  assert.equal(err.message, "demo message");
+  assert.equal(err.details.n, 1);
 });

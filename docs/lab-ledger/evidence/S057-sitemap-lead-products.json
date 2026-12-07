@@ -1,0 +1,39 @@
+{
+    "local_fix":  {
+                      "restored_from":  "origin/main sitemap + sitemap.mjs regen",
+                      "homepage_lastmod":  "2026-12-06",
+                      "tests":  "node --test api/lib/sitemap.test.mjs =\u003e 3/3 pass",
+                      "dropped":  [
+                                      "conductor"
+                                  ],
+                      "cuni_priority":  "0.97",
+                      "added":  [
+                                    "cuni-silent-rules",
+                                    "drverified",
+                                    "ideas",
+                                    "licensing"
+                                ]
+                  },
+    "id":  "S057",
+    "lead_order_live":  [
+                            "arn",
+                            "cuni"
+                        ],
+    "surfaces":  {
+                     "cuni":  "/cuni",
+                     "psi_shop":  "/persist (alias /psi -\u003e persist.html)",
+                     "arn":  "homepage / (priority 1.0) + https://spl-arn.fly.dev (no /arn.html)"
+                 },
+    "lead_product_live":  "arn",
+    "at":  "2026-12-07T00:36:55.1341638Z",
+    "live_sitemap":  {
+                         "cuni_priority_live":  "0.86",
+                         "url_count":  131,
+                         "cuni":  true,
+                         "homepage":  true,
+                         "note":  "live includes lead URLs; cuni priority below products/rider until deploy",
+                         "persist":  true,
+                         "status":  200
+                     },
+    "ship":  "Fly deploy spl-slidphilabs needed for live cuni priority 0.97 (ship_go empty)"
+}

@@ -1,8 +1,8 @@
 # 100 solo builders — partnership outreach
 
 Source: public build-in-public / indie lists (Coffounder, xLeadForge, LeadWave, 1000.builders, Tech Twitter).
-Channel: X DM via headed browser. Lead product: **PSI**, then Agent Rider.
-From: Slid Phi Labs Inc (Corey).
+Channel: X DM via headed browser. Lead order: **ArN** → **PSI** → Agent Rider (see `partnership-dm.md`).
+From: Slid Phi Labs Inc (Corey). Draft only until send authorized. **0 / 100 sent** (X login wall 2026-11-28).
 
 | # | Name | Handle | Product | Fit | Tier | Status |
 |---|------|--------|---------|-----|------|--------|

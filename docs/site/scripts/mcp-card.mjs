@@ -34,8 +34,8 @@ const countsLine =
 const page = join(site, "mcp-service.html");
 const html = readFileSync(page, "utf8");
 const next = html.replace(
-  /<p><strong>\d+ tools<\/strong> · <strong>\d+ catalogs<\/strong> · <strong>\d+ commerce tools<\/strong> · <strong>0 steps to start<\/strong><\/p>/,
-  countsLine);
+  /\s*<p><strong>\d+ tools<\/strong> · <strong>\d+ catalogs<\/strong> · <strong>\d+ commerce tools<\/strong> · <strong>0 steps to start<\/strong><\/p>/,
+  "\n    " + countsLine);
 if (next === html) {
   console.error("counts line not found in mcp-service.html");
   process.exit(1);

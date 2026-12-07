@@ -1,31 +1,46 @@
-﻿# Solo-builder partnership outreach
+# Outreach — targeting & comms (Slid Phi Labs)
 
-## Done
-- **100 builders** with X handles, product notes, PSI/Rider fit, tier
-- **Partnership DM copy** (PSI / Rider / both templates)
-- **Tracking CSV** (`status` column: pending → sent | failed | dm_closed | not_found)
+**Draft-only rule:** do not send email, X DM, LinkedIn InMail, or social pins unless Corey explicitly says send. Historical send logs stay as records.
 
-## Files
-| File | Purpose |
-|------|---------|
-| `solo-builders-100.csv` | Master list + live status |
-| `solo-builders-100.md` | Readable index |
-| `solo-builders-100.json` | Machine-readable |
-| `partnership-dm.md` | Message templates + follow-up |
+**Product frame for all new copy:** ArN (product OS) → PSI (thrift/memory engine) → Rider → CuNi (exactness). Prices **tokens first**: `N tokens ($X)`, peg `1 token = $0.01`. Cite `https://www.slidphilabs.com/llms.txt` / `pricing.json` when unsure. No live production users; no Fly PQ; no invented traction.
 
-## Contact status (2026-11-28)
-**0 / 100 sent.** Headed Chrome CDP attached successfully, but the Default profile is **not signed into X** (landing page: Continue with Google / phone). Outreach aborted after login wait.
+## Pack index
 
-## Resume (when signed into X in that Chrome)
-1. Keep Chrome open with remote debugging (or relaunch):
-   ```
-   & "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9223 --user-data-dir="$env:LOCALAPPDATA\Google\Chrome\User Data" --profile-directory=Default https://x.com/home
-   ```
-2. Sign into X in that window.
-3. Run:
-   ```
-   python C:\Users\ptasz\AppData\Local\Temp\solo-builders\x_dm_outreach_cdp.py 100 1
-   ```
-4. Watch `%TEMP%\solo-builders\outreach-log.jsonl` and the CSV `status` column.
+| Pack | Files | Status (2026-12-07) |
+|------|-------|---------------------|
+| **AI VC funds 50** | `ai-vc-funds-50.csv` / `.md` / `ai-vc-funds-README.md`, `ai-vc-send-log-2026-12-03.md` | Blast done: sent 37 · bounced 3 · no_email 9 · skipped_lp 1 |
+| **SBL Solo Builders Guild 50** | `sbl-solo-builders-guild-50.csv`, `sbl-guild-pitch.md`, `sbl-outreach-dm.md`, `sbl-outreach-README.md` | **0 sent** — draft only |
+| **Solo builders 100** (PSI/Rider partnership) | `solo-builders-100.csv` / `.md` / `.json`, `partnership-dm.md` | **0 / 100 sent** — X login wall 2026-11-28 |
+| **PSI LinkedIn InMail 32** | `psi-linkedin-inmail-32.md` | 17 sent; paused 2026-12-01 |
+| **PSI LinkedIn associates 10** | `psi-linkedin-next10-associates.md` | 10/10 sent |
+| **ArN / CuNi pin drafts** | `arn-cuni-pin-drafts-2026-12-06.md` | Owner paste; **not posted** |
+| **Go.ai pilot / internship** | `go-ai-pilot-internship.md` | Historical send record + supersession notes |
+| **Super Protocol credits** | `super-protocol-startups.md` | Submitted 2026-11-28; follow-up stale — re-check inbox |
 
-Pacing: ~30–45s between DMs. Personalized opener uses name + product from the list. Lead product: **PSI**, then Agent Rider. From: Slid Phi Labs Inc / Corey.
+Rollup: `STATUS.md`. Betterment seal: `BETTERMENT-OUTREACH-20.md`.
+
+## Channels
+
+| Channel | From / how |
+|---------|------------|
+| Email | `corey@slidphilabs.com` only |
+| X organic / pin | @SlidPhiLabs — owner paste unless Corey authorizes API |
+| X DM | Headed Chrome CDP only after Corey says send + signed-in session |
+| LinkedIn InMail | Credits + owner paste; re-verify identity before spend |
+
+## X CDP resume (send only when authorized)
+
+1. Chrome with `--remote-debugging-port=9223` and Default profile signed into X.
+2. Point scripts at the CSV for that wave (`sbl-solo-builders-guild-50.csv` or `solo-builders-100.csv`).
+3. Use matching templates (`sbl-outreach-dm.md` or `partnership-dm.md`) — do not mix packs.
+4. Watch `%TEMP%\solo-builders\outreach-log.jsonl` and CSV `status`. Pace ~30–45s between DMs.
+
+## Claims hygiene (every pack)
+
+- Lead ArN → PSI → Rider; name CuNi when exactness matters.
+- Tokens first on every price.
+- Empty ArN workspaces / echo sessions stay ~0% thrift until measured — never invent cache hits.
+- Pilot: `https://www.slidphilabs.com/claim` · promo `SPL-ArN-pilot2026` · 2,000 tokens ($20).
+- TEACHAiD suspended — do not sell seats.
+
+Owner: Corey · Slid Phi Labs · corey@slidphilabs.com · @SlidPhiLabs

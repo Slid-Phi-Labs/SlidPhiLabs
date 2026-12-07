@@ -2,7 +2,7 @@
 
 **Date:** 2026-09-06  
 **Founder:** Corey Ptaszenski · Cherry Hill, NJ · corey@slidphilabs.com · https://www.slidphilabs.com  
-**Legal:** Host fills entity / EIN / Stripe totals. Do not invent revenue.
+**Legal:** Delaware C-corp file 10826980; EIN on file with company (digits not in this repo). Host still fills Stripe totals. Do not invent revenue.
 
 This folder is the lab’s public-honest seed kit. No “#1 compressor.” The private encoder stays private. Public product is **PCC**. pulsar is the public GPLv3 cousin.
 

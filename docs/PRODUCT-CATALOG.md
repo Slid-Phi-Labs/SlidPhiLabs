@@ -195,14 +195,16 @@ Workspace package that issues an Ed25519 agent identity for the lab.
   `{ok, claims}` or `{ok:false, reason: bad_signature|expired}`.
 - **Suite:** `node --test test.mjs` — 2 pass (roundtrip + refusal).
 
-### lab-sdk (`@slidphi/sdk`) — 100/100
+### lab-sdk (`@slidphi/sdk`) — private 0.2.0
 
-Re-exports the lab identity issuer and the CuNi silent-error rules.
+Identity + CuNi silent-error rules + Warrant verify client + MCP client.
 
-- **Entry:** `index.mjs` (`main` + wired `npm test`).
-- **Features:** identity roundtrip, tamper/expiry refusal, rules
-  re-export — the SDK surface in one import.
-- **Suite:** `node --test sdk.test.mjs` — 3 pass.
+- **Entry:** `lab-board/monorepo/packages/sdk/index.mjs` (`main` + `npm test`).
+- **Features:** `issueIdentity` / `verifyIdentity`, `silentErrors`,
+  `warrantVerify`, `mcpListTools` / `mcpCall`, `SdkError`, `observeCall`.
+- **Install:** private — workspace / `file:` / git path; see package README
+  (`Private install`). npm publish blocked without operator GO.
+- **Suite:** `node --test sdk.test.mjs`.
 
 ### lab-db (`@slidphi/db`) — 100/100
 
