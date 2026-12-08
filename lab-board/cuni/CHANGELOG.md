@@ -1,6 +1,6 @@
-# Changelog — cuni
+# Changelog - cuni
 
-## 2026-11-26 — GID deep-rubric pass
+## 2026-11-26 - GID deep-rubric pass
 
 - Declared the package surface in `package.json` (`main: ./index.mjs`,
   `exports: {".": ./index.mjs}`) so the entry is importable (G-SURF-01).
@@ -8,6 +8,6 @@
 - Suite green: `npm test` runs `node --test silent-rules.test.mjs`,
   3 pass / 0 fail / 0 skipped.
 
-## 0.1.0 — GID baseline
+## 0.1.0 - GID baseline
 
 - Initial standing-record entry.

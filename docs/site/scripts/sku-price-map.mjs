@@ -1,8 +1,8 @@
 /**
- * SKU → Stripe Price-ID map check (LAB50 step 18).
+ * SKU -> Stripe Price-ID map check (LAB50 step 18).
  *
  * Compares PRODUCT_CATALOG (single source: api/lib/payments-rails.js)
- * against scripts/stripe-prices.json, and — when STRIPE_SECRET_KEY is set —
+ * against scripts/stripe-prices.json, and - when STRIPE_SECRET_KEY is set -
  * against live Stripe Prices (amount + currency + active).
  *
  * Exit 0: every catalog SKU has a live-verified Price ID.

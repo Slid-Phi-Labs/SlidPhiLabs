@@ -1,12 +1,12 @@
 /**
- * Depot store — live gitdepot-hub blob client for ACN runs.
+ * Depot store - live gitdepot-hub blob client for ACN runs.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Publish run artifacts and fetch them back by content hash through the
  * team's depot hub. Pure except through the injectable fetchFn: no endpoint
  * or key means { ok:false, reason:"adapter_required" } with zero network.
  * Fail-closed: bad input, network faults, and server errors all refuse with
- * a reason — never a half-published entry. Keys travel in the Authorization
+ * a reason - never a half-published entry. Keys travel in the Authorization
  * header only and are never echoed back in results.
  */
 import { createHash } from "node:crypto";

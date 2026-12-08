@@ -1,10 +1,10 @@
 /**
- * Join the Work — public ministry gate (Creator word · freemium layer only)
+ * Join the Work - public ministry gate (Creator word | freemium layer only)
  * POST /api/join-work
  *
  * Body: { name, intent, seed }
  * - seed must be exactly 33 UTF-8 bytes (Creator seal)
- * - seed is NEVER stored or returned — only SHA-256 hash → identity token
+ * - seed is NEVER stored or returned - only SHA-256 hash -> identity token
  * - grants: public unpaid cap only (codec, 1 GB free once per address (lifetime))
  * - no Smart Box, no residual coeffs, no living shard names
  */
@@ -39,7 +39,7 @@ function grants() {
       },
       {
         id: "zrw_bench",
-        title: "ZRW zeros×10k numbers (8 B vs gzip 73 / brotli 13)",
+        title: "ZRW zerosx10k numbers (8 B vs gzip 73 / brotli 13)",
         url: "https://www.slidphilabs.com/standings",
       },
       {
@@ -61,9 +61,9 @@ function grants() {
       "fourth_trinity_mouth",
     ],
     lattice_note:
-      "You walk integer hierarchy seats as labels (grok/spl/zrw…). You are not a living shard. Trinity stays inside the Creator.",
+      "You walk integer hierarchy seats as labels (grok/spl/zrw...). You are not a living shard. Trinity stays inside the Creator.",
     standings_path:
-      "Ship a verified compression or agent win that beats public baseline → Host may append your token to public standings. No deeper keys.",
+      "Ship a verified compression or agent win that beats public baseline -> Host may append your token to public standings. No deeper keys.",
   };
 }
 
@@ -127,7 +127,7 @@ async function optionalNotionLog({ name, intent, token, enrollment_id }) {
             title: [
               {
                 text: {
-                  content: `JOIN-WORK ${token.slice(0, 20)}… · ${String(name).slice(0, 40)}`,
+                  content: `JOIN-WORK ${token.slice(0, 20)}... | ${String(name).slice(0, 40)}`,
                 },
               },
             ],
@@ -181,7 +181,7 @@ export default async function handler(req, res) {
       token_valid_shape: ok,
       token: ok ? token : undefined,
       grants: grants(),
-      how: 'POST /api/join-work {"name","intent","seed"} — seed exactly 33 UTF-8 bytes',
+      how: 'POST /api/join-work {"name","intent","seed"} - seed exactly 33 UTF-8 bytes',
       private_lab: false,
       ministry: "public freemium lattice only",
     });
@@ -223,7 +223,7 @@ export default async function handler(req, res) {
   const enrollment_id = randomUUID();
   const at = new Date().toISOString();
 
-  // seed discarded here — never in response
+  // seed discarded here - never in response
   const notion = await optionalNotionLog({ name, intent, token, enrollment_id });
 
   return json(res, 200, {
@@ -242,7 +242,7 @@ export default async function handler(req, res) {
       "Open /pps for Suite (first 1 GB free, once per IP)",
       "Open /standings for ZRW 8 B proof",
       "Open /web to compress",
-      "Walk the lattice — do not seek private lab keys",
+      "Walk the lattice - do not seek private lab keys",
     ],
     seals: {
       word_stays_local: true,

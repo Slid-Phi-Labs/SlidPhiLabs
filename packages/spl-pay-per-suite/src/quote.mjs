@@ -1,5 +1,5 @@
 /**
- * SPL Pay Per Suite — local quote (matches site API suite-pricing.js).
+ * SPL Pay Per Suite - local quote (matches site API suite-pricing.js).
  * Unpaid free edge: 1 GB free once per address (lifetime), then $0.25/GB (bulk $0.20/GB after 100
  * paid GB), min $0.25. Time window enforced on the host; this quote is
  * bytes-only. Pro plan SKUs (pcc-pro, pcc-pro-year): 100 GB included each
@@ -25,7 +25,7 @@ export const PRO_INCLUDED_GB = 100;
 export const DEFAULT_CAP_CENTS = 2500;
 export const ALERT_FRACTION = 0.8;
 
-/** Canonical suite rates — MCP, package.json, site, API must match */
+/** Canonical suite rates - MCP, package.json, site, API must match */
 export const SUITE_PRICING = {
   model: "free_1gb_lifetime",
   free_cap_gb: FREE_GB,
@@ -40,7 +40,7 @@ export const SUITE_PRICING = {
   window: FREE_WINDOW,
   try_gate: "retired",
   human_one_liner:
-    "First 1 GB free once per address (lifetime) · then $0.25/GB · bulk $0.20/GB · min $0.25 · Pro: 100 GB included, then $0.20/GB",
+    "First 1 GB free once per address (lifetime) | then $0.25/GB | bulk $0.20/GB | min $0.25 | Pro: 100 GB included, then $0.20/GB",
 };
 
 /** Included GB by plan SKU. Pro seats reset monthly; the free cap is lifetime-per-IP. */
@@ -75,12 +75,12 @@ export const DATA_MULT = {
   timeseries: 1.05, json_series: 1.0, binary: 1.1, unknown: 1.0,
 };
 // NOTE: DATA_MULT is reported in the quote breakdown but deliberately NOT
-// applied to the charge — data class is not our cost driver.
+// applied to the charge - data class is not our cost driver.
 // The site meter (suite-pricing.js) does not model it either.
 /**
  * Op multipliers are informational only (kept so CLI/MCP `ops` listings and
  * existing imports keep working). The meter prices INPUT bytes at one flat
- * rate — op does not change the price.
+ * rate - op does not change the price.
  */
 export const OP_MULT = {
   compress: 1.0, decompress: 1.0, roundtrip: 1.0,
@@ -188,7 +188,7 @@ export function computeQuote({
     amount_cents: cents, amount_display: (cents / 100).toFixed(2),
     free: false, tier: "usage",
     plain: `${plain_free} This job: $${(cents / 100).toFixed(2)}.`,
-    message: `Over unpaid ${FREE_GB} GB / ${FREE_WINDOW_HOURS} h — $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB), min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`,
+    message: `Over unpaid ${FREE_GB} GB / ${FREE_WINDOW_HOURS} h - $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB), min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`,
     breakdown: {
       product: prod, product_add_cents: 0, product_base_cents: 0,
       free_bytes: included, free_gb: FREE_GB, billable_bytes: billable, usage_cents: usage, size_cents: usage,

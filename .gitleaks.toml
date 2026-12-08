@@ -1,4 +1,4 @@
-# Gitleaks allowlist for SlidPhiLabs — justified historical findings.
+# Gitleaks allowlist for SlidPhiLabs - justified historical findings.
 #
 # 2026-11-18 credential audit (gitleaks v8.30.1, fresh full-history scan):
 # 14 findings, ZERO live secrets. 11 were proven test fixtures (test-mode
@@ -7,8 +7,8 @@
 # (a GitLab blob-URL commit SHA, env-var names in a doc comment, a product
 # SKU). The fixture VALUES were replaced with obvious placeholders in the
 # working tree (see the audit section file for per-item evidence, digests,
-# and the replacement made). This file exists so the historical commits —
-# which still contain the old fixture literals — scan clean once committed.
+# and the replacement made). This file exists so the historical commits -
+# which still contain the old fixture literals - scan clean once committed.
 #
 # Scope discipline: the commit list below suppresses EXACTLY those 9
 # historical commits and cannot hide a finding in any other commit. The

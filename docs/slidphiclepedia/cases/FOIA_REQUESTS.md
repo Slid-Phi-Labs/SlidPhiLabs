@@ -1,4 +1,4 @@
-# FOIA / records requests — filing-ready (operator files under own identity)
+# FOIA / records requests - filing-ready (operator files under own identity)
 
 Policy: requester fills [BRACKETED] fields. Case IDs only; no personal names
 beyond what cited public releases already contain. Fee limit $50 each unless
@@ -6,10 +6,10 @@ noted; request individual/other-use category with public-interest waiver plea.
 
 ---
 
-## R1 — USMS Asset Forfeiture (forfeiture amounts, 3 CBP cases)
+## R1 - USMS Asset Forfeiture (forfeiture amounts, 3 CBP cases)
 
 File: https://www.justice.gov/usms/freedom-information-act (FOIA request form)
-Subject: Asset forfeiture records — three named prosecutions
+Subject: Asset forfeiture records - three named prosecutions
 
 Body:
 "Under FOIA, 5 U.S.C. 552, I request all releasable records of assets seized,
@@ -24,9 +24,9 @@ sentenced for bribes to ignore smuggling at the Tecate port. Include
 AFMLS/Consolidated Asset Tracking System entries. Exclude tax returns and
 grand-jury material per statute; release all reasonably segregable portions."
 
-Note: check https://www.forfeiture.gov first — partial data may be public.
+Note: check https://www.forfeiture.gov first - partial data may be public.
 
-## R2 — CBP misconduct records (3 ports)
+## R2 - CBP misconduct records (3 ports)
 
 File: https://www.cbp.gov/site-policy-notices/foia (CBP FOIA)
 Subject: OPR misconduct findings, San Diego / El Paso / Tecate ports, 2020-2026
@@ -40,7 +40,7 @@ summaries and aggregate counts by year and port. Redactions for privacy are
 expected; the subjects of resulting federal convictions are matters of
 public record."
 
-## R3 — FBI Mississippi sting file (queue behind 7(A))
+## R3 - FBI Mississippi sting file (queue behind 7(A))
 
 File: https://efoia.fbi.gov
 Subject: October 2025 Mississippi public-corruption/drug-sting investigative file
@@ -54,7 +54,7 @@ I understand pending-enforcement material may be withheld under Exemption
 case resolution, plus release of all reasonably segregable non-exempt
 portions (e.g., press releases, charging instruments already public)."
 
-## R4 — DHS OIG port-corruption audits
+## R4 - DHS OIG port-corruption audits
 
 File: https://www.oig.dhs.gov/foia
 Subject: Audits/evaluations of CBP port corruption controls, 2020-2026
@@ -65,7 +65,7 @@ draft-shared-with-component) addressing corruption controls, integrity
 programs, or contraband-facilitation risks at CBP land ports of entry from
 2020 to present, including any management-alert or closeout memoranda."
 
-## R5 — Pennsylvania Right-to-Know (PPD vacatur files)
+## R5 - Pennsylvania Right-to-Know (PPD vacatur files)
 
 File: PA Office of Open Records / Philadelphia Law Dept RTK portal
 Subject: Internal-affairs summaries behind vacated narcotics convictions
@@ -79,7 +79,7 @@ trial of six narcotics officers ending in acquittal. Request includes final
 determinations and aggregate case counts; criminal-investigative exemptions
 acknowledged, segregable release requested."
 
-## R6 — NJ OPRA (Camden jail ring)
+## R6 - NJ OPRA (Camden jail ring)
 
 File: Camden County / NJ GRC OPRA portal
 Subject: Camden County jail drug-ring investigation and charging records

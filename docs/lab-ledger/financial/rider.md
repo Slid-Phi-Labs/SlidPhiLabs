@@ -1,10 +1,10 @@
-# Agent-Rider — financial
+# Agent-Rider - financial
 
 Updated 2026-11-02. Source: `licensing.json`, psi standing memory.
 
 - Crew seat: **$49** (`rider-crew`). In Foundry Plus bundle, not Lab Pass.
 - Watchdog seat verified live (20 credits, 15-min re-mint loop).
-- DM send path proven; capability is not authorization — sends need Corey's go.
+- DM send path proven; capability is not authorization - sends need Corey's go.
 - Revenue to date: $0.
 - Next money step: first crew seat with repeat use.
 

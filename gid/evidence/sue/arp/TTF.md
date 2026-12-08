@@ -1,4 +1,4 @@
-# Time to first success — arp
+# Time to first success - arp
 
 Dated: 2026-11-29.
 

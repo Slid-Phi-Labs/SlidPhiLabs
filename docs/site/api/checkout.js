@@ -92,7 +92,7 @@ export default async function handler(req, res) {
     return json(res, 200, {
       ok: true,
       mode: "suite",
-      message: "Metered suite — use /pps or ppp-checkout",
+      message: "Metered suite - use /pps or ppp-checkout",
       ui: `${origin}/pps`,
       checkout: `POST ${origin}/api/ppp-checkout`,
     });
@@ -103,7 +103,7 @@ export default async function handler(req, res) {
     return json(res, 410, {
       error: "product_parked",
       sku,
-      message: p.blurb || "Parked — not for sale.",
+      message: p.blurb || "Parked - not for sale.",
       info: "https://www.slidphilabs.com/pricing",
     });
   }
@@ -114,7 +114,7 @@ export default async function handler(req, res) {
       ok: true,
       mode: "usage",
       sku,
-      message: p.blurb || "Usage product — not a Stripe seat.",
+      message: p.blurb || "Usage product - not a Stripe seat.",
       url: p.page || p.x402 || p.stripe,
       x402: p.x402 || null,
     });
@@ -192,7 +192,7 @@ export default async function handler(req, res) {
         url: `${origin}/api/x402-products`,
         body: { sku, email: email || undefined },
       },
-      note: `POST buy without payment → 402 accepts[] (${x402ChainsLabel()}). Pay exact, retry with X-PAYMENT.`,
+      note: `POST buy without payment -> 402 accepts[] (${x402ChainsLabel()}). Pay exact, retry with X-PAYMENT.`,
     });
   }
 
@@ -201,7 +201,7 @@ export default async function handler(req, res) {
       ok: true,
       mode: "invoice",
       email: contactEmail(),
-      subject: `Invoice request · ${name} · $${(amount_cents / 100).toFixed(2)}`,
+      subject: `Invoice request | ${name} | $${(amount_cents / 100).toFixed(2)}`,
       amount_usd: (amount_cents / 100).toFixed(2),
       amount_cents,
       sku: sku || "custom",
@@ -218,8 +218,8 @@ export default async function handler(req, res) {
     const session = await createStripeCheckoutSession({
       priceId,
       amountCents: amount_cents,
-      name: `Slid Phi Labs — ${name}`,
-      description: `${kind} · lab seat`,
+      name: `Slid Phi Labs - ${name}`,
+      description: `${kind} | lab seat`,
       sku: sku || "custom",
       email,
       origin,

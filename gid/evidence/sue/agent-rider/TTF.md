@@ -1,4 +1,4 @@
-# Time to first success — agent-rider
+# Time to first success - agent-rider
 
 Dated: 2026-11-29.
 

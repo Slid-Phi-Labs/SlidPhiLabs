@@ -1,6 +1,6 @@
 /**
  * 29 sense / 36 speak cell. Canonical tissue (Colony Autonoma).
- * book[13] is fitness written by deeds — never listed on glass.
+ * book[13] is fitness written by deeds - never listed on glass.
  */
 export const SENSE = 29;
 export const SPEAK = 36;
@@ -87,7 +87,7 @@ export function tick(cell, world) {
   return cell;
 }
 
-/** Runner/world adapter: night/mud/heat/grant → lux/noise/temp/grant_mw */
+/** Runner/world adapter: night/mud/heat/grant -> lux/noise/temp/grant_mw */
 export function tickCell(cell, world) {
   return tick(cell, {
     lux: (world.night ?? 0.4) * 200,

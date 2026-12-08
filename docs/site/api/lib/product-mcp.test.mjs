@@ -1,4 +1,4 @@
-/** Product MCP doors — every lab product callable. Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE. */
+/** Product MCP doors - every lab product callable. Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {

@@ -1,4 +1,4 @@
-# 01 — Three-tier packaging (DRAFT, modeled)
+# 01 - Three-tier packaging (DRAFT, modeled)
 
 Modeled prices only (2026-11-28). Anchors in [03-price-anchors.md](03-price-anchors.md); meters in [02-metering-model.md](02-metering-model.md).
 
@@ -21,19 +21,19 @@ Modeled prices only (2026-11-28). Anchors in [03-price-anchors.md](03-price-anch
 
 \* "Unlimited" is a contract term, not a code property; the Worker has no built-in export quota today (see metering gaps).
 
-## Included surfaces — what each tier actually gates on in code
+## Included surfaces - what each tier actually gates on in code
 
 Gating primitives that exist today in `conductor/src/index.ts` (opened 2026-11-28):
 
 - Seat binding: mutating routes call `resolveSeat` (ArN `X-Agent-Rider`); without a token they bind an anonymous local seat unless `ARN_AUTH_REQUIRED=true`.
-- Seat fan-out cap: `POST /api/cuni/emit` refuses (HTTP 402 + REFUSE receipt) when `seats.length > CUNI_MAX_SEATS` (default 4, invalid falls back to 4) — "file a spend warrant."
+- Seat fan-out cap: `POST /api/cuni/emit` refuses (HTTP 402 + REFUSE receipt) when `seats.length > CUNI_MAX_SEATS` (default 4, invalid falls back to 4) - "file a spend warrant."
 - Receipts: `receiptForAction` records a `PlatformReceipt` (EXACT/REFUSE) for task/harness/evidence/rail/cuni actions; `GET /api/receipts` lists them.
-- Demo kill-switch: `POST /api/demo/push/:id` 404s unless `DEMO_ENABLED=true` — must stay off in every paid tier (proposal; ops owns the flag).
+- Demo kill-switch: `POST /api/demo/push/:id` 404s unless `DEMO_ENABLED=true` - must stay off in every paid tier (proposal; ops owns the flag).
 
-Tier differences above are therefore expressed as: seat count, `CUNI_MAX_SEATS`, `ARN_AUTH_REQUIRED`, which feed/linked surfaces are enabled, and meter allowances. Anything beyond that (SSO, SLA, residency) is contract/process, labeled as such — not a current code claim.
+Tier differences above are therefore expressed as: seat count, `CUNI_MAX_SEATS`, `ARN_AUTH_REQUIRED`, which feed/linked surfaces are enabled, and meter allowances. Anything beyond that (SSO, SLA, residency) is contract/process, labeled as such - not a current code claim.
 
 ## What is NOT in any tier (do not sell)
 
 - No conformity assessment or legal conclusion from the evidence pack (control_map.md says so itself).
 - No benchmark/speed claims (none opened for Conductor).
-- No "unlimited AI" — model inference, if any, is buyer-supplied or separately metered; not priced here (UNPRICED).
+- No "unlimited AI" - model inference, if any, is buyer-supplied or separately metered; not priced here (UNPRICED).

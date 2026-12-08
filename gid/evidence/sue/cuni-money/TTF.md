@@ -1,4 +1,4 @@
-# Time to first success — cuni-money
+# Time to first success - cuni-money
 
 Dated: 2026-11-29.
 

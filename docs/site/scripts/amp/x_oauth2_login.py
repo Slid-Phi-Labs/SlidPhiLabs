@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-X OAuth 2.0 PKCE login — get a USER access token that can post.
+X OAuth 2.0 PKCE login - get a USER access token that can post.
 
 Why: Modern X portal often only shows Client ID + Client Secret (2 values).
 Those alone cannot post. This script opens a browser login as @slidphilabs,
@@ -199,7 +199,7 @@ def main() -> int:
         print(
             "This helper needs a localhost redirect so it can catch the code.\n"
             f"Current redirect: {redirect}\n"
-            "In X Developer Portal → User authentication → Callback URI, ADD:\n"
+            "In X Developer Portal -> User authentication -> Callback URI, ADD:\n"
             f"  {DEFAULT_REDIRECT}\n"
             "Then re-run. (Keep any https://www.slidphilabs.com/... URLs too.)"
         )
@@ -280,7 +280,7 @@ def main() -> int:
         u = (me.get("data") or {})
         print(f"Logged in as @{u.get('username')} (id={u.get('id')})")
         if str(u.get("username", "")).lower() != "slidphilabs":
-            print("WARNING: not @slidphilabs — re-run while logged into the brand account")
+            print("WARNING: not @slidphilabs - re-run while logged into the brand account")
     except Exception as e:
         print("get_me failed (token may still work for posts):", e)
 

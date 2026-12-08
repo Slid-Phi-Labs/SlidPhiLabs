@@ -1,4 +1,4 @@
-# 05 — Pricing page draft (DRAFT COPY — do not publish as live prices)
+# 05 - Pricing page draft (DRAFT COPY - do not publish as live prices)
 
 > Draft for review. Prices are modeled (2026-11-28) and are not available for purchase. No checkout links. No customer logos or testimonials (none claimed).
 
@@ -8,7 +8,7 @@
 
 Mission control for agent work where every action carries a receipt: intents become tasks, code emissions are exact or refused, and evidence exports verify offline.
 
-## Pilot — private deployment
+## Pilot - private deployment
 
 **$2,500 / month** (modeled), 3-month pilot, in your Cloudflare account.
 
@@ -33,11 +33,11 @@ Mission control for agent work where every action carries a receipt: intents bec
 
 - Buyer-account deployment, identity required on every mutating action
 - Contract-defined seat fan-out, retention, and evidence-export pools
-- EU AI Act / DORA candidate control mapping shipped with the evidence pack — a mapping aid, not a conformity assessment
+- EU AI Act / DORA candidate control mapping shipped with the evidence pack - a mapping aid, not a conformity assessment
 
 ## How metering works (plain language)
 
-You pay for operator seats, then for what the system proves: verified actions (each one leaves a receipt), CuNi arm calls, and evidence exports. Reads and status feeds are free. When a cap refuses an action, the refusal itself is receipted — you can audit what did not happen, too.
+You pay for operator seats, then for what the system proves: verified actions (each one leaves a receipt), CuNi arm calls, and evidence exports. Reads and status feeds are free. When a cap refuses an action, the refusal itself is receipted - you can audit what did not happen, too.
 
 ## FAQ (draft)
 

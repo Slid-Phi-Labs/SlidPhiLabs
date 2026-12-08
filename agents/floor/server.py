@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Floor phone server — SlidPhiFloor backend + PWA shell (stdlib only).
+"""Floor phone server - SlidPhiFloor backend + PWA shell (stdlib only).
 
 One process serves the installable phone app and a token-gated JSON
 API over the same port; put a TLS tunnel in front (see README) and the
-phone talks straight to the Legion — same runners, same Ollama brain.
+phone talks straight to the Legion - same runners, same Ollama brain.
 
   FLOOR_TOKEN=... python server.py [port]     # default port 8410
 
@@ -45,7 +45,7 @@ import notes
 TOKEN = os.environ.get("FLOOR_TOKEN", "")
 if not TOKEN:
     TOKEN = secrets.token_hex(24)
-    print("FLOOR_TOKEN unset — ephemeral token for this run only: %s" % TOKEN)
+    print("FLOOR_TOKEN unset - ephemeral token for this run only: %s" % TOKEN)
     print("Set FLOOR_TOKEN in the environment to keep it across restarts.")
 
 SEATS = ("advisor", "compression", "teachaid", "autopilot", "board",
@@ -124,7 +124,7 @@ def get_brief(force=False):
 def system_for(seat):
     b = get_brief()
     if not b["reports"]:
-        b = {"reports": {s: "(brief warming — answer from charter, offer refresh)" for s in SEATS},
+        b = {"reports": {s: "(brief warming - answer from charter, offer refresh)" for s in SEATS},
              "motions": []}
     return brain.build_system(seat, CARDS[seat]["identity"], CARDS[seat]["allows"],
                               b["reports"].get(seat, "(no brief)"),
@@ -210,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
             seat, message = body.get("seat", ""), (body.get("message", "") or "").strip()
             if seat not in SEATS or not message:
                 return self._json({"error": "need seat + message"}, 400)
-            notes.log(NHOME, "Corey→@%s" % seat, message)
+            notes.log(NHOME, "Corey->@%s" % seat, message)
             hist = HIST[seat][-8:]
             ok, reply = brain.chat(system_for(seat), hist, message)
             if ok:

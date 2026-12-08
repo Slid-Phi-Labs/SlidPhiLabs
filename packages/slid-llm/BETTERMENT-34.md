@@ -1,18 +1,18 @@
-# BETTERMENT-34 — slid-llm (2026-12-07)
+# BETTERMENT-34 - slid-llm (2026-12-07)
 
 **Surface:** `packages/slid-llm`  
 **Branch:** `betterment/x34-slid-llm` (worktree `%TEMP%\spl-slid-llm-x34-wt`)  
 **Base:** `origin/main` @ `28da20d1`  
-**Version:** 0.2.2 → **0.2.3**  
+**Version:** 0.2.2 -> **0.2.3**  
 **Gates:** no push / no Fly / no Ollama recreate / no QLoRA retrain unless operator go.
 
-## Pass 0 — audit
+## Pass 0 - audit
 
 | Severity | Finding |
 |----------|---------|
-| P0 | SYSTEM / corpus omit **ArN pack** prices (`arn-tokens-1k` 1,000 ($10) · `10k` 7,900 ($79) · `100k` 69,000 ($690)) |
+| P0 | SYSTEM / corpus omit **ArN pack** prices (`arn-tokens-1k` 1,000 ($10) | `10k` 7,900 ($79) | `100k` 69,000 ($690)) |
 | P0 | SYSTEM / corpus omit **Rider** Solo/Team/Fleet and **Warrant** $8 Solo add-on |
-| P1 | Pilot funnel only names ArN redeem — missing public `/claim` door |
+| P1 | Pilot funnel only names ArN redeem - missing public `/claim` door |
 | P1 | No **CuNi** co-lead framing; no Lab Pass **parts** composition; TeachAid / AgentHQ honesty gaps |
 | P1 | Host does not refuse invent-rider-JWT / invent-warrant-receipt |
 | P1 | `host.main --health` calls `health()` twice |
@@ -22,9 +22,9 @@
 | P2 | smoke + tests do not pin pack / Rider / claim needles |
 | OK | Baseline pytest **14 passed**; `smoke_prices` ok **0.2.2**; corpus **47** rows; tokens-first Meter/Org/Embed/Lab Pass/PERsiST locked |
 
-**Score (subjective):** product-surface honesty ~72 → **~93** after fixes.
+**Score (subjective):** product-surface honesty ~72 -> **~93** after fixes.
 
-## Passes 1–34
+## Passes 1-34
 
 1. Bump package story to **0.2.3** in `__init__.py`.
 2. Expand **SYSTEM_PROMPT**: ArN pack prices tokens-first (1k/10k/100k + arn-team).
@@ -64,18 +64,18 @@
 ## Verify
 
 ```
-python -m pytest tests -q          → 19 passed
-python scripts/smoke_prices.py     → ok slid-llm 0.2.3 tokens-first smoke
-python -m slid_llm.corpus --repo … → 52 rows (discovery + priced QAs)
+python -m pytest tests -q          -> 19 passed
+python scripts/smoke_prices.py     -> ok slid-llm 0.2.3 tokens-first smoke
+python -m slid_llm.corpus --repo ... -> 52 rows (discovery + priced QAs)
 ```
 
 ## Deferred (operator)
 
-- [x] `ollama create slid-llm -f Modelfile` (2026-12-07 — tag `slid-llm:latest` 4.7 GB from ×34 Modelfile; smoke Meter + packs/Rider Solo tokens-first OK)
+- [x] `ollama create slid-llm -f Modelfile` (2026-12-07 - tag `slid-llm:latest` 4.7 GB from x34 Modelfile; smoke Meter + packs/Rider Solo tokens-first OK)
 - [ ] QLoRA `--rebuild-corpus` retrain on GPU
 - [ ] Push `betterment/x34-slid-llm` / PR
 - [ ] Merge/GGUF recreate if weights should carry new Q&A
 
 ## Product frame sealed
 
-ArN = OS desk · PSI = thrift engine · Rider = identity · CuNi = exactness co-lead · slid-llm = lab-grounded local chat for that story.
+ArN = OS desk | PSI = thrift engine | Rider = identity | CuNi = exactness co-lead | slid-llm = lab-grounded local chat for that story.

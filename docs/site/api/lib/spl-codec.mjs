@@ -2,7 +2,7 @@
  * Public web orchestrator for HTML/CSS/JS/JSON demos.
  *
  * ZRW (when the engine file is on this host) is the only lab occupant.
- * gzip-9 / brotli-11 are Node zlib — host fallbacks, opponents on a
+ * gzip-9 / brotli-11 are Node zlib - host fallbacks, opponents on a
  * scoreboard, never "ours." Frames still wrap them as kinds 3/4 so old
  * blobs decode; encode results now set host_fallback when they win.
  *

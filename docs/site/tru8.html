@@ -6,7 +6,7 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>TRU8 — zeros specialist · Slid Phi Labs</title>
+  <title>TRU8 - zeros specialist | Slid Phi Labs</title>
   <meta name="description" content="TRU8 packs all-zero data to 8 bytes and restores every zero. Public zeros specialist. npm @cptasz13/tru8."/>
   <meta name="theme-color" content="#f7f6f2"/>
   <meta name="robots" content="index,follow"/>
@@ -17,15 +17,15 @@
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Slid Phi Labs"/>
-  <meta property="og:title" content="TRU8 — zeros specialist"/>
-  <meta property="og:description" content="All-zero data → 8 bytes, round-trip."/>
+  <meta property="og:title" content="TRU8 - zeros specialist"/>
+  <meta property="og:description" content="All-zero data -> 8 bytes, round-trip."/>
   <meta property="og:url" content="https://www.slidphilabs.com/tru8"/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="TRU8 — zeros specialist"/>
-  <meta name="twitter:description" content="All-zero data → 8 bytes, round-trip."/>
+  <meta name="twitter:title" content="TRU8 - zeros specialist"/>
+  <meta name="twitter:description" content="All-zero data -> 8 bytes, round-trip."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TRU8 — zeros specialist · Slid Phi Labs","description":"TRU8 packs all-zero data to 8 bytes and restores every zero. Public zeros specialist. npm @cptasz13/tru8.","url":"https://www.slidphilabs.com/tru8","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TRU8 - zeros specialist | Slid Phi Labs","description":"TRU8 packs all-zero data to 8 bytes and restores every zero. Public zeros specialist. npm @cptasz13/tru8.","url":"https://www.slidphilabs.com/tru8","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
   <link rel="stylesheet" href="/assets/voice/voice.css?v=50"/>
 <link rel="stylesheet" href="/assets/chrome.css?v=54"/>
 </head>
@@ -60,7 +60,7 @@
     <div class="spl-pair">
       <div class="spl-card">
         <h3>What it does</h3>
-        <p>1 000 000 zeros → 8 bytes. Decode restores every zero.</p>
+        <p>1 000 000 zeros -> 8 bytes. Decode restores every zero.</p>
       </div>
       <div class="spl-card">
         <h3>Where</h3>
@@ -116,10 +116,10 @@
           src.value = "the cat sat on the mat. ".repeat(40);
           setStatus("Repeated sentence loaded. Encode to see leftover vs brotli vs gzip.");
         } else if (mode === "zeros") {
-          src.value = "(10,000 int32 zeros — sent as corpus, not as this text)";
+          src.value = "(10,000 int32 zeros - sent as corpus, not as this text)";
           setStatus("Flagship sample. Expect method zrw and 8 packed bytes.");
         } else if (mode === "ramp") {
-          src.value = "(10,000 ramping int32s — sent as corpus, not as this text)";
+          src.value = "(10,000 ramping int32s - sent as corpus, not as this text)";
           setStatus("Ramp sample. Expect a tiny ZRW payload.");
         }
       };
@@ -133,7 +133,7 @@
       for (let i = 0; i < buf.length; i++) bin += String.fromCharCode(buf[i]);
       lastRawB64 = btoa(bin);
       mode = "bytes";
-      src.value = f.name + " · " + buf.length + " bytes";
+      src.value = f.name + " | " + buf.length + " bytes";
       setStatus("File staged. Encode sends the bytes, not the filename.");
     };
 
@@ -145,7 +145,7 @@
     }
 
     document.getElementById("encode").onclick = async () => {
-      setStatus("Encoding…");
+      setStatus("Encoding...");
       out.hidden = true;
       restored.hidden = true;
       const r = await fetch("/api/compress", {
@@ -155,7 +155,7 @@
       });
       const j = await r.json();
       if (!r.ok || !j.ok) {
-        setStatus(j.error || "encode failed · open the 24h box if this is your first POST");
+        setStatus(j.error || "encode failed | open the 24h box if this is your first POST");
         return;
       }
       const rows = [
@@ -164,7 +164,7 @@
         ["raw", j.raw_bytes],
         ["packed", j.packed_bytes],
         ["frame", j.frame_bytes],
-        ["flagship 8 B", j.claim_check && j.claim_check.matches_flagship_8b_on_10k ? "yes" : "—"],
+        ["flagship 8 B", j.claim_check && j.claim_check.matches_flagship_8b_on_10k ? "yes" : "-"],
       ];
       document.getElementById("summary").innerHTML = rows
         .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
@@ -176,7 +176,7 @@
       packed.value = j.packed_b64 || "";
       out.hidden = false;
       const claim = j.claim_check && j.claim_check.matches_flagship_8b_on_10k
-        ? " Flagship: 10k zeros → 8 bytes."
+        ? " Flagship: 10k zeros -> 8 bytes."
         : "";
       setStatus("Encoded with " + j.method + "." + claim);
     };
@@ -199,7 +199,7 @@
         ? text.slice(0, 4000)
         : (j.raw_bytes + " bytes restored");
       restored.hidden = false;
-      setStatus("Decoded · " + j.raw_bytes + " bytes");
+      setStatus("Decoded | " + j.raw_bytes + " bytes");
     };
   </script>
   <script src="/assets/voice/voice.js?v=1" defer></script>

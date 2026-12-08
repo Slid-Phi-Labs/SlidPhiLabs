@@ -1,4 +1,4 @@
-# Time to first success — awlpay
+# Time to first success - awlpay
 
 Dated: 2026-11-29.
 

@@ -1,4 +1,4 @@
-# Perf budget — lab-dashboard
+# Perf budget - lab-dashboard
 
 Product: **lab-dashboard**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

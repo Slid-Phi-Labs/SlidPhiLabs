@@ -1,4 +1,4 @@
-"""Host door tests — refuse paths + mocked Ollama response."""
+"""Host door tests - refuse paths + mocked Ollama response."""
 
 from __future__ import annotations
 

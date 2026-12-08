@@ -1,4 +1,4 @@
-# Time to first success — cuni-audit
+# Time to first success - cuni-audit
 
 Dated: 2026-11-29.
 

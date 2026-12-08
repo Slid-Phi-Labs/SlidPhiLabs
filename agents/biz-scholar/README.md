@@ -1,4 +1,4 @@
-# Software-Business Scholar — operator manual
+# Software-Business Scholar - operator manual
 
 Researches pricing, market, and competitors. See [CHARTER.md](CHARTER.md).
 
@@ -15,12 +15,12 @@ python -m unittest tests.test_runner -v
 ```
 
 `lookup` searches Tavily (auto-deposited to the Slidphiclepedia).
-`brief` writes a cited DRAFT memo into `briefs/` — numbers carry
+`brief` writes a cited DRAFT memo into `briefs/` - numbers carry
 source + URL + date, and nothing reprices from a memo.
 
 ## Layout
 
-- `runner.py` — status, lookup, brief, review, ledger, seat, recall.
-- `scope.json` — warrant: `briefs/` takes writes, reads pinned.
-- `briefs/` — draft memos. Created on first brief.
-- `ledger.jsonl` — receipt per action.
+- `runner.py` - status, lookup, brief, review, ledger, seat, recall.
+- `scope.json` - warrant: `briefs/` takes writes, reads pinned.
+- `briefs/` - draft memos. Created on first brief.
+- `ledger.jsonl` - receipt per action.

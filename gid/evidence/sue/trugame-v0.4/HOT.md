@@ -1,4 +1,4 @@
-# Hot-path measure — trugame-v0.4
+# Hot-path measure - trugame-v0.4
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

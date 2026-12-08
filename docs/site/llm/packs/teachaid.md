@@ -1,4 +1,4 @@
-# TEACHAiD — LLM prompt pack
+# TEACHAiD - LLM prompt pack
 
 Status: **suspended / not on sale / residual**. Host stopped. Do not
 offer checkout or cite teachaid.fly.dev as live. Historical plan sheet
@@ -28,4 +28,4 @@ get a redirect, not an improvisation. Spoken neural voices stay off on
 Free, Trial, and Student; they come with Student + Voice or a school
 voice pack.
 Page: https://www.slidphilabs.com/teachaid
-Checkout: none — suspended, not on sale
+Checkout: none - suspended, not on sale

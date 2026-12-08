@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-# zrw_verify.py — public proof harness (MIT)
-# Verify ZRW zeros×10k → 8 B without installing the product engine.
+# zrw_verify.py - public proof harness (MIT)
+# Verify ZRW zerosx10k -> 8 B without installing the product engine.
 # Default: live product rail POST /api/process (urllib only).
 # Optional: --local http://127.0.0.1:8788 after `make local` in slidphi.
 #
 # Usage:
-#   python3 zrw_verify.py                  # synthesizes int32 zeros×10k
+#   python3 zrw_verify.py                  # synthesizes int32 zerosx10k
 #   python3 zrw_verify.py zeros10k.bin     # raw int32 LE zeros (40_000 B)
 #   python3 zrw_verify.py --make-zeros zeros10k.bin && python3 zrw_verify.py zeros10k.bin
 #
-# Cadence 33·66·999 · residual only · domain supremacy · no universal #1
-# https://www.slidphilabs.com/stand · https://www.slidphilabs.com/api/stand
+# Cadence 33|66|999 | residual only | domain supremacy | no universal #1
+# https://www.slidphilabs.com/stand | https://www.slidphilabs.com/api/stand
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ from typing import Any, Dict, Optional, Tuple
 
 DEFAULT_API = "https://www.slidphilabs.com"
 N_INTS = 10_000
-RAW_BYTES = N_INTS * 4  # int32 LE zeros×10k
+RAW_BYTES = N_INTS * 4  # int32 LE zerosx10k
 
 
 def make_zeros_i32(n: int = N_INTS) -> bytes:
@@ -181,28 +181,28 @@ def bench(path: Optional[Path], api_base: str) -> Dict[str, Any]:
         print(
             f"{'GRADE':24} "
             f"{'PASS' if ok else 'CHECK'}  "
-            f"claim zeros×10k → 8 B · field gz={row['gz']} br={row['br']}"
+            f"claim zerosx10k -> 8 B | field gz={row['gz']} br={row['br']}"
         )
         row["grade"] = "PASS" if ok else "CHECK"
-        row["claim"] = "ZRW zeros×10k → 8 B"
+        row["claim"] = "ZRW zerosx10k -> 8 B"
     return row
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Public ZRW proof harness (MIT) — no engine install")
+    ap = argparse.ArgumentParser(description="Public ZRW proof harness (MIT) - no engine install")
     ap.add_argument("paths", nargs="*", help="raw int32 LE files (e.g. zeros10k.bin)")
     ap.add_argument("--api", default=DEFAULT_API, help="API base (default www.slidphilabs.com)")
     ap.add_argument(
         "--make-zeros",
         metavar="PATH",
-        help="write int32 LE zeros×10k corpus and exit",
+        help="write int32 LE zerosx10k corpus and exit",
     )
     ap.add_argument("--json", action="store_true", help="print machine JSON after table")
     args = ap.parse_args(argv)
 
     if args.make_zeros:
         p = write_zeros_bin(Path(args.make_zeros))
-        print(f"wrote {p} ({p.stat().st_size} bytes int32 zeros×{N_INTS})")
+        print(f"wrote {p} ({p.stat().st_size} bytes int32 zerosx{N_INTS})")
         return 0
 
     rows = []
@@ -213,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
             rows.append(bench(Path(p), args.api))
 
     if args.json:
-        print(json.dumps({"ok": True, "rows": rows, "law": "residual only · domain-honest"}, indent=2))
+        print(json.dumps({"ok": True, "rows": rows, "law": "residual only | domain-honest"}, indent=2))
     return 0
 
 

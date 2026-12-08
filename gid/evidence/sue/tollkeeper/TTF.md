@@ -1,4 +1,4 @@
-# Time to first success — tollkeeper
+# Time to first success - tollkeeper
 
 Dated: 2026-11-29.
 

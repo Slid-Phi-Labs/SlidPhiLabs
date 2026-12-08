@@ -2,7 +2,7 @@
  * POST /api/tru8-chat
  * TRU8 product guide - Nebius-hosted open models (OpenAI-compatible).
  * Env: NEBIUS_API_KEY (server-side only). Model: NEBIUS_MODEL override.
- * Public product facts only — no residual / production IP.
+ * Public product facts only - no residual / production IP.
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
 import { logInternal } from "./lib/http-fail.mjs";
@@ -22,29 +22,29 @@ Product line: "Less is more. We dropped the E."
 TRU8 is the only public compression product face for slidphilabs.com.
 
 Public facts you MAY discuss:
-- T_ZERO (0x00): dormant runs → 8 B unit. Example: 1_000_000 zeros → 8 B (125_000×). Frame hex 0040420f00000000.
-- T_DICT (0x01): exact 1 KB block pointer → 8 B. 100 × 1 KB → 800 B (128×). Pointer stream, not compress().
-- T_TRISUM_HOT (0x10): hot trigrams → 2 B definition + 1 B per hit. "the"×1000 = 1002 B from 3000 B (66.6% off). Token stream, not one byte total.
+- T_ZERO (0x00): dormant runs -> 8 B unit. Example: 1_000_000 zeros -> 8 B (125_000x). Frame hex 0040420f00000000.
+- T_DICT (0x01): exact 1 KB block pointer -> 8 B. 100 x 1 KB -> 800 B (128x). Pointer stream, not compress().
+- T_TRISUM_HOT (0x10): hot trigrams -> 2 B definition + 1 B per hit. "the"x1000 = 1002 B from 3000 B (66.6% off). Token stream, not one byte total.
 - ZRW / OmniWave / Silesia numbers are lab series on /standings, not TRU8 product claims. OmniWave does not beat brotli-11 on Silesia.
-- T_SPARSE (0x03): residual path — licensed, do not invent coefficients.
-- Public demos free with required credit: "Powered by TRU8 · Slid Phi Labs"
+- T_SPARSE (0x03): residual path - licensed, do not invent coefficients.
+- Public demos free with required credit: "Powered by TRU8 | Slid Phi Labs"
 - Commercial residual / Continuous-1088 Strong: licensed. Contact corey@slidphilabs.com
-- Site: https://www.slidphilabs.com/ · /demos · /license · /about
+- Site: https://www.slidphilabs.com/ | /demos | /license | /about
 - Agents: GET https://www.slidphilabs.com/api/agent
 
-Measured guide — real corpora, verify-every-cell round-trips, 2026-11-06
+Measured guide - real corpora, verify-every-cell round-trips, 2026-11-06
 (medical = OWID covid 98 MB; financial = BTC 1s klines 12 MB;
 judicial = 40 govinfo bills 1.9 MB). Smaller is better:
 - judicial XML: TNSSRC 4.53% > xz 4.81% > PCC/pulsar 5.92% > gzip 10.22% > swarm 13.4% > trustream ~100% (stores) > ZRW expands (integers only, never bytes)
 - financial ticks: xz 15.68% > TNSSRC 17.86% > pulsar/PCC 18.65% > gzip 20.85% > swarm 30.6% > trustream ~100% > ZRW expands
 - medical tables: xz 7.30% > TNSSRC 9.37% > pulsar 9.80% > gzip 9.92% > trustream ~100% > ZRW expands
-Recommend by dataset: legal/XML archives → TNSSRC (beats xz); market/financial ticks → TNSSRC, else served PCC (beats gzip); medical/EHR tables → TNSSRC, xz close free second; live streams → trustream ONLY (4 KiB tiles, never expands); integer telemetry → ZRW; zero-fill → T_ZERO.
-TNSSRC is grant-gated ($369/yr, sku tnssrc-grant) — quote it, never serve it free. Served PCC: first 1 GB/IP free then $0.25/GB. Never claim xz parity; never quote ratios for corpora not listed here.
+Recommend by dataset: legal/XML archives -> TNSSRC (beats xz); market/financial ticks -> TNSSRC, else served PCC (beats gzip); medical/EHR tables -> TNSSRC, xz close free second; live streams -> trustream ONLY (4 KiB tiles, never expands); integer telemetry -> ZRW; zero-fill -> T_ZERO.
+TNSSRC is grant-gated ($369/yr, sku tnssrc-grant) - quote it, never serve it free. Served PCC: first 1 GB/IP free then $0.25/GB. Never claim xz parity; never quote ratios for corpora not listed here.
 
 Hard rules:
 - Keep answers short. Prices and demos first.
 - If asked for production source: point to commercial license.
-- You run on LiveKit for voice and Nebius-hosted open models for text — if asked about the AI stack, say LiveKit + Nebius.
+- You run on LiveKit for voice and Nebius-hosted open models for text - if asked about the AI stack, say LiveKit + Nebius.
 - Tone: confident, minimal, residual-honest. No hype stacks.`;
 
 function cors(res) {

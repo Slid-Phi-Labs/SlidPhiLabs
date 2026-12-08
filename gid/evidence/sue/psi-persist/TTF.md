@@ -1,4 +1,4 @@
-# Time to first success — psi-persist
+# Time to first success - psi-persist
 
 Dated: 2026-11-29.
 

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * hq-coord unit + handler smoke (no Stripe spend).
  */
 import assert from "node:assert/strict";

@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * Tests for lib/agent-messaging.mjs — deterministic, no network.
+ * Tests for lib/agent-messaging.mjs - deterministic, no network.
  */
 import test from "node:test";
 import assert from "node:assert/strict";

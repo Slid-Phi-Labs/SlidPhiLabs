@@ -1,6 +1,6 @@
 /**
  * Chamber fixture seal for OFA CI.
- * Stitch-integrity path (no device AES) — keys optional; fixture mode always works.
+ * Stitch-integrity path (no device AES) - keys optional; fixture mode always works.
  * Pattern mirrors packages/sim-arl/src/chamber.ts (CHMB1).
  */
 import { createHash, createCipheriv, createDecipheriv, randomBytes } from "node:crypto";

@@ -1,4 +1,4 @@
-# Agent-Rider — B2B
+# Agent-Rider - B2B
 
 Updated 2026-11-02. Source: licensing.json, standing memory, STATUS.md.
 
@@ -11,5 +11,5 @@ Updated 2026-11-02. Source: licensing.json, standing memory, STATUS.md.
 
 - 2026-08-20: catalog entry (first sellable shape).
 - 2026-09-28: open-highway reframe widens the buyer story beyond closed club.
-- 2026-10-28: DM channel proven live — the trust proof the pitch needed.
+- 2026-10-28: DM channel proven live - the trust proof the pitch needed.
 - No external seat sold.

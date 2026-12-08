@@ -1,5 +1,5 @@
 /**
- * Ops dashboard 0.1.0 — JSON snapshot from feed/ledger readers.
+ * Ops dashboard 0.1.0 - JSON snapshot from feed/ledger readers.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * buildDashboard({ readers, nowMs }) assembles
@@ -53,7 +53,7 @@ const DEFAULT_READERS = {
 
 /**
  * Build the ops dashboard snapshot.
- * @param {object} [opts] { readers, nowMs } — readers are sync or async.
+ * @param {object} [opts] { readers, nowMs } - readers are sync or async.
  */
 export async function buildDashboard(opts = {}) {
   const o = isPlainObject(opts) ? opts : {};

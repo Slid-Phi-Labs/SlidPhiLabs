@@ -1,5 +1,5 @@
 /**
- * Ops feed 0.1.0 — append-only operator event feed with in-memory tail.
+ * Ops feed 0.1.0 - append-only operator event feed with in-memory tail.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Events: run_completed, cap_tripped, payout_sent, dispute_opened.

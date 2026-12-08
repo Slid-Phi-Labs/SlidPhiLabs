@@ -61,7 +61,7 @@ def status(home):
         "network: %s" % seat.get("network", NETWORK),
         "allows: %s" % (", ".join(seat.get("allows", [])) or "(none)"),
         "cap_usd: %s" % seat.get("cap_usd", 0),
-        "claim token: %s" % ("present (env only)" if key_present(seat) else "absent — paid calls closed"),
+        "claim token: %s" % ("present (env only)" if key_present(seat) else "absent - paid calls closed"),
     ])
 
 

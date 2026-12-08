@@ -1,4 +1,4 @@
-# Time to first success — cuni-parse
+# Time to first success - cuni-parse
 
 Dated: 2026-11-29.
 

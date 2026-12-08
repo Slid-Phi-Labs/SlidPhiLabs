@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/catalog — MCP catalog + storefront skills +
+ * GET|POST /api/catalog - MCP catalog + storefront skills +
  * release attestation route.
  *
  * Dispatches by `action` (query for GET, body or query for POST):

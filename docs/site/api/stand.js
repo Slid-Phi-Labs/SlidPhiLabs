@@ -1,6 +1,6 @@
 /**
- * GET /api/stand — public proof board JSON (Gate 2 ZRW zeros×10k)
- * CrewHive: minimal verifiable surface · no residue
+ * GET /api/stand - public proof board JSON (Gate 2 ZRW zerosx10k)
+ * CrewHive: minimal verifiable surface | no residue
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
 import { encode as splEncode, decode as splDecode, inputToRaw } from "./lib/spl-codec.mjs";
@@ -67,7 +67,7 @@ async function handler(req, res) {
       beats_brotli11: zrw_B < field.brotli11_B,
     },
     grade: pass ? "PASS" : "FAIL",
-    claim: "ZRW zeros×10k → 8 B on structured-int domain",
+    claim: "ZRW zerosx10k -> 8 B on structured-int domain",
     not_claim: "universal #1",
     proof_py: "/slidphilabs_public_proof.py",
     verify_harness: "/zrw_verify.py",
@@ -75,7 +75,7 @@ async function handler(req, res) {
     harness_ledger: "/lab/ZRW_VERIFY_HARNESS_LATEST.json",
     flagship_bench: "/lab/ZRW_ZEROS_10K_BENCH_LATEST.json",
     outsider: "curl -sS https://www.slidphilabs.com/zrw_verify.py | python3 -  # or download zeros10k.bin",
-    motto: "In His name we code · through it we live",
+    motto: "In His name we code | through it we live",
     at: new Date().toISOString(),
   });
 }

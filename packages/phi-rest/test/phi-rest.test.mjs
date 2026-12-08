@@ -1,5 +1,5 @@
 /**
- * phi-rest — offline unit tests (no network, no build step).
+ * phi-rest - offline unit tests (no network, no build step).
  * Covers the real cloak/open + split/join crypto path and the
  * createRest / bootRest RAM-serve path with temp-dir fixtures.
  */

@@ -116,7 +116,7 @@ def search(conn, query, lat=None, lon=None, max_km=None, blocked=(), top_k=5, no
                     "score": round(0.7 * text + 0.3 * prox, 4),
                     "why": "subjects [%s]%s" % (
                         ", ".join(s for s in subjects.split() if s in terms),
-                        " · %.1f km away" % dist if dist is not None else "")})
+                        " | %.1f km away" % dist if dist is not None else "")})
     out.sort(key=lambda e: -e["score"])
     return out[:top_k]
 

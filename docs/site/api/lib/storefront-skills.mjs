@@ -1,5 +1,5 @@
 /**
- * Storefront skills 0.1.0 — frozen SKU reader for the priced surfaces.
+ * Storefront skills 0.1.0 - frozen SKU reader for the priced surfaces.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, in-memory: no disk, no network. The price table

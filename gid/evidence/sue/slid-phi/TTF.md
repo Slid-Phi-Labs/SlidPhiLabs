@@ -1,4 +1,4 @@
-# Time to first success — slid-phi
+# Time to first success - slid-phi
 
 Dated: 2026-11-29.
 

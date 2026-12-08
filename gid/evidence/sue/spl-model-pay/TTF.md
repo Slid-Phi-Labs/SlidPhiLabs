@@ -1,4 +1,4 @@
-# Time to first success — spl-model-pay
+# Time to first success - spl-model-pay
 
 Dated: 2026-11-29.
 

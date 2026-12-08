@@ -16640,7 +16640,7 @@ class LocalVideoTrack extends LocalTrack {
             targetBitrate: v.targetBitrate,
             timestamp: v.timestamp
           };
-          // locate the appropriate remote-inbound-rtp item
+          // locate the appropriate remote-inbound-rtp item
           const r = stats.get(v.remoteId);
           if (r) {
             vs.jitter = r.jitter;

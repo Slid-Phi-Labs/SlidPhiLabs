@@ -1,12 +1,12 @@
 /**
- * Sub-riders 0.1.0 — deterministically derived child riders with scoped caps.
+ * Sub-riders 0.1.0 - deterministically derived child riders with scoped caps.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free: a child id is a SHA-256
  * derivation of (parent_rider, canonical scope); no network, no clock in the
  * id path. Revoking a parent kills its whole subtree: verify walks to the
  * root and fails on any revoked ancestor. Storage is an injectable Map-like
- * store ({ get, set, has }); the default is a process-memory Map — NOTHING
+ * store ({ get, set, has }); the default is a process-memory Map - NOTHING
  * persists across restarts unless the caller injects a store, so production
  * routes must pass { store } explicitly. File-backed option:
  * createFileMapStore from ./standing-rider.mjs (shared factory); tests

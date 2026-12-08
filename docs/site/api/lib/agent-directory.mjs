@@ -1,5 +1,5 @@
 /**
- * Agent directory 0.1.0 — rider agents ranked by benchhaus score.
+ * Agent directory 0.1.0 - rider agents ranked by benchhaus score.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, in-memory: no disk, no network. list() sorts by
@@ -7,7 +7,7 @@
  *
  * Score verification: finite scores are clamped to 0..100 (benchhaus SiAi
  * scale; 0..1-scale callers pass through unchanged). Unknown scores
- * (missing, null, blank, or unparseable) map to AGENT_SCORE_PRIOR — a
+ * (missing, null, blank, or unparseable) map to AGENT_SCORE_PRIOR - a
  * neutral 50 that never outranks a measured agent. Unknown is never 1.0
  * (or 100): an unmeasured agent must not rank as perfect.
  */

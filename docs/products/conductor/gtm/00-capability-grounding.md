@@ -1,4 +1,4 @@
-# Conductor GTM — capability grounding (the only claims GTM may make)
+# Conductor GTM - capability grounding (the only claims GTM may make)
 
 Status: INTERNAL DRAFT. Every customer-facing claim in this folder must
 trace to a row below. Anything not listed here is NOT claimable.
@@ -25,7 +25,7 @@ trace to a row below. Anything not listed here is NOT claimable.
   tests/platform.test.mjs` in `C:\Users\ptasz\conductor` against the
   EXISTING `dist/` build: **52 pass, 0 fail** (tests import `../dist/*.js`).
 - NOT verified here: a fresh `tsc` build (would write `dist/` in the x100
-  conductor track's fence — out of scope for this GTM track), a live deploy,
+  conductor track's fence - out of scope for this GTM track), a live deploy,
   Wrangler run, or Artifacts binding (README Deploy says a manual
   `wrangler login` is still needed; psi goals.md lists "Conductor demo fully
   reproducible on user machine (needs user-side wrangler run)" as open).

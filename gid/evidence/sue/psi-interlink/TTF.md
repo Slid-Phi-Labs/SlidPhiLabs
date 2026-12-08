@@ -1,4 +1,4 @@
-# Time to first success — psi-interlink
+# Time to first success - psi-interlink
 
 Dated: 2026-11-29.
 

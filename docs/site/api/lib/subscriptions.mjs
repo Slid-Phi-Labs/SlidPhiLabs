@@ -1,5 +1,5 @@
 /**
- * Subscriptions 0.1.0 — recurring rider entitlements with proration math.
+ * Subscriptions 0.1.0 - recurring rider entitlements with proration math.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * createSubscription({ rider_id, sku, interval, amount_cents }) records a
@@ -24,7 +24,7 @@ import { homedir, tmpdir } from "node:os";
 /**
  * User-local persistent home for the subs ledger. Subscriptions must
  * survive reboots and logins on boxes with no AUTH_DIR, so the last
- * fallback is ~/.acn — never the temp dir (entries there evaporate and
+ * fallback is ~/.acn - never the temp dir (entries there evaporate and
  * paid seats would be forgotten).
  */
 function userLocalSubsDir() {
@@ -74,7 +74,7 @@ function blank() {
 /**
  * Shared fail-closed loader (lib/failclosed-store.mjs): a missing file is
  * an empty book, but a corrupt file THROWS CorruptStoreError instead of
- * returning a blank book — a blank book would silently forget active
+ * returning a blank book - a blank book would silently forget active
  * subscriptions and their next_due clock. Every public entry maps the
  * throw to a fail-closed { ok:false, error:"corrupt_store" } envelope via
  * loadOrCorrupt() and returns before any save, so a corrupt file is never

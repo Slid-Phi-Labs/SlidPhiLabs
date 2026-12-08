@@ -3,7 +3,7 @@
  *
  * Same Solana signature / Base txHash cannot mint a second order or suite job
  * across /api/x402-products and /api/x402-suite. Durable on the Fly volume
- * (AUTH_DIR=/data) via exclusive-create files — one file per spent proof.
+ * (AUTH_DIR=/data) via exclusive-create files - one file per spent proof.
  *
  * Skip keys: empty, "dev-bypass" (X402_DEV_BYPASS rail).
  */
@@ -39,7 +39,7 @@ function spentDir() {
  * Normalize a payment proof id for ledger keys.
  * - EVM: lowercase 0x + 64 hex
  * - Solana base58: as-is (case-sensitive)
- * - namespaced keys (eip155:8453:0x… / sol:…) preserved with lowercased hash part
+ * - namespaced keys (eip155:8453:0x... / sol:...) preserved with lowercased hash part
  */
 export function normalizeTxKey(raw) {
   if (raw == null) return "";

@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/depot — gitdepot receipt route.
+ * GET|POST /api/depot - gitdepot receipt route.
  *
  * Dispatches by `action` (query for GET, body or query for POST):
  *   GET  verify | price | repo-get | repos-list | pr-get | prs-list | blame

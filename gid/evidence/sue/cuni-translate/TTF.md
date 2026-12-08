@@ -1,4 +1,4 @@
-# Time to first success — cuni-translate
+# Time to first success - cuni-translate
 
 Dated: 2026-11-29.
 

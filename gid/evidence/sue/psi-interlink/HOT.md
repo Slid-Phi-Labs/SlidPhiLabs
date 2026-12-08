@@ -1,4 +1,4 @@
-# Hot-path measure — psi-interlink
+# Hot-path measure - psi-interlink
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

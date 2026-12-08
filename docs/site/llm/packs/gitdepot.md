@@ -1,4 +1,4 @@
-# GitDepot — LLM prompt pack (beta)
+# GitDepot - LLM prompt pack (beta)
 
 Invite-only git hosting with receipted operations. $15/seat/month
 (sku `gitdepot-seat`), $150/seat/year (sku `gitdepot-seat-year`); 100 GB
@@ -16,5 +16,5 @@ POST issue | verify | repo-create | branch-create | commit-record
 ```
 
 Rules: reads before writes (price, then act); a `null` issue result is a
-400 — fix the input, don't retry identical. Every mutation keeps its
+400 - fix the input, don't retry identical. Every mutation keeps its
 receipt. Status beta: route verified in code, served instance invite-only.

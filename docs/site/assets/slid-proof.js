@@ -1,5 +1,5 @@
 /**
- * Slid Phi Labs — live proof bar + standings hydrate helper
+ * Slid Phi Labs - live proof bar + standings hydrate helper
  * Polls /api/phi/metrics + /standings.json. Static fallbacks already match published 8 B records.
  */
 (function slidProofInit() {
@@ -62,7 +62,7 @@
             m.flagship_zeros_10k_zrw_bytes + " B"
           );
         $all("[data-slid=alive]").forEach((el) => {
-          el.textContent = m.alive ? "alive" : "—";
+          el.textContent = m.alive ? "alive" : "-";
           el.classList.toggle("gold", !!m.alive);
         });
       }

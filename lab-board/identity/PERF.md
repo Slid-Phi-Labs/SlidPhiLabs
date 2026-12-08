@@ -1,4 +1,4 @@
-# Perf budget — lab-identity
+# Perf budget - lab-identity
 
 Product: **lab-identity**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

@@ -1,4 +1,4 @@
-# Time to first success — lab-db
+# Time to first success - lab-db
 
 Dated: 2026-11-29.
 

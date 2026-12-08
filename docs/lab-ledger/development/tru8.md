@@ -1,4 +1,4 @@
-# TRU8 — development
+# TRU8 - development
 
 Updated 2026-11-02. Source: git log, wiki, STATUS.md.
 

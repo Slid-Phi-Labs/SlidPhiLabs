@@ -1,5 +1,5 @@
 /**
- * spl-model-pay — model-based dynamic pricing engine.
+ * spl-model-pay - model-based dynamic pricing engine.
  *
  * op cost = model rates x measured tokens; customer price = op x 1.19,
  * rounded DOWN to the cent so the margin can never exceed 19%.

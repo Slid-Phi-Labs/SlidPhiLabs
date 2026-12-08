@@ -1,4 +1,4 @@
-﻿# Security prove log — cuni-parse
+# Security prove log - cuni-parse
 
 Dated: 2026-11-29.
 
@@ -12,7 +12,7 @@ Result: **blocked** on this host (`Application Control policy has blocked this f
 
 ## Offline review
 
-- Entry: `parse_decl` — no network, no secrets in API.
-- Fail closed: unknown language → `None` (documented in README Usage).
+- Entry: `parse_decl` - no network, no secrets in API.
+- Fail closed: unknown language -> `None` (documented in README Usage).
 
 Muse: add SECURITY.md threats (Wave A2). Re-run prove when toolchain unblocked; paste output here.

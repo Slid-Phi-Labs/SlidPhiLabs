@@ -1,5 +1,5 @@
 /**
- * POST /api/eval-card — vendor eval card (BenchHaus FIRST suites).
+ * POST /api/eval-card - vendor eval card (BenchHaus FIRST suites).
  * Runs the offline self-graded suites against a caller-supplied spec
  * (or defaults) and returns the digest-verified receipt plus quote.
  * Box trial door for browsers; usage-metered on spec bytes otherwise.
@@ -36,8 +36,8 @@ async function handler(req, res) {
       product: "eval-card",
       engine: "benchhaus",
       engineVersion: BENCHHAUS_VERSION,
-      how: "POST { benchhaus?: {...overrides} } — offline FIRST suites, digest-verified receipt",
-      pair: "GET /api/bench (live numbers) · /standings (records)",
+      how: "POST { benchhaus?: {...overrides} } - offline FIRST suites, digest-verified receipt",
+      pair: "GET /api/bench (live numbers) | /standings (records)",
     });
   }
   if (req.method !== "POST") {

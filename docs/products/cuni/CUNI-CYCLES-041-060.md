@@ -1,4 +1,4 @@
-# Track Cuni Products — cycles 041-060 log
+# Track Cuni Products - cycles 041-060 log
 
 Fence: writes only in `Agent-Rider-Network/arms` and
 `SlidPhiLabs/docs/products/cuni`. Read-only elsewhere; shared protocol
@@ -28,7 +28,7 @@ SlidPhiLabs `work/side-channel-mitigations-2026-11-28`.
 | 056 | Golden receipt deep check | Opened `golden/golden_receipt.json` + pubkey + README: version `cuni-audit-envelope/1`, audit `cuni-arms/golden`, action `run.started`, verdict `RECORDED`, pubkey 64 hex chars; no generator script in folder | Shape pinned in tests; missing generator recorded DRIFT-NOTES #4 |
 | 057 | Example coverage audit | `verify_offline.py` read line-by-line: 5 checks (check envelope, emit+ingest envelopes, seats key ids = 2, golden verify, tamper negative VerifyFailure); exits 1 on first FAIL | Coverage real for all 4 arms; unchanged, still 5/5 |
 | 058 | Durable edge tests added | New `test_wrapper_edges.py` (this folder): constants vs manifests + server field sets, clean-error matrix (4 wrappers x 4 bad receipts), cap, emit injection, ingest alias/case, golden shape, README/plan wording regressions | 11 tests; combined run next cycle |
-| 059 | Drift notes for outside-fence items | New `DRIFT-NOTES.md`: ingest MAX_OUT gap, llms $0.05 surface question, PRODUCT-CATALOG 9-arm name collision, golden generator absent, TAMPERRED spelling, check `--timeout 10` internal detail — each with file:line and exact ask | Nothing outside fence edited; asks are explicit |
+| 059 | Drift notes for outside-fence items | New `DRIFT-NOTES.md`: ingest MAX_OUT gap, llms $0.05 surface question, PRODUCT-CATALOG 9-arm name collision, golden generator absent, TAMPERRED spelling, check `--timeout 10` internal detail - each with file:line and exact ask | Nothing outside fence edited; asks are explicit |
 | 060 | Batch gate + fence close | `pytest test_wrapper_edges.py test_products.py -v` = 17 passed, 44 subtests; verify_offline 5/5 (inside test_example_runs_green + direct run at 042); protocol 37; porcelain re-checked both fences | See close note below |
 
 Close note (060): delta vs open = edited `arms/README.md` (tracked,
@@ -41,7 +41,7 @@ and this log. No file outside the two fence folders was written.
 Manifest JSON files gained a trailing newline on rewrite. Pytest
 `__pycache__` churn inside the cuni folder only. Rollback: every edit
 is uncommitted; revert by discarding these working-tree changes
-(operator action — this track never runs checkout/reset/clean).
+(operator action - this track never runs checkout/reset/clean).
 Unresolved: the six DRIFT-NOTES asks (server/catalog/site owners),
 and committing the whole uncommitted layer remains the operator's
 exact ask from the planner handoff.

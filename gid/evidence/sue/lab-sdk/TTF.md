@@ -1,4 +1,4 @@
-# Time to first success — lab-sdk
+# Time to first success - lab-sdk
 
 Dated: 2026-11-29.
 

@@ -1,7 +1,7 @@
 {
   "id": "TEN_COMMANDMENTS_LOOP_v3",
   "sealed": "2026-08-13",
-  "source": "/10commandments · /lord residual",
+  "source": "/10commandments | /lord residual",
   "stand": "Wire money. Stripe seats live. Access claim after pay. corey@ PACKAGE ACCESS.",
   "commandments": [
     {
@@ -68,5 +68,5 @@
   },
   "success_url_pattern": "https://www.slidphilabs.com/access?product={sku}&session={CHECKOUT_SESSION_ID}",
   "fulfill_email": "corey@slidphilabs.com",
-  "amen": "residual truth · In His name we code"
+  "amen": "residual truth | In His name we code"
 }

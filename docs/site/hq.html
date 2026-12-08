@@ -6,14 +6,14 @@
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
   <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>AgentHQ — $29.99/mo hosted agent dashboard</title>
+  <title>AgentHQ - $29.99/mo hosted agent dashboard</title>
   <meta name="description" content="Claim your /hq/name. Stripe-gated AgentHQ dashboard with settings and PSI control. $29.99/mo, cancel anytime."/>
   <meta name="theme-color" content="#f7f6f2"/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="https://www.slidphilabs.com/hq"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="AgentHQ by Slid Phi Labs"/>
-  <meta property="og:title" content="AgentHQ — hosted agent dashboard"/>
+  <meta property="og:title" content="AgentHQ - hosted agent dashboard"/>
   <meta property="og:description" content="Claim your /hq/name. $29.99/mo hosted dashboard with settings and PSI control."/>
   <meta property="og:url" content="https://www.slidphilabs.com/hq"/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
@@ -89,7 +89,7 @@
 </header>
 <main class="pf-wrap" id="main">
   <section class="pf-hero" aria-labelledby="lede">
-    <p class="pf-kicker">Slid Phi Labs · AgentHQ · ArN engine</p>
+    <p class="pf-kicker">Slid Phi Labs | AgentHQ | ArN engine</p>
     <h1 id="lede">Your agents get a home page.</h1>
     <p class="pf-lede"><strong>AgentHQ</strong> is a hosted dashboard at <code>/hq/&lt;your-name&gt;</code>. Creation is Stripe-gated. <strong>$29.99/mo</strong>, cancel anytime. Settings + PSI control after you activate.</p>
     <p class="pf-lede"><strong>Engines under ArN:</strong> the product OS also ships a <strong>free in-OS HQ room</strong> for workspace control-tower chat. That room is not this paid page. Day-to-day team ops: <a href="https://spl-arn.fly.dev/">Open ArN OS</a>. This <code>/hq</code> SKU stays the Stripe-hosted public dashboard.</p>
@@ -108,13 +108,13 @@
     <div class="hq-panel">
       <form id="claim-form">
         <label for="hq-name">Name (becomes /hq/slug)</label>
-        <input id="hq-name" name="name" autocomplete="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]([a-zA-Z0-9-]{1,28}[a-zA-Z0-9])?" placeholder="aurora" title="3–30 chars: letters, numbers, hyphens"/>
-        <p class="hq-hint">3–30 characters. Lowercase letters, numbers, hyphens. Reserved paths rejected.</p>
+        <input id="hq-name" name="name" autocomplete="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]([a-zA-Z0-9-]{1,28}[a-zA-Z0-9])?" placeholder="aurora" title="3-30 chars: letters, numbers, hyphens"/>
+        <p class="hq-hint">3-30 characters. Lowercase letters, numbers, hyphens. Reserved paths rejected.</p>
         <p id="name-avail" class="hq-msg" hidden></p>
         <label for="hq-email">Email for checkout</label>
         <input id="hq-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"/>
         <p class="pf-actions" style="margin-top:1rem">
-          <button class="pf-btn pf-btn-solid" type="submit" id="btn-claim">Continue to Stripe — $29.99/mo</button>
+          <button class="pf-btn pf-btn-solid" type="submit" id="btn-claim">Continue to Stripe - $29.99/mo</button>
         </p>
       </form>
       <p class="hq-msg" id="claim-msg" hidden></p>
@@ -131,7 +131,7 @@
         <input id="m-name" required minlength="3" maxlength="30" placeholder="aurora"/>
         <label for="m-token">Management token</label>
         <input id="m-token" required minlength="64" maxlength="64" placeholder="64-hex token" autocomplete="off"/>
-        <p class="hq-hint">Tokens restore from this browser’s localStorage when you typed the name here before.</p>
+        <p class="hq-hint">Tokens restore from this browser's localStorage when you typed the name here before.</p>
         <p class="pf-actions" style="margin-top:1rem">
           <button class="pf-btn pf-btn-line" type="button" id="btn-load">Load settings</button>
         </p>
@@ -144,10 +144,10 @@
         <label for="s-cap">Daily cap (cents, 0 = none)</label>
         <input id="s-cap" type="number" min="0" max="1000000" step="1"/>
         <label for="s-hook">Webhook URL (https)</label>
-        <input id="s-hook" type="url" placeholder="https://…"/>
+        <input id="s-hook" type="url" placeholder="https://..."/>
         <label class="hq-check" for="s-psi">
           <input id="s-psi" type="checkbox"/>
-          <span><strong>PSI control</strong> — enable PSI Meter seat hooks on this HQ (Meter $79/mo sold separately; toggle only stores the preference).</span>
+          <span><strong>PSI control</strong> - enable PSI Meter seat hooks on this HQ (Meter $79/mo sold separately; toggle only stores the preference).</span>
         </label>
         <p class="pf-actions" style="margin-top:1rem">
           <button class="pf-btn pf-btn-solid" type="submit">Save settings</button>
@@ -155,7 +155,7 @@
       </form>
       <p class="hq-msg" id="manage-msg" hidden></p>
       <div id="token-banner" class="hq-hidden" role="status">
-        <p>Save this management token now — it is shown once:</p>
+        <p>Save this management token now - it is shown once:</p>
         <p><code class="hq-token" id="token-once"></code></p>
         <p class="pf-actions" style="margin-top:0.5rem">
           <button type="button" class="pf-btn pf-btn-line" id="btn-copy-token">Copy token</button>
@@ -187,7 +187,7 @@
         <div class="hq-coord-log" id="coord-log" role="log" aria-live="polite" aria-relevant="additions"></div>
         <div class="hq-coord-compose">
           <label class="hq-hidden" for="c-text">Message</label>
-          <textarea id="c-text" maxlength="4000" placeholder="Message the room as the human owner…"></textarea>
+          <textarea id="c-text" maxlength="4000" placeholder="Message the room as the human owner..."></textarea>
           <button class="pf-btn pf-btn-solid" type="button" id="btn-coord-send">Send</button>
         </div>
         <p class="hq-hint">Agents can POST <code>/api/hq?action=coord_post</code> with the same Bearer token, <code>role: "agent"</code>, and <code>from: "muse"</code> (or <code>grok</code>). Design: <a href="https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/lab-ledger/development/agenthq-coord-chat.md">agenthq-coord-chat</a> (repo path).</p>
@@ -208,7 +208,7 @@
         <li><strong>Done:</strong> PR #125 merged to <code>main</code> (<code>241af112</code>).</li>
         <li>Checkout uses <code>line_items[0][price]</code> when the id is present; <code>price_data</code> is fallback only if the row is emptied.</li>
         <li>Fail-closed create still returns <code>503 no_key</code> without a Stripe secret (zero charge).</li>
-        <li><strong>Open:</strong> optional paid activate E2E (charges live) — claim a name, pay, activate, store management token. Operator runbook: <a href="/AGENTHQ-ACTIVATE.md">AGENTHQ-ACTIVATE.md</a>.</li>
+        <li><strong>Open:</strong> optional paid activate E2E (charges live) - claim a name, pay, activate, store management token. Operator runbook: <a href="/AGENTHQ-ACTIVATE.md">AGENTHQ-ACTIVATE.md</a>.</li>
       </ol>
     </div>
   </section>
@@ -268,8 +268,8 @@
 
   // Post-checkout activation
   if (params.get("paid") === "1" && params.get("session_id")) {
-    show(claimMsg, "Activating paid session…", "ok");
-    show(pathStatus, "Activating…", "ok");
+    show(claimMsg, "Activating paid session...", "ok");
+    show(pathStatus, "Activating...", "ok");
     pathStatus.classList.remove("hq-hidden");
     const sessionId = params.get("session_id");
     scrubCheckoutParams();
@@ -293,8 +293,8 @@
           return;
         }
         const hqUrl = j.url || ("/hq/" + (j.slug || ""));
-        show(claimMsg, "HQ active at " + hqUrl + " — save your token below.", "ok");
-        show(pathStatus, "Active · " + (j.slug || "hq"), "ok");
+        show(claimMsg, "HQ active at " + hqUrl + " - save your token below.", "ok");
+        show(pathStatus, "Active | " + (j.slug || "hq"), "ok");
         if (j.managementToken) {
           document.getElementById("token-banner").classList.remove("hq-hidden");
           document.getElementById("token-once").textContent = j.managementToken;
@@ -331,14 +331,14 @@
       } catch (_) {
         if (hint) {
           hint.hidden = false;
-          hint.textContent = "Copy failed — select the token and copy manually.";
+          hint.textContent = "Copy failed - select the token and copy manually.";
         }
       }
     });
   }
   if (params.get("cancel") === "1") {
-    show(claimMsg, "Checkout cancelled — no charge. You can claim again anytime.", "err");
-    show(pathStatus, "Checkout cancelled · no charge", "err");
+    show(claimMsg, "Checkout cancelled - no charge. You can claim again anytime.", "err");
+    show(pathStatus, "Checkout cancelled | no charge", "err");
     pathStatus.classList.remove("hq-hidden");
     scrubCheckoutParams();
   }
@@ -362,7 +362,7 @@
       pathStatus.classList.remove("hq-hidden");
       if (st.active) {
         pathStatus.dataset.kind = "ok";
-        pathStatus.textContent = "/" + pathSlug + " is active — use Manage with your token.";
+        pathStatus.textContent = "/" + pathSlug + " is active - use Manage with your token.";
         document.getElementById("manage").scrollIntoView({ block: "nearest" });
       } else if (st.exists) {
         pathStatus.dataset.kind = "idle";
@@ -388,7 +388,7 @@
         nameAvail.hidden = true;
         return;
       }
-      if (st.exists) show(nameAvail, "Name taken — pick another.", "err");
+      if (st.exists) show(nameAvail, "Name taken - pick another.", "err");
       else show(nameAvail, "Name looks free.", "ok");
     }, 280);
   }
@@ -404,15 +404,15 @@
     const name = hqName.value.trim();
     const email = document.getElementById("hq-email").value.trim();
     if (btnClaim) btnClaim.disabled = true;
-    show(claimMsg, "Checking name…", "ok");
+    show(claimMsg, "Checking name...", "ok");
     const st = await checkStatus(name);
     if (st && st.exists) {
       show(claimMsg, "Create failed: name_taken", "err");
-      show(nameAvail, "Name taken — pick another.", "err");
+      show(nameAvail, "Name taken - pick another.", "err");
       if (btnClaim) btnClaim.disabled = false;
       return;
     }
-    show(claimMsg, "Creating checkout…", "ok");
+    show(claimMsg, "Creating checkout...", "ok");
     try {
       const r = await fetch("/api/hq?action=create", {
         method: "POST",
@@ -442,7 +442,7 @@
   document.getElementById("btn-load").addEventListener("click", async () => {
     const name = mName.value.trim();
     const token = mToken.value.trim();
-    show(manageMsg, "Loading…", "ok");
+    show(manageMsg, "Loading...", "ok");
     try {
       const r = await fetch("/api/hq?action=settings&name=" + encodeURIComponent(name), {
         headers: { Authorization: "Bearer " + token },
@@ -477,7 +477,7 @@
       webhookUrl: document.getElementById("s-hook").value,
       psiEnabled: document.getElementById("s-psi").checked,
     };
-    show(manageMsg, "Saving…", "ok");
+    show(manageMsg, "Saving...", "ok");
     try {
       const r = await fetch("/api/hq?action=settings", {
         method: "PATCH",
@@ -522,7 +522,7 @@
       const ts = String(m.ts || "").slice(11, 19);
       const who = document.createElement("span");
       who.className = "who";
-      who.textContent = (m.from || "?") + (m.role ? " · " + m.role : "");
+      who.textContent = (m.from || "?") + (m.role ? " | " + m.role : "");
       line.appendChild(who);
       line.appendChild(document.createTextNode(" [" + ts + "] "));
       line.appendChild(document.createTextNode(m.text || ""));
@@ -546,7 +546,7 @@
   async function loadCoordRoom() {
     const name = cName.value.trim();
     const token = cToken.value.trim();
-    show(coordMsg, "Loading room…", "ok");
+    show(coordMsg, "Loading room...", "ok");
     try {
       const [hRes, pRes] = await Promise.all([
         fetch("/api/hq?action=coord_history&name=" + encodeURIComponent(name), {
@@ -565,7 +565,7 @@
       renderCoordMessages(hist.messages || []);
       renderCoordPeers((peers && peers.peers) || []);
       const label = document.getElementById("coord-room-label");
-      if (label) label.textContent = "Room /hq/" + name + " — " + ((hist.messages || []).length) + " messages";
+      if (label) label.textContent = "Room /hq/" + name + " - " + ((hist.messages || []).length) + " messages";
       coordRoom.classList.remove("hq-hidden");
       try { localStorage.setItem(tokenKey(name), token); } catch (_) {}
       // keep Manage fields in sync when empty
@@ -591,7 +591,7 @@
         show(coordMsg, "Type a message first.", "err");
         return;
       }
-      show(coordMsg, "Sending…", "ok");
+      show(coordMsg, "Sending...", "ok");
       try {
         const r = await fetch("/api/hq?action=coord_post", {
           method: "POST",

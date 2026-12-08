@@ -89,7 +89,7 @@ for (const name of ["PCC", "TRUSTREAM"]) {
     badgeFix++;
   }
 }
-const staleNote = " Badges reflect the latest monitored days shown below; the most recent check in this file is 2026-09-27 — treat rows as stale until the monitor runs again.";
+const staleNote = " Badges reflect the latest monitored days shown below; the most recent check in this file is 2026-09-27 - treat rows as stale until the monitor runs again.";
 if (!st.includes("treat rows as stale")) {
   st = st.replace("that is honest, not missing.</div>", "that is honest, not missing." + staleNote + "</div>");
 }

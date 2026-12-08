@@ -1,4 +1,4 @@
-# Perf budget — trugame-v0.4
+# Perf budget - trugame-v0.4
 
 Product: **trugame-v0.4**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

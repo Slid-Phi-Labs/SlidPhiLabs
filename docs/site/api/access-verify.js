@@ -4,13 +4,13 @@
  * GET /api/access-verify?claim=spl1....&product=chamber-year
  *
  * Rails:
- *   Stripe  — Checkout Session paid (cs_…)
- *   x402    — HMAC claim token issued after X-PAYMENT verify
+ *   Stripe  - Checkout Session paid (cs_...)
+ *   x402    - HMAC claim token issued after X-PAYMENT verify
  *
  * Primary SKUs (SoT: /pricing.json; blank-slate pricing 2026-10-30):
  *   Chamber: chamber-month $20 | chamber-year $200  (open is keys-only)
- *   PCC: metered $0.25/GB input, 1 GB free once per IP · Pro $25/mo (100 GB incl., then $0.20/GB)
- *   Rider: Solo $12 · Team $49 · Fleet $199 (per month; annual 10x) · Ops $37/$369 (unchanged)
+ *   PCC: metered $0.25/GB input, 1 GB free once per IP | Pro $25/mo (100 GB incl., then $0.20/GB)
+ *   Rider: Solo $12 | Team $49 | Fleet $199 (per month; annual 10x) | Ops $37/$369 (unchanged)
  *   Lab Pass $899 (Chamber + Rider Solo + PSI Meter seat + Warrant add-on; NO compression)
  *   Legacy gc-day/month/year, tru8, and old-rider entries stay below for old receipts only.
  *
@@ -30,7 +30,7 @@ const BASE = "https://www.slidphilabs.com";
 /** Listed lab seats. Legacy TRU8 / Gate SKUs stay for old receipts. */
 const SEATS = {
   "chamber-week": {
-    name: "Chamber · weekly (not sold)",
+    name: "Chamber | weekly (not sold)",
     list_usd: 1.99,
     unit: "7 days",
     valid_days: 7,
@@ -41,7 +41,7 @@ const SEATS = {
     does_not_include: ["Kill switch on already-sealed blobs", "AWARE", "Hosted storage"],
   },
   "chamber-day": {
-    name: "Chamber · 24-hour seat",
+    name: "Chamber | 24-hour seat",
     list_usd: 9,
     unit: "24 hours",
     valid_days: 1,
@@ -52,7 +52,7 @@ const SEATS = {
     does_not_include: ["AWARE compressor", "Agent-Rider"],
   },
   "chamber-month": {
-    name: "Chamber · monthly seat",
+    name: "Chamber | monthly seat",
     list_usd: 20,
     unit: "calendar month",
     valid_days: 30,
@@ -67,7 +67,7 @@ const SEATS = {
     does_not_include: ["AWARE compressor", "Agent-Rider", "Hosted blob storage", "Kill switch on stored secrets"],
   },
   "chamber-year": {
-    name: "Chamber · annual cloak license",
+    name: "Chamber | annual cloak license",
     list_usd: 200,
     unit: "calendar year",
     valid_days: 365,
@@ -82,7 +82,7 @@ const SEATS = {
     does_not_include: ["AWARE compressor", "Agent-Rider", "Hosted blob storage", "Kill switch on stored secrets"],
   },
   "gc-day": {
-    name: "PCC · 24-hour compressor seat",
+    name: "PCC | 24-hour compressor seat",
     list_usd: 9,
     unit: "24 hours",
     amount_cents: 900,
@@ -92,7 +92,7 @@ const SEATS = {
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "gc-month": {
-    name: "PCC · monthly compressor seat",
+    name: "PCC | monthly compressor seat",
     list_usd: 37,
     unit: "calendar month",
     amount_cents: 3700,
@@ -102,7 +102,7 @@ const SEATS = {
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "gc-year": {
-    name: "PCC · annual compressor seat",
+    name: "PCC | annual compressor seat",
     list_usd: 369,
     unit: "calendar year",
     amount_cents: 36900,
@@ -112,97 +112,97 @@ const SEATS = {
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "rider-solo": {
-    name: "Rider · Solo seat",
+    name: "Rider | Solo seat",
     list_usd: 12,
     unit: "seat",
     amount_cents: 1200,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identity L0–L4", "1 identity, 500 verifications/month"],
+    includes: ["Agent-Rider signed identity L0-L4", "1 identity, 500 verifications/month"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "rider-team": {
-    name: "Rider · Team seat",
+    name: "Rider | Team seat",
     list_usd: 49,
     unit: "seat",
     amount_cents: 4900,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identities L0–L4", "10 identities, 5,000 verifications/month, Warrant included"],
+    includes: ["Agent-Rider signed identities L0-L4", "10 identities, 5,000 verifications/month, Warrant included"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "rider-solo-year": {
-    name: "Rider · Solo seat, annual",
+    name: "Rider | Solo seat, annual",
     list_usd: 120,
     unit: "seat",
     amount_cents: 12000,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identity L0–L4", "1 identity, 500 verifications/month"],
+    includes: ["Agent-Rider signed identity L0-L4", "1 identity, 500 verifications/month"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "rider-team-year": {
-    name: "Rider · Team seat, annual",
+    name: "Rider | Team seat, annual",
     list_usd: 490,
     unit: "seat",
     amount_cents: 49000,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identities L0–L4", "10 identities, 5,000 verifications/month, Warrant included"],
+    includes: ["Agent-Rider signed identities L0-L4", "10 identities, 5,000 verifications/month, Warrant included"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "rider-fleet-year": {
-    name: "Rider · Fleet seat, annual",
+    name: "Rider | Fleet seat, annual",
     list_usd: 1990,
     unit: "seat",
     amount_cents: 199000,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identities L0–L4", "100 identities, 50,000 verifications/month, Warrant + fleet watch included"],
+    includes: ["Agent-Rider signed identities L0-L4", "100 identities, 50,000 verifications/month, Warrant + fleet watch included"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "rider-bundle": {
-    name: "Rider · Bundle seat (legacy → Team $49)",
+    name: "Rider | Bundle seat (legacy -> Team $49)",
     list_usd: 49,
     unit: "seat",
     amount_cents: 4900,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identities L0–L4", "10 identities, 5,000 verifications/month, Warrant included"],
+    includes: ["Agent-Rider signed identities L0-L4", "10 identities, 5,000 verifications/month, Warrant included"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "rider-crew": {
-    name: "Rider · Crew seat (legacy → Team $49)",
+    name: "Rider | Crew seat (legacy -> Team $49)",
     list_usd: 49,
     unit: "seat",
     amount_cents: 4900,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identities L0–L4", "10 identities, 5,000 verifications/month, Warrant included"],
+    includes: ["Agent-Rider signed identities L0-L4", "10 identities, 5,000 verifications/month, Warrant included"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "rider-shop": {
-    name: "Rider · Shop seat (legacy → Fleet $199)",
+    name: "Rider | Shop seat (legacy -> Fleet $199)",
     list_usd: 199,
     unit: "seat",
     amount_cents: 19900,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identities L0–L4", "100 identities, 50,000 verifications/month, Warrant + fleet watch included"],
+    includes: ["Agent-Rider signed identities L0-L4", "100 identities, 50,000 verifications/month, Warrant + fleet watch included"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "rider-fleet": {
-    name: "Rider · Fleet seat",
+    name: "Rider | Fleet seat",
     list_usd: 199,
     unit: "seat",
     amount_cents: 19900,
     product: "rider",
     stack: "rider",
-    includes: ["Agent-Rider signed identities L0–L4", "100 identities, 50,000 verifications/month, Warrant + fleet watch included"],
+    includes: ["Agent-Rider signed identities L0-L4", "100 identities, 50,000 verifications/month, Warrant + fleet watch included"],
     does_not_include: ["Chamber", "PCC", "Lab Pass"],
   },
   "cuni-exception": {
-    name: "CuNi · closed-app grant",
+    name: "CuNi | closed-app grant",
     list_usd: 490,
     unit: "calendar year",
     amount_cents: 49000,
@@ -212,7 +212,7 @@ const SEATS = {
     does_not_include: ["Engine source", "Chamber", "Agent-Rider"],
   },
   "rider-ops-month": {
-    name: "Rider Ops · monthly fleet watch",
+    name: "Rider Ops | monthly fleet watch",
     list_usd: 37,
     unit: "calendar month",
     amount_cents: 3700,
@@ -222,7 +222,7 @@ const SEATS = {
     does_not_include: ["Agent-Rider identity seat", "AWARE", "Chamber"],
   },
   "warrant-month": {
-    name: "Warrant · monthly (legacy receipt only; sell warrant-addon $8 Solo add-on)",
+    name: "Warrant | monthly (legacy receipt only; sell warrant-addon $8 Solo add-on)",
     list_usd: 37,
     unit: "calendar month",
     amount_cents: 3700,
@@ -232,7 +232,7 @@ const SEATS = {
     does_not_include: ["Agent-Rider identity seat", "Standalone Warrant SKU", "Chamber"],
   },
   "warrant-year": {
-    name: "Warrant · annual (legacy receipt only; sell warrant-addon-year $80 Solo add-on)",
+    name: "Warrant | annual (legacy receipt only; sell warrant-addon-year $80 Solo add-on)",
     list_usd: 369,
     unit: "calendar year",
     amount_cents: 36900,
@@ -242,7 +242,7 @@ const SEATS = {
     does_not_include: ["Agent-Rider identity seat", "Standalone Warrant SKU", "Chamber"],
   },
   "rider-ops-year": {
-    name: "Rider Ops · annual fleet watch",
+    name: "Rider Ops | annual fleet watch",
     list_usd: 369,
     unit: "calendar year",
     amount_cents: 36900,
@@ -272,7 +272,7 @@ const SEATS = {
     does_not_include: ["AWARE source", "A secret extra engine"],
   },
   "lab-pass": {
-    name: "Lab Pass · annual",
+    name: "Lab Pass | annual",
     list_usd: 899,
     unit: "calendar year",
     amount_cents: 89900,
@@ -282,7 +282,7 @@ const SEATS = {
     does_not_include: ["PCC / compression", "Agent-Rider", "engine source"],
   },
   "pcc-pro": {
-    name: "PCC Pro · monthly",
+    name: "PCC Pro | monthly",
     list_usd: 25,
     unit: "calendar month",
     valid_days: 30,
@@ -293,7 +293,7 @@ const SEATS = {
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "pcc-pro-year": {
-    name: "PCC Pro · 12 months prepaid",
+    name: "PCC Pro | 12 months prepaid",
     list_usd: 250,
     unit: "calendar year",
     valid_days: 365,
@@ -315,7 +315,7 @@ const SEATS = {
     does_not_include: ["Engine source", "Chamber", "Agent-Rider"],
   },
   "psi-meter-year": {
-    name: "PSI Meter · annual, per seat",
+    name: "PSI Meter | annual, per seat",
     list_usd: 790,
     unit: "calendar year",
     valid_days: 365,
@@ -326,7 +326,7 @@ const SEATS = {
     does_not_include: ["Engine source", "Chamber", "Agent-Rider"],
   },
   "psi-grant": {
-    name: "PSI Embed · closed-use grant, one year",
+    name: "PSI Embed | closed-use grant, one year",
     list_usd: 990,
     unit: "calendar year",
     valid_days: 365,
@@ -337,7 +337,7 @@ const SEATS = {
     does_not_include: ["Redistribution of psi source", "Chamber", "Agent-Rider"],
   },
   "pulsar-exception": {
-    name: "pulsar · closed-embed grant",
+    name: "pulsar | closed-embed grant",
     list_usd: 490,
     unit: "calendar year",
     valid_days: 365,
@@ -359,7 +359,7 @@ const SEATS = {
     does_not_include: ["Engine source", "Chamber", "Agent-Rider"],
   },
   "warrant-addon": {
-    name: "Warrant · add-on to Rider Solo",
+    name: "Warrant | add-on to Rider Solo",
     list_usd: 8,
     unit: "calendar month",
     valid_days: 30,
@@ -370,7 +370,7 @@ const SEATS = {
     does_not_include: ["Agent-Rider identity seat", "Chamber"],
   },
   "warrant-addon-year": {
-    name: "Warrant · add-on to Rider Solo, annual",
+    name: "Warrant | add-on to Rider Solo, annual",
     list_usd: 80,
     unit: "calendar year",
     valid_days: 365,
@@ -381,7 +381,7 @@ const SEATS = {
     does_not_include: ["Agent-Rider identity seat", "Chamber"],
   },
   "gitdepot": {
-    name: "GitDepot · team seat, monthly",
+    name: "GitDepot | team seat, monthly",
     list_usd: 15,
     unit: "calendar month",
     valid_days: 30,
@@ -392,7 +392,7 @@ const SEATS = {
     does_not_include: ["Git hosting", "Public storage"],
   },
   "gitdepot-year": {
-    name: "GitDepot · team seat, annual",
+    name: "GitDepot | team seat, annual",
     list_usd: 150,
     unit: "calendar year",
     valid_days: 365,
@@ -403,39 +403,39 @@ const SEATS = {
     does_not_include: ["Git hosting", "Public storage"],
   },
   "teachaid-student": {
-    name: "TeachAid · student, monthly (suspended / not on sale)",
+    name: "TeachAid | student, monthly (suspended / not on sale)",
     list_usd: 6,
     unit: "calendar month",
     valid_days: 30,
     amount_cents: 600,
     product: "teachaid",
     stack: "teachaid",
-    includes: ["Historical residual SKU — host stopped"],
+    includes: ["Historical residual SKU - host stopped"],
     does_not_include: ["Live checkout", "Textbook-citation rights clearance"],
   },
   "teachaid-student-year": {
-    name: "TeachAid · student, annual (suspended / not on sale)",
+    name: "TeachAid | student, annual (suspended / not on sale)",
     list_usd: 60,
     unit: "calendar year",
     valid_days: 365,
     amount_cents: 6000,
     product: "teachaid",
     stack: "teachaid",
-    includes: ["Historical residual SKU — host stopped"],
+    includes: ["Historical residual SKU - host stopped"],
     does_not_include: ["Live checkout", "Textbook-citation rights clearance"],
   },
   "teachaid-pilot": {
-    name: "TeachAid · campus pilot (legacy receipts; suspended)",
+    name: "TeachAid | campus pilot (legacy receipts; suspended)",
     list_usd: 2500,
     unit: "semester",
     amount_cents: 250000,
     product: "teachaid",
     stack: "teachaid",
-    includes: ["Legacy flat pilot receipt only. Product suspended — not on sale."],
+    includes: ["Legacy flat pilot receipt only. Product suspended - not on sale."],
     does_not_include: ["Live checkout", "Textbook-citation rights clearance"],
   },
   "acp-certification": {
-    name: "ACP Conformant · assessment, one-time",
+    name: "ACP Conformant | assessment, one-time",
     list_usd: 990,
     unit: "one-time assessment",
     amount_cents: 99000,
@@ -445,7 +445,7 @@ const SEATS = {
     does_not_include: ["ACP itself (open standard, no direct price)"],
   },
   "grant-founding": {
-    name: "Unified closed-use grant · founding rate",
+    name: "Unified closed-use grant | founding rate",
     list_usd: 190,
     unit: "calendar year",
     valid_days: 365,
@@ -456,7 +456,7 @@ const SEATS = {
     does_not_include: ["Engine source", "Chamber", "Agent-Rider"],
   },
   "grant-volume": {
-    name: "Unified closed-use grant · 3+ products rate, each",
+    name: "Unified closed-use grant | 3+ products rate, each",
     list_usd: 390,
     unit: "calendar year",
     valid_days: 365,
@@ -467,7 +467,7 @@ const SEATS = {
     does_not_include: ["Engine source", "Chamber", "Agent-Rider"],
   },
   "tru8-day": {
-    name: "TRU8 · Day",
+    name: "TRU8 | Day",
     list_usd: 19,
     unit: "24 hours",
     amount_cents: 1900,
@@ -477,7 +477,7 @@ const SEATS = {
     does_not_include: ["Chamber security seat"],
   },
   "tru8-month": {
-    name: "TRU8 · Month",
+    name: "TRU8 | Month",
     list_usd: 99,
     unit: "calendar month",
     amount_cents: 9900,
@@ -487,7 +487,7 @@ const SEATS = {
     does_not_include: ["Chamber security seat"],
   },
   "tru8-year": {
-    name: "TRU8 · Year (both products + seat)",
+    name: "TRU8 | Year (both products + seat)",
     list_usd: 990,
     unit: "calendar year",
     amount_cents: 99000,
@@ -501,7 +501,7 @@ const SEATS = {
     does_not_include: [],
   },
   "trugame-rent-week": {
-    name: "TruGame rent · 7 days",
+    name: "TruGame rent | 7 days",
     list_usd: 3.99,
     unit: "7 days",
     amount_cents: 399,
@@ -511,7 +511,7 @@ const SEATS = {
     does_not_include: ["Pass after the box dies"],
   },
   "trugame-month": {
-    name: "TruGame Pass · Month",
+    name: "TruGame Pass | Month",
     list_usd: 12,
     unit: "calendar month",
     amount_cents: 1200,
@@ -521,7 +521,7 @@ const SEATS = {
     does_not_include: [],
   },
   "trugame-year": {
-    name: "TruGame Pass · Year",
+    name: "TruGame Pass | Year",
     list_usd: 79,
     unit: "calendar year",
     amount_cents: 7900,
@@ -661,7 +661,7 @@ export function normalizeSku(raw) {
     "cuni-exception": "cuni-exception",
     "cuni-closed": "cuni-exception",
     exception: "cuni-exception",
-    // Historical TRU8 / Gate names → AWARE for new claims. Bare tru8-year stays for old receipts.
+    // Historical TRU8 / Gate names -> AWARE for new claims. Bare tru8-year stays for old receipts.
     "tru8-day": "gc-day",
     "tru8-month": "gc-month",
     tru8: "gc-year",
@@ -740,7 +740,7 @@ function buildTruchamberDeliverable({ paid, sku, sessionId, email, amountTotal, 
     includes,
     package_access: "open",
     open_policy: isChamber
-      ? "keys_only — already-sealed blobs open with both shares; no extra payment"
+      ? "keys_only - already-sealed blobs open with both shares; no extra payment"
       : null,
     cloak_until: isChamber ? validUntil : null,
     note: isChamber
@@ -764,7 +764,7 @@ function buildTruchamberDeliverable({ paid, sku, sessionId, email, amountTotal, 
     human_followup: {
       email: FULFILL_EMAIL,
       subject: "SUPPORT " + sku + " " + seat_id,
-      note: "Optional help only — Package Access already open after payment.",
+      note: "Optional help only - Package Access already open after payment.",
     },
   };
 
@@ -772,11 +772,11 @@ function buildTruchamberDeliverable({ paid, sku, sessionId, email, amountTotal, 
     state: "package_open",
     package_access: "open",
     sku,
-    title: meta.name + " — Package Access OPEN",
+    title: meta.name + " - Package Access OPEN",
     instant: true,
     seat_id,
     summary:
-      "Payment confirmed. Package Access is open now — no extra email gate. " +
+      "Payment confirmed. Package Access is open now - no extra email gate. " +
       meta.name +
       ". Download your entitlement below.",
     entitlement,
@@ -808,7 +808,7 @@ function buildTruchamberDeliverable({ paid, sku, sessionId, email, amountTotal, 
         title: "Open package guide",
         href: "/access/packs/" + pack + "/what-ships.md",
         detail: both
-          ? "Both products full year — install path."
+          ? "Both products full year - install path."
           : isChamber
             ? "Chamber security install path."
             : "TRU8 production install path.",
@@ -895,7 +895,7 @@ export function buildDeliverable({ paid, sku, sessionId, email, amountTotal, cur
     return {
       state: "instant",
       sku: "try-gate",
-      title: "Try Gate evaluation seat — unlocked (legacy)",
+      title: "Try Gate evaluation seat - unlocked (legacy)",
       instant: true,
       seat_id,
       summary:
@@ -934,7 +934,7 @@ export function buildDeliverable({ paid, sku, sessionId, email, amountTotal, cur
   // --- psi commercial grant: license grant, instant ---
   if (product === "psi-grant") {
     const seat_id = simpleSeatId(sessionId, product);
-    const title = "PSI Embed · closed-use grant, one year";
+    const title = "PSI Embed | closed-use grant, one year";
     const entitlement = {
       type: "slid_phi_labs_entitlement",
       version: "1.0",
@@ -982,7 +982,7 @@ export function buildDeliverable({ paid, sku, sessionId, email, amountTotal, cur
   const names = {
     "psi-month": "psi commercial seat, monthly",
     "psi-year": "psi commercial seat, yearly",
-    "psi-grant": "PSI Embed · closed-use grant, one year",
+    "psi-grant": "PSI Embed | closed-use grant, one year",
     "cddg-split": "CDDG:Split",
     "zrw-n00b": "ZRW N00b",
     "zrw-pro": "ZRW Pro",
@@ -996,7 +996,7 @@ export function buildDeliverable({ paid, sku, sessionId, email, amountTotal, cur
   return {
     state: "paid_confirmed",
     sku: product,
-    title: (names[product] || product) + " — payment confirmed",
+    title: (names[product] || product) + " - payment confirmed",
     instant: false,
     summary:
       "Stripe reports paid. Private install package is fulfilled by the lab (usually same day). Keep this session id.",
@@ -1081,7 +1081,7 @@ export default async function handler(req, res) {
       currency: "usd",
       orderId: v.payload.order_id,
     });
-    // Dedupe is best-effort here: on ledger-unreadable, record anyway —
+    // Dedupe is best-effort here: on ledger-unreadable, record anyway -
     // the deliverable below is granted regardless, and a duplicate line
     // (detectable by order_id) beats an invisible missing sale.
     if (!(await hasOrderId(v.payload.order_id).catch(() => false))) {
@@ -1118,7 +1118,7 @@ export default async function handler(req, res) {
     return res.status(400).json({
       ok: false,
       error: "missing_or_invalid_session",
-      message: "Provide session=cs_… (Stripe) or claim=spl1.… (x402).",
+      message: "Provide session=cs_... (Stripe) or claim=spl1.... (x402).",
     });
   }
 
@@ -1221,7 +1221,7 @@ export default async function handler(req, res) {
       // authoritative recorder (fail-closed with retries); this backstop
       // records only when the order is absent, and records anyway when the
       // ledger cannot be read.
-      // Subscriptions are recorded by the webhook per paid invoice (in_…), so
+      // Subscriptions are recorded by the webhook per paid invoice (in_...), so
       // the redirect-back must not add a second line under the cs_ id.
       if (body.mode !== "subscription" && !(await hasOrderId(body.id).catch(() => false))) {
         await recordSale({

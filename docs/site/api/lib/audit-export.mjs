@@ -1,5 +1,5 @@
 /**
- * Audit export 0.1.0 — one JSON doc per rider/operator from ledger readers.
+ * Audit export 0.1.0 - one JSON doc per rider/operator from ledger readers.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * buildAuditPack({ rider_id | operator }) assembles

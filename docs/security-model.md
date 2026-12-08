@@ -1,4 +1,4 @@
-# Slid Phi Labs — Security Model
+# Slid Phi Labs - Security Model
 
 **Version:** 1.0.0
 **Date:** October 8, 2026
@@ -14,10 +14,10 @@ This document describes the security model for Slid Phi Labs' core infrastructur
 
 The infrastructure covers four interlocking concerns:
 
-1. **Rider** — agent identity: who is making this call?
-2. **Warrant** — agent authorization: what is this agent allowed to do?
-3. **Chamber** — secret management: how does the agent keep its keys safe?
-4. **AwLPay / x402** — payment integrity: did the agent actually pay, and can that fact be trusted?
+1. **Rider** - agent identity: who is making this call?
+2. **Warrant** - agent authorization: what is this agent allowed to do?
+3. **Chamber** - secret management: how does the agent keep its keys safe?
+4. **AwLPay / x402** - payment integrity: did the agent actually pay, and can that fact be trusted?
 
 These are not independent. A Rider credential is the input to a Warrant. A Warrant governs what an agent pays for. A Chamber-sealed secret is how the agent's merchant key survives across restarts. Understanding the security model means understanding all four layers and the seams between them.
 
@@ -71,7 +71,7 @@ The 15-minute expiry is deliberate. It bounds the window of usefulness for a sto
 - **Proactive refresh:** Agents are expected to refresh 60 seconds before expiry (at the 14-minute mark) to avoid edge rejections during network latency.
 - **Silent failure window:** An agent that does not implement a refresh loop will hold a valid credential for 15 minutes and then hold an expired one silently. The downstream service rejects the call; the agent gets a 401. This is the designed failure mode: loud at verification, not silent data loss.
 
-**What this window does not protect against:** A stolen credential is valid for up to 15 minutes after theft. There is currently no synchronous JTI revocation list. If you learn that a Rider JWT was compromised, you cannot invalidate it before its `exp` — you can only rotate the merchant key to prevent new credentials from being issued under the same authority and wait for the stolen credential to expire.
+**What this window does not protect against:** A stolen credential is valid for up to 15 minutes after theft. There is currently no synchronous JTI revocation list. If you learn that a Rider JWT was compromised, you cannot invalidate it before its `exp` - you can only rotate the merchant key to prevent new credentials from being issued under the same authority and wait for the stolen credential to expire.
 
 This is a known gap. A JTI revocation list is the standard mitigation. It is not yet implemented. See section 5 (Non-Claims) for the explicit statement.
 
@@ -113,8 +113,8 @@ The Rider JWKS endpoint is the trust anchor for all credential verification. Its
 
 The JWKS endpoint must be:
 - **Accessible** to any verifier without authentication.
-- **Stable** — key rotation must use the `kid` (key ID) field to allow a rolling transition window rather than a hard cutover.
-- **Monitored** — endpoint downtime causes all peer verification to fail or fall back to cached keys. Stale-cache behavior on downtime must be explicitly documented by each integrator.
+- **Stable** - key rotation must use the `kid` (key ID) field to allow a rolling transition window rather than a hard cutover.
+- **Monitored** - endpoint downtime causes all peer verification to fail or fall back to cached keys. Stale-cache behavior on downtime must be explicitly documented by each integrator.
 
 ---
 
@@ -124,11 +124,11 @@ The JWKS endpoint must be:
 
 A Warrant is a signed mandate bound to a Rider identity. It specifies:
 
-- `allow_hosts` — the set of hostnames the agent is permitted to call
-- `actions` — the action types the agent is permitted to invoke
-- `max_usd` — the maximum USD value the agent may spend under this mandate
-- `max_calls` — the maximum number of calls
-- `exp` — expiry time
+- `allow_hosts` - the set of hostnames the agent is permitted to call
+- `actions` - the action types the agent is permitted to invoke
+- `max_usd` - the maximum USD value the agent may spend under this mandate
+- `max_calls` - the maximum number of calls
+- `exp` - expiry time
 
 The Warrant token format is `w1.<base64url payload>.<HMAC signature>`. The HMAC signing key is server-held. After each job, the agent files a receipt via `spl_warrant_receipt`, which decrements `remaining_usd` and `remaining_calls` and appends an auditable receipt to the token's record.
 
@@ -320,8 +320,8 @@ Replay protection on the Stripe rail is the operator's responsibility. Validate 
 | OQ-2 | Chamber sealing model (client-side vs. server-side) | Not confirmed publicly | If server-side: a server compromise exposes all stored secrets |
 | OQ-3 | Warrant HMAC algorithm and key length | Not disclosed | Determines whether offline warrant forgery is theoretical or practical |
 | OQ-4 | x402 txSignature deduplication atomicity | Not visible from public docs | A non-atomic check creates a double-spend window |
-| OQ-5 | l33tsaas, overlord-eye, teachaid — purpose and auth | Not documented | Three live services disclosed to all key holders with no auth documentation |
-| OQ-6 | JTI revocation — roadmap | Not announced | Stolen Rider JWTs remain valid for their full 15-minute TTL |
+| OQ-5 | l33tsaas, overlord-eye, teachaid - purpose and auth | Not documented | Three live services disclosed to all key holders with no auth documentation |
+| OQ-6 | JTI revocation - roadmap | Not announced | Stolen Rider JWTs remain valid for their full 15-minute TTL |
 | OQ-7 | Solana finality level accepted by server | Not confirmed | Determines the exact finality-race exposure window |
 | OQ-8 | Warrant receipt enforcement model | Not confirmed | If client-side only: an agent can over-spend its mandate without detection |
 
@@ -367,12 +367,12 @@ A section marked open here is not a vulnerability; it is a gap in the documented
 
 | Layer | Core guarantee | Known gap |
 |---|---|---|
-| Rider — issuance | ES256-signed, 15-min TTL, merchant-key gated | No JTI revocation; stolen credentials valid for up to 15 min |
-| Rider — verification | Free peer verification via JWKS; no call-home per request | JWKS URL not publicly documented |
-| Warrant — scope | Host restrictions, spend caps, call caps, HMAC-signed | Demo mode bypass if downstream omits `demo` check; receipt enforcement model unconfirmed |
-| Chamber — secret management | Two-key split; portable encrypted blob | Client-side vs. server-side encryption model unconfirmed publicly |
-| AwLPay — price integrity | Locked quote; integer-exact amounts; slippage refusal | Oracle manipulation outside scope; finality model depends on accepted commitment level |
-| x402 — replay | Proof ID deduplication on first presentation | Atomicity of deduplication check under concurrent requests unconfirmed |
+| Rider - issuance | ES256-signed, 15-min TTL, merchant-key gated | No JTI revocation; stolen credentials valid for up to 15 min |
+| Rider - verification | Free peer verification via JWKS; no call-home per request | JWKS URL not publicly documented |
+| Warrant - scope | Host restrictions, spend caps, call caps, HMAC-signed | Demo mode bypass if downstream omits `demo` check; receipt enforcement model unconfirmed |
+| Chamber - secret management | Two-key split; portable encrypted blob | Client-side vs. server-side encryption model unconfirmed publicly |
+| AwLPay - price integrity | Locked quote; integer-exact amounts; slippage refusal | Oracle manipulation outside scope; finality model depends on accepted commitment level |
+| x402 - replay | Proof ID deduplication on first presentation | Atomicity of deduplication check under concurrent requests unconfirmed |
 
 ---
 

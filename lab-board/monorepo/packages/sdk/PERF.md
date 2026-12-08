@@ -1,4 +1,4 @@
-# Perf budget — lab-sdk
+# Perf budget - lab-sdk
 
 Product: **lab-sdk**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

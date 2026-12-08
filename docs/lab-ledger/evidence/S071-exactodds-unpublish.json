@@ -7,6 +7,6 @@
     "exactodds": "1.1.0 deprecated: Moved to @slidphi/exactodds",
     "exactodds-mcp": "1.1.0 deprecated: Moved to @slidphi/exactodds-mcp"
   },
-  "action": "OTP unpublish of scoped @slidphi/exactodds (+mcp) — already effected (live 404)",
-  "result": "done — scoped packages gone; unscoped twins remain deprecated pointers (S075)"
+  "action": "OTP unpublish of scoped @slidphi/exactodds (+mcp) - already effected (live 404)",
+  "result": "done - scoped packages gone; unscoped twins remain deprecated pointers (S075)"
 }

@@ -1,4 +1,4 @@
-﻿"""Continue QLoRA from an existing PEFT adapter on a new corpus (AgentBibleCodec / coding)."""
+"""Continue QLoRA from an existing PEFT adapter on a new corpus (AgentBibleCodec / coding)."""
 from __future__ import annotations
 import argparse, json, os
 from pathlib import Path

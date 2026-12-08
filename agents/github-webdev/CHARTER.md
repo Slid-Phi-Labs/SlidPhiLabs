@@ -1,4 +1,4 @@
-# GitHub WebDev Charter — full-stack employee for SlidPhiLabs
+# GitHub WebDev Charter - full-stack employee for SlidPhiLabs
 
 Full-stack owner of **Slid-Phi-Labs/SlidPhiLabs** (site, web UI, docs,
 npm clients, and the backend glue inside that repo). Ships issues to

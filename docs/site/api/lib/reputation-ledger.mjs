@@ -1,5 +1,5 @@
 /**
- * Reputation ledger 0.1.0 — append-only operator reputation log.
+ * Reputation ledger 0.1.0 - append-only operator reputation log.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free: one JSON object per line, no
@@ -13,7 +13,7 @@ import { BOOTSTRAP_STARTING_SCORE } from "./reputation-bootstrap.mjs";
 export const REPUTATION_VERSION = "0.1.1";
 /**
  * Score for a rider with no observed runs: the neutral bootstrap prior
- * (maximum uncertainty), NOT 1.0 — an unknown rider must never look
+ * (maximum uncertainty), NOT 1.0 - an unknown rider must never look
  * exemplary. Matches BOOTSTRAP_STARTING_SCORE in reputation-bootstrap.mjs.
  */
 export const UNKNOWN_RIDER_SCORE = BOOTSTRAP_STARTING_SCORE;

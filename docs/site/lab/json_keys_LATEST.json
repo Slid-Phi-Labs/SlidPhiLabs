@@ -10,7 +10,7 @@
     "K6": "mirror_verify",
     "K7": "publish_gate_vs_brotli11"
   },
-  "axiom": "structure then typed residual · ZRW int planes · publish only if < brotli-11",
+  "axiom": "structure then typed residual | ZRW int planes | publish only if < brotli-11",
   "rows": [
     {
       "file": "zeros_10k_array",

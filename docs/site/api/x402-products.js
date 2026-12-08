@@ -1,13 +1,13 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * x402 agentic commerce — all standing Slid Phi Labs products
+ * x402 agentic commerce - all standing Slid Phi Labs products
  *
- * GET  /api/x402-products           → full catalog (sku, price, stripe human link)
- * GET  /api/x402-products?sku=…     → one product + sample 402 accepts
- * POST /api/x402-products           → buy product
+ * GET  /api/x402-products           -> full catalog (sku, price, stripe human link)
+ * GET  /api/x402-products?sku=...     -> one product + sample 402 accepts
+ * POST /api/x402-products           -> buy product
  *   body: { sku, email?, note? }
- *   no payment → 402 + accepts[] (Solana mainnet USDC + Base mainnet USDC)
- *   X-PAYMENT  → verify Solana SPL or Base USDC → entitlement / access job logged
+ *   no payment -> 402 + accepts[] (Solana mainnet USDC + Base mainnet USDC)
+ *   X-PAYMENT  -> verify Solana SPL or Base USDC -> entitlement / access job logged
  *
  * Humans keep Stripe buy links. Agents use this rail for every standing SKU.
  *
@@ -180,7 +180,7 @@ function publicProduct(sku) {
   if (p.oss_npm) out.oss_npm = p.oss_npm;
   if (p.access) out.access = p.access;
   if (sku === "gao-entry") {
-    out.sponsor = "Slid Phi Labs · slidphilabs.com";
+    out.sponsor = "Slid Phi Labs | slidphilabs.com";
     out.olympiad = "https://www.slidphilabs.com/olympiad";
   }
   return out;
@@ -210,7 +210,7 @@ function buildAccepts(sku) {
       asset: sol.asset,
       payTo: sol.payTo,
       resource: `spl-product:${sku}`,
-      description: `${p.name} · $${(p.amount_cents / 100).toFixed(2)} · Solana USDC · Slid Phi Labs`,
+      description: `${p.name} | $${(p.amount_cents / 100).toFixed(2)} | Solana USDC | Slid Phi Labs`,
       mimeType: "application/json",
       extra: { ...extra, chain: "solana" },
     });
@@ -223,7 +223,7 @@ function buildAccepts(sku) {
       asset: base.asset,
       payTo: base.payTo,
       resource: `spl-product:${sku}`,
-      description: `${p.name} · $${(p.amount_cents / 100).toFixed(2)} · Base USDC · Slid Phi Labs`,
+      description: `${p.name} | $${(p.amount_cents / 100).toFixed(2)} | Base USDC | Slid Phi Labs`,
       mimeType: "application/json",
       extra: { ...extra, chain: "base", eip3009: true },
     });
@@ -236,7 +236,7 @@ function buildAccepts(sku) {
       asset: sol.asset,
       payTo: "",
       resource: `spl-product:${sku}`,
-      description: `${p.name} · configure X402_PAY_TO / X402_PAY_TO_BASE`,
+      description: `${p.name} | configure X402_PAY_TO / X402_PAY_TO_BASE`,
       mimeType: "application/json",
       extra,
     });
@@ -572,10 +572,10 @@ function catalogResponse() {
     products,
     aliases: ALIASES,
     client_compat: [
-      sol.enabled && "x402 exact · Solana SPL (serialized tx)",
+      sol.enabled && "x402 exact | Solana SPL (serialized tx)",
       base.enabled && "Base USDC (tx hash after EIP-3009/transfer)",
-    ].filter(Boolean).join(" · ") || "x402 not configured",
-    note: `Stripe for humans. Agents: POST sku → 402 accepts[] (${[sol.enabled && "Solana", base.enabled && "Base"].filter(Boolean).join(" + ") || "none configured"}) → pay → X-PAYMENT → claim_token + entitlement. Open access_url or GET /api/access-verify?claim=spl1.…`,
+    ].filter(Boolean).join(" | ") || "x402 not configured",
+    note: `Stripe for humans. Agents: POST sku -> 402 accepts[] (${[sol.enabled && "Solana", base.enabled && "Base"].filter(Boolean).join(" + ") || "none configured"}) -> pay -> X-PAYMENT -> claim_token + entitlement. Open access_url or GET /api/access-verify?claim=spl1....`,
     product_face: "Slid Phi Labs",
     x402_access_autoclaim: true,
     access_claim: "GET /api/access-verify?claim=<claim_token>&product=<sku>",
@@ -599,7 +599,7 @@ export default async function handler(req, res) {
         return json(res, 410, {
           error: "product_parked",
           sku: qSku,
-          message: CATALOG[qSku].blurb || "Parked — not for sale.",
+          message: CATALOG[qSku].blurb || "Parked - not for sale.",
           info: "https://www.slidphilabs.com/pricing",
         });
       }
@@ -615,7 +615,7 @@ export default async function handler(req, res) {
       return json(res, 200, {
         ...pub,
         sample_402: requirements,
-        how: "POST /api/x402-products with { sku } → 402; pay; retry with X-PAYMENT",
+        how: "POST /api/x402-products with { sku } -> 402; pay; retry with X-PAYMENT",
       });
     }
     return json(res, 200, catalogResponse());
@@ -641,7 +641,7 @@ export default async function handler(req, res) {
       error: "Unknown product sku",
       known: Object.keys(CATALOG).filter((k) => !CATALOG[k].retired && CATALOG[k].list),
       aliases: Object.keys(ALIASES),
-      suite_free: "Use POST /api/x402-suite with bytes ≤ 1GiB free — try-gate is retired",
+      suite_free: "Use POST /api/x402-suite with bytes ≤ 1GiB free - try-gate is retired",
     });
   }
   if (CATALOG[sku].retired) {
@@ -658,7 +658,7 @@ export default async function handler(req, res) {
     return json(res, 410, {
       error: "product_parked",
       sku,
-      message: CATALOG[sku].blurb || "Parked — not for sale.",
+      message: CATALOG[sku].blurb || "Parked - not for sale.",
       info: "https://www.slidphilabs.com/pricing",
     });
   }
@@ -785,10 +785,10 @@ export default async function handler(req, res) {
     `https://www.slidphilabs.com/access?product=${encodeURIComponent(sku)}` +
     (claimToken ? `&claim=${encodeURIComponent(claimToken)}` : "");
 
-  const title = `X402-PRODUCT ${id} · ${p.name}`;
+  const title = `X402-PRODUCT ${id} | ${p.name}`;
   const detail = [
     `Order: ${id}`,
-    `Rail: x402 agentic product · auto-claim ON`,
+    `Rail: x402 agentic product | auto-claim ON`,
     `SKU: ${sku}`,
     `Name: ${p.name}`,
     `Amount: $${(p.amount_cents / 100).toFixed(2)}`,
@@ -798,7 +798,7 @@ export default async function handler(req, res) {
     `Claim: ${claimToken ? "issued" : "FAILED " + (signed.error || "")}`,
     `Access: ${accessUrl}`,
     `Note: ${note || "(none)"}`,
-    `PACKAGE ACCESS → corey@slidphilabs.com`,
+    `PACKAGE ACCESS -> corey@slidphilabs.com`,
   ].join("\n");
 
   let notion = { ok: false };
@@ -840,7 +840,7 @@ export default async function handler(req, res) {
           : null,
       package_access_email: "corey@slidphilabs.com",
       message: claimToken
-        ? `Payment accepted for ${p.name}. Access auto-claim ready — open access_url or use claim_token with GET /api/access-verify.`
+        ? `Payment accepted for ${p.name}. Access auto-claim ready - open access_url or use claim_token with GET /api/access-verify.`
         : `Payment accepted for ${p.name}. Claim token failed (${signed.error}); email PACKAGE ACCESS to corey@slidphilabs.com with order ${id}.`,
     },
     {

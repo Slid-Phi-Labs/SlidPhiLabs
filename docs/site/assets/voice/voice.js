@@ -1,4 +1,4 @@
-/* TRU8 voice Talk — classic script, sets window.Tru8Voice and self-mounts.
+/* TRU8 voice Talk - classic script, sets window.Tru8Voice and self-mounts.
  * Join flow: GET /api/livekit-token (status) -> POST (token) -> livekit-client
  * from pinned CDN -> room "tru8-guide" with mic. Until LiveKit is claimed the
  * button reports the honest stub state instead of failing silently.
@@ -32,7 +32,7 @@
     btn.dataset.state = state === "talk" ? "talk" : liveKnown === false ? "down" : "live";
     var label = btn.querySelector("[data-label]");
     if (!label) return;
-    if (state === "talk") label.textContent = "Talking — tap to hang up";
+    if (state === "talk") label.textContent = "Talking - tap to hang up";
     else if (liveKnown === false) label.textContent = "Voice offline";
     else label.textContent = "Talk to the guide";
   }
@@ -63,12 +63,12 @@
   async function join() {
     if (state === "talk") return leave();
     if (liveKnown === false) {
-      say("Voice is not claimed yet — the lab is activating LiveKit. Text guide still works.");
+      say("Voice is not claimed yet - the lab is activating LiveKit. Text guide still works.");
       return;
     }
     state = "talk";
     paint();
-    say("Joining the voice room…");
+    say("Joining the voice room...");
     try {
       const tr = await fetch(TOKEN_URL, {
         method: "POST",

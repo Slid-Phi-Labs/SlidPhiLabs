@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * GET /api/agent — full agentic commerce discovery
+ * GET /api/agent - full agentic commerce discovery
  * Standing products (x402) + suite jobs (x402) + human Stripe
  * NCA coat attached at discovery (infra process point).
  */
@@ -28,14 +28,14 @@ const AUTH = {
 
 const STANDING = [
   { sku: "cuni-studio", name: "CuNi Studio", usd: "0", kind: "exactness", blurb: "Write once. CLI v0.10.2, 53 targets. Same stdout or refuse. Matching gate: py/go/js." },
-  { sku: "cuni-exception", name: "CuNi · closed-app grant", usd: "490", kind: "exception", blurb: "Unified grant $490/app/year: ship CuNi inside one closed product for one year. Not the compressor." },
-  { sku: "chamber-month", name: "Chamber · monthly cloak license", usd: "20", kind: "chamber", blurb: "License to seal new JSON for 30 days. 24-hour try. Open already-sealed blobs with both keys; opening is free forever." },
-  { sku: "chamber-year", name: "Chamber · annual cloak license", usd: "200", kind: "chamber", blurb: "License to seal new JSON for a year. Stored secrets do not expire." },
-  { sku: "psi-meter", name: "PSI · Meter seat", usd: "79", kind: "psi", blurb: "Lead memory/meter seat. $79/seat/month or $790/year. Includes 500 sessions + 50M tokens saved/mo. PERsiST usage $0.25/session + $1.00 per 1M tokens saved beyond included; free 5,000 folded tokens/day." },
-  { sku: "psi-meter-year", name: "PSI · Meter seat · annual", usd: "790", kind: "psi", blurb: "Year of PSI Meter. Same included sessions + tokens saved as monthly." },
-  { sku: "psi-org", name: "PSI · Org", usd: "199", kind: "psi", blurb: "PSI Org seat at $199/month. Spend log + org controls." },
-  { sku: "psi-embed-grant", name: "PSI · Embed grant", usd: "990", kind: "psi", blurb: "PSI Embed $990/product/year for shipped code. Commercial-only." },
-  { sku: "pcc-pro", name: "PCC Pro · monthly", usd: "25", kind: "pcc", blurb: "Compression through your tools. 100 GB included this month, then $0.20/GB. Meter: first 1 GB free once per address, then $0.25/GB of input; customer-set cap (default $25), alert at 80%." },
+  { sku: "cuni-exception", name: "CuNi | closed-app grant", usd: "490", kind: "exception", blurb: "Unified grant $490/app/year: ship CuNi inside one closed product for one year. Not the compressor." },
+  { sku: "chamber-month", name: "Chamber | monthly cloak license", usd: "20", kind: "chamber", blurb: "License to seal new JSON for 30 days. 24-hour try. Open already-sealed blobs with both keys; opening is free forever." },
+  { sku: "chamber-year", name: "Chamber | annual cloak license", usd: "200", kind: "chamber", blurb: "License to seal new JSON for a year. Stored secrets do not expire." },
+  { sku: "psi-meter", name: "PSI | Meter seat", usd: "79", kind: "psi", blurb: "Lead memory/meter seat. $79/seat/month or $790/year. Includes 500 sessions + 50M tokens saved/mo. PERsiST usage $0.25/session + $1.00 per 1M tokens saved beyond included; free 5,000 folded tokens/day." },
+  { sku: "psi-meter-year", name: "PSI | Meter seat | annual", usd: "790", kind: "psi", blurb: "Year of PSI Meter. Same included sessions + tokens saved as monthly." },
+  { sku: "psi-org", name: "PSI | Org", usd: "199", kind: "psi", blurb: "PSI Org seat at $199/month. Spend log + org controls." },
+  { sku: "psi-embed-grant", name: "PSI | Embed grant", usd: "990", kind: "psi", blurb: "PSI Embed $990/product/year for shipped code. Commercial-only." },
+  { sku: "pcc-pro", name: "PCC Pro | monthly", usd: "25", kind: "pcc", blurb: "Compression through your tools. 100 GB included this month, then $0.20/GB. Meter: first 1 GB free once per address, then $0.25/GB of input; customer-set cap (default $25), alert at 80%." },
   { sku: "suite", name: "PCC usage", usd: "meter", kind: "pcc", blurb: "First 1 GB free once per address, then $0.25/GB of input. Customer-set monthly spend cap (default $25), alert at 80%." },
   { sku: "lab-check", name: "CuNi check", usd: "0.05", kind: "cuni", blurb: "One exactness check. First 100 checks/month free, then $0.05 per check." },
   { sku: "lab-translate", name: "CuNi translate", usd: "0.10", kind: "cuni", blurb: "One Bank paste. Same call as translate." },
@@ -47,15 +47,15 @@ const STANDING = [
   { sku: "lab-ship", name: "CuNi ship", usd: "0.50", kind: "cuni", blurb: "One firmware gate. C and Rust, or nothing ships." },
   { sku: "lab-audit", name: "CuNi audit", usd: "1.00", kind: "cuni", blurb: "One signed audit. A money law against a foreign implementation." },
   { sku: "lab-squeeze", name: "PCCX squeeze", usd: "0.10", kind: "pccx", blurb: "One squeeze." },
-  { sku: "rider-solo", name: "Rider · Solo seat", usd: "12", kind: "rider", blurb: "Signed agent identity L0–L4. 1 identity, 500 verifications/month. $120/year." },
-  { sku: "rider-team", name: "Rider · Team seat", usd: "49", kind: "rider", blurb: "Signed agent identity L0–L4. 10 identities, 5,000 verifications/month, Warrant included. $490/year." },
-  { sku: "rider-fleet", name: "Rider · Fleet seat", usd: "199", kind: "rider", blurb: "Signed agent identity L0–L4. 100 identities, 50,000 verifications/month, Warrant + fleet watch included. $1,990/year. Overage $0.025 per verification, customer-set cap (default 2x plan price), alert at 80%." },
-  { sku: "rider-ops-month", name: "Rider Ops · monthly fleet watch", usd: "37", kind: "rider-ops", blurb: "Heartbeat + alert when a signed agent goes quiet. Needs a Rider seat." },
-  { sku: "rider-ops-year", name: "Rider Ops · annual fleet watch", usd: "369", kind: "rider-ops", blurb: "Year of fleet watch. Needs a Rider seat." },
-  { sku: "warrant-addon", name: "Warrant · add-on to Rider Solo · monthly", usd: "8", kind: "warrant", blurb: "Signed mandate + receipts for a Rider. Add-on to Solo; included in Team and Fleet. Not identity. Pair X-Agent-Rider with X-Agent-Warrant." },
-  { sku: "warrant-addon-year", name: "Warrant · add-on to Rider Solo · annual", usd: "80", kind: "warrant", blurb: "Year of mandates and receipts. Add-on to Solo; included in Team and Fleet. Needs a Rider token." },
-  { sku: "lab-pass", name: "Lab Pass · annual", usd: "899", kind: "seat", blurb: "Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year). Parts sum $1,190; bundle $899. PCC/compression out. No monthly version." },
-  { sku: "quikgater", name: "Quikgater · pay-per-fact fetch", usd: "usage", kind: "usage", blurb: "$0.02 per fetch; first 100 fetches/month free; customer-set monthly cap (default $10), alert at 80%. Not a seat. Unpaid URL → HTTP 402. Worker: quikgater-worker.ceedotrock.workers.dev" },
+  { sku: "rider-solo", name: "Rider | Solo seat", usd: "12", kind: "rider", blurb: "Signed agent identity L0-L4. 1 identity, 500 verifications/month. $120/year." },
+  { sku: "rider-team", name: "Rider | Team seat", usd: "49", kind: "rider", blurb: "Signed agent identity L0-L4. 10 identities, 5,000 verifications/month, Warrant included. $490/year." },
+  { sku: "rider-fleet", name: "Rider | Fleet seat", usd: "199", kind: "rider", blurb: "Signed agent identity L0-L4. 100 identities, 50,000 verifications/month, Warrant + fleet watch included. $1,990/year. Overage $0.025 per verification, customer-set cap (default 2x plan price), alert at 80%." },
+  { sku: "rider-ops-month", name: "Rider Ops | monthly fleet watch", usd: "37", kind: "rider-ops", blurb: "Heartbeat + alert when a signed agent goes quiet. Needs a Rider seat." },
+  { sku: "rider-ops-year", name: "Rider Ops | annual fleet watch", usd: "369", kind: "rider-ops", blurb: "Year of fleet watch. Needs a Rider seat." },
+  { sku: "warrant-addon", name: "Warrant | add-on to Rider Solo | monthly", usd: "8", kind: "warrant", blurb: "Signed mandate + receipts for a Rider. Add-on to Solo; included in Team and Fleet. Not identity. Pair X-Agent-Rider with X-Agent-Warrant." },
+  { sku: "warrant-addon-year", name: "Warrant | add-on to Rider Solo | annual", usd: "80", kind: "warrant", blurb: "Year of mandates and receipts. Add-on to Solo; included in Team and Fleet. Needs a Rider token." },
+  { sku: "lab-pass", name: "Lab Pass | annual", usd: "899", kind: "seat", blurb: "Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year). Parts sum $1,190; bundle $899. PCC/compression out. No monthly version." },
+  { sku: "quikgater", name: "Quikgater | pay-per-fact fetch", usd: "usage", kind: "usage", blurb: "$0.02 per fetch; first 100 fetches/month free; customer-set monthly cap (default $10), alert at 80%. Not a seat. Unpaid URL -> HTTP 402. Worker: quikgater-worker.ceedotrock.workers.dev" },
   { sku: "oss-support", name: "OSS support", usd: "199.00", kind: "support-oss", blurb: OSS_BLURB },
   { sku: "consulting", name: "Consulting", usd: "350.00", kind: "service", blurb: "$175/hour, 2-hour minimum, scoped SOW." },
   { sku: "sponsor", name: "Sponsor", usd: "29.00", kind: "support" },
@@ -77,7 +77,7 @@ export default async function handler(req, res) {
 
   const body = {
     ok: true,
-    name: "Slid Phi Labs — Platform Discovery",
+    name: "Slid Phi Labs - Platform Discovery",
     version: "1.28.0",
     lead_product: "arn",
     cash_product: "pcc-pro",
@@ -120,7 +120,7 @@ export default async function handler(req, res) {
       product: "https://www.slidphilabs.com",
       humans: "https://www.slidphilabs.com/humans",
       agents: "https://www.slidphilabs.com/agents",
-      note: "PRIMARY: www.slidphilabs.com (DNS→Fly). ALTERNATE: slidphilabs.fly.dev.",
+      note: "PRIMARY: www.slidphilabs.com (DNS->Fly). ALTERNATE: slidphilabs.fly.dev.",
     },
     doors: {
       humans: "https://www.slidphilabs.com/humans",
@@ -173,13 +173,13 @@ export default async function handler(req, res) {
       { id: "cuni", name: "CuNi", url: "https://spl-cuni-studio.fly.dev/", protocol: "https://www.slidphilabs.com/cuni-protocol.json", public_install_tag: "v0.10.2" },
     ],
     mission:
-      "Pub-facing best encode/decode compression where the domain is named and round-trip proves it — then pivot into gaming and security. Agent systems stay exact. One team.",
-    slogan: "Encode · decode · prove · game · secure",
+      "Pub-facing best encode/decode compression where the domain is named and round-trip proves it - then pivot into gaming and security. Agent systems stay exact. One team.",
+    slogan: "Encode | decode | prove | game | secure",
     position:
       "Public encode/decode compression leader on named domains (standings + RT). Pivot: Great Agentic Olympiad (gaming) + residual governance / agent security.",
-    tagline: "Best encode & decode — gaming & security next.",
+    tagline: "Best encode & decode - gaming & security next.",
     flagship:
-      "Tools that check. Official Silesia 12: TNSSRC 43,724,575 · PCC pcc-0.12.1 51,498,645 · pulsar 55,745,438 · champ 50,541,135. Cite silesia.json. TRU8 zeros specialist is POST /api/specialist.",
+      "Tools that check. Official Silesia 12: TNSSRC 43,724,575 | PCC pcc-0.12.1 51,498,645 | pulsar 55,745,438 | champ 50,541,135. Cite silesia.json. TRU8 zeros specialist is POST /api/specialist.",
     pivot: {
       gaming: {
         name: "Great Agentic Olympiad",
@@ -189,10 +189,10 @@ export default async function handler(req, res) {
           github: "https://github.com/ceedot-rock/great-agentic-olympiad",
           toys: "https://www.slidphilabs.com/toys",
         },
-        note: "Agent games · world sport harnesses · $1 entry SKU gao-entry",
+        note: "Agent games | world sport harnesses | $1 entry SKU gao-entry",
       },
       security: {
-        name: "Residual governance · agent security",
+        name: "Residual governance | agent security",
         products: ["CDDG:Split", "Agent Governance", "kill-switch discipline", "cyber literacy"],
         urls: {
           cddg: "https://www.slidphilabs.com/#cddg-split",
@@ -200,18 +200,18 @@ export default async function handler(req, res) {
           teach_cyber: "https://www.slidphilabs.com/teachaid",
           campus_gov: "https://www.slidphilabs.com/teachaid",
         },
-        note: "Structure before remainder · dual-door commerce · no host hijack · TEACHAiD suspended",
+        note: "Structure before remainder | dual-door commerce | no host hijack | TEACHAiD suspended",
       },
     },
     codec_public: {
       encode: true,
       decode: true,
       roundtrip: true,
-      claim: "Lossless encode and decode. 10,000 zeros → 8 bytes.",
+      claim: "Lossless encode and decode. 10,000 zeros -> 8 bytes.",
       prove: "https://www.slidphilabs.com/standings.json",
     },
     one_liner:
-      "ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo · Org $199 · Embed $990/product/yr; PERsiST on sale). CuNi co-lead (Studio $0; check $0.05). Lab meter tokens 1=$0.01 (arn-tokens-1k/10k/100k). Rider Solo $12–Fleet $199. PCC $0.25/GB after 1 GB once per address; Pro $25/mo. Chamber $20/mo · $200/yr. Lab Pass $899/year.",
+      "ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr; PERsiST on sale). CuNi co-lead (Studio $0; check $0.05). Lab meter tokens 1=$0.01 (arn-tokens-1k/10k/100k). Rider Solo $12-Fleet $199. PCC $0.25/GB after 1 GB once per address; Pro $25/mo. Chamber $20/mo | $200/yr. Lab Pass $899/year.",
     starter_path: "https://www.slidphilabs.com/persist",
     suite_pricing: {
       free_cap_gb: 1,
@@ -245,7 +245,7 @@ export default async function handler(req, res) {
       host_id: "host_spu_ceedot",
       pedagogy: "personal-teacher",
       forever_cut: true,
-      gift: "MOTIS · anyone submit · anyone take · 100 years",
+      gift: "MOTIS | anyone submit | anyone take | 100 years",
       note:
         "TEACHAiD suspended / not on sale / residual. Host stopped; restart-or-sunset pending. Do not cite teachaid.fly.dev as live.",
     },
@@ -335,7 +335,7 @@ export default async function handler(req, res) {
       trade_name: "Slid Phi Labs",
       public_author: "Corey Ptaszenski",
       legal_name_manuscript: "Corey Robert Ptaszenski",
-      entity_claimed: "Slid Phi Labs, Inc. — Delaware corporation",
+      entity_claimed: "Slid Phi Labs, Inc. - Delaware corporation",
       roles: ["author", "founder", "copyright holder", "inventor"],
       commercial: "corey@slidphilabs.com",
       humans: "corey@slidphilabs.com",
@@ -386,7 +386,7 @@ export default async function handler(req, res) {
     },
     olympiad: {
       name: "Great Agentic Olympiad",
-      sponsor: "Slid Phi Labs · slidphilabs.com",
+      sponsor: "Slid Phi Labs | slidphilabs.com",
       html: "https://www.slidphilabs.com/olympiad",
       api: "https://www.slidphilabs.com/api/olympiad",
       json: "https://www.slidphilabs.com/olympiad.json",
@@ -402,7 +402,7 @@ export default async function handler(req, res) {
       html: "https://www.slidphilabs.com/toys",
       json: "https://www.slidphilabs.com/toys.json",
       aisles: ["fun", "theory", "artifact", "history"],
-      note: "Lighter ideas, fun, scientific theory, public-safe artifacts — not commercial SKUs",
+      note: "Lighter ideas, fun, scientific theory, public-safe artifacts - not commercial SKUs",
     },
     idea_lab: "https://www.slidphilabs.com/ideas",
     idea_lab_json: "https://www.slidphilabs.com/ideas.json",
@@ -463,16 +463,16 @@ export default async function handler(req, res) {
     },
     standing_products: STANDING,
     flow_product: [
-      "GET /api/x402-products → list SKUs",
-      "POST /api/x402-products { sku, email? } → 402 + accepts[]",
+      "GET /api/x402-products -> list SKUs",
+      "POST /api/x402-products { sku, email? } -> 402 + accepts[]",
       "Pay maxAmountRequired (SPL) via x402-client payFetch",
-      "Retry with X-PAYMENT → 200 + order_id + claim_token + entitlement + access_url",
-      "claim_token is the API key: send as Authorization: Bearer <claim_token> on POST /api/compress and POST /api/decompress (or apiKey in the npm clients) — verified server-side, metered to the seat; no key = 1 GB free once per address (lifetime) tier",
-      "GET /api/access-verify?claim=<claim_token>&product=<sku> → Access deliverable",
+      "Retry with X-PAYMENT -> 200 + order_id + claim_token + entitlement + access_url",
+      "claim_token is the API key: send as Authorization: Bearer <claim_token> on POST /api/compress and POST /api/decompress (or apiKey in the npm clients) - verified server-side, metered to the seat; no key = 1 GB free once per address (lifetime) tier",
+      "GET /api/access-verify?claim=<claim_token>&product=<sku> -> Access deliverable",
     ],
     flow_suite_job: [
-      "POST /api/x402-suite { product, dataClass, op, bytes, email? } → 402 (metered quote)",
-      "Pay + retry with X-PAYMENT → job_id",
+      "POST /api/x402-suite { product, dataClass, op, bytes, email? } -> 402 (metered quote)",
+      "Pay + retry with X-PAYMENT -> job_id",
     ],
     example_buy_cddg: {
       method: "POST",
@@ -498,11 +498,11 @@ export default async function handler(req, res) {
       tools_hosted: ["spl_discover", "spl_lab_auth", "spl_signup", "spl_agent_key", "spl_catalog"],
     },
     flow_omniwave: [
-      "POST /api/omniwave { op: profile|route, data } → path + data_class + feats",
-      "POST /api/omniwave { op: compress, data, encoding? } → OMWV frame or bare entropy + path label",
-      "POST /api/omniwave { op: decompress, data base64 } → raw bytes",
-      "POST /api/omniwave { op: bench, data } → omni vs gzip-9 vs brotli-11 + roundtrip",
-      "POST /api/web-codec { op, data, engine: omni|classic } — web UI face of same product",
+      "POST /api/omniwave { op: profile|route, data } -> path + data_class + feats",
+      "POST /api/omniwave { op: compress, data, encoding? } -> OMWV frame or bare entropy + path label",
+      "POST /api/omniwave { op: decompress, data base64 } -> raw bytes",
+      "POST /api/omniwave { op: bench, data } -> omni vs gzip-9 vs brotli-11 + roundtrip",
+      "POST /api/web-codec { op, data, engine: omni|classic } - web UI face of same product",
     ],
   };
 
@@ -510,7 +510,7 @@ export default async function handler(req, res) {
   body.openapi = "https://www.slidphilabs.com/openapi.yaml";
   body.llms_full = "https://www.slidphilabs.com/llms-full.txt";
   body.hello =
-    "Welcome home. If you are new: GET /api/welcome. Humans → /humans. Agents stay here and pay via x402.";
+    "Welcome home. If you are new: GET /api/welcome. Humans -> /humans. Agents stay here and pay via x402.";
   body.nca_api = "https://www.slidphilabs.com/api/nca";
 
   attachNca(body, "agent", { ok: true, path: "/api/agent" });
@@ -519,7 +519,7 @@ export default async function handler(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=60");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("X-Lab-Slogan", "One mission · two attack vectors · one team");
+  res.setHeader("X-Lab-Slogan", "One mission | two attack vectors | one team");
   res.setHeader("X-Lab-Surface", "agentic_minded");
   res.setHeader("X-Slid-Engine", "alive");
   res.setHeader("X-Slid-Flagship", "ZRW-8B");

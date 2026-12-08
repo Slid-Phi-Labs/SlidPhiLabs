@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Chamber try — 24h box. Seal a note with Web Crypto-equivalent XOR demo + live box check. */
+/** Chamber try - 24h box. Seal a note with Web Crypto-equivalent XOR demo + live box check. */
 const BASE = process.env.SPL_HOST || "https://www.slidphilabs.com";
 
 const r = await fetch(BASE + "/api/box");

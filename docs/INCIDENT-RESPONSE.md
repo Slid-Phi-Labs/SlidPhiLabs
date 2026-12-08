@@ -1,16 +1,16 @@
 # Incident response card (LAB50 step 30)
 
 One page. If something is on fire, work top to bottom. Values live in the
-owner vault or provider dashboards — never here, never in chat, never in git.
+owner vault or provider dashboards - never here, never in chat, never in git.
 
 ## 1. Triage (first 5 minutes)
 
 1. What is exposed or down? Secret leak, bad deploy, billing anomaly, or
-   data loss — pick one, say it out loud, timestamp it.
+   data loss - pick one, say it out loud, timestamp it.
 2. Stop the bleeding before diagnosing:
-   - Leaked key → revoke at the provider dashboard first, rotate second.
-   - Bad deploy → `fly deploy` the last known-good SHA (see deploy log).
-   - Billing spike → cap spend in AWS Settings > Billing, then investigate.
+   - Leaked key -> revoke at the provider dashboard first, rotate second.
+   - Bad deploy -> `fly deploy` the last known-good SHA (see deploy log).
+   - Billing spike -> cap spend in AWS Settings > Billing, then investigate.
 3. Open an incident note: date, symptom, first action, who is driving
    (default: Corey, single operator).
 
@@ -31,17 +31,17 @@ rotates the same day; the exposure is receipted in `docs/SECRET-ROTATION.md`.
 
 - Production boot with `X402_DEV_BYPASS=1` refuses (`api/lib/prod-guard.mjs`).
   Drill: boot refusal is the expected outcome, not an outage.
-- Money paths fail closed: unreadable ledger → 5xx, no write
+- Money paths fail closed: unreadable ledger -> 5xx, no write
   (`api/lib/sales-ledger.mjs`).
 - Paid CORS is allowlisted; foreign origins get no data
   (`api/lib/cors.mjs`).
 
 ## 4. Stop billing
 
-- Stripe: Dashboard > Payments — refund/void the anomalous charges; for a
+- Stripe: Dashboard > Payments - refund/void the anomalous charges; for a
   runaway meter, lower the customer cap (default $25) and pause the rail.
 - Fly: `fly scale count 0 -a <app>` stops machines; volumes persist.
-- AWS/project spend: AWS Settings > Billing — spend limit pauses the project.
+- AWS/project spend: AWS Settings > Billing - spend limit pauses the project.
 
 ## 5. Restore data
 
@@ -53,7 +53,7 @@ rotates the same day; the exposure is receipted in `docs/SECRET-ROTATION.md`.
 ## 6. Communicate
 
 - Status page (`docs/site/status.html`) shows live probe state with
-  `checked_at` — fix the outage first, the page follows the endpoint.
+  `checked_at` - fix the outage first, the page follows the endpoint.
 - Uptime incidents file automatically as issues (`.github/workflows/uptime.yml`).
 - Customer receipts come from the sales ledger; every refund writes a ledger
   entry (step 20).
@@ -65,14 +65,14 @@ monitor), one action item with an owner. Append to the drill log below.
 
 ## Drill log
 
-- 2026-11-10 — Tabletop + live-gate drill (operator: Muse Code session).
+- 2026-11-10 - Tabletop + live-gate drill (operator: Muse Code session).
   Scenario: `X402_DEV_BYPASS=1` reaches production boot.
   Checks run: prod-guard refuses boot with `NODE_ENV=production` (observed in
   `prod-guard.test.mjs`, 3/3); `stripe` CLI present with the Slid Phi Labs
   profile in config (observed `stripe --version 1.55.8`; no live API call
   made); Depot revoke route live-tested (`test_depot.py`, 10/10).
   Gaps found: (1) restore procedure drilled 2026-11-10 (receipt in
-  RELIABILITY.md) but the live Fly volume copy still needs an equipped box —
+  RELIABILITY.md) but the live Fly volume copy still needs an equipped box -
   do not promise a recovery point; (2) no `fly` CLI on this box, so
   Fly-side revocation is dashboard-only until the CLI is installed where
   deploys run.

@@ -1,4 +1,4 @@
-# Time to first success — exact-odds
+# Time to first success - exact-odds
 
 Dated: 2026-11-29.
 

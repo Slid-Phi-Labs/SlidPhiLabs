@@ -1,5 +1,5 @@
 /**
- * Run executor 0.1.0 — real local executor adapter for async-runs.
+ * Run executor 0.1.0 - real local executor adapter for async-runs.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Runs staged functions from a registry map with per-run timeout_ms,

@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * Tests for lib/reputation-bootstrap.mjs — deterministic, no network.
+ * Tests for lib/reputation-bootstrap.mjs - deterministic, no network.
  *
  * Behavior tests: a new rider stays on probation until it completes N
  * runs, then the flag lifts. No test pins the numeric constants; the

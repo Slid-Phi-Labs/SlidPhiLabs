@@ -1,4 +1,4 @@
-# spl-model-pay — B2B
+# spl-model-pay - B2B
 
 Updated 2026-11-02. Source: packages/spl-model-pay v0.1.0.
 

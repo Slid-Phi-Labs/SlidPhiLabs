@@ -7,12 +7,12 @@
 - Branch name (remote): 
 escue/grok-wip (commit family around 51f36d1e per product-priority)
 - Local 
-escue/ tree may be absent — work from the PR diff.
+escue/ tree may be absent - work from the PR diff.
 
 ## Operator choices (Corey)
-1. **Diff vs main** — keep only unique stubs not already landed via GID/betterment merges.
-2. **Close** — if overlap with merged rider-api/sdk/cuni work makes the PR redundant.
-3. **Cherry-pick** — named paths only; no blind merge.
+1. **Diff vs main** - keep only unique stubs not already landed via GID/betterment merges.
+2. **Close** - if overlap with merged rider-api/sdk/cuni work makes the PR redundant.
+3. **Cherry-pick** - named paths only; no blind merge.
 
 ## Muse/Grok ACK checklist
 - [ ] List files unique to the PR vs main

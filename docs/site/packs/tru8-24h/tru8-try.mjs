@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** TRU8 try — 24h box. Hits the live codec rail. */
+/** TRU8 try - 24h box. Hits the live codec rail. */
 const BASE = process.env.SPL_HOST || "https://www.slidphilabs.com";
 
 const open = await fetch(BASE + "/api/box", { method: "POST" });
@@ -37,9 +37,9 @@ if (zj.packed_b64) {
 }
 
 if (!(zj.claim_check && zj.claim_check.matches_flagship_8b_on_10k)) {
-  console.error("flagship miss — 10k zeros should pack to 8 B");
+  console.error("flagship miss - 10k zeros should pack to 8 B");
   process.exit(2);
 }
 console.log("hours_left", g.hours_left);
-console.log("Powered by TRU8 · Slid Phi Labs");
-console.log("PCC Pro year $250 → https://www.slidphilabs.com/pay?sku=pcc-pro-year");
+console.log("Powered by TRU8 | Slid Phi Labs");
+console.log("PCC Pro year $250 -> https://www.slidphilabs.com/pay?sku=pcc-pro-year");

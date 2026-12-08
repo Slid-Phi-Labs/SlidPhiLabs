@@ -1,4 +1,4 @@
-// check-prices.mjs — canonical-price guard for the live site (docs/site/).
+// check-prices.mjs - canonical-price guard for the live site (docs/site/).
 //
 // Node stdlib only. Run: `node docs/site/scripts/check-prices.mjs` (exit 0 = pass).
 // What it checks:
@@ -20,7 +20,7 @@
 //        was still fixed there, but post bodies keep their history), and
 //      - docs/site/assets/web-samples/ (sample fixtures, not live pages).
 //      The two disputed items are not stale patterns and are never asserted.
-// If this fails, fix the PAGES (or pricing.json), not the script — unless the
+// If this fails, fix the PAGES (or pricing.json), not the script - unless the
 // failure is one of the two disputed items, which this script already excludes.
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -44,7 +44,7 @@ function expect(page, needle, label) {
 
 // ---------------------------------------------------------------- 1. canonical figures on live pages
 const EXPECT = [
-  // pricing.html — the human-readable canonical page
+  // pricing.html - the human-readable canonical page
   ["pricing.html", "$0.25 / GB", "PCC meter"],
   ["pricing.html", "$25 / month", "PCC Pro month"],
   ["pricing.html", "$250 / year", "PCC Pro year"],
@@ -58,26 +58,26 @@ const EXPECT = [
   ["pricing.html", "$79)/seat/mo", "PSI Meter seat"],
   ["pricing.html", "($199) / month", "PSI Org"],
   ["pricing.html", "($990)/product/yr", "PSI Embed"],
-  ["pay.html", "$79/mo · $790/yr per seat · PSI Org $199/mo", "pay price-list PSI"],
+  ["pay.html", "$79/mo | $790/yr per seat | PSI Org $199/mo", "pay price-list PSI"],
   ["pps.html", "$0.25/GB (bulk $0.20/GB), min $0.25", "suite meter 25c"],
   // NEW 2026-11-22: Rider annuals + Merchant Gate pointer on /pricing
   ["pricing.html", "Solo $120/yr", "Rider Solo year"],
   ["pricing.html", "($490)/yr", "Rider Team year"],
   ["pricing.html", "Fleet $1,990/yr", "Rider Fleet year"],
-  ["pricing.html", "$120 – $1,990 / yr", "Rider annual range"],
+  ["pricing.html", "$120 - $1,990 / yr", "Rider annual range"],
   ["pricing.html", "$80 / yr", "Warrant add-on year"],
   ["pricing.html", "Merchant Gate", "Merchant Gate pointer"],
   ["pricing.html", "$11.99/mo", "Merchant Gate price"],
-  ["pricing.html", "2× plan price", "Rider cap wording"],
-  // index.html — homepage cards (tokenized)
+  ["pricing.html", "2x plan price", "Rider cap wording"],
+  // index.html - homepage cards (tokenized)
   ["index.html", "1,200 tokens ($12)", "Rider Solo card"],
-  ["index.html", "$20/mo · $200/yr", "Chamber card"],
+  ["index.html", "$20/mo | $200/yr", "Chamber card"],
   ["index.html", "parts sum $1,190", "Lab Pass card"],
   ["index.html", "check $0.05", "CuNi calls"],
   ["index.html", "PCC meter $0.25/GB", "PCC meter"],
   ["index.html", "Pro $25/mo", "PCC Pro"],
   // chamber.html
-  ["chamber.html", "$20/mo · $200/yr", "Chamber price"],
+  ["chamber.html", "$20/mo | $200/yr", "Chamber price"],
   ["chamber.html", "24-hour try", "Chamber try"],
   ["chamber.html", "free forever", "Chamber open policy"],
   // rider.html (tokenized)
@@ -89,17 +89,17 @@ const EXPECT = [
   ["rider.html", "($1,990)/year", "Rider Fleet year"],
   // warrant.html
   ["warrant.html", "$8/month add-on to Rider Solo ($80/year)", "Warrant add-on"],
-  // lab-pass.html — composition verbatim from the live page
+  // lab-pass.html - composition verbatim from the live page
   ["lab-pass.html", "Lab Pass $899/year: Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year)", "Lab Pass composition"],
   ["lab-pass.html", "Parts sum $1,190; the bundle is $899 (about 24% off)", "Lab Pass parts sum"],
-  // tollkeeper.html — Toll 5 at the ruled $0.05; attest-exactness tool excluded too
-  ["tollkeeper.html", "$0.005 <span class=\"spl-note\">per check · 100/mo free</span>", "Toll 1 identity"],
-  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per lookup · listing free</span>", "Toll 2 lookup"],
+  // tollkeeper.html - Toll 5 at the ruled $0.05; attest-exactness tool excluded too
+  ["tollkeeper.html", "$0.005 <span class=\"spl-note\">per check | 100/mo free</span>", "Toll 1 identity"],
+  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per lookup | listing free</span>", "Toll 2 lookup"],
   ["tollkeeper.html", "1% <span class=\"spl-note\">escrow routing</span>", "Toll 3 escrow"],
-  ["tollkeeper.html", "$0.01 <span class=\"spl-note\">issue · $0.005 check</span>", "Toll 4 grant"],
+  ["tollkeeper.html", "$0.01 <span class=\"spl-note\">issue | $0.005 check</span>", "Toll 4 grant"],
   ["tollkeeper.html", "$0.05 <span class=\"spl-note\">per check</span>", "Toll 5 exactness"],
   ["tollkeeper.html", "1% <span class=\"spl-note\">at stake</span>", "Toll 6 bond"],
-  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">hosted transfer · format free</span>", "Toll 7 memory transfer"],
+  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">hosted transfer | format free</span>", "Toll 7 memory transfer"],
   ["tollkeeper.html", "$0.01 <span class=\"spl-note\">per MB in</span>", "tool pcc-compress / trustream-pack"],
   ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per check</span>", "tool pcc-verify"],
   ["tollkeeper.html", "$0.01 <span class=\"spl-note\">per notarization</span>", "tool attest-notarize"],
@@ -116,7 +116,7 @@ const EXPECT = [
   ["cuni.html", "Closed-app $490/yr", "CuNi closed-app grant"],
   ["cuni.html", "$0.05 per check", "CuNi per-check"],
   ["cuni.html", "Studio free", "CuNi Studio"],
-  // teachaid.html is EXCLUDED for price (disputed tier question — see pricing.json disputed).
+  // teachaid.html is EXCLUDED for price (disputed tier question - see pricing.json disputed).
 ];
 for (const [page, needle, label] of EXPECT) expect(page, needle, label);
 
@@ -228,12 +228,12 @@ for (const page of ["pricing.html", "products.html", "index.html"]) {
 // ---------------------------------------------------------------- 3. pricing-data.mjs hand-sync check
 const mjs = await import(pathToFileURL(join(SITE, "assets", "pricing-data.mjs")).href);
 if (JSON.stringify(mjs.PRICING) !== JSON.stringify(pricing)) {
-  failures.push("assets/pricing-data.mjs does not deep-equal pricing.json — run scripts/gen-pricing.mjs");
+  failures.push("assets/pricing-data.mjs does not deep-equal pricing.json - run scripts/gen-pricing.mjs");
 }
 
 // ---------------------------------------------------------------- 4. stale-pattern scan over live HTML
 const STALE = [
-  [/Chamber Year · \$369/, "Chamber Year $369 anchor label"],
+  [/Chamber Year | \$369/, "Chamber Year $369 anchor label"],
   [/\$9\/\$37\/\$369/, "PCC $9/$37/$369 tiers"],
   [/\$9 \/ \$37 \/ \$369/, "PCC $9 / $37 / $369 tiers"],
   [/\$3\.31/, "Rider $3.31"],

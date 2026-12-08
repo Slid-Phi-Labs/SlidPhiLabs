@@ -1,5 +1,5 @@
 /**
- * Cap exception 0.1.0 — signed, expiring, narrow-only cap raises for a warrant.
+ * Cap exception 0.1.0 - signed, expiring, narrow-only cap raises for a warrant.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Token format mirrors warrant w1: cx1.<b64url payload>.<b64url HMAC-SHA256>.
@@ -63,7 +63,7 @@ export function verifyCapException(token, { warrant_id, now } = {}, adapters = {
   return { ok: true, exception: { ...payload, extra_usd, extra_calls } };
 }
 
-/** Effective caps for a check only — never mutates the stored warrant. */
+/** Effective caps for a check only - never mutates the stored warrant. */
 export function effectiveCaps(warrant = {}, exception = null) {
   const ex = exception && exception.ok ? exception.exception : exception;
   return {

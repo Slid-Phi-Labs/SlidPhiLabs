@@ -1,17 +1,17 @@
-# YC Winter 2027 · draft answers (SUPERSEDED)
+# YC Winter 2027 | draft answers (SUPERSEDED)
 
 **Superseded by growth re-apply:** [`YC_W27_REAPPLY_ARN.md`](./YC_W27_REAPPLY_ARN.md)  
 **Live draft (overwrite in progress):** https://apply.ycombinator.com/apps/0d081c3f-fc53-477d-a625-ea389b783989/edit  
 **YC login shown:** agentrider (founder account). Company on the form is **Slid Phi Labs**.  
-**On-time deadline:** 2 Nov 2026, 8pm PT — **late applications still accepted** as of Dec 2026.  
-**Batch:** Jan–Mar 2027, San Francisco (**YES** confirmed).  
+**On-time deadline:** 2 Nov 2026, 8pm PT - **late applications still accepted** as of Dec 2026.  
+**Batch:** Jan-Mar 2027, San Francisco (**YES** confirmed).  
 **SF attendance:** YES.
 
 This file is the **first** compression-led draft. Do not paste it into the live form. Use the ArN/PSI re-apply doc.
 
 Submit stays off until the 1-minute founder video is on the form + Corey exact-word **submit**.
 
-Do not paste Combined GC internals. Do not write “#1.” Do not invent ARR.
+Do not paste Combined GC internals. Do not write "#1." Do not invent ARR.
 
 ---
 
@@ -30,7 +30,7 @@ Hosted lossless compression and agent seats.
 
 ---
 
-## What will you make? (3–5 sentences)
+## What will you make? (3-5 sentences)
 
 We sell access to a hosted lossless compressor (PCC) and two adjacent seats: Chamber (two-key JSON secrets) and Agent-Rider (signed agent identity). Humans pay Stripe. Agents pay x402 in USDC and can quote jobs on MCP. CuNi Studio is free: one source must print the same in Python, Go, and JS or it never publishes. The production compressor is private; pulsar is a public GPLv3 cousin so people can measure something without getting the engine.
 
@@ -38,13 +38,13 @@ We sell access to a hosted lossless compressor (PCC) and two adjacent seats: Cha
 
 ## How far along are you?
 
-Live site, live checkout, live MCP, live npm clients. Hosted compression: POST /api/compress. First 1 GB free once per address, then $0.25/GB. PCC Pro is $25/mo for 100 GB, then $0.20/GB. Public pulsar 2.5.0: Silesia 55,745,438 of 211,938,580; beats gzip-9, loses to xz-6. Zeros: 1e6 zeros → 8 bytes round-trip. Solo founder, Cherry Hill NJ. Revenue last 30 days: `[STRIPE — Host fills, or write $0]`.
+Live site, live checkout, live MCP, live npm clients. Hosted compression: POST /api/compress. First 1 GB free once per address, then $0.25/GB. PCC Pro is $25/mo for 100 GB, then $0.20/GB. Public pulsar 2.5.0: Silesia 55,745,438 of 211,938,580; beats gzip-9, loses to xz-6. Zeros: 1e6 zeros -> 8 bytes round-trip. Solo founder, Cherry Hill NJ. Revenue last 30 days: `[STRIPE - Host fills, or write $0]`.
 
 ---
 
-## Why this? What do you know that others don’t?
+## Why this? What do you know that others don't?
 
-Lossless compression is sold as a ratio contest. Buyers actually pay **egress and restore**. If decode is wrong, ratio is fraud. We keep DECODE_OK as the gate and we do not ship the private engine in npm. Most “AI compression” decks hide that. Agents already have 402 and catalogs; they do not have a compressor that will admit it lost to xz. We will.
+Lossless compression is sold as a ratio contest. Buyers actually pay **egress and restore**. If decode is wrong, ratio is fraud. We keep DECODE_OK as the gate and we do not ship the private engine in npm. Most "AI compression" decks hide that. Agents already have 402 and catalogs; they do not have a compressor that will admit it lost to xz. We will.
 
 ---
 
@@ -60,11 +60,11 @@ We know because we run the checkout and the MCP ourselves. Named logos: none yet
 
 ## Competitors (who you fear)
 
-- **xz / zstd / brotli / gzip** — default tools. pulsar loses to xz-6 on Silesia. If we pretend otherwise we are done.  
-- **zpaq / PAQ family** — better ratio, worse product.  
+- **xz / zstd / brotli / gzip** - default tools. pulsar loses to xz-6 on Silesia. If we pretend otherwise we are done.  
+- **zpaq / PAQ family** - better ratio, worse product.  
 - **Hosted compression SaaS and CDN features** (Cloudflare, AWS). They have distribution.  
-- **Agent identity / x402 wallets** — Coinbase stack, other 402 shops. Rider is a seat, not a chain.  
-There are many file compressors. We are not “the 20th codec.” We are a **measured hosted job + seats**.
+- **Agent identity / x402 wallets** - Coinbase stack, other 402 shops. Rider is a seat, not a chain.  
+There are many file compressors. We are not "the 20th codec." We are a **measured hosted job + seats**.
 
 ---
 
@@ -78,13 +78,13 @@ There are many file compressors. We are not “the 20th codec.” We are a **mea
 
 ## Founders
 
-**Corey Ptaszenski** — founder, builds the lab. Location: Cherry Hill, NJ. Email: corey@slidphilabs.com. X: @slidphilabs / @ceedotrock.
+**Corey Ptaszenski** - founder, builds the lab. Location: Cherry Hill, NJ. Email: corey@slidphilabs.com. X: @slidphilabs / @ceedotrock.
 
 **Why solo:** One person shipped site, codec benches, MCP, Stripe, x402, and npm. A co-founder is a hire after money, not a name on an NJIF form. Skill gap: outbound sales. That is the first hire in USE_OF_FUNDS.
 
 **Video (Host):** 60 seconds, webcam, no music. Script:
 
-> I’m Corey Ptaszenski. Slid Phi Labs is in Cherry Hill. We host a lossless compressor you can pay for, and we publish a smaller GPLv3 cousin so you can measure us. One million zeros become eight bytes and come back. On Silesia, pulsar beats gzip and loses to xz — we say that out loud. Agents pay in USDC; humans use Stripe. I’m applying because I am one person and the product is already live.
+> I'm Corey Ptaszenski. Slid Phi Labs is in Cherry Hill. We host a lossless compressor you can pay for, and we publish a smaller GPLv3 cousin so you can measure us. One million zeros become eight bytes and come back. On Silesia, pulsar beats gzip and loses to xz - we say that out loud. Agents pay in USDC; humans use Stripe. I'm applying because I am one person and the product is already live.
 
 ---
 
@@ -92,7 +92,7 @@ There are many file compressors. We are not “the 20th codec.” We are a **mea
 
 **How did you hear about YC?** Other founders / public batches.  
 **Where do you live?** Cherry Hill, New Jersey, USA.  
-**Can you be in SF for the batch?** `[YES/NO — Host]`. If no, do not apply this cycle.  
+**Can you be in SF for the batch?** `[YES/NO - Host]`. If no, do not apply this cycle.  
 **Tech stack:** Rust engines (private), Node site, Fly, Stripe, x402, MCP.  
 **Category:** B2B / developer tools / infrastructure.
 

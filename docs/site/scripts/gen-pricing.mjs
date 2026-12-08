@@ -1,4 +1,4 @@
-// gen-pricing.mjs — generate pricing artifacts from pricing.json ONLY.
+// gen-pricing.mjs - generate pricing artifacts from pricing.json ONLY.
 // Run: node docs/site/scripts/gen-pricing.mjs [--check]
 //   default: write assets/pricing-data.mjs + claims.json (atomic tmp+rename)
 //   --check: exit 1 naming drifted files, write nothing.
@@ -27,7 +27,7 @@ if (process.argv.includes("--check")) {
     claims: readOr("claims.json"),
   });
   if (!drift.ok) {
-    console.error(`gen-pricing: DRIFT in ${drift.drift.join(", ")} — run gen-pricing.mjs`);
+    console.error(`gen-pricing: DRIFT in ${drift.drift.join(", ")} - run gen-pricing.mjs`);
     process.exit(1);
   }
   console.log(`gen-pricing: fresh (${built.claims.length} claims)`);

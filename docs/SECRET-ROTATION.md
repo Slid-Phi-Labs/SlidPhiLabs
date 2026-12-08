@@ -1,7 +1,7 @@
 # Secret rotation inventory (LAB50 step 11)
 
 Names and rotation dates only. Values live in the owner vault or provider
-dashboards — never here, never in chat, never in git.
+dashboards - never here, never in chat, never in git.
 
 ## Vault (DPAPI, owner box)
 
@@ -12,11 +12,11 @@ Shopify, Confluent, Gmail app password, lab warrant secret.
 
 ## Repo-adjacent (untracked by design)
 
-- `agents/slidphi-agent/.env` — LIVEKIT_URL, LIVEKIT_API_KEY,
+- `agents/slidphi-agent/.env` - LIVEKIT_URL, LIVEKIT_API_KEY,
   LIVEKIT_API_SECRET, TAVILY_API_KEY, LLM_MODEL, LLM_BASE_URL,
   OPENAI_API_KEY. Only `.env.example` is tracked. If this box is ever
   shared, rotate all seven.
-- `docs/site/voice-agent/.env.example` — tracked template, no values.
+- `docs/site/voice-agent/.env.example` - tracked template, no values.
 
 ## Repo scan 2026-11-10
 
@@ -28,7 +28,7 @@ redacted examples only. No live secret in git.
 
 | Secret | Last rotated | Next due | Notes |
 |---|---|---|---|
-| xAI lab key | 2026-11-07 | on 403s | team credits $0 — purchase, not rotation, unblocks |
+| xAI lab key | 2026-11-07 | on 403s | team credits $0 - purchase, not rotation, unblocks |
 | Everything else | unknown | TBD | Fill dates as each dashboard rotation lands |
 
 Rule: any secret that appears in chat, a DM, or a committed file rotates

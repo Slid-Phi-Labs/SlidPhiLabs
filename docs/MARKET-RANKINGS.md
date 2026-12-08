@@ -2,13 +2,13 @@
 
 Method: (a) addressable market size, (b) willingness to pay,
 (c) defensibility from what the lab already built, (d) distribution
-path. Scores are judgment, not data — challenge them. Prices and
+path. Scores are judgment, not data - challenge them. Prices and
 statuses below are as observed 2026-11-27; the lab reprices often.
 
 ## How to read this
 
 - **Rank** is enterprise-value potential, not current revenue
-  (incoming is $0 until Stripe last-30-days fills — see lab ledger).
+  (incoming is $0 until Stripe last-30-days fills - see lab ledger).
 - Components of a bigger story (rider-api vs agent-rider) rank with
   their story; standalone rank would be lower.
 - `suspended` (teachaid) caps near-term value regardless of TAM.
@@ -17,7 +17,7 @@ statuses below are as observed 2026-11-27; the lab reprices often.
 
 | # | Product | Market thesis | Possible future |
 |---|---------|---------------|-----------------|
-| 1 | spl-pay-per-suite | Metered compression on storage/egress COGS — every byte bills | Default codec behind x402 paywalls; risk is zstd incumbency + own pricing churn |
+| 1 | spl-pay-per-suite | Metered compression on storage/egress COGS - every byte bills | Default codec behind x402 paywalls; risk is zstd incumbency + own pricing churn |
 | 2 | agent-rider | "Okta for agents" is an emerging category with live deployment | Seat/verification network effects; identity becomes the moat |
 | 3 | psi-persist (PERsiST) | Durable agent memory is a funded hot space; receipts add auditability | Clean-install memory layer sold per seat; GovCloud wedge |
 | 4 | psi-interlink | A2A mesh timing is good; standards war (Google A2A) is both door and threat | Wire protocol for the lab's own products first, then open ring |
@@ -69,29 +69,29 @@ statuses below are as observed 2026-11-27; the lab reprices often.
 
 ## Tier notes
 
-**Tier 1 (1–6): venture-scale if execution lands.** Compression
+**Tier 1 (1-6): venture-scale if execution lands.** Compression
 metering, agent identity, agent memory, A2A mesh, code exactness, and
 agent-commerce checkout are all real, funded categories. The lab's
-edge is that each already runs here — receipts, charters, meters,
-proofs — not slideware. The risk is distribution, not technology:
+edge is that each already runs here - receipts, charters, meters,
+proofs - not slideware. The risk is distribution, not technology:
 zstd, Okta-for-agents startups, Mem0-style memory shops, and Google
 all want the same ground.
 
-**Tier 2 (7–18): real businesses, smaller ceilings.** Billing rails,
+**Tier 2 (7-18): real businesses, smaller ceilings.** Billing rails,
 MCP hosting, delegation marketplaces, sealed compute, orchestration
 with receipts, and team blob storage all charge money today. Most
-cap out as features of a bigger platform — which is fine if the lab
+cap out as features of a bigger platform - which is fine if the lab
 owns that platform.
 
-**Tier 3 (19–45): components.** Individually worth little; together
+**Tier 3 (19-45): components.** Individually worth little; together
 they *are* the lab's moat. Do not spin them out; do not sunset them
-casually either — cuni-calls' nine verbs and the tollkeeper shelf
+casually either - cuni-calls' nine verbs and the tollkeeper shelf
 are exactly the kind of boring consistency competitors won't replicate.
 
-**Tier 4 (46–49): deliberately not businesses.** Teachaid is
+**Tier 4 (46-49): deliberately not businesses.** Teachaid is
 suspended by decision; phi-rest and trugame are toys/demos by
 decision; the site is the store. Their value is option value and
-distribution — respect the decisions behind them.
+distribution - respect the decisions behind them.
 
 ## What would change this ranking
 
@@ -99,7 +99,7 @@ distribution — respect the decisions behind them.
   either to #1 (paid proof beats thesis).
 - Agent-rider seat revenue or a verification partnership moves it
   past compression.
-- CuNi Studio usage (not stars — *runs*) is the only metric that
+- CuNi Studio usage (not stars - *runs*) is the only metric that
   moves CuNi up; everything else about it is vanity.
 - If x402 commerce stalls lab-wide, agenthq, awlpay, and lab-pass
-  all drop two tiers together — they share one engine.
+  all drop two tiers together - they share one engine.

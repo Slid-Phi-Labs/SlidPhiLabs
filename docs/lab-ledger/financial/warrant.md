@@ -1,4 +1,4 @@
-# Warrant — financial
+# Warrant - financial
 
 Updated 2026-11-02. Source: `licensing.json`.
 

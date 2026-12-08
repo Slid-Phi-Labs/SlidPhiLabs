@@ -1,4 +1,4 @@
-# Time to first success — site
+# Time to first success - site
 
 Dated: 2026-11-29.
 

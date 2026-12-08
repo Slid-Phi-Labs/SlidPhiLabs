@@ -1,4 +1,4 @@
-# Time to first success — gitdepot
+# Time to first success - gitdepot
 
 Dated: 2026-11-29.
 

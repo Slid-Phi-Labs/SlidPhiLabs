@@ -277,7 +277,7 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 0.45re
   html { scroll-behavior: auto; }
 }
 
-/* File drop — first-screen action */
+/* File drop - first-screen action */
 .pf-dropzone {
   border: 2px dashed var(--line, #c9a227);
   border-radius: 12px;
@@ -304,7 +304,7 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 0.45re
 .pf-proof { font-size: 0.9rem; opacity: 0.85; margin: 0.75rem 0 0; }
 .pf-proof a { font-weight: 600; }
 
-/* Lab ledger (homepage) — layered so page rules never fight base. */
+/* Lab ledger (homepage) - layered so page rules never fight base. */
 @view-transition { navigation: auto; }
 
 @layer lab {

@@ -1,5 +1,5 @@
 /**
- * Governed dispatch 0.1.0 — Tollkeeper authorization before toll/dispatch.
+ * Governed dispatch 0.1.0 - Tollkeeper authorization before toll/dispatch.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Canonical order (architecture B3): policy/warrant authorize -> loop

@@ -1,4 +1,4 @@
-# Time to first success — usage-meter
+# Time to first success - usage-meter
 
 Dated: 2026-11-29.
 

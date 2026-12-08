@@ -1,4 +1,4 @@
-# DRAFT — NOT FILED. Needs an attorney before any filing.
+# DRAFT - NOT FILED. Needs an attorney before any filing.
 
 Word mark: SLID PHI LABS
 Owner named on the lab sheet: Slid Phi Labs, Inc.

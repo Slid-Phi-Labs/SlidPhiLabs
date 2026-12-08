@@ -11,16 +11,16 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>Duosurface reporting · /duos · Slid Phi Labs</title>
-  <meta name="description" content="Duosurface reporting at /duos — secret-shopper crawl of the web door and the agentic door. Residual-honest grades and issues."/>
+  <title>Duosurface reporting | /duos | Slid Phi Labs</title>
+  <meta name="description" content="Duosurface reporting at /duos - secret-shopper crawl of the web door and the agentic door. Residual-honest grades and issues."/>
   <link rel="canonical" href="https://www.slidphilabs.com/duos"/>
-  <meta property="og:title" content="Duosurface reporting · /duos"/>
+  <meta property="og:title" content="Duosurface reporting | /duos"/>
   <meta property="og:description" content="Web + agentic secret-shopper grades for Slid Phi Labs. Residual-honest, dual-surface."/>
   <meta property="og:url" content="https://www.slidphilabs.com/duos"/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <meta property="og:site_name" content="Slid Phi Labs"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Duosurface reporting · /duos"/>
+  <meta name="twitter:title" content="Duosurface reporting | /duos"/>
   <meta name="twitter:description" content="Web + agentic secret-shopper grades for Slid Phi Labs. Residual-honest, dual-surface."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <meta name="robots" content="noindex,follow"/>
@@ -55,7 +55,7 @@
     ul.next{margin:8px 0 0 18px;color:var(--muted)}
   </style>
 <link rel="stylesheet" href="/assets/site-header.css?v=56"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Duosurface reporting · /duos · Slid Phi Labs","description":"Duosurface reporting at /duos — secret-shopper crawl of the web door and the agentic door. Residual-honest grades and issues.","url":"https://www.slidphilabs.com/duos","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Duosurface reporting | /duos | Slid Phi Labs","description":"Duosurface reporting at /duos - secret-shopper crawl of the web door and the agentic door. Residual-honest grades and issues.","url":"https://www.slidphilabs.com/duos","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=54"/>
 </head>
 <body>
@@ -74,14 +74,14 @@
       <a href="/about">About</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year · $200</a>
+      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
       <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
 <div class="w">
     <nav>
-      <span class="brand">Duosurface reporting · /duos</span>
+      <span class="brand">Duosurface reporting | /duos</span>
       <a href="/">Home</a>
       <a href="/humans">Web door</a>
       <a href="/agents">Agent door</a>
@@ -90,18 +90,18 @@
     </nav>
     <h1>Duosurface reporting</h1>
     <p class="sub">
-      <strong>/duos</strong> — dual-surface secret shopper. Crawls once as a human browser (HTML, SEO, CTAs),
-      once as an agent (JSON discovery, llms.txt, x402). Residual-honest grades — no theater.
+      <strong>/duos</strong> - dual-surface secret shopper. Crawls once as a human browser (HTML, SEO, CTAs),
+      once as an agent (JSON discovery, llms.txt, x402). Residual-honest grades - no theater.
     </p>
     <div class="row">
       <button type="button" id="btnRefresh">Load report</button>
       <button type="button" class="ghost" id="btnRun">Re-run shopper</button>
     </div>
-    <p class="msg" id="msg">Loading…</p>
+    <p class="msg" id="msg">Loading...</p>
     <div class="grades" id="grades"></div>
     <div class="card">
       <h2>Top issues</h2>
-      <div id="issues" class="meta">—</div>
+      <div id="issues" class="meta">-</div>
     </div>
     <div class="card" style="margin-top:12px">
       <h2>Next moves</h2>
@@ -132,7 +132,7 @@
 
     function paint(report) {
       if (!report || !report.ok) {
-        msg.textContent = (report && report.error) || "No report yet — click Re-run shopper";
+        msg.textContent = (report && report.error) || "No report yet - click Re-run shopper";
         return;
       }
       msg.textContent = (report.summary && report.summary.overall) || ("Report @ " + report.at);
@@ -146,15 +146,15 @@
       ].map(({ t, g }) => {
         const sc = g.score ?? 0;
         return '<div class="card"><h2>' + t + '</h2><div class="score ' + scoreClass(sc) + '">' +
-          (g.letter || "—") + " · " + sc + '</div><div class="meta">' +
-          (g.ok ?? "—") + " clean · " + (g.soft ?? "—") + " soft · " + (g.fail ?? "—") + " fail</div></div>";
+          (g.letter || "-") + " | " + sc + '</div><div class="meta">' +
+          (g.ok ?? "-") + " clean | " + (g.soft ?? "-") + " soft | " + (g.fail ?? "-") + " fail</div></div>";
       }).join("");
 
       const tops = report.top_issues || [];
       issues.innerHTML = tops.length
         ? tops.slice(0, 25).map((t) =>
             '<div style="margin:4px 0"><span class="pill ' + t.surface + '">' + t.surface +
-            "</span> <code>" + t.path + "</code> · <span class=\"iss\">" + t.issue + "</span></div>"
+            "</span> <code>" + t.path + "</code> | <span class=\"iss\">" + t.issue + "</span></div>"
           ).join("")
         : "No issues flagged.";
 
@@ -165,7 +165,7 @@
         ...(report.surfaces?.agent?.findings || []),
       ];
       tbody.innerHTML = all.map((f) => {
-        const iss = (f.issues || []).join("; ") || "—";
+        const iss = (f.issues || []).join("; ") || "-";
         return "<tr><td><span class=\"pill " + f.surface + "\">" + f.surface +
           "</span></td><td><code>" + f.path + "</code></td><td>" + f.status +
           "</td><td>" + f.ms + "</td><td class=\"" + ((f.issues||[]).length ? "iss" : "") + "\">" +
@@ -174,7 +174,7 @@
     }
 
     async function load() {
-      msg.textContent = "Loading report…";
+      msg.textContent = "Loading report...";
       try {
         const r = await fetch("/api/duos", { cache: "no-store" });
         const d = await r.json();
@@ -185,7 +185,7 @@
     }
 
     async function run() {
-      msg.textContent = "Running dual-surface shopper (may take ~30s)…";
+      msg.textContent = "Running dual-surface shopper (may take ~30s)...";
       try {
         const r = await fetch("/api/duos", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
         const d = await r.json();
@@ -196,7 +196,7 @@
           return;
         }
         if (d.summary) {
-          msg.textContent = (d.summary.overall || "Done") + " — reloading full report…";
+          msg.textContent = (d.summary.overall || "Done") + " - reloading full report...";
         }
         await load();
       } catch (e) {

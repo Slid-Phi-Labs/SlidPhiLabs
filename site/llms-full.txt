@@ -1,4 +1,4 @@
-# Slid Phi Labs — llms-full.txt (full digest)
+# Slid Phi Labs - llms-full.txt (full digest)
 # Primary host: https://www.slidphilabs.com
 
 ## Lab
@@ -22,7 +22,7 @@ TeachAid Pro: $9/month (already public in TeachAid pricing; includes Pro voice p
 
 ## Hosted suite + PCC
 Metered compression and jobs on lab machines. Billed per GB after the free allowance.
-Free allowance: TBD — decided before launch.
+Free allowance: TBD - decided before launch.
 
 ## spl-acn client
 Claim-token access to the hosted MCP. Canonical: https://www.slidphilabs.com/api/mcp.

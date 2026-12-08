@@ -1,4 +1,4 @@
-# Perf budget — persisted-registry
+# Perf budget - persisted-registry
 
 Product: **persisted-registry**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

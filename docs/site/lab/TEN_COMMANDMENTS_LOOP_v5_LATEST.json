@@ -1,7 +1,7 @@
 {
   "id": "TEN_COMMANDMENTS_LOOP_v5",
   "sealed": "2026-08-14",
-  "source": "/10commandments · discovery residual",
+  "source": "/10commandments | discovery residual",
   "stand": "Two products. Chamber = security (half). TRU8 = compression. TRU8 Year $1,900 = both. Suite is a meter. One inbox corey@. Agents must hear the same story.",
   "commandments": [
     {
@@ -28,20 +28,20 @@
     {
       "n": 4,
       "name": "Kill live $1,750 buy path",
-      "said": "Deactivate v3 Payment Link plink_1U47ua… (175000 cents, truchamber-year).",
+      "said": "Deactivate v3 Payment Link plink_1U47ua... (175000 cents, truchamber-year).",
       "shipped": true,
       "verify": "Stripe active=false"
     },
     {
       "n": 5,
       "name": "Demos sells TRU8 Year",
-      "said": "Demos band CTA is TRU8 Year · $1,900 Stripe, not GitHub-only.",
+      "said": "Demos band CTA is TRU8 Year | $1,900 Stripe, not GitHub-only.",
       "shipped": true,
       "verify": "live /demos"
     },
     {
       "n": 6,
-      "name": "human_stripe → /license",
+      "name": "human_stripe -> /license",
       "said": "Well-known human checkout points at the two-ladder price page.",
       "shipped": true,
       "verify": "human_stripe ends with /license"
@@ -65,7 +65,7 @@
       "name": "Deploy",
       "said": "fly deploy + git push",
       "shipped": true,
-      "verify": "deployment-01M00AC9CSP303KKBEJ4RVFDG7 · git ae79f75"
+      "verify": "deployment-01M00AC9CSP303KKBEJ4RVFDG7 | git ae79f75"
     },
     {
       "n": 10,
@@ -84,5 +84,5 @@
     "pricing": "https://www.slidphilabs.com/pricing.json"
   },
   "killed_payment_link": "plink_1U47uaK8JsmXFzvI9abgmvX0",
-  "amen": "residual truth · In His name we code"
+  "amen": "residual truth | In His name we code"
 }

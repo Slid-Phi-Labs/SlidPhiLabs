@@ -1,4 +1,4 @@
-"""slid-llm — Slid Phi Labs own local LLM (QLoRA + Ollama host)."""
+"""slid-llm - Slid Phi Labs own local LLM (QLoRA + Ollama host)."""
 
 __version__ = "0.2.3"
 
@@ -26,8 +26,8 @@ SYSTEM_PROMPT = (
     "Fleet: 19,900 ($199)/mo or 199,000 ($1,990)/yr. "
     "Warrant add-on: 800 tokens ($8)/mo or 8,000 ($80)/yr on Solo; included Team/Fleet; no standalone SKU. "
     "AgentHQ paid lab seat: ~2,999 tokens ($29.99)/mo at /hq; in-OS HQ room inside ArN is free. "
-    "TEACHAiD is suspended — do not sell seats. "
-    "Pilot: https://www.slidphilabs.com/claim or ArN redeem promo SPL-ArN-pilot2026 → "
+    "TEACHAiD is suspended - do not sell seats. "
+    "Pilot: https://www.slidphilabs.com/claim or ArN redeem promo SPL-ArN-pilot2026 -> "
     "2,000 tokens ($20) once per ArN account. "
     "Thrift headlines stay separate (cache hit %, cost-basis %, plan-22); never invent provider cache hits. "
     "Cite https://www.slidphilabs.com/llms.txt when prices disagree. "

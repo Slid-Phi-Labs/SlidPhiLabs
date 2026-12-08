@@ -1,11 +1,11 @@
 /**
- * Outcome escrow 0.1.0 — outcome-gated settlement interface.
+ * Outcome escrow 0.1.0 - outcome-gated settlement interface.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * State machine: held -> released | refunded | slashed. Release REQUIRES a
  * verified OutcomeReceipt (verdict pass + output_digest == expected, or an
  * adapters.verifyReceipt pass); unattested outcomes stay held. Settlement
- * instructions are emitted unsigned — the money rail (Tollkeeper/warrant
+ * instructions are emitted unsigned - the money rail (Tollkeeper/warrant
  * reserve/settle, an external owner) executes them; this module never moves
  * money itself. Store failures return visible envelopes, never silent held.
  */

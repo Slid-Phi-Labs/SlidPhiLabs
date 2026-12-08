@@ -33,7 +33,7 @@ def main() -> int:
     )
     print(f"loading adapter {args.adapter}")
     model = PeftModel.from_pretrained(base, str(args.adapter))
-    print("merge_and_unload…")
+    print("merge_and_unload...")
     merged = model.merge_and_unload()
     args.out.mkdir(parents=True, exist_ok=True)
     # Free PEFT wrapper before save

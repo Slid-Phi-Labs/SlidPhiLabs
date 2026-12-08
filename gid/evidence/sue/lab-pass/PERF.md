@@ -1,4 +1,4 @@
-# Perf budget — lab-pass
+# Perf budget - lab-pass
 
 Product: **lab-pass**. SUE-ATTACK 1hr evidence stamp 2026-11-29.
 
@@ -15,7 +15,7 @@ Product: **lab-pass**. SUE-ATTACK 1hr evidence stamp 2026-11-29.
 
 | Date | Result |
 |------|--------|
-| 2026-11-29 | pending first timed run — budget stands; see duration_ms in tests when available |
+| 2026-11-29 | pending first timed run - budget stands; see duration_ms in tests when available |
 
 Also used for SUE E-BUDGET-01 / E-HOT-01 evidence path.
 

@@ -16,10 +16,10 @@ Repo: https://github.com/ceedot-rock/agent-rider
 
 Issue a rider: POST `/api/rider/issue`. Do not mint keys in chat. Do not point this product at Vercel (that door is dead).
 
-Pair: write policy in CuNi Studio → `cuni check` → register. Warrant binds a mandate to this Rider.
+Pair: write policy in CuNi Studio -> `cuni check` -> register. Warrant binds a mandate to this Rider.
 
 ## Pay
 
-Solo $12/mo ($120/yr) · Team $49/mo ($490/yr) · Fleet $199/mo ($1,990/yr). SKUs `rider-solo` / `rider-team` / `rider-fleet`. Overage $0.02 per verification. Rider Solo year is in Lab Pass ($899/yr). Dual license AGPL-3.0-or-later or commercial grant.
+Solo $12/mo ($120/yr) | Team $49/mo ($490/yr) | Fleet $199/mo ($1,990/yr). SKUs `rider-solo` / `rider-team` / `rider-fleet`. Overage $0.02 per verification. Rider Solo year is in Lab Pass ($899/yr). Dual license AGPL-3.0-or-later or commercial grant.
 
 Also listed on Smithery as `slidphi/agent-rider` (same Fly surface). Older `ceedotrock/agentmagnet` is the AGC utility listing.

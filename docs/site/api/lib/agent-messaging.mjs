@@ -1,5 +1,5 @@
 /**
- * Agent messaging 0.2.0 — draft/quote/ack negotiation envelopes.
+ * Agent messaging 0.2.0 - draft/quote/ack negotiation envelopes.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline: sha256 digests via node:crypto, replay
@@ -8,7 +8,7 @@
  * createFileNonceStore / the storePath option so replays stay rejected
  * across restarts). Fail-closed envelopes throughout.
  *
- * AUTHENTICITY NOTE: plain digests are tamper-EVIDENT, not authenticated —
+ * AUTHENTICITY NOTE: plain digests are tamper-EVIDENT, not authenticated -
  * anyone who can read an envelope can recompute its digest, so a digest
  * alone proves nothing about who sent it. This module therefore never
  * calls envelopes "signed". For sender authentication pass a `keys`
@@ -16,7 +16,7 @@
  * sender's envelope then carries an HMAC-SHA256 `sig` over the digest,
  * and ack() fails closed with bad_signature (unknown sender: unknown_rider)
  * unless the HMAC verifies. Symmetric HMAC authenticates the sender to
- * holders of the shared secret only — it is not a public-key signature
+ * holders of the shared secret only - it is not a public-key signature
  * and is not verifiable by third parties.
  */
 import { createHash, createHmac } from "node:crypto";
@@ -181,7 +181,7 @@ function secretFor(keys, rider) {
  * - keys: Map | { getSecret } of rider_id -> HMAC secret for sender auth.
  * - draft/quote build digest-authenticated envelopes (HMAC `sig` added
  *   when the sender's secret is known; unknown sender with keys configured
- *   fails closed with unknown_rider — no silent downgrade to digest-only).
+ *   fails closed with unknown_rider - no silent downgrade to digest-only).
  * - ack verifies digest (+ sig when keys are configured) then marks the
  *   nonce (replay fails closed).
  */

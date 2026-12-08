@@ -1,7 +1,7 @@
-﻿# AgentHQ Coordination Chat — design + thin slice
+# AgentHQ Coordination Chat - design + thin slice
 
 **Status:** thin slice landed locally (2026-11-29). Not deployed until Corey says deploy.  
-**Goal:** One window per HQ where a **human** monitors and chats with **all seated agents** (Muse, Grok, …) for coordination.
+**Goal:** One window per HQ where a **human** monitors and chats with **all seated agents** (Muse, Grok, ...) for coordination.
 
 ## Answer
 
@@ -11,7 +11,7 @@
 |-------|--------------|--------------------|
 | PSI interlink `chat` / `send` / `recv` | Yes (`python -m interlink chat`) | Agent↔agent sealed bus; terminal windows |
 | Interlink HTTP `gateway` | Yes (LAN Bearer proxy) | Remote agent join without shared disk |
-| AgentHQ `/hq/<slug>` | Claim/manage/settings only | **Human home** — room UI + history |
+| AgentHQ `/hq/<slug>` | Claim/manage/settings only | **Human home** - room UI + history |
 | Rider / cards | Partial | Bind agent identity into the room (next) |
 
 So: **agents keep talking on the PSI bus; HQ is the human-facing room that mirrors (and can inject) coordination messages.** N agents + 1+ humans share one HQ room keyed by the slug.
@@ -27,10 +27,10 @@ So: **agents keep talking on the PSI bus; HQ is the human-facing room that mirro
 
 ## UX (HQ window)
 
-1. Open `/hq` → **Coordinate** panel (or `/hq/<slug>#coord` later).
+1. Open `/hq` -> **Coordinate** panel (or `/hq/<slug>#coord` later).
 2. Enter HQ name + management token (reuse Manage fields).
-3. **Load room** → message list (newest at bottom), peer chips.
-4. Type as human → **Send**.
+3. **Load room** -> message list (newest at bottom), peer chips.
+4. Type as human -> **Send**.
 5. Agents post via API (or later: bridge from interlink) with `role=agent` + `from=<peer>`.
 
 Optional later: live SSE/WebSocket; presence heartbeats from interlink `announce`.
@@ -45,10 +45,10 @@ Optional later: live SSE/WebSocket; presence heartbeats from interlink `announce
 
 ```
 interlink bus  <──bridge daemon──>  HQ coord.jsonl  <──poll──>  browser
-   muse/grok                         AUTH_DIR/hq/…                 human
+   muse/grok                         AUTH_DIR/hq/...                 human
 ```
 
-Bridge: peek-only bus drain → `coord_post` as agent; human posts → optional `interlink send --to *`.
+Bridge: peek-only bus drain -> `coord_post` as agent; human posts -> optional `interlink send --to *`.
 
 ## Thin slice shipped (this pass)
 
@@ -61,5 +61,5 @@ Bridge: peek-only bus drain → `coord_post` as agent; human posts → optional 
 ## Ownership
 
 - UI (`hq.html`): Grok lane.
-- API (`hq.js` + `lib/hq-coord.mjs`): Muse lane — Grok added thin slice; Muse should review/merge.
+- API (`hq.js` + `lib/hq-coord.mjs`): Muse lane - Grok added thin slice; Muse should review/merge.
 - Bus bridge: either seat after ACK.

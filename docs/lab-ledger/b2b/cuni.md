@@ -1,4 +1,4 @@
-# CuNi — B2B
+# CuNi - B2B
 
 Updated 2026-11-02. Source: licensing.json, goals.md.
 

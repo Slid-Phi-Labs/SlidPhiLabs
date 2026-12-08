@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * slid_watch_pulse.mjs — continuous metrics watcher
+ * slid_watch_pulse.mjs - continuous metrics watcher
  * Usage: node slid_watch_pulse.mjs [base_url]
  * Env: SLID_BASE, SLID_INTERVAL_MS (default 15000)
  */

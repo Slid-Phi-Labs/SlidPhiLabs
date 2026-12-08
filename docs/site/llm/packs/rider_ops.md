@@ -1,4 +1,4 @@
-# Rider Ops — LLM prompt pack (beta)
+# Rider Ops - LLM prompt pack (beta)
 
 Fleet watch and operations for Agent-Rider fleets. Requires a Rider plan:
 fleet watch is included in Rider Fleet ($199/month, 100 identities,

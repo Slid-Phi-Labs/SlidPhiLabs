@@ -1,4 +1,4 @@
-# Time to first success — trugame-v0.4
+# Time to first success - trugame-v0.4
 
 Dated: 2026-11-29.
 

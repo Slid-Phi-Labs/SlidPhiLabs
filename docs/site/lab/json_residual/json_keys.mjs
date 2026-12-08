@@ -1,19 +1,19 @@
 /**
- * Full JSON compression keys — /lord 8.8
+ * Full JSON compression keys - /lord 8.8
  * ──────────────────────────────────────────────
  * Prayer: code the full JSON compression keys; at least that one domain.
  *
  * Keys (residual law):
- *   K1 Canonicalize — sorted keys attractor
- *   K2 Structure skeleton — shape without leaf values
- *   K3 Typed residual planes — int runs → ZRW; else entropy
- *   K4 Dual A∥B budgets — structure vs residual (33/66)
- *   K5 Cadence tags 33·66·999 in header (control only)
- *   K6 Mirror verify — decompress === canonical JSON bytes
- *   K7 Publish gate — preferred when packed < brotli-11; else honest report
+ *   K1 Canonicalize - sorted keys attractor
+ *   K2 Structure skeleton - shape without leaf values
+ *   K3 Typed residual planes - int runs -> ZRW; else entropy
+ *   K4 Dual A∥B budgets - structure vs residual (33/66)
+ *   K5 Cadence tags 33|66|999 in header (control only)
+ *   K6 Mirror verify - decompress === canonical JSON bytes
+ *   K7 Publish gate - preferred when packed < brotli-11; else honest report
  *
  * Frame magic: JK01 (JSON Keys v1)
- * No private residual coefficients. Domain supremacy — not universal #1.
+ * No private residual coefficients. Domain supremacy - not universal #1.
  */
 import zlib from "zlib";
 import { performance } from "perf_hooks";
@@ -24,7 +24,7 @@ import path from "path";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MAGIC = Buffer.from("JK01");
 
-// ZRW engine — ZeroRangeWave class (no free-gate assert on raw class path)
+// ZRW engine - ZeroRangeWave class (no free-gate assert on raw class path)
 const require = createRequire(import.meta.url);
 let ZeroRangeWave, packBits, unpackBits;
 try {
@@ -78,7 +78,7 @@ function leafKind(v) {
 }
 
 /**
- * Walk tree → shape with typed slots + residual list.
+ * Walk tree -> shape with typed slots + residual list.
  * Homogeneous i32 arrays become one residual plane (ZRW candidate).
  */
 export function splitKeys(value) {
@@ -93,7 +93,7 @@ export function splitKeys(value) {
       return { t: "L", k: kind, i: id };
     }
     if (Array.isArray(v)) {
-      // Homogeneous int32 array → single ZRW plane
+      // Homogeneous int32 array -> single ZRW plane
       if (
         v.length > 0 &&
         v.every(
@@ -263,7 +263,7 @@ function unpackResiduals(idxMethod, idxPacked, body) {
 
 /**
  * Slim pure int32-array document (JSON array of ints).
- * Frame: JK01 | 0x01 | n:u32LE | zrw_body  → can beat brotli on zeros arrays.
+ * Frame: JK01 | 0x01 | n:u32LE | zrw_body  -> can beat brotli on zeros arrays.
  */
 function compressPureI32Array(arr, canBuf, t0) {
   const z = zrwPackI32(arr.map((x) => x | 0));
@@ -333,7 +333,7 @@ export function compressJsonKeys(input, opts = {}) {
   const can = canonicalize(value);
   const canBuf = Buffer.from(JSON.stringify(can), "utf8");
 
-  // Fast path: top-level pure int32 array → slim ZRW frame (JSON keys domain)
+  // Fast path: top-level pure int32 array -> slim ZRW frame (JSON keys domain)
   if (
     Array.isArray(can) &&
     can.length > 0 &&
@@ -406,7 +406,7 @@ export function compressJsonKeys(input, opts = {}) {
   const beats_gzip = out.length < gz.length;
 
   // Optional: if loses and not force, still return JK frame (keys always coded)
-  // Host asked for keys coded — we always emit JK01; publish flag is honest.
+  // Host asked for keys coded - we always emit JK01; publish flag is honest.
   return {
     packed: out,
     meta: {

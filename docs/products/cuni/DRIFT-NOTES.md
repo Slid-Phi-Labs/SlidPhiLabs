@@ -1,4 +1,4 @@
-# Cuni products — drift notes (read-only findings outside this fence)
+# Cuni products - drift notes (read-only findings outside this fence)
 
 Recorded in cycles 041-060. These name files this track may not edit;
 each is an exact ask for the owning track/operator, not a silent fix.

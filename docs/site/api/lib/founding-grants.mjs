@@ -1,5 +1,5 @@
 /**
- * Founding grants — 10% of the first 100 ACN signups ride 6 months free.
+ * Founding grants - 10% of the first 100 ACN signups ride 6 months free.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * The first 100 signup sequence numbers are the founding window; sequences
@@ -7,7 +7,7 @@
  * caps: 10 GiB metered input and a $25 spend ceiling per 30-day window.
  * Within caps the seat rides free; past the spend ceiling metered work
  * refuses fail-closed (same posture as the tollkeeper cap). Grants bind one
- * rider_id, are non-transferable, and are RECORDED — free is never silent.
+ * rider_id, are non-transferable, and are RECORDED - free is never silent.
  *
  * Deterministic offline math; the only I/O is the file ledger through an
  * injectable dir. A corrupt ledger fails closed and is never overwritten.
@@ -19,7 +19,7 @@ import { loadJson, CorruptStoreError, isCorruptStoreError } from "./failclosed-s
 
 /**
  * User-local persistent home for ACN ledgers. Grants must survive reboots
- * and logins on boxes with no AUTH_DIR, so the last fallback is ~/.acn —
+ * and logins on boxes with no AUTH_DIR, so the last fallback is ~/.acn -
  * never the temp dir (entries there evaporate and seats would be lost).
  */
 function userLocalDir(area) {

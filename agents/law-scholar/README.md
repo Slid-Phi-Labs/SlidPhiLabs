@@ -1,4 +1,4 @@
-# Builder-Law Scholar — operator manual
+# Builder-Law Scholar - operator manual
 
 Researches licenses, terms, and grant language. See [CHARTER.md](CHARTER.md).
 
@@ -15,11 +15,11 @@ python -m unittest tests.test_runner -v
 ```
 
 `lookup` searches Tavily (auto-deposited to the Slidphiclepedia).
-`brief` writes a cited DRAFT into `briefs/` — human approves before use.
+`brief` writes a cited DRAFT into `briefs/` - human approves before use.
 
 ## Layout
 
-- `runner.py` — status, lookup, brief, review, ledger, seat, recall.
-- `scope.json` — warrant: `briefs/` takes writes, reads pinned.
-- `briefs/` — draft briefs. Created on first brief.
-- `ledger.jsonl` — receipt per action.
+- `runner.py` - status, lookup, brief, review, ledger, seat, recall.
+- `scope.json` - warrant: `briefs/` takes writes, reads pinned.
+- `briefs/` - draft briefs. Created on first brief.
+- `ledger.jsonl` - receipt per action.

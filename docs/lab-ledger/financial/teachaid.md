@@ -1,4 +1,4 @@
-# TEACHAiD — financial
+# TEACHAiD - financial
 
 Updated 2026-11-02. Source: residual ledger, wiki.
 
@@ -11,4 +11,4 @@ Updated 2026-11-02. Source: residual ledger, wiki.
 
 - 2026-08-10: agent skill for OpenClaw/Clawdbot discovery.
 - 2026-10-15: homepage pillar. 2026-10-17: product page + agents.json.
-- Suspended host throughout — never live enough to sell.
+- Suspended host throughout - never live enough to sell.
