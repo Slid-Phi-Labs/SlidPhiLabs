@@ -1,13 +1,28 @@
 {
   "service": "Slid Phi Labs - Weekly Blog",
   "version": "1.0.0",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "canonical": "https://www.slidphilabs.com/blog",
   "social": {
     "x": "https://x.com/slidphilabs",
     "handle": "@slidphilabs"
   },
   "posts": [
+    {
+      "id": "2026-12-08-betterloop-pocketledger",
+      "week_of": "2026-12-08",
+      "published": "2026-12-08",
+      "title": "Polite Programming - 12 defects, 12 receipts",
+      "slug": "2026-12-08-betterloop-pocketledger",
+      "url": "https://www.slidphilabs.com/blog/2026-12-08-betterloop-pocketledger",
+      "summary": "A deliberately messy public fixture fixed in 12 measured BetterLoop passes: probes 10/10 to 0/10, tests 6 to 29, search 2,115 ms to 0.58 ms - journal and seal committed for anyone to re-run.",
+      "tags": [
+        "betterloop",
+        "demo",
+        "receipts",
+        "agents"
+      ]
+    },
     {
       "id": "2026-12-07-warrant-attenuation",
       "week_of": "2026-12-07",

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
+  <title>BetterLoop - measured improvement with receipts | Slid Phi Labs</title>
+  <meta name="description" content="Watch a deliberately messy codebase get better in 12 measured passes: baseline, one fix at a time, tests and benchmarks at every step, public journal and seal. Polite Programming - receipts and results, nothing exposed."/>
+  <link rel="canonical" href="https://www.slidphilabs.com/betterloop"/>
+  <meta name="robots" content="index,follow"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Slid Phi Labs"/>
+  <meta property="og:title" content="BetterLoop - Polite Programming"/>
+  <meta property="og:description" content="88 seconds: a messy fixture goes from 12 measured defects to zero - baseline, passes, tests, benchmarks, and a public seal anyone can re-run."/>
+  <meta property="og:url" content="https://www.slidphilabs.com/betterloop"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/betterloop-poster.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="BetterLoop - Polite Programming"/>
+  <meta name="twitter:description" content="Receipts and results, nothing exposed. Watch 12 measured passes fix a public fixture."/>
+  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+<link rel="stylesheet" href="/assets/chrome.css?v=50"/>
+</head>
+<body>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">BetterLoop | Polite Programming</p>
+    <h1>It improves the work without taking the work.</h1>
+    <div class="spl-prose">
+      <p>BetterLoop runs inside your own environment, against your own code. It makes one bounded change at a time, measures it, and keeps or reverts it based on evidence. What comes back is <strong>receipts and results</strong> - your code, prompts, journals, and findings stay yours.</p>
+    </div>
+    <video controls preload="metadata" poster="/assets/betterloop-poster.jpg" width="100%">
+      <source src="https://github.com/Slid-Phi-Labs/betterloop-demo-pocketledger/releases/download/v1.0.0/betterloop-pocketledger-demo-captioned.mp4" type="video/mp4"/>
+      <track kind="captions" src="/assets/betterloop-demo.vtt" srclang="en" label="English" default/>
+    </video>
+    <div class="spl-prose">
+      <h2>What you just watched</h2>
+      <p>PocketLedger is a synthetic expense CLI published as a public fixture. Its tagged baseline works - and silently empties a corrupt database, accepts a default PIN, lets exports escape their folder, exports raw spreadsheet formulas, does money in binary floats, leaks February into January, accepts negative amounts, leaks tracebacks, searches in 2.1 seconds, reports in 1.0 seconds, disagrees with itself about totals, and ships marketing claims its own package contradicts.</p>
+      <p>Twelve passes later, in the same public history: <strong>0 of 10 defect probes present, 29 tests green, search 0.58 ms, report 25.7 ms</strong> in the recorded take. Every pass is one fix, one measurement, one commit. The harness journal and seal are committed in the repository, so the run can be audited commit by commit - or simply re-run.</p>
+      <h2>Verify it yourself</h2>
+      <pre><code>git clone https://github.com/Slid-Phi-Labs/betterloop-demo-pocketledger
+cd betterloop-demo-pocketledger
+git checkout baseline-v0.1.0
+python demo/probes.py   # defects PRESENT
+python bench.py
+git checkout v1.0.0
+python demo/probes.py   # defects FIXED
+python -m pytest -q    # 29 passed
+python bench.py</code></pre>
+      <h2>Beyond code</h2>
+      <p>The method needs only an artifact, a baseline, a check, and a reversible change. That is why the same loop shape applies to <strong>audio</strong> (loudness, clipping, intelligibility), <strong>text</strong> (accuracy, links, freshness), <strong>scientific research</strong> (rerun-from-clean, lineage, citation integrity), <strong>music</strong> (mix/master checks, blind A/B), <strong>tools</strong> (CLIs, MCP servers, plugins), <strong>apps</strong> (correctness, security, speed, cost), and <strong>life systems</strong> (budgets, routines, learning) with user-chosen goals and stop rules. For subjective work the checker is a blind human panel or an explicit rubric; for health, finance, and law the loop organizes evidence and never replaces qualified judgment.</p>
+      <h2>Licensing</h2>
+      <p>The PocketLedger fixture is MIT so anyone can clone and check it. BetterLoop itself is strictly commercial licensed software - not open source, no open-core tier - and runs offline under a signed local entitlement. Slid Phi Labs uses it internally free under its owner license. The demo repository contains no BetterLoop source, secrets, or customer data.</p>
+    </div>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="https://github.com/Slid-Phi-Labs/betterloop-demo-pocketledger">Public demo repo</a>
+      <a class="spl-btn spl-btn-line" href="https://github.com/Slid-Phi-Labs/betterloop-demo-pocketledger/releases/tag/v1.0.0">Video + subtitles</a>
+      <a class="spl-btn spl-btn-line" href="/blog/2026-12-08-betterloop-pocketledger">Read the write-up</a>
+      <a class="spl-btn spl-btn-line" href="mailto:corey@slidphilabs.com?subject=BetterLoop%20seat">Ask about a seat</a>
+    </p>
+  </main>
+  <script src="/assets/chrome.js?v=50" defer></script>
+</body>
+</html>
