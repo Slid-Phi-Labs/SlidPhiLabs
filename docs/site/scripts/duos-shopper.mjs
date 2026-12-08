@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Duosurface reporting — /duos
+ * Duosurface reporting - /duos
  * Dual-surface secret shopper. Crawl public site as:
- *   WEB   — human browser (HTML doors, SEO, CTAs)
- *   AGENT — machine discovery (JSON, llms, x402, agent card)
+ *   WEB   - human browser (HTML doors, SEO, CTAs)
+ *   AGENT - machine discovery (JSON, llms, x402, agent card)
  *
  * Residual-honest findings only. No private scrape of auth walls.
  *
@@ -128,7 +128,7 @@ async function fetchOne(pathOrUrl, { ua, surface }) {
       finding.issues.push("possible false Lab2-active claim");
     }
     if (/when winner wins/i.test(text)) {
-      finding.issues.push("confusing bench copy: “when winner wins”");
+      finding.issues.push("confusing bench copy: "when winner wins"");
     }
   } catch (e) {
     finding.ms = Date.now() - t0;
@@ -180,7 +180,7 @@ function scoreWeb(f, text, res) {
     }
   }
   // redirect chain residual
-  if (res.redirected) f.notes.push(`redirected → ${res.url}`);
+  if (res.redirected) f.notes.push(`redirected -> ${res.url}`);
 }
 
 function scoreAgent(f, text, res) {
@@ -274,8 +274,8 @@ export async function runDuos({ base = BASE, concurrency = 6 } = {}) {
     overall,
     top_issues: topIssues,
     summary: {
-      web: `WEB shopper ${webGrade.letter} (${webGrade.score}) · ${webGrade.ok} clean · ${webGrade.soft} soft · ${webGrade.fail} fail`,
-      agent: `AGENT shopper ${agentGrade.letter} (${agentGrade.score}) · ${agentGrade.ok} clean · ${agentGrade.soft} soft · ${agentGrade.fail} fail`,
+      web: `WEB shopper ${webGrade.letter} (${webGrade.score}) | ${webGrade.ok} clean | ${webGrade.soft} soft | ${webGrade.fail} fail`,
+      agent: `AGENT shopper ${agentGrade.letter} (${agentGrade.score}) | ${agentGrade.ok} clean | ${agentGrade.soft} soft | ${agentGrade.fail} fail`,
       overall: `DUOS overall ${overall.letter} (${overall.score})`,
     },
     next_moves: topIssues.slice(0, 8).map((t) => `Fix ${t.surface} ${t.path}: ${t.issue}`),
@@ -303,7 +303,7 @@ if (isMain) {
   if (report.top_issues.length) {
     console.log("top issues:");
     for (const t of report.top_issues.slice(0, 12)) {
-      console.log(`  [${t.surface}] ${t.path} · ${t.issue}`);
+      console.log(`  [${t.surface}] ${t.path} | ${t.issue}`);
     }
   }
 }

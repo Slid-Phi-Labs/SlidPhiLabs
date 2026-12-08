@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Slid Phi Labs API — discovery, commerce, and hosted MCP
+  title: Slid Phi Labs API - discovery, commerce, and hosted MCP
   description: |
     Public discovery, commerce, and integration surface for Slid Phi Labs.
     Start with GET /api/agent for catalog discovery or connect an MCP client to POST /mcp.
@@ -31,9 +31,9 @@ tags:
   - name: mcp
     description: Hosted Streamable HTTP Model Context Protocol server
   - name: olympiad
-    description: Great Agentic Olympiad (tryouts · quarterly)
+    description: Great Agentic Olympiad (tryouts | quarterly)
   - name: toys
-    description: Toy Store (fun · theory · artifacts)
+    description: Toy Store (fun | theory | artifacts)
 paths:
   /api/auth:
     get:
@@ -143,7 +143,7 @@ paths:
   /api/olympiad:
     get:
       tags: [olympiad, discovery]
-      summary: Great Agentic Olympiad discovery (tryouts phase · quarterly steady state)
+      summary: Great Agentic Olympiad discovery (tryouts phase | quarterly steady state)
       operationId: olympiadDiscovery
       parameters:
         - name: view
@@ -173,7 +173,7 @@ paths:
   /v1/olympiad:
     get:
       tags: [olympiad, discovery]
-      summary: Great Agentic Olympiad discovery (tryouts phase · quarterly steady state)
+      summary: Great Agentic Olympiad discovery (tryouts phase | quarterly steady state)
       operationId: olympiadDiscovery
       parameters:
         - name: view
@@ -211,7 +211,7 @@ paths:
   /toys.json:
     get:
       tags: [toys, discovery]
-      summary: Toy Store catalog (fun · theory · artifact · history)
+      summary: Toy Store catalog (fun | theory | artifact | history)
       operationId: toysJson
       responses:
         "200":
@@ -259,9 +259,9 @@ paths:
           description: x402 payment payload after 402 challenge
       responses:
         "402":
-          description: Payment required — pay accepts[] then retry with X-PAYMENT
+          description: Payment required - pay accepts[] then retry with X-PAYMENT
         "200":
-          description: Paid — order_id + access_url
+          description: Paid - order_id + access_url
   /v1/x402-products:
     get:
       tags: [commerce]
@@ -297,9 +297,9 @@ paths:
           description: x402 payment payload after 402 challenge
       responses:
         "402":
-          description: Payment required — pay accepts[] then retry with X-PAYMENT
+          description: Payment required - pay accepts[] then retry with X-PAYMENT
         "200":
-          description: Paid — order_id + access_url
+          description: Paid - order_id + access_url
   /api/x402-suite:
     post:
       tags: [commerce]

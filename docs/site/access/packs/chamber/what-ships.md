@@ -1,4 +1,4 @@
-# Chamber — what you receive
+# Chamber - what you receive
 
 Chamber is a two-key protocol for storing a JSON secret.
 
@@ -13,4 +13,4 @@ The license is the right to **cloak** (seal new JSON) for a term.
 
 You keep the ciphertext. We do not host the blob. Not AWARE. Not Rider. Not the private Smart Box.
 
-Email: corey@slidphilabs.com · subject `PACKAGE ACCESS chamber-year`
+Email: corey@slidphilabs.com | subject `PACKAGE ACCESS chamber-year`

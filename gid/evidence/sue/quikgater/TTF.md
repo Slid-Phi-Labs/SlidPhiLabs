@@ -1,4 +1,4 @@
-# Time to first success — quikgater
+# Time to first success - quikgater
 
 Dated: 2026-11-29.
 

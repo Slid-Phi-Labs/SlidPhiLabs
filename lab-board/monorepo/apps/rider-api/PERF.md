@@ -1,4 +1,4 @@
-# Perf budget — rider-api
+# Perf budget - rider-api
 
 Product: **rider-api**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

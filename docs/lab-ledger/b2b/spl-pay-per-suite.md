@@ -1,4 +1,4 @@
-# spl-pay-per-suite — B2B
+# spl-pay-per-suite - B2B
 
 Updated 2026-11-02. Source: NPM pricing, site api (x402, checkout, quote).
 
@@ -13,5 +13,5 @@ Updated 2026-11-02. Source: NPM pricing, site api (x402, checkout, quote).
 - 2026-08-25: Stripe/x402 aligned to one price per SKU.
 - 2026-08-30: MCP + API keys + auto-claim work.
 - 2026-09-02: x402 back on checkout; quiet rule (Stripe humans, x402 agents).
-- YC W27 draft 09-05/09-06, unsubmitted (video required) — funding parallel.
+- YC W27 draft 09-05/09-06, unsubmitted (video required) - funding parallel.
 - No paid job on record.

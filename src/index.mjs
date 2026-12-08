@@ -1,5 +1,5 @@
 /**
- * slid-phi — dual-licensed hosted compression client.
+ * slid-phi - dual-licensed hosted compression client.
  * Open license or a paid grant. The host runs every pathway.
  */
 import { compress, decompress, zip, unzip, ORIGIN, asBuf, isPccz } from "./hosted.mjs";

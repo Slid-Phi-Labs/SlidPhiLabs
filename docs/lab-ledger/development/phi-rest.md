@@ -1,9 +1,9 @@
-# phi-rest — development
+# phi-rest - development
 
 Updated 2026-11-02. Source: `packages/phi-rest` v0.1.0.
 
 - RAM-serve pattern toy. No tests, no deploy, no roadmap.
-- Keep as pattern library or sunset — costs nothing either way.
+- Keep as pattern library or sunset - costs nothing either way.
 - Next milestone: none.
 
 ## History

@@ -1,4 +1,4 @@
-# TextNCA — equations and honest results
+# TextNCA - equations and honest results
 
 Source of record: TextNCA, EMNLP 2026 Findings (pedia pulls + methods extract).
 
@@ -20,7 +20,7 @@ search over schedules, stage counts, iteration counts.
 ## Honest results (do not overclaim)
 
 - Trails Transformer-6L: 60.3 vs 52.8 PPL. Probe, not replacement.
-- Narrow-to-wide schedule is THE result: reorder/flatten costs +16.7–70.8 PPL.
+- Narrow-to-wide schedule is THE result: reorder/flatten costs +16.7-70.8 PPL.
 - Iterated weight sharing: no reliable PPL gain over non-iterating control.
 - Self-repair after hidden-state corruption: WORKS (remaining iterations
   recover loss). Repair is learned (stochastic iteration-count training).
@@ -28,5 +28,5 @@ search over schedules, stage counts, iteration counts.
 ## Lab replication (experiments/textnca-cell, random weights)
 
 - Mechanics run; untrained tissue diverges (recovery -516%/-46%/+7%).
-- 4-track probe: parse 0.82→0.95 pursue; match 0.027→0.647 pursue hard;
-  route 0.75→0.23 stop naive; compress stage-R² 0.31→0.33→0.68→1.0.
+- 4-track probe: parse 0.82->0.95 pursue; match 0.027->0.647 pursue hard;
+  route 0.75->0.23 stop naive; compress stage-R² 0.31->0.33->0.68->1.0.

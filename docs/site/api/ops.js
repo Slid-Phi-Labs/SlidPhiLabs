@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/ops — grouped operations route (feed, dashboard, alerts,
+ * GET|POST /api/ops - grouped operations route (feed, dashboard, alerts,
  * audit export, ledger readers, usage analytics, network health).
  *
  * Dispatches by `action` (query for GET, body or query for POST):

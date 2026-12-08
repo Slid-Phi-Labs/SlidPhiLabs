@@ -1,8 +1,8 @@
-# 001 — Buyer
+# 001 - Buyer
 
 Status: DRAFT positioning. No customers, revenue, or deployment are claimed.
 
-## Primary buyer (hypothesis, to validate in interviews — not a customer claim)
+## Primary buyer (hypothesis, to validate in interviews - not a customer claim)
 
 The engineering lead / platform owner on a small team that is already letting
 more than one coding agent touch the same repo and now needs one place to
@@ -40,4 +40,4 @@ control plane.
   ([conductor/package.json](/C:/Users/ptasz/conductor/package.json),
   panel footer). Not sold as a hosted, supported product in these docs.
 - Without `ARN_AUTH_REQUIRED=true`, mutating routes bind the anonymous local
-  seat. A security-conscious buyer must flip it — say so in every demo.
+  seat. A security-conscious buyer must flip it - say so in every demo.

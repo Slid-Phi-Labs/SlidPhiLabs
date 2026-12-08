@@ -1,4 +1,4 @@
-# Time to first success — warrant
+# Time to first success - warrant
 
 Dated: 2026-11-29.
 

@@ -1,4 +1,4 @@
-/* Slid Phi Labs file drop — compress a file with the hosted PCC engine.
+/* Slid Phi Labs file drop - compress a file with the hosted PCC engine.
  * POSTs raw bytes to /api/compress, shows the result, offers download
  * and a byte-for-byte proof via /api/decompress. Free tier, no account.
  */
@@ -41,11 +41,11 @@
 
     function handle(file) {
       if (file.size > 25 * 1048576) {
-        busy("That file is over 25 MB — the free drop caps there. The 24-hour try handles bigger files.");
+        busy("That file is over 25 MB - the free drop caps there. The 24-hour try handles bigger files.");
         return;
       }
       originalName = file.name;
-      busy("Shrinking <strong>" + escapeHtml(originalName) + "</strong> (" + fmtBytes(file.size) + ")…");
+      busy("Shrinking <strong>" + escapeHtml(originalName) + "</strong> (" + fmtBytes(file.size) + ")...");
       var reader = new FileReader();
       reader.onload = function () {
         originalBytes = new Uint8Array(reader.result);
@@ -67,8 +67,8 @@
       var raw = j.raw_bytes, packed = j.packed_bytes;
       var pct = raw > 0 ? Math.round((1 - packed / raw) * 100) : 0;
       var line = pct > 0
-        ? "<strong>" + fmtBytes(raw) + " → " + fmtBytes(packed) + "</strong> — " + pct + "% smaller."
-        : "<strong>" + fmtBytes(raw) + " → " + fmtBytes(packed) + "</strong> — already tight, stored as-is.";
+        ? "<strong>" + fmtBytes(raw) + " -> " + fmtBytes(packed) + "</strong> - " + pct + "% smaller."
+        : "<strong>" + fmtBytes(raw) + " -> " + fmtBytes(packed) + "</strong> - already tight, stored as-is.";
       show(
         '<p class="pf-drop-line">' + line + "</p>" +
         '<p class="pf-drop-note">' + escapeHtml(j.plain || "") + "</p>" +
@@ -76,7 +76,7 @@
         '<button type="button" class="pf-btn pf-btn-solid" data-dl>Download smaller file</button> ' +
         '<button type="button" class="pf-btn pf-btn-line" data-prove>Prove every byte</button>' +
         "</p>" +
-        '<p class="pf-drop-upsell">Free drop. <a href="/box">24-hour full try</a> · <a href="/pricing">PCC $39/mo</a></p>'
+        '<p class="pf-drop-upsell">Free drop. <a href="/box">24-hour full try</a> | <a href="/pricing">PCC $39/mo</a></p>'
       );
       out.querySelector("[data-dl]").addEventListener("click", download);
       out.querySelector("[data-prove]").addEventListener("click", prove);
@@ -93,7 +93,7 @@
     }
 
     function prove() {
-      busy("Restoring and checking every byte…");
+      busy("Restoring and checking every byte...");
       fetch("/api/decompress", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -108,8 +108,8 @@
           show(same
             ? '<p class="pf-drop-line"><strong>Every byte back.</strong> ' + fmtBytes(back.length) + " restored, identical.</p>" +
               '<p class="pf-drop-actions"><button type="button" class="pf-btn pf-btn-solid" data-dl>Download smaller file</button></p>' +
-              '<p class="pf-drop-upsell">Free drop. <a href="/box">24-hour full try</a> · <a href="/pricing">PCC $39/mo</a></p>'
-            : '<p class="pf-drop-status">Mismatch on restore — tell Corey, that should never happen.</p>');
+              '<p class="pf-drop-upsell">Free drop. <a href="/box">24-hour full try</a> | <a href="/pricing">PCC $39/mo</a></p>'
+            : '<p class="pf-drop-status">Mismatch on restore - tell Corey, that should never happen.</p>');
           var dl = out.querySelector("[data-dl]");
           if (dl) dl.addEventListener("click", download);
         })

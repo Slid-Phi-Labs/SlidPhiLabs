@@ -62,7 +62,7 @@ export default function handler(req, res) {
     product,
     box_open: g.ok !== false,
     hours_left: g.hours_left,
-    credit: "Powered by TRU8 · Slid Phi Labs",
+    credit: "Powered by TRU8 | Slid Phi Labs",
     expires_note: "24 hours from first open. Then buy the seat.",
     buy: BUY,
     files,

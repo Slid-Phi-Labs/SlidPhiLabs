@@ -1,11 +1,11 @@
 /**
- * Tavily web search — the lab's default search provider for agentic surfaces.
+ * Tavily web search - the lab's default search provider for agentic surfaces.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Every customer-facing agent (MCP spl_research, hired runners, research
  * jobs) searches through here: one default, keyed by the TAVILY_API_KEY
  * environment secret, fail-closed when the key is absent. No key is ever
- * committed — set it in Fly secrets or Vercel project env.
+ * committed - set it in Fly secrets or Vercel project env.
  * Pure except through the injectable fetchFn (global fetch by default).
  */
 
@@ -53,7 +53,7 @@ export async function searchTavily(opts = {}) {
     return {
       ok: false,
       error: "tavily_unset",
-      hint: "Set TAVILY_API_KEY in Fly secrets or Vercel project env. Tavily is the lab default — no fallback provider.",
+      hint: "Set TAVILY_API_KEY in Fly secrets or Vercel project env. Tavily is the lab default - no fallback provider.",
     };
   }
   const depth = opts.search_depth === "advanced" ? "advanced" : "basic";
@@ -119,7 +119,7 @@ export function formatContext(searched, maxChars = CONTEXT_CHARS) {
   if (!searched || searched.ok !== true || !Array.isArray(searched.results)) return "";
   const lines = ["Fresh web sources (Tavily default search):"];
   searched.results.forEach((r, i) => {
-    lines.push(`${i + 1}. ${r.title || "untitled"} — ${r.url || "no url"}`);
+    lines.push(`${i + 1}. ${r.title || "untitled"} - ${r.url || "no url"}`);
     if (r.content) lines.push(`   ${r.content.slice(0, 400)}`);
   });
   const cap = Number.isFinite(Number(maxChars)) && Number(maxChars) > 0 ? Math.floor(Number(maxChars)) : CONTEXT_CHARS;

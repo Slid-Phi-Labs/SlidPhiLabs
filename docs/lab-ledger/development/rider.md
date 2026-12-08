@@ -1,4 +1,4 @@
-# Agent-Rider — development
+# Agent-Rider - development
 
 Updated 2026-11-02. Source: STATUS.md, psi standing memory, wiki.
 

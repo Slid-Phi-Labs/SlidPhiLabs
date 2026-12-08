@@ -1,4 +1,4 @@
-# psi-interlink doctor — Windows path reliability (TOP100 #16)
+# psi-interlink doctor - Windows path reliability (TOP100 #16)
 
 Dated: 2026-11-26. Host: Corey Win box (`C:\Users\ptasz`). Peer: `muse`.
 
@@ -28,7 +28,7 @@ doctor OK home=C:\Users\ptasz\.psi\a2a
 
 ## Path notes
 
-- Runtime home resolves via `Path.home() / ".psi" / "a2a"` → `C:\Users\ptasz\.psi\a2a` (no POSIX-only joins).
+- Runtime home resolves via `Path.home() / ".psi" / "a2a"` -> `C:\Users\ptasz\.psi\a2a` (no POSIX-only joins).
 - `PYTHONPATH=C:\Users\ptasz\psi` works under PowerShell; package import `interlink` loads.
 - Result: **9/9 PASS**. No Windows path failure observed; no psi code change required this pass.
 - psi push remains blocked without Corey go; this ledger transcript is the SlidPhiLabs proof surface.

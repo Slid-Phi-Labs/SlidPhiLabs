@@ -23,7 +23,7 @@ Eval: `eval/bank-add.json`
 
 Pay: https://www.slidphilabs.com/api/agent
 
-Live: https://spl-lab-agent.fly.dev/ · canonical catalog https://www.slidphilabs.com/.well-known/ai-products.json
+Live: https://spl-lab-agent.fly.dev/ | canonical catalog https://www.slidphilabs.com/.well-known/ai-products.json
 
 ```
 POST /v1/check      { "source": "say(1)" }

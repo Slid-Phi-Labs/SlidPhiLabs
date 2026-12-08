@@ -1,12 +1,12 @@
 /**
- * AGC credit ledger — prepaid lab credits, minted only by verified x402 USDC.
+ * AGC credit ledger - prepaid lab credits, minted only by verified x402 USDC.
  *
  * One file per agent_id on AUTH_DIR (/data on Fly, tmp fallback), JSON:
  *   { agent_id, balance, minted_total, spent_total, orders: {order_id: {...}},
  *     receipts: [ {id, kind: mint|debit, credits, ref, memo, t} ] }
  * Writes are atomic (tmp + rename). Mint is idempotent on order_id AND on
  * payment tx: same tx can never mint twice. Debit fails closed on
- * insufficient balance. No float anywhere — integer credits only.
+ * insufficient balance. No float anywhere - integer credits only.
  *
  * 1 credit = 1 US cent of lab services. Hops stay USDC-only (see Rider
  * PAYMENT_PATHS 410 reject.agc_removed); AGC is the closed-loop unit for
@@ -112,7 +112,7 @@ export function mintAgc({ agent_id, order_id, tx, network, credits = AGC_PER_PAC
   }
   o.balance += n;
   o.minted_total += n;
-  const r = receipt(o, "mint", n, String(order_id), `${pack_sku} · tx ${tx || "n/a"} · ${network || "n/a"}`);
+  const r = receipt(o, "mint", n, String(order_id), `${pack_sku} | tx ${tx || "n/a"} | ${network || "n/a"}`);
   o.orders[order_id] = { credits: n, tx: tx || null, network: network || null, sku: pack_sku, receipt: r };
   save(o);
   return { ok: true, balance: o.balance, receipt: r };

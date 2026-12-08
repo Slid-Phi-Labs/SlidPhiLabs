@@ -1,4 +1,4 @@
-# Time to first success — lab-dashboard
+# Time to first success - lab-dashboard
 
 Dated: 2026-11-29.
 

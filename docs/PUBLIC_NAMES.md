@@ -6,7 +6,7 @@ Public: PCC, TRUSTREAM, Chamber, Rider, Warrant, CuNi, pulsar, `.pcc` archives.
 Public source (dual license): pulsar, PCC/lbr1, Combined GC. Keys and AUTH_DIR stay operator-only.
 
 **PCC** is the customer-facing product name for hosted lossless compression.
-**AWARE** is a legacy alias / seat synonym for the same hosted compressor — not the main name.
+**AWARE** is a legacy alias / seat synonym for the same hosted compressor - not the main name.
 Rankings may still name pulsar, PCC, champ, best, aware (scoreboard lanes). Customer product pages lead with PCC, then price.
 
 AWARE is a retired alias for PCC. TRU8 is the zeros specialist. Gate URLs alias to PCC (`/gc` stays).

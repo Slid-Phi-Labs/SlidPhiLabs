@@ -42,7 +42,7 @@ function page(dir = root) {
 
 function laneCard(board, lane) {
   const side = board[lane];
-  const head = side.holder ? `${lane} — ${side.holder}` : `${lane} — open seat`;
+  const head = side.holder ? `${lane} - ${side.holder}` : `${lane} - open seat`;
   const items = side.items.map((row) => {
     const link = row.url ? ` <a href="${row.url}">#${row.id}</a>` : ` ${row.id}`;
     return `<li>${row.title} (${row.holder})${link}

@@ -10,7 +10,7 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-<title>Lab Feed — updates · news · plans · Slid Phi Labs</title>
+<title>Lab Feed - updates | news | plans | Slid Phi Labs</title>
 <meta name="description" content="Scrolling lab feed: product updates, news, future plans, and X @slidphilabs. Lab feed from Slid Phi Labs."/>
 <meta name="keywords" content="Slid Phi Labs updates, product news, compression roadmap, @slidphilabs"/>
 <link rel="canonical" href="https://www.slidphilabs.com/updates"/>
@@ -20,14 +20,14 @@
 <meta name="robots" content="index,follow"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Slid Phi Labs"/>
-<meta property="og:title" content="Lab Feed — updates · news · plans · Slid Phi Labs"/>
+<meta property="og:title" content="Lab Feed - updates | news | plans | Slid Phi Labs"/>
 <meta property="og:description" content="Product updates, news, plans, and @slidphilabs in one scrolling feed."/>
 <meta property="og:url" content="https://www.slidphilabs.com/updates"/>
 <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@slidphilabs"/>
 <meta name="twitter:creator" content="@slidphilabs"/>
-<meta name="twitter:title" content="Lab Feed — Slid Phi Labs"/>
+<meta name="twitter:title" content="Lab Feed - Slid Phi Labs"/>
 <meta name="twitter:description" content="Product updates, news, plans, and @slidphilabs."/>
 <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta name="theme-color" content="#f7f6f2"/>
@@ -79,7 +79,7 @@ footer{padding:24px 0 40px;border-top:1px solid #d6d4cc;color:var(--muted);font-
 footer a{margin-right:12px}
 #status{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted);margin-top:8px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lab Feed — updates · news · plans · Slid Phi Labs","description":"Scrolling lab feed: product updates, news, future plans, and X @slidphilabs. Lab feed from Slid Phi Labs.","url":"https://www.slidphilabs.com/updates","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lab Feed - updates | news | plans | Slid Phi Labs","description":"Scrolling lab feed: product updates, news, future plans, and X @slidphilabs. Lab feed from Slid Phi Labs.","url":"https://www.slidphilabs.com/updates","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=54"/>
 </head>
 <body>
@@ -98,17 +98,17 @@ footer a{margin-right:12px}
       <a href="/about">About</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year · $200</a>
+      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
       <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
 
 <header class="hero wrap" id="main">
-  <div class="badge">Lab feed · product · news · plans · social</div>
-  <h1>What’s moving in the lab</h1>
-  <p class="lead">Curated updates we control — plus a live lane to <a href="https://x.com/slidphilabs" target="_blank" rel="noopener me">@slidphilabs</a> on X. Outcomes only.</p>
-  <p id="status">Loading feed…</p>
+  <div class="badge">Lab feed | product | news | plans | social</div>
+  <h1>What's moving in the lab</h1>
+  <p class="lead">Curated updates we control - plus a live lane to <a href="https://x.com/slidphilabs" target="_blank" rel="noopener me">@slidphilabs</a> on X. Outcomes only.</p>
+  <p id="status">Loading feed...</p>
   <div class="filters" id="filters" aria-label="Filter feed">
     <button type="button" class="on" data-filter="all">All</button>
     <button type="button" data-filter="product">Product</button>
@@ -121,7 +121,7 @@ footer a{margin-right:12px}
 
 <main class="wrap">
   <div class="x-panel">
-    <h3>X · @slidphilabs</h3>
+    <h3>X | @slidphilabs</h3>
     <p>Follow for short news and product chatter. Full product history stays on this feed (always available without an X account).</p>
     <a class="btn btn-teal" href="https://x.com/slidphilabs" target="_blank" rel="noopener me">Open timeline on X</a>
     <a class="btn btn-ghost" href="https://x.com/slidphilabs" target="_blank" rel="noopener" style="margin-left:8px">Share lab</a>
@@ -161,7 +161,7 @@ footer a{margin-right:12px}
           '<h2>' + escapeHtml(i.title) + '</h2>' +
           '<p>' + escapeHtml(i.body) + '</p>' +
           (i.href ? '<a class="go" href="' + i.href + '"' + (i.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
-            escapeHtml(i.href_label || 'Open') + ' →</a>' : '') +
+            escapeHtml(i.href_label || 'Open') + ' -></a>' : '') +
         '</article>'
       );
     }).join('');
@@ -188,7 +188,7 @@ footer a{margin-right:12px}
       items = (data.items || []).slice().sort(function (a, b) {
         return String(b.date).localeCompare(String(a.date));
       });
-      status.textContent = items.length + ' updates · last pack ' + (data.updated || '');
+      status.textContent = items.length + ' updates | last pack ' + (data.updated || '');
       render();
     })
     .catch(function () {

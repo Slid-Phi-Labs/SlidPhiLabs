@@ -89,7 +89,7 @@ def health(base_url: str | None = None, timeout: float = 5.0) -> dict[str, Any]:
             data = json.loads(resp.read().decode("utf-8"))
         names = [m.get("name") for m in (data.get("models") or []) if isinstance(m, dict)]
         return {"ok": True, "host": host, "models": names}
-    except Exception as exc:  # noqa: BLE001 — surface honest down
+    except Exception as exc:  # noqa: BLE001 - surface honest down
         return {"ok": False, "host": host, "error": str(exc)}
 
 

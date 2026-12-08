@@ -1,4 +1,4 @@
-# Time to first success — cuni-check
+# Time to first success - cuni-check
 
 Dated: 2026-11-29.
 

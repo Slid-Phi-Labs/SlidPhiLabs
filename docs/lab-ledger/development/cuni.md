@@ -1,4 +1,4 @@
-# CuNi — development
+# CuNi - development
 
 Updated 2026-11-02. Source: psi goals.md, standing memory, STATUS.md.
 
@@ -7,7 +7,7 @@ Updated 2026-11-02. Source: psi goals.md, standing memory, STATUS.md.
 - Active goal: Conductor demo fully reproducible on user machine
   (needs user-side wrangler run). Open, not done.
 - Studio host suspended ($0). intune v5 bench history on file.
-- Next milestone: user-side run green → goal checked → ledger updated.
+- Next milestone: user-side run green -> goal checked -> ledger updated.
 
 ## History
 
@@ -17,7 +17,7 @@ Updated 2026-11-02. Source: psi goals.md, standing memory, STATUS.md.
 - 2026-10-07: SEO rewrites. 2026-10-28: 0.10.0, seed EXACT.
 - intune arc: reps + parse built, frame v5, full bench pending user run.
 
-- 2026-11-26 (Muse unfinished): attempted CuNi EXEC unblock — host has rustc
+- 2026-11-26 (Muse unfinished): attempted CuNi EXEC unblock - host has rustc
   1.99 + llvm-mingw gcc, but MSVC `link.exe` missing and windows-gnu link fails
   (`-lgcc_eh`/`-lgcc`). Arms stay honest 96 blocked. Conductor API tests green
   without CUNI_BIN; see development/conductor-repro.md.

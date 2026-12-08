@@ -1,4 +1,4 @@
-# Lab Advisor — operator manual
+# Lab Advisor - operator manual
 
 Corey's personal lab assistant. See [CHARTER.md](CHARTER.md) for the
 mission and iron gates.
@@ -21,6 +21,6 @@ There is no spend command: purchases and paid tiers always stop and ask.
 
 ## Layout
 
-- `runner.py` — triage, advise, deploy, ledger.
-- `scope.json` — warrant: repos, deploy allow-list, doors.
-- `ledger.jsonl` — receipt per action. Auditability first.
+- `runner.py` - triage, advise, deploy, ledger.
+- `scope.json` - warrant: repos, deploy allow-list, doors.
+- `ledger.jsonl` - receipt per action. Auditability first.

@@ -6,8 +6,8 @@ Quote, checkout, MCP, and hosted `compress()` / `decompress()` / `zip()` / `unzi
 
 | Tier | Rule |
 |------|------|
-| **Unpaid** | **1 GB free once per address (lifetime)** — $0 |
-| **Then** | **$0.25/GB** of input · bulk **$0.20/GB** after 100 paid GB · min **$0.25** |
+| **Unpaid** | **1 GB free once per address (lifetime)** - $0 |
+| **Then** | **$0.25/GB** of input | bulk **$0.20/GB** after 100 paid GB | min **$0.25** |
 | **Pro plan** | PCC Pro $25/mo includes 100 GB/mo, then $0.20/GB |
 
 Canonical catalog: [GET /api/x402-products](https://www.slidphilabs.com/api/x402-products)
@@ -36,17 +36,17 @@ MCP tools include `spl_compress`, `spl_decompress`, `spl_zip`, `spl_unzip`. Host
 
 Two legal ways to use this. Pick one.
 
-1. **Free — AGPL-3.0-or-later.** Install and use. No key, no payment. Copyleft applies if you ship it. Hosted compression: first 1 GB free once per address (lifetime), then $0.25/GB (bulk $0.20/GB), min $0.25, no key needed.
-2. **Paid grant — buy a PCC seat.** A live seat covers commercial use of this surface (see LICENSE.COMMERCIAL) and raises your included bytes: PCC Pro $25/mo (100 GB/mo included, then $0.20/GB) or PCC Pro $250/yr. Legacy gc-* seats are retired.
+1. **Free - AGPL-3.0-or-later.** Install and use. No key, no payment. Copyleft applies if you ship it. Hosted compression: first 1 GB free once per address (lifetime), then $0.25/GB (bulk $0.20/GB), min $0.25, no key needed.
+2. **Paid grant - buy a PCC seat.** A live seat covers commercial use of this surface (see LICENSE.COMMERCIAL) and raises your included bytes: PCC Pro $25/mo (100 GB/mo included, then $0.20/GB) or PCC Pro $250/yr. Legacy gc-* seats are retired.
 
-Agents buy the seat machine-to-machine with x402 (USDC on Solana or Base — no human checkout):
+Agents buy the seat machine-to-machine with x402 (USDC on Solana or Base - no human checkout):
 
 ```bash
 # 1. Ask the price -> HTTP 402 tells you exactly where to pay
 curl -s -X POST https://www.slidphilabs.com/api/x402-products \
   -H 'Content-Type: application/json' -d '{"sku":"pcc-pro"}'
 # 2. Pay, then retry with your payment proof as X-PAYMENT
-# -> { "ok": true, "claim_token": "spl1.…", ... }  (valid 45 days)
+# -> { "ok": true, "claim_token": "spl1....", ... }  (valid 45 days)
 ```
 
 The `claim_token` **is** your API key:
@@ -54,16 +54,16 @@ The `claim_token` **is** your API key:
 ```js
 import { compress } from "spl-pay-per-suite";
 const packed = await compress(data, { apiKey: process.env.SPL_CLAIM });
-// sends Authorization: Bearer spl1.… — verified server-side, metered to your seat
+// sends Authorization: Bearer spl1.... - verified server-side, metered to your seat
 ```
 
-Bad/expired claim → HTTP 401 `invalid_claim` (never a silent downgrade to the free tier). Catalog: `GET https://www.slidphilabs.com/api/x402-products`
+Bad/expired claim -> HTTP 401 `invalid_claim` (never a silent downgrade to the free tier). Catalog: `GET https://www.slidphilabs.com/api/x402-products`
 
 ## Time to first success (≤15 min)
 
 1. Open the product directory / surface for **spl-pay-per-suite**.
 2. Follow Install (or use the already-wired test command in the manifest).
-3. Run the default test or Usage example — expect a clear pass or an honest toolchain block (no fake green).
+3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
 Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
 

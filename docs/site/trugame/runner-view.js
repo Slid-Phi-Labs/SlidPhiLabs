@@ -199,7 +199,7 @@ export function draw(ctx, g, w, h) {
   ctx.fillText(String(g.dist | 0) + " m", pad, 28);
   ctx.fillStyle = "#8a806c";
   ctx.font = "13px sans-serif";
-  ctx.fillText("SPACE jump · ↓ slide · SHIFT burst", pad, 48);
+  ctx.fillText("SPACE jump | ↓ slide | SHIFT burst", pad, 48);
   if (!g.alive) {
     ctx.fillStyle = `rgba(8,6,4,${Math.min(0.7, 0.3 + g.deadAt)})`;
     ctx.fillRect(0, 0, w, h);
@@ -208,7 +208,7 @@ export function draw(ctx, g, w, h) {
     ctx.fillText("Down.", w / 2 - 78, h / 2 - 8);
     ctx.fillStyle = "#e8dfc8";
     ctx.font = "16px sans-serif";
-    ctx.fillText((g.dist | 0) + " m  ·  click to run again", w / 2 - 112, h / 2 + 32);
+    ctx.fillText((g.dist | 0) + " m  |  click to run again", w / 2 - 112, h / 2 + 32);
   }
   ctx.restore();
 }

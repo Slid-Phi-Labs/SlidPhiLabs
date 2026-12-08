@@ -1,7 +1,7 @@
 # @slidphi/phi-rest
 
-**Toy / pattern library — not a priced product.** No SKU, no meter, no
-checkout. “After fire, rest”: open once, serve from RAM.
+**Toy / pattern library - not a priced product.** No SKU, no meter, no
+checkout. "After fire, rest": open once, serve from RAM.
 
 ## What it does
 
@@ -41,7 +41,7 @@ Dual-licensed per the repo-root LICENSE pairing; see NOTICE for attribution.
 
 1. Open the product directory / surface for **phi-rest**.
 2. Follow Install (or use the already-wired test command in the manifest).
-3. Run the default test or Usage example — expect a clear pass or an honest toolchain block (no fake green).
+3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
 Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
 

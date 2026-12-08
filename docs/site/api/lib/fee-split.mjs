@@ -1,10 +1,10 @@
 /**
- * Fee split 0.1.0 — exact-integer lab/operator revenue split schedule.
+ * Fee split 0.1.0 - exact-integer lab/operator revenue split schedule.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * splitSchedule({ amount_cents, lab_bps }) computes the lab share in
  * basis points with floor division and gives the REMAINDER to the
- * operator, so lab_cents + operator_cents === amount_cents exactly —
+ * operator, so lab_cents + operator_cents === amount_cents exactly -
  * no dust is ever lost or created. lab_bps defaults to 250 (2.5%).
  *
  * Pure: no disk, no network, no models. Fail-closed envelopes.

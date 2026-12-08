@@ -1,4 +1,4 @@
-# Conductor — comparison one-pager (DRAFT)
+# Conductor - comparison one-pager (DRAFT)
 
 Question buyers ask: "Is this another coding agent, or another SDK?"
 Answer: neither. Conductor is the supervision layer between them.
@@ -6,7 +6,7 @@ Answer: neither. Conductor is the supervision layer between them.
 ## vs generation agents (agents that write the code)
 
 Representative opened source: GitHub docs, "GitHub Copilot on GitHub.com"
-(docs.github.com/en/copilot/concepts/…, opened 2026-11-28): Copilot can
+(docs.github.com/en/copilot/concepts/..., opened 2026-11-28): Copilot can
 "plan and make changes, review pull requests, and automate repository
 tasks" from a conversation, with sessions continuing across web/IDE/CLI and
 work executing in cloud sandboxes / Actions runners.
@@ -21,7 +21,7 @@ work executing in cloud sandboxes / Actions runners.
 | Self-host / inspect | Vendor-hosted | Apache-2.0 repo; local demo on in-memory store |
 
 Positioning line: **Keep your generation agents. Conductor is where their
-work lands, gets reviewed, and gets a human decision — with a receipt.**
+work lands, gets reviewed, and gets a human decision - with a receipt.**
 Conductor does not claim to write better code than any generation agent,
 and no benchmark supports such a claim.
 
@@ -30,11 +30,11 @@ and no benchmark supports such a claim.
 Opened source: "Build Agents on Cloudflare" (developers.cloudflare.com/
 agents/, opened 2026-11-28): each agent is a Durable Object with durable
 identity, local SQL storage, real-time connections, scheduled work, tools
-(workspace, browser, MCP, payments…). It is a runtime for hosting agents —
+(workspace, browser, MCP, payments...). It is a runtime for hosting agents -
 you still design the product on top.
 Opened source: Cloudflare Artifacts (developers.cloudflare.com/artifacts/):
-"Versioned storage that speaks Git… a repository per project, user,
-session, or task" — requires Workers Paid. Conductor's store layer targets
+"Versioned storage that speaks Git... a repository per project, user,
+session, or task" - requires Workers Paid. Conductor's store layer targets
 exactly this binding, with a MemoryStore fallback for local/demo use.
 
 | | Raw Agents SDK (+ Workers/Artifacts) | Conductor |
@@ -46,12 +46,12 @@ exactly this binding, with a MemoryStore fallback for local/demo use.
 | Time to first demo | Your project plan | `npm install && npm test && npm run dev` |
 
 Positioning line: **The SDK hosts agents. Conductor is a finished answer
-to one job — supervising agent-written changes to a codebase — that you
+to one job - supervising agent-written changes to a codebase - that you
 can run, read, and fork today.**
 
 ## Sources opened for every external claim above
-1. developers.cloudflare.com/agents/ — Agents SDK runtime description.
-2. developers.cloudflare.com/artifacts/ — Artifacts description + Paid-plan note.
-3. docs.github.com Copilot concepts — generation-agent capabilities/session model.
+1. developers.cloudflare.com/agents/ - Agents SDK runtime description.
+2. developers.cloudflare.com/artifacts/ - Artifacts description + Paid-plan note.
+3. docs.github.com Copilot concepts - generation-agent capabilities/session model.
 Conductor-side claims: conductor/README.md, DEMO.md, PLATFORM_PLAN.md.
 No pricing, market-size, or performance numbers are asserted anywhere here.

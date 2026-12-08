@@ -4,12 +4,12 @@
 **App:** `slidphilabs`  
 **Creator (separate):** https://slidphi-smart-box.fly.dev/lord  
 
-Vercel www is **402 DEPLOYMENT_DISABLED** — this Fly app is the replacement public door.
+Vercel www is **402 DEPLOYMENT_DISABLED** - this Fly app is the replacement public door.
 
 ## Deploy
 
 ```bash
-export FLY_API_TOKEN=…   # ~/.env_secrets
+export FLY_API_TOKEN=...   # ~/.env_secrets
 cd /home/cee/projects/SlidPhiLabs/docs/site
 fly deploy --remote-only --ha=false
 ```
@@ -17,7 +17,7 @@ fly deploy --remote-only --ha=false
 ## Point www.slidphilabs.com at Fly
 
 1. Certificates already requested on the app (`fly certs list -a slidphilabs`).
-2. In DNS (wherever apex is managed — often Wix/registrar):
+2. In DNS (wherever apex is managed - often Wix/registrar):
 
 | Host | Type | Value |
 |------|------|--------|
@@ -55,7 +55,7 @@ fly certs check slidphilabs.com -a slidphilabs
 
 `docs/site/bin/` is **gitignored** (host-only engines). Kolmogorov seating for
 `repeat` / `walk_lcg` / `walk_d1` is **not** claimed from the JS twins in
-`api/lib/repeat-peel.mjs` / `api/lib/walk-peel.mjs` — those modules price the
+`api/lib/repeat-peel.mjs` / `api/lib/walk-peel.mjs` - those modules price the
 program and test wire shape. Crowns seat only when Fly ships a `bin/lb` rebuilt
 from **ceedot-rock/lbr1** `main` (merged repeat PR #4 + walk PRs).
 
@@ -73,19 +73,19 @@ cp -f target/release/lb "$SITE/bin/lb"
 chmod +x "$SITE/bin/lb"
 
 # prove repeat crown (model_id=7)
-# text_repeat_256k: aware_bytes=33 → LBHX frame 46 B, kind=repeat
-# json_128k:        aware_bytes=61 → LBHX frame 74 B, kind=repeat
+# text_repeat_256k: aware_bytes=33 -> LBHX frame 46 B, kind=repeat
+# json_128k:        aware_bytes=61 -> LBHX frame 74 B, kind=repeat
 "$SITE/bin/lb" aware /path/to/corpora/periodic/text_repeat_256k.bin /tmp/t.out
 "$SITE/bin/lb" aware /path/to/corpora/periodic/json_128k.bin /tmp/j.out
 # expect: kind=repeat  coded=46 / 74  DECODE_OK
 
-# prove walk_lcg crown (aware_bytes=9 → LBHX frame 22 B)
+# prove walk_lcg crown (aware_bytes=9 -> LBHX frame 22 B)
 "$SITE/bin/lb" aware /path/to/corpora/walks/walk_10k_s1.i32le.bin /tmp/w1.out
 "$SITE/bin/lb" aware /path/to/corpora/walks/walk_10k_s5.i32le.bin /tmp/w5.out
 # expect: kind=walk_lcg  coded=22  DECODE_OK
 
 # /api/compress proof gate (after deploy, or locally with refreshed LB_BIN):
-# POST periodic fixtures → program.model=repeat, program.seated=true,
+# POST periodic fixtures -> program.model=repeat, program.seated=true,
 # program.aware_bytes=33|61, program.unit_len=24|52
 
 cd "$SITE"

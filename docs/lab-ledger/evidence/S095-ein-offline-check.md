@@ -1,4 +1,4 @@
-# S095 — SECRETS_VAULT / vault.env EIN offline check
+# S095 - SECRETS_VAULT / vault.env EIN offline check
 
 Paths-only audit **2026-12-07**. **No EIN digits in this file.**
 

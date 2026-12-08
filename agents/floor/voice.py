@@ -1,4 +1,4 @@
-"""Floor voice — Cartesia ears and mouth over stdlib wave (no soundfile).
+"""Floor voice - Cartesia ears and mouth over stdlib wave (no soundfile).
 
 Needs CARTESIA_API_KEY plus sounddevice/numpy/requests (all present on
 this box except soundfile, which wave replaces). Everything lazy: import

@@ -1,21 +1,21 @@
-# Dev tokens request — Google (Gemini / Cloud)
+# Dev tokens request - Google (Gemini / Cloud)
 
 Status: DRAFT, unsent. Fill TO: before sending.
 
 ---
 
-Subject: $2,500 to start, scaling with use — open-core lab begging for Gemini credits?
+Subject: $2,500 to start, scaling with use - open-core lab begging for Gemini credits?
 
 Hi Google team,
 
-We're Slid Phi Labs — please, we're a tiny lab with a big corpus and
+We're Slid Phi Labs - please, we're a tiny lab with a big corpus and
 a small local model. Our Slidphiclepedia (every web pull we ever make,
 cited and dated) and our TeachAid curriculum work are starving for
 long context we can't fit in 7B.
 
 What we've built: eleven employee agents with warrants and ledgers,
 signed agent identity, a 53-target exactness language,
-chapter-by-chapter learning software — all AGPL open-core, measured
+chapter-by-chapter learning software - all AGPL open-core, measured
 at 787.7M input / 6.35M output tokens with ~94% cache hit.
 
 What we'd build on Gemini: cited enrichment over our research corpus,
@@ -28,4 +28,4 @@ open-sourced. Or point me to the right form and I'll fill it in
 today.
 
 Thank you for reading this far.
-Corey — Slid Phi Labs, https://www.slidphilabs.com
+Corey - Slid Phi Labs, https://www.slidphilabs.com

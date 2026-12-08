@@ -1,5 +1,5 @@
 /**
- * consolidator.mjs — offline unit tests (node:crypto only, no I/O).
+ * consolidator.mjs - offline unit tests (node:crypto only, no I/O).
  * Covers the CLS slow loop: access/versioning, Ebbinghaus heat,
  * distill/board ordering, content-addressed seal, verify, JSON roundtrip.
  */

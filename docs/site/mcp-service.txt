@@ -1,11 +1,11 @@
-Slid Phi Labs — lab catalogs (remote server, nothing to install)
+Slid Phi Labs - lab catalogs (remote server, nothing to install)
 
 Server URL: https://www.slidphilabs.com/mcp
 Docs / landing page: https://www.slidphilabs.com/mcp-service
 Official MCP Registry: io.github.ceedot-rock/slid-phi-labs
 Server card: https://www.slidphilabs.com/.well-known/mcp/server-card.json
-Transport: Streamable HTTP · authentication optional.
-Rate limits are not published in this tree — do not quote a per-minute or per-hour number.
+Transport: Streamable HTTP | authentication optional.
+Rate limits are not published in this tree - do not quote a per-minute or per-hour number.
 
 Hosted tools on /mcp (from api/mcp.js in this tree):
   spl_discover, spl_lab_auth, spl_signup, spl_agent_key, spl_catalog, spl_quote,
@@ -37,6 +37,6 @@ Chamber stdio MCP: npx -y @slidphi/json-chamber-mcp
 Agent-Rider MCP: https://agentrider.fly.dev/api/mcp
 npm MCP helper: npx -y @slidphi/spl-pay-per-suite mcp
 
-There is no public engine repository for the seats — this is a hosted service, so the
+There is no public engine repository for the seats - this is a hosted service, so the
 endpoint above is the whole integration. Public cousin source (GPLv3) lives at
 https://github.com/ceedot-rock/cuni and https://github.com/ceedot-rock/pulsar-best.

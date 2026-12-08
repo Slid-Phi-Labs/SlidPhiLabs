@@ -1,4 +1,4 @@
-# Perf budget — agenthq
+# Perf budget - agenthq
 
 Product: **agenthq**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

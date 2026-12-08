@@ -137,16 +137,16 @@
     const code = (err && (err.error || err.message)) || "";
     const map = {
       account_required: "Enter email + password (min 8) to open an ArN account, or log in on ArN first.",
-      email_taken: "That email is already on ArN — enter the same password to claim.",
+      email_taken: "That email is already on ArN - enter the same password to claim.",
       promo_already_redeemed: "This account already claimed the $20 pilot trial.",
-      promo_unknown: "Unknown code — use SPL-ArN-pilot2026.",
+      promo_unknown: "Unknown code - use SPL-ArN-pilot2026.",
       promo_code_required: "Enter the pilot code.",
       bad_credentials: "Email and password required (password min 8 characters).",
       invalid_login: "Wrong email or password for that ArN account.",
       auth_required: "Sign in to ArN (or register below) to claim.",
     };
     if (map[code]) return map[code];
-    return String(code || "Claim failed — try again.");
+    return String(code || "Claim failed - try again.");
   }
 
   function mount(host) {
@@ -187,9 +187,9 @@
     if (hasArn) {
       const email = $("#pilotEmail", host);
       const pw = $("#pilotPassword", host);
-      if (email) { email.required = false; email.placeholder = "Optional — session already on this browser"; }
-      if (pw) { pw.required = false; pw.placeholder = "Optional — session already on this browser"; }
-      setMsg(msg, "ArN session found in this browser — click Claim to redeem on that account.", "ok");
+      if (email) { email.required = false; email.placeholder = "Optional - session already on this browser"; }
+      if (pw) { pw.required = false; pw.placeholder = "Optional - session already on this browser"; }
+      setMsg(msg, "ArN session found in this browser - click Claim to redeem on that account.", "ok");
       msg.hidden = false;
     }
 
@@ -197,7 +197,7 @@
       ev.preventDefault();
       btn.disabled = true;
       msg.hidden = false;
-      setMsg(msg, "Claiming…");
+      setMsg(msg, "Claiming...");
       try {
         const out = await claimPilot({
           code: $("#pilotCode", host).value,

@@ -1,4 +1,4 @@
-# Time to first success — cuni-ingest
+# Time to first success - cuni-ingest
 
 Dated: 2026-11-29.
 

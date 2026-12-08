@@ -1,5 +1,5 @@
 /**
- * Async runs 0.1.0 — submit/poll/complete ledger for background work.
+ * Async runs 0.1.0 - submit/poll/complete ledger for background work.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic offline default: in-memory Map store, counter-based run
@@ -53,7 +53,7 @@ export function createMemoryStore() {
  * persisted as one JSON file (atomic tmp + rename). Deterministic offline:
  * the fs surface ({ readFile, writeFile, rename, mkdir }) is injectable so
  * tests never touch disk. load() tolerates a missing file (fresh store);
- * save() never throws — persistence faults return { ok:false } envelopes.
+ * save() never throws - persistence faults return { ok:false } envelopes.
  */
 export function createFileStore({ path, fs = null } = {}) {
   if (typeof path !== "string" || path === "") throw new Error("async-runs: file store path required");

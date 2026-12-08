@@ -1,19 +1,19 @@
 /**
- * Hosted AWARE walk helpers — JS twin of lbr1 splb::poly walk_d1 / walk_lcg.
+ * Hosted AWARE walk helpers - JS twin of lbr1 splb::poly walk_d1 / walk_lcg.
  *
- * Platform note (lib-internal by design — no ACN stage or HTTP route wires
+ * Platform note (lib-internal by design - no ACN stage or HTTP route wires
  * this module): pricing/inspection helpers for SKU metadata and tests only.
  * Canonical seating is `lb aware` after Ship refreshes docs/site/bin/lb.
  *
  * Metadata / pricing / tests only. Kolmogorov seating (9 B aware_bytes crown)
  * rides rebuilt docs/site/bin/lb from ceedot-rock/lbr1 main via `lb aware`.
- * Do not claim the crown off this twin alone — see FLY_PUBLIC.md Ship refresh.
+ * Do not claim the crown off this twin alone - see FLY_PUBLIC.md Ship refresh.
  *
  * Wire (LBHX KIND_POLY carries raw_len outside):
  *   walk_d1 (model_id=5): model_id | start:i64 | mag:i32 | flag | [zlib-9(bitpacked signs)]
  *   walk_lcg (model_id=6): model_id | step:i32 | seed:u32  // start fixed 0; makeWalk LCG
  *
- * LCG uses 32-bit mul (Math.imul) — plain JS `*` is NOT bit-exact on fixtures.
+ * LCG uses 32-bit mul (Math.imul) - plain JS `*` is NOT bit-exact on fixtures.
  */
 import { deflateSync, inflateSync } from "node:zlib";
 
@@ -235,7 +235,7 @@ export function inspectWalkProgram(blob) {
 
 /**
  * Price the walk program from raw i32-aligned bytes (SKU metadata).
- * Does not seat the hosted crown — that is `lb aware` after Ship refreshes bin/lb.
+ * Does not seat the hosted crown - that is `lb aware` after Ship refreshes bin/lb.
  */
 export function priceWalkProgram(raw) {
   const vals = parseI32le(raw);

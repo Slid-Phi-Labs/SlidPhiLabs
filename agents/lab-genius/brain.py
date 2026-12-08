@@ -103,28 +103,28 @@ def build_draft(product: dict, artifact: dict, price: str) -> tuple[dict, str]:
         )
     elif art_id == "outreach":
         body = (
-            "Subject: " + name + " — " + job + "\n\n"
-            + "Hi — short note for teams that " + job + ".\n\n"
+            "Subject: " + name + " - " + job + "\n\n"
+            + "Hi - short note for teams that " + job + ".\n\n"
             + mechanism + "\n\n"
             + outcome + "\n\nPrice: " + price
             + "\nIf useful: " + checkout
-            + "\n— Slid Phi Labs (lab-genius draft)\n"
+            + "\n- Slid Phi Labs (lab-genius draft)\n"
         )
     elif art_id == "show-hn-reply":
         body = (
             "Thanks for looking. " + name + " is " + mechanism
             + "\n\nSeats: " + price + ". Checkout: " + checkout
-            + "\n\n(Draft reply seed — owner posts manually.)\n"
+            + "\n\n(Draft reply seed - owner posts manually.)\n"
         )
     else:
         body = (
             name + ".\n" + mechanism + "\n" + outcome
-            + "\n" + price + " → " + checkout + "\n"
+            + "\n" + price + " -> " + checkout + "\n"
         )
 
     max_chars = int(artifact.get("max_chars") or 2000)
     if len(body) > max_chars:
-        body = body[: max(0, max_chars - 20)].rstrip() + "\n…[trimmed]\n"
+        body = body[: max(0, max_chars - 20)].rstrip() + "\n...[trimmed]\n"
 
     channels = product.get("channels") or ["lab-blog"]
     channel = channels[0] if channels else "lab-blog"

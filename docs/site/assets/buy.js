@@ -1,11 +1,11 @@
 /**
- * Slid Phi Labs — Buy panel. One checkout on every product page.
+ * Slid Phi Labs - Buy panel. One checkout on every product page.
  *
  * Mount:  <div data-spl-buy="rider"></div>   (any key in GROUPS, or "all" for /pay)
- * Prices: GET /api/payments (products[].amount_cents) — the server's catalog wins.
- * Rails:  GET /api/payments (rails[].configured) — only configured rails show.
- * Pay:    POST /api/checkout { sku, email, rail } — stripe | crypto | invoice.
- * Agents: POST /api/x402-products { sku } → 402 → pay exact → retry with X-PAYMENT.
+ * Prices: GET /api/payments (products[].amount_cents) - the server's catalog wins.
+ * Rails:  GET /api/payments (rails[].configured) - only configured rails show.
+ * Pay:    POST /api/checkout { sku, email, rail } - stripe | crypto | invoice.
+ * Agents: POST /api/x402-products { sku } -> 402 -> pay exact -> retry with X-PAYMENT.
  */
 (function () {
   "use strict";
@@ -69,7 +69,7 @@
     teachaid: {
       name: "TEACHAiD",
       plans: [],
-      note: "Suspended. Not on sale. Residual — host stopped. No checkout.",
+      note: "Suspended. Not on sale. Residual - host stopped. No checkout.",
     },
     "lab-pass": {
       name: "Lab Pass",
@@ -105,8 +105,8 @@
     tokens: {
       name: "Lab meter tokens",
       plans: [
-        { sku: "arn-tokens-1k", label: "1,000 tokens", sub: "$10 · lab-wide unit of account" },
-        { sku: "arn-tokens-10k", label: "10,000 tokens", sub: "$79 · same as Team seat refill" },
+        { sku: "arn-tokens-1k", label: "1,000 tokens", sub: "$10 | lab-wide unit of account" },
+        { sku: "arn-tokens-10k", label: "10,000 tokens", sub: "$79 | same as Team seat refill" },
         { sku: "arn-tokens-100k", label: "100,000 tokens", sub: "$690" },
       ],
       note: "1 token = $0.01. Seats and usage settle in these tokens across ArN and lab engines.",
@@ -188,7 +188,7 @@
     const known = !!(m && m.rails);
     const rails = [];
     if (!known || by.stripe_checkout?.configured) {
-      rails.push({ id: "card", rail: "stripe", name: "Card", sub: "Apple Pay · Google Pay · Link · bank", verb: "Pay {P} with card" });
+      rails.push({ id: "card", rail: "stripe", name: "Card", sub: "Apple Pay | Google Pay | Link | bank", verb: "Pay {P} with card" });
     }
     const chains = [];
     if (by.crypto_manual_solana?.configured) chains.push("Solana");
@@ -198,12 +198,12 @@
       const parts = [];
       if (chains.length) parts.push("USDC on " + chains.join(" or "));
       if (btc) parts.push("BTC");
-      rails.push({ id: "crypto", rail: "crypto", name: "Crypto", sub: parts.join(" · "), verb: "Get {P} payment address" });
+      rails.push({ id: "crypto", rail: "crypto", name: "Crypto", sub: parts.join(" | "), verb: "Get {P} payment address" });
     }
     if (by.paypal?.configured && by.paypal.url) {
       rails.push({ id: "paypal", rail: "paypal", name: "PayPal", sub: "Pay, then send us the receipt", verb: "Pay {P} with PayPal", url: by.paypal.url });
     }
-    rails.push({ id: "invoice", rail: "invoice", name: "Invoice", sub: "ACH or wire · companies", verb: "Request a {P} invoice" });
+    rails.push({ id: "invoice", rail: "invoice", name: "Invoice", sub: "ACH or wire | companies", verb: "Request a {P} invoice" });
     return rails;
   }
 
@@ -290,21 +290,21 @@
       panel.appendChild(el("label", { class: "spl-buy-field" }, [rail.id === "card" ? "Email for receipt and access (optional)" : "Email for receipt and access", email]));
 
       panel.appendChild(el("div", { class: "spl-buy-receipt" }, [
-        el("div", {}, [el("span", { text: (plan.label.includes(g.name) || g.name.includes(plan.label) || state.group === "trustream" ? plan.label : g.name + " " + plan.label) + (per ? " · " + (per === "/mo" ? "1 mo" : "1 yr") : "") }), el("span", { text: usd2(cents) })]),
+        el("div", {}, [el("span", { text: (plan.label.includes(g.name) || g.name.includes(plan.label) || state.group === "trustream" ? plan.label : g.name + " " + plan.label) + (per ? " | " + (per === "/mo" ? "1 mo" : "1 yr") : "") }), el("span", { text: usd2(cents) })]),
         el("div", { class: "mut" }, [el("span", { text: "Paid by" }), el("span", { text: rail.name })]),
         el("div", { class: "tot" }, [el("span", { text: "TOTAL TODAY" }), el("span", { text: usd2(cents) })]),
       ]));
 
-      const go = el("button", { type: "button", class: "spl-buy-go", disabled: state.busy, text: state.busy ? "Working…" : rail.verb.replace("{P}", usd(cents)) + " →", onclick: () => pay(plan, rail, cents) });
+      const go = el("button", { type: "button", class: "spl-buy-go", disabled: state.busy, text: state.busy ? "Working..." : rail.verb.replace("{P}", usd(cents)) + " ->", onclick: () => pay(plan, rail, cents) });
       panel.appendChild(go);
       const out = keepOut || el("div", { class: "spl-buy-out", role: "status", "aria-live": "polite" });
       panel.appendChild(out);
 
       panel.appendChild(el("p", { class: "spl-buy-agent" }, [
         el("span", { text: "Agents: " }),
-        el("code", { text: 'POST /api/x402-products {"sku":"' + plan.sku + '"} → 402 → pay exact → retry with X-PAYMENT' }),
+        el("code", { text: 'POST /api/x402-products {"sku":"' + plan.sku + '"} -> 402 -> pay exact -> retry with X-PAYMENT' }),
       ]));
-      panel.appendChild(el("p", { class: "spl-buy-fine" }, ["Secure checkout · Slid Phi Labs, Inc. · ", el("a", { href: "/refund-policy", text: "Refund policy" })]));
+      panel.appendChild(el("p", { class: "spl-buy-fine" }, ["Secure checkout | Slid Phi Labs, Inc. | ", el("a", { href: "/refund-policy", text: "Refund policy" })]));
     }
 
     function say(nodes, tone) {
@@ -344,7 +344,7 @@
           const j = await post({ sku: plan.sku, email: em || undefined, rail: "stripe" });
           let loops = false;
           try { const u = new URL(j.url, location.href); loops = u.origin === location.origin && /^\/pay\/?$/.test(u.pathname); } catch { loops = false; }
-          if (j.url && !loops) { say([el("p", { text: "Opening secure Stripe checkout…" })], "ok"); location.href = j.url; return; }
+          if (j.url && !loops) { say([el("p", { text: "Opening secure Stripe checkout..." })], "ok"); location.href = j.url; return; }
           throw new Error("no_url");
         }
         if (rail.id === "crypto") {
@@ -352,7 +352,7 @@
           const rows = (j.instructions || []).map((i) => {
             const label = i.rail === "solana" ? "USDC on Solana" : i.rail === "base_evm" ? "USDC on Base" : i.rail === "bitcoin" ? "Bitcoin (USD equivalent)" : i.rail;
             return el("div", { class: "spl-buy-addr" }, [
-              el("p", { class: "spl-buy-label", text: label + " · send exactly " + usd2(Math.round(Number(i.amount_usd) * 100)) }),
+              el("p", { class: "spl-buy-label", text: label + " | send exactly " + usd2(Math.round(Number(i.amount_usd) * 100)) }),
               el("div", { class: "spl-buy-addr-row" }, [el("code", { text: i.payTo }), copyBtn(i.payTo)]),
               i.memo ? el("small", { text: "Memo: " + i.memo }) : null,
             ]);
@@ -363,7 +363,7 @@
           say([
             el("p", { text: "Send the exact amount to one address below. Then email us the transaction hash; your access link follows." }),
             ...rows,
-            c.email ? el("a", { class: "spl-btn spl-btn-dark", href: mailto(c.email, c.subject || "Payment claim", body), text: "Email the transaction hash →" }) : null,
+            c.email ? el("a", { class: "spl-btn spl-btn-dark", href: mailto(c.email, c.subject || "Payment claim", body), text: "Email the transaction hash ->" }) : null,
           ], "ok");
           return;
         }
@@ -373,7 +373,7 @@
           const contact = (m && m.contact && (m.contact.email || m.contact)) || "corey@slidphilabs.com";
           say([
             el("p", { text: "PayPal opened in a new tab. Pay " + usd2(cents) + ", then send us the receipt so we can turn on access." }),
-            el("a", { class: "spl-btn spl-btn-dark", href: mailto(String(contact), "PayPal payment · " + plan.sku + " · " + usd2(cents), "SKU: " + plan.sku + "\nAmount: " + usd2(cents) + "\nPayPal receipt ID:\nEmail used: " + em + "\n"), text: "Email the PayPal receipt →" }),
+            el("a", { class: "spl-btn spl-btn-dark", href: mailto(String(contact), "PayPal payment | " + plan.sku + " | " + usd2(cents), "SKU: " + plan.sku + "\nAmount: " + usd2(cents) + "\nPayPal receipt ID:\nEmail used: " + em + "\n"), text: "Email the PayPal receipt ->" }),
           ], "ok");
           return;
         }
@@ -382,7 +382,7 @@
           const body = String(j.body_template || "").replace("Billing email: ", "Billing email: " + em);
           say([
             el("p", { text: "Your email app will open with the invoice request filled in. Add your company name and address, then send. We reply with ACH, wire or a Stripe invoice." }),
-            el("a", { class: "spl-btn spl-btn-dark", href: mailto(j.email, j.subject, body), text: "Open the invoice request →" }),
+            el("a", { class: "spl-btn spl-btn-dark", href: mailto(j.email, j.subject, body), text: "Open the invoice request ->" }),
             el("small", { text: "Or email " + j.email + " directly." }),
           ], "ok");
           location.href = mailto(j.email, j.subject, body);

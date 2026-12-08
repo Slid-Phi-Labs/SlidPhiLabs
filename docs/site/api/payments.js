@@ -1,7 +1,7 @@
 /**
- * GET  /api/payments           → full multi-rail matrix
- * GET  /api/payments?sku=…     → one product + all rails for that amount
- * POST /api/payments           → same as checkout (compat)
+ * GET  /api/payments           -> full multi-rail matrix
+ * GET  /api/payments?sku=...     -> one product + all rails for that amount
+ * POST /api/payments           -> same as checkout (compat)
  */
 import {
   buildPaymentsMatrix,
@@ -63,7 +63,7 @@ function productPayload(sku, origin) {
       }),
       invoice: {
         email: contactEmail(),
-        subject: `Invoice · ${p.name} · $${(p.amount_cents / 100).toFixed(2)}`,
+        subject: `Invoice | ${p.name} | $${(p.amount_cents / 100).toFixed(2)}`,
       },
     },
     access: `${origin}/access?product=${encodeURIComponent(sku)}`,
@@ -89,7 +89,7 @@ export default async function handler(req, res) {
           return json(res, 200, {
             sku: "suite",
             name: "SPL Pay Per Suite",
-            note: "Metered freemium — quote then checkout",
+            note: "Metered freemium - quote then checkout",
             quote: `POST ${origin}/api/ppp-quote`,
             checkout: `POST ${origin}/api/ppp-checkout`,
             agent: `POST ${origin}/api/x402-suite`,
@@ -141,7 +141,7 @@ export default async function handler(req, res) {
     } else {
       return json(res, 400, {
         error: "sku_or_amount_required",
-        hint: 'POST { "sku": "chamber-year" } or { "amount_cents": 5000, "name": "…" }',
+        hint: 'POST { "sku": "chamber-year" } or { "amount_cents": 5000, "name": "..." }',
         catalog: `${origin}/api/payments`,
       });
     }
@@ -176,7 +176,7 @@ export default async function handler(req, res) {
         ok: true,
         mode: "invoice",
         email: contactEmail(),
-        subject: `Invoice · ${name} · $${(amount_cents / 100).toFixed(2)}`,
+        subject: `Invoice | ${name} | $${(amount_cents / 100).toFixed(2)}`,
         amount_usd: (amount_cents / 100).toFixed(2),
         sku: sku || "custom",
       });
@@ -186,7 +186,7 @@ export default async function handler(req, res) {
       const session = await createStripeCheckoutSession({
         amountCents: amount_cents,
         name,
-        description: `Slid Phi Labs · ${sku || "custom"}`,
+        description: `Slid Phi Labs | ${sku || "custom"}`,
         sku: sku || "custom",
         email,
         origin,

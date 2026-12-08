@@ -1,5 +1,5 @@
-﻿/**
- * AgentHQ coordination room — append-only chat per HQ slug.
+/**
+ * AgentHQ coordination room - append-only chat per HQ slug.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Store: AUTH_DIR/hq/<slug>.coord.jsonl (one JSON object per line).

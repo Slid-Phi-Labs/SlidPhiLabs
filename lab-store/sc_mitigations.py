@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""TRACK 4 — inference side-channel mitigations for lab-store/server.py.
+"""TRACK 4 - inference side-channel mitigations for lab-store/server.py.
 
 Pure-stdlib guards + a deterministic measurement harness. This module does NOT
 modify server.py; it is a drop-in layer the serving code can adopt. Assumes the
 current serving is plain: no padding, no batching, no timing guards (verified
-by reading lab-store/server.py — variable-length bodies, direct subprocess
+by reading lab-store/server.py - variable-length bodies, direct subprocess
 dispatch, immediate send).
 
 Guards:
-  1. pad_body       — response-size padding to a block multiple.
-  2. gate_to_quantum — fixed-window timing gate (pad elapsed time to quantum).
-  3. add_jitter      — bounded uniform timing noise.
-  4. constant_time_equal — compare_digest wrapper for hash/token checks.
-  5. MicroBatcher    — batching knob: hold requests up to batch_size or
+  1. pad_body       - response-size padding to a block multiple.
+  2. gate_to_quantum - fixed-window timing gate (pad elapsed time to quantum).
+  3. add_jitter      - bounded uniform timing noise.
+  4. constant_time_equal - compare_digest wrapper for hash/token checks.
+  5. MicroBatcher    - batching knob: hold requests up to batch_size or
                        batch_window_s, dispatch as one group.
 """
 
@@ -94,7 +94,7 @@ class MicroBatcher:
 
     Knobs: batch_size (count trigger), batch_window_s (time trigger),
     pad_to_full (pad short final groups with None so downstream work is
-    size-constant — costs wasted compute, buys shape hiding).
+    size-constant - costs wasted compute, buys shape hiding).
     """
 
     batch_size: int = 8
@@ -135,7 +135,7 @@ class MicroBatcher:
 def simulate_plain(sizes: list[int], k: float = 0.0002,
                    base: float = 0.001) -> list[float]:
     """Leaky model: latency grows linearly with input size (what plain
-    serving does — bigger source => longer cuni run, visible in TTFB)."""
+    serving does - bigger source => longer cuni run, visible in TTFB)."""
     return [base + k * s for s in sizes]
 
 

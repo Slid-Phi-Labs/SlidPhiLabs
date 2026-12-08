@@ -1,4 +1,4 @@
-# Time to first success — pulsar
+# Time to first success - pulsar
 
 Dated: 2026-11-29.
 

@@ -1,5 +1,5 @@
 /**
- * POST /api/json-decompress — inverse of /api/json-compress (JK01)
+ * POST /api/json-decompress - inverse of /api/json-compress (JK01)
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
 import { usageGate, recordMeteredBytes } from "./lib/usage-meter.mjs";

@@ -67,7 +67,7 @@ export const COMMERCE = [
   },
   {
     name: "spl_agent_key",
-    description: "Mint a passwordless agent API key (spl_ag_*) for a named agent. Mutating: creates an agent account and returns the key once — store it, it cannot be retrieved again. Use for agent seats; use spl_signup for a human account with email and password.",
+    description: "Mint a passwordless agent API key (spl_ag_*) for a named agent. Mutating: creates an agent account and returns the key once - store it, it cannot be retrieved again. Use for agent seats; use spl_signup for a human account with email and password.",
     inputSchema: {
       type: "object",
       properties: {
@@ -79,7 +79,7 @@ export const COMMERCE = [
   { name: "spl_catalog", description: "List the standing SKUs agents can buy via x402 (live product list from /v1/x402-products; pay Solana or Base USDC, retry with X-PAYMENT). Read-only; returns current prices and payment rails. Takes no arguments. Use for live purchase options; use sku_search and sku_get for the catalog's price notes and links.", annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true } },
   {
     name: "spl_compress",
-    description: "Compress bytes with the hosted lossless engine (PCC and sibling codecs). Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation — nothing is stored. Metered: first 1 GB free once per IP, then $0.25/GB; a paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
+    description: "Compress bytes with the hosted lossless engine (PCC and sibling codecs). Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation - nothing is stored. Metered: first 1 GB free once per IP, then $0.25/GB; a paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
     inputSchema: {
       type: "object",
       properties: { data_b64: { type: "string", description: "Base64-encoded bytes to compress. Must be valid base64." } },
@@ -89,7 +89,7 @@ export const COMMERCE = [
   },
   {
     name: "spl_decompress",
-    description: "Restore bytes packed by spl_compress. Accepts the base64 packed output; returns the original bytes as base64 plus their length. Read-only computation — nothing is stored. Use only on output from spl_compress; use spl_unzip for .pcc archives.",
+    description: "Restore bytes packed by spl_compress. Accepts the base64 packed output; returns the original bytes as base64 plus their length. Read-only computation - nothing is stored. Use only on output from spl_compress; use spl_unzip for .pcc archives.",
     inputSchema: {
       type: "object",
       properties: { packed_b64: { type: "string", description: "Base64-encoded packed bytes previously returned by spl_compress." } },
@@ -99,7 +99,7 @@ export const COMMERCE = [
   },
   {
     name: "spl_zip",
-    description: "Pack files into a .pcc archive (the lab's zip). Each file is compressed with the hosted engine; returns the archive as base64 plus packed size and member count. Read-only computation — nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
+    description: "Pack files into a .pcc archive (the lab's zip). Each file is compressed with the hosted engine; returns the archive as base64 plus packed size and member count. Read-only computation - nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
     inputSchema: {
       type: "object",
       properties: {
@@ -122,7 +122,7 @@ export const COMMERCE = [
   },
   {
     name: "spl_unzip",
-    description: "Restore files from a .pcc archive made by spl_zip. Accepts the archive as base64; returns each file with path and base64 bytes plus the member count. Read-only computation — nothing is stored. Use only on .pcc archives; use spl_decompress for single blobs from spl_compress.",
+    description: "Restore files from a .pcc archive made by spl_zip. Accepts the archive as base64; returns each file with path and base64 bytes plus the member count. Read-only computation - nothing is stored. Use only on .pcc archives; use spl_decompress for single blobs from spl_compress.",
     inputSchema: {
       type: "object",
       properties: { packed_b64: { type: "string", description: "Base64-encoded .pcc archive previously returned by spl_zip." } },
@@ -178,7 +178,7 @@ export const COMMERCE = [
   },
   {
     name: "spl_warrant_verify",
-    description: "Verify a Warrant token and check it against an optional host, action, and USD cost — pass usd to enforce the spend cap BEFORE the job runs. Read-only; verifies locally and changes nothing. Returns valid true/false with the Warrant or a reason. Use before running a job under a Warrant; use spl_warrant_issue to mint one.",
+    description: "Verify a Warrant token and check it against an optional host, action, and USD cost - pass usd to enforce the spend cap BEFORE the job runs. Read-only; verifies locally and changes nothing. Returns valid true/false with the Warrant or a reason. Use before running a job under a Warrant; use spl_warrant_issue to mint one.",
     inputSchema: {
       type: "object",
       properties: {
@@ -217,7 +217,7 @@ export const COMMERCE = [
   },
   {
     name: "spl_warrant_receipt",
-    description: "File a receipt against a Warrant after an action, settling the spend. Mutating: deducts the USD cost — pass the reservation id from spl_warrant_reserve to settle against the reservation instead of deducting twice. Use after a job completes; use spl_warrant_reserve before it runs.",
+    description: "File a receipt against a Warrant after an action, settling the spend. Mutating: deducts the USD cost - pass the reservation id from spl_warrant_reserve to settle against the reservation instead of deducting twice. Use after a job completes; use spl_warrant_reserve before it runs.",
     inputSchema: {
       type: "object",
       properties: {
@@ -293,7 +293,7 @@ async function callTool(name, args = {}, req) {
     // Governed toll dispatch: Tollkeeper (warrant) authorization, loop
     // pre-check, and reserve all run BEFORE dispatchToll; trajectory +
     // outcome are filed on every terminal. A run is governed when it
-    // carries a task_id or a warrant — governed toll calls REQUIRE a
+    // carries a task_id or a warrant - governed toll calls REQUIRE a
     // warrant (fail-closed). Ungoverned legacy calls keep prior behavior.
     const governed = !!(args.task_id || args.taskId || args.warrant || args.warrant_token);
     if (!governed) return dispatchToll(name, args);

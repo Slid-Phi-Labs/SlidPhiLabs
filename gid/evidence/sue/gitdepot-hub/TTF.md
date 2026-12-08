@@ -1,4 +1,4 @@
-# Time to first success — gitdepot-hub
+# Time to first success - gitdepot-hub
 
 Dated: 2026-11-29.
 

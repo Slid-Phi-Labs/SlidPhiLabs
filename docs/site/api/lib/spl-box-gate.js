@@ -1,5 +1,5 @@
 /**
- * SPLB 24h black box — every product use-route.
+ * SPLB 24h black box - every product use-route.
  * First use opens 24 hours. Then a paid seat (Lab Pass / product year).
  * Tamper-evident cookie: started timestamp must not go backwards.
  */
@@ -111,7 +111,7 @@ export function inspect(req) {
     door: "gated",
     box_open: false,
     hours_left: 0,
-    error: "black box closed — buy a seat",
+    error: "black box closed - buy a seat",
     buy: BUY,
     inbox: "corey@slidphilabs.com",
   };

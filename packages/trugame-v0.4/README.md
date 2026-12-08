@@ -23,7 +23,7 @@ python -m pytest test/ -q
 # 6 passed
 ```
 
-Spawn a mesh and tick it — modules load via `importlib` by path
+Spawn a mesh and tick it - modules load via `importlib` by path
 (full pattern in `test/test_trugame_smoke.py`):
 
 ```python
@@ -45,7 +45,7 @@ Dual-licensed per the repo-root LICENSE pairing; see NOTICE for attribution.
 
 1. Open the product directory / surface for **trugame-v0.4**.
 2. Follow Install (or use the already-wired test command in the manifest).
-3. Run the default test or Usage example — expect a clear pass or an honest toolchain block (no fake green).
+3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
 Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
 

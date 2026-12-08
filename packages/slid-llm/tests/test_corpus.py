@@ -1,4 +1,4 @@
-"""Corpus builder tests — offline, no GPU."""
+"""Corpus builder tests - offline, no GPU."""
 
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ class CorpusTests(unittest.TestCase):
         self.assertNotIn("not on sale", blob.lower())
         self.assertIn("spl-arn.fly.dev", blob)
         self.assertIn("SPL-ArN-pilot2026", blob)
-        # ×34 surface: packs, Rider, Warrant, claim, CuNi
+        # x34 surface: packs, Rider, Warrant, claim, CuNi
         self.assertIn("1,000 tokens ($10)", blob)
         self.assertIn("69,000 tokens ($690)", blob)
         self.assertIn("1,200 tokens ($12)", blob)

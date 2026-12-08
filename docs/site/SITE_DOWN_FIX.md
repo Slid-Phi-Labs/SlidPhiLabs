@@ -1,29 +1,29 @@
-# www.slidphilabs.com DOWN — fix now
+# www.slidphilabs.com DOWN - fix now
 
 ## Diagnosis (2026-08-08)
 
 | Check | Result |
 |-------|--------|
 | `https://www.slidphilabs.com` | **HTTP 402** `DEPLOYMENT_DISABLED` (Vercel) |
-| DNS A records | `216.150.1.1` / `216.150.16.1` → **Vercel** |
-| NS | Google Domains (`ns-cloud-f1…f4.googledomains.com`) |
+| DNS A records | `216.150.1.1` / `216.150.16.1` -> **Vercel** |
+| NS | Google Domains (`ns-cloud-f1...f4.googledomains.com`) |
 | Vercel redeploy | **Blocked:** team overdue balance |
-| Working face | **https://www.slidphilabs.com** → **200** |
+| Working face | **https://www.slidphilabs.com** -> **200** |
 
 ## Root cause
 
-Vercel team **nektaronbase-cells-projects** has an **overdue balance**. All deployments for project `site` are disabled — including custom domains.
+Vercel team **nektaronbase-cells-projects** has an **overdue balance**. All deployments for project `site` are disabled - including custom domains.
 
 Billing: https://vercel.com/teams/nektaronbase-cells-projects/settings/billing
 
-## Fix A — restore Vercel (if you want to stay on Vercel)
+## Fix A - restore Vercel (if you want to stay on Vercel)
 
 1. Open billing link above
 2. Add valid payment method / pay overdue
 3. Redeploy: `cd docs/site && vercel --prod --yes`
-4. Confirm `curl -I https://www.slidphilabs.com` → 200
+4. Confirm `curl -I https://www.slidphilabs.com` -> 200
 
-## Fix B — point domain to Fly (works today, no Vercel money)
+## Fix B - point domain to Fly (works today, no Vercel money)
 
 DNS is at **Google Domains / Squarespace Domains** (not Cloudflare).
 
@@ -42,8 +42,8 @@ In DNS for `slidphilabs.com`, set:
 | AAAA | `www` | `2a09:8280:1::164:6d7:0` |
 
 Optional ACME helper (if certs lag):
-- CNAME `_acme-challenge` → `slidphilabs.com.ykp0np0.flydns.net.`
-- CNAME `_acme-challenge.www` → `www.slidphilabs.com.ykp0np0.flydns.net.`
+- CNAME `_acme-challenge` -> `slidphilabs.com.ykp0np0.flydns.net.`
+- CNAME `_acme-challenge.www` -> `www.slidphilabs.com.ykp0np0.flydns.net.`
 
 Remove old Vercel A records for 216.150.x.
 

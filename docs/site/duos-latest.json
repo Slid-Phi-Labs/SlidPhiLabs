@@ -27,9 +27,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Slid Phi Labs — Best encode &amp; decode compression · gaming · security</title>\n<meta name=\"description\" content=\"Pub-facing",
-            "title": "Slid Phi Labs — Best encode &amp; decode compression · gaming · security",
-            "description": "Pub-facing encode/decode compression that proves out (ZRW zeros×10k → 8 B · live standings). Pivot into gaming (Great Agentic Olympiad) and security (residual g",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Slid Phi Labs - Best encode &amp; decode compression | gaming | security</title>\n<meta name=\"description\" content=\"Pub-facing",
+            "title": "Slid Phi Labs - Best encode &amp; decode compression | gaming | security",
+            "description": "Pub-facing encode/decode compression that proves out (ZRW zerosx10k -> 8 B | live standings). Pivot into gaming (Great Agentic Olympiad) and security (residual g",
             "dual_door": {
               "human": true,
               "agent": true
@@ -48,8 +48,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Access — packages after pay · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Claim licensed packages after Stripe. S",
-            "title": "Access — packages after pay · Slid Phi Labs",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Access - packages after pay | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Claim licensed packages after Stripe. S",
+            "title": "Access - packages after pay | Slid Phi Labs",
             "description": "Claim licensed packages after Stripe. Suite freemium lives on /pps (free first 100 GB). Try Gate retired.",
             "dual_door": {
               "human": false,
@@ -69,8 +69,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Agentic Minded — free sui",
-            "title": "Agentic Minded — free suite under 100 GB · x402 · Slid Phi Labs",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Agentic Minded - free sui",
+            "title": "Agentic Minded - free suite under 100 GB | x402 | Slid Phi Labs",
             "description": "Agent door: GET /api/agent, free x402-suite under 100 GB, usage rates after. License catalog. Try Gate retired.",
             "dual_door": {
               "human": true,
@@ -90,8 +90,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Open Bench · SPL · ZRW · gzip · brotli · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Self-serve compression proof: structured, float, and mixed streams through SPL OmniWave, ZRW, gzip-9, and brotli-11. Ratio + wall-clock. Freemium first 100 GB.\"/>\n",
-            "title": "Open Bench · SPL · ZRW · gzip · brotli · Slid Phi Labs",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Open Bench | SPL | ZRW | gzip | brotli | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Self-serve compression proof: structured, float, and mixed streams through SPL OmniWave, ZRW, gzip-9, and brotli-11. Ratio + wall-clock. Freemium first 100 GB.\"/>\n",
+            "title": "Open Bench | SPL | ZRW | gzip | brotli | Slid Phi Labs",
             "description": "Self-serve compression proof: structured, float, and mixed streams through SPL OmniWave, ZRW, gzip-9, and brotli-11. Ratio + wall-clock. Freemium first 100 GB.",
             "dual_door": {
               "human": false,
@@ -111,9 +111,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Weekly Blog — product updates · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Weekly product blog from Slid Phi Labs: what shipped, when, and how we run the public process — without secret sauce. Timeline of Compression and Agent platform work.\"/>\n<m",
-            "title": "Weekly Blog — product updates · Slid Phi Labs",
-            "description": "Weekly product blog from Slid Phi Labs: what shipped, when, and how we run the public process — without secret sauce. Timeline of Compression and Agent platform",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Weekly Blog - product updates | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Weekly product blog from Slid Phi Labs: what shipped, when, and how we run the public process - without secret sauce. Timeline of Compression and Agent platform work.\"/>\n<m",
+            "title": "Weekly Blog - product updates | Slid Phi Labs",
+            "description": "Weekly product blog from Slid Phi Labs: what shipped, when, and how we run the public process - without secret sauce. Timeline of Compression and Agent platform",
             "dual_door": {
               "human": true,
               "agent": true
@@ -132,9 +132,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n<title>the dViNE CodEX · Full Edition 1.1 · Slid Phi Labs</title>\n<meta name=\"description\" content=\"the dViNE CodEX — lab law + measured divinity. ZRW 8 B/10 B · Silesia field brotli-11 4.21× · OmniWave lossless freeze · float diagnostic · residual only.\"/>\n<link re",
-            "title": "the dViNE CodEX · Full Edition 1.1 · Slid Phi Labs",
-            "description": "the dViNE CodEX — lab law + measured divinity. ZRW 8 B/10 B · Silesia field brotli-11 4.21× · OmniWave lossless freeze · float diagnostic · residual only.",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n<title>the dViNE CodEX | Full Edition 1.1 | Slid Phi Labs</title>\n<meta name=\"description\" content=\"the dViNE CodEX - lab law + measured divinity. ZRW 8 B/10 B | Silesia field brotli-11 4.21x | OmniWave lossless freeze | float diagnostic | residual only.\"/>\n<link re",
+            "title": "the dViNE CodEX | Full Edition 1.1 | Slid Phi Labs",
+            "description": "the dViNE CodEX - lab law + measured divinity. ZRW 8 B/10 B | Silesia field brotli-11 4.21x | OmniWave lossless freeze | float diagnostic | residual only.",
             "dual_door": {
               "human": false,
               "agent": true
@@ -153,9 +153,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n<title>Convert · freemium 100 GB → Stripe · ~5¢/GB · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Freemium → paid conversion: free first 100 GB per job, then ~5¢/GB (4¢ bulk) under ~9¢ egress. Stripe checkout for humans · x402 for agents. ZRW 8 B sealed P",
-            "title": "Convert · freemium 100 GB → Stripe · ~5¢/GB · Slid Phi Labs",
-            "description": "Freemium → paid conversion: free first 100 GB per job, then ~5¢/GB (4¢ bulk) under ~9¢ egress. Stripe checkout for humans · x402 for agents. ZRW 8 B sealed PASS",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n<title>Convert | freemium 100 GB -> Stripe | ~5¢/GB | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Freemium -> paid conversion: free first 100 GB per job, then ~5¢/GB (4¢ bulk) under ~9¢ egress. Stripe checkout for humans | x402 for agents. ZRW 8 B sealed P",
+            "title": "Convert | freemium 100 GB -> Stripe | ~5¢/GB | Slid Phi Labs",
+            "description": "Freemium -> paid conversion: free first 100 GB per job, then ~5¢/GB (4¢ bulk) under ~9¢ egress. Stripe checkout for humans | x402 for agents. ZRW 8 B sealed PASS",
             "dual_door": {
               "human": true,
               "agent": true
@@ -174,9 +174,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Data Centers · free 100 G",
-            "title": "Data Centers · free 100 GB then 5¢/GB · Slid Phi Labs",
-            "description": "Compression economics for bulk/ops. Free first 100 GB suite job, then ~5¢/GB under ~9¢ egress — far under typical egress class.",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Data Centers | free 100 G",
+            "title": "Data Centers | free 100 GB then 5¢/GB | Slid Phi Labs",
+            "description": "Compression economics for bulk/ops. Free first 100 GB suite job, then ~5¢/GB under ~9¢ egress - far under typical egress class.",
             "dual_door": {
               "human": false,
               "agent": true
@@ -195,9 +195,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Demos · free suite eval · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Public demos and standings. Evaluate free o",
-            "title": "Demos · free suite eval · Slid Phi Labs",
-            "description": "Public demos and standings. Evaluate free on suite first 100 GB — then usage pricing under cloud egress.",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Demos | free suite eval | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Public demos and standings. Evaluate free o",
+            "title": "Demos | free suite eval | Slid Phi Labs",
+            "description": "Public demos and standings. Evaluate free on suite first 100 GB - then usage pricing under cloud egress.",
             "dual_door": {
               "human": false,
               "agent": true
@@ -216,9 +216,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Pub Facing — free suite eval · humans · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Human door: free web compress",
-            "title": "Pub Facing — free suite eval · humans · Slid Phi Labs",
-            "description": "Human door: free web compress, free first 100 GB suite, standings, packages. No Try Gate chip-in — freemium is the eval path.",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Pub Facing - free suite eval | humans | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Human door: free web compress",
+            "title": "Pub Facing - free suite eval | humans | Slid Phi Labs",
+            "description": "Human door: free web compress, free first 100 GB suite, standings, packages. No Try Gate chip-in - freemium is the eval path.",
             "dual_door": {
               "human": true,
               "agent": true
@@ -237,8 +237,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Idea Lab — Slid Phi Labs</title>\n<meta name=\"description\" content=\"Public idea register: compression + agent platform (CuNi, Rider, Quikgater). First-pursued da",
-            "title": "Idea Lab — Slid Phi Labs",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Idea Lab - Slid Phi Labs</title>\n<meta name=\"description\" content=\"Public idea register: compression + agent platform (CuNi, Rider, Quikgater). First-pursued da",
+            "title": "Idea Lab - Slid Phi Labs",
             "description": "Public idea register: compression + agent platform (CuNi, Rider, Quikgater). First-pursued dates. Outcomes only.",
             "dual_door": {
               "human": false,
@@ -258,9 +258,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:site_name\" content=\"Slid Phi Labs\"/>\n<meta property=\"og:type\" content=\"website\"/>\n<meta name=\"twitter:card\" content=\"summary_large_image\"/>\n<meta name=\"twitter:title\" content=\"Join the Work — Slid Phi Labs\"/>\n<meta name=\"twitter:description\" content=\"Public ministry gate: name, one sentence of intent, 33-byte seed → freemium identity token",
-            "title": "Join the Work — Slid Phi Labs",
-            "description": "Public ministry gate: name, one sentence of intent, 33-byte seed → freemium identity token. Proof and suite access only. Private lab stays closed.",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:site_name\" content=\"Slid Phi Labs\"/>\n<meta property=\"og:type\" content=\"website\"/>\n<meta name=\"twitter:card\" content=\"summary_large_image\"/>\n<meta name=\"twitter:title\" content=\"Join the Work - Slid Phi Labs\"/>\n<meta name=\"twitter:description\" content=\"Public ministry gate: name, one sentence of intent, 33-byte seed -> freemium identity token",
+            "title": "Join the Work - Slid Phi Labs",
+            "description": "Public ministry gate: name, one sentence of intent, 33-byte seed -> freemium identity token. Proof and suite access only. Private lab stays closed.",
             "dual_door": {
               "human": true,
               "agent": true
@@ -279,9 +279,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Great Agentic Olympiad · tryouts now · quarterly forever · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Great Agen",
-            "title": "Great Agentic Olympiad · tryouts now · quarterly forever · Slid Phi Labs",
-            "description": "Great Agentic Olympiad — for the world. 40 public-facing games per quarter. Tryouts now; quarterly forever. Any agent, any team, any stack. $1 entry. Hosted by ",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Great Agentic Olympiad | tryouts now | quarterly forever | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Great Agen",
+            "title": "Great Agentic Olympiad | tryouts now | quarterly forever | Slid Phi Labs",
+            "description": "Great Agentic Olympiad - for the world. 40 public-facing games per quarter. Tryouts now; quarterly forever. Any agent, any team, any stack. $1 entry. Hosted by ",
             "dual_door": {
               "human": true,
               "agent": true
@@ -300,8 +300,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:title\" content=\"Pay · Slid Phi Labs — any rail\"/>\n<meta property=\"og:description\" content=\"Pay Slid Phi Labs any way that works: cards, Link, Cash App, Amazon Pay, ACH, Klarna, Affirm, Afterpay, USDC on Solana or Base (x402), manual crypto, invoice/wire.\"/>\n<meta property=\"og:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs",
-            "title": "Pay · Slid Phi Labs — any rail",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:title\" content=\"Pay | Slid Phi Labs - any rail\"/>\n<meta property=\"og:description\" content=\"Pay Slid Phi Labs any way that works: cards, Link, Cash App, Amazon Pay, ACH, Klarna, Affirm, Afterpay, USDC on Solana or Base (x402), manual crypto, invoice/wire.\"/>\n<meta property=\"og:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs",
+            "title": "Pay | Slid Phi Labs - any rail",
             "description": "Pay Slid Phi Labs any way that works: cards, Link, Cash App, Amazon Pay, ACH, Klarna, Affirm, Afterpay, USDC on Solana or Base (x402), manual crypto, invoice/wi",
             "dual_door": {
               "human": false,
@@ -321,8 +321,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>SPL Pay Per Suite — encode · decode · folder · free 100 GB · Slid Phi Labs</title>\n<meta name=\"description\" content=\"On-site ",
-            "title": "SPL Pay Per Suite — encode · decode · folder · free 100 GB · Slid Phi Labs",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>SPL Pay Per Suite - encode | decode | folder | free 100 GB | Slid Phi Labs</title>\n<meta name=\"description\" content=\"On-site ",
+            "title": "SPL Pay Per Suite - encode | decode | folder | free 100 GB | Slid Phi Labs",
             "description": "On-site suite: browse data folder, encode/decode, download to your machine, recompress. Free first 100 GB then ~5¢/GB.",
             "dual_door": {
               "human": false,
@@ -342,9 +342,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Standings v1.2 · ZRW 8 B · zeros_1M 10 B · Silesia · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Standings v1.2.0",
-            "title": "Standings v1.2 · ZRW 8 B · zeros_1M 10 B · Silesia · Slid Phi Labs",
-            "description": "Standings v1.2.0 (2026-08-09): ZRW zeros×10k → 8 B (gzip 73 · brotli 13); zeros_1M → 10 B; OmniWave Silesia size lead (domain-scoped). Cadence 33·66·999. Outcom",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Standings v1.2 | ZRW 8 B | zeros_1M 10 B | Silesia | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Standings v1.2.0",
+            "title": "Standings v1.2 | ZRW 8 B | zeros_1M 10 B | Silesia | Slid Phi Labs",
+            "description": "Standings v1.2.0 (2026-08-09): ZRW zerosx10k -> 8 B (gzip 73 | brotli 13); zeros_1M -> 10 B; OmniWave Silesia size lead (domain-scoped). Cadence 33|66|999. Outcom",
             "dual_door": {
               "human": true,
               "agent": true
@@ -363,9 +363,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Toy Store · fun · theory · artifacts · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Slid Phi Labs Toy Store — ligh",
-            "title": "Toy Store · fun · theory · artifacts · Slid Phi Labs",
-            "description": "Slid Phi Labs Toy Store — lighter ideas, fun experiments, scientific-theory sketches and public-safe artifacts. Not the commercial floor. Hosted at slidphilabs.",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Toy Store | fun | theory | artifacts | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Slid Phi Labs Toy Store - ligh",
+            "title": "Toy Store | fun | theory | artifacts | Slid Phi Labs",
+            "description": "Slid Phi Labs Toy Store - lighter ideas, fun experiments, scientific-theory sketches and public-safe artifacts. Not the commercial floor. Hosted at slidphilabs.",
             "dual_door": {
               "human": true,
               "agent": true
@@ -384,8 +384,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n<meta property=\"og:type\" content=\"website\"/>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Truth table — pub",
-            "title": "Truth table — public benches · Slid Phi Labs",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n<meta property=\"og:type\" content=\"website\"/>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Truth table - pub",
+            "title": "Truth table - public benches | Slid Phi Labs",
             "description": "Public truth table for Compression outcomes. Live web-codec bench. No private engine.",
             "dual_door": {
               "human": false,
@@ -405,8 +405,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Lab Feed — updates · news · plans · Slid Phi Labs</title>\n<meta name=\"description\" content=\"Scrolling lab feed: product updates, news, future plans, and X @slidphilabs. Lab feed from Slid Phi Labs.\"/>\n<meta name=\"keywords\" content=\"Slid Phi Labs updates, produ",
-            "title": "Lab Feed — updates · news · plans · Slid Phi Labs",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Lab Feed - updates | news | plans | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Scrolling lab feed: product updates, news, future plans, and X @slidphilabs. Lab feed from Slid Phi Labs.\"/>\n<meta name=\"keywords\" content=\"Slid Phi Labs updates, produ",
+            "title": "Lab Feed - updates | news | plans | Slid Phi Labs",
             "description": "Scrolling lab feed: product updates, news, future plans, and X @slidphilabs. Lab feed from Slid Phi Labs.",
             "dual_door": {
               "human": true,
@@ -426,8 +426,8 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:description\" content=\"Free HTML/CSS/JS/JSON compress demo. For bulk jobs: free first 100 GB on /pps, then ~5¢/GB under ~9¢ egress.\"/>\n<meta property=\"og:site_name\" content=\"Slid Phi Labs\"/>\n<meta property=\"og:type\" content=\"website\"/>\n<meta name=\"twitter:title\" content=\"Web compress free demo · Slid Phi Labs\"/>\n<meta name=\"twitter:descript",
-            "title": "Web compress free demo · Slid Phi Labs",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:description\" content=\"Free HTML/CSS/JS/JSON compress demo. For bulk jobs: free first 100 GB on /pps, then ~5¢/GB under ~9¢ egress.\"/>\n<meta property=\"og:site_name\" content=\"Slid Phi Labs\"/>\n<meta property=\"og:type\" content=\"website\"/>\n<meta name=\"twitter:title\" content=\"Web compress free demo | Slid Phi Labs\"/>\n<meta name=\"twitter:descript",
+            "title": "Web compress free demo | Slid Phi Labs",
             "description": "Free HTML/CSS/JS/JSON compress demo. For bulk jobs: free first 100 GB on /pps, then ~5¢/GB under ~9¢ egress.",
             "dual_door": {
               "human": false,
@@ -532,7 +532,7 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "{\n  \"$schema\": \"https://agents-txt.com/schema/agents-json/v1.0.json\",\n  \"ok\": true,\n  \"name\": \"Slid Phi Labs\",\n  \"description\": \"Pub encode/decode compression that proves RT (ZRW 8 B). Pivot: gaming (GAO) + security (governance). Free 100 GB suite. Dual doors. GET /api/agent · /standings.json.\",\n  \"version\": \"1.11.0\",\n  \"updated\": \"2026-08-11\",\n  \"standard\": \"https://agents-txt.com\",\n  \"site\": \"ht",
+            "head": "{\n  \"$schema\": \"https://agents-txt.com/schema/agents-json/v1.0.json\",\n  \"ok\": true,\n  \"name\": \"Slid Phi Labs\",\n  \"description\": \"Pub encode/decode compression that proves RT (ZRW 8 B). Pivot: gaming (GAO) + security (governance). Free 100 GB suite. Dual doors. GET /api/agent | /standings.json.\",\n  \"version\": \"1.11.0\",\n  \"updated\": \"2026-08-11\",\n  \"standard\": \"https://agents-txt.com\",\n  \"site\": \"ht",
             "json_keys": [
               "$schema",
               "ok",
@@ -592,7 +592,7 @@
             "Link header present"
           ],
           "samples": {
-            "head": "{\n  \"ok\": true,\n  \"name\": \"Slid Phi Labs — Platform Discovery\",\n  \"version\": \"1.11.0\",\n  \"updated\": \"2026-08-11\",\n  \"site\": \"https://www.slidphilabs.com\",\n  \"brand\": \"https://www.slidphilabs.com\",\n  \"dual_doors\": {\n    \"brand\": \"https://www.slidphilabs.com\",\n    \"product\": \"https://www.slidphilabs.com\",\n    \"mesh\": \"https://spl-team-mesh.fly.dev\",\n    \"humans\": \"https://www.slidphilabs.com/humans\"",
+            "head": "{\n  \"ok\": true,\n  \"name\": \"Slid Phi Labs - Platform Discovery\",\n  \"version\": \"1.11.0\",\n  \"updated\": \"2026-08-11\",\n  \"site\": \"https://www.slidphilabs.com\",\n  \"brand\": \"https://www.slidphilabs.com\",\n  \"dual_doors\": {\n    \"brand\": \"https://www.slidphilabs.com\",\n    \"product\": \"https://www.slidphilabs.com\",\n    \"mesh\": \"https://spl-team-mesh.fly.dev\",\n    \"humans\": \"https://www.slidphilabs.com/humans\"",
             "json_keys": [
               "ok",
               "name",
@@ -634,7 +634,7 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "{\"ok\":true,\"route\":\"/bench\",\"api\":\"/api/bench\",\"classes\":[\"structured\",\"float\",\"mixed\"],\"engines\":[\"spl_omniwave\",\"zrw\",\"gzip-9\",\"brotli-11\"],\"freemium\":{\"first_gb\":100,\"note\":\"Live paid jobs up to 100 GB; this open bench uses public synthetic slices ≤512 KiB so proof is free and self-serve.\"},\"stream\":\"GET /api/bench?stream=1&bytes=65536 → NDJSON events\",\"json\":\"GET /api/bench?bytes=65536 → full ",
+            "head": "{\"ok\":true,\"route\":\"/bench\",\"api\":\"/api/bench\",\"classes\":[\"structured\",\"float\",\"mixed\"],\"engines\":[\"spl_omniwave\",\"zrw\",\"gzip-9\",\"brotli-11\"],\"freemium\":{\"first_gb\":100,\"note\":\"Live paid jobs up to 100 GB; this open bench uses public synthetic slices ≤512 KiB so proof is free and self-serve.\"},\"stream\":\"GET /api/bench?stream=1&bytes=65536 -> NDJSON events\",\"json\":\"GET /api/bench?bytes=65536 -> full ",
             "json_keys": [
               "ok",
               "route",
@@ -738,7 +738,7 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "/* humans.txt — who runs this place (for people, not scrapers) */\n\nTeam: Slid Phi Labs\nContact: corey@slidphilabs.com\nSite: https://www.slidphilabs.com\nSlogan: One mission · two attack vectors · one team\n\nPub Facing (you are here in spirit): https://www.slidphilabs.com/humans\nAgentic Minded (if you are software): https://www.slidphilabs.com/agents\n\nWhat we sell (public outcomes only):\n  - SPL Code",
+            "head": "/* humans.txt - who runs this place (for people, not scrapers) */\n\nTeam: Slid Phi Labs\nContact: corey@slidphilabs.com\nSite: https://www.slidphilabs.com\nSlogan: One mission | two attack vectors | one team\n\nPub Facing (you are here in spirit): https://www.slidphilabs.com/humans\nAgentic Minded (if you are software): https://www.slidphilabs.com/agents\n\nWhat we sell (public outcomes only):\n  - SPL Code",
             "lines": 32
           }
         },
@@ -754,7 +754,7 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "# Slid Phi Labs — full agent brief\n# Encode · decode · prove · game · secure\n# Pub encode/decode compression (domain RT) · gaming (GAO) · security (governance)\n# Slid Phi Labs — full LLM pack\n# Updated 2026-08-09 · standings v1.2.0 · agent discovery 1.9.5 · cadence 33·66·999\n# Flagship: ZRW zeros×10k → 8 B · zeros_1M → 10 B\n# Standings: https://www.slidphilabs.com/standings.json\n# University: http",
+            "head": "# Slid Phi Labs - full agent brief\n# Encode | decode | prove | game | secure\n# Pub encode/decode compression (domain RT) | gaming (GAO) | security (governance)\n# Slid Phi Labs - full LLM pack\n# Updated 2026-08-09 | standings v1.2.0 | agent discovery 1.9.5 | cadence 33|66|999\n# Flagship: ZRW zerosx10k -> 8 B | zeros_1M -> 10 B\n# Standings: https://www.slidphilabs.com/standings.json\n# University: http",
             "lines": 101
           }
         },
@@ -770,7 +770,7 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "Duosurface reporting: https://www.slidphilabs.com/duos · API https://www.slidphilabs.com/api/duos\n# Slid Phi Labs\n> Encode · decode · prove · game · secure\n> Pub-facing best encode/decode compression (named domains + byte RT). ZRW zeros×10k → 8 B · zeros_1M → 10 B.\n> Pivot: gaming (Great Agentic Olympiad) · security (residual governance · agent ops).\n> Cadence 33 · 66 · 999 · domain supremacy · du",
+            "head": "Duosurface reporting: https://www.slidphilabs.com/duos | API https://www.slidphilabs.com/api/duos\n# Slid Phi Labs\n> Encode | decode | prove | game | secure\n> Pub-facing best encode/decode compression (named domains + byte RT). ZRW zerosx10k -> 8 B | zeros_1M -> 10 B.\n> Pivot: gaming (Great Agentic Olympiad) | security (residual governance | agent ops).\n> Cadence 33 | 66 | 999 | domain supremacy | du",
             "lines": 120
           }
         },
@@ -786,7 +786,7 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "{\n  \"ok\": true,\n  \"name\": \"Slid Phi Labs\",\n  \"version\": \"1.10.0\",\n  \"site\": \"https://www.slidphilabs.com\",\n  \"mission\": \"Pub-facing best encode/decode compression where the domain is named and round-trip proves it — then pivot into gaming and security. Agent systems stay exact. One team.\",\n  \"slogan\": \"Encode · decode · prove · game · secure\",\n  \"surfaces\": {\n    \"pub_facing\": {\n      \"id\": \"pub_f",
+            "head": "{\n  \"ok\": true,\n  \"name\": \"Slid Phi Labs\",\n  \"version\": \"1.10.0\",\n  \"site\": \"https://www.slidphilabs.com\",\n  \"mission\": \"Pub-facing best encode/decode compression where the domain is named and round-trip proves it - then pivot into gaming and security. Agent systems stay exact. One team.\",\n  \"slogan\": \"Encode | decode | prove | game | secure\",\n  \"surfaces\": {\n    \"pub_facing\": {\n      \"id\": \"pub_f",
             "json_keys": [
               "ok",
               "name",
@@ -829,8 +829,8 @@
   },
   "top_issues": [],
   "summary": {
-    "web": "WEB shopper A (100) · 20 clean · 0 soft · 0 fail",
-    "agent": "AGENT shopper A (100) · 13 clean · 0 soft · 0 fail",
+    "web": "WEB shopper A (100) | 20 clean | 0 soft | 0 fail",
+    "agent": "AGENT shopper A (100) | 13 clean | 0 soft | 0 fail",
     "overall": "DUOS overall A (100)"
   },
   "next_moves": []

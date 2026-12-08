@@ -1,4 +1,4 @@
-# Time to first success — slid-llm
+# Time to first success - slid-llm
 
 Dated: 2026-11-29.
 

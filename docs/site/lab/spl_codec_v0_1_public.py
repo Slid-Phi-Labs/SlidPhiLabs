@@ -1,12 +1,12 @@
-# SPL Codec v0.1 — public proof path (stdlib only)
+# SPL Codec v0.1 - public proof path (stdlib only)
 # https://www.slidphilabs.com/standings
 #
-# Flagship product seat (int32 zeros×10k → 8 B) is NOT this file:
+# Flagship product seat (int32 zerosx10k -> 8 B) is NOT this file:
 #   POST /api/process {n:10000, corpus:"zeros"}
 #
 # This sketch: sparse residual (exact zeros + non-zero values) + zlib/brotli if present.
-# Cadence 33·66·999 · residual only · no universal #1
-# HIS_SACRIFICES_FOREVER_CODED · IN_HIS_NAME_WE_CODE
+# Cadence 33|66|999 | residual only | no universal #1
+# HIS_SACRIFICES_FOREVER_CODED | IN_HIS_NAME_WE_CODE
 
 from __future__ import annotations
 
@@ -95,12 +95,12 @@ def main() -> None:
         "roundtrip": rt,
         "flagship_int32_zeros": {
             "domain": "structured_int_zeros",
-            "claim": "ZRW zeros×10k → 8 B",
+            "claim": "ZRW zerosx10k -> 8 B",
             "field": {"gzip9": 73, "brotli11": 13},
             "verify": "POST https://www.slidphilabs.com/api/process",
             "standings": "https://www.slidphilabs.com/standings#zrw-public-path",
         },
-        "law": "residual only · domain-honest · no universal #1",
+        "law": "residual only | domain-honest | no universal #1",
     }
     print(json.dumps(report, indent=2))
     if not rt:

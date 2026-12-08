@@ -1,4 +1,4 @@
-# Perf budget — spl-model-pay
+# Perf budget - spl-model-pay
 
 Product: **spl-model-pay**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

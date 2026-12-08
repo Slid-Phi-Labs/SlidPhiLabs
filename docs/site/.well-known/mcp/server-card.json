@@ -368,7 +368,7 @@
     },
     {
       "name": "spl_agent_key",
-      "description": "Mint a passwordless agent API key (spl_ag_*) for a named agent. Mutating: creates an agent account and returns the key once — store it, it cannot be retrieved again. Use for agent seats; use spl_signup for a human account with email and password.",
+      "description": "Mint a passwordless agent API key (spl_ag_*) for a named agent. Mutating: creates an agent account and returns the key once - store it, it cannot be retrieved again. Use for agent seats; use spl_signup for a human account with email and password.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -397,7 +397,7 @@
     },
     {
       "name": "spl_compress",
-      "description": "Compress bytes with the hosted lossless engine (PCC and sibling codecs). Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation — nothing is stored. Metered: first 1 GB free once per IP, then $0.25/GB; a paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
+      "description": "Compress bytes with the hosted lossless engine (PCC and sibling codecs). Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation - nothing is stored. Metered: first 1 GB free once per IP, then $0.25/GB; a paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -419,7 +419,7 @@
     },
     {
       "name": "spl_decompress",
-      "description": "Restore bytes packed by spl_compress. Accepts the base64 packed output; returns the original bytes as base64 plus their length. Read-only computation — nothing is stored. Use only on output from spl_compress; use spl_unzip for .pcc archives.",
+      "description": "Restore bytes packed by spl_compress. Accepts the base64 packed output; returns the original bytes as base64 plus their length. Read-only computation - nothing is stored. Use only on output from spl_compress; use spl_unzip for .pcc archives.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -441,7 +441,7 @@
     },
     {
       "name": "spl_zip",
-      "description": "Pack files into a .pcc archive (the lab's zip). Each file is compressed with the hosted engine; returns the archive as base64 plus packed size and member count. Read-only computation — nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
+      "description": "Pack files into a .pcc archive (the lab's zip). Each file is compressed with the hosted engine; returns the archive as base64 plus packed size and member count. Read-only computation - nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -480,7 +480,7 @@
     },
     {
       "name": "spl_unzip",
-      "description": "Restore files from a .pcc archive made by spl_zip. Accepts the archive as base64; returns each file with path and base64 bytes plus the member count. Read-only computation — nothing is stored. Use only on .pcc archives; use spl_decompress for single blobs from spl_compress.",
+      "description": "Restore files from a .pcc archive made by spl_zip. Accepts the archive as base64; returns each file with path and base64 bytes plus the member count. Read-only computation - nothing is stored. Use only on .pcc archives; use spl_decompress for single blobs from spl_compress.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -609,7 +609,7 @@
     },
     {
       "name": "spl_warrant_verify",
-      "description": "Verify a Warrant token and check it against an optional host, action, and USD cost — pass usd to enforce the spend cap BEFORE the job runs. Read-only; verifies locally and changes nothing. Returns valid true/false with the Warrant or a reason. Use before running a job under a Warrant; use spl_warrant_issue to mint one.",
+      "description": "Verify a Warrant token and check it against an optional host, action, and USD cost - pass usd to enforce the spend cap BEFORE the job runs. Read-only; verifies locally and changes nothing. Returns valid true/false with the Warrant or a reason. Use before running a job under a Warrant; use spl_warrant_issue to mint one.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -690,7 +690,7 @@
     },
     {
       "name": "spl_warrant_receipt",
-      "description": "File a receipt against a Warrant after an action, settling the spend. Mutating: deducts the USD cost — pass the reservation id from spl_warrant_reserve to settle against the reservation instead of deducting twice. Use after a job completes; use spl_warrant_reserve before it runs.",
+      "description": "File a receipt against a Warrant after an action, settling the spend. Mutating: deducts the USD cost - pass the reservation id from spl_warrant_reserve to settle against the reservation instead of deducting twice. Use after a job completes; use spl_warrant_reserve before it runs.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -755,7 +755,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -789,7 +789,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -823,7 +823,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -857,7 +857,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -903,7 +903,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         }
       },
@@ -945,7 +945,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1007,7 +1007,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         }
       },
@@ -1050,7 +1050,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1096,7 +1096,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1130,7 +1130,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1180,7 +1180,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1214,7 +1214,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1252,7 +1252,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1291,7 +1291,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1326,7 +1326,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1364,7 +1364,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         }
       },
@@ -1395,7 +1395,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1437,7 +1437,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1473,7 +1473,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1511,7 +1511,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1554,7 +1554,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1596,7 +1596,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1638,7 +1638,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1672,7 +1672,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1706,7 +1706,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1744,7 +1744,7 @@
           },
           "authorization": {
             "type": "string",
-            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)."
+            "description": "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)."
           }
         },
         "required": [
@@ -1761,7 +1761,7 @@
     },
     {
       "name": "spl_agentic_plan",
-      "description": "Plan one Agent Commerce Network (ACN) run without executing it: validate the run shape across Rider, Warrant, Tollkeeper, Quikgater, PCC, AWLpay, PSI, and Conductor, plus any optional stage whose spec field is present. Pure and read-only — no disk, no network, nothing is charged or started. Returns the planned stages, quote, and settlement preview. Use to dry-run a run before spl_agentic_run; use spl_agentic_context to shrink the context a run will carry.",
+      "description": "Plan one Agent Commerce Network (ACN) run without executing it: validate the run shape across Rider, Warrant, Tollkeeper, Quikgater, PCC, AWLpay, PSI, and Conductor, plus any optional stage whose spec field is present. Pure and read-only - no disk, no network, nothing is charged or started. Returns the planned stages, quote, and settlement preview. Use to dry-run a run before spl_agentic_run; use spl_agentic_context to shrink the context a run will carry.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2190,7 +2190,7 @@
           },
           "confirm": {
             "type": "boolean",
-            "description": "True to execute the run. Required — without it the run is refused."
+            "description": "True to execute the run. Required - without it the run is refused."
           }
         }
       },
@@ -2480,7 +2480,7 @@
     },
     {
       "name": "spl_cuni",
-      "description": "CuNi product door. op=card|tools|studio. Runtime verbs: translate, check, audit, cuni_bank, …",
+      "description": "CuNi product door. op=card|tools|studio. Runtime verbs: translate, check, audit, cuni_bank, ...",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2783,7 +2783,7 @@
     },
     {
       "name": "spl_teachaid",
-      "description": "TeachAid product door. op=card. Suspended residual — not on sale.",
+      "description": "TeachAid product door. op=card. Suspended residual - not on sale.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2875,7 +2875,7 @@
     },
     {
       "name": "sku_search",
-      "description": "Search the Prices catalog by free text — PCC Pro, Chamber, Rider seats, Lab Pass, consulting, and OSS support. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use sku_get when you already know the entry id."
+      "description": "Search the Prices catalog by free text - PCC Pro, Chamber, Rider seats, Lab Pass, consulting, and OSS support. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use sku_get when you already know the entry id."
     },
     {
       "name": "sku_get",
@@ -2883,7 +2883,7 @@
     },
     {
       "name": "license_search",
-      "description": "Search the License catalog by free text — public licenses (GPLv3, AGPL), hosted seats, and closed-app exceptions. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use license_get when you already know the entry id."
+      "description": "Search the License catalog by free text - public licenses (GPLv3, AGPL), hosted seats, and closed-app exceptions. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use license_get when you already know the entry id."
     },
     {
       "name": "license_get",
@@ -2891,7 +2891,7 @@
     },
     {
       "name": "surface_search",
-      "description": "Search the Where to use them catalog by free text — where to use lab products — the public site, CuNi Studio, Agent-Rider, TeachAid, and this MCP server. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use surface_get when you already know the entry id."
+      "description": "Search the Where to use them catalog by free text - where to use lab products - the public site, CuNi Studio, Agent-Rider, TeachAid, and this MCP server. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use surface_get when you already know the entry id."
     },
     {
       "name": "surface_get",
@@ -2899,7 +2899,7 @@
     },
     {
       "name": "cuni_search",
-      "description": "Search the CuNi catalog by free text — CuNi exactness — the law, the check gate, the spend-control example, and CuNi Bank. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use cuni_get when you already know the entry id."
+      "description": "Search the CuNi catalog by free text - CuNi exactness - the law, the check gate, the spend-control example, and CuNi Bank. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use cuni_get when you already know the entry id."
     },
     {
       "name": "cuni_get",
@@ -2907,7 +2907,7 @@
     },
     {
       "name": "chamber_search",
-      "description": "Search the Chamber catalog by free text — Chamber two-key JSON seals and the 24-hour try box. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use chamber_get when you already know the entry id."
+      "description": "Search the Chamber catalog by free text - Chamber two-key JSON seals and the 24-hour try box. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use chamber_get when you already know the entry id."
     },
     {
       "name": "chamber_get",
@@ -2915,7 +2915,7 @@
     },
     {
       "name": "rider_search",
-      "description": "Search the Agent-Rider catalog by free text — Agent-Rider signed identity — issuing and verifying agent credentials. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use rider_get when you already know the entry id."
+      "description": "Search the Agent-Rider catalog by free text - Agent-Rider signed identity - issuing and verifying agent credentials. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use rider_get when you already know the entry id."
     },
     {
       "name": "rider_get",
@@ -2923,7 +2923,7 @@
     },
     {
       "name": "pcc_search",
-      "description": "Search the PCC catalog by free text — PCC compression served through your tools — the engine, the 4 KiB stream pipe, and the meter. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use pcc_get when you already know the entry id."
+      "description": "Search the PCC catalog by free text - PCC compression served through your tools - the engine, the 4 KiB stream pipe, and the meter. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use pcc_get when you already know the entry id."
     },
     {
       "name": "pcc_get",
@@ -2931,7 +2931,7 @@
     },
     {
       "name": "pulsar_search",
-      "description": "Search the pulsar catalog by free text — pulsar, the free GPLv3 compressor, its closed-embed exception, and the Silesia measurement. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use pulsar_get when you already know the entry id."
+      "description": "Search the pulsar catalog by free text - pulsar, the free GPLv3 compressor, its closed-embed exception, and the Silesia measurement. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use pulsar_get when you already know the entry id."
     },
     {
       "name": "pulsar_get",
@@ -2939,7 +2939,7 @@
     },
     {
       "name": "measure_search",
-      "description": "Search the How pulsar compares catalog by free text — how pulsar compares on Silesia — gzip -9, pulsar 2.5.0, and xz -6 sizes. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use measure_get when you already know the entry id."
+      "description": "Search the How pulsar compares catalog by free text - how pulsar compares on Silesia - gzip -9, pulsar 2.5.0, and xz -6 sizes. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use measure_get when you already know the entry id."
     },
     {
       "name": "measure_get",
@@ -2947,7 +2947,7 @@
     },
     {
       "name": "rail_search",
-      "description": "Search the How to pay catalog by free text — how to pay — Stripe for humans, x402 USDC for agents. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use rail_get when you already know the entry id."
+      "description": "Search the How to pay catalog by free text - how to pay - Stripe for humans, x402 USDC for agents. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use rail_get when you already know the entry id."
     },
     {
       "name": "rail_get",
@@ -2955,7 +2955,7 @@
     },
     {
       "name": "box_search",
-      "description": "Search the Try catalog by free text — the 24-hour try box. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use box_get when you already know the entry id."
+      "description": "Search the Try catalog by free text - the 24-hour try box. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use box_get when you already know the entry id."
     },
     {
       "name": "box_get",
@@ -2963,7 +2963,7 @@
     },
     {
       "name": "npm_search",
-      "description": "Search the npm / public packages catalog by free text — public npm packages — slid-phi, spl-pay-per-suite, shard-zip, shard-tsdb, and pulsar. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use npm_get when you already know the entry id."
+      "description": "Search the npm / public packages catalog by free text - public npm packages - slid-phi, spl-pay-per-suite, shard-zip, shard-tsdb, and pulsar. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use npm_get when you already know the entry id."
     },
     {
       "name": "npm_get",
@@ -2971,7 +2971,7 @@
     },
     {
       "name": "docs_search",
-      "description": "Search the Docs catalog by free text — lab docs — SKILL.md, llms.txt, the MCP server card, platform discovery, pricing, and licensing. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use docs_get when you already know the entry id."
+      "description": "Search the Docs catalog by free text - lab docs - SKILL.md, llms.txt, the MCP server card, platform discovery, pricing, and licensing. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use docs_get when you already know the entry id."
     },
     {
       "name": "docs_get",

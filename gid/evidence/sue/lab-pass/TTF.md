@@ -1,4 +1,4 @@
-# Time to first success — lab-pass
+# Time to first success - lab-pass
 
 Dated: 2026-11-29.
 

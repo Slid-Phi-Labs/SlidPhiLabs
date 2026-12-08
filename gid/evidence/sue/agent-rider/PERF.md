@@ -1,4 +1,4 @@
-# Perf budget — agent-rider
+# Perf budget - agent-rider
 
 Product: **agent-rider**. SUE-ATTACK 1hr evidence stamp 2026-11-29.
 
@@ -15,7 +15,7 @@ Product: **agent-rider**. SUE-ATTACK 1hr evidence stamp 2026-11-29.
 
 | Date | Result |
 |------|--------|
-| 2026-11-29 | pending first timed run — budget stands; see duration_ms in tests when available |
+| 2026-11-29 | pending first timed run - budget stands; see duration_ms in tests when available |
 
 Also used for SUE E-BUDGET-01 / E-HOT-01 evidence path.
 

@@ -1,4 +1,4 @@
-# Hot-path measure — spl-model-pay
+# Hot-path measure - spl-model-pay
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

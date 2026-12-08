@@ -1,5 +1,5 @@
 /**
- * @slidphi/db — schema pointer for the Ed25519 agent identity ledger.
+ * @slidphi/db - schema pointer for the Ed25519 agent identity ledger.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * The SQL lives at lab-board/identity/ledger.sql. This package does not
@@ -7,7 +7,7 @@
  * helpers so tooling and tests can locate the schema and detect drift
  * before a human applies it. Applying the schema is idempotent by design
  * (`create table if not exists`), so recovery from a partial apply is a
- * safe re-run — see the Recovery section of the package README.
+ * safe re-run - see the Recovery section of the package README.
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

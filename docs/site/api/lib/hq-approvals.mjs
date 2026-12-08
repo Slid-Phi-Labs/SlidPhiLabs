@@ -1,5 +1,5 @@
 /**
- * HQ approvals 0.1.0 — approval + incident queues (WS6 control tower).
+ * HQ approvals 0.1.0 - approval + incident queues (WS6 control tower).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Approval: { id, run_id, agent_id, verdict, findings[], expires_at,

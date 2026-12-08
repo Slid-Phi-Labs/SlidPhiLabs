@@ -1,6 +1,6 @@
 ---
 name: warrant
-description: Use Warrant — signed mandate and receipts bound to an Agent-Rider. Caps hosts, actions, spend, and calls. Verify detects tamper. Use when an agent needs permission to act and a receipt that it did.
+description: Use Warrant - signed mandate and receipts bound to an Agent-Rider. Caps hosts, actions, spend, and calls. Verify detects tamper. Use when an agent needs permission to act and a receipt that it did.
 version: 1.0.0
 ---
 
@@ -19,4 +19,4 @@ Needs a Rider for non-demo issue. 3 issues + 10 receipts/day free; verify free.
 
 ## Pay
 
-$8/mo · $80/yr add-on to Rider Solo; included in Team and Fleet. No standalone SKU. Dual license AGPL-3.0-or-later or commercial grant.
+$8/mo | $80/yr add-on to Rider Solo; included in Team and Fleet. No standalone SKU. Dual license AGPL-3.0-or-later or commercial grant.

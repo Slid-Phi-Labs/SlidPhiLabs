@@ -1,5 +1,5 @@
-﻿# -*- coding: utf-8 -*-
-"""GID-SUE v2 — score-only lab assessment (Secure / Usable / Efficient / Superior).
+# -*- coding: utf-8 -*-
+"""GID-SUE v2 - score-only lab assessment (Secure / Usable / Efficient / Superior).
 
 Does not modify GID arithmetic. No autofix, no deploy, no spend.
 
@@ -402,12 +402,12 @@ def score_product(root: Path, entry: dict) -> dict:
     cost_ok = bool(COST_HINT.search(text + task_blob + hq_html))
     # price book mention for sold products
     if not cost_ok and name in {"agenthq", "rider-api", "psi-persist", "chamber", "warrant", "pcc", "quikgater"}:
-        cost_ok = discovery_hit(root, name)  # weak — still need cost string
+        cost_ok = discovery_hit(root, name)  # weak - still need cost string
         cost_ok = bool(COST_HINT.search(hq_html + read_text(root / "docs" / "site" / "pricing.html", 100_000)))
     award("E-COST-01", cost_ok, "cost/price stated" if cost_ok else "no cost model")
 
     idle_ok = bool(IDLE_HINT.search(text)) or (has_test and "stripe" not in text.lower())
-    # stricter: default tests must not require live paid — look for skip live or env gate OR no stripe calls in tests
+    # stricter: default tests must not require live paid - look for skip live or env gate OR no stripe calls in tests
     if "stripe" in text.lower() or "CUNI_BIN" in text:
         idle_ok = bool(re.search(
             r"no Stripe key|without a service URL|CUNI_BIN|opt-?in|LIVE_|gate|fail closed",
@@ -438,7 +438,7 @@ def score_product(root: Path, entry: dict) -> dict:
     live_ok = bool(ev_live.strip()) or bool(
         re.search(r"live parity|drift list|production|fly\.|deployed", text + ev_all, re.I)
     )
-    # require dated evidence or explicit live.md — soft pass only with evidence file or strong live section
+    # require dated evidence or explicit live.md - soft pass only with evidence file or strong live section
     if not ev_live.strip():
         live_ok = bool(re.search(r"live parity|drift.*\d{4}-\d{2}-\d{2}|production matches", text, re.I))
     award("Q-LIVE-01", live_ok, "live parity evidence" if live_ok else "no live parity evidence")
@@ -475,7 +475,7 @@ def render_md(rows: list[dict], gid_map: dict[str, int], ts: str) -> str:
     lines = [
         "# GID-SUE Standings (v2 lab assessment)",
         "",
-        f"Last run: {ts} UTC. Scores 1–100 per `SUE.md` (Secure / Usable / Efficient / Superior).",
+        f"Last run: {ts} UTC. Scores 1-100 per `SUE.md` (Secure / Usable / Efficient / Superior).",
         "GID column is latest hygiene score from `standings.jsonl` (not blended).",
         "",
         f"Lab SUE: **{n} products**, mean **{mean:.1f}**, median **{med}**, "
@@ -491,7 +491,7 @@ def render_md(rows: list[dict], gid_map: dict[str, int], ts: str) -> str:
         gaps = ", ".join(r["open_gaps"][:6])
         if len(r["open_gaps"]) > 6:
             gaps += f" +{len(r['open_gaps']) - 6}"
-        gid = gid_map.get(r["name"], "—")
+        gid = gid_map.get(r["name"], "-")
         lines.append(
             f"| {i} | {r['name']} | {r['score']} | {gid} | {r['band']} | "
             f"{p['Secure']} | {p['Usable']} | {p['Efficient']} | {p['Superior']} | {gaps} |"
@@ -527,7 +527,7 @@ def main() -> int:
         rec["ts"] = iso
         rows.append(rec)
         gaps = ",".join(rec["open_gaps"][:8])
-        print(f"{rec['name']:<28} SUE {rec['score']:>3}  GID {gid_map.get(rec['name'], '—')!s:>4}  "
+        print(f"{rec['name']:<28} SUE {rec['score']:>3}  GID {gid_map.get(rec['name'], '-')!s:>4}  "
               f"S{rec['pillars']['Secure']}/U{rec['pillars']['Usable']}/"
               f"E{rec['pillars']['Efficient']}/Q{rec['pillars']['Superior']}  gaps={gaps}",
               flush=True)

@@ -1,4 +1,4 @@
-# Hot-path measure — cuni-translate
+# Hot-path measure - cuni-translate
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

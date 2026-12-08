@@ -1,4 +1,4 @@
-# Time to first success — spl-lab-calls
+# Time to first success - spl-lab-calls
 
 Dated: 2026-11-29.
 

@@ -1,4 +1,4 @@
-# 004 — Category definition
+# 004 - Category definition
 
 Status: DRAFT category claim. A category is a claim about where Conductor
 sits; it is not a market-size or analyst claim (no such source was opened).
@@ -8,13 +8,13 @@ sits; it is not a market-size or analyst claim (no such source was opened).
 **Definition.** A system that sits *above* code-generating agents and
 *above* agent runtimes, and owns four things neither layer owns end-to-end:
 
-1. **Dispatch** — one intent becomes one isolated unit of agent work
+1. **Dispatch** - one intent becomes one isolated unit of agent work
    (task + forked branch).
-2. **Identity & authority** — who may act, at what clearance, in what scope
+2. **Identity & authority** - who may act, at what clearance, in what scope
    (Rider seat binding).
-3. **Gate** — automatic review, then a human approve/reject that fails
+3. **Gate** - automatic review, then a human approve/reject that fails
    closed (unreviewed, empty, or `block`-flagged work cannot merge).
-4. **Receipts & caps** — each action leaves proof; fan-out that costs money
+4. **Receipts & caps** - each action leaves proof; fan-out that costs money
    stops at a cap with a refusal, not a surprise bill.
 
 ## What Conductor is not (category boundaries)

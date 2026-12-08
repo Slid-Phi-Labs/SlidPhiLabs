@@ -1,9 +1,9 @@
-# PSI LinkedIn next 10 — associates and assistants around AI leaders
+# PSI LinkedIn next 10 - associates and assistants around AI leaders
 
 Status: **10 / 10 sent 2026-12-01** on Corey's "send all" order, which
 superseded the earlier 20-credit floor for this cohort. Every send was a
 paid Premium InMail and was confirmed in its LinkedIn thread. Balance
-moved **21 → 11** (verified by composer credit line before each send and
+moved **21 -> 11** (verified by composer credit line before each send and
 a final balance probe). Copy led with **-83.4% cost basis** per Corey's
 instruction during sending.
 
@@ -13,7 +13,7 @@ business partner, or strategy/operations lead, and can plausibly route a
 spend-visibility tool to the infrastructure, product, finance, or platform
 owner. Every profile below was opened on LinkedIn in this session; a top
 **Message** action was visible for each core pick. That does not guarantee
-a free message — the composer credit line controls at send time.
+a free message - the composer credit line controls at send time.
 
 ## Core 10
 
@@ -38,17 +38,17 @@ a free message — the composer credit line controls at send time.
 | Sari Webb | Chief of Staff, AI-Native Operator, Meta Superintelligence Lab | Strong AI-operations fit; risk/safety orientation is less direct for spend metering than Mindy's infrastructure seat. [LinkedIn](https://www.linkedin.com/in/saribwebb/) |
 | Philip Hootsmans | Chief of Staff, Office of the CCO, Anthropic | Strong GTM/operations route, but would make three Anthropic targets. Search result only in this pass; profile not opened. [LinkedIn](https://www.linkedin.com/in/philiphootsmans/) |
 
-## Draft approach for this cohort — routing, not a hard sell
+## Draft approach for this cohort - routing, not a hard sell
 
-Subject: -83.4% cost basis — who owns model spend?
+Subject: -83.4% cost basis - who owns model spend?
 
-> Hi <first name> — -83.4% cost basis. That's what our own agent runs
+> Hi <first name> - -83.4% cost basis. That's what our own agent runs
 > meter at versus uncached list-price math, and PSI Meter is the
 > per-call spend log that makes the number visible by agent, customer,
 > and model. <personalized proximity hook>. I'm not asking you to
-> evaluate it — could you point me to who owns model-spend visibility
+> evaluate it - could you point me to who owns model-spend visibility
 > on the <org> side, or forward a 3-line version? First audit is free.
-> — Corey, Slid Phi Labs
+> - Corey, Slid Phi Labs
 
 Operator instruction 2026-12-01: lead with **-83.4% cost basis** for this
 cohort. Do not turn it into a customer savings guarantee or add PERsiST
@@ -58,7 +58,7 @@ pricing. The broader claim/pricing guardrails in
 **Future waves (2026-12-07):** cite thrift % only with basis; empty
 workspaces stay ~0%. Prefer ArN desk + tokens-first Meter quotes
 (`7,900 tokens ($79)`). Relative link: `psi-linkedin-inmail-32.md` (avoid
-absolute `C:\Users\…` paths in pack docs).
+absolute `C:\Users\...` paths in pack docs).
 
 ## Send log (2026-12-01)
 
@@ -82,6 +82,6 @@ on the profile, and composer header all matched before sending.
 | N10 Erica Lee | sent, in thread | 13 |
 
 Final verified balance: **11 InMail credits**. Machine log with thread
-URLs: `%TEMP%\linkedin_send_log.jsonl` (ids N1–N10). Watch replies in
+URLs: `%TEMP%\linkedin_send_log.jsonl` (ids N1-N10). Watch replies in
 LinkedIn Messaging; update this file and the lab-ledger PSI b2b file the
 same session as any reply.

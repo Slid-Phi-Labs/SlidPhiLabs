@@ -16,8 +16,8 @@
     "CuNIverse/playground/index.html free-pill + footer"
   ],
   "ui_copy": {
-    "pill": "Free · 40 runs/day",
-    "footer": "Free tier: 40 play / 20 agent per IP/day · CLI unlimited"
+    "pill": "Free | 40 runs/day",
+    "footer": "Free tier: 40 play / 20 agent per IP/day | CLI unlimited"
   },
   "live_fly": "copy local until Fly deploy (ship_go empty)",
   "note": "quota.py module exists; wire into server.py still separate if not already live"

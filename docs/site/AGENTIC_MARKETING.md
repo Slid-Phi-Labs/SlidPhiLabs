@@ -1,9 +1,9 @@
 # Agentic + human attraction playbook
 
 **Platform:** dual surface  
-**Slogan:** One mission · two attack vectors · one team
+**Slogan:** One mission | two attack vectors | one team
 
-## Crawl engines (GEO · SEO · MEO · NEO)
+## Crawl engines (GEO | SEO | MEO | NEO)
 
 | | Job | Lab keep-hot |
 |---|---|---|
@@ -14,7 +14,7 @@
 
 See `DISCOVERY.md`.
 
-## Attack vector A — Pub Facing (humans)
+## Attack vector A - Pub Facing (humans)
 
 | Action | Where | Why |
 |--------|-------|-----|
@@ -22,14 +22,14 @@ See `DISCOVERY.md`.
 | Proof | /standings | Social + technical proof |
 | Paid eval | /try ($9) | Serious buyers |
 | Bulk | /pps | Revenue + multi-GB story |
-| Partner | #connect · email | LOI / consulting |
+| Partner | #connect | email | LOI / consulting |
 | Hub | /humans | Canonical human door |
 
 **Channels:** Show HN, Reddit (r/programminglanguages, r/rust tooling-honest), X organic @CoreXeroC, GH Discussions, TWiR, Product Hunt when video ready.
 
 **Do not:** tip-desk spam, overclaim maturity, leak process IP.
 
-## Attack vector B — Agentic Minded (agents)
+## Attack vector B - Agentic Minded (agents)
 
 | Action | Where | Why |
 |--------|-------|-----|
@@ -37,11 +37,11 @@ See `DISCOVERY.md`.
 | Map | /platform.json | Surfaces + modules |
 | Catalog/buy | /api/x402-products | x402 USDC |
 | Suite | /api/x402-suite | Metered jobs |
-| Context | /llms.txt · /agents.json | LLM crawlers |
+| Context | /llms.txt | /agents.json | LLM crawlers |
 | Hub | /agents | Human-readable agent onboarding |
-| MCP | spl-pay-per-suite · Rider MCP | Tool-using agents |
+| MCP | spl-pay-per-suite | Rider MCP | Tool-using agents |
 
-**Networks:** solana-mainnet-beta · eip155:8453 (Base) · header `X-PAYMENT`
+**Networks:** solana-mainnet-beta | eip155:8453 (Base) | header `X-PAYMENT`
 
 **Crawl targets to keep hot:** robots allow, sitemap includes hubs + discovery files, CORS on JSON, npm `agentic` fields.
 

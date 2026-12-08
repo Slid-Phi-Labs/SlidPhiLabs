@@ -1,4 +1,4 @@
-# NCA doctrine — helpers, not the packer
+# NCA doctrine - helpers, not the packer
 
 Source of record: `docs/GAPS_NCA_SWARM.md` §0b. Binding on all lab NCA work.
 

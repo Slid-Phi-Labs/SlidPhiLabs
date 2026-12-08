@@ -1,4 +1,4 @@
-# Time to first success — phi-rest
+# Time to first success - phi-rest
 
 Dated: 2026-11-29.
 

@@ -1237,9 +1237,9 @@
     ]
   },
   "law": {
-    "mirror_cadence": "33·66·999 ∥ 999·66·33",
-    "cancel_remainders": "dual A∥B sum→0 · residualOf→integer attractor",
-    "mirror_error": "→0 when cancel closes"
+    "mirror_cadence": "33|66|999 ∥ 999|66|33",
+    "cancel_remainders": "dual A∥B sum->0 | residualOf->integer attractor",
+    "mirror_error": "->0 when cancel closes"
   },
   "at": "2026-08-08T21:31:46.844Z"
 }

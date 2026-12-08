@@ -1,4 +1,4 @@
-# Commercial license — Slid Phi Labs
+# Commercial license - Slid Phi Labs
 
 Owner: Corey Ptaszenski / Slid Phi Labs  
 Inbox: corey@slidphilabs.com  
@@ -9,24 +9,24 @@ Public specialist machine: https://www.slidphilabs.com/specialist
 
 **Dual-licensed products** (copyleft or a paid commercial grant) include pulsar, PCC, CuNi, Chamber SDK, Agent-Rider source, Warrant source, TNSSRC, and related public trees. You pick the open license, or you pay a commercial grant and ship closed. Compression through your tools runs every pathway we own on that grant. npm and MCP are clients.
 
-**Exception — PSI is commercial-only.** PSI Meter, PSI Org, and PSI Embed are seats / grants, not an AGPL offer. Pre-2026-10-28 AGPL copies of psi stay AGPL for those versions only; current tree = Slid Phi Labs Commercial License. PERsiST usage rates are set: **$0.25/session** + **$1.00 per 1M tokens saved**. Meter **$79/mo · $790/yr**; Org **$199/mo**; Embed **$990/product/yr**; Lab Pass **$899/yr**. Free: 5,000 folded tokens/day. Do not advertise an AGPL lane for current PSI. Full machine terms: `/licensing.json`. Repo: https://github.com/ceedot-rock/psi/blob/main/LICENSE
+**Exception - PSI is commercial-only.** PSI Meter, PSI Org, and PSI Embed are seats / grants, not an AGPL offer. Pre-2026-10-28 AGPL copies of psi stay AGPL for those versions only; current tree = Slid Phi Labs Commercial License. PERsiST usage rates are set: **$0.25/session** + **$1.00 per 1M tokens saved**. Meter **$79/mo | $790/yr**; Org **$199/mo**; Embed **$990/product/yr**; Lab Pass **$899/yr**. Free: 5,000 folded tokens/day. Do not advertise an AGPL lane for current PSI. Full machine terms: `/licensing.json`. Repo: https://github.com/ceedot-rock/psi/blob/main/LICENSE
 
 pulsar is GPL-3.0-or-later, or SKU `pulsar-exception` at **$490/year** for one closed product, one year, via the unified grant. CuNi is AGPL-3.0-or-later, or SKU `cuni-exception` at **$490/app/year** via the unified grant. Chamber SDK, Warrant, and Agent-Rider source are AGPL-3.0-or-later, or the unified grant at **$490/product/year**. Chooser files live in each repo as `LICENSE`.
 
 PCC is a compressor through your tools. You pay the meter ($0.25 per GB of input; first 1 GB free once per IP address (lifetime, no monthly reset)) or buy Pro ($25/month including 100 GB, then $0.20/GB). Every meter has a customer-set monthly spend cap (default $25 pay-as-you-go) with an alert at 80% of cap/allowance. Agents settle per call with x402; humans pay monthly with Stripe. You do **not** get the source.
 
-Chamber ($20/month · $200/year; 24-hour try; opening already-sealed blobs free forever; sealing not metered), Agent-Rider (Solo $12/month, 1 identity, 500 verifications/month · Team $49/month, 10 identities, 5,000 verifications/month, Warrant included · Fleet $199/month, 100 identities, 50,000 verifications/month, Warrant + fleet watch included; overage $0.025 per verification, customer-set monthly cap default 2× plan price, alert at 80%), and Lab Pass ($899/year: Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,190; PCC/compression out; no monthly version) are paid product seats. CuNi’s playground is free; shipping CuNi in a closed app is $490/app/year (SKU `cuni-exception`).
+Chamber ($20/month | $200/year; 24-hour try; opening already-sealed blobs free forever; sealing not metered), Agent-Rider (Solo $12/month, 1 identity, 500 verifications/month | Team $49/month, 10 identities, 5,000 verifications/month, Warrant included | Fleet $199/month, 100 identities, 50,000 verifications/month, Warrant + fleet watch included; overage $0.025 per verification, customer-set monthly cap default 2x plan price, alert at 80%), and Lab Pass ($899/year: Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,190; PCC/compression out; no monthly version) are paid product seats. CuNi's playground is free; shipping CuNi in a closed app is $490/app/year (SKU `cuni-exception`).
 
 The production engine is private. A $199 OSS-support SKU is help, not a license, unless the invoice says otherwise.
 
 ## Three lanes
 
-1. **Public demo / copyleft.** pulsar is GPL-3.0-or-later. CuNi is public. The zeros demo (all-zero data → 8 bytes) is a public specialist on `POST /api/specialist`. You may run, study, and share those trees under their own licenses.
+1. **Public demo / copyleft.** pulsar is GPL-3.0-or-later. CuNi is public. The zeros demo (all-zero data -> 8 bytes) is a public specialist on `POST /api/specialist`. You may run, study, and share those trees under their own licenses.
 
 2. **Paid closed-source exception.** To ship pulsar or CuNi **inside a closed-source product**, you need a written exception. Pay the matching SKU; the invoice is the grant.
 
-   - pulsar exception: `$490 / year` · SKU `pulsar-exception` · https://www.slidphilabs.com/pay?sku=pulsar-exception
-   - CuNi exception: `$490 / year` · SKU `cuni-exception` · https://www.slidphilabs.com/pay?sku=cuni-exception
+   - pulsar exception: `$490 / year` | SKU `pulsar-exception` | https://www.slidphilabs.com/pay?sku=pulsar-exception
+   - CuNi exception: `$490 / year` | SKU `cuni-exception` | https://www.slidphilabs.com/pay?sku=cuni-exception
 
 ## Unified closed-use grant schedule
 
@@ -56,7 +56,7 @@ Without a matching invoice, you do not receive PCC encoder source, the Chamber k
 | PCC Pro | `pcc-pro` | $25 / month (100 GB included, then $0.20/GB) |
 | PCC Pro year | `pcc-pro-year` | $250 / year |
 | Lab Pass year | `lab-pass` | $899 (Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts $1,190; PCC out) |
-| PSI Meter | `psi-meter` / `psi-meter-year` | $79 / month · $790 / year |
+| PSI Meter | `psi-meter` / `psi-meter-year` | $79 / month | $790 / year |
 | PSI Org | `psi-org` | $199 / month |
 | PSI Embed | `psi-embed-grant` | $990 / product / year |
 | PERsiST session | `persist-session` | $0.25 / session |
@@ -83,7 +83,7 @@ gzip, brotli, xz, and bzip2 are other compressors we publish numbers against. Th
 
 Every hosted or metered product carries a hard allowance; overage is
 metered or throttled, never free. Source licenses (closed exceptions,
-psi seats) cost nothing per copy, so they carry no usage cap — one
+psi seats) cost nothing per copy, so they carry no usage cap - one
 product, one term, as written above.
 
 | Product | Allowance | Overage |

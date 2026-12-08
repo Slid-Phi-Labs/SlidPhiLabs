@@ -33,7 +33,7 @@ test("generated files on disk are fresh (drift check)", () => {
   const claims = readFileSync(join(SITE, "claims.json"), "utf8");
   assert.ok(pricingData.startsWith(GENERATED_HEADER));
   const drift = checkDrift(pricing, { pricingData, claims });
-  assert.equal(drift.ok, true, `drift: ${drift.drift.join(",")} — run gen-pricing.mjs`);
+  assert.equal(drift.ok, true, `drift: ${drift.drift.join(",")} - run gen-pricing.mjs`);
   const parsed = JSON.parse(claims);
   assert.equal(parsed.generated_from, "pricing.json");
   assert.equal(parsed.claims.length, buildClaims(pricing).claims.length);

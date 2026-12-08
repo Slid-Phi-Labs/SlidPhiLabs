@@ -1,5 +1,5 @@
 /**
- * Persisted registry 0.1.0 — file-backed tool registry.
+ * Persisted registry 0.1.0 - file-backed tool registry.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline: JSONL append + in-memory index over the
@@ -8,7 +8,7 @@
  * (`<path>.lock`, exclusive create): every read-modify-write (register,
  * compact) holds the lock, so two writers cannot interleave appends or
  * clobber a compaction. A held lock fails closed with { ok:false,
- * reason:"lock_busy" } — never wait, never network. Recovery: `load()`
+ * reason:"lock_busy" } - never wait, never network. Recovery: `load()`
  * (alias `reload()`) rebuilds the index by staging the whole file first
  * and swapping only on success, so a corrupt or unreadable file leaves
  * the previous in-memory index untouched instead of half-applying. The

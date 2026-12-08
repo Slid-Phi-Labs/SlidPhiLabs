@@ -1,4 +1,4 @@
-# Time to first success — cuni-api
+# Time to first success - cuni-api
 
 Dated: 2026-11-29.
 

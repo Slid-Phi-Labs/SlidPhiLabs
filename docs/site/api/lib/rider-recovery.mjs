@@ -1,5 +1,5 @@
 /**
- * Rider recovery 0.2.0 — rider key rotation with chained receipts.
+ * Rider recovery 0.2.0 - rider key rotation with chained receipts.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free: rotated ids are SHA-256
@@ -18,7 +18,7 @@
  * adapters.secrets. The module default is a process-local in-memory Map
  * that AUTO-SEEDS each rider's secret from a PUBLIC derivation
  * (sha256("rider-secret-v1|<rider_id>")) on first use: convenient for
- * single-process dev/tests, NOT a real secret — any reader of this source
+ * single-process dev/tests, NOT a real secret - any reader of this source
  * can recompute it. Production deployments MUST inject per-rider secrets
  * (e.g. from a KMS/HSM-backed store); with an injected registry, a rider
  * with no stored secret fails closed with unknown_rider instead of
@@ -138,7 +138,7 @@ export function seedRiderSecret(rider_id, adapters = {}, secret) {
 /**
  * Mint a rotation proof for prev_rider: `<nonce>.<mac>` with
  * mac = HMAC(secret_for_prev, "<prev>|<next>"), next = derive(prev, nonce).
- * Adapters: { secrets } (see header). opts: { nonce } — defaults to 16
+ * Adapters: { secrets } (see header). opts: { nonce } - defaults to 16
  * random hex bytes; pass an explicit nonce in tests for determinism.
  */
 export function createRotationProof(input = {}, adapters = {}, opts = {}) {

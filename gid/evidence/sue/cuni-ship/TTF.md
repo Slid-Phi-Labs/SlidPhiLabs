@@ -1,4 +1,4 @@
-# Time to first success — cuni-ship
+# Time to first success - cuni-ship
 
 Dated: 2026-11-29.
 

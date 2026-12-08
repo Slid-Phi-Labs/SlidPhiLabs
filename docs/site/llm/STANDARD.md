@@ -7,7 +7,7 @@ done.
 
 ## Per product: two artifacts
 
-1. `docs/site/llm/packs/<product>.md` — copy-paste prompt block plus curl
+1. `docs/site/llm/packs/<product>.md` - copy-paste prompt block plus curl
    examples. Placeholders in `{BRACES}`. Must include: what it does, call
    path (URL, CLI, or SDK command), auth (exact header/token/pattern),
    cost (exact sku + usd from `pricing.json`), limits, and error meanings.
@@ -16,9 +16,9 @@ done.
 
 ## Statuses (honest only)
 
-- `live` — pack's call path verified end-to-end by us.
-- `beta` — call path exists, not yet verified by us.
-- `stub` — no runnable call path exists yet. Pack says so in one line and
+- `live` - pack's call path verified end-to-end by us.
+- `beta` - call path exists, not yet verified by us.
+- `stub` - no runnable call path exists yet. Pack says so in one line and
   names what is missing. Never invent an endpoint to avoid `stub`.
 
 ## Model neutrality

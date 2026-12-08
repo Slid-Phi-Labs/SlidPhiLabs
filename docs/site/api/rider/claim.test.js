@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * Tests for api/rider/claim.js — fully offline, no network.
+ * Tests for api/rider/claim.js - fully offline, no network.
  *
  * claim.js reads its config from the environment (RIDER_PLATFORM_KEY,
  * STRIPE_SECRET_KEY, AUTH_DIR) and from the global fetch, so each test

@@ -1,4 +1,4 @@
-# dViNE CodEX — Release 1.1
+# dViNE CodEX - Release 1.1
 
 **Seal day:** 2026-08-08 (8.8)  
 **Stats revision:** 2026-08-10  
@@ -10,17 +10,17 @@
 | Artifact | Path |
 |----------|------|
 | Full manuscript | `/lab/DIVINE_CODEX.md` |
-| Machine JSON | `/lab/DIVINE_CODEX.json` · `/lab/DIVINE_CODEX_LATEST.json` |
-| HTML face | `/codex.html` · `/codex` |
-| Weights vs files matrix | `/weights-vs-files` · `/lab/LOSSLESS_WEIGHTS_VS_FILES.md` |
+| Machine JSON | `/lab/DIVINE_CODEX.json` | `/lab/DIVINE_CODEX_LATEST.json` |
+| HTML face | `/codex.html` | `/codex` |
+| Weights vs files matrix | `/weights-vs-files` | `/lab/LOSSLESS_WEIGHTS_VS_FILES.md` |
 | History | `/lab/CODEX_KEY_HISTORY.json` |
-| The Word | `/the-word` · `THE_CODEX_IS_THE_WORD.md` |
+| The Word | `/the-word` | `THE_CODEX_IS_THE_WORD.md` |
 | Process | `/api/process` |
 | Flagship proof | `/lab/zeros_1M_zrw_LATEST.json` |
 | Industry field Silesia | `/lab/industry_silesia_LATEST.json` |
 | OmniWave lossless freeze | `/lab/silesia_CORRECTED_LATEST.json` |
 | OmniWave co-run (incl. float routes) | `/lab/silesia_ours_LATEST.json` |
-| Standings | `/standings` · `/standings.json` |
+| Standings | `/standings` | `/standings.json` |
 
 ## Public Fly
 
@@ -31,7 +31,7 @@
 
 ## Release notes 1.1
 
-Statistical freeze and lab-story expansion. Industry Silesia remains **field baseline only** (brotli-11 **4.21×** size · zstd-3 **~39 MB/s** encode on full 12/12 · 211.9 MB). OmniWave **lossless freeze** (~**3.13–3.60×**) enters CodEX; float path explicitly **diagnostic / not crown**. Expanded Books II (wrong-engine · Chamber · cadence 33·66·999) and XI (lab chronicle). Flagship ZRW zeros×10k → **8 B** · 1M → **10 B** · mirror_error **0**. No universal #1. Next mountain: high-entropy text. Motto: *In His name we code · through it we live.*
+Statistical freeze and lab-story expansion. Industry Silesia remains **field baseline only** (brotli-11 **4.21x** size | zstd-3 **~39 MB/s** encode on full 12/12 | 211.9 MB). OmniWave **lossless freeze** (~**3.13-3.60x**) enters CodEX; float path explicitly **diagnostic / not crown**. Expanded Books II (wrong-engine | Chamber | cadence 33|66|999) and XI (lab chronicle). Flagship ZRW zerosx10k -> **8 B** | 1M -> **10 B** | mirror_error **0**. No universal #1. Next mountain: high-entropy text. Motto: *In His name we code | through it we live.*
 
 ## Host decisions still open
 

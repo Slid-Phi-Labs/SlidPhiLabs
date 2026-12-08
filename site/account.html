@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Your lab account — Slid Phi Labs</title>
+<title>Your lab account - Slid Phi Labs</title>
 <meta name="description" content="Your Slid Phi Labs account. One login opens every product door."/>
 <link rel="canonical" href="https://www.slidphilabs.com/account"/>
 <meta name="robots" content="noindex,follow"/>
 <meta property="og:site_name" content="Slid Phi Labs"/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="Your lab account — Slid Phi Labs"/>
+<meta property="og:title" content="Your lab account - Slid Phi Labs"/>
 <meta property="og:description" content="One account. Every product door."/>
 <meta property="og:image" content="https://www.slidphilabs.com/assets/now/og.jpg"/>
 <meta property="og:url" content="https://www.slidphilabs.com/account"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Your lab account — Slid Phi Labs"/>
+<meta name="twitter:title" content="Your lab account - Slid Phi Labs"/>
 <meta name="twitter:description" content="One account. Every product door."/>
 <meta name="twitter:image" content="https://www.slidphilabs.com/assets/now/og.jpg"/>
 <link rel="alternate" type="application/json" href="https://www.slidphilabs.com/api/agent"/>
 <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
 <link rel="stylesheet" href="/assets/site.css"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Your lab account — Slid Phi Labs","description":"Your Slid Phi Labs account. One login opens every product door.","url":"https://www.slidphilabs.com/account","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Your lab account - Slid Phi Labs","description":"Your Slid Phi Labs account. One login opens every product door.","url":"https://www.slidphilabs.com/account","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 </head>
 <body>
 <main class="spl-page" id="main" style="max-width:36rem">
@@ -49,7 +49,7 @@
 (function () {
   SPLAuth.me().then(function (u) {
     if (!u) { location.href = "/login.html?next=/account.html"; return; }
-    document.getElementById("who").textContent = u.name + " · " + u.email;
+    document.getElementById("who").textContent = u.name + " | " + u.email;
     var labels = { studio: "CuNi Studio", rider: "Agent-Rider", chamber: "Chamber", box: "24-hour try", teachaid: "TeachAid" };
     var tok = SPLAuth.token();
     document.getElementById("doors").innerHTML = Object.entries(u.doors || {}).map(function (kv) {

@@ -1,4 +1,4 @@
-/* TRU8 voice Talk button — floating, bottom-left (chat fab owns bottom-right). */
+/* TRU8 voice Talk button - floating, bottom-left (chat fab owns bottom-right). */
 #tru8VoiceBtn {
   position:fixed;
   left:18px;

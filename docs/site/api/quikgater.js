@@ -3,7 +3,7 @@ export function quikgaterLive({ missing, unpaid, health }) {
   return missing?.status === 400 && unpaid?.status === 402 && health?.ok === true;
 }
 
-/** GET /api/quikgater — live status of the fetch worker + render box. */
+/** GET /api/quikgater - live status of the fetch worker + render box. */
 const WORKER = "https://quikgater-worker.ceedotrock.workers.dev";
 const RENDER = "https://quikgater-browser-worker.fly.dev";
 
@@ -51,7 +51,7 @@ export async function handleQuikgater(req, res, pingFn = ping) {
         unpaid_example: unpaid,
         render_health: health,
       },
-      expect: "missing URL → 400 · URL without payment → 402",
+      expect: "missing URL -> 400 | URL without payment -> 402",
       page: "https://www.slidphilabs.com/quikgater",
     }),
   );

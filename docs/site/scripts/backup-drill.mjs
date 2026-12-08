@@ -2,7 +2,7 @@
  *
  * Copies the sales ledger off its volume, restores it into a clean directory,
  * and proves the bytes are identical via SHA-256. Defaults are temp dirs and
- * clearly-labeled DRILL records only — it never touches the live ledger
+ * clearly-labeled DRILL records only - it never touches the live ledger
  * unless SALES_LEDGER_PATH and explicit --source/--backup/--restore dirs
  * are given.
  *

@@ -6,7 +6,7 @@ async function main() {
   pres.layout = "WIDE";
   pres.author = "Slid Phi Labs";
   pres.title = "Slid Phi Labs";
-  pres.subject = "Papermark pitch — the lab";
+  pres.subject = "Papermark pitch - the lab";
 
   const C = {
     bg: "07111A",

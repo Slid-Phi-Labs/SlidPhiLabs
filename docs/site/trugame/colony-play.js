@@ -1,4 +1,4 @@
-/** Browser game engine — same stack as src/, no Node APIs. */
+/** Browser game engine - same stack as src/, no Node APIs. */
 const SENSE = 29;
 const SPEAK = 36;
 const EVENTS = [
@@ -134,12 +134,12 @@ export function resolveTurn(g) {
       g.pack = { energy: left.energy, face: g.face };
       g.hops++;
       g.score += 15;
-      note += " Hop → Pack.";
+      note += " Hop -> Pack.";
     } else if (g.hopTo === "desk") {
       g.desk = { energy: left.energy, face: g.face };
       g.hops++;
       g.score += 15;
-      note += " Hop → Desk.";
+      note += " Hop -> Desk.";
     } else {
       note += " Held in Capture.";
       g.score += 4;

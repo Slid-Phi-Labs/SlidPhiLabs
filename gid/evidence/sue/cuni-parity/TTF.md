@@ -1,4 +1,4 @@
-# Time to first success — cuni-parity
+# Time to first success - cuni-parity
 
 Dated: 2026-11-29.
 

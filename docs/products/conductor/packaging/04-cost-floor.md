@@ -1,4 +1,4 @@
-# 04 — Cost floor sketch (ESTIMATES labeled)
+# 04 - Cost floor sketch (ESTIMATES labeled)
 
 Opened 2026-11-28: `conductor/wrangler.toml` (Worker + static assets; TASKS KV and Artifacts bindings commented out), Cloudflare Workers pricing page, internal `catalog.csv`.
 
@@ -11,17 +11,17 @@ Opened 2026-11-28: `conductor/wrangler.toml` (Worker + static assets; TASKS KV a
 | CPU included | 30M CPU-ms / mo, then $0.02 per additional 1M CPU-ms |
 | Static asset requests (panel UI) | Free and unlimited |
 | Egress / bandwidth | No charge |
-| Free plan (dev only) | 100k req/day, 10 ms CPU/invocation — not a production offer |
+| Free plan (dev only) | 100k req/day, 10 ms CPU/invocation - not a production offer |
 
-## Worked estimate — one Team tenant, modest use (ESTIMATE)
+## Worked estimate - one Team tenant, modest use (ESTIMATE)
 
 Assumptions (labeled, not measured): 5 operator seats; 2,000 verified actions/seat-mo = 10,000 mutating calls; 100k read/feed calls; 5 ms CPU average per Worker invocation.
 
-- Requests: 110k/mo — inside the 10M included. Marginal request cost: ~$0.
-- CPU: 110k x 5 ms = 0.55M CPU-ms — inside 30M included. Marginal CPU cost: ~$0.
+- Requests: 110k/mo - inside the 10M included. Marginal request cost: ~$0.
+- CPU: 110k x 5 ms = 0.55M CPU-ms - inside 30M included. Marginal CPU cost: ~$0.
 - Worker floor per tenant therefore collapses to the shared $5/mo account minimum (ESTIMATE: effectively <$1/tenant-mo at this scale if tenants share one account; $5/mo if each Pilot gets its own account).
 
-Conclusion (estimate): the Worker is not the cost driver. The floor is set by the UNPRICED items below — do not quote margins until they are measured.
+Conclusion (estimate): the Worker is not the cost driver. The floor is set by the UNPRICED items below - do not quote margins until they are measured.
 
 ## UNPRICED / not opened (never guess in a quote)
 
@@ -35,4 +35,4 @@ Conclusion (estimate): the Worker is not the cost driver. The floor is set by th
 
 ## Floor rule (proposal)
 
-Never sign a Pilot/Enterprise deal below: (emit-service + arm compute at p95 usage) + (support hours x loaded rate) + $5/mo infra, each line measured or explicitly estimated in the quote. The $2,500 Pilot anchor in 01-tiers.md is a discussion anchor vs. market anchors, NOT a cost-derived floor — the cost floor is genuinely low on infra and unknown on services/people today.
+Never sign a Pilot/Enterprise deal below: (emit-service + arm compute at p95 usage) + (support hours x loaded rate) + $5/mo infra, each line measured or explicitly estimated in the quote. The $2,500 Pilot anchor in 01-tiers.md is a discussion anchor vs. market anchors, NOT a cost-derived floor - the cost floor is genuinely low on infra and unknown on services/people today.

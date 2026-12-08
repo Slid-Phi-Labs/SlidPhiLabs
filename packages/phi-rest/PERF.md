@@ -1,4 +1,4 @@
-# Perf budget — phi-rest
+# Perf budget - phi-rest
 
 Product: **phi-rest**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

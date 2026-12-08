@@ -53,7 +53,7 @@ def _qa(user: str, assistant: str) -> dict:
 
 
 def priced_lab_qas() -> list[dict]:
-    """Locked-book Q&A — tokens first (1 ≡ $0.01), $ only in parentheses."""
+    """Locked-book Q&A - tokens first (1 ≡ $0.01), $ only in parentheses."""
     return [
         _qa(
             "What is the unit of account?",
@@ -67,7 +67,7 @@ def priced_lab_qas() -> list[dict]:
         ),
         _qa(
             "What is ArN versus PSI?",
-            "ArN is the product OS — login, workspace, ARN meter token ledger. "
+            "ArN is the product OS - login, workspace, ARN meter token ledger. "
             "PSI is the thrift/memory engine underneath ArN and the standalone shop at /persist. "
             "Buying Meter on /persist does not require ArN; using ArN does not cancel PSI seats.",
         ),
@@ -82,11 +82,11 @@ def priced_lab_qas() -> list[dict]:
             "Quote a PERsiST session price.",
             "PERsiST is on sale: 25 tokens ($0.25)/session and 100 tokens ($1.00) per 1M tokens saved "
             "(SKUs persist-session, persist-saved-1m). Free edge: 5,000 folded tokens/day. "
-            "There is no separate PERsiST seat SKU — do not invent one.",
+            "There is no separate PERsiST seat SKU - do not invent one.",
         ),
         _qa(
             "What is Lab Pass?",
-            "Lab Pass is 89,900 tokens ($899)/year — Chamber year + Rider Solo year + "
+            "Lab Pass is 89,900 tokens ($899)/year - Chamber year + Rider Solo year + "
             "PSI Meter 1 seat year + Warrant add-on year. Parts sum about $1,190 (~25% off). "
             "PCC/compression is out. No monthly Lab Pass.",
         ),
@@ -102,7 +102,7 @@ def priced_lab_qas() -> list[dict]:
             "(1 identity, 500 verifications/mo). "
             "Team: 4,900 tokens ($49)/mo or 49,000 ($490)/yr (10 identities, Warrant included). "
             "Fleet: 19,900 tokens ($199)/mo or 199,000 ($1,990)/yr (100 identities, Warrant + fleet watch). "
-            "Shop https://www.slidphilabs.com/rider · engine https://agentrider.fly.dev.",
+            "Shop https://www.slidphilabs.com/rider | engine https://agentrider.fly.dev.",
         ),
         _qa(
             "What does Warrant cost?",
@@ -112,8 +112,8 @@ def priced_lab_qas() -> list[dict]:
         ),
         _qa(
             "How do thrift / cache savings get reported?",
-            "Headlines stay separate: cache hit %, cost-basis % (weights cached=0.1×, "
-            "output=3×, avoided=1×), and plan-22 avoid %. Never invent provider cache hits. "
+            "Headlines stay separate: cache hit %, cost-basis % (weights cached=0.1x, "
+            "output=3x, avoided=1x), and plan-22 avoid %. Never invent provider cache hits. "
             "Empty ArN workspaces read ~0% until measured usage lands. "
             "Cite-only engine corpus pin: arn.psi_engine.corpus_2026-11-30 (~95.8% hit / ~84.8% cost).",
         ),
@@ -128,7 +128,7 @@ def priced_lab_qas() -> list[dict]:
             "What is CuNi?",
             "CuNi is the exactness co-lead: hosted check/translate/ingest and related calls that "
             "check a claim or refuse. Studio is free; closed-app grant is separate. "
-            "Home https://www.slidphilabs.com/cuni · keeper CuNIverse.",
+            "Home https://www.slidphilabs.com/cuni | keeper CuNIverse.",
         ),
         _qa(
             "Is TEACHAiD for sale?",

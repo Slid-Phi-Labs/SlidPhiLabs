@@ -1,5 +1,5 @@
 /**
- * ACN (Agent Commerce Network) — one runtime over the lab's agent pieces.
+ * ACN (Agent Commerce Network) - one runtime over the lab's agent pieces.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Rider says who acts. Warrant caps what they may do. Tollkeeper prices the
  * crossing and signs a receipt. Quikgater fetches on 402-then-pay. PCC packs
@@ -1769,7 +1769,7 @@ export function verifyConductorReceipt(runSpec, receipt) {
 export const AGENTIC_TOOLS = Object.freeze([
   {
     name: "spl_agentic_plan",
-    description: "Plan one Agent Commerce Network (ACN) run without executing it: validate the run shape across Rider, Warrant, Tollkeeper, Quikgater, PCC, AWLpay, PSI, and Conductor, plus any optional stage whose spec field is present. Pure and read-only — no disk, no network, nothing is charged or started. Returns the planned stages, quote, and settlement preview. Use to dry-run a run before spl_agentic_run; use spl_agentic_context to shrink the context a run will carry.",
+    description: "Plan one Agent Commerce Network (ACN) run without executing it: validate the run shape across Rider, Warrant, Tollkeeper, Quikgater, PCC, AWLpay, PSI, and Conductor, plus any optional stage whose spec field is present. Pure and read-only - no disk, no network, nothing is charged or started. Returns the planned stages, quote, and settlement preview. Use to dry-run a run before spl_agentic_run; use spl_agentic_context to shrink the context a run will carry.",
     inputSchema: {
       type: "object",
       properties: {
@@ -1881,7 +1881,7 @@ export const AGENTIC_TOOLS = Object.freeze([
         chamberSeal: { type: "object", description: "Chamber seal input for the run." },
         membership: { type: "object", description: "Membership input for the run." },
         riderPaidCall: { type: "object", description: "Paid Rider call input for the run." },
-        confirm: { type: "boolean", description: "True to execute the run. Required — without it the run is refused." },
+        confirm: { type: "boolean", description: "True to execute the run. Required - without it the run is refused." },
       },
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },

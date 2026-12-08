@@ -1,11 +1,11 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * Unified agent payment gateway — one 402, every configured rail.
+ * Unified agent payment gateway - one 402, every configured rail.
  *
- *   GET  /api/payment-gateway            → discovery (protocols + rails)
- *   POST /api/payment-gateway { sku }    → 402 unified challenge
+ *   GET  /api/payment-gateway            -> discovery (protocols + rails)
+ *   POST /api/payment-gateway { sku }    -> 402 unified challenge
  *   POST /api/payment-gateway { sku, nonce, ...credential }
- *        → policy (Rider/Warrant) → exact-price settle → receipt
+ *        -> policy (Rider/Warrant) -> exact-price settle -> receipt
  *
  * Protocols: x402 (Solana USDC, live here; Base stays on
  * /api/x402-suite), mpp + acp (Stripe capture when enabled),
@@ -85,9 +85,9 @@ export default async function handler(req, res) {
         ap2: process.env.GW_AP2_MERCHANT_ID ? "signed mandate" : "not configured",
       },
       flow: [
-        "POST { sku } → 402 challenge with accepts[] + single-use nonce",
+        "POST { sku } -> 402 challenge with accepts[] + single-use nonce",
         "Retry with the same nonce + one protocol credential",
-        "Policy (Rider/Warrant) → exact-price settle → signed receipt",
+        "Policy (Rider/Warrant) -> exact-price settle -> signed receipt",
       ],
     });
   }
@@ -101,7 +101,7 @@ export default async function handler(req, res) {
   if (!priced) return json(res, 404, { ok: false, error: "unknown_or_unpriced_sku", sku: body.sku || null });
   const { sku, amount_cents } = priced;
 
-  // No credential yet → unified 402 challenge.
+  // No credential yet -> unified 402 challenge.
   const protocol = detectProtocol({ headers: req.headers, body });
   if (!protocol) {
     if (!body.nonce) return json(res, 402, issueChallenge({ sku, amount_cents }));

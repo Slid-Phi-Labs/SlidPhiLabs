@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TeachAid agent runner — status, verify, audit, deploy, ledger.
+"""TeachAid agent runner - status, verify, audit, deploy, ledger.
 
 Owns the repo dir in scope.json. Stdlib only. Shell runner injectable
 for tests: pass run=<fake>. Home override: TEACHAID_HOME env var.
@@ -101,7 +101,7 @@ def deploy(by, confirm, run=sh):
     ok, report = verify(run=run)
     if not ok:
         ledger("teachaid", "deploy-refused", "tests red")
-        return False, "tests are red — deploy refused:\n" + report
+        return False, "tests are red - deploy refused:\n" + report
     print("SPEND REMINDER: deploys that create paid resources still need "
           "Corey's per-item go. This runs the pinned command only.")
     okd, out = run(scope()["deploy"]["teachaid"], repo())

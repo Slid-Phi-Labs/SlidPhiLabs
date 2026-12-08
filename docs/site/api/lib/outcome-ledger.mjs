@@ -1,5 +1,5 @@
 /**
- * Outcome ledger 0.1.0 — append-only OutcomeReceipt journal.
+ * Outcome ledger 0.1.0 - append-only OutcomeReceipt journal.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Store-failure contract: a failed append returns a VISIBLE envelope

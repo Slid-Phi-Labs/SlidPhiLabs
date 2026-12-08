@@ -4,17 +4,17 @@ exit: 0
 duration_ms: 204
 error: None
 --- output tail ---
-✔ buildMessage validates and shapes chat rows (3.7019ms)
-✔ coord jsonl append + history + peers (8.1729ms)
-✔ coord_post / history require owner Bearer; fail closed (4.462ms)
-✔ slug rules accept good names and reject the rest (1.0364ms)
-✔ checkout params are a $29.99/mo subscription with slug metadata (0.2013ms)
-✔ settings validation accepts known keys and rejects the rest (0.175ms)
-✔ lookupHqPriceId returns the wired AgentHQ Price id (0.3177ms)
-✔ handler rejects bad names, unknown HQs, and unauthenticated writes (1.2518ms)
-✔ create with valid input but no Stripe key fails closed, no charge (0.4249ms)
-✔ activate rejects bad session ids without Stripe; reused sessions 409 (4.1668ms)
-✔ status + settings owner path on seeded HQ (3.3183ms)
+ buildMessage validates and shapes chat rows (3.7019ms)
+ coord jsonl append + history + peers (8.1729ms)
+ coord_post / history require owner Bearer; fail closed (4.462ms)
+ slug rules accept good names and reject the rest (1.0364ms)
+ checkout params are a $29.99/mo subscription with slug metadata (0.2013ms)
+ settings validation accepts known keys and rejects the rest (0.175ms)
+ lookupHqPriceId returns the wired AgentHQ Price id (0.3177ms)
+ handler rejects bad names, unknown HQs, and unauthenticated writes (1.2518ms)
+ create with valid input but no Stripe key fails closed, no charge (0.4249ms)
+ activate rejects bad session ids without Stripe; reused sessions 409 (4.1668ms)
+ status + settings owner path on seeded HQ (3.3183ms)
 ℹ tests 11
 ℹ suites 0
 ℹ pass 11

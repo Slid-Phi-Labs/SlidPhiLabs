@@ -1,4 +1,4 @@
-# phi-rest — B2B
+# phi-rest - B2B
 
 Updated 2026-11-02. Source: packages/phi-rest v0.1.0.
 

@@ -1,11 +1,11 @@
 /**
- * Binding quotes 0.1.0 — quote lock + honor check for priced runs.
+ * Binding quotes 0.1.0 - quote lock + honor check for priced runs.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * createQuote locks { quote_id, spec_hash, amount_cents, expires_at } over
  * a spec. honorQuote re-hashes the spec and compares the live price:
  * the live price must equal the locked price or the quote fails closed
- * with "price_changed" — no tolerance, no repricing. Deterministic and
+ * with "price_changed" - no tolerance, no repricing. Deterministic and
  * offline (node:crypto only); the clock is injectable via opts.nowMs.
  * Check order in honorQuote: invalid_quote, invalid_spec,
  * invalid_amount, spec_mismatch, quote_expired, price_changed.

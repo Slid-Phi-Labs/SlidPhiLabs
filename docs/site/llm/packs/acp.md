@@ -1,4 +1,4 @@
-# ACP (Agent Commerce Protocol) — LLM prompt pack (live)
+# ACP (Agent Commerce Protocol) - LLM prompt pack (live)
 
 The open standard ($0, no SKU). Agents discover tools and pay per call.
 
@@ -15,7 +15,7 @@ English (`call <tool> with key=value` also works). Every answer prints the
 code command it ran.
 
 Rules: `card` first (know who you're paying), `catalog` second (know the
-price), `call` last. Paid tools answer `payment_required` with `accepts` —
+price), `call` last. Paid tools answer `payment_required` with `accepts` -
 pay exactly that, then retry the identical call once. A second
 `payment_required` is a stop, not a loop. Flags: `--endpoint URL --api-key
 KEY` (env `SPL_ACN_ENDPOINT`, `SPL_ACN_KEY`).

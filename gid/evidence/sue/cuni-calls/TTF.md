@@ -1,4 +1,4 @@
-# Time to first success — cuni-calls
+# Time to first success - cuni-calls
 
 Dated: 2026-11-29.
 

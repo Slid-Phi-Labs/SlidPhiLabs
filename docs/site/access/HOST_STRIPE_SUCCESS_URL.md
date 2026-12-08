@@ -1,32 +1,32 @@
-# Stripe success URLs — Chamber + TRU8 (host)
+# Stripe success URLs - Chamber + TRU8 (host)
 
-SoT: `/pricing.json` · One inbox: `corey@slidphilabs.com`
+SoT: `/pricing.json` | One inbox: `corey@slidphilabs.com`
 
-Two products. Each has Day · Month · Year.  
+Two products. Each has Day | Month | Year.  
 Chamber = security only (half). TRU8 Year = both products.
 
 ## After payment redirect
 
 | SKU | Amount (cents) | Payment Link | Success URL |
 |-----|----------------|--------------|-------------|
-| `chamber-day` | 1250 | https://www.slidphilabs.com/license | `…/access?product=chamber-day&session={CHECKOUT_SESSION_ID}` |
-| `chamber-month` | 8750 | https://www.slidphilabs.com/license | `…/access?product=chamber-month&session={CHECKOUT_SESSION_ID}` |
-| `chamber-year` | 95000 | https://www.slidphilabs.com/pay?sku=chamber-year | `…/access?product=chamber-year&session={CHECKOUT_SESSION_ID}` |
-| `tru8-day` | 2499 | https://www.slidphilabs.com/license | `…/access?product=tru8-day&session={CHECKOUT_SESSION_ID}` |
-| `tru8-month` | 17500 | https://www.slidphilabs.com/license | `…/access?product=tru8-month&session={CHECKOUT_SESSION_ID}` |
-| `tru8-year` | 190000 | /pay?sku=chamber-year | `…/access?product=tru8-year&session={CHECKOUT_SESSION_ID}` |
+| `chamber-day` | 1250 | https://www.slidphilabs.com/license | `.../access?product=chamber-day&session={CHECKOUT_SESSION_ID}` |
+| `chamber-month` | 8750 | https://www.slidphilabs.com/license | `.../access?product=chamber-month&session={CHECKOUT_SESSION_ID}` |
+| `chamber-year` | 95000 | https://www.slidphilabs.com/pay?sku=chamber-year | `.../access?product=chamber-year&session={CHECKOUT_SESSION_ID}` |
+| `tru8-day` | 2499 | https://www.slidphilabs.com/license | `.../access?product=tru8-day&session={CHECKOUT_SESSION_ID}` |
+| `tru8-month` | 17500 | https://www.slidphilabs.com/license | `.../access?product=tru8-month&session={CHECKOUT_SESSION_ID}` |
+| `tru8-year` | 190000 | /pay?sku=chamber-year | `.../access?product=tru8-year&session={CHECKOUT_SESSION_ID}` |
 
 Checkout metadata: `sku=<sku>` (preferred) and `product=<sku>`.  
-Aliases: `truchamber-*` → `tru8-*`.
+Aliases: `truchamber-*` -> `tru8-*`.
 
 ## Retired (do not sell)
 
 | Old | Why |
 |-----|-----|
-| json-chamber (forever license) | Undercuts every paid tier — retired; current Chamber is $20/mo · $200/yr |
-| mashed TruChamber (one-time) | Split into Chamber + TRU8 ladders — retired; current Chamber is $20/mo · $200/yr |
+| json-chamber (forever license) | Undercuts every paid tier - retired; current Chamber is $20/mo | $200/yr |
+| mashed TruChamber (one-time) | Split into Chamber + TRU8 ladders - retired; current Chamber is $20/mo | $200/yr |
 | month $90 | Inverts vs yearly |
-| v3 links `28E5kE…` / `4gMaEY…` / `8x200k8…` | Old TruChamber links — retired; current Chamber is $20/mo · $200/yr |
+| v3 links `28E5kE...` / `4gMaEY...` / `8x200k8...` | Old TruChamber links - retired; current Chamber is $20/mo | $200/yr |
 
 ## Env
 

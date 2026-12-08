@@ -1,8 +1,8 @@
-# 007 — Anti-positioning: who should NOT buy (adopt)
+# 007 - Anti-positioning: who should NOT buy (adopt)
 
 Status: DRAFT. Saying no early is positioning. Each "no" is tied to code.
 
-## Do not adopt Conductor if you…
+## Do not adopt Conductor if you...
 
 1. **Want a better code generator or editor.** Conductor writes no code and
    has no editor; buy/keep a generation tool (cycle 005) and, if needed,
@@ -17,13 +17,13 @@ Status: DRAFT. Saying no early is positioning. Each "no" is tied to code.
    login` for deploy (README). Pilot it; do not bet a fleet on it.
 5. **Need instant revocation.** Documented lag: the public rider verify path
    checks signature/issuer/expiry only (K-05), so a revoked rider works
-   until expiry — 15m default, up to 24h, 10-year for permanent seats
+   until expiry - 15m default, up to 24h, 10-year for permanent seats
    (`arn.ts`, README). If that is unacceptable, that is a blocker, not a
-   roadmap footnote — say so before any pilot.
+   roadmap footnote - say so before any pilot.
 6. **Will run it with auth off and call it governance.** Without
    `ARN_AUTH_REQUIRED=true`, mutations bind the anonymous local seat. The
    governance story is only true with seats enforced.
-7. **Expect the LLM review to always run.** It is a hook: no AI binding →
+7. **Expect the LLM review to always run.** It is a hook: no AI binding ->
    heuristic review stands alone, openly (`review.ts`).
 8. **Expect voice input.** Marked *stretch*; the text path is the product.
 9. **Need CuNi proof for arbitrary existing codebases.** EXACT/REFUSE covers

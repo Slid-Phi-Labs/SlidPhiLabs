@@ -1,4 +1,4 @@
-# Hot-path measure — lab-dashboard
+# Hot-path measure - lab-dashboard
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

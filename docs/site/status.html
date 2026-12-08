@@ -6,7 +6,7 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-<title>Slid Phi Labs — System status</title>
+<title>Slid Phi Labs - System status</title>
 <style>:root { --bg:#ffffff; --fg:#141413; --muted:#5c5c57; --ok:#166534;
  --warn:#7a5a12; --down:#b42318; --card:#ffffff; }
 body { background:var(--bg); color:var(--fg);
@@ -39,22 +39,22 @@ a { color:#0f766e; }
 </style>
   <meta name="description" content="Live status for Slid Phi Labs services. Probes run in the browser; no hand-painted uptime chart."/>
   <link rel="canonical" href="https://www.slidphilabs.com/status"/>
-  <meta property="og:title" content="Slid Phi Labs — System status"/>
+  <meta property="og:title" content="Slid Phi Labs - System status"/>
   <meta property="og:description" content="Live status for Slid Phi Labs services. Probes run in the browser."/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Slid Phi Labs — System status"/>
+  <meta name="twitter:title" content="Slid Phi Labs - System status"/>
   <meta name="twitter:description" content="Live status for Slid Phi Labs services. Probes run in the browser."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Slid Phi Labs — System status","description":"Live status for Slid Phi Labs services.","url":"https://www.slidphilabs.com/status","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Slid Phi Labs - System status","description":"Live status for Slid Phi Labs services.","url":"https://www.slidphilabs.com/status","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=58"/>
 </head>
 <body>
 <div class="wrap">
-  <h1>Slid Phi Labs — System status</h1>
+  <h1>Slid Phi Labs - System status</h1>
   <p class="sub">Live probes only. No hand-painted history chart.</p>
-  <div class="note" id="live-health">Checking /api/health…</div>
+  <div class="note" id="live-health">Checking /api/health...</div>
   <p class="hist">The old 90-day chart ended 2026-09-27 and was removed so this page cannot be read as a live board with frozen tiles. Archive ask: <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a>.</p>
   <script>
     fetch("/api/health").then(function (r) { return r.json(); }).then(function (j) {
@@ -72,15 +72,15 @@ a { color:#0f766e; }
     <div class="svc-head">
       <div><span class="svc-name">ArN OS</span><br>
       <span class="svc-endpoint">spl-arn.fly.dev/healthz</span></div>
-      <span class="badge none">Checking — live</span>
+      <span class="badge none">Checking - live</span>
     </div>
-    <div class="meta">Product OS · version from healthz</div>
+    <div class="meta">Product OS | version from healthz</div>
   </div>
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">Lab www</span><br>
       <span class="svc-endpoint">/api/health</span></div>
-      <span class="badge none">Checking — live</span>
+      <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">slidphilabs.com API health</div>
   </div>
@@ -88,7 +88,7 @@ a { color:#0f766e; }
     <div class="svc-head">
       <div><span class="svc-name">CuNi Studio</span><br>
       <span class="svc-endpoint">spl-cuni-studio.fly.dev/api/health</span></div>
-      <span class="badge none">Checking — live</span>
+      <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">53-target exactness studio</div>
   </div>
@@ -96,7 +96,7 @@ a { color:#0f766e; }
     <div class="svc-head">
       <div><span class="svc-name">Agent-Rider</span><br>
       <span class="svc-endpoint">agentrider.fly.dev</span></div>
-      <span class="badge none">Checking — live</span>
+      <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">Signed agent identity host (shallow homepage probe)</div>
   </div>
@@ -104,7 +104,7 @@ a { color:#0f766e; }
     <div class="svc-head">
       <div><span class="svc-name">AgentHQ</span><br>
       <span class="svc-endpoint">/api/hq?action=status</span></div>
-      <span class="badge none">Checking — live</span>
+      <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">Hosted agent dashboard probe</div>
   </div>
@@ -112,7 +112,7 @@ a { color:#0f766e; }
     <div class="svc-head">
       <div><span class="svc-name">TeachAid</span><br>
       <span class="svc-endpoint">teachaid.fly.dev</span></div>
-      <span class="badge none">Checking — live</span>
+      <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">Teaching app (shallow homepage probe)</div>
   </div>
@@ -120,23 +120,23 @@ a { color:#0f766e; }
     <div class="svc-head">
       <div><span class="svc-name">slid-llm</span><br>
       <span class="svc-endpoint">ollama.slidphilabs.com/api/tags</span></div>
-      <span class="badge none">Checking — live</span>
+      <span class="badge none">Checking - live</span>
     </div>
-    <div class="meta">Local model tunnel (lab-hosted; shallow probe — may be down when the lab host sleeps)</div>
+    <div class="meta">Local model tunnel (lab-hosted; shallow probe - may be down when the lab host sleeps)</div>
   </div>
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">Retired apps</span><br>
-      <span class="svc-endpoint">spl-teachaid · spl-exactodds-api · spl-lab-agent2</span></div>
+      <span class="svc-endpoint">spl-teachaid | spl-exactodds-api | spl-lab-agent2</span></div>
       <span class="badge warn">Retired 2026-12-07</span>
     </div>
-    <div class="meta">Deliberately retired duplicates/orphans — not monitored, not coming back as separate apps. TeachAid lives at teachaid.fly.dev above.</div>
+    <div class="meta">Deliberately retired duplicates/orphans - not monitored, not coming back as separate apps. TeachAid lives at teachaid.fly.dev above.</div>
   </div>
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">Network</span><br>
-      <span class="svc-endpoint">/api/health · stages</span></div>
-      <span class="badge none">Checking — live</span>
+      <span class="svc-endpoint">/api/health | stages</span></div>
+      <span class="badge none">Checking - live</span>
     </div>
     <div data-stages></div>
     <div class="meta">Ledger-volume + digest self-checks from /api/health</div>
@@ -150,7 +150,7 @@ a { color:#0f766e; }
     Method: each row runs a plain HTTPS fetch when you open this page.
     ArN and CuNi Studio use CORS JSON health endpoints. Agent-Rider uses a
     shallow homepage probe. Contact <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> for incidents.
-    pulsar is an OSS download demo, not a hosted status row — see <a href="/pulsar">/pulsar</a>.
+    pulsar is an OSS download demo, not a hosted status row - see <a href="/pulsar">/pulsar</a>.
   </footer>
 </div>
 <script>
@@ -173,7 +173,7 @@ a { color:#0f766e; }
       var line = document.createElement("div");
       line.className = "meta";
       line.textContent = (s.ok ? "ok " : "DOWN ") + (s.stage || "stage") +
-        (s.ms != null ? " · " + s.ms + "ms" : "") + (s.error ? " · " + s.error : "");
+        (s.ms != null ? " | " + s.ms + "ms" : "") + (s.error ? " | " + s.error : "");
       box.appendChild(line);
     });
   }
@@ -184,7 +184,7 @@ a { color:#0f766e; }
     if (m && !m.querySelector("[data-live]")) {
       var s = document.createElement("span");
       s.setAttribute("data-live", "1");
-      s.textContent = " · live " + new Date().toISOString() + " via " + url + (extra ? " · " + extra : "");
+      s.textContent = " | live " + new Date().toISOString() + " via " + url + (extra ? " | " + extra : "");
       m.appendChild(s);
     }
   }
@@ -199,9 +199,9 @@ a { color:#0f766e; }
     if (!svc) return;
     if (row.shallow) {
       fetch(row.probe, { mode: "no-cors", cache: "no-store" }).then(function () {
-        paint(svc, "ok", "Reachable — shallow", row.probe);
+        paint(svc, "ok", "Reachable - shallow", row.probe);
       }).catch(function () {
-        paint(svc, "down", "Outage — unreachable", row.probe);
+        paint(svc, "down", "Outage - unreachable", row.probe);
       });
       return;
     }
@@ -211,7 +211,7 @@ a { color:#0f766e; }
           return r.json().then(function (j) {
             var up = j && (j.ok === true || j.reason === "unknown_hq");
             paint(svc, up ? "ok" : "warn",
-              up ? "Operational — live" : "Degraded — live", row.probe);
+              up ? "Operational - live" : "Degraded - live", row.probe);
           });
         }
         paint(svc, r.status >= 500 ? "down" : "warn",
@@ -222,13 +222,13 @@ a { color:#0f766e; }
         var ok = j && (j.ok === true || j.status === "ok");
         var ver = row.version && j && j.version ? String(j.version) : "";
         paint(svc, ok ? "ok" : "down",
-          ok ? "Operational — live" : "Outage — live", row.probe, ver);
+          ok ? "Operational - live" : "Outage - live", row.probe, ver);
         if (row.stages) paintStages(svc, j && j.stages);
       });
       paint(svc, r.status >= 500 ? "down" : "warn",
         (r.status >= 500 ? "Outage" : "Degraded") + " HTTP " + r.status, row.probe);
     }).catch(function () {
-      paint(svc, "down", "Outage — unreachable", row.probe);
+      paint(svc, "down", "Outage - unreachable", row.probe);
     });
   });
 })();

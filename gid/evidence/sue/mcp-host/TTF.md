@@ -1,4 +1,4 @@
-# Time to first success — mcp-host
+# Time to first success - mcp-host
 
 Dated: 2026-11-29.
 

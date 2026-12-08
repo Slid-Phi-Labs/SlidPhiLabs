@@ -1,4 +1,4 @@
-# Time to first success — lab-identity
+# Time to first success - lab-identity
 
 Dated: 2026-11-29.
 

@@ -1,4 +1,4 @@
-# Perf budget — slid-phi
+# Perf budget - slid-phi
 
 Product: **slid-phi**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 

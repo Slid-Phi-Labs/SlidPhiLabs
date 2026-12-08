@@ -1,5 +1,5 @@
 /**
- * GET /api/box — black-box status for every product door.
+ * GET /api/box - black-box status for every product door.
  */
 import { inspect, admit, PROTOCOL, BUY } from "./lib/spl-box-gate.js";
 

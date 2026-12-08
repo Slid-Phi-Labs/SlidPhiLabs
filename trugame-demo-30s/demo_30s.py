@@ -2,7 +2,7 @@
 """TruGame 30-second offline demo.
 
 Spawns falling mesh instances, ticks gravity+ground clamp, renders frames,
-optionally encodes MP4 via ffmpeg. Uses license_stub (always alive) — no
+optionally encodes MP4 via ffmpeg. Uses license_stub (always alive) - no
 Chamber host required.
 
 Run:
@@ -106,7 +106,7 @@ def main() -> int:
         print("matplotlib/numpy required: pip install matplotlib numpy", file=sys.stderr)
         return 1
 
-    print(f"simulating {N_FRAMES} frames @ {FPS} fps …")
+    print(f"simulating {N_FRAMES} frames @ {FPS} fps ...")
     for i in range(N_FRAMES):
         phys.tick(world.ecs, DT)
         fig, ax = plt.subplots(figsize=(6.4, 3.6), dpi=100)
@@ -181,14 +181,14 @@ def main() -> int:
             "yuv420p",
             str(mp4),
         ]
-        print("encoding", mp4.name, "…")
+        print("encoding", mp4.name, "...")
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode == 0:
             print("wrote", mp4)
         else:
             print("ffmpeg failed:", r.stderr[-400:], file=sys.stderr)
     else:
-        print("ffmpeg not on PATH — frames only at", FRAMES)
+        print("ffmpeg not on PATH - frames only at", FRAMES)
 
     print("done.")
     return 0

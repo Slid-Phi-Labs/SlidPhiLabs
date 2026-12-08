@@ -3,7 +3,7 @@
  * Hosted compression on this machine. Every own pathway is a candidate:
  * zeros, pulsar, PCC. Smallest DECODE_OK wins.
  * PCC programs (repeat / affine_i32 / walk_lcg / walk_d1): price via peel helpers; Kolmogorov
- * seating is rebuilt bin/lb (`lb aware`) from lbr1 main — not the JS twin alone.
+ * seating is rebuilt bin/lb (`lb aware`) from lbr1 main - not the JS twin alone.
  */
 import { looksPulsar, pulsarDecode, pulsarEncode } from "./pulsar-host.mjs";
 import { lbAware, lbDecode, lbEncode } from "./engines.mjs";
@@ -163,7 +163,7 @@ export async function encodeHosted(raw) {
 
   // Price PCC/LBR1 `lb aware` programs (repeat / affine / walk) before general bake-off.
   // Seating is `lb aware` once Ship refreshes docs/site/bin/lb from lbr1 main.
-  // Order matches lbr1: repeat → affine_i32 → walk (affine before walk_d1 on ramps).
+  // Order matches lbr1: repeat -> affine_i32 -> walk (affine before walk_d1 on ramps).
   const repeatSku = priceRepeatProgram(b);
   const affineSku = repeatSku ? null : priceAffineProgram(b);
   const walkSku = repeatSku || affineSku ? null : priceWalkProgram(b);
@@ -229,11 +229,11 @@ export async function encodeHosted(raw) {
 
   let plain;
   if (seated?.model === "repeat") {
-    plain = `Hosted repeat priced the program {unit_len:${seated.unit_len},n:${seated.n}} — ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
+    plain = `Hosted repeat priced the program {unit_len:${seated.unit_len},n:${seated.n}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
   } else if (seated?.model === "affine_i32") {
-    plain = `Hosted affine_i32 priced the program {start:${seated.start},step:${seated.step}} — ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
+    plain = `Hosted affine_i32 priced the program {start:${seated.start},step:${seated.step}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
   } else if (seated?.model === "walk_lcg") {
-    plain = `Hosted walk_lcg priced the program {step:${seated.step},seed:${seated.seed}} — ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
+    plain = `Hosted walk_lcg priced the program {step:${seated.step},seed:${seated.seed}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
   } else if (win) {
     plain = `Hosted ${method} compressed this file from ${b.length} bytes to ${payload.length} bytes. Restore with POST /api/decompress. First 1 GB of input is free, once per IP address, then $0.25/GB.`;
   } else {

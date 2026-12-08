@@ -10,7 +10,7 @@ Until Stripe last-30-days is filled, treat **incoming as $0** in the model.
 | Bucket | $ | What |
 |--------|--:|------|
 | Founder salary (18 mo, lean NJ) | 180,000 | Stay full-time. No second job. |
-| Hire 1 (infra / customer) | 140,000 | 12 months loaded. Encode/decode ops, not a “growth hacker.” |
+| Hire 1 (infra / customer) | 140,000 | 12 months loaded. Encode/decode ops, not a "growth hacker." |
 | Compute (Fly + benches) | 60,000 | Hosted PCC, Suite, honest Silesia/enwik8. Stop machines when idle. |
 | Legal / entity / insurance | 25,000 | LLC/C-corp if needed, contractor paper, no IP dump. |
 | Stripe/x402 ops + support | 20,000 | Seat fulfillment, email, access packs. |

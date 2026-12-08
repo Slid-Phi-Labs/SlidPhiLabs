@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_products.py — offline tests for the four cuni arm products.
+"""test_products.py - offline tests for the four cuni arm products.
 
 No network, no spend. Covers: manifests parse + match the sponsors
 catalog prices/endpoints; shared protocol still 37 actions (never

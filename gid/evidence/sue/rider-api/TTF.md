@@ -1,4 +1,4 @@
-# Time to first success — rider-api
+# Time to first success - rider-api
 
 Dated: 2026-11-29.
 

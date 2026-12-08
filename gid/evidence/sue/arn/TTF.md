@@ -1,4 +1,4 @@
-# Time to first success — arn
+# Time to first success - arn
 
 Dated: 2026-11-29.
 
