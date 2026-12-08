@@ -34,14 +34,14 @@ Invoke-RestMethod http://localhost:4173/api/health
 ## Layout
 
 - **Left rail** - Riders (AgentHQ registry records: risk tier, eval status,
-  benchhaus score + provenance, budget), Sessions (one per run), Standing Orders.
+ benchhaus score + provenance, budget), Sessions (one per run), Standing Orders.
 - **Center** - Mandate canvas (Orders / Route / Legs / Sentries) and the
-  live run timeline (queued / awaiting_approval / killed ...).
+ live run timeline (queued / awaiting_approval / killed ...).
 - **Bottom** - Event/terminal stream: every owner decision, approval
-  refusal, kill, and leg toggle is appended here.
+ refusal, kill, and leg toggle is appended here.
 - **Right inspector** - Signed credential scopes (warrant actions,
-  allow_hosts, caps), JWKS status, policy fixture, approvals (approve/reject
-  wired to the real queue), budget meter, traces, receipts, canonical schemas.
+ allow_hosts, caps), JWKS status, policy fixture, approvals (approve/reject
+ wired to the real queue), budget meter, traces, receipts, canonical schemas.
 
 ## What is real vs demo fixture
 

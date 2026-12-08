@@ -14,16 +14,16 @@ python -m interlink doctor --peer muse
 
 ```
 doctor OK home=C:\Users\ptasz\.psi\a2a
-  [PASS] ring.key: present 32 bytes
-  [PASS] ring_id: f78f1be441b6d56ea8131e8faa17a0e1
-  [PASS] local_peers: local=['grok', 'muse']
-  [PASS] self_pk_published: pk on peer card
-  [PASS] membership: admitted
-  [PASS] charter: active:cb23ee79
-  [PASS] pending_backlog: inbox_bytes=0 broadcast_bytes=0
-  [PASS] peer_sk_present: sk file exists (not shown)
-  [PASS] no_secrets_in_repo_package: leaked=none
-  admitted: grok, muse
+ [PASS] ring.key: present 32 bytes
+ [PASS] ring_id: f78f1be441b6d56ea8131e8faa17a0e1
+ [PASS] local_peers: local=['grok', 'muse']
+ [PASS] self_pk_published: pk on peer card
+ [PASS] membership: admitted
+ [PASS] charter: active:cb23ee79
+ [PASS] pending_backlog: inbox_bytes=0 broadcast_bytes=0
+ [PASS] peer_sk_present: sk file exists (not shown)
+ [PASS] no_secrets_in_repo_package: leaked=none
+ admitted: grok, muse
 ```
 
 ## Path notes

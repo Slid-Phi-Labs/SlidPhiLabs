@@ -6,485 +6,485 @@
  "targets": "PROPOSED",
  "evidence_file": "run-2026-11-29T084003Z.json",
  "endpoints": [
-  {
-   "id": "site-home",
-   "surface": "site",
-   "url": "https://www.slidphilabs.com/",
-   "expected_status": [
-    200
-   ],
-   "critical": true,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 253.5,
-   "p95_ms_target": 1500,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 253.5,
-     "bytes": 16880,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 131.8,
-     "bytes": 16880,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 128.1,
-     "bytes": 16880,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "site-llms",
-   "surface": "site",
-   "url": "https://www.slidphilabs.com/llms.txt",
-   "expected_status": [
-    200
-   ],
-   "critical": false,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 160.4,
-   "p95_ms_target": 1000,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 101.0,
-     "bytes": 24771,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 160.4,
-     "bytes": 24771,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 160.0,
-     "bytes": 24771,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "site-pricing-json",
-   "surface": "site",
-   "url": "https://www.slidphilabs.com/pricing.json",
-   "expected_status": [
-    200
-   ],
-   "critical": false,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 157.6,
-   "p95_ms_target": 1000,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 137.8,
-     "bytes": 28189,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 157.6,
-     "bytes": 28189,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 109.3,
-     "bytes": 28189,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "agenthq-page",
-   "surface": "agenthq",
-   "url": "https://www.slidphilabs.com/hq",
-   "expected_status": [
-    200
-   ],
-   "critical": true,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 119.9,
-   "p95_ms_target": 1500,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 119.9,
-     "bytes": 20728,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 112.1,
-     "bytes": 20728,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 118.0,
-     "bytes": 20728,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "agenthq-status-unknown",
-   "surface": "agenthq",
-   "url": "https://www.slidphilabs.com/api/hq?action=status&name=slo-probe-nonexistent",
-   "expected_status": [
-    404
-   ],
-   "critical": true,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 116.7,
-   "p95_ms_target": 1000,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 404,
-     "ms": 115.1,
-     "bytes": 34,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 404,
-     "ms": 116.7,
-     "bytes": 34,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 404,
-     "ms": 97.4,
-     "bytes": 34,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "rider-jwks",
-   "surface": "agent-rider",
-   "url": "https://agentrider.fly.dev/.well-known/jwks.json",
-   "expected_status": [
-    200
-   ],
-   "critical": true,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 167.6,
-   "p95_ms_target": 1000,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 167.6,
-     "bytes": 433,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 105.8,
-     "bytes": 433,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 85.9,
-     "bytes": 433,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "rider-agent-json",
-   "surface": "agent-rider",
-   "url": "https://agentrider.fly.dev/.well-known/agent.json",
-   "expected_status": [
-    200
-   ],
-   "critical": false,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 116.0,
-   "p95_ms_target": 1000,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 88.9,
-     "bytes": 8011,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 116.0,
-     "bytes": 8011,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 100.8,
-     "bytes": 8011,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "rider-llms",
-   "surface": "agent-rider",
-   "url": "https://agentrider.fly.dev/llms.txt",
-   "expected_status": [
-    200
-   ],
-   "critical": false,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 91.4,
-   "p95_ms_target": 1000,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 87.4,
-     "bytes": 11921,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 91.4,
-     "bytes": 11921,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 87.7,
-     "bytes": 11921,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "rider-x402-catalog",
-   "surface": "rider-x402",
-   "url": "https://www.slidphilabs.com/api/x402-products",
-   "expected_status": [
-    200
-   ],
-   "critical": true,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 128.3,
-   "p95_ms_target": 1000,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 105.4,
-     "bytes": 23102,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 128.3,
-     "bytes": 23102,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 105.2,
-     "bytes": 23102,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "rider-x402-quote",
-   "surface": "rider-x402",
-   "url": "https://www.slidphilabs.com/api/x402-products?sku=rider-solo",
-   "expected_status": [
-    200
-   ],
-   "critical": true,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 124.4,
-   "p95_ms_target": 1000,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 124.4,
-     "bytes": 1239,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 101.6,
-     "bytes": 1239,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 102.3,
-     "bytes": 1239,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "teachaid-page",
-   "surface": "teachaid",
-   "url": "https://www.slidphilabs.com/teachaid",
-   "expected_status": [
-    200
-   ],
-   "critical": false,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 113.8,
-   "p95_ms_target": 1500,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 97.5,
-     "bytes": 4416,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 110.4,
-     "bytes": 4416,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 113.8,
-     "bytes": 4416,
-     "ok": true,
-     "error": null
-    }
-   ]
-  },
-  {
-   "id": "teachaid-agent",
-   "surface": "teachaid",
-   "url": "https://teachaid.fly.dev/api/agent",
-   "expected_status": [
-    200
-   ],
-   "critical": false,
-   "attempted": 3,
-   "ok": 3,
-   "availability": 1.0,
-   "availability_target": 1.0,
-   "p95_ms": 225.3,
-   "p95_ms_target": 1500,
-   "status": "PASS",
-   "evidence_kind": "measured",
-   "probes": [
-    {
-     "status": 200,
-     "ms": 225.3,
-     "bytes": 12307,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 99.1,
-     "bytes": 12307,
-     "ok": true,
-     "error": null
-    },
-    {
-     "status": 200,
-     "ms": 101.2,
-     "bytes": 12307,
-     "ok": true,
-     "error": null
-    }
-   ]
-  }
+ {
+ "id": "site-home",
+ "surface": "site",
+ "url": "https://www.slidphilabs.com/",
+ "expected_status": [
+ 200
+ ],
+ "critical": true,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 253.5,
+ "p95_ms_target": 1500,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 253.5,
+ "bytes": 16880,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 131.8,
+ "bytes": 16880,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 128.1,
+ "bytes": 16880,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "site-llms",
+ "surface": "site",
+ "url": "https://www.slidphilabs.com/llms.txt",
+ "expected_status": [
+ 200
+ ],
+ "critical": false,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 160.4,
+ "p95_ms_target": 1000,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 101.0,
+ "bytes": 24771,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 160.4,
+ "bytes": 24771,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 160.0,
+ "bytes": 24771,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "site-pricing-json",
+ "surface": "site",
+ "url": "https://www.slidphilabs.com/pricing.json",
+ "expected_status": [
+ 200
+ ],
+ "critical": false,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 157.6,
+ "p95_ms_target": 1000,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 137.8,
+ "bytes": 28189,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 157.6,
+ "bytes": 28189,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 109.3,
+ "bytes": 28189,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "agenthq-page",
+ "surface": "agenthq",
+ "url": "https://www.slidphilabs.com/hq",
+ "expected_status": [
+ 200
+ ],
+ "critical": true,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 119.9,
+ "p95_ms_target": 1500,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 119.9,
+ "bytes": 20728,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 112.1,
+ "bytes": 20728,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 118.0,
+ "bytes": 20728,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "agenthq-status-unknown",
+ "surface": "agenthq",
+ "url": "https://www.slidphilabs.com/api/hq?action=status&name=slo-probe-nonexistent",
+ "expected_status": [
+ 404
+ ],
+ "critical": true,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 116.7,
+ "p95_ms_target": 1000,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 404,
+ "ms": 115.1,
+ "bytes": 34,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 404,
+ "ms": 116.7,
+ "bytes": 34,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 404,
+ "ms": 97.4,
+ "bytes": 34,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "rider-jwks",
+ "surface": "agent-rider",
+ "url": "https://agentrider.fly.dev/.well-known/jwks.json",
+ "expected_status": [
+ 200
+ ],
+ "critical": true,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 167.6,
+ "p95_ms_target": 1000,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 167.6,
+ "bytes": 433,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 105.8,
+ "bytes": 433,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 85.9,
+ "bytes": 433,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "rider-agent-json",
+ "surface": "agent-rider",
+ "url": "https://agentrider.fly.dev/.well-known/agent.json",
+ "expected_status": [
+ 200
+ ],
+ "critical": false,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 116.0,
+ "p95_ms_target": 1000,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 88.9,
+ "bytes": 8011,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 116.0,
+ "bytes": 8011,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 100.8,
+ "bytes": 8011,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "rider-llms",
+ "surface": "agent-rider",
+ "url": "https://agentrider.fly.dev/llms.txt",
+ "expected_status": [
+ 200
+ ],
+ "critical": false,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 91.4,
+ "p95_ms_target": 1000,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 87.4,
+ "bytes": 11921,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 91.4,
+ "bytes": 11921,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 87.7,
+ "bytes": 11921,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "rider-x402-catalog",
+ "surface": "rider-x402",
+ "url": "https://www.slidphilabs.com/api/x402-products",
+ "expected_status": [
+ 200
+ ],
+ "critical": true,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 128.3,
+ "p95_ms_target": 1000,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 105.4,
+ "bytes": 23102,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 128.3,
+ "bytes": 23102,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 105.2,
+ "bytes": 23102,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "rider-x402-quote",
+ "surface": "rider-x402",
+ "url": "https://www.slidphilabs.com/api/x402-products?sku=rider-solo",
+ "expected_status": [
+ 200
+ ],
+ "critical": true,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 124.4,
+ "p95_ms_target": 1000,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 124.4,
+ "bytes": 1239,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 101.6,
+ "bytes": 1239,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 102.3,
+ "bytes": 1239,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "teachaid-page",
+ "surface": "teachaid",
+ "url": "https://www.slidphilabs.com/teachaid",
+ "expected_status": [
+ 200
+ ],
+ "critical": false,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 113.8,
+ "p95_ms_target": 1500,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 97.5,
+ "bytes": 4416,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 110.4,
+ "bytes": 4416,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 113.8,
+ "bytes": 4416,
+ "ok": true,
+ "error": null
+ }
+ ]
+ },
+ {
+ "id": "teachaid-agent",
+ "surface": "teachaid",
+ "url": "https://teachaid.fly.dev/api/agent",
+ "expected_status": [
+ 200
+ ],
+ "critical": false,
+ "attempted": 3,
+ "ok": 3,
+ "availability": 1.0,
+ "availability_target": 1.0,
+ "p95_ms": 225.3,
+ "p95_ms_target": 1500,
+ "status": "PASS",
+ "evidence_kind": "measured",
+ "probes": [
+ {
+ "status": 200,
+ "ms": 225.3,
+ "bytes": 12307,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 99.1,
+ "bytes": 12307,
+ "ok": true,
+ "error": null
+ },
+ {
+ "status": 200,
+ "ms": 101.2,
+ "bytes": 12307,
+ "ok": true,
+ "error": null
+ }
+ ]
+ }
  ]
 }

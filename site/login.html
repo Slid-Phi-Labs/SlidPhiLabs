@@ -42,25 +42,25 @@
 <script>
 document.getElementById("su").href = "/signup.html" + location.search;
 document.getElementById("f").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var fd = new FormData(e.target);
-  var err = document.getElementById("err");
-  err.textContent = "";
-  SPLAuth.login({ email: fd.get("email"), password: fd.get("password") }).then(function (j) {
-    if (!j.ok) { err.textContent = "Email or password did not match."; return; }
-    SPLAuth.goAfter(j.token);
-  });
+ e.preventDefault();
+ var fd = new FormData(e.target);
+ var err = document.getElementById("err");
+ err.textContent = "";
+ SPLAuth.login({ email: fd.get("email"), password: fd.get("password") }).then(function (j) {
+ if (!j.ok) { err.textContent = "Email or password did not match."; return; }
+ SPLAuth.goAfter(j.token);
+ });
 });
 document.getElementById("pk").addEventListener("click", function () {
-  var err = document.getElementById("err");
-  err.textContent = "";
-  try {
-    var email = document.querySelector("[name=email]").value;
-    SPLAuth.passkeyLogin(email).then(function (j) {
-      if (!j.ok) { err.textContent = "Passkey did not match."; return; }
-      SPLAuth.goAfter(j.token);
-    }).catch(function () { err.textContent = "Passkey cancelled or not available."; });
-  } catch (e) { err.textContent = "Passkey cancelled or not available."; }
+ var err = document.getElementById("err");
+ err.textContent = "";
+ try {
+ var email = document.querySelector("[name=email]").value;
+ SPLAuth.passkeyLogin(email).then(function (j) {
+ if (!j.ok) { err.textContent = "Passkey did not match."; return; }
+ SPLAuth.goAfter(j.token);
+ }).catch(function () { err.textContent = "Passkey cancelled or not available."; });
+ } catch (e) { err.textContent = "Passkey cancelled or not available."; }
 });
 </script>
 </body>

@@ -16,7 +16,7 @@ Email rule: every address below is either a publicly displayed business email on
 |---|---|
 | Domain | datadoghq.com |
 | Fit | Petabyte-scale log/metric ingestion; compression cuts their storage and egress COGS directly. |
-| Tech contact | Alexis Lê-Quôc<br>Co-founder & CTO<br>not publicly found (null - never invented) |
+| Tech contact | Alexis Le-Quoc<br>Co-founder & CTO<br>not publicly found (null - never invented) |
 | Econ contact | David Obstler<br>Chief Financial Officer<br>not publicly found (null - never invented) |
 | Sources | [tech](https://derrick-app.com/company/datadog/cto-alexis-le-quoc) | [econ](https://www.datadoghq.com/about/latest-news/press-releases/chief-financial-officer) |
 | Champion | Joel Barciauskas<br>Senior Director, Engineering<br>not publicly found (null - never invented)<br>[source](https://theorg.com/org/datadog/person/joel-barciauskas) |
@@ -293,10 +293,10 @@ Email rule: every address below is either a publicly displayed business email on
 |---|---|
 | Domain | spotify.com |
 | Fit | 650M+ users streaming lossless audio, video podcasts, audiobooks; compression cuts per-stream bandwidth and exploding content storage. |
-| Tech contact | Gustav Söderström<br>Co-Chief Executive Officer (tech co-founder)<br>not publicly found (null - never invented) |
+| Tech contact | Gustav Soderstrom<br>Co-Chief Executive Officer (tech co-founder)<br>not publicly found (null - never invented) |
 | Econ contact | Christian Luiga<br>Chief Financial Officer<br>not publicly found (null - never invented) |
 | Sources | [tech](https://stockanalysis.com/stocks/spot/company/) | [econ](https://stockanalysis.com/stocks/spot/company/) |
-| Champion | Anders Åsbrink<br>Director of Engineering, Head of Data Platform<br>not publicly found (null - never invented)<br>[source](https://se.linkedin.com/in/anders-%C3%A5sbrink-169b42) |
+| Champion | Anders Asbrink<br>Director of Engineering, Head of Data Platform<br>not publicly found (null - never invented)<br>[source](https://se.linkedin.com/in/anders-%C3%A5sbrink-169b42) |
 
 ### 27. Electronic Arts
 
@@ -505,7 +505,7 @@ Email rule: every address below is either a publicly displayed business email on
 | Domain | moodys.com |
 | Fit | Ratings plus subscription analytics platforms distributed globally; compression trims storage and client-delivery spend. |
 | Tech contact | Mona Breed<br>Chief Information Officer<br>not publicly found (null - never invented) |
-| Econ contact | Noémie Heuland<br>SVP, Chief Financial Officer<br>not publicly found (null - never invented) |
+| Econ contact | Noemie Heuland<br>SVP, Chief Financial Officer<br>not publicly found (null - never invented) |
 | Sources | [tech](https://events.moodys.com/senior-leadership-conference/mco-leadership-conference-wednesday) | [econ](https://ir.moodys.com/press-releases/news-details/2024/Moodys-Names-Noemie-Heuland-as-Chief-Financial-Officer/default.aspx) |
 | Champion | Bharat Rane<br>Director, Cloud Finops - Platform Engineering<br>not publicly found (null - never invented)<br>[source](https://theorg.com/org/moodys/person/bharat-rane) |
 

@@ -14,13 +14,13 @@ The language for talking to relational databases is **SQL** (Structured Query La
 
 ```sql
 CREATE TABLE accounts (
-    id            INTEGER PRIMARY KEY,
-    owner         TEXT NOT NULL,
-    balance_cents INTEGER NOT NULL DEFAULT 0
+ id INTEGER PRIMARY KEY,
+ owner TEXT NOT NULL,
+ balance_cents INTEGER NOT NULL DEFAULT 0
 );
 ```
 
-This declares the contract: an `accounts` table where every row has an integer `id` that uniquely identifies it (the **primary key**), a text `owner` that must be present, and an integer `balance_cents` defaulting to zero. Note the money is stored in *cents* as an integer - a professional habit you'll meet everywhere, because floating-point arithmetic and money are a famously bad marriage (0.1 + 0.2 ≠ 0.3 in binary floating point; Chapter 3's algebra of certainty has limits, and this is one of them).
+This declares the contract: an `accounts` table where every row has an integer `id` that uniquely identifies it (the **primary key**), a text `owner` that must be present, and an integer `balance_cents` defaulting to zero. Note the money is stored in *cents* as an integer - a professional habit you'll meet everywhere, because floating-point arithmetic and money are a famously bad marriage (0.1 + 0.2 != 0.3 in binary floating point; Chapter 3's algebra of certainty has limits, and this is one of them).
 
 ```sql
 INSERT INTO accounts (owner, balance_cents) VALUES ('Maya', 10000);
@@ -41,7 +41,7 @@ Here's the performance question SQL's declarativism raises: *how* does the datab
 
 An **index** is a data structure - usually a **B-tree** - maintained alongside the table that makes lookups fast. Think of the card catalog in an old library: instead of walking every shelf (full scan), you consult the alphabetized drawers (index) and go straight to the right shelf. A B-tree is a balanced tree where each node branches many ways; finding a key means walking from the root to a leaf, one decision per level.
 
-Quantify it. A binary search over a million sorted entries needs about **20 comparisons** (2^20 ≈ 1,048,576) instead of 1,000,000 - a fifty-thousand-fold reduction. Real B-trees do better still: each node holds hundreds of keys, so a million-row index is typically only 3-4 levels deep, meaning a lookup costs a handful of disk reads instead of a million. The price: every write must update the index too, and indexes consume space. So you index the columns you query by, and you don't index everything - engineering is the art of paying for only what you use.
+Quantify it. A binary search over a million sorted entries needs about **20 comparisons** (2^20 ~= 1,048,576) instead of 1,000,000 - a fifty-thousand-fold reduction. Real B-trees do better still: each node holds hundreds of keys, so a million-row index is typically only 3-4 levels deep, meaning a lookup costs a handful of disk reads instead of a million. The price: every write must update the index too, and indexes consume space. So you index the columns you query by, and you don't index everything - engineering is the art of paying for only what you use.
 
 ```sql
 CREATE INDEX idx_balance ON accounts(balance_cents);
@@ -93,37 +93,37 @@ But infrastructure is not the destination. Nobody wakes up excited about a B-tre
 ## Build it
 
 1. **Feel the index.** You'll need `sqlite3` (install it if missing - it's a single small package on every platform). Then:
-   ```
-   sqlite3 demo.db "CREATE TABLE logs(id INTEGER PRIMARY KEY, level TEXT, msg TEXT);"
-   python3 -c "
-   import sqlite3, random
-   db = sqlite3.connect('demo.db')
-   db.executemany('INSERT INTO logs(level,msg) VALUES (?,?)',
-       [(random.choice(['INFO','WARN','ERROR']), f'msg-{i}') for i in range(100000)])
-   db.commit()"
-   sqlite3 demo.db ".timer on" "SELECT COUNT(*) FROM logs WHERE level='ERROR';"
-   ```
-   Note the time. Now `sqlite3 demo.db "CREATE INDEX idx_level ON logs(level);"` and run the timed query again. Same question, same answer - wildly different time. You just measured O(n) versus O(log n) with your own hands.
+ ```
+ sqlite3 demo.db "CREATE TABLE logs(id INTEGER PRIMARY KEY, level TEXT, msg TEXT);"
+ python3 -c "
+ import sqlite3, random
+ db = sqlite3.connect('demo.db')
+ db.executemany('INSERT INTO logs(level,msg) VALUES (?,?)',
+ [(random.choice(['INFO','WARN','ERROR']), f'msg-{i}') for i in range(100000)])
+ db.commit()"
+ sqlite3 demo.db ".timer on" "SELECT COUNT(*) FROM logs WHERE level='ERROR';"
+ ```
+ Note the time. Now `sqlite3 demo.db "CREATE INDEX idx_level ON logs(level);"` and run the timed query again. Same question, same answer - wildly different time. You just measured O(n) versus O(log n) with your own hands.
 2. **Watch money vanish (then save it).** Save this as `bank.py` and run it:
-   ```python
-   import sqlite3
-   db = sqlite3.connect('/tmp/bank.db')
-   db.execute("CREATE TABLE IF NOT EXISTS accounts(owner TEXT PRIMARY KEY, balance_cents INTEGER)")
-   db.execute("DELETE FROM accounts")
-   db.executemany("INSERT INTO accounts VALUES (?,?)", [('Maya', 10000), ('Julian', 5000)])
-   db.commit()
+ ```python
+ import sqlite3
+ db = sqlite3.connect('/tmp/bank.db')
+ db.execute("CREATE TABLE IF NOT EXISTS accounts(owner TEXT PRIMARY KEY, balance_cents INTEGER)")
+ db.execute("DELETE FROM accounts")
+ db.executemany("INSERT INTO accounts VALUES (?,?)", [('Maya', 10000), ('Julian', 5000)])
+ db.commit()
 
-   def transfer_no_txn(db, amount):
-       db.isolation_level = None  # autocommit: each statement commits alone
-       db.execute("UPDATE accounts SET balance_cents = balance_cents - ? WHERE owner='Maya'", (amount,))
-       raise RuntimeError("power cut!")  # crash between the two writes
-       db.execute("UPDATE accounts SET balance_cents = balance_cents + ? WHERE owner='Julian'", (amount,))
+ def transfer_no_txn(db, amount):
+ db.isolation_level = None # autocommit: each statement commits alone
+ db.execute("UPDATE accounts SET balance_cents = balance_cents - ? WHERE owner='Maya'", (amount,))
+ raise RuntimeError("power cut!") # crash between the two writes
+ db.execute("UPDATE accounts SET balance_cents = balance_cents + ? WHERE owner='Julian'", (amount,))
 
-   try:
-       transfer_no_txn(db, 3000)
-   except RuntimeError:
-       pass
-   print(db.execute("SELECT * FROM accounts").fetchall())
-   ```
-   Maya lost $30.00 and Julian never received it - 3,000 cents destroyed by a crash between two statements. Now fix it: wrap the two updates in a transaction (`with db:` commits on success and rolls back on exception) and confirm the balances are unchanged after the simulated crash. That's atomicity, and you now understand viscerally why it exists.
+ try:
+ transfer_no_txn(db, 3000)
+ except RuntimeError:
+ pass
+ print(db.execute("SELECT * FROM accounts").fetchall())
+ ```
+ Maya lost $30.00 and Julian never received it - 3,000 cents destroyed by a crash between two statements. Now fix it: wrap the two updates in a transaction (`with db:` commits on success and rolls back on exception) and confirm the balances are unchanged after the simulated crash. That's atomicity, and you now understand viscerally why it exists.
 3. **Take a side in CAP - in writing.** Pick two applications: (a) a bank ledger, (b) a social network's like counter. For each, write one paragraph: during a network partition, do you choose consistency or availability, and why? There are defensible answers on both sides for (b); for (a) there is really one. The point isn't the answer - it's that you can now *see* the trade-off instead of stumbling into it.

@@ -1,6 +1,6 @@
 # How to get working X (@slidphilabs) API keys - plain English
 
-You do **not** need API keys to post manually.  
+You do **not** need API keys to post manually. 
 Open https://x.com/compose and paste the thread from `X_THREAD_SITE_BREATHES.md`.
 
 Use this guide only if you want **automated** posts (scripts, MidPoint, agents).
@@ -40,10 +40,10 @@ Also accepted: `X_ACCESS_TOKEN_SECRET` (same as Access Secret).
 
 1. Log out of personal X if needed.
 2. Log in as **@slidphilabs** (the account that should own the posts).
-3. Open: **https://developer.x.com**  
-   (or **https://console.x.com** if they redirect you - same ecosystem).
+3. Open: **https://developer.x.com** 
+ (or **https://console.x.com** if they redirect you - same ecosystem).
 
-If X asks you to "sign up as a developer" / accept terms / describe use case, do it.  
+If X asks you to "sign up as a developer" / accept terms / describe use case, do it. 
 Use case example (honest):
 
 > Post product updates and proof metrics for Slid Phi Labs (our own account only). No scraping, no spam.
@@ -62,22 +62,22 @@ In the App settings:
 2. Enable **OAuth 1.0a**.
 3. App permissions: **Read and write** (not Read only).
 4. Type of app: **Web App** or **Native** is fine for server posting.
-5. Callback URL (required field even if unused):  
-   `https://www.slidphilabs.com/`  
-   Website URL: `https://www.slidphilabs.com/`
+5. Callback URL (required field even if unused): 
+ `https://www.slidphilabs.com/` 
+ Website URL: `https://www.slidphilabs.com/`
 6. Save.
 
 ### 4) Generate **Access Token and Secret** (user context)
 
 1. Open the App -> **Keys and tokens**.
 2. Under **Authentication Tokens** / Access Token:
-   - Click **Generate** (or Regenerate).
+ - Click **Generate** (or Regenerate).
 3. Confirm the UI says permissions are **Read and write** (or "Created with Read and Write").
 4. Copy **all four**:
-   - API Key  
-   - API Key Secret  
-   - Access Token  
-   - Access Token Secret  
+ - API Key 
+ - API Key Secret 
+ - Access Token 
+ - Access Token Secret 
 
 **Critical:** If you ever change Read -> Read and write, you **must regenerate** the Access Token pair again.
 
@@ -101,7 +101,7 @@ MIDPOINT_X_POSTING=0
 Optional for Slid-only env file:
 
 ```bash
-# /home/cee/projects/SlidPhiLabs/.env.x  (create, chmod 600)
+# /home/cee/projects/SlidPhiLabs/.env.x (create, chmod 600)
 ```
 
 ### 6) Verify before posting
@@ -122,7 +122,7 @@ MIDPOINT_X_POSTING=1
 
 ### 7) Billing / Free tier reality check (2025-2026)
 
-X has moved around Free / pay-per-use / credit models.  
+X has moved around Free / pay-per-use / credit models. 
 If Keys look correct but post still fails with **403 / payment / access level**:
 
 - Open Developer Console billing / credits.

@@ -8,65 +8,65 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="lantern" aria-hidden="true"></span><strong>ArN Workspace</strong><span class="sub">Agent Rider Network</span></div>
-  <div class="demo-badge" role="note">DEMO FIXTURES - local prototype, no live credentials, not deployed</div>
-  <div id="health" class="health">connecting...</div>
+ <div class="brand"><span class="lantern" aria-hidden="true"></span><strong>ArN Workspace</strong><span class="sub">Agent Rider Network</span></div>
+ <div class="demo-badge" role="note">DEMO FIXTURES - local prototype, no live credentials, not deployed</div>
+ <div id="health" class="health">connecting...</div>
 </header>
 
 <main class="layout">
-  <!-- Left rail: riders / agents / sessions -->
-  <aside class="rail" aria-label="Riders and sessions">
-    <h2>Riders</h2>
-    <ul id="riders" class="list"></ul>
-    <h2>Sessions</h2>
-    <ul id="sessions" class="list"></ul>
-    <h2>Standing Orders</h2>
-    <ul id="standing" class="notes"></ul>
-  </aside>
+ <!-- Left rail: riders / agents / sessions -->
+ <aside class="rail" aria-label="Riders and sessions">
+ <h2>Riders</h2>
+ <ul id="riders" class="list"></ul>
+ <h2>Sessions</h2>
+ <ul id="sessions" class="list"></ul>
+ <h2>Standing Orders</h2>
+ <ul id="standing" class="notes"></ul>
+ </aside>
 
-  <!-- Center: mandate canvas + live run timeline -->
-  <section class="center" aria-label="Mandate canvas">
-    <div class="mandate-head">
-      <h1 id="mandate-title">Mandate</h1>
-      <span id="mandate-id" class="mono"></span>
-      <span id="leg-progress" class="progress" aria-live="polite"></span>
-    </div>
-    <div class="cols">
-      <div class="card"><h3>Orders <span class="aka">requirements</span></h3><ul id="orders" class="notes"></ul></div>
-      <div class="card"><h3>Route <span class="aka">plan</span></h3><ol id="route" class="notes"></ol></div>
-    </div>
-    <div class="card">
-      <h3>Legs <span class="aka">tasks - click to toggle (demo mandate)</span></h3>
-      <ul id="legs" class="legs"></ul>
-    </div>
-    <div class="card">
-      <h3>Sentries <span class="aka">event triggers</span></h3>
-      <ul id="sentries" class="notes"></ul>
-    </div>
-    <div class="card">
-      <h3>Live run timeline</h3>
-      <ol id="timeline" class="timeline"></ol>
-    </div>
-  </section>
+ <!-- Center: mandate canvas + live run timeline -->
+ <section class="center" aria-label="Mandate canvas">
+ <div class="mandate-head">
+ <h1 id="mandate-title">Mandate</h1>
+ <span id="mandate-id" class="mono"></span>
+ <span id="leg-progress" class="progress" aria-live="polite"></span>
+ </div>
+ <div class="cols">
+ <div class="card"><h3>Orders <span class="aka">requirements</span></h3><ul id="orders" class="notes"></ul></div>
+ <div class="card"><h3>Route <span class="aka">plan</span></h3><ol id="route" class="notes"></ol></div>
+ </div>
+ <div class="card">
+ <h3>Legs <span class="aka">tasks - click to toggle (demo mandate)</span></h3>
+ <ul id="legs" class="legs"></ul>
+ </div>
+ <div class="card">
+ <h3>Sentries <span class="aka">event triggers</span></h3>
+ <ul id="sentries" class="notes"></ul>
+ </div>
+ <div class="card">
+ <h3>Live run timeline</h3>
+ <ol id="timeline" class="timeline"></ol>
+ </div>
+ </section>
 
-  <!-- Right inspector -->
-  <aside class="inspector" aria-label="Inspector">
-    <h2>Inspector</h2>
-    <section class="card"><h3>Signed credential scopes</h3><div id="credential"></div></section>
-    <section class="card"><h3>JWKS status</h3><div id="jwks"></div></section>
-    <section class="card"><h3>Policy</h3><div id="policy"></div></section>
-    <section class="card"><h3>Approvals</h3><div id="approvals"></div></section>
-    <section class="card"><h3>Budget</h3><div id="budget"></div></section>
-    <section class="card"><h3>Traces</h3><div id="traces"></div></section>
-    <section class="card"><h3>Receipts</h3><div id="receipts"></div></section>
-    <section class="card"><h3>Canonical schemas</h3><div id="schemas" class="mono small"></div></section>
-  </aside>
+ <!-- Right inspector -->
+ <aside class="inspector" aria-label="Inspector">
+ <h2>Inspector</h2>
+ <section class="card"><h3>Signed credential scopes</h3><div id="credential"></div></section>
+ <section class="card"><h3>JWKS status</h3><div id="jwks"></div></section>
+ <section class="card"><h3>Policy</h3><div id="policy"></div></section>
+ <section class="card"><h3>Approvals</h3><div id="approvals"></div></section>
+ <section class="card"><h3>Budget</h3><div id="budget"></div></section>
+ <section class="card"><h3>Traces</h3><div id="traces"></div></section>
+ <section class="card"><h3>Receipts</h3><div id="receipts"></div></section>
+ <section class="card"><h3>Canonical schemas</h3><div id="schemas" class="mono small"></div></section>
+ </aside>
 </main>
 
 <!-- Bottom: event / terminal stream -->
 <footer class="terminal" aria-label="Event stream">
-  <div class="term-head"><strong>Event stream</strong><span class="aka">terminal - owner decisions + demo actions</span></div>
-  <ol id="events" class="events" aria-live="polite"></ol>
+ <div class="term-head"><strong>Event stream</strong><span class="aka">terminal - owner decisions + demo actions</span></div>
+ <ol id="events" class="events" aria-live="polite"></ol>
 </footer>
 
 <script src="/app.js"></script>

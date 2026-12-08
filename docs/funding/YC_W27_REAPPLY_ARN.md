@@ -1,16 +1,16 @@
 # YC Winter 2027 | RE-APPLICATION (growth entry)
 
-**Purpose of 2nd entry:** Prove the lab is a different machine than the first draft.  
-First draft led with hosted lossless compression (PCC) + adjacent seats.  
+**Purpose of 2nd entry:** Prove the lab is a different machine than the first draft. 
+First draft led with hosted lossless compression (PCC) + adjacent seats. 
 This entry leads with **ArN - the product OS for agents**, powered by the **PSI (Persistent Super Intelligence) thrift & memory engine**, with **CuNi** as exactness co-lead.
 
-**Batch:** Winter 2027 (Jan-Mar, San Francisco) - late applications still accepted after Nov 2 on-time deadline.  
-**Prior draft URL (do not submit as-is):** https://apply.ycombinator.com/apps/0d081c3f-fc53-477d-a625-ea389b783989/edit  
-**Company:** Slid Phi Labs, Inc. (Delaware C-corp, file 10826980) | EIN on file | Carta corp 4651124  
-**Founder login historically:** agentrider / corey@slidphilabs.com  
+**Batch:** Winter 2027 (Jan-Mar, San Francisco) - late applications still accepted after Nov 2 on-time deadline. 
+**Prior draft URL (do not submit as-is):** https://apply.ycombinator.com/apps/0d081c3f-fc53-477d-a625-ea389b783989/edit 
+**Company:** Slid Phi Labs, Inc. (Delaware C-corp, file 10826980) | EIN on file | Carta corp 4651124 
+**Founder login historically:** agentrider / corey@slidphilabs.com 
 
-**Do not Submit until:** founder 1-min video recorded + Corey exact-word **submit**.  
-**SF attendance:** YES (confirmed).  
+**Do not Submit until:** founder 1-min video recorded + Corey exact-word **submit**. 
+**SF attendance:** YES (confirmed). 
 **Fill mode:** overwrite existing draft `0d081c3f-...` (not a second parallel app).
 
 ---
@@ -19,16 +19,16 @@ This entry leads with **ArN - the product OS for agents**, powered by the **PSI 
 
 **Company name:** Slid Phi Labs
 
-**Describe what your company does (≤50 chars):**  
+**Describe what your company does (<=50 chars):** 
 Product OS to run and govern agents.
 
 **Company URL:** https://www.slidphilabs.com
 
-**Demo / product (primary):** https://spl-arn.fly.dev  
-**Engine shop (PSI):** https://www.slidphilabs.com/persist  
-**OS facts:** https://spl-arn.fly.dev/llms.txt | /healthz  
-**Identity engine:** https://agentrider.fly.dev  
-**CuNi Studio:** https://spl-cuni-studio.fly.dev  
+**Demo / product (primary):** https://spl-arn.fly.dev 
+**Engine shop (PSI):** https://www.slidphilabs.com/persist 
+**OS facts:** https://spl-arn.fly.dev/llms.txt | /healthz 
+**Identity engine:** https://agentrider.fly.dev 
+**CuNi Studio:** https://spl-cuni-studio.fly.dev 
 
 ---
 
@@ -59,7 +59,7 @@ ArN (Agent Rider Network) is a product OS for agents and the humans who run them
 
 Agent stacks shipped frameworks and gateways before they shipped an operating system. Spend is opaque, identity is a .env, tool policy is deny-by-default nowhere, and "memory" often means dumping more tokens. Training-time alignment shapes tendencies; we build the complementary layer - enforceable, auditable constraints at **run time**, independent of the model underneath.
 
-The difference between governance as a feature and governance as a layer is the difference between a **seatbelt** and a **chassis**. We treat thrift as an engine (PSI) and governance as OS services (Passport, MandateChain, Tollkeeper, bonds) - with receipts. We publish honest meters: cache ≠ cost; fold-demo labeled; no savings guarantee. Most agent infra pitches sell orchestration theater. We sell a desk with a ledger.
+The difference between governance as a feature and governance as a layer is the difference between a **seatbelt** and a **chassis**. We treat thrift as an engine (PSI) and governance as OS services (Passport, MandateChain, Tollkeeper, bonds) - with receipts. We publish honest meters: cache != cost; fold-demo labeled; no savings guarantee. Most agent infra pitches sell orchestration theater. We sell a desk with a ledger.
 
 (Coverage tone / longer form: `LETTSCORE-SLIDPHI-COVERAGE-YCSAFE.md` - no "years ahead," products named.)
 
@@ -67,8 +67,8 @@ The difference between governance as a feature and governance as a layer is the 
 
 ## Who needs this?
 
-1. **Teams running multi-agent / MCP stacks** that need one workspace, budgets, and mandate trails - not five dashboards.  
-2. **Operators** who feel agent spend like a second cloud bill and want PSI-style thrift under the same account.  
+1. **Teams running multi-agent / MCP stacks** that need one workspace, budgets, and mandate trails - not five dashboards. 
+2. **Operators** who feel agent spend like a second cloud bill and want PSI-style thrift under the same account. 
 3. **Builders** who need signed identity (Rider) and exactness gates (CuNi) before agents hold wallets.
 
 Named logos: none yet. Traction is live product + pilot + measured engine corpus. Do not invent customers.
@@ -77,10 +77,10 @@ Named logos: none yet. Traction is live product + pilot + measured engine corpus
 
 ## Competitors (who you fear)
 
-- **Hyperscaler agent runtimes** (e.g. Bedrock AgentCore) - isolation/microVMs we do not claim yet.  
-- **Eval / control planes** (LangSmith) - time-travel evals; honest gap.  
-- **Gateways** (Portkey, Cloudflare MCP portals) - routing without a mandate + thrift OS.  
-- **Frameworks** (LangGraph, CrewAI, ADK) - build kits, not team OS + meter ledger.  
+- **Hyperscaler agent runtimes** (e.g. Bedrock AgentCore) - isolation/microVMs we do not claim yet. 
+- **Eval / control planes** (LangSmith) - time-travel evals; honest gap. 
+- **Gateways** (Portkey, Cloudflare MCP portals) - routing without a mandate + thrift OS. 
+- **Frameworks** (LangGraph, CrewAI, ADK) - build kits, not team OS + meter ledger. 
 
 We win on product-OS framing + thrift honesty + fail-closed governance, not on pretending to be a foundation model.
 
@@ -88,9 +88,9 @@ We win on product-OS framing + thrift honesty + fail-closed governance, not on p
 
 ## Equity / funding
 
-- Prior funding: **none** raised (grants/apps in flight do not count as equity).  
-- Cap table: Corey Ptaszenski ~100% until a round; tracked on Carta.  
-- Entity: **Slid Phi Labs, Inc.**, Delaware C-corp, file **10826980**.  
+- Prior funding: **none** raised (grants/apps in flight do not count as equity). 
+- Cap table: Corey Ptaszenski ~100% until a round; tracked on Carta. 
+- Entity: **Slid Phi Labs, Inc.**, Delaware C-corp, file **10826980**. 
 - Ask context: $500k pre-seed shaped; YC standard deal if accepted.
 
 ---
@@ -109,22 +109,22 @@ We win on product-OS framing + thrift honesty + fail-closed governance, not on p
 
 ## Other fields
 
-**How did you hear about YC?** Prior application / public batches / other founders.  
-**Where do you live?** Cherry Hill, New Jersey, USA.  
-**Can you be in SF for the batch?** **YES** (confirmed 2026-12-03).  
-**Tech stack:** Python ArN OS on Fly, Node lab site, PSI thrift engine, Rider JWKS, CuNi/Rust, Stripe, x402, AwLPay, MCP/A2A.  
-**Category:** B2B / developer tools / AI infrastructure.  
+**How did you hear about YC?** Prior application / public batches / other founders. 
+**Where do you live?** Cherry Hill, New Jersey, USA. 
+**Can you be in SF for the batch?** **YES** (confirmed 2026-12-03). 
+**Tech stack:** Python ArN OS on Fly, Node lab site, PSI thrift engine, Rider JWKS, CuNi/Rust, Stripe, x402, AwLPay, MCP/A2A. 
+**Category:** B2B / developer tools / AI infrastructure. 
 **Progress since last apply:** Point to this doc's "How far along" then/now list.
 
 ---
 
 ## Submit checklist
 
-- [x] SF attendance = YES  
-- [ ] 60s video uploaded  
-- [ ] Answers pasted into apply.ycombinator.com (overwrite draft `0d081c3f-...`)  
-- [ ] Demo URL = https://spl-arn.fly.dev  
-- [ ] No "#1", no invented ARR, no Combined GC internals  
-- [ ] Corey exact-word **submit**  
+- [x] SF attendance = YES 
+- [ ] 60s video uploaded 
+- [ ] Answers pasted into apply.ycombinator.com (overwrite draft `0d081c3f-...`) 
+- [ ] Demo URL = https://spl-arn.fly.dev 
+- [ ] No "#1", no invented ARR, no Combined GC internals 
+- [ ] Corey exact-word **submit** 
 
 After submit: keep shipping ArN; interview ~10 min; bring healthz + dated meters.

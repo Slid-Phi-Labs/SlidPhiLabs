@@ -22,22 +22,22 @@ proxy it, so one entry lights up every rail at once.
 ## Adding a product to every rail
 
 1. One entry in `PRODUCT_CATALOG` (sku, `amount_cents`, `stripe` pay
-   link, `kind`, `list: true`, `blurb`). This alone enables API
-   (x402 402-flow + Stripe dynamic checkout + invoice), CLI
-   (`spl-pps buy --sku X`), MCP (`spl_pps_x402_buy`), and SDK
-   (`x402BuyProduct`).
+ link, `kind`, `list: true`, `blurb`). This alone enables API
+ (x402 402-flow + Stripe dynamic checkout + invoice), CLI
+ (`spl-pps buy --sku X`), MCP (`spl_pps_x402_buy`), and SDK
+ (`x402BuyProduct`).
 2. Aliases in `SKU_ALIASES` only for human-friendly shortcuts.
 3. Fulfillment in `buildDeliverable` (`access-verify.js`): instant
-   branch for license grants (mirror the psi-seat branch); written or
-   scheduled goods ride the generic human-fulfilled path.
+ branch for license grants (mirror the psi-seat branch); written or
+ scheduled goods ride the generic human-fulfilled path.
 4. Legal truth in `licensing.json` `skus` (the license files point
-   here). Machine discovery (`agents.json`, `llms.txt`, `ai.txt`)
-   follows automatically on the next discovery sync.
+ here). Machine discovery (`agents.json`, `llms.txt`, `ai.txt`)
+ follows automatically on the next discovery sync.
 
 ## Explicit non-rails
 
 - The SDK never executes payment: no `pay()` that signs, no key
-  storage, no dev-bypass outside local testing.
+ storage, no dev-bypass outside local testing.
 - The MCP server never invents SKUs: unknown sku -> 400 with the
-  catalog, never a guess.
+ catalog, never a guess.
 - Support/consulting/gifts never ride MCP purchase: quote only.

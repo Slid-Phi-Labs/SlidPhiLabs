@@ -1,23 +1,23 @@
 {
-  "schema": "arn.solidify.s009.price_discovery.v1",
-  "at": "2026-12-06T23:59:19Z",
-  "before": {
-    "has_token": false,
-    "has_math_tokens": false,
-    "has_products_arn": false,
-    "math_arn_keys": []
-  },
-  "after": {
-    "has_token": true,
-    "usd_cents_per_token": 1,
-    "has_math_tokens": true,
-    "has_products_arn": true
-  },
-  "live_arn_forms_peg_usd_cents_per_token": 1,
-  "book_matches_live_peg": true,
-  "pack_ok": true,
-  "team_ok": true,
-  "assert_ok": true,
-  "note": "Local pricing.json updated to carry ArN peg + SKUs matching live /api/payments/forms and app/tokens.py. Site Fly deploy still needs ship_go.",
-  "pricing_json": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site\\pricing.json"
+ "schema": "arn.solidify.s009.price_discovery.v1",
+ "at": "2026-12-06T23:59:19Z",
+ "before": {
+ "has_token": false,
+ "has_math_tokens": false,
+ "has_products_arn": false,
+ "math_arn_keys": []
+ },
+ "after": {
+ "has_token": true,
+ "usd_cents_per_token": 1,
+ "has_math_tokens": true,
+ "has_products_arn": true
+ },
+ "live_arn_forms_peg_usd_cents_per_token": 1,
+ "book_matches_live_peg": true,
+ "pack_ok": true,
+ "team_ok": true,
+ "assert_ok": true,
+ "note": "Local pricing.json updated to carry ArN peg + SKUs matching live /api/payments/forms and app/tokens.py. Site Fly deploy still needs ship_go.",
+ "pricing_json": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site\\pricing.json"
 }

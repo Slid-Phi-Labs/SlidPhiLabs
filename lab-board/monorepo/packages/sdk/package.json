@@ -1,40 +1,40 @@
 {
-  "description": "Lab identity, CuNi silent-error rules, Warrant verify client, and Streamable-HTTP MCP client.",
-  "name": "@slidphi/sdk",
-  "version": "0.2.0",
-  "type": "module",
-  "main": "index.mjs",
-  "scripts": {
-    "test": "node --test sdk.test.mjs"
-  },
-  "exports": {
-    ".": "./index.mjs"
-  },
-  "license": "MIT",
-  "homepage": "https://www.slidphilabs.com",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Slid-Phi-Labs/SlidPhiLabs.git",
-    "directory": "lab-board/monorepo/packages/sdk"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "files": [
-    "index.mjs",
-    "README.md",
-    "CHANGELOG.md",
-    "SECURITY.md",
-    "NOTICE",
-    "PERF.md"
-  ],
-  "keywords": [
-    "slidphi",
-    "arn",
-    "warrant",
-    "mcp",
-    "cuni",
-    "identity"
-  ],
-  "author": "Slid Phi Labs <corey@slidphilabs.com>"
+ "description": "Lab identity, CuNi silent-error rules, Warrant verify client, and Streamable-HTTP MCP client.",
+ "name": "@slidphi/sdk",
+ "version": "0.2.0",
+ "type": "module",
+ "main": "index.mjs",
+ "scripts": {
+ "test": "node --test sdk.test.mjs"
+ },
+ "exports": {
+ ".": "./index.mjs"
+ },
+ "license": "MIT",
+ "homepage": "https://www.slidphilabs.com",
+ "repository": {
+ "type": "git",
+ "url": "git+https://github.com/Slid-Phi-Labs/SlidPhiLabs.git",
+ "directory": "lab-board/monorepo/packages/sdk"
+ },
+ "publishConfig": {
+ "access": "public"
+ },
+ "files": [
+ "index.mjs",
+ "README.md",
+ "CHANGELOG.md",
+ "SECURITY.md",
+ "NOTICE",
+ "PERF.md"
+ ],
+ "keywords": [
+ "slidphi",
+ "arn",
+ "warrant",
+ "mcp",
+ "cuni",
+ "identity"
+ ],
+ "author": "Slid Phi Labs <corey@slidphilabs.com>"
 }

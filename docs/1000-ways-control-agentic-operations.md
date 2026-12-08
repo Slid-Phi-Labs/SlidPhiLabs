@@ -1,6 +1,6 @@
 # 1000 Ways to Control Agentic Operations
 
-**Slid Phi Labs | ArN OS / PSI thrift engine**  
+**Slid Phi Labs | ArN OS / PSI thrift engine** 
 Catalog date: 2026-12-03 | Exactly **1000** concrete controls
 
 ## Why this exists

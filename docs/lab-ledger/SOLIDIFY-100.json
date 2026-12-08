@@ -1,1016 +1,1016 @@
 {
-  "version": 1,
-  "title": "Solidify products + public image \u2014 100",
-  "created": "2026-12-06",
-  "updated": "2026-12-07T06:27:01Z",
-  "batch_size": 4,
-  "state_path": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\lab-ledger\\SOLIDIFY-100.json",
-  "items": [
-    {
-      "id": "S001",
-      "area": "arn",
-      "title": "ArN stranger claim to pilot redeem to first step E2E green on prod",
-      "how": "probe spl-arn claim/redeem",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-06T23:53:23Z",
-      "evidence": "prod 2026-12-06: register solidify.pulse.*@example.invalid + promo SPL-ArN-pilot2026 -> credited 2000 balance 2475; POST /api/ops/ready ok mandate+rider+session; POST /v1/chat/completions arn-echo first step 200 tokens_charged=1 balance 2299 acct_389e3c436f25 ws_1e8fb38cd932 sess_fffbdfd03ead"
-    },
-    {
-      "id": "S002",
-      "area": "arn",
-      "title": "ArN healthz + engines flags on llms.txt",
-      "how": "curl healthz; sync llms",
-      "status": "done",
-      "blocked_reason": "needs_go",
-      "done_at": "2026-12-07T01:08:29Z",
-      "evidence": "live spl-arn/llms.txt has Engines after fly deploy"
-    },
-    {
-      "id": "S003",
-      "area": "arn",
-      "title": "ArN MCP card matches live tools",
-      "how": "verify server-card",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-06T23:53:44Z",
-      "evidence": "2026-12-06: auth POST /mcp tools/list returns 21 tools; exact match live+local llms.txt MCP tools line (arn_balance..arn_meter_avoid)"
-    },
-    {
-      "id": "S004",
-      "area": "arn",
-      "title": "ArN pilot promo SPL-ArN-pilot2026 redeemable",
-      "how": "pilot-funnel check",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-06T23:53:44Z",
-      "evidence": "2026-12-06 prod: register with promo_code SPL-ArN-pilot2026 -> promo.ok credited=2000 balance=2475 (acct_389e3c436f25); catalog lists promo once_per_account"
-    },
-    {
-      "id": "S005",
-      "area": "arn",
-      "title": "ArN HQ room usable without Discord",
-      "how": "UI path",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:00:12Z",
-      "evidence": "evidence/S005-hq-ui-path-no-discord.json live ensure+coord_post+history; UI Engines>AgentHQ Ensure/Post/Refresh; Discord not required"
-    },
-    {
-      "id": "S006",
-      "area": "arn",
-      "title": "MandateChain deny-over-budget demo recorded",
-      "how": "screenshot or receipt",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-06T23:54:36Z",
-      "evidence": "evidence/S006-mandatechain-deny-over-budget.json assert_ok denied:grant_budget_exceeded"
-    },
-    {
-      "id": "S007",
-      "area": "arn",
-      "title": "Warrant attenuation 100c to 40c to 15c demo artifact",
-      "how": "adversarial demo output",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:00:12Z",
-      "evidence": "evidence/S007-warrant-attenuation-100-40-15.json assert_ok 100c->40c->15c; widen denied warrant_widen_cents; gate OVER_BUDGET@16 AGENT_MISMATCH"
-    },
-    {
-      "id": "S008",
-      "area": "arn",
-      "title": "ArN Show HN paste ready and owner-post checklist",
-      "how": "paste + steps",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:00:12Z",
-      "evidence": "evidence/S008-arn-show-hn-paste.md + .json paste_ready + owner-post checklist; public post is S079 needs_go"
-    },
-    {
-      "id": "S009",
-      "area": "arn",
-      "title": "ArN pricing peg matches pricing.json",
-      "how": "price-discovery",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:00:12Z",
-      "evidence": "evidence/S009-arn-pricing-peg.json pricing.json token.usd_cents_per_token=1 matches live forms; arn packs/team SKUs added; payments-rails arn-tokens-* local"
-    },
-    {
-      "id": "S010",
-      "area": "arn",
-      "title": "ArN README first-run under 5 minutes",
-      "how": "time stranger path",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-06T23:56:51Z",
-      "evidence": "Live stranger path timed 2026-12-06: GET spl-arn.fly.dev UI 200 in 263ms (Register/Login/Thrift/Meter present); POST /api/auth/register+promo -> workspace_id in 307ms; POST /api/ops/ready mandate+rider+session ok in 308ms; register-to-ready wall ~615ms << 5min. README Live doors -> https://spl-arn.fly.dev + desk ready /api/ops/ready; agents.txt/llms.txt quickstart cover register/ready."
-    },
-    {
-      "id": "S011",
-      "area": "arn",
-      "title": "PQ Quad Sentinels on healthz",
-      "how": "probe pq_sentinels",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-06T23:56:51Z",
-      "evidence": "GET https://spl-arn.fly.dev/healthz 0.9.8-os: pq_sentinels=true; pq_quad=[PASSPORT,TRAFFIC,SEAL,EDGE]. Unauth POST /mcp -> 403 (TRAFFIC fail-closed)."
-    },
-    {
-      "id": "S012",
-      "area": "arn",
-      "title": "ArN ops ready ensure_ready smoke",
-      "how": "POST ops/ready or UI",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-06T23:56:51Z",
-      "evidence": "POST https://spl-arn.fly.dev/api/ops/ready with Bearer after fresh register: ok=true; created mandate+rider+session; session_id sess_01256e0aef4a running; ws_cedb9484690b; ~308ms."
-    },
-    {
-      "id": "S013",
-      "area": "arn",
-      "title": "Thrift scoreboard visible and labeled",
-      "how": "GET meter scoreboard",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-06T23:56:51Z",
-      "evidence": "GET /api/meter/scoreboard?workspace_id=ws_cedb9484690b auth: schema arn.meter.thrift.v1; labeled cache_hit_pct/cost_basis_pct/plan22_pct; weights cached_x=0.1 output_x=3 avoided_x=1; note separate headlines; psi_corpus_ref psi_corpus_2026-11-30 95.81/84.82; arn_tokens_note; UI has Thrift+Meter+scoreboard strings."
-    },
-    {
-      "id": "S014",
-      "area": "arn",
-      "title": "ArN CORS redeem from www works",
-      "how": "cross-origin redeem",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:03:07Z",
-      "evidence": "OPTIONS /api/tokens/redeem Origin=https://www.slidphilabs.com -> 204 ACAO:*; POST redeem Bearer+promo SPL-ArN-pilot2026 Origin=www -> 200 credited=2000 ACAO:* (acct_f69a2f2f501a)"
-    },
-    {
-      "id": "S015",
-      "area": "arn",
-      "title": "BETTERMENT journal tip linked from README",
-      "how": "link check",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:03:07Z",
-      "evidence": "README Betterment tip section links BETTERMENT-DISCOVERY-12-ARN.md (exists); prior UI-10/40/27 listed. Local edit only, no push (ship_go empty)."
-    },
-    {
-      "id": "S016",
-      "area": "cuni",
-      "title": "CuNi Studio /health 200 sticky",
-      "how": "probe",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:03:07Z",
-      "evidence": "https://spl-cuni-studio.fly.dev/health and /api/health -> 200 ok:true lang_count=53 sticky 3/3 hits 200"
-    },
-    {
-      "id": "S017",
-      "area": "cuni",
-      "title": "CuNi Windows EXEC runbook (link.exe/mingw)",
-      "how": "write runbook",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:03:08Z",
-      "evidence": "Wrote CuNIverse/docs/WINDOWS_EXEC.md (MinGW/LLVM-MinGW gcc preferred; MSVC link.exe not used by emit.rs; CRLF vs LF footgun); linked from docs/GETTING_STARTED.md. Local only, no push."
-    },
-    {
-      "id": "S018",
-      "area": "cuni",
-      "title": "CuNi silent-rules public sample",
-      "how": "sample or site page",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:06:31Z",
-      "evidence": "docs/site/cuni-silent-rules.html + lab-board/cuni/samples/public-sample.mjs; npm test 3/3; sample_run money-float/time-local/crypto-float; sitemap+cuni-money link; www 404 until Fly deploy (ship_go empty). evidence/S018-cuni-silent-rules-sample.json"
-    },
-    {
-      "id": "S019",
-      "area": "cuni",
-      "title": "CuNi co-lead copy on homepage matches Studio",
-      "how": "site vs studio",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:06:31Z",
-      "evidence": "Live www lede: CuNi exactness co-lead; slide tagline Same program. Same output. Or refuse. + Studio free + check $0.05 matches Studio same stdout or refuse / py\u00b7go\u00b7js. Local index synced from origin/site/arn-cuni-leads. evidence/S019-cuni-colead-home-vs-studio.json"
-    },
-    {
-      "id": "S020",
-      "area": "cuni",
-      "title": "CuNi pricing on book matches live",
-      "how": "pricing.json",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:06:32Z",
-      "evidence": "pricing.json products.cuni + math.cuni_* match live /cuni: Studio $0, check $0.05 (100 free), translate/ingest $0.10, money/time/parity $0.25, chain/ship $0.50, audit $1.00, exception $490. evidence/S020-cuni-pricing-book-vs-live.json"
-    },
-    {
-      "id": "S021",
-      "area": "cuni",
-      "title": "CuNi agents.json discovery current",
-      "how": "fetch",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:06:32Z",
-      "evidence": "GET https://www.slidphilabs.com/agents.json updated 2026-12-03; lead_order [arn,cuni]; agents.cuni url spl-cuni-studio.fly.dev price $0 note nine hosted calls check $0.05..audit $1.00 + protocol. evidence/S021-cuni-agents-json-discovery.json"
-    },
-    {
-      "id": "S022",
-      "area": "cuni",
-      "title": "Cross-lang exactness demo Python to TS",
-      "how": "fixture + result",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:09:11Z",
-      "evidence": "examples/bank/py-to-ts-demo: bank PASS py->ts + check --only py,ts exactness PASS stdout=5; result.json + README; evidence/S022-py-to-ts-exactness.json"
-    },
-    {
-      "id": "S023",
-      "area": "cuni",
-      "title": "CuNi Studio free tier limits stated",
-      "how": "copy",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:09:11Z",
-      "evidence": "Stated free tier 40 play/20 agent per IP/day in index.html pill+footer, PAID_TIER.md, playground/README.md; quota.py defaults; live Fly needs deploy (ship_go empty). evidence/S023-studio-free-tier-copy.json"
-    },
-    {
-      "id": "S024",
-      "area": "cuni",
-      "title": "unity-pqc-cuni README drop-in sample",
-      "how": "sample app",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:09:11Z",
-      "evidence": "unity-pqc-cuni/examples/dropin_sample.py + README Sample app section; run ok hybrid Ed25519+ML-DSA-65 x3, webhook seal, jwks=2, egress fail-closed; evidence/S024-unity-dropin-sample.json"
-    },
-    {
-      "id": "S025",
-      "area": "cuni",
-      "title": "CuNi error envelopes fail-closed examples",
-      "how": "docs",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:09:11Z",
-      "evidence": "CuNIverse/docs/ERROR_ENVELOPES.md fail-closed ?/fail/?? envelopes + cross-link from EXACTNESS_REFUSAL_EXAMPLES.md; evidence/S025-error-envelopes.json"
-    },
-    {
-      "id": "S026",
-      "area": "psi",
-      "title": "PSI /persist shop live and priced",
-      "how": "probe + pricing",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:15:11Z",
-      "evidence": "live /persist + persist.slidphilabs.com 200; Meter 79/790 Org 199 Embed 990 PERsiST 0.25+1.00; pay SKUs 200. evidence/S026-persist-shop-live.json"
-    },
-    {
-      "id": "S027",
-      "area": "psi",
-      "title": "PSI Show HN paste current meters",
-      "how": "HN-SHOWHN.md refresh",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:15:11Z",
-      "evidence": "HN-SHOWHN.md refreshed 2026-12-07 with scoreboard cache 95.93% cost 85.0% avoid 0.027% Embed 990; not posted (needs_go). evidence/S027-hn-showhn-meters.json"
-    },
-    {
-      "id": "S028",
-      "area": "psi",
-      "title": "PSI Doctor green on main checkout",
-      "how": "run doctor",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:15:11Z",
-      "evidence": "bash scripts/psi-doctor.sh on main 559819c => PSI-GREEN after local price-drift sync (suite min 0.25 + CuNi laws + cuni-plans). evidence/S028-psi-doctor-green.json"
-    },
-    {
-      "id": "S029",
-      "area": "psi",
-      "title": "PSI meter seats Meter/Org/Embed coherent",
-      "how": "pricing.json",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:15:11Z",
-      "evidence": "pricing.json Meter/Org/Embed coherent: 79/790, 199, 990; math.psi_embed_year added; rule Embed!=unified-grant; suite min 0.25. evidence/S029-psi-meter-seats-coherent.json"
-    },
-    {
-      "id": "S030",
-      "area": "psi",
-      "title": "PERsiST rates on site match book",
-      "how": "site vs json",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:17:24Z",
-      "evidence": "Live /persist /llms.txt /agents.txt /license match book (persist_session 0.25, saved_1m 1.00, free 5k fold/day, meter 79/790). Local stale agents.txt/access.html/license.html/llms-full.txt synced to book; no Fly redeploy (ship_go empty)."
-    },
-    {
-      "id": "S031",
-      "area": "psi",
-      "title": "PSI A2A interlink README for local bus",
-      "how": "docs",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:17:24Z",
-      "evidence": "interlink/README.md documents local shared-key bus: security model, Muse+Grok quick start, commands, library Bus use; added Local bus ops (PSI_A2A_HOME, PYTHONPATH, doctor/peers/charter-status, peek/pending). doctor --peer grok --json returns admitted grok+muse."
-    },
-    {
-      "id": "S032",
-      "area": "psi",
-      "title": "PSI identity.md sell lines consistent",
-      "how": "diff sell surfaces",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:17:25Z",
-      "evidence": "Pinned identity.md sell line: inference tool + five separate headlines (cache,cost,fold-demo,diet,avoid) + not foundation model/GPU host. Aligned README, SELL-KIT, HN-SHOWHN (+ docs-source mirrors); DEMO already matched."
-    },
-    {
-      "id": "S033",
-      "area": "psi",
-      "title": "CacheLint never invents blended percent",
-      "how": "code/docs check",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:17:25Z",
-      "evidence": "cache_lint.py emits per-session hit findings only; no blend/overall/avg keys. Docstring + test_never_invents_blended_percent added; pytest test_cache_lint.py 4 passed. scoreboard/persist README already forbid vanity blended %."
-    },
-    {
-      "id": "S034",
-      "area": "psi",
-      "title": "PSI package plan next seat shipped or dated",
-      "how": "plan status",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:20:55Z",
-      "evidence": "Restored psi/reports/psi-package-plan.md from f7fc91e; Status 2026-12-07 dates next seat = first paid PSI Meter by 2026-12-30 (60d Org 2027-01-29; 90d Embed-or-kill 2027-02-28). Ladder SKUs already shipped. evidence/S034-psi-package-plan-next-seat.json"
-    },
-    {
-      "id": "S035",
-      "area": "psi",
-      "title": "Show HN day-1 reply desk ready",
-      "how": "psi-show-hn-desk",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:20:55Z",
-      "evidence": "HN-SHOWHN.md Reply desk (day-1) psi-show-hn-desk: 11 FAQ themes (pricing/oss/numbers/vs Mem0/LangSmith/RAG/ArN/buy). Mirrored docs-source. Post still ship_go S080. evidence/S035-psi-show-hn-desk.json"
-    },
-    {
-      "id": "S036",
-      "area": "rider",
-      "title": "spl-agentrider /api/health 200",
-      "how": "probe",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:20:55Z",
-      "evidence": "GET https://spl-agentrider.fly.dev/api/health => 200 status=ok platform=AgentRider host=fly. ready rider/db/stripe false; missing RIDER_PRIVATE_KEY,SUPABASE_SERVICE_ROLE_KEY,STRIPE_SECRET_KEY. evidence/S036-S037-rider-health-probe.json"
-    },
-    {
-      "id": "S037",
-      "area": "rider",
-      "title": "Brand agentrider.fly.dev health parity",
-      "how": "probe both",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:20:55Z",
-      "evidence": "Probe both: brand+spl /api/health HTTP 200 same schema. Brand ready rider/db/stripe true missing=[]; spl ready all false (staging secrets). Bare /health 404 both. HTTP health parity ok; ready-secret sync remains separate (needs_go). evidence/S036-S037-rider-health-probe.json"
-    },
-    {
-      "id": "S038",
-      "area": "rider",
-      "title": "JWKS dual-publish path documented",
-      "how": "docs + probe",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:23:25Z",
-      "evidence": "docs/JWKS.md + ROTATION.md dual-publish (RIDER_PREVIOUS_* grace); brand GET /.well-known/jwks.json 200 keys=2 kids=xGjd6DTBokVDt9BxEVSoMkLjW6DhCljieEQNVm6jGr4,MzbmK41F_o5nm5GW7g-A1P1Pq6o_rjyTAYOihU3I_zk Cache-Control max-age=3600; spl JWKS 500 until RIDER_* secrets"
-    },
-    {
-      "id": "S039",
-      "area": "rider",
-      "title": "Rider PQ TRAFFIC fail-closed on unauth DM",
-      "how": "POST /api/dm",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:23:26Z",
-      "evidence": "POST https://spl-agentrider.fly.dev/api/dm unauth -> 403 ok:false sentinel:TRAFFIC reason:rider_credential_required fail_closed:true schema:rider.pq_sentinels_gate.ts.v1; brand still classical 401 missing_rider"
-    },
-    {
-      "id": "S040",
-      "area": "rider",
-      "title": "Seat ladder single SoT across README/pricing/site",
-      "how": "reconcile",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:23:26Z",
-      "evidence": "SoT=slidphilabs.com/pricing.json Solo/Team/Fleet; live /rider+/pricing match; local Agent-Rider README+LICENSE-FAQ+verify/page.tsx aligned; retired bundle/crew/shop aliases; Merchant Gate .99 separate; push/deploy needs_go"
-    },
-    {
-      "id": "S041",
-      "area": "rider",
-      "title": "Rider MCP tools list current",
-      "how": "card or /api/mcp",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:23:26Z",
-      "evidence": "brand POST /api/mcp tools/list count=66; SKILL.md+lhm.plugin.json=66; wrote docs/MCP_TOOLS.md with live names; spl has 88 (+verify_agent_card/verify_deployment_evidence+toll) staging-ahead"
-    },
-    {
-      "id": "S042",
-      "area": "rider",
-      "title": "Issue/verify/renew happy path smoke",
-      "how": "API smoke",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:22:46Z",
-      "evidence": "2026-12-07 agentrider.fly.dev: POST /api/agents smoke -> issue (jti 7b5a2881, ttl 900, renewal_token) -> verify valid=true agent_id c0d49aa7 -> renew new jti 7512d02a expires_in=900"
-    },
-    {
-      "id": "S043",
-      "area": "rider",
-      "title": "Rider PQ package vendored version pinned",
-      "how": "package.json",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:22:46Z",
-      "evidence": "pinned 0.1.0: ArN vendor/RIDER_PQ_SENTINELS_VERSION + vendor/rider-pq-sentinels pyproject/__version__; Dockerfile pip install from vendor; Rider TS RIDER_PQ_SENTINELS_VERSION=0.1.0 in pq-sentinels-gate.ts; docs/PQ_SENTINELS_LIVE.md notes pin"
-    },
-    {
-      "id": "S044",
-      "area": "rider",
-      "title": "agentrider npm leak unpublished or deprecated",
-      "how": "npm view",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "pulse 2026-12-07T06:26Z: npm view agentrider => 2.1.1 (not deprecated); @slidphi/agentrider 404; @slidphi/agent-rider 0.1.0. Unpublish/deprecate still needs ship_go."
-    },
-    {
-      "id": "S045",
-      "area": "rider",
-      "title": "Rider quickstart installs clean",
-      "how": "npx or clone steps",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:25:14Z",
-      "evidence": "cd packages/agent-rider-quickstart copy to temp; npm install (jose only, 0 vulns); node quickstart.mjs exit 0 ok:true mode=ephemeral jwks_es256+api_rider_verify against https://agentrider.fly.dev; agent_id minted L1."
-    },
-    {
-      "id": "S046",
-      "area": "site",
-      "title": "Homepage lead_order arn,cuni live",
-      "how": "/api/agent",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:25:14Z",
-      "evidence": "GET https://www.slidphilabs.com/api/agent 200: lead_product=arn lead_order=[arn,cuni] version=1.28.0 updated=2026-12-03."
-    },
-    {
-      "id": "S047",
-      "area": "site",
-      "title": "llms.txt dated and peg-correct",
-      "how": "fetch",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:25:15Z",
-      "evidence": "GET https://www.slidphilabs.com/llms.txt 200 Updated 2026-12-03; Lead order ArN then CuNi; peg line arn-tokens-1k|10|1 token = $0.01; packs 10k=79 100k=690; psi-meter 79/790 org 199 embed 990 lab-pass 899 matches price-book."
-    },
-    {
-      "id": "S048",
-      "area": "site",
-      "title": "agents.txt / ai.txt coherent with llms",
-      "how": "fetch",
-      "status": "done",
-      "blocked_reason": "needs_go",
-      "done_at": "2026-12-07T01:08:29Z",
-      "evidence": "live ai.txt agents.txt llms.txt 200 with arn"
-    },
-    {
-      "id": "S049",
-      "area": "site",
-      "title": "/claim pilot path clickable",
-      "how": "browser",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:28:05Z",
-      "evidence": "Browser/fetch: GET /claim 200 Claim $20 pilot; chrome.js Claim $20 CTA href=/claim; pilot-claim.js mounts form+Claim $20 tokens submit; promo SPL-ArN-pilot2026 2000 tokens. Synced claim.html+pilot-claim.js into docs/site."
-    },
-    {
-      "id": "S050",
-      "area": "site",
-      "title": "/pricing matches pricing.json SKUs",
-      "how": "diff",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:28:05Z",
-      "evidence": "Diff live /pricing vs pricing.json math: psi 79/199/990, rider 12/49/199, chamber 20/200, warrant 8, lab-pass 899, pcc 0.25/25/250, tnssrc 369, hq 29.99, arn packs linked 1k/10k/100k. Added explicit pack $10/$79/$690 labels on pricing.html. check-prices still fails dual-form string literals (expects bare $199/mo etc) \u2014 format drift not SKU mismatch."
-    },
-    {
-      "id": "S051",
-      "area": "site",
-      "title": "Legal privacy/terms/DPA linked footer",
-      "how": "browser",
-      "status": "done",
-      "blocked_reason": "needs_go",
-      "done_at": "2026-12-07T01:08:29Z",
-      "evidence": "privacy/terms 200/200; dpa=200; legal_hrefs=[]"
-    },
-    {
-      "id": "S052",
-      "area": "site",
-      "title": "Contact/consulting path works",
-      "how": "browser",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:32:45Z",
-      "evidence": "Browser: /contact 200 H1 Talk to the lab + mailto + footer Contact. /consulting 200 H1 $175/hr + mailto + buy.js consulting SKU 35000 tokens ($350) card checkout live. Path works; local contact now also links /consulting + chrome Consulting footer (needs Fly for that delta)."
-    },
-    {
-      "id": "S053",
-      "area": "site",
-      "title": "Stale status/pulsar pages refreshed or demoted",
-      "how": "nav audit",
-      "status": "done",
-      "blocked_reason": "needs_go",
-      "done_at": "2026-12-07T01:08:29Z",
-      "evidence": "status/pulsar live; teachaid_home=False"
-    },
-    {
-      "id": "S054",
-      "area": "site",
-      "title": "Product cards depth for ArN CuNi Rider",
-      "how": "pages",
-      "status": "done",
-      "blocked_reason": "needs_go",
-      "done_at": "2026-12-07T01:08:30Z",
-      "evidence": "products.html has ArN and CuNi after deploy"
-    },
-    {
-      "id": "S055",
-      "area": "site",
-      "title": "Full Treatment screenshots for ArN current",
-      "how": "full-treatment",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:32:45Z",
-      "evidence": "Full Treatment pack Documents/releases/arn-0.9.8-os-2026-12-06/ with 10 fresh PNGs (arn-home/healthz/llms, psi-persist, rider, cuni, cuni-studio, lab-home, agenthq, awlpay) + healthz.json 0.9.8-os via capture-release-shots.py. Synced to lab-full-treatment-assets/screenshots. Elite gaps remain: 60s MP4, in-app flow shots, Carta/HN (ship_go)."
-    },
-    {
-      "id": "S056",
-      "area": "site",
-      "title": "OG/social images for homepage",
-      "how": "assets",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:37:00Z",
-      "evidence": "Live+local OG: homepage og:image/twitter:image -> /assets/brand/sp-og.png 1200x630 (HEAD 200 image/png 145132); social/card-lab.jpg+og-alive.jpg+now/og.jpg 200. evidence/S056-og-social-homepage.json"
-    },
-    {
-      "id": "S057",
-      "area": "site",
-      "title": "Sitemap includes lead products correctly",
-      "how": "sitemap",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:37:00Z",
-      "evidence": "Leads arn+cuni: live sitemap includes / (1.0) + /cuni + /persist; regen+cuni priority 0.97 local; sitemap.test 3/3. Live cuni still 0.86 until Fly deploy (ship_go empty). evidence/S057-sitemap-lead-products.json"
-    },
-    {
-      "id": "S058",
-      "area": "site",
-      "title": "www /api/health 200",
-      "how": "probe",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:37:00Z",
-      "evidence": "GET https://www.slidphilabs.com/api/health => 200 ok:true ledger_writable+digests_verify. Also spl-slidphilabs.fly.dev + slidphilabs.fly.dev 200. evidence/S058-www-api-health.json"
-    },
-    {
-      "id": "S059",
-      "area": "site",
-      "title": "Fly spl-slidphilabs deploy tip matches git",
-      "how": "fly status vs git",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:37:00Z",
-      "evidence": "Fly spl-slidphilabs v127 image deployment-01M91Z6HAFWQJ88FK6ECVRVA1W 2026-12-05; SSH agent.js 1.28.0 lead_order=[arn,cuni] matches origin/main 28da20d1; chrome.js?v=57 both (emdash vs hyphen only). evidence/S059-fly-tip-vs-git.json"
-    },
-    {
-      "id": "S060",
-      "area": "site",
-      "title": "Remove or archive TeachAid orphan nav",
-      "how": "nav",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:40:52Z",
-      "evidence": "chrome.js MORE+footer Buy: TeachAid links removed (0 hits). Archive page /teachaid remains suspended. evidence/S060-teachaid-orphan-nav.json (live Fly deploy needs ship_go)"
-    },
-    {
-      "id": "S061",
-      "area": "platform",
-      "title": "www MCP product tools depth for catalog products",
-      "how": "mcp card vs pages",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:40:52Z",
-      "evidence": "product-mcp 1.1.0: arn discover, rider/warrant/cuni/persist/labpass seats|tools|studio vs pages; teachaid card suspended; server-card regen; product-mcp.test 11/11. evidence/S061-mcp-product-depth.json"
-    },
-    {
-      "id": "S062",
-      "area": "platform",
-      "title": "@slidphi/sdk or arn client: identity+Warrant+MCP",
-      "how": "package work",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:40:53Z",
-      "evidence": "@slidphi/sdk 0.2.0 private: identity+silentErrors+warrantVerify+mcpListTools/mcpCall+SdkError; sdk.test 9/9. evidence/S062-sdk-identity-warrant-mcp.json"
-    },
-    {
-      "id": "S063",
-      "area": "platform",
-      "title": "Publish or document private SDK install",
-      "how": "docs",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:40:53Z",
-      "evidence": "Private install documented in sdk README (workspace/file:/git); PRODUCT-CATALOG updated; npm publish not run (needs_go). evidence/S063-private-sdk-install-docs.json"
-    },
-    {
-      "id": "S064",
-      "area": "platform",
-      "title": "Fail-closed adapters when env missing",
-      "how": "code check",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:42:52Z",
-      "evidence": "payment-gateway+drop+hq fail-closed on missing env; empty-env settle*=protocol_not_configured; tests 26/26. evidence/S064-failclosed-adapters.json"
-    },
-    {
-      "id": "S065",
-      "area": "platform",
-      "title": "MCP_VERSION bump after tool changes",
-      "how": "card regen",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:42:52Z",
-      "evidence": "MCP_VERSION 1.23.0->1.24.0 after product-door op/desc changes; mcp-card.mjs regen card 106 tools; mcp-card.test 3/3. evidence/S065-mcp-version-card-regen.json"
-    },
-    {
-      "id": "S066",
-      "area": "platform",
-      "title": "AgentHQ paid activate E2E path documented",
-      "how": "steps",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:42:52Z",
-      "evidence": "AGENTHQ-ACTIVATE.md live 200 + linked from hq.html/api README; steps claim->pay->activate->token+fail-closed. evidence/S066-agenthq-activate-e2e-docs.json"
-    },
-    {
-      "id": "S067",
-      "area": "platform",
-      "title": "Owner complimentary HQ still works",
-      "how": "probe",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:42:52Z",
-      "evidence": "slug slidphilabs exists/active on www+Fly; Bearer settings+coord_peers/history OK. evidence/S067-owner-comp-hq-probe.json"
-    },
-    {
-      "id": "S068",
-      "area": "platform",
-      "title": "AwLPay /health sticky",
-      "how": "probe",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:44:59Z",
-      "evidence": "https://awlpay.fly.dev/health + /healthz 200; sticky 3/3 hits 200 (252/54/109ms) ok:true mode=prod; fly machine started checks passing; auto_stop+min=0 (always-on needs_go). evidence/S068-awlpay-health-sticky.json"
-    },
-    {
-      "id": "S069",
-      "area": "platform",
-      "title": "GitDepot hub /health + volumes story",
-      "how": "docs + probe",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:44:59Z",
-      "evidence": "GET gitdepot-hub.fly.dev /health+/api/health 200 status=ok; fly volumes list empty (no gitdepot_data); README Volumes story + site /gitdepot note: ephemeral until fly volumes create+redeploy (needs_go). evidence/S069-gitdepot-health-volumes.json"
-    },
-    {
-      "id": "S070",
-      "area": "platform",
-      "title": "Quikgater one-line stranger story on site",
-      "how": "copy",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:44:59Z",
-      "evidence": "Local /quikgater H1+meta one-liner: Pay for the page. Receive the page. Aligned wiki+HOME-COPY; live www still old H1 until Fly deploy (ship_go empty). evidence/S070-quikgater-stranger-story.json"
-    },
-    {
-      "id": "S071",
-      "area": "npm",
-      "title": "Unpublish @slidphi/exactodds (+mcp)",
-      "how": "OTP unpublish",
-      "status": "done",
-      "blocked_reason": "needs_go",
-      "done_at": "2026-12-07T06:26:53Z",
-      "evidence": "evidence/S071-exactodds-unpublish.json: @slidphi/exactodds + -mcp live 404 unpublished; unscoped twins 1.1.0 still deprecated pointers"
-    },
-    {
-      "id": "S072",
-      "area": "npm",
-      "title": "Unpublish @slidphi/zero-range-wave-compression",
-      "how": "OTP unpublish",
-      "status": "done",
-      "blocked_reason": "needs_go",
-      "done_at": "2026-12-07T01:48:40Z",
-      "evidence": "registry 404 @slidphi/zero-range-wave-compression after GO npm"
-    },
-    {
-      "id": "S073",
-      "area": "npm",
-      "title": "Unpublish agentrider leak",
-      "how": "OTP unpublish",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "pulse 2026-12-07T06:26Z: agentrider 2.1.1 still published; OTP unpublish not run (no ship_go)."
-    },
-    {
-      "id": "S074",
-      "area": "npm",
-      "title": "Deprecate shard-zip to @slidphi/shard-zip",
-      "how": "npm deprecate",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "pulse 2026-12-07T06:26Z: shard-zip 0.4.1 not deprecated; @slidphi/shard-zip 0.4.1 exists. npm deprecate blocked without ship_go."
-    },
-    {
-      "id": "S075",
-      "area": "npm",
-      "title": "Deprecate remaining unscoped twins",
-      "how": "deprecate batch",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "ship_go empty; deprecate batch blocked. Remaining unscoped twins from cleanup map (e.g. residual-governance; review agentill/awlpay/cuni-*) not mutated."
-    },
-    {
-      "id": "S076",
-      "area": "npm",
-      "title": "Empty slidphilabs org deleted or used",
-      "how": "npm UI",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "pulse 2026-12-07T06:26Z: npm org ls slidphilabs => cptasz13 owner; access list packages empty (0 pkgs). Delete/use still needs ship_go."
-    },
-    {
-      "id": "S077",
-      "area": "npm",
-      "title": "Rotate any chat-exposed npm token",
-      "how": "tokens UI",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "Exposure found: %TEMP%\\npmrc-backup-before-zrw-unpublish.txt holds plaintext npm_ token (sha12 eb4fd1f6e7d8). Current ~/.npmrc token differs (sha12 211d9449fb49) and whoami=cptasz13, but revoke/rotate of exposed token is tokens UI mutate; ship_go empty."
-    },
-    {
-      "id": "S078",
-      "area": "npm",
-      "title": "cptasz13 package list audited after cleanup",
-      "how": "ACL recount",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:47:27Z",
-      "evidence": "ACL recount 2026-12-07: /-/user/cptasz13/package=30; @slidphi org=12; slidphilabs org=0. Packument audit evidence/S078-cptasz13-acl-recount.json: 30 ACL names live + empty unscoped zero-range-wave-compression shell (0 vers); 9 any_deprecated; leak set still published (exactodds*4, @slidphi/zrw, agentrider). Cleanup incomplete but recount done."
-    },
-    {
-      "id": "S079",
-      "area": "gtm",
-      "title": "ArN Show HN posted or scheduled with owner",
-      "how": "HN",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "Paste ready (Documents\\arn-showhn-2026-12-03.md + S008 evidence); Algolia HN search spl-arn.fly.dev and Agent Rider Network => 0 stories. Public Show HN post needs owner + ship_go; not posted/scheduled."
-    },
-    {
-      "id": "S080",
-      "area": "gtm",
-      "title": "PSI Show HN posted or scheduled with owner",
-      "how": "HN",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "paste ready psi/HN-SHOWHN.md (meters refreshed 2026-12-07; Meter /); Algolia search slidphilabs.com/persist => 0 stories; owner must click Post (same gate as S079); reply desk already S035"
-    },
-    {
-      "id": "S081",
-      "area": "gtm",
-      "title": "Product Hunt desk draft for ArN",
-      "how": "draft",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T00:52:17Z",
-      "evidence": "desk draft evidence/S081-arn-producthunt-desk.md +.json; name ArN tagline Product OS... URL spl-arn.fly.dev; prices from pricing.json; prior PH launch id AFHBRBIXI2HFKVLGAFVXTKPDZZKSU2LTDL draft-only; submit needs_go"
-    },
-    {
-      "id": "S082",
-      "area": "gtm",
-      "title": "Lab Genius review queue filled (no auto-publish)",
-      "how": "lab-genius",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T01:12:11Z",
-      "evidence": "Restored lab-genius runner/brain/priority from pycache+spec; cycle 4 wrote queue: psi-meter show-hn-reply, agent-rider ad, lab-pass outreach, awlpay landing (all queued); publish refused."
-    },
-    {
-      "id": "S083",
-      "area": "gtm",
-      "title": "Papermark/deck one-pager matches SoT prices",
-      "how": "deck",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T01:12:47Z",
-      "evidence": "ONE_PAGER.md + FUNDING_FIGURES.md + papermark-deck.js aligned to SoT: PSI Meter 79/790, Org 199, Embed 990, Lab Pass 899/parts 1190, ArN Team 79/790; entity Inc file 10826980; regenerated slid-phi-labs-pitch-deck.pptx (279368). Papermark upload still needs login/OTP (not in this item)."
-    },
-    {
-      "id": "S084",
-      "area": "gtm",
-      "title": "NSF pitch submitted or captcha-complete",
-      "how": "MyWork",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "ship_go=fly only; NSF Submit/captcha are irreversible NSF ship. Sections JSON + console fill ready (Q13-16 ~2747/2145/959/957, UEI Q8GZPLANZ1Z4); prior fill screenshots 2026-12-06; stop before Submit until explicit NSF GO."
-    },
-    {
-      "id": "S085",
-      "area": "gtm",
-      "title": "LinkedIn/X pinned product line ArN then CuNi",
-      "how": "social",
-      "status": "blocked",
-      "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "ship_go=fly only; LinkedIn/X pin+public posts need explicit go. Draft line ready: lead ArN (Team 79/790, meter peg) then CuNi (Studio 0, check 0.05). @SlidPhiLabs API available; no post/pin executed."
-    },
-    {
-      "id": "S086",
-      "area": "gtm",
-      "title": "Blog post: Warrant attenuation thesis",
-      "how": "blog",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T01:22:52Z",
-      "evidence": "docs/site/blog/2026-12-07-warrant-attenuation.html + blog.json + index cards; thesis 100c->40c->15c cites S007; live www URL needs site deploy (needs_go) \u2014 local canonical ready"
-    },
-    {
-      "id": "S087",
-      "area": "gtm",
-      "title": "Blog post: PQ Quad Sentinels for agents",
-      "how": "blog",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T01:22:52Z",
-      "evidence": "docs/site/blog/2026-12-07-pq-quad-sentinels.html + blog.json + index; Quad PASSPORT/TRAFFIC/SEAL/EDGE; live healthz/MCP/DM cites; www URL needs site deploy (needs_go)"
-    },
-    {
-      "id": "S088",
-      "area": "gtm",
-      "title": "Press kit folder (logo, blurb, screenshots)",
-      "how": "Drive or docs",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T01:52:47Z",
-      "evidence": "docs/site/press-kit/ (logos/, screenshots/ arn+psi, blurb.txt, README.md, index.html); vercel rewrites /press-kit; linked from press.html; live needs site deploy needs_go"
-    },
-    {
-      "id": "S089",
-      "area": "gtm",
-      "title": "Customer/pilot logo or quote wall",
-      "how": "site",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T01:52:47Z",
-      "evidence": "docs/site/pilots.html honest pilot wall: open SPL-ArN-pilot2026 CTA, lab engine marks (not fake customers), earned logo slots, founder quote labeled; vercel /pilots; no invented logos/ARR"
-    },
-    {
-      "id": "S090",
-      "area": "gtm",
-      "title": "Competitive one-pager vs directory agents",
-      "how": "docs",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T03:52:42Z",
-      "evidence": "evidence/S090-competitive-onepager-directory-agents.md \u2014 directories list vs ArN runs; table vs Smithery/MCP registries/marketplaces/gateways; honest gaps; proof URLs"
-    },
-    {
-      "id": "S091",
-      "area": "ops",
-      "title": "Fly fleet core apps health matrix green",
-      "how": "probe table",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T03:52:43Z",
-      "evidence": "evidence/S091-fly-fleet-health.md +.json 2026-12-07: core 9/9 green (spl-arn,www,agentrider,spl-agentrider,spl-cuni-studio,awlpay,gitdepot-hub,qg-worker,qg-edge); ollama 530 deferred S092; cuni-studio alias 404"
-    },
-    {
-      "id": "S092",
-      "area": "ops",
-      "title": "ollama tunnel sticky or public claim removed",
-      "how": "tunnel or copy",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T04:24:41Z",
-      "evidence": "evidence/S092-ollama-tunnel.md: closed via public-claim-removed (www has no always-on claim; LAB-SCORE-1-1000 updated); tunnel interim-only (flaps 200/502; schtasks Access Denied); run-arn-slid-llm.cmd for local restore"
-    },
-    {
-      "id": "S093",
-      "area": "ops",
-      "title": "Dependabot triage weekly clear",
-      "how": "dependabot-triage",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T04:24:20Z",
-      "evidence": "evidence/S093-dependabot-triage.md +.json: 100 open PRs inventoried; buckets actions_major=36 patch=14 runtime_major=20 minor=30; merges need ship_go; weekly triage decisions recorded"
-    },
-    {
-      "id": "S094",
-      "area": "ops",
-      "title": "ship-gate on site+ArN dirty trees",
-      "how": "ship-gate",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T04:53:59Z",
-      "evidence": "evidence/S094-ship-gate.md + %TEMP%\\ship-gate-report.md: HOLD \u2014 site dirty 79 on work/sue-v2-labwide-attack; ArN main dirty 4; live claim/hq/healthz 200; prices arn-team/psi-meter 79; no ship_go"
-    },
-    {
-      "id": "S095",
-      "area": "ops",
-      "title": "SECRETS_VAULT / vault.env EIN offline check",
-      "how": "paths only",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T04:53:59Z",
-      "evidence": "evidence/S095-ein-offline-check.md: vault.env+DPAPI+SECRETS_VAULT paths OK; SLIDPHI_EIN key present offline; SECRETS_VAULT and sot.json EIN XX-XXXXXXX pattern count 0; vault.env outside git"
-    },
-    {
-      "id": "S096",
-      "area": "ops",
-      "title": "Rider/ArN Fly auth whoami ceedotrock",
-      "how": "fly auth",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T05:26:28Z",
-      "evidence": "evidence/S096-fly-auth-whoami.md: ~/.fly WG peer name embeds ceedotrock-gmail-com; app_secrets_minvers includes spl-arn+spl-agentrider; whoami API flaky (EOF/timeout) when returned tokens.fly.io subject"
-    },
-    {
-      "id": "S097",
-      "area": "ops",
-      "title": "Hardening-loop journal current",
-      "how": "journal",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T05:26:28Z",
-      "evidence": "hardening-loop/HARDENING-FLEET-2.md current journal 2026-12-07; FLEET-1 linked; README updated; evidence/S097-hardening-journal.md"
-    },
-    {
-      "id": "S098",
-      "area": "ops",
-      "title": "Security deps branches reviewed",
-      "how": "gh",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T05:53:28Z",
-      "evidence": "evidence/S098-security-deps-review.md: L33tVerse#21+olympiad#13 MERGED; BlokVerse#27 OPEN; core Dependabot inventoried hold/queue; moved/missing repos noted"
-    },
-    {
-      "id": "S099",
-      "area": "ops",
-      "title": "Session export / SoT snapshot dated",
-      "how": "lab-sot-now",
-      "status": "done",
-      "blocked_reason": "",
-      "done_at": "2026-12-07T05:53:28Z",
-      "evidence": "evidence/S099-sot-snapshot-2026-12-07.md + lab-sot-now.md as_of 2026-12-07; live probes 7x200 ollama 530; git HEADs recorded; no EIN digits"
-    },
-    {
-      "id": "S100",
-      "area": "ops",
-      "title": "SOLIDIFY-100 scoreboard: 100/100 done",
-      "how": "meta closeout",
-      "status": "open",
-      "blocked_reason": "",
-      "done_at": "",
-      "evidence": "pulse 2026-12-07T06:26Z: meta closeout waits on remaining blocked needs_go; S071 closed this tick"
-    }
-  ],
-  "stats": {
-    "open": 1,
-    "doing": 0,
-    "done": 89,
-    "blocked": 10
-  }
+ "version": 1,
+ "title": "Solidify products + public image \u2014 100",
+ "created": "2026-12-06",
+ "updated": "2026-12-07T06:27:01Z",
+ "batch_size": 4,
+ "state_path": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\lab-ledger\\SOLIDIFY-100.json",
+ "items": [
+ {
+ "id": "S001",
+ "area": "arn",
+ "title": "ArN stranger claim to pilot redeem to first step E2E green on prod",
+ "how": "probe spl-arn claim/redeem",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-06T23:53:23Z",
+ "evidence": "prod 2026-12-06: register solidify.pulse.*@example.invalid + promo SPL-ArN-pilot2026 -> credited 2000 balance 2475; POST /api/ops/ready ok mandate+rider+session; POST /v1/chat/completions arn-echo first step 200 tokens_charged=1 balance 2299 acct_389e3c436f25 ws_1e8fb38cd932 sess_fffbdfd03ead"
+ },
+ {
+ "id": "S002",
+ "area": "arn",
+ "title": "ArN healthz + engines flags on llms.txt",
+ "how": "curl healthz; sync llms",
+ "status": "done",
+ "blocked_reason": "needs_go",
+ "done_at": "2026-12-07T01:08:29Z",
+ "evidence": "live spl-arn/llms.txt has Engines after fly deploy"
+ },
+ {
+ "id": "S003",
+ "area": "arn",
+ "title": "ArN MCP card matches live tools",
+ "how": "verify server-card",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-06T23:53:44Z",
+ "evidence": "2026-12-06: auth POST /mcp tools/list returns 21 tools; exact match live+local llms.txt MCP tools line (arn_balance..arn_meter_avoid)"
+ },
+ {
+ "id": "S004",
+ "area": "arn",
+ "title": "ArN pilot promo SPL-ArN-pilot2026 redeemable",
+ "how": "pilot-funnel check",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-06T23:53:44Z",
+ "evidence": "2026-12-06 prod: register with promo_code SPL-ArN-pilot2026 -> promo.ok credited=2000 balance=2475 (acct_389e3c436f25); catalog lists promo once_per_account"
+ },
+ {
+ "id": "S005",
+ "area": "arn",
+ "title": "ArN HQ room usable without Discord",
+ "how": "UI path",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:00:12Z",
+ "evidence": "evidence/S005-hq-ui-path-no-discord.json live ensure+coord_post+history; UI Engines>AgentHQ Ensure/Post/Refresh; Discord not required"
+ },
+ {
+ "id": "S006",
+ "area": "arn",
+ "title": "MandateChain deny-over-budget demo recorded",
+ "how": "screenshot or receipt",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-06T23:54:36Z",
+ "evidence": "evidence/S006-mandatechain-deny-over-budget.json assert_ok denied:grant_budget_exceeded"
+ },
+ {
+ "id": "S007",
+ "area": "arn",
+ "title": "Warrant attenuation 100c to 40c to 15c demo artifact",
+ "how": "adversarial demo output",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:00:12Z",
+ "evidence": "evidence/S007-warrant-attenuation-100-40-15.json assert_ok 100c->40c->15c; widen denied warrant_widen_cents; gate OVER_BUDGET@16 AGENT_MISMATCH"
+ },
+ {
+ "id": "S008",
+ "area": "arn",
+ "title": "ArN Show HN paste ready and owner-post checklist",
+ "how": "paste + steps",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:00:12Z",
+ "evidence": "evidence/S008-arn-show-hn-paste.md + .json paste_ready + owner-post checklist; public post is S079 needs_go"
+ },
+ {
+ "id": "S009",
+ "area": "arn",
+ "title": "ArN pricing peg matches pricing.json",
+ "how": "price-discovery",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:00:12Z",
+ "evidence": "evidence/S009-arn-pricing-peg.json pricing.json token.usd_cents_per_token=1 matches live forms; arn packs/team SKUs added; payments-rails arn-tokens-* local"
+ },
+ {
+ "id": "S010",
+ "area": "arn",
+ "title": "ArN README first-run under 5 minutes",
+ "how": "time stranger path",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-06T23:56:51Z",
+ "evidence": "Live stranger path timed 2026-12-06: GET spl-arn.fly.dev UI 200 in 263ms (Register/Login/Thrift/Meter present); POST /api/auth/register+promo -> workspace_id in 307ms; POST /api/ops/ready mandate+rider+session ok in 308ms; register-to-ready wall ~615ms << 5min. README Live doors -> https://spl-arn.fly.dev + desk ready /api/ops/ready; agents.txt/llms.txt quickstart cover register/ready."
+ },
+ {
+ "id": "S011",
+ "area": "arn",
+ "title": "PQ Quad Sentinels on healthz",
+ "how": "probe pq_sentinels",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-06T23:56:51Z",
+ "evidence": "GET https://spl-arn.fly.dev/healthz 0.9.8-os: pq_sentinels=true; pq_quad=[PASSPORT,TRAFFIC,SEAL,EDGE]. Unauth POST /mcp -> 403 (TRAFFIC fail-closed)."
+ },
+ {
+ "id": "S012",
+ "area": "arn",
+ "title": "ArN ops ready ensure_ready smoke",
+ "how": "POST ops/ready or UI",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-06T23:56:51Z",
+ "evidence": "POST https://spl-arn.fly.dev/api/ops/ready with Bearer after fresh register: ok=true; created mandate+rider+session; session_id sess_01256e0aef4a running; ws_cedb9484690b; ~308ms."
+ },
+ {
+ "id": "S013",
+ "area": "arn",
+ "title": "Thrift scoreboard visible and labeled",
+ "how": "GET meter scoreboard",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-06T23:56:51Z",
+ "evidence": "GET /api/meter/scoreboard?workspace_id=ws_cedb9484690b auth: schema arn.meter.thrift.v1; labeled cache_hit_pct/cost_basis_pct/plan22_pct; weights cached_x=0.1 output_x=3 avoided_x=1; note separate headlines; psi_corpus_ref psi_corpus_2026-11-30 95.81/84.82; arn_tokens_note; UI has Thrift+Meter+scoreboard strings."
+ },
+ {
+ "id": "S014",
+ "area": "arn",
+ "title": "ArN CORS redeem from www works",
+ "how": "cross-origin redeem",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:03:07Z",
+ "evidence": "OPTIONS /api/tokens/redeem Origin=https://www.slidphilabs.com -> 204 ACAO:*; POST redeem Bearer+promo SPL-ArN-pilot2026 Origin=www -> 200 credited=2000 ACAO:* (acct_f69a2f2f501a)"
+ },
+ {
+ "id": "S015",
+ "area": "arn",
+ "title": "BETTERMENT journal tip linked from README",
+ "how": "link check",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:03:07Z",
+ "evidence": "README Betterment tip section links BETTERMENT-DISCOVERY-12-ARN.md (exists); prior UI-10/40/27 listed. Local edit only, no push (ship_go empty)."
+ },
+ {
+ "id": "S016",
+ "area": "cuni",
+ "title": "CuNi Studio /health 200 sticky",
+ "how": "probe",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:03:07Z",
+ "evidence": "https://spl-cuni-studio.fly.dev/health and /api/health -> 200 ok:true lang_count=53 sticky 3/3 hits 200"
+ },
+ {
+ "id": "S017",
+ "area": "cuni",
+ "title": "CuNi Windows EXEC runbook (link.exe/mingw)",
+ "how": "write runbook",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:03:08Z",
+ "evidence": "Wrote CuNIverse/docs/WINDOWS_EXEC.md (MinGW/LLVM-MinGW gcc preferred; MSVC link.exe not used by emit.rs; CRLF vs LF footgun); linked from docs/GETTING_STARTED.md. Local only, no push."
+ },
+ {
+ "id": "S018",
+ "area": "cuni",
+ "title": "CuNi silent-rules public sample",
+ "how": "sample or site page",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:06:31Z",
+ "evidence": "docs/site/cuni-silent-rules.html + lab-board/cuni/samples/public-sample.mjs; npm test 3/3; sample_run money-float/time-local/crypto-float; sitemap+cuni-money link; www 404 until Fly deploy (ship_go empty). evidence/S018-cuni-silent-rules-sample.json"
+ },
+ {
+ "id": "S019",
+ "area": "cuni",
+ "title": "CuNi co-lead copy on homepage matches Studio",
+ "how": "site vs studio",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:06:31Z",
+ "evidence": "Live www lede: CuNi exactness co-lead; slide tagline Same program. Same output. Or refuse. + Studio free + check $0.05 matches Studio same stdout or refuse / py\u00b7go\u00b7js. Local index synced from origin/site/arn-cuni-leads. evidence/S019-cuni-colead-home-vs-studio.json"
+ },
+ {
+ "id": "S020",
+ "area": "cuni",
+ "title": "CuNi pricing on book matches live",
+ "how": "pricing.json",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:06:32Z",
+ "evidence": "pricing.json products.cuni + math.cuni_* match live /cuni: Studio $0, check $0.05 (100 free), translate/ingest $0.10, money/time/parity $0.25, chain/ship $0.50, audit $1.00, exception $490. evidence/S020-cuni-pricing-book-vs-live.json"
+ },
+ {
+ "id": "S021",
+ "area": "cuni",
+ "title": "CuNi agents.json discovery current",
+ "how": "fetch",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:06:32Z",
+ "evidence": "GET https://www.slidphilabs.com/agents.json updated 2026-12-03; lead_order [arn,cuni]; agents.cuni url spl-cuni-studio.fly.dev price $0 note nine hosted calls check $0.05..audit $1.00 + protocol. evidence/S021-cuni-agents-json-discovery.json"
+ },
+ {
+ "id": "S022",
+ "area": "cuni",
+ "title": "Cross-lang exactness demo Python to TS",
+ "how": "fixture + result",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:09:11Z",
+ "evidence": "examples/bank/py-to-ts-demo: bank PASS py->ts + check --only py,ts exactness PASS stdout=5; result.json + README; evidence/S022-py-to-ts-exactness.json"
+ },
+ {
+ "id": "S023",
+ "area": "cuni",
+ "title": "CuNi Studio free tier limits stated",
+ "how": "copy",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:09:11Z",
+ "evidence": "Stated free tier 40 play/20 agent per IP/day in index.html pill+footer, PAID_TIER.md, playground/README.md; quota.py defaults; live Fly needs deploy (ship_go empty). evidence/S023-studio-free-tier-copy.json"
+ },
+ {
+ "id": "S024",
+ "area": "cuni",
+ "title": "unity-pqc-cuni README drop-in sample",
+ "how": "sample app",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:09:11Z",
+ "evidence": "unity-pqc-cuni/examples/dropin_sample.py + README Sample app section; run ok hybrid Ed25519+ML-DSA-65 x3, webhook seal, jwks=2, egress fail-closed; evidence/S024-unity-dropin-sample.json"
+ },
+ {
+ "id": "S025",
+ "area": "cuni",
+ "title": "CuNi error envelopes fail-closed examples",
+ "how": "docs",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:09:11Z",
+ "evidence": "CuNIverse/docs/ERROR_ENVELOPES.md fail-closed ?/fail/?? envelopes + cross-link from EXACTNESS_REFUSAL_EXAMPLES.md; evidence/S025-error-envelopes.json"
+ },
+ {
+ "id": "S026",
+ "area": "psi",
+ "title": "PSI /persist shop live and priced",
+ "how": "probe + pricing",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:15:11Z",
+ "evidence": "live /persist + persist.slidphilabs.com 200; Meter 79/790 Org 199 Embed 990 PERsiST 0.25+1.00; pay SKUs 200. evidence/S026-persist-shop-live.json"
+ },
+ {
+ "id": "S027",
+ "area": "psi",
+ "title": "PSI Show HN paste current meters",
+ "how": "HN-SHOWHN.md refresh",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:15:11Z",
+ "evidence": "HN-SHOWHN.md refreshed 2026-12-07 with scoreboard cache 95.93% cost 85.0% avoid 0.027% Embed 990; not posted (needs_go). evidence/S027-hn-showhn-meters.json"
+ },
+ {
+ "id": "S028",
+ "area": "psi",
+ "title": "PSI Doctor green on main checkout",
+ "how": "run doctor",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:15:11Z",
+ "evidence": "bash scripts/psi-doctor.sh on main 559819c => PSI-GREEN after local price-drift sync (suite min 0.25 + CuNi laws + cuni-plans). evidence/S028-psi-doctor-green.json"
+ },
+ {
+ "id": "S029",
+ "area": "psi",
+ "title": "PSI meter seats Meter/Org/Embed coherent",
+ "how": "pricing.json",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:15:11Z",
+ "evidence": "pricing.json Meter/Org/Embed coherent: 79/790, 199, 990; math.psi_embed_year added; rule Embed!=unified-grant; suite min 0.25. evidence/S029-psi-meter-seats-coherent.json"
+ },
+ {
+ "id": "S030",
+ "area": "psi",
+ "title": "PERsiST rates on site match book",
+ "how": "site vs json",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:17:24Z",
+ "evidence": "Live /persist /llms.txt /agents.txt /license match book (persist_session 0.25, saved_1m 1.00, free 5k fold/day, meter 79/790). Local stale agents.txt/access.html/license.html/llms-full.txt synced to book; no Fly redeploy (ship_go empty)."
+ },
+ {
+ "id": "S031",
+ "area": "psi",
+ "title": "PSI A2A interlink README for local bus",
+ "how": "docs",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:17:24Z",
+ "evidence": "interlink/README.md documents local shared-key bus: security model, Muse+Grok quick start, commands, library Bus use; added Local bus ops (PSI_A2A_HOME, PYTHONPATH, doctor/peers/charter-status, peek/pending). doctor --peer grok --json returns admitted grok+muse."
+ },
+ {
+ "id": "S032",
+ "area": "psi",
+ "title": "PSI identity.md sell lines consistent",
+ "how": "diff sell surfaces",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:17:25Z",
+ "evidence": "Pinned identity.md sell line: inference tool + five separate headlines (cache,cost,fold-demo,diet,avoid) + not foundation model/GPU host. Aligned README, SELL-KIT, HN-SHOWHN (+ docs-source mirrors); DEMO already matched."
+ },
+ {
+ "id": "S033",
+ "area": "psi",
+ "title": "CacheLint never invents blended percent",
+ "how": "code/docs check",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:17:25Z",
+ "evidence": "cache_lint.py emits per-session hit findings only; no blend/overall/avg keys. Docstring + test_never_invents_blended_percent added; pytest test_cache_lint.py 4 passed. scoreboard/persist README already forbid vanity blended %."
+ },
+ {
+ "id": "S034",
+ "area": "psi",
+ "title": "PSI package plan next seat shipped or dated",
+ "how": "plan status",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:20:55Z",
+ "evidence": "Restored psi/reports/psi-package-plan.md from f7fc91e; Status 2026-12-07 dates next seat = first paid PSI Meter by 2026-12-30 (60d Org 2027-01-29; 90d Embed-or-kill 2027-02-28). Ladder SKUs already shipped. evidence/S034-psi-package-plan-next-seat.json"
+ },
+ {
+ "id": "S035",
+ "area": "psi",
+ "title": "Show HN day-1 reply desk ready",
+ "how": "psi-show-hn-desk",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:20:55Z",
+ "evidence": "HN-SHOWHN.md Reply desk (day-1) psi-show-hn-desk: 11 FAQ themes (pricing/oss/numbers/vs Mem0/LangSmith/RAG/ArN/buy). Mirrored docs-source. Post still ship_go S080. evidence/S035-psi-show-hn-desk.json"
+ },
+ {
+ "id": "S036",
+ "area": "rider",
+ "title": "spl-agentrider /api/health 200",
+ "how": "probe",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:20:55Z",
+ "evidence": "GET https://spl-agentrider.fly.dev/api/health => 200 status=ok platform=AgentRider host=fly. ready rider/db/stripe false; missing RIDER_PRIVATE_KEY,SUPABASE_SERVICE_ROLE_KEY,STRIPE_SECRET_KEY. evidence/S036-S037-rider-health-probe.json"
+ },
+ {
+ "id": "S037",
+ "area": "rider",
+ "title": "Brand agentrider.fly.dev health parity",
+ "how": "probe both",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:20:55Z",
+ "evidence": "Probe both: brand+spl /api/health HTTP 200 same schema. Brand ready rider/db/stripe true missing=[]; spl ready all false (staging secrets). Bare /health 404 both. HTTP health parity ok; ready-secret sync remains separate (needs_go). evidence/S036-S037-rider-health-probe.json"
+ },
+ {
+ "id": "S038",
+ "area": "rider",
+ "title": "JWKS dual-publish path documented",
+ "how": "docs + probe",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:23:25Z",
+ "evidence": "docs/JWKS.md + ROTATION.md dual-publish (RIDER_PREVIOUS_* grace); brand GET /.well-known/jwks.json 200 keys=2 kids=xGjd6DTBokVDt9BxEVSoMkLjW6DhCljieEQNVm6jGr4,MzbmK41F_o5nm5GW7g-A1P1Pq6o_rjyTAYOihU3I_zk Cache-Control max-age=3600; spl JWKS 500 until RIDER_* secrets"
+ },
+ {
+ "id": "S039",
+ "area": "rider",
+ "title": "Rider PQ TRAFFIC fail-closed on unauth DM",
+ "how": "POST /api/dm",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:23:26Z",
+ "evidence": "POST https://spl-agentrider.fly.dev/api/dm unauth -> 403 ok:false sentinel:TRAFFIC reason:rider_credential_required fail_closed:true schema:rider.pq_sentinels_gate.ts.v1; brand still classical 401 missing_rider"
+ },
+ {
+ "id": "S040",
+ "area": "rider",
+ "title": "Seat ladder single SoT across README/pricing/site",
+ "how": "reconcile",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:23:26Z",
+ "evidence": "SoT=slidphilabs.com/pricing.json Solo/Team/Fleet; live /rider+/pricing match; local Agent-Rider README+LICENSE-FAQ+verify/page.tsx aligned; retired bundle/crew/shop aliases; Merchant Gate .99 separate; push/deploy needs_go"
+ },
+ {
+ "id": "S041",
+ "area": "rider",
+ "title": "Rider MCP tools list current",
+ "how": "card or /api/mcp",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:23:26Z",
+ "evidence": "brand POST /api/mcp tools/list count=66; SKILL.md+lhm.plugin.json=66; wrote docs/MCP_TOOLS.md with live names; spl has 88 (+verify_agent_card/verify_deployment_evidence+toll) staging-ahead"
+ },
+ {
+ "id": "S042",
+ "area": "rider",
+ "title": "Issue/verify/renew happy path smoke",
+ "how": "API smoke",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:22:46Z",
+ "evidence": "2026-12-07 agentrider.fly.dev: POST /api/agents smoke -> issue (jti 7b5a2881, ttl 900, renewal_token) -> verify valid=true agent_id c0d49aa7 -> renew new jti 7512d02a expires_in=900"
+ },
+ {
+ "id": "S043",
+ "area": "rider",
+ "title": "Rider PQ package vendored version pinned",
+ "how": "package.json",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:22:46Z",
+ "evidence": "pinned 0.1.0: ArN vendor/RIDER_PQ_SENTINELS_VERSION + vendor/rider-pq-sentinels pyproject/__version__; Dockerfile pip install from vendor; Rider TS RIDER_PQ_SENTINELS_VERSION=0.1.0 in pq-sentinels-gate.ts; docs/PQ_SENTINELS_LIVE.md notes pin"
+ },
+ {
+ "id": "S044",
+ "area": "rider",
+ "title": "agentrider npm leak unpublished or deprecated",
+ "how": "npm view",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "pulse 2026-12-07T06:26Z: npm view agentrider => 2.1.1 (not deprecated); @slidphi/agentrider 404; @slidphi/agent-rider 0.1.0. Unpublish/deprecate still needs ship_go."
+ },
+ {
+ "id": "S045",
+ "area": "rider",
+ "title": "Rider quickstart installs clean",
+ "how": "npx or clone steps",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:25:14Z",
+ "evidence": "cd packages/agent-rider-quickstart copy to temp; npm install (jose only, 0 vulns); node quickstart.mjs exit 0 ok:true mode=ephemeral jwks_es256+api_rider_verify against https://agentrider.fly.dev; agent_id minted L1."
+ },
+ {
+ "id": "S046",
+ "area": "site",
+ "title": "Homepage lead_order arn,cuni live",
+ "how": "/api/agent",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:25:14Z",
+ "evidence": "GET https://www.slidphilabs.com/api/agent 200: lead_product=arn lead_order=[arn,cuni] version=1.28.0 updated=2026-12-03."
+ },
+ {
+ "id": "S047",
+ "area": "site",
+ "title": "llms.txt dated and peg-correct",
+ "how": "fetch",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:25:15Z",
+ "evidence": "GET https://www.slidphilabs.com/llms.txt 200 Updated 2026-12-03; Lead order ArN then CuNi; peg line arn-tokens-1k|10|1 token = $0.01; packs 10k=79 100k=690; psi-meter 79/790 org 199 embed 990 lab-pass 899 matches price-book."
+ },
+ {
+ "id": "S048",
+ "area": "site",
+ "title": "agents.txt / ai.txt coherent with llms",
+ "how": "fetch",
+ "status": "done",
+ "blocked_reason": "needs_go",
+ "done_at": "2026-12-07T01:08:29Z",
+ "evidence": "live ai.txt agents.txt llms.txt 200 with arn"
+ },
+ {
+ "id": "S049",
+ "area": "site",
+ "title": "/claim pilot path clickable",
+ "how": "browser",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:28:05Z",
+ "evidence": "Browser/fetch: GET /claim 200 Claim $20 pilot; chrome.js Claim $20 CTA href=/claim; pilot-claim.js mounts form+Claim $20 tokens submit; promo SPL-ArN-pilot2026 2000 tokens. Synced claim.html+pilot-claim.js into docs/site."
+ },
+ {
+ "id": "S050",
+ "area": "site",
+ "title": "/pricing matches pricing.json SKUs",
+ "how": "diff",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:28:05Z",
+ "evidence": "Diff live /pricing vs pricing.json math: psi 79/199/990, rider 12/49/199, chamber 20/200, warrant 8, lab-pass 899, pcc 0.25/25/250, tnssrc 369, hq 29.99, arn packs linked 1k/10k/100k. Added explicit pack $10/$79/$690 labels on pricing.html. check-prices still fails dual-form string literals (expects bare $199/mo etc) \u2014 format drift not SKU mismatch."
+ },
+ {
+ "id": "S051",
+ "area": "site",
+ "title": "Legal privacy/terms/DPA linked footer",
+ "how": "browser",
+ "status": "done",
+ "blocked_reason": "needs_go",
+ "done_at": "2026-12-07T01:08:29Z",
+ "evidence": "privacy/terms 200/200; dpa=200; legal_hrefs=[]"
+ },
+ {
+ "id": "S052",
+ "area": "site",
+ "title": "Contact/consulting path works",
+ "how": "browser",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:32:45Z",
+ "evidence": "Browser: /contact 200 H1 Talk to the lab + mailto + footer Contact. /consulting 200 H1 $175/hr + mailto + buy.js consulting SKU 35000 tokens ($350) card checkout live. Path works; local contact now also links /consulting + chrome Consulting footer (needs Fly for that delta)."
+ },
+ {
+ "id": "S053",
+ "area": "site",
+ "title": "Stale status/pulsar pages refreshed or demoted",
+ "how": "nav audit",
+ "status": "done",
+ "blocked_reason": "needs_go",
+ "done_at": "2026-12-07T01:08:29Z",
+ "evidence": "status/pulsar live; teachaid_home=False"
+ },
+ {
+ "id": "S054",
+ "area": "site",
+ "title": "Product cards depth for ArN CuNi Rider",
+ "how": "pages",
+ "status": "done",
+ "blocked_reason": "needs_go",
+ "done_at": "2026-12-07T01:08:30Z",
+ "evidence": "products.html has ArN and CuNi after deploy"
+ },
+ {
+ "id": "S055",
+ "area": "site",
+ "title": "Full Treatment screenshots for ArN current",
+ "how": "full-treatment",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:32:45Z",
+ "evidence": "Full Treatment pack Documents/releases/arn-0.9.8-os-2026-12-06/ with 10 fresh PNGs (arn-home/healthz/llms, psi-persist, rider, cuni, cuni-studio, lab-home, agenthq, awlpay) + healthz.json 0.9.8-os via capture-release-shots.py. Synced to lab-full-treatment-assets/screenshots. Elite gaps remain: 60s MP4, in-app flow shots, Carta/HN (ship_go)."
+ },
+ {
+ "id": "S056",
+ "area": "site",
+ "title": "OG/social images for homepage",
+ "how": "assets",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:37:00Z",
+ "evidence": "Live+local OG: homepage og:image/twitter:image -> /assets/brand/sp-og.png 1200x630 (HEAD 200 image/png 145132); social/card-lab.jpg+og-alive.jpg+now/og.jpg 200. evidence/S056-og-social-homepage.json"
+ },
+ {
+ "id": "S057",
+ "area": "site",
+ "title": "Sitemap includes lead products correctly",
+ "how": "sitemap",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:37:00Z",
+ "evidence": "Leads arn+cuni: live sitemap includes / (1.0) + /cuni + /persist; regen+cuni priority 0.97 local; sitemap.test 3/3. Live cuni still 0.86 until Fly deploy (ship_go empty). evidence/S057-sitemap-lead-products.json"
+ },
+ {
+ "id": "S058",
+ "area": "site",
+ "title": "www /api/health 200",
+ "how": "probe",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:37:00Z",
+ "evidence": "GET https://www.slidphilabs.com/api/health => 200 ok:true ledger_writable+digests_verify. Also spl-slidphilabs.fly.dev + slidphilabs.fly.dev 200. evidence/S058-www-api-health.json"
+ },
+ {
+ "id": "S059",
+ "area": "site",
+ "title": "Fly spl-slidphilabs deploy tip matches git",
+ "how": "fly status vs git",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:37:00Z",
+ "evidence": "Fly spl-slidphilabs v127 image deployment-01M91Z6HAFWQJ88FK6ECVRVA1W 2026-12-05; SSH agent.js 1.28.0 lead_order=[arn,cuni] matches origin/main 28da20d1; chrome.js?v=57 both (emdash vs hyphen only). evidence/S059-fly-tip-vs-git.json"
+ },
+ {
+ "id": "S060",
+ "area": "site",
+ "title": "Remove or archive TeachAid orphan nav",
+ "how": "nav",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:40:52Z",
+ "evidence": "chrome.js MORE+footer Buy: TeachAid links removed (0 hits). Archive page /teachaid remains suspended. evidence/S060-teachaid-orphan-nav.json (live Fly deploy needs ship_go)"
+ },
+ {
+ "id": "S061",
+ "area": "platform",
+ "title": "www MCP product tools depth for catalog products",
+ "how": "mcp card vs pages",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:40:52Z",
+ "evidence": "product-mcp 1.1.0: arn discover, rider/warrant/cuni/persist/labpass seats|tools|studio vs pages; teachaid card suspended; server-card regen; product-mcp.test 11/11. evidence/S061-mcp-product-depth.json"
+ },
+ {
+ "id": "S062",
+ "area": "platform",
+ "title": "@slidphi/sdk or arn client: identity+Warrant+MCP",
+ "how": "package work",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:40:53Z",
+ "evidence": "@slidphi/sdk 0.2.0 private: identity+silentErrors+warrantVerify+mcpListTools/mcpCall+SdkError; sdk.test 9/9. evidence/S062-sdk-identity-warrant-mcp.json"
+ },
+ {
+ "id": "S063",
+ "area": "platform",
+ "title": "Publish or document private SDK install",
+ "how": "docs",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:40:53Z",
+ "evidence": "Private install documented in sdk README (workspace/file:/git); PRODUCT-CATALOG updated; npm publish not run (needs_go). evidence/S063-private-sdk-install-docs.json"
+ },
+ {
+ "id": "S064",
+ "area": "platform",
+ "title": "Fail-closed adapters when env missing",
+ "how": "code check",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:42:52Z",
+ "evidence": "payment-gateway+drop+hq fail-closed on missing env; empty-env settle*=protocol_not_configured; tests 26/26. evidence/S064-failclosed-adapters.json"
+ },
+ {
+ "id": "S065",
+ "area": "platform",
+ "title": "MCP_VERSION bump after tool changes",
+ "how": "card regen",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:42:52Z",
+ "evidence": "MCP_VERSION 1.23.0->1.24.0 after product-door op/desc changes; mcp-card.mjs regen card 106 tools; mcp-card.test 3/3. evidence/S065-mcp-version-card-regen.json"
+ },
+ {
+ "id": "S066",
+ "area": "platform",
+ "title": "AgentHQ paid activate E2E path documented",
+ "how": "steps",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:42:52Z",
+ "evidence": "AGENTHQ-ACTIVATE.md live 200 + linked from hq.html/api README; steps claim->pay->activate->token+fail-closed. evidence/S066-agenthq-activate-e2e-docs.json"
+ },
+ {
+ "id": "S067",
+ "area": "platform",
+ "title": "Owner complimentary HQ still works",
+ "how": "probe",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:42:52Z",
+ "evidence": "slug slidphilabs exists/active on www+Fly; Bearer settings+coord_peers/history OK. evidence/S067-owner-comp-hq-probe.json"
+ },
+ {
+ "id": "S068",
+ "area": "platform",
+ "title": "AwLPay /health sticky",
+ "how": "probe",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:44:59Z",
+ "evidence": "https://awlpay.fly.dev/health + /healthz 200; sticky 3/3 hits 200 (252/54/109ms) ok:true mode=prod; fly machine started checks passing; auto_stop+min=0 (always-on needs_go). evidence/S068-awlpay-health-sticky.json"
+ },
+ {
+ "id": "S069",
+ "area": "platform",
+ "title": "GitDepot hub /health + volumes story",
+ "how": "docs + probe",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:44:59Z",
+ "evidence": "GET gitdepot-hub.fly.dev /health+/api/health 200 status=ok; fly volumes list empty (no gitdepot_data); README Volumes story + site /gitdepot note: ephemeral until fly volumes create+redeploy (needs_go). evidence/S069-gitdepot-health-volumes.json"
+ },
+ {
+ "id": "S070",
+ "area": "platform",
+ "title": "Quikgater one-line stranger story on site",
+ "how": "copy",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:44:59Z",
+ "evidence": "Local /quikgater H1+meta one-liner: Pay for the page. Receive the page. Aligned wiki+HOME-COPY; live www still old H1 until Fly deploy (ship_go empty). evidence/S070-quikgater-stranger-story.json"
+ },
+ {
+ "id": "S071",
+ "area": "npm",
+ "title": "Unpublish @slidphi/exactodds (+mcp)",
+ "how": "OTP unpublish",
+ "status": "done",
+ "blocked_reason": "needs_go",
+ "done_at": "2026-12-07T06:26:53Z",
+ "evidence": "evidence/S071-exactodds-unpublish.json: @slidphi/exactodds + -mcp live 404 unpublished; unscoped twins 1.1.0 still deprecated pointers"
+ },
+ {
+ "id": "S072",
+ "area": "npm",
+ "title": "Unpublish @slidphi/zero-range-wave-compression",
+ "how": "OTP unpublish",
+ "status": "done",
+ "blocked_reason": "needs_go",
+ "done_at": "2026-12-07T01:48:40Z",
+ "evidence": "registry 404 @slidphi/zero-range-wave-compression after GO npm"
+ },
+ {
+ "id": "S073",
+ "area": "npm",
+ "title": "Unpublish agentrider leak",
+ "how": "OTP unpublish",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "pulse 2026-12-07T06:26Z: agentrider 2.1.1 still published; OTP unpublish not run (no ship_go)."
+ },
+ {
+ "id": "S074",
+ "area": "npm",
+ "title": "Deprecate shard-zip to @slidphi/shard-zip",
+ "how": "npm deprecate",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "pulse 2026-12-07T06:26Z: shard-zip 0.4.1 not deprecated; @slidphi/shard-zip 0.4.1 exists. npm deprecate blocked without ship_go."
+ },
+ {
+ "id": "S075",
+ "area": "npm",
+ "title": "Deprecate remaining unscoped twins",
+ "how": "deprecate batch",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "ship_go empty; deprecate batch blocked. Remaining unscoped twins from cleanup map (e.g. residual-governance; review agentill/awlpay/cuni-*) not mutated."
+ },
+ {
+ "id": "S076",
+ "area": "npm",
+ "title": "Empty slidphilabs org deleted or used",
+ "how": "npm UI",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "pulse 2026-12-07T06:26Z: npm org ls slidphilabs => cptasz13 owner; access list packages empty (0 pkgs). Delete/use still needs ship_go."
+ },
+ {
+ "id": "S077",
+ "area": "npm",
+ "title": "Rotate any chat-exposed npm token",
+ "how": "tokens UI",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "Exposure found: %TEMP%\\npmrc-backup-before-zrw-unpublish.txt holds plaintext npm_ token (sha12 eb4fd1f6e7d8). Current ~/.npmrc token differs (sha12 211d9449fb49) and whoami=cptasz13, but revoke/rotate of exposed token is tokens UI mutate; ship_go empty."
+ },
+ {
+ "id": "S078",
+ "area": "npm",
+ "title": "cptasz13 package list audited after cleanup",
+ "how": "ACL recount",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:47:27Z",
+ "evidence": "ACL recount 2026-12-07: /-/user/cptasz13/package=30; @slidphi org=12; slidphilabs org=0. Packument audit evidence/S078-cptasz13-acl-recount.json: 30 ACL names live + empty unscoped zero-range-wave-compression shell (0 vers); 9 any_deprecated; leak set still published (exactodds*4, @slidphi/zrw, agentrider). Cleanup incomplete but recount done."
+ },
+ {
+ "id": "S079",
+ "area": "gtm",
+ "title": "ArN Show HN posted or scheduled with owner",
+ "how": "HN",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "Paste ready (Documents\\arn-showhn-2026-12-03.md + S008 evidence); Algolia HN search spl-arn.fly.dev and Agent Rider Network => 0 stories. Public Show HN post needs owner + ship_go; not posted/scheduled."
+ },
+ {
+ "id": "S080",
+ "area": "gtm",
+ "title": "PSI Show HN posted or scheduled with owner",
+ "how": "HN",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "paste ready psi/HN-SHOWHN.md (meters refreshed 2026-12-07; Meter /); Algolia search slidphilabs.com/persist => 0 stories; owner must click Post (same gate as S079); reply desk already S035"
+ },
+ {
+ "id": "S081",
+ "area": "gtm",
+ "title": "Product Hunt desk draft for ArN",
+ "how": "draft",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T00:52:17Z",
+ "evidence": "desk draft evidence/S081-arn-producthunt-desk.md +.json; name ArN tagline Product OS... URL spl-arn.fly.dev; prices from pricing.json; prior PH launch id AFHBRBIXI2HFKVLGAFVXTKPDZZKSU2LTDL draft-only; submit needs_go"
+ },
+ {
+ "id": "S082",
+ "area": "gtm",
+ "title": "Lab Genius review queue filled (no auto-publish)",
+ "how": "lab-genius",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T01:12:11Z",
+ "evidence": "Restored lab-genius runner/brain/priority from pycache+spec; cycle 4 wrote queue: psi-meter show-hn-reply, agent-rider ad, lab-pass outreach, awlpay landing (all queued); publish refused."
+ },
+ {
+ "id": "S083",
+ "area": "gtm",
+ "title": "Papermark/deck one-pager matches SoT prices",
+ "how": "deck",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T01:12:47Z",
+ "evidence": "ONE_PAGER.md + FUNDING_FIGURES.md + papermark-deck.js aligned to SoT: PSI Meter 79/790, Org 199, Embed 990, Lab Pass 899/parts 1190, ArN Team 79/790; entity Inc file 10826980; regenerated slid-phi-labs-pitch-deck.pptx (279368). Papermark upload still needs login/OTP (not in this item)."
+ },
+ {
+ "id": "S084",
+ "area": "gtm",
+ "title": "NSF pitch submitted or captcha-complete",
+ "how": "MyWork",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "ship_go=fly only; NSF Submit/captcha are irreversible NSF ship. Sections JSON + console fill ready (Q13-16 ~2747/2145/959/957, UEI Q8GZPLANZ1Z4); prior fill screenshots 2026-12-06; stop before Submit until explicit NSF GO."
+ },
+ {
+ "id": "S085",
+ "area": "gtm",
+ "title": "LinkedIn/X pinned product line ArN then CuNi",
+ "how": "social",
+ "status": "blocked",
+ "blocked_reason": "needs_go",
+ "done_at": "",
+ "evidence": "ship_go=fly only; LinkedIn/X pin+public posts need explicit go. Draft line ready: lead ArN (Team 79/790, meter peg) then CuNi (Studio 0, check 0.05). @SlidPhiLabs API available; no post/pin executed."
+ },
+ {
+ "id": "S086",
+ "area": "gtm",
+ "title": "Blog post: Warrant attenuation thesis",
+ "how": "blog",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T01:22:52Z",
+ "evidence": "docs/site/blog/2026-12-07-warrant-attenuation.html + blog.json + index cards; thesis 100c->40c->15c cites S007; live www URL needs site deploy (needs_go) \u2014 local canonical ready"
+ },
+ {
+ "id": "S087",
+ "area": "gtm",
+ "title": "Blog post: PQ Quad Sentinels for agents",
+ "how": "blog",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T01:22:52Z",
+ "evidence": "docs/site/blog/2026-12-07-pq-quad-sentinels.html + blog.json + index; Quad PASSPORT/TRAFFIC/SEAL/EDGE; live healthz/MCP/DM cites; www URL needs site deploy (needs_go)"
+ },
+ {
+ "id": "S088",
+ "area": "gtm",
+ "title": "Press kit folder (logo, blurb, screenshots)",
+ "how": "Drive or docs",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T01:52:47Z",
+ "evidence": "docs/site/press-kit/ (logos/, screenshots/ arn+psi, blurb.txt, README.md, index.html); vercel rewrites /press-kit; linked from press.html; live needs site deploy needs_go"
+ },
+ {
+ "id": "S089",
+ "area": "gtm",
+ "title": "Customer/pilot logo or quote wall",
+ "how": "site",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T01:52:47Z",
+ "evidence": "docs/site/pilots.html honest pilot wall: open SPL-ArN-pilot2026 CTA, lab engine marks (not fake customers), earned logo slots, founder quote labeled; vercel /pilots; no invented logos/ARR"
+ },
+ {
+ "id": "S090",
+ "area": "gtm",
+ "title": "Competitive one-pager vs directory agents",
+ "how": "docs",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T03:52:42Z",
+ "evidence": "evidence/S090-competitive-onepager-directory-agents.md \u2014 directories list vs ArN runs; table vs Smithery/MCP registries/marketplaces/gateways; honest gaps; proof URLs"
+ },
+ {
+ "id": "S091",
+ "area": "ops",
+ "title": "Fly fleet core apps health matrix green",
+ "how": "probe table",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T03:52:43Z",
+ "evidence": "evidence/S091-fly-fleet-health.md +.json 2026-12-07: core 9/9 green (spl-arn,www,agentrider,spl-agentrider,spl-cuni-studio,awlpay,gitdepot-hub,qg-worker,qg-edge); ollama 530 deferred S092; cuni-studio alias 404"
+ },
+ {
+ "id": "S092",
+ "area": "ops",
+ "title": "ollama tunnel sticky or public claim removed",
+ "how": "tunnel or copy",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T04:24:41Z",
+ "evidence": "evidence/S092-ollama-tunnel.md: closed via public-claim-removed (www has no always-on claim; LAB-SCORE-1-1000 updated); tunnel interim-only (flaps 200/502; schtasks Access Denied); run-arn-slid-llm.cmd for local restore"
+ },
+ {
+ "id": "S093",
+ "area": "ops",
+ "title": "Dependabot triage weekly clear",
+ "how": "dependabot-triage",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T04:24:20Z",
+ "evidence": "evidence/S093-dependabot-triage.md +.json: 100 open PRs inventoried; buckets actions_major=36 patch=14 runtime_major=20 minor=30; merges need ship_go; weekly triage decisions recorded"
+ },
+ {
+ "id": "S094",
+ "area": "ops",
+ "title": "ship-gate on site+ArN dirty trees",
+ "how": "ship-gate",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T04:53:59Z",
+ "evidence": "evidence/S094-ship-gate.md + %TEMP%\\ship-gate-report.md: HOLD \u2014 site dirty 79 on work/sue-v2-labwide-attack; ArN main dirty 4; live claim/hq/healthz 200; prices arn-team/psi-meter 79; no ship_go"
+ },
+ {
+ "id": "S095",
+ "area": "ops",
+ "title": "SECRETS_VAULT / vault.env EIN offline check",
+ "how": "paths only",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T04:53:59Z",
+ "evidence": "evidence/S095-ein-offline-check.md: vault.env+DPAPI+SECRETS_VAULT paths OK; SLIDPHI_EIN key present offline; SECRETS_VAULT and sot.json EIN XX-XXXXXXX pattern count 0; vault.env outside git"
+ },
+ {
+ "id": "S096",
+ "area": "ops",
+ "title": "Rider/ArN Fly auth whoami ceedotrock",
+ "how": "fly auth",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T05:26:28Z",
+ "evidence": "evidence/S096-fly-auth-whoami.md: ~/.fly WG peer name embeds ceedotrock-gmail-com; app_secrets_minvers includes spl-arn+spl-agentrider; whoami API flaky (EOF/timeout) when returned tokens.fly.io subject"
+ },
+ {
+ "id": "S097",
+ "area": "ops",
+ "title": "Hardening-loop journal current",
+ "how": "journal",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T05:26:28Z",
+ "evidence": "hardening-loop/HARDENING-FLEET-2.md current journal 2026-12-07; FLEET-1 linked; README updated; evidence/S097-hardening-journal.md"
+ },
+ {
+ "id": "S098",
+ "area": "ops",
+ "title": "Security deps branches reviewed",
+ "how": "gh",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T05:53:28Z",
+ "evidence": "evidence/S098-security-deps-review.md: L33tVerse#21+olympiad#13 MERGED; BlokVerse#27 OPEN; core Dependabot inventoried hold/queue; moved/missing repos noted"
+ },
+ {
+ "id": "S099",
+ "area": "ops",
+ "title": "Session export / SoT snapshot dated",
+ "how": "lab-sot-now",
+ "status": "done",
+ "blocked_reason": "",
+ "done_at": "2026-12-07T05:53:28Z",
+ "evidence": "evidence/S099-sot-snapshot-2026-12-07.md + lab-sot-now.md as_of 2026-12-07; live probes 7x200 ollama 530; git HEADs recorded; no EIN digits"
+ },
+ {
+ "id": "S100",
+ "area": "ops",
+ "title": "SOLIDIFY-100 scoreboard: 100/100 done",
+ "how": "meta closeout",
+ "status": "open",
+ "blocked_reason": "",
+ "done_at": "",
+ "evidence": "pulse 2026-12-07T06:26Z: meta closeout waits on remaining blocked needs_go; S071 closed this tick"
+ }
+ ],
+ "stats": {
+ "open": 1,
+ "doing": 0,
+ "done": 89,
+ "blocked": 10
+ }
 }

@@ -2,7 +2,7 @@
 
 ## Draft-only rule
 
-**Never send** emails or X DMs unless Corey explicitly says send.  
+**Never send** emails or X DMs unless Corey explicitly says send. 
 This pack is drafts + a curated list only. Prior solo-builder CDP run (2026-11-28) aborted: Default Chrome profile was **not signed into X**. Do not auto-resume sends.
 
 ## Files
@@ -65,5 +65,5 @@ Update the CSV after each attempt. Do not invent reply history.
 
 ## Owner
 
-Corey / Slid Phi Labs | corey@slidphilabs.com | @SlidPhiLabs  
+Corey / Slid Phi Labs | corey@slidphilabs.com | @SlidPhiLabs 
 Pack drafted 2026-12-03. **0 sent.** Betterment hygiene 2026-12-07.

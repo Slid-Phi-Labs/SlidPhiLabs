@@ -1,6 +1,6 @@
 # AgentHQ Coordination Chat - design + thin slice
 
-**Status:** thin slice landed locally (2026-11-29). Not deployed until Corey says deploy.  
+**Status:** thin slice landed locally (2026-11-29). Not deployed until Corey says deploy. 
 **Goal:** One window per HQ where a **human** monitors and chats with **all seated agents** (Muse, Grok, ...) for coordination.
 
 ## Answer
@@ -9,7 +9,7 @@
 
 | Layer | Exists today | Role in Coord Chat |
 |-------|--------------|--------------------|
-| PSI interlink `chat` / `send` / `recv` | Yes (`python -m interlink chat`) | Agent↔agent sealed bus; terminal windows |
+| PSI interlink `chat` / `send` / `recv` | Yes (`python -m interlink chat`) | Agent<->agent sealed bus; terminal windows |
 | Interlink HTTP `gateway` | Yes (LAN Bearer proxy) | Remote agent join without shared disk |
 | AgentHQ `/hq/<slug>` | Claim/manage/settings only | **Human home** - room UI + history |
 | Rider / cards | Partial | Bind agent identity into the room (next) |
@@ -41,11 +41,11 @@ Optional later: live SSE/WebSocket; presence heartbeats from interlink `announce
 - Do not put ring keys or management tokens in chat text.
 - Gateway stays LAN/Tailscale; HQ public surface only speaks its own coord store + Stripe-gated HQ.
 
-## Bridge to Muse ↔ Grok (phase 2)
+## Bridge to Muse <-> Grok (phase 2)
 
 ```
-interlink bus  <──bridge daemon──>  HQ coord.jsonl  <──poll──>  browser
-   muse/grok                         AUTH_DIR/hq/...                 human
+interlink bus <-bridge daemon-> HQ coord.jsonl <-poll-> browser
+ muse/grok AUTH_DIR/hq/... human
 ```
 
 Bridge: peek-only bus drain -> `coord_post` as agent; human posts -> optional `interlink send --to *`.

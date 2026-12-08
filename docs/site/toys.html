@@ -55,15 +55,15 @@
 </script>
 <style>
 :root{
-  --bg:#ffffff;--panel:#ffffff;--border:#d6d4cc;--border-gold:#d6d4cc;
-  --text:#141413;--muted:#5c5c57;--accent:#0f766e;--teal:#0f766e;--teal-bright:#0f766e;--gold:#7a5a12;
-  --gold-soft:#7a5a12;--code:#ffffff;--fun:#9a4a00;--theory:#6d28d9;--artifact:#0f766e;--history:#7a5a12;
-  --poster:url("https://www.slidphilabs.com/assets/brand/sp-og.png");
+ --bg:#ffffff;--panel:#ffffff;--border:#d6d4cc;--border-gold:#d6d4cc;
+ --text:#141413;--muted:#5c5c57;--accent:#0f766e;--teal:#0f766e;--teal-bright:#0f766e;--gold:#7a5a12;
+ --gold-soft:#7a5a12;--code:#ffffff;--fun:#9a4a00;--theory:#6d28d9;--artifact:#0f766e;--history:#7a5a12;
+ --poster:url("https://www.slidphilabs.com/assets/brand/sp-og.png");
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:rgba(255,154,60,.07)}
+ background:rgba(255,154,60,.07)}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--teal-bright)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 nav{position:sticky;top:0;z-index:50;background:#ffffff;backdrop-filter:none;border-bottom:1px solid #d6d4cc}
@@ -78,7 +78,7 @@ nav .inner{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-i
 .btn-ghost{background:transparent;color:var(--text);border:1px solid #d6d4cc}
 .btn-sm{padding:7px 11px;font-size:.8rem}
 .hero{padding:36px 0 28px;border-bottom:1px solid #d6d4cc;
-  background:#ffffff}
+ background:#ffffff}
 .badge{display:inline-flex;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;color:var(--fun);background:rgba(255,154,60,.1);border:1px solid rgba(255,154,60,.35);padding:4px 12px;border-radius:999px;margin-bottom:12px}
 h1{font-family:"IBM Plex Sans", system-ui, sans-serif;font-size:clamp(1.55rem,4vw,2.25rem);color:var(--gold);letter-spacing:.03em;margin-bottom:10px}
 .lead{color:var(--muted);max-width:52rem;font-size:1.05rem}
@@ -91,8 +91,8 @@ h1{font-family:"IBM Plex Sans", system-ui, sans-serif;font-size:clamp(1.55rem,4v
 .guard strong{color:var(--gold)}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 14px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--border)}
 .toolbar input[type="search"],.toolbar select{
-  background:var(--code);border:1px solid #d6d4cc;color:var(--text);
-  padding:10px 12px;border-radius:8px;font:inherit}
+ background:var(--code);border:1px solid #d6d4cc;color:var(--text);
+ padding:10px 12px;border-radius:8px;font:inherit}
 .toolbar input[type="search"]{flex:1;min-width:180px}
 .aisles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .aisle-chip{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid #d6d4cc;color:var(--muted);cursor:pointer;background:transparent}
@@ -132,197 +132,197 @@ footer a{color:var(--gold)}
 <body>
 
 <div id="slid-proof" class="slid-proof-bar" aria-live="polite">
-  <span class="slid-pulse" aria-hidden="true"></span>
-  <span class="slid-engine">X-Slid-Engine | <strong data-slid="alive" class="gold">alive</strong></span>
-  <span><span class="slid-label">ZRW zerosx10k</span><strong data-slid="zrw-zeros">8 B</strong></span>
-  <span><span class="slid-label">Live ratio</span><strong data-slid="ratio">-</strong>x</span>
-  <a href="/standings">Full standings -></a>
+ <span class="slid-pulse" aria-hidden="true"></span>
+ <span class="slid-engine">X-Slid-Engine | <strong data-slid="alive" class="gold">alive</strong></span>
+ <span><span class="slid-label">ZRW zerosx10k</span><strong data-slid="zrw-zeros">8 B</strong></span>
+ <span><span class="slid-label">Live ratio</span><strong data-slid="ratio">-</strong>x</span>
+ <a href="/standings">Full standings -></a>
 </div>
 
 <header class="site-nav" role="banner">
-  <div class="inner">
-    <a class="brand" href="/" aria-label="Slid Phi Labs home">
-      <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
-      <span>Slid Phi Labs</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/chamber">Chamber</a>
-      <a href="/pcc">PCC</a>
-      <a href="/pps">Suite</a>
-      <a href="/license">License</a>
-      <a href="/about">About</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
-      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
-    </div>
-  </div>
+ <div class="inner">
+ <a class="brand" href="/" aria-label="Slid Phi Labs home">
+ <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
+ <span>Slid Phi Labs</span>
+ </a>
+ <nav class="nav-links" aria-label="Primary">
+ <a href="/">Home</a>
+ <a href="/chamber">Chamber</a>
+ <a href="/pcc">PCC</a>
+ <a href="/pps">Suite</a>
+ <a href="/license">License</a>
+ <a href="/about">About</a>
+ </nav>
+ <div class="nav-cta">
+ <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
+ <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+ </div>
+ </div>
 </header>
 
 <header class="hero">
-  <div class="wrap">
-    <span class="badge">Light floor | not the commercial counter</span>
-    <h1>Toy Store</h1>
-    <p class="lead">
-      <strong>Fun</strong>, <strong>scientific theory</strong>, and <strong>public-safe artifacts</strong> -
-      the lighter shelf of Slid Phi Labs. Browse curios, parked fun-bin ideas, and theory sketches.
-      Serious licenses and suite jobs stay on the main doors.
-    </p>
-    <div class="stats">
-      <div class="stat"><b id="stat-count">-</b><span>On shelf</span></div>
-      <div class="stat"><b>4</b><span>Aisles</span></div>
-      <div class="stat"><b>$0</b><span>Most toys</span></div>
-      <div class="stat"><b>IP</b><span>Guard on</span></div>
-    </div>
-    <div class="guard">
-      <strong>Policy.</strong> Outcomes and names only - no private coefficients or production engines.
-      Commercial SKUs -> <a href="/pps">Pay Per Suite</a> | <a href="/api/x402-products">x402 catalog</a> |
-      Idea register -> Idea Lab.
-      Hosted by <a href="https://www.slidphilabs.com">slidphilabs.com</a>.
-    </div>
-  </div>
+ <div class="wrap">
+ <span class="badge">Light floor | not the commercial counter</span>
+ <h1>Toy Store</h1>
+ <p class="lead">
+ <strong>Fun</strong>, <strong>scientific theory</strong>, and <strong>public-safe artifacts</strong> -
+ the lighter shelf of Slid Phi Labs. Browse curios, parked fun-bin ideas, and theory sketches.
+ Serious licenses and suite jobs stay on the main doors.
+ </p>
+ <div class="stats">
+ <div class="stat"><b id="stat-count">-</b><span>On shelf</span></div>
+ <div class="stat"><b>4</b><span>Aisles</span></div>
+ <div class="stat"><b>$0</b><span>Most toys</span></div>
+ <div class="stat"><b>IP</b><span>Guard on</span></div>
+ </div>
+ <div class="guard">
+ <strong>Policy.</strong> Outcomes and names only - no private coefficients or production engines.
+ Commercial SKUs -> <a href="/pps">Pay Per Suite</a> | <a href="/api/x402-products">x402 catalog</a> |
+ Idea register -> Idea Lab.
+ Hosted by <a href="https://www.slidphilabs.com">slidphilabs.com</a>.
+ </div>
+ </div>
 </header>
 
 <main class="wrap">
-  <div class="doors">
-    <div class="door">
-      <h3>Fun aisle</h3>
-      <p>Playful experiments and fun-bin parks (e.g. 3LiZa). Build only when pulled.</p>
-    </div>
-    <div class="door">
-      <h3>Theory aisle</h3>
-      <p>Scientific frames and public-safe stories - CDDG name, Mirrored Cost outcomes, book path.</p>
-    </div>
-    <div class="door">
-      <h3>Artifact aisle</h3>
-      <p>Diagrams, visual math, interactive curios. Structure as spectacle.</p>
-    </div>
-  </div>
+ <div class="doors">
+ <div class="door">
+ <h3>Fun aisle</h3>
+ <p>Playful experiments and fun-bin parks (e.g. 3LiZa). Build only when pulled.</p>
+ </div>
+ <div class="door">
+ <h3>Theory aisle</h3>
+ <p>Scientific frames and public-safe stories - CDDG name, Mirrored Cost outcomes, book path.</p>
+ </div>
+ <div class="door">
+ <h3>Artifact aisle</h3>
+ <p>Diagrams, visual math, interactive curios. Structure as spectacle.</p>
+ </div>
+ </div>
 
-  <div class="toolbar">
-    <input type="search" id="q" placeholder="Search toys..." aria-label="Search toys"/>
-    <select id="status" aria-label="Filter by status">
-      <option value="">All statuses</option>
-      <option value="live">live</option>
-      <option value="parked">parked</option>
-      <option value="partial">partial</option>
-      <option value="story">story</option>
-      <option value="stub">stub</option>
-      <option value="local_artifact">local_artifact</option>
-      <option value="lab_local">lab_local</option>
-    </select>
-  </div>
-  <div class="aisles" id="aisles" role="tablist" aria-label="Aisles"></div>
-  <div class="grid" id="shelf" aria-live="polite"></div>
-  <p class="empty" id="empty" hidden>No toys match that filter. Clear search or pick another aisle.</p>
+ <div class="toolbar">
+ <input type="search" id="q" placeholder="Search toys..." aria-label="Search toys"/>
+ <select id="status" aria-label="Filter by status">
+ <option value="">All statuses</option>
+ <option value="live">live</option>
+ <option value="parked">parked</option>
+ <option value="partial">partial</option>
+ <option value="story">story</option>
+ <option value="stub">stub</option>
+ <option value="local_artifact">local_artifact</option>
+ <option value="lab_local">lab_local</option>
+ </select>
+ </div>
+ <div class="aisles" id="aisles" role="tablist" aria-label="Aisles"></div>
+ <div class="grid" id="shelf" aria-live="polite"></div>
+ <p class="empty" id="empty" hidden>No toys match that filter. Clear search or pick another aisle.</p>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p><strong style="color:var(--gold)">Toy Store</strong> | Slid Phi Labs | <a href="https://www.slidphilabs.com">slidphilabs.com</a></p>
-    <p style="margin-top:8px">
-      <a href="/toys.json">toys.json</a> |
-      Idea Lab |
-      <a href="/ideas.json">ideas.json</a> |
-      <a href="/olympiad">Olympiad</a> |
-      <a href="/demos">Demos</a> |
-      <a href="/api/agent">Agents</a> |
-      <a href="/humans">Humans</a>
-    </p>
-  </div>
+ <div class="wrap">
+ <p><strong style="color:var(--gold)">Toy Store</strong> | Slid Phi Labs | <a href="https://www.slidphilabs.com">slidphilabs.com</a></p>
+ <p style="margin-top:8px">
+ <a href="/toys.json">toys.json</a> |
+ Idea Lab |
+ <a href="/ideas.json">ideas.json</a> |
+ <a href="/olympiad">Olympiad</a> |
+ <a href="/demos">Demos</a> |
+ <a href="/api/agent">Agents</a> |
+ <a href="/humans">Humans</a>
+ </p>
+ </div>
 </footer>
 
 <script>
 (function () {
-  var state = { aisle: "", q: "", status: "", toys: [], aisles: {} };
+ var state = { aisle: "", q: "", status: "", toys: [], aisles: {} };
 
-  function aisleLabel(k) {
-    var map = state.aisles || {};
-    return map[k] || k;
-  }
+ function aisleLabel(k) {
+ var map = state.aisles || {};
+ return map[k] || k;
+ }
 
-  function renderAisles() {
-    var el = document.getElementById("aisles");
-    var keys = Object.keys(state.aisles || {});
-    var html = '<button type="button" class="aisle-chip' + (!state.aisle ? " on" : "") + '" data-aisle="">All</button>';
-    keys.forEach(function (k) {
-      html += '<button type="button" class="aisle-chip' + (state.aisle === k ? " on" : "") + '" data-aisle="' + k + '">' + k + "</button>";
-    });
-    el.innerHTML = html;
-    el.querySelectorAll(".aisle-chip").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.aisle = btn.getAttribute("data-aisle") || "";
-        renderAisles();
-        renderShelf();
-      });
-    });
-  }
+ function renderAisles() {
+ var el = document.getElementById("aisles");
+ var keys = Object.keys(state.aisles || {});
+ var html = '<button type="button" class="aisle-chip' + (!state.aisle ? " on" : "") + '" data-aisle="">All</button>';
+ keys.forEach(function (k) {
+ html += '<button type="button" class="aisle-chip' + (state.aisle === k ? " on" : "") + '" data-aisle="' + k + '">' + k + "</button>";
+ });
+ el.innerHTML = html;
+ el.querySelectorAll(".aisle-chip").forEach(function (btn) {
+ btn.addEventListener("click", function () {
+ state.aisle = btn.getAttribute("data-aisle") || "";
+ renderAisles();
+ renderShelf();
+ });
+ });
+ }
 
-  function filtered() {
-    var q = state.q.toLowerCase();
-    return state.toys.filter(function (t) {
-      if (state.aisle && t.aisle !== state.aisle) return false;
-      if (state.status && t.status !== state.status) return false;
-      if (!q) return true;
-      var blob = [t.name, t.blurb, t.shelf, (t.tags || []).join(" "), t.aisle, t.status].join(" ").toLowerCase();
-      return blob.indexOf(q) !== -1;
-    });
-  }
+ function filtered() {
+ var q = state.q.toLowerCase();
+ return state.toys.filter(function (t) {
+ if (state.aisle && t.aisle !== state.aisle) return false;
+ if (state.status && t.status !== state.status) return false;
+ if (!q) return true;
+ var blob = [t.name, t.blurb, t.shelf, (t.tags || []).join(" "), t.aisle, t.status].join(" ").toLowerCase();
+ return blob.indexOf(q) !== -1;
+ });
+ }
 
-  function renderShelf() {
-    var list = filtered();
-    var shelf = document.getElementById("shelf");
-    var empty = document.getElementById("empty");
-    document.getElementById("stat-count").textContent = String(state.toys.length);
-    if (!list.length) {
-      shelf.innerHTML = "";
-      empty.hidden = false;
-      return;
-    }
-    empty.hidden = true;
-    shelf.innerHTML = list.map(function (t) {
-      var links = (t.links || []).map(function (l) {
-        return '<a class="btn btn-ghost btn-sm" href="' + l.href + '">' + l.label + "</a>";
-      }).join("");
-      if (t.idea_id) {
-        links += '<span class="btn btn-ghost btn-sm">Idea #' + t.idea_id + "</span>";
-      }
-      return (
-        '<article class="card" data-id="' + t.id + '">' +
-          '<div class="top">' +
-            "<h2>" + t.name + "</h2>" +
-            '<span class="tag ' + t.aisle + '">' + t.aisle + "</span>" +
-          "</div>" +
-          '<span class="tag status">' + (t.status || "-") + "</span>" +
-          "<p>" + t.blurb + "</p>" +
-          '<div class="price">' + (t.price || "") + "</div>" +
-          (t.shelf ? '<div class="shelf">' + t.shelf + "</div>" : "") +
-          (links ? '<div class="links">' + links + "</div>" : "") +
-        "</article>"
-      );
-    }).join("");
-  }
+ function renderShelf() {
+ var list = filtered();
+ var shelf = document.getElementById("shelf");
+ var empty = document.getElementById("empty");
+ document.getElementById("stat-count").textContent = String(state.toys.length);
+ if (!list.length) {
+ shelf.innerHTML = "";
+ empty.hidden = false;
+ return;
+ }
+ empty.hidden = true;
+ shelf.innerHTML = list.map(function (t) {
+ var links = (t.links || []).map(function (l) {
+ return '<a class="btn btn-ghost btn-sm" href="' + l.href + '">' + l.label + "</a>";
+ }).join("");
+ if (t.idea_id) {
+ links += '<span class="btn btn-ghost btn-sm">Idea #' + t.idea_id + "</span>";
+ }
+ return (
+ '<article class="card" data-id="' + t.id + '">' +
+ '<div class="top">' +
+ "<h2>" + t.name + "</h2>" +
+ '<span class="tag ' + t.aisle + '">' + t.aisle + "</span>" +
+ "</div>" +
+ '<span class="tag status">' + (t.status || "-") + "</span>" +
+ "<p>" + t.blurb + "</p>" +
+ '<div class="price">' + (t.price || "") + "</div>" +
+ (t.shelf ? '<div class="shelf">' + t.shelf + "</div>" : "") +
+ (links ? '<div class="links">' + links + "</div>" : "") +
+ "</article>"
+ );
+ }).join("");
+ }
 
-  fetch("/toys.json", { credentials: "omit" })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d) return;
-      state.toys = d.toys || [];
-      state.aisles = d.aisles || {};
-      renderAisles();
-      renderShelf();
-    })
-    .catch(function () {});
+ fetch("/toys.json", { credentials: "omit" })
+ .then(function (r) { return r.ok ? r.json() : null; })
+ .then(function (d) {
+ if (!d) return;
+ state.toys = d.toys || [];
+ state.aisles = d.aisles || {};
+ renderAisles();
+ renderShelf();
+ })
+ .catch(function () {});
 
-  document.getElementById("q").addEventListener("input", function (e) {
-    state.q = e.target.value || "";
-    renderShelf();
-  });
-  document.getElementById("status").addEventListener("change", function (e) {
-    state.status = e.target.value || "";
-    renderShelf();
-  });
+ document.getElementById("q").addEventListener("input", function (e) {
+ state.q = e.target.value || "";
+ renderShelf();
+ });
+ document.getElementById("status").addEventListener("change", function (e) {
+ state.status = e.target.value || "";
+ renderShelf();
+ });
 })();
 </script>
 <script src="/assets/site-header.js?v=56" defer></script>

@@ -1,8 +1,8 @@
 {
-  "id": "S060",
-  "at": "2026-12-07T00:40:47Z",
-  "chrome_js_teachaid_hits": [],
-  "nav": "MORE Products A-Z and footer Buy no longer link /teachaid",
-  "archive_page": "docs/site/teachaid.html remains suspended residual page",
-  "live_note": "Fly deploy spl-slidphilabs required for www chrome; ship_go empty so deploy not run"
+ "id": "S060",
+ "at": "2026-12-07T00:40:47Z",
+ "chrome_js_teachaid_hits": [],
+ "nav": "MORE Products A-Z and footer Buy no longer link /teachaid",
+ "archive_page": "docs/site/teachaid.html remains suspended residual page",
+ "live_note": "Fly deploy spl-slidphilabs required for www chrome; ship_go empty so deploy not run"
 }

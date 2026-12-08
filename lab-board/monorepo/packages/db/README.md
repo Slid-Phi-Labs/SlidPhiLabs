@@ -24,14 +24,14 @@ the Postgres ledger for Ed25519 identities - not applied to a server).
 ```sql
 -- agent identities, one row per agent
 create table if not exists agent_identity (
-  agent_id text primary key,
-  ...
+ agent_id text primary key,
+ ...
 );
 -- filed identity receipts, referencing the agent
 create table if not exists identity_receipt (
-  ...
-  agent_id text not null references agent_identity(agent_id),
-  ...
+ ...
+ agent_id text not null references agent_identity(agent_id),
+ ...
 );
 ```
 
@@ -55,11 +55,11 @@ There is no CLI and therefore no `--help`; `npm test` names each behavior
 it proves in words and does not rely on color alone.
 
 - `agent_identity` - one row per agent: `agent_id` (primary key),
-  `public_key`, `issued_at`, `expires_at`, and nullable `revoked_at`
-  (set when an identity is retired; rows are revoked, not deleted).
+ `public_key`, `issued_at`, `expires_at`, and nullable `revoked_at`
+ (set when an identity is retired; rows are revoked, not deleted).
 - `identity_receipt` - filed receipts per agent: surrogate `id`,
-  `agent_id` foreign key into `agent_identity`, the signed `body` and
-  `signature`, and `filed_at`. Receipts are append-only evidence.
+ `agent_id` foreign key into `agent_identity`, the signed `body` and
+ `signature`, and `filed_at`. Receipts are append-only evidence.
 
 ## Recovery
 
@@ -78,11 +78,11 @@ restart or drain.
 
 Dual-licensed AGPL-3.0-or-later OR the Slid Phi Labs, Inc Commercial License. See the LICENSE files at the owning project root.
 
-## Time to first success (≤15 min)
+## Time to first success (<=15 min)
 
 1. Open the product directory / surface for **lab-db**.
 2. Follow Install (or use the already-wired test command in the manifest).
 3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
-Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+Cold-start target: **<= 15 minutes** on a clean machine with documented runtimes.
 

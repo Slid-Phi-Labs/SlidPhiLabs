@@ -1,147 +1,147 @@
 {
-  "ok": true,
-  "name": "Slid Phi Labs",
-  "version": "2.2.0",
-  "updated": "2026-12-02",
-  "site": "https://www.slidphilabs.com",
-  "mission": "Build tools that check: same result or refuse, sealed or not open, signed or not trusted, measured or not claimed. Publish the finest agent-facing information on the public web.",
-  "slogan": "Same result or refuse",
-  "lead_product": "arn",
-  "cash_product": "pcc-pro",
-  "agent_os": "https://spl-arn.fly.dev",
-  "pricing_sot": "https://www.slidphilabs.com/pricing.json",
-  "one_liner": "Tools that check. ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr). CuNi co-lead (Studio $0; check $0.05). Rider Solo $12-Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $20/$200. PCC $0.25/GB after 1 GB once per address. AwLPay 0.5% free tier.",
-  "auth": {
-    "signup": "https://www.slidphilabs.com/signup",
-    "login": "https://www.slidphilabs.com/login",
-    "account": "https://www.slidphilabs.com/account",
-    "api": "https://www.slidphilabs.com/api/auth"
-  },
-  "os": {
-    "name": "SiOS",
-    "long": "Synthetic Intelligent OS",
-    "url": "https://www.slidphilabs.com/sios",
-    "note": "Operating system. Chamber, PCC, suite jobs, campus, and games run on it."
-  },
-  "modules": {
-    "compression": {
-      "products": [
-        "PCC",
-        "TRUSTREAM",
-        "pulsar"
-      ],
-      "urls": {
-        "home": "https://www.slidphilabs.com/pcc",
-        "trustream": "https://www.slidphilabs.com/trustream",
-        "demos": "https://www.slidphilabs.com/demos",
-        "github": "https://github.com/ceedot-rock/pulsar-best",
-        "standings": "https://www.slidphilabs.com/standings"
-      },
-      "historical_engines": [
-        "SPL Codec",
-        "OmniWave",
-        "ZRW"
-      ],
-      "specialists": [
-        "TRU8"
-      ],
-      "note": "PCC is lossless compression through your tools. TRUSTREAM is the same plan for live logs. pulsar is the public GPLv3 demo."
-    },
-    "chamber": {
-      "products": [
-        "Chamber"
-      ],
-      "urls": {
-        "page": "https://www.slidphilabs.com/chamber",
-        "sdk": "https://github.com/ceedot-rock/json-chamber-sdk",
-        "mcp": "https://github.com/ceedot-rock/json-chamber-mcp",
-        "pricing": "https://www.slidphilabs.com/pricing.json"
-      },
-      "pricing": {
-        "trial": "24-hour try, then a cloak license",
-        "open_policy": "keys_only - already-sealed blobs do not expire",
-        "chamber-month": "$20 / month cloak license",
-        "chamber-year": "$200 / year cloak license"
-      }
-    },
-    "tru8": {
-      "products": [
-        "TRU8"
-      ],
-      "kind": "zeros specialist",
-      "urls": {
-        "page": "https://www.slidphilabs.com/tru8",
-        "specialist": "https://www.slidphilabs.com/specialist",
-        "npm": "https://www.npmjs.com/package/@cptasz13/tru8"
-      },
-      "claim": "1 000 000 zeros -> 8 B, round-trip",
-      "note": "TRU8 packs all-zero data to 8 bytes and restores it. Public zeros specialist."
-    },
-    "olympiad": {
-      "name": "Great Agentic Olympiad",
-      "urls": {
-        "html": "https://www.slidphilabs.com/olympiad",
-        "github": "https://github.com/ceedot-rock/great-agentic-olympiad"
-      },
-      "entry_usd": "1.00"
-    },
-    "agent_platform": {
-      "products": [
-        "PSI",
-        "ArN",
-        "Agent-Rider",
-        "CuNi",
-        "Warrant",
-        "Tollkeeper"
-      ],
-      "also": [
-        "Quikgater",
-        "ArP",
-        "AgentHQ"
-      ],
-      "lead": "PSI",
-      "agent_os": "https://spl-arn.fly.dev",
-      "note": "Lead order: PSI, then Rider. ArN is the product OS (0.9.8-os live: Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Lab meter tokens 1=$0.01; packs arn-tokens-1k/10k/100k."
-    },
-    "toy_store": {
-      "name": "Toy Store",
-      "urls": {
-        "html": "https://www.slidphilabs.com/toys"
-      }
-    },
-    "university": {
-      "name": "Slid Phi University",
-      "engine": "TEACHAiD",
-      "status": "suspended / residual",
-      "urls": {
-        "app": "https://www.slidphilabs.com/teachaid"
-      }
-    }
-  },
-  "pivot": {
-    "gaming": {
-      "name": "Great Agentic Olympiad",
-      "status": "building",
-      "url": "https://www.slidphilabs.com/olympiad"
-    },
-    "security": {
-      "name": "Chamber",
-      "url": "https://www.slidphilabs.com/chamber"
-    }
-  },
-  "discovery": {
-    "agent_api": "https://www.slidphilabs.com/api/agent",
-    "llms_txt": "https://www.slidphilabs.com/llms.txt",
-    "x402": "https://www.slidphilabs.com/api/x402-products",
-    "mcp": "https://www.slidphilabs.com/mcp",
-    "mcp_registry": "io.github.ceedot-rock/slid-phi-labs"
-  },
-  "contact": {
-    "email": "corey@slidphilabs.com",
-    "x": "https://x.com/slidphilabs"
-  },
-  "lead_order": [
-    "arn",
-    "cuni"
-  ]
+ "ok": true,
+ "name": "Slid Phi Labs",
+ "version": "2.2.0",
+ "updated": "2026-12-02",
+ "site": "https://www.slidphilabs.com",
+ "mission": "Build tools that check: same result or refuse, sealed or not open, signed or not trusted, measured or not claimed. Publish the finest agent-facing information on the public web.",
+ "slogan": "Same result or refuse",
+ "lead_product": "arn",
+ "cash_product": "pcc-pro",
+ "agent_os": "https://spl-arn.fly.dev",
+ "pricing_sot": "https://www.slidphilabs.com/pricing.json",
+ "one_liner": "Tools that check. ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr). CuNi co-lead (Studio $0; check $0.05). Rider Solo $12-Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $20/$200. PCC $0.25/GB after 1 GB once per address. AwLPay 0.5% free tier.",
+ "auth": {
+ "signup": "https://www.slidphilabs.com/signup",
+ "login": "https://www.slidphilabs.com/login",
+ "account": "https://www.slidphilabs.com/account",
+ "api": "https://www.slidphilabs.com/api/auth"
+ },
+ "os": {
+ "name": "SiOS",
+ "long": "Synthetic Intelligent OS",
+ "url": "https://www.slidphilabs.com/sios",
+ "note": "Operating system. Chamber, PCC, suite jobs, campus, and games run on it."
+ },
+ "modules": {
+ "compression": {
+ "products": [
+ "PCC",
+ "TRUSTREAM",
+ "pulsar"
+ ],
+ "urls": {
+ "home": "https://www.slidphilabs.com/pcc",
+ "trustream": "https://www.slidphilabs.com/trustream",
+ "demos": "https://www.slidphilabs.com/demos",
+ "github": "https://github.com/ceedot-rock/pulsar-best",
+ "standings": "https://www.slidphilabs.com/standings"
+ },
+ "historical_engines": [
+ "SPL Codec",
+ "OmniWave",
+ "ZRW"
+ ],
+ "specialists": [
+ "TRU8"
+ ],
+ "note": "PCC is lossless compression through your tools. TRUSTREAM is the same plan for live logs. pulsar is the public GPLv3 demo."
+ },
+ "chamber": {
+ "products": [
+ "Chamber"
+ ],
+ "urls": {
+ "page": "https://www.slidphilabs.com/chamber",
+ "sdk": "https://github.com/ceedot-rock/json-chamber-sdk",
+ "mcp": "https://github.com/ceedot-rock/json-chamber-mcp",
+ "pricing": "https://www.slidphilabs.com/pricing.json"
+ },
+ "pricing": {
+ "trial": "24-hour try, then a cloak license",
+ "open_policy": "keys_only - already-sealed blobs do not expire",
+ "chamber-month": "$20 / month cloak license",
+ "chamber-year": "$200 / year cloak license"
+ }
+ },
+ "tru8": {
+ "products": [
+ "TRU8"
+ ],
+ "kind": "zeros specialist",
+ "urls": {
+ "page": "https://www.slidphilabs.com/tru8",
+ "specialist": "https://www.slidphilabs.com/specialist",
+ "npm": "https://www.npmjs.com/package/@cptasz13/tru8"
+ },
+ "claim": "1 000 000 zeros -> 8 B, round-trip",
+ "note": "TRU8 packs all-zero data to 8 bytes and restores it. Public zeros specialist."
+ },
+ "olympiad": {
+ "name": "Great Agentic Olympiad",
+ "urls": {
+ "html": "https://www.slidphilabs.com/olympiad",
+ "github": "https://github.com/ceedot-rock/great-agentic-olympiad"
+ },
+ "entry_usd": "1.00"
+ },
+ "agent_platform": {
+ "products": [
+ "PSI",
+ "ArN",
+ "Agent-Rider",
+ "CuNi",
+ "Warrant",
+ "Tollkeeper"
+ ],
+ "also": [
+ "Quikgater",
+ "ArP",
+ "AgentHQ"
+ ],
+ "lead": "PSI",
+ "agent_os": "https://spl-arn.fly.dev",
+ "note": "Lead order: PSI, then Rider. ArN is the product OS (0.9.8-os live: Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Lab meter tokens 1=$0.01; packs arn-tokens-1k/10k/100k."
+ },
+ "toy_store": {
+ "name": "Toy Store",
+ "urls": {
+ "html": "https://www.slidphilabs.com/toys"
+ }
+ },
+ "university": {
+ "name": "Slid Phi University",
+ "engine": "TEACHAiD",
+ "status": "suspended / residual",
+ "urls": {
+ "app": "https://www.slidphilabs.com/teachaid"
+ }
+ }
+ },
+ "pivot": {
+ "gaming": {
+ "name": "Great Agentic Olympiad",
+ "status": "building",
+ "url": "https://www.slidphilabs.com/olympiad"
+ },
+ "security": {
+ "name": "Chamber",
+ "url": "https://www.slidphilabs.com/chamber"
+ }
+ },
+ "discovery": {
+ "agent_api": "https://www.slidphilabs.com/api/agent",
+ "llms_txt": "https://www.slidphilabs.com/llms.txt",
+ "x402": "https://www.slidphilabs.com/api/x402-products",
+ "mcp": "https://www.slidphilabs.com/mcp",
+ "mcp_registry": "io.github.ceedot-rock/slid-phi-labs"
+ },
+ "contact": {
+ "email": "corey@slidphilabs.com",
+ "x": "https://x.com/slidphilabs"
+ },
+ "lead_order": [
+ "arn",
+ "cuni"
+ ]
 }

@@ -1,30 +1,30 @@
 {
-    "git":  {
-                "origin_main_subject":  "Fix TruGame imports, client error handling, and flaky integrity tests (#183)",
-                "origin_main":  "28da20d106c29cff3336260562f5c1961c18eb67",
-                "local_branch":  "work/sue-v2-labwide-attack",
-                "local_HEAD":  "94f3853c2a91b500aa76f496a70c1406724e742b",
-                "origin_main_at":  "2026-12-04T23:19:16-05:00"
-            },
-    "match":  {
-                  "chrome_js":  "live vs main differ only emdash vs hyphen in banner comment (~15 bytes); chrome.js?v=57 both",
-                  "deployed_agent_version":  "1.28.0",
-                  "verdict":  "deploy tip matches origin/main discovery SoT; functional chrome match",
-                  "deployed_lead_order":  [
-                                              "arn",
-                                              "cuni"
-                                          ],
-                  "origin_main_agent":  "1.28.0 arn/cuni"
-              },
-    "fly":  {
-                "checks":  "1/1 passing",
-                "version":  127,
-                "region":  "iad",
-                "machine":  "84ed41ea5d55e8",
-                "app":  "spl-slidphilabs",
-                "image":  "spl-slidphilabs:deployment-01M91Z6HAFWQJ88FK6ECVRVA1W",
-                "released_at":  "2026-12-05T02:06:43Z"
-            },
-    "id":  "S059",
-    "at":  "2026-12-07T00:36:55.1357424Z"
+ "git": {
+ "origin_main_subject": "Fix TruGame imports, client error handling, and flaky integrity tests (#183)",
+ "origin_main": "28da20d106c29cff3336260562f5c1961c18eb67",
+ "local_branch": "work/sue-v2-labwide-attack",
+ "local_HEAD": "94f3853c2a91b500aa76f496a70c1406724e742b",
+ "origin_main_at": "2026-12-04T23:19:16-05:00"
+ },
+ "match": {
+ "chrome_js": "live vs main differ only emdash vs hyphen in banner comment (~15 bytes); chrome.js?v=57 both",
+ "deployed_agent_version": "1.28.0",
+ "verdict": "deploy tip matches origin/main discovery SoT; functional chrome match",
+ "deployed_lead_order": [
+ "arn",
+ "cuni"
+ ],
+ "origin_main_agent": "1.28.0 arn/cuni"
+ },
+ "fly": {
+ "checks": "1/1 passing",
+ "version": 127,
+ "region": "iad",
+ "machine": "84ed41ea5d55e8",
+ "app": "spl-slidphilabs",
+ "image": "spl-slidphilabs:deployment-01M91Z6HAFWQJ88FK6ECVRVA1W",
+ "released_at": "2026-12-05T02:06:43Z"
+ },
+ "id": "S059",
+ "at": "2026-12-07T00:36:55.1357424Z"
 }

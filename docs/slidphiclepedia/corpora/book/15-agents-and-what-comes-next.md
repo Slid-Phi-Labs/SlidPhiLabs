@@ -14,14 +14,14 @@ Here is that shape, in code. It is pseudocode - the function names are yours to 
 
 ```python
 while not goal_reached(state):
-    observation = perceive(state)      # read the world
-    action = decide(observation, goal)  # choose what to do
-    state = act(action)                 # change the world, observe the result
+ observation = perceive(state) # read the world
+ action = decide(observation, goal) # choose what to do
+ state = act(action) # change the world, observe the result
 ```
 
 Three lines inside a loop. The thermostat's `decide` is an if-statement; the coding agent's `decide` might be a hundred-billion-parameter model from Chapter 14. The loop doesn't care. What matters is that the agent's actions have *effects* and its perceptions *register* them - that is what makes it an agent rather than a very talkative function.
 
-Watch the thermostat run, because the numbers make it concrete. Goal: 21°C. Perceive: 19.4°C. Decide: below goal, heater on. Act: relay closes. Loop. Perceive: 20.8°C. Decide: still below, stay on. Loop. Perceive: 21.2°C. Decide: above goal, heater off. That is agency in miniature - no intelligence required, just the loop. Now the coding agent, one rung up: perceive - the test suite reports three failures; decide - the stack trace points at the parser; act - edit the parser, rerun the tests; perceive - one failure left; decide, act; perceive - all green; goal reached; stop. Notice the beat the chatbot lacks: the agent was *wrong* in the middle and *found out*. The world pushed back, and the loop absorbed it. Act, observe, adjust - that feedback is the entire difference between performing competence and having it.
+Watch the thermostat run, because the numbers make it concrete. Goal: 21 degC. Perceive: 19.4 degC. Decide: below goal, heater on. Act: relay closes. Loop. Perceive: 20.8 degC. Decide: still below, stay on. Loop. Perceive: 21.2 degC. Decide: above goal, heater off. That is agency in miniature - no intelligence required, just the loop. Now the coding agent, one rung up: perceive - the test suite reports three failures; decide - the stack trace points at the parser; act - edit the parser, rerun the tests; perceive - one failure left; decide, act; perceive - all green; goal reached; stop. Notice the beat the chatbot lacks: the agent was *wrong* in the middle and *found out*. The world pushed back, and the loop absorbed it. Act, observe, adjust - that feedback is the entire difference between performing competence and having it.
 
 ## Who acts, and what they're allowed to do
 
@@ -41,18 +41,18 @@ Enforce permissions at the **point of action**, not inside the agent's head - be
 
 ```python
 class PermissionDenied(Exception):
-    pass
+ pass
 
 def send_email(draft, *, agent, policy):
-    if not policy.may_send(agent):          # the check, at the point of action
-        raise PermissionDenied(f"{agent.name} may draft, not send")
-    return mail_server.send(draft)
+ if not policy.may_send(agent): # the check, at the point of action
+ raise PermissionDenied(f"{agent.name} may draft, not send")
+ return mail_server.send(draft)
 ```
 
 And give every agent a **budget** - actions, money, time - past which it stops, no matter what it believes:
 
 ```python
-MAX_ACTIONS = 10   # the agent stops here, even mid-plan
+MAX_ACTIONS = 10 # the agent stops here, even mid-plan
 ```
 
 Budgets are least privilege quantified. An agent that can act ten times can cause one-tenth the damage of an agent that can act a hundred times, and it forces the most valuable engineering discipline in the field: making each action count.

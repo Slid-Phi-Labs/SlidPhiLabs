@@ -5,17 +5,17 @@ Thanks for helping make compression, sealing, and agent identity auditable.
 ## Ground rules
 
 - Do not change the licensing: `LICENSE` / `LICENSE.AGPL-3.0` / `LICENSE.COMMERCIAL`
-  are the dual-license grant. Hosted pricing law lives in `docs/`; do not invent
-  new prices.
+ are the dual-license grant. Hosted pricing law lives in `docs/`; do not invent
+ new prices.
 - No secrets, keys, or tokens in commits, fixtures, or logs. See SECURITY.md.
 - The hosted encoder stays private. The public npm clients are stubs and quote
-  rails - do not ship engine code here.
+ rails - do not ship engine code here.
 
 ## Quick checks
 
 ```sh
-npm test                                   # root suite: pccz archive
-cd packages/spl-pay-per-suite && npm test  # quote + CuNi meter suite
+npm test # root suite: pccz archive
+cd packages/spl-pay-per-suite && npm test # quote + CuNi meter suite
 ```
 
 CI runs both suites on every pull request, plus a dual-license consistency

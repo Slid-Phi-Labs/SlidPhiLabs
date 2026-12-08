@@ -47,36 +47,36 @@
 <script src="/assets/lab-auth.js"></script>
 <script>
 (function () {
-  SPLAuth.me().then(function (u) {
-    if (!u) { location.href = "/login.html?next=/account.html"; return; }
-    document.getElementById("who").textContent = u.name + " | " + u.email;
-    var labels = { studio: "CuNi Studio", rider: "Agent-Rider", chamber: "Chamber", box: "24-hour try", teachaid: "TeachAid" };
-    var tok = SPLAuth.token();
-    document.getElementById("doors").innerHTML = Object.entries(u.doors || {}).map(function (kv) {
-      return '<li><a href="' + SPLAuth.withToken(kv[1], tok) + '">' + (labels[kv[0]] || kv[0]) + "</a></li>";
-    }).join("");
-    document.getElementById("out").onclick = function () { SPLAuth.logout(); };
-    document.getElementById("pk").onclick = function () {
-      var el = document.getElementById("pkerr");
-      el.textContent = "";
-      SPLAuth.passkeyRegister().then(function (j) {
-        el.textContent = j.ok ? "Passkey saved." : (j.error || "Could not add passkey");
-      }).catch(function () { el.textContent = "Passkey cancelled or not available."; });
-    };
-    document.getElementById("pw").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var fd = new FormData(e.target);
-      var err = document.getElementById("pwerr");
-      err.textContent = "";
-      fetch("https://www.slidphilabs.com/api/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + SPLAuth.token() },
-        body: JSON.stringify({ action: "change_password", old_password: fd.get("old_password"), new_password: fd.get("new_password") })
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        err.textContent = j.ok ? "Password updated." : (j.error || "Could not update password");
-      }).catch(function () { err.textContent = "Could not update password"; });
-    });
-  });
+ SPLAuth.me().then(function (u) {
+ if (!u) { location.href = "/login.html?next=/account.html"; return; }
+ document.getElementById("who").textContent = u.name + " | " + u.email;
+ var labels = { studio: "CuNi Studio", rider: "Agent-Rider", chamber: "Chamber", box: "24-hour try", teachaid: "TeachAid" };
+ var tok = SPLAuth.token();
+ document.getElementById("doors").innerHTML = Object.entries(u.doors || {}).map(function (kv) {
+ return '<li><a href="' + SPLAuth.withToken(kv[1], tok) + '">' + (labels[kv[0]] || kv[0]) + "</a></li>";
+ }).join("");
+ document.getElementById("out").onclick = function () { SPLAuth.logout(); };
+ document.getElementById("pk").onclick = function () {
+ var el = document.getElementById("pkerr");
+ el.textContent = "";
+ SPLAuth.passkeyRegister().then(function (j) {
+ el.textContent = j.ok ? "Passkey saved." : (j.error || "Could not add passkey");
+ }).catch(function () { el.textContent = "Passkey cancelled or not available."; });
+ };
+ document.getElementById("pw").addEventListener("submit", function (e) {
+ e.preventDefault();
+ var fd = new FormData(e.target);
+ var err = document.getElementById("pwerr");
+ err.textContent = "";
+ fetch("https://www.slidphilabs.com/api/auth", {
+ method: "POST",
+ headers: { "Content-Type": "application/json", Authorization: "Bearer " + SPLAuth.token() },
+ body: JSON.stringify({ action: "change_password", old_password: fd.get("old_password"), new_password: fd.get("new_password") })
+ }).then(function (r) { return r.json(); }).then(function (j) {
+ err.textContent = j.ok ? "Password updated." : (j.error || "Could not update password");
+ }).catch(function () { err.textContent = "Could not update password"; });
+ });
+ });
 })();
 </script>
 </body>

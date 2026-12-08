@@ -31,8 +31,8 @@ export const CHAIN_BASE = "eip155:8453";
 export const CHAIN_SOLANA = "solana-mainnet-beta";
 
 export const RAILS = {
-  base_evm: { chain: CHAIN_BASE, asset: USDC_BASE_MAINNET, decimals: USDC_DECIMALS },
-  solana: { chain: CHAIN_SOLANA, asset: USDC_SOLANA_MAINNET, decimals: USDC_DECIMALS },
+ base_evm: { chain: CHAIN_BASE, asset: USDC_BASE_MAINNET, decimals: USDC_DECIMALS },
+ solana: { chain: CHAIN_SOLANA, asset: USDC_SOLANA_MAINNET, decimals: USDC_DECIMALS },
 };
 
 export const RIDER_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
@@ -41,35 +41,35 @@ const SOL_ADDR_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const INTENT_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 
 function payoutsDir(adapterDir) {
-  if (adapterDir || process.env.PAYOUTS_DIR) {
-    const dir = String(adapterDir || process.env.PAYOUTS_DIR);
-    if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });
-    return dir;
-  }
-  const base =
-    process.env.AUTH_DIR ||
-    (existsSync("/data") ? "/data" : null) ||
-    join(tmpdir(), "spl-payouts");
-  const dir = join(String(base), "payouts");
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });
-  return dir;
+ if (adapterDir || process.env.PAYOUTS_DIR) {
+ const dir = String(adapterDir || process.env.PAYOUTS_DIR);
+ if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });
+ return dir;
+ }
+ const base =
+ process.env.AUTH_DIR ||
+ (existsSync("/data") ? "/data" : null) ||
+ join(tmpdir(), "spl-payouts");
+ const dir = join(String(base), "payouts");
+ if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });
+ return dir;
 }
 
 function ledgerFile(dir) {
-  return join(dir, "payouts.json");
+ return join(dir, "payouts.json");
 }
 
 function blank() {
-  return { version: PAYOUTS_VERSION, intents: {} };
+ return { version: PAYOUTS_VERSION, intents: {} };
 }
 
 function load(dir) {
-  const f = ledgerFile(dir);
-  const o = loadJson(f, blank);
-  if (!o || typeof o !== "object" || !o.intents || typeof o.intents !== "object") {
-    throw new CorruptStoreError(f, new Error("bad_shape"));
-  }
-  return o;
+ const f = ledgerFile(dir);
+ const o = loadJson(f, blank);
+ if (!o || typeof o !== "object" || !o.intents || typeof o.intents !== "object") {
+ throw new CorruptStoreError(f, new Error("bad_shape"));
+ }
+ return o;
 }
 
 /**
@@ -77,33 +77,33 @@ function load(dir) {
  * Callers return early on !ok and NEVER save over the corrupt file.
  */
 function loadOrCorrupt(dir) {
-  try {
-    return { ok: true, store: load(dir) };
-  } catch (e) {
-    if (isCorruptStoreError(e)) return { ok: false, error: "corrupt_store" };
-    throw e;
-  }
+ try {
+ return { ok: true, store: load(dir) };
+ } catch (e) {
+ if (isCorruptStoreError(e)) return { ok: false, error: "corrupt_store" };
+ throw e;
+ }
 }
 
 function save(dir, o) {
-  const f = ledgerFile(dir);
-  const tmp = `${f}.tmp-${process.pid}`;
-  writeFileSync(tmp, JSON.stringify(o), { mode: 0o600 });
-  renameSync(tmp, f);
+ const f = ledgerFile(dir);
+ const tmp = `${f}.tmp-${process.pid}`;
+ writeFileSync(tmp, JSON.stringify(o), { mode: 0o600 });
+ renameSync(tmp, f);
 }
 
 /** USDC base units for integer cents (6 decimals): cents * 10^4, exact. */
 export function centsToRaw(cents, decimals = USDC_DECIMALS) {
-  const n = BigInt(Math.floor(Number(cents)));
-  return (n * 10n ** BigInt(decimals - 2)).toString();
+ const n = BigInt(Math.floor(Number(cents)));
+ return (n * 10n ** BigInt(decimals - 2)).toString();
 }
 
 function defaultId() {
-  return `po_${randomBytes(8).toString("hex")}`;
+ return `po_${randomBytes(8).toString("hex")}`;
 }
 
 function fail(error, extra = {}) {
-  return { ok: false, error, ...extra };
+ return { ok: false, error, ...extra };
 }
 
 /**
@@ -118,57 +118,57 @@ function fail(error, extra = {}) {
  * a retried request is safe, a recycled key is not silently honored.
  */
 export function quotePayout({ rider_id, amount_cents, rail, to }, adapters = {}) {
-  const riderId = String(rider_id || "");
-  if (!RIDER_RE.test(riderId)) return fail("bad_rider_id");
-  const cents = Math.floor(Number(amount_cents));
-  if (!Number.isSafeInteger(cents) || cents <= 0) return fail("bad_amount");
-  if (cents < MIN_PAYOUT_CENTS) return fail("below_minimum", { minimum_cents: MIN_PAYOUT_CENTS });
-  const cfg = RAILS[rail];
-  if (!cfg) return fail("bad_rail", { rails: Object.keys(RAILS) });
-  const dest = String(to || "");
-  const addrOk = rail === "base_evm" ? EVM_ADDR_RE.test(dest) : SOL_ADDR_RE.test(dest);
-  if (!addrOk) return fail("bad_destination");
-  const dir = payoutsDir(adapters.dir);
-  const loaded = loadOrCorrupt(dir);
-  if (!loaded.ok) return loaded;
-  const store = loaded.store;
-  const now = adapters.now ? adapters.now() : new Date().toISOString();
-  const id = adapters.id ? adapters.id() : defaultId();
-  if (!INTENT_RE.test(String(id))) return fail("bad_intent_id");
-  const prior = store.intents[id];
-  if (prior) {
-    const sameTerms =
-      prior.rider_id === riderId &&
-      prior.amount_cents === cents &&
-      prior.rail === rail &&
-      prior.to === dest;
-    if (sameTerms) return { ok: true, duplicate: true, intent: prior };
-    return fail("idempotency_conflict", { intent_id: String(id) });
-  }
-  const intent = {
-    id,
-    rider_id: riderId,
-    amount_cents: cents,
-    amount_raw: centsToRaw(cents, cfg.decimals),
-    rail,
-    chain: cfg.chain,
-    asset: cfg.asset, // USDC-only: asset is fixed per rail, never caller-supplied
-    decimals: cfg.decimals,
-    to: dest,
-    instruction: { to: dest, amount: centsToRaw(cents, cfg.decimals), asset: cfg.asset, chain: cfg.chain },
-    status: "quoted",
-    claim: null,
-    execution: null,
-    t_created: now,
-    t_updated: now,
-  };
-  store.intents[id] = intent;
-  try {
-    save(dir, store);
-  } catch (e) {
-    return fail("ledger_write_failed", { detail: String((e && e.message) || e) });
-  }
-  return { ok: true, intent };
+ const riderId = String(rider_id || "");
+ if (!RIDER_RE.test(riderId)) return fail("bad_rider_id");
+ const cents = Math.floor(Number(amount_cents));
+ if (!Number.isSafeInteger(cents) || cents <= 0) return fail("bad_amount");
+ if (cents < MIN_PAYOUT_CENTS) return fail("below_minimum", { minimum_cents: MIN_PAYOUT_CENTS });
+ const cfg = RAILS[rail];
+ if (!cfg) return fail("bad_rail", { rails: Object.keys(RAILS) });
+ const dest = String(to || "");
+ const addrOk = rail === "base_evm" ? EVM_ADDR_RE.test(dest) : SOL_ADDR_RE.test(dest);
+ if (!addrOk) return fail("bad_destination");
+ const dir = payoutsDir(adapters.dir);
+ const loaded = loadOrCorrupt(dir);
+ if (!loaded.ok) return loaded;
+ const store = loaded.store;
+ const now = adapters.now ? adapters.now() : new Date().toISOString();
+ const id = adapters.id ? adapters.id() : defaultId();
+ if (!INTENT_RE.test(String(id))) return fail("bad_intent_id");
+ const prior = store.intents[id];
+ if (prior) {
+ const sameTerms =
+ prior.rider_id === riderId &&
+ prior.amount_cents === cents &&
+ prior.rail === rail &&
+ prior.to === dest;
+ if (sameTerms) return { ok: true, duplicate: true, intent: prior };
+ return fail("idempotency_conflict", { intent_id: String(id) });
+ }
+ const intent = {
+ id,
+ rider_id: riderId,
+ amount_cents: cents,
+ amount_raw: centsToRaw(cents, cfg.decimals),
+ rail,
+ chain: cfg.chain,
+ asset: cfg.asset, // USDC-only: asset is fixed per rail, never caller-supplied
+ decimals: cfg.decimals,
+ to: dest,
+ instruction: { to: dest, amount: centsToRaw(cents, cfg.decimals), asset: cfg.asset, chain: cfg.chain },
+ status: "quoted",
+ claim: null,
+ execution: null,
+ t_created: now,
+ t_updated: now,
+ };
+ store.intents[id] = intent;
+ try {
+ save(dir, store);
+ } catch (e) {
+ return fail("ledger_write_failed", { detail: String((e && e.message) || e) });
+ }
+ return { ok: true, intent };
 }
 
 /**
@@ -176,30 +176,30 @@ export function quotePayout({ rider_id, amount_cents, rail, to }, adapters = {})
  * operator signs OUT OF BAND - no keys here, no signature produced.
  */
 export function claimPayout({ intent_id }, adapters = {}) {
-  if (!INTENT_RE.test(String(intent_id || ""))) return fail("bad_intent_id");
-  const dir = payoutsDir(adapters.dir);
-  const loaded = loadOrCorrupt(dir);
-  if (!loaded.ok) return loaded;
-  const store = loaded.store;
-  const intent = store.intents[intent_id];
-  if (!intent) return fail("unknown_intent");
-  if (intent.status === "claimed") return { ok: true, duplicate: true, claim: intent.claim };
-  if (intent.status === "executed") return fail("already_executed");
-  const now = adapters.now ? adapters.now() : new Date().toISOString();
-  intent.status = "claimed";
-  intent.t_updated = now;
-  intent.claim = {
-    intent_id: intent.id,
-    instruction: { ...intent.instruction },
-    requires: "operator_signature",
-    t_claimed: now,
-  };
-  try {
-    save(dir, store);
-  } catch (e) {
-    return fail("ledger_write_failed", { detail: String((e && e.message) || e) });
-  }
-  return { ok: true, claim: intent.claim };
+ if (!INTENT_RE.test(String(intent_id || ""))) return fail("bad_intent_id");
+ const dir = payoutsDir(adapters.dir);
+ const loaded = loadOrCorrupt(dir);
+ if (!loaded.ok) return loaded;
+ const store = loaded.store;
+ const intent = store.intents[intent_id];
+ if (!intent) return fail("unknown_intent");
+ if (intent.status === "claimed") return { ok: true, duplicate: true, claim: intent.claim };
+ if (intent.status === "executed") return fail("already_executed");
+ const now = adapters.now ? adapters.now() : new Date().toISOString();
+ intent.status = "claimed";
+ intent.t_updated = now;
+ intent.claim = {
+ intent_id: intent.id,
+ instruction: { ...intent.instruction },
+ requires: "operator_signature",
+ t_claimed: now,
+ };
+ try {
+ save(dir, store);
+ } catch (e) {
+ return fail("ledger_write_failed", { detail: String((e && e.message) || e) });
+ }
+ return { ok: true, claim: intent.claim };
 }
 
 /**
@@ -207,47 +207,47 @@ export function claimPayout({ intent_id }, adapters = {}) {
  * claimed intent. Does not broadcast anything - bookkeeping only.
  */
 export function recordExecuted({ intent_id, tx, signer }, adapters = {}) {
-  if (!INTENT_RE.test(String(intent_id || ""))) return fail("bad_intent_id");
-  if (!String(tx || "").trim()) return fail("bad_tx");
-  if (!String(signer || "").trim()) return fail("bad_signer");
-  const dir = payoutsDir(adapters.dir);
-  const loaded = loadOrCorrupt(dir);
-  if (!loaded.ok) return loaded;
-  const store = loaded.store;
-  const intent = store.intents[intent_id];
-  if (!intent) return fail("unknown_intent");
-  if (intent.status === "executed") return { ok: true, duplicate: true, intent };
-  if (intent.status !== "claimed") return fail("not_claimed");
-  const now = adapters.now ? adapters.now() : new Date().toISOString();
-  intent.status = "executed";
-  intent.t_updated = now;
-  intent.execution = { tx: String(tx), signer: String(signer), t_executed: now };
-  try {
-    save(dir, store);
-  } catch (e) {
-    return fail("ledger_write_failed", { detail: String((e && e.message) || e) });
-  }
-  return { ok: true, intent };
+ if (!INTENT_RE.test(String(intent_id || ""))) return fail("bad_intent_id");
+ if (!String(tx || "").trim()) return fail("bad_tx");
+ if (!String(signer || "").trim()) return fail("bad_signer");
+ const dir = payoutsDir(adapters.dir);
+ const loaded = loadOrCorrupt(dir);
+ if (!loaded.ok) return loaded;
+ const store = loaded.store;
+ const intent = store.intents[intent_id];
+ if (!intent) return fail("unknown_intent");
+ if (intent.status === "executed") return { ok: true, duplicate: true, intent };
+ if (intent.status !== "claimed") return fail("not_claimed");
+ const now = adapters.now ? adapters.now() : new Date().toISOString();
+ intent.status = "executed";
+ intent.t_updated = now;
+ intent.execution = { tx: String(tx), signer: String(signer), t_executed: now };
+ try {
+ save(dir, store);
+ } catch (e) {
+ return fail("ledger_write_failed", { detail: String((e && e.message) || e) });
+ }
+ return { ok: true, intent };
 }
 
 /** Read one intent. Fail-closed null envelope on miss. */
 export function getIntent(intent_id, adapters = {}) {
-  if (!INTENT_RE.test(String(intent_id || ""))) return { ok: false, error: "bad_intent_id" };
-  const loaded = loadOrCorrupt(payoutsDir(adapters.dir));
-  if (!loaded.ok) return loaded;
-  const store = loaded.store;
-  const intent = store.intents[intent_id];
-  if (!intent) return { ok: false, error: "unknown_intent" };
-  return { ok: true, intent };
+ if (!INTENT_RE.test(String(intent_id || ""))) return { ok: false, error: "bad_intent_id" };
+ const loaded = loadOrCorrupt(payoutsDir(adapters.dir));
+ if (!loaded.ok) return loaded;
+ const store = loaded.store;
+ const intent = store.intents[intent_id];
+ if (!intent) return { ok: false, error: "unknown_intent" };
+ return { ok: true, intent };
 }
 
 /** List all recorded intents, oldest first. */
 export function listIntents(adapters = {}) {
-  const loaded = loadOrCorrupt(payoutsDir(adapters.dir));
-  if (!loaded.ok) return loaded;
-  const store = loaded.store;
-  const intents = Object.values(store.intents).sort((a, b) =>
-    String(a.t_created).localeCompare(String(b.t_created)),
-  );
-  return { ok: true, intents };
+ const loaded = loadOrCorrupt(payoutsDir(adapters.dir));
+ if (!loaded.ok) return loaded;
+ const store = loaded.store;
+ const intents = Object.values(store.intents).sort((a, b) =>
+ String(a.t_created).localeCompare(String(b.t_created)),
+ );
+ return { ok: true, intents };
 }

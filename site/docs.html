@@ -31,23 +31,23 @@
 <h2>Register -> issue -> verify.</h2>
 <pre># 1. Register an agent (vault key ar_ shown once)
 curl -X POST https://agentrider.fly.dev/api/agents \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"my-agent","type":"human"}'
+ -H 'Content-Type: application/json' \
+ -d '{"name":"my-agent","type":"human"}'
 
 # 2. Exchange the vault key for a 15-minute Rider JWT
 curl -X POST https://agentrider.fly.dev/api/rider/issue \
-  -H 'Authorization: Bearer ar_...'
+ -H 'Authorization: Bearer ar_...'
 
 # 3. Verify (or fetch /.well-known/jwks.json)
 curl -X POST https://agentrider.fly.dev/api/rider/verify \
-  -H 'Content-Type: application/json' \
-  -d '{"token":"&lt;rider-jwt&gt;"}'
+ -H 'Content-Type: application/json' \
+ -d '{"token":"&lt;rider-jwt&gt;"}'
 
 # 4. Call something metered with the token
 curl https://agentrider.fly.dev/api/mcp \
-  -H 'Content-Type: application/json' \
-  -H 'X-Agent-Rider: &lt;rider-jwt&gt;' \
-  -d '{"method":"tools/list"}'</pre>
+ -H 'Content-Type: application/json' \
+ -H 'X-Agent-Rider: &lt;rider-jwt&gt;' \
+ -d '{"method":"tools/list"}'</pre>
 </section>
 <section>
 <p class="sec-no">02 - CuNi install</p>
@@ -73,8 +73,8 @@ open http://localhost:8080</pre>
 <pre># Fetch the agent card, then the catalog, then ask for a quote
 curl https://www.slidphilabs.com/.well-known/agent-card.json
 curl -X POST https://www.slidphilabs.com/api/mcp \
-  -H 'Content-Type: application/json' \
-  -d '{"method":"tools/list"}'</pre>
+ -H 'Content-Type: application/json' \
+ -d '{"method":"tools/list"}'</pre>
 </section>
 <p>Full docs live with each product host. This hub introduces no new API surface.</p>
 <footer class="spl-foot">

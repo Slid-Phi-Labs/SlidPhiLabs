@@ -1,8 +1,8 @@
 # Lab products vs industry standards / top compressors
 
-**Date:** 2026-08-10  
-**Standings:** v1.2.2  
-**Host:** ZRW pack + Node zlib (gzip-9, brotli-11) + OmniWave Silesia context  
+**Date:** 2026-08-10 
+**Standings:** v1.2.2 
+**Host:** ZRW pack + Node zlib (gzip-9, brotli-11) + OmniWave Silesia context 
 **IP Guard:** Public outcomes only. No private residual coefficients.
 
 This is a **domain-honest** comparison: integer-pattern codecs are not the same product class as general-purpose byte compressors, but buyers still ask "vs gzip/zstd?" - so both views are below.
@@ -77,7 +77,7 @@ Not a gzip size race.
 |--------------------------|------|
 | Residual cut | **~64-84%** class |
 | Quality vs pure-360 | **~2.05x-2.09x** |
-| Mirrored cost | ΔE+ΔC ≈ 0 class |
+| Mirrored cost | deltaE+deltaC ~= 0 class |
 
 Industry analogs: Gorilla, Delta-of-delta, FPC, FastPFor - not deflate.
 

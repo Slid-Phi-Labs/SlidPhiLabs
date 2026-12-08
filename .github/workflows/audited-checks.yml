@@ -1,64 +1,64 @@
 name: Audited checks
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
+ push:
+ branches: [main]
+ pull_request:
+ workflow_dispatch:
 
 permissions:
-  contents: read
+ contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+ group: ${{ github.workflow }}-${{ github.ref }}
+ cancel-in-progress: true
 
 jobs:
-  tests:
-    name: Unit tests (root + site + spl-pay-per-suite)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "20"
-      - name: Root tests
-        run: |
-          npm ci
-          npm test
-      - name: Site/API tests
-        run: npm run test:site
-      - name: spl-pay-per-suite tests
-        run: |
-          cd packages/spl-pay-per-suite
-          npm test
+ tests:
+ name: Unit tests (root + site + spl-pay-per-suite)
+ runs-on: ubuntu-latest
+ timeout-minutes: 20
+ steps:
+ - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+ - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+ with:
+ node-version: "20"
+ - name: Root tests
+ run: |
+ npm ci
+ npm test
+ - name: Site/API tests
+ run: npm run test:site
+ - name: spl-pay-per-suite tests
+ run: |
+ cd packages/spl-pay-per-suite
+ npm test
 
-  secrets-scan:
-    name: Secret scan
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
-      - name: Scan for committed secrets
-        run: |
-          set -e
-          echo "Scanning for common secret patterns..."
-          # Excluded files hold canonical FAKE fixtures for the review
-          # scanner's own tests (redacted/example tokens that must match
-          # scanner patterns to prove blocking). Real secrets are never
-          # committed; see docs/SECRET-ROTATION.md.
-          ! grep -rnE "AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY|sk_(live|test)_[A-Za-z0-9]+|xox[bap]-[A-Za-z0-9-]+|-----BEGIN" \
-            --include="*.py" --include="*.html" --include="*.txt" --include="*.md" --include="*.yml" --include="*.mjs" --include="*.js" --include="*.toml" --include="*.sh" --include="*.env" --include="*.json" --exclude="audited-checks.yml" --exclude="conductor-review.test.mjs" --exclude="claim.test.js" .
-          echo "No secrets found."
-      - name: Prove the scan catches every covered file type
-        run: |
-          set -e
-          tmp=$(mktemp -d)
-          trap 'rm -rf "$tmp"' EXIT
-          for ext in py html txt md yml mjs js toml sh env json; do
-            printf 'probe = "sk_test_4eC2JG6hIAZ7r9x3mQp"\n' > "$tmp/probe.$ext"
-          done
-          hits=$(grep -rlE "sk_(live|test)_[A-Za-z0-9]+" --include="*.py" --include="*.html" --include="*.txt" --include="*.md" --include="*.yml" --include="*.mjs" --include="*.js" --include="*.toml" --include="*.sh" --include="*.env" --include="*.json" "$tmp" | wc -l)
-          test "$hits" -eq 11
-          echo "Probe caught in all 11 file types."
+ secrets-scan:
+ name: Secret scan
+ runs-on: ubuntu-latest
+ timeout-minutes: 10
+ steps:
+ - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+ - name: Scan for committed secrets
+ run: |
+ set -e
+ echo "Scanning for common secret patterns..."
+ # Excluded files hold canonical FAKE fixtures for the review
+ # scanner's own tests (redacted/example tokens that must match
+ # scanner patterns to prove blocking). Real secrets are never
+ # committed; see docs/SECRET-ROTATION.md.
+ ! grep -rnE "AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY|sk_(live|test)_[A-Za-z0-9]+|xox[bap]-[A-Za-z0-9-]+|-----BEGIN" \
+ --include="*.py" --include="*.html" --include="*.txt" --include="*.md" --include="*.yml" --include="*.mjs" --include="*.js" --include="*.toml" --include="*.sh" --include="*.env" --include="*.json" --exclude="audited-checks.yml" --exclude="conductor-review.test.mjs" --exclude="claim.test.js" .
+ echo "No secrets found."
+ - name: Prove the scan catches every covered file type
+ run: |
+ set -e
+ tmp=$(mktemp -d)
+ trap 'rm -rf "$tmp"' EXIT
+ for ext in py html txt md yml mjs js toml sh env json; do
+ printf 'probe = "sk_test_4eC2JG6hIAZ7r9x3mQp"\n' > "$tmp/probe.$ext"
+ done
+ hits=$(grep -rlE "sk_(live|test)_[A-Za-z0-9]+" --include="*.py" --include="*.html" --include="*.txt" --include="*.md" --include="*.yml" --include="*.mjs" --include="*.js" --include="*.toml" --include="*.sh" --include="*.env" --include="*.json" "$tmp" | wc -l)
+ test "$hits" -eq 11
+ echo "Probe caught in all 11 file types."

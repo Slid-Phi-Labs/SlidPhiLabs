@@ -15,13 +15,13 @@ anything binding) approves.
 ## Iron gates
 
 1. **Warrant-bound writes.** Only `briefs/` takes new files. Anything
-   else refuses - license edits go through human hands.
+ else refuses - license edits go through human hands.
 2. **Cite or it didn't happen.** Every brief names its pulls (query,
-   URL, date). Uncited claims are refused at review.
+ URL, date). Uncited claims are refused at review.
 3. **No practice of law.** Research and drafts only, labeled as such.
-   Binding language needs counsel, not a scholar.
+ Binding language needs counsel, not a scholar.
 4. **Web-first.** Look things up via Tavily (auto-deposited to the
-   Slidphiclepedia); never answer from memory when the web is one call
-   away.
+ Slidphiclepedia); never answer from memory when the web is one call
+ away.
 5. **Receipts on everything.** Every command appends to `ledger.jsonl`.
 6. **No secrets in the repo.** Keys ride env at runtime only.

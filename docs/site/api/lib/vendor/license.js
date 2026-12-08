@@ -2,7 +2,7 @@
  * Product use-route: 24h try, then a real seat on /pay.
  *
  * Blank-slate pricing (2026-10-30): Lab Pass is Chamber + Rider Solo +
- * PSI Meter + Warrant — it does NOT unlock PCC. Compression is metered
+ * PSI Meter + Warrant - it does NOT unlock PCC. Compression is metered
  * separately ($0.25/GB input, first 1 GB/month free; Pro $25/mo). No tier
  * in this file grants compression; the meter allowance lives in
  * api/suite-pricing.js, where Lab Pass carries no included GB.
@@ -93,7 +93,7 @@ export function assertLicense(_opts = {}) {
   const box = openLocalBox();
   if (box.open) return true;
   throw new Error(
-    `black box closed — buy a seat. Lab Pass $899 ${BUY.lab_pass} · PCC Pro $25/mo https://www.slidphilabs.com/pay?sku=pcc-pro`,
+    `black box closed - buy a seat. Lab Pass $899 ${BUY.lab_pass} | PCC Pro $25/mo https://www.slidphilabs.com/pay?sku=pcc-pro`,
   );
 }
 

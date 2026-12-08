@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import {
-  issueIdentity,
-  verifyIdentity as verifyIdentityRaw,
+ issueIdentity,
+ verifyIdentity as verifyIdentityRaw,
 } from "../../../identity/ed25519.mjs";
 
 /**
@@ -9,16 +9,16 @@ import {
  *
  * Correctness contract:
  * - `issueIdentity({ agent_id, ttl_seconds = 900 })` returns
- *   `{ body, sig, public_key }`, all base64url strings, from a fresh keypair
- *   on every call. The public key travels inside the token, so verification
- *   proves integrity and expiry only - never that a trusted issuer minted it.
+ * `{ body, sig, public_key }`, all base64url strings, from a fresh keypair
+ * on every call. The public key travels inside the token, so verification
+ * proves integrity and expiry only - never that a trusted issuer minted it.
  * - `verifyIdentity(token)` returns `{ ok: true, claims }` or
- *   `{ ok: false, reason: "bad_signature" | "expired" }` for well-formed
- *   tokens. Malformed tokens may throw; use {@link verifyIdentitySafe} at
- *   trust boundaries.
+ * `{ ok: false, reason: "bad_signature" | "expired" }` for well-formed
+ * tokens. Malformed tokens may throw; use {@link verifyIdentitySafe} at
+ * trust boundaries.
  * - `verifyIdentitySafe(token, options)` never throws: malformed input is
- *   `{ ok: false, reason: "malformed" }`. Expired or tampered tokens are
- *   discarded and re-issued - they are never repaired.
+ * `{ ok: false, reason: "malformed" }`. Expired or tampered tokens are
+ * discarded and re-issued - they are never repaired.
  *
  * @typedef {Object} IdentityToken
  * @property {string} body Base64url JSON claims (`agent_id`, `exp`, `alg`).
@@ -50,22 +50,22 @@ export const verifyIdentity = verifyIdentityRaw;
  * @returns {{ ok: boolean, claims?: Object, reason?: string, receipt: VerifyReceipt }}
  */
 export function verifyIdentitySafe(token, options = {}) {
-  const correlation_id = options.correlation_id || randomUUID();
-  const started = performance.now();
-  const finish = (result) => {
-    const receipt = {
-      correlation_id,
-      fn: "verifyIdentity",
-      ok: result.ok,
-      duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
-    };
-    if (!result.ok) receipt.reason = result.reason;
-    if (typeof options.onReceipt === "function") options.onReceipt(receipt);
-    return { ...result, receipt };
-  };
-  try {
-    return finish(verifyIdentityRaw(token));
-  } catch {
-    return finish({ ok: false, reason: "malformed" });
-  }
+ const correlation_id = options.correlation_id || randomUUID();
+ const started = performance.now();
+ const finish = (result) => {
+ const receipt = {
+ correlation_id,
+ fn: "verifyIdentity",
+ ok: result.ok,
+ duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
+ };
+ if (!result.ok) receipt.reason = result.reason;
+ if (typeof options.onReceipt === "function") options.onReceipt(receipt);
+ return { ...result, receipt };
+ };
+ try {
+ return finish(verifyIdentityRaw(token));
+ } catch {
+ return finish({ ok: false, reason: "malformed" });
+ }
 }

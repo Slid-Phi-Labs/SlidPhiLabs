@@ -12,10 +12,10 @@ An **array** is the simplest structure that matters: a contiguous block of memor
 
 ```python
 scores = [85, 92, 78, 95]
-print(scores[0])    # first element
-print(scores[2])    # third element
-scores.append(88)   # add to the end
-print(len(scores))  # how many?
+print(scores[0]) # first element
+print(scores[2]) # third element
+scores.append(88) # add to the end
+print(len(scores)) # how many?
 ```
 
 Output:
@@ -42,9 +42,9 @@ Arrays answer "what's at position i?" But half the time the real question is "wh
 
 ```python
 phone = {"maya": "555-0101", "julian": "555-0102"}
-print(phone["maya"])       # look up by key
-phone["dre"] = "555-0103"  # add a pair
-print("sam" in phone)      # is this key present?
+print(phone["maya"]) # look up by key
+phone["dre"] = "555-0103" # add a pair
+print("sam" in phone) # is this key present?
 ```
 
 Output:
@@ -69,9 +69,9 @@ A **set** is a dict that kept only the keys and threw away the values. It stores
 ```python
 seen = set()
 for word in ["the", "cat", "sat", "the"]:
-    seen.add(word)
-print(len(seen))          # how many distinct words?
-print("the" in seen)      # membership test
+ seen.add(word)
+print(len(seen)) # how many distinct words?
+print("the" in seen) # membership test
 print("dog" in seen)
 ```
 
@@ -85,7 +85,7 @@ False
 
 "The" appeared twice but the set holds it once - duplicates collapse, because a set models the mathematical idea of a *collection of distinct things*. Underneath, it's the same hashing machinery as a dict, so membership testing is O(1) on average.
 
-Why does this deserve its own structure instead of "just use a list"? Because `"the" in some_list` scans the list element by element - O(n). On a list of ten words, nobody cares. On a list of ten million log lines, checked a thousand times, the difference between O(1) and O(n) is the difference between a blink and a coffee break. This is the single most common performance fix in beginner code: a membership test inside a loop, over a list, quietly doing O(n²) work - replaced by a set, becoming O(n). You'll know exactly how to measure this after Chapter 7. For now: **need fast membership testing or uniqueness -> set (or dict), never a list.**
+Why does this deserve its own structure instead of "just use a list"? Because `"the" in some_list` scans the list element by element - O(n). On a list of ten words, nobody cares. On a list of ten million log lines, checked a thousand times, the difference between O(1) and O(n) is the difference between a blink and a coffee break. This is the single most common performance fix in beginner code: a membership test inside a loop, over a list, quietly doing O(n2) work - replaced by a set, becoming O(n). You'll know exactly how to measure this after Chapter 7. For now: **need fast membership testing or uniqueness -> set (or dict), never a list.**
 
 ## Trees: data with a shape
 
@@ -95,30 +95,30 @@ The workhorse is the **binary search tree (BST)**: every node has at most two ch
 
 ```python
 class Node:
-    def __init__(self, value):
-        self.value = value
-        self.left = None
-        self.right = None
+ def __init__(self, value):
+ self.value = value
+ self.left = None
+ self.right = None
 
 def insert(node, value):
-    if node is None:
-        return Node(value)
-    if value < node.value:
-        node.left = insert(node.left, value)
-    else:
-        node.right = insert(node.right, value)
-    return node
+ if node is None:
+ return Node(value)
+ if value < node.value:
+ node.left = insert(node.left, value)
+ else:
+ node.right = insert(node.right, value)
+ return node
 
 def contains(node, value):
-    while node is not None:
-        if value == node.value:
-            return True
-        node = node.left if value < node.value else node.right
-    return False
+ while node is not None:
+ if value == node.value:
+ return True
+ node = node.left if value < node.value else node.right
+ return False
 
 root = None
 for v in [50, 30, 70, 20, 40, 60, 80]:
-    root = insert(root, v)
+ root = insert(root, v)
 
 print(contains(root, 40))
 print(contains(root, 99))
@@ -133,7 +133,7 @@ False
 
 Trace `contains(root, 40)`: start at 50. 40 < 50, go left to 30. 40 > 30, go right to 40. Match - `True`. Three comparisons to search seven items. Each comparison discards roughly half the remaining tree - go left and the entire right half is eliminated, forever. That halving is where O(log n) comes from.
 
-**Quantify it:** a balanced binary tree with *d* levels holds about 2^d nodes. Flip it around: n items need about log₂(n) levels. And 2^20 = 1,048,576 - so a *million* items in a balanced BST take roughly **20 comparisons** to search. Twenty. Not a million, not a thousand - twenty. Compare that with scanning an unsorted list: a million comparisons. This is why databases index with tree structures (B-trees, the BST's bushier cousin): logarithmic scaling turns impossible searches into trivial ones.
+**Quantify it:** a balanced binary tree with *d* levels holds about 2^d nodes. Flip it around: n items need about log2(n) levels. And 2^20 = 1,048,576 - so a *million* items in a balanced BST take roughly **20 comparisons** to search. Twenty. Not a million, not a thousand - twenty. Compare that with scanning an unsorted list: a million comparisons. This is why databases index with tree structures (B-trees, the BST's bushier cousin): logarithmic scaling turns impossible searches into trivial ones.
 
 Now the honest caveat, because a PhD-level treatment never hides the assumption: that O(log n) says *when balanced*. Insert sorted data - 1, 2, 3, 4, 5 - into the naive BST above and each new node dangles off the right of the last: the "tree" is a linked list wearing a costume, and search degrades to O(n). Real implementations maintain balance deliberately - AVL trees and red-black trees rebalance on every insert with rotations (Knuth devotes serious pages to this in *The Art of Computer Programming*, the field's canonical reference, which you'll consult for the rest of your career). The mechanism of rotation is left as an exercise with a pointer; the lesson is the pattern: **every fast structure has an assumption, and production structures are engineered to protect it.**
 
@@ -162,6 +162,6 @@ That's Chapter 7: thinking in algorithms - searching, sorting, and the disciplin
 
 1. **Prove O(1) indexing to yourself.** Build a list of 10 million integers (`list(range(10_000_000))` - this will use ~800 MB of RAM, so make sure your machine can spare it; use 1 million if not). Time `lst[0]`, `lst[500_000]`, and `lst[9_999_999]` with `time.perf_counter()`, repeating each access many times and averaging. The three timings should be indistinguishable - position doesn't matter, exactly as `base + i x size` predicts. Now time `"x" in lst` for a value near the end, and feel the O(n) scan. Write down both numbers; the ratio is the price of choosing the wrong structure.
 
-2. **Build a frequency counter.** Take any text file on your machine (a chapter of this book works nicely) and write a program that counts how many times each word appears, using a dict: for each word, `counts[word] = counts.get(word, 0) + 1`. Print the ten most common words. Then answer honestly: what would this cost with a list of (word, count) pairs instead of a dict? (Each lookup would scan the list: O(n) per word, O(n²) total. On a 5,000-word chapter that's ~25 million comparisons versus ~5,000 hash lookups.) This is the spell-checker scenario from the chapter, in miniature.
+2. **Build a frequency counter.** Take any text file on your machine (a chapter of this book works nicely) and write a program that counts how many times each word appears, using a dict: for each word, `counts[word] = counts.get(word, 0) + 1`. Print the ten most common words. Then answer honestly: what would this cost with a list of (word, count) pairs instead of a dict? (Each lookup would scan the list: O(n) per word, O(n2) total. On a 5,000-word chapter that's ~25 million comparisons versus ~5,000 hash lookups.) This is the spell-checker scenario from the chapter, in miniature.
 
 3. **Break a binary search tree.** Take the BST code from this chapter and insert the numbers 1 through 15 *in order*. Draw the resulting tree on paper - it will be a straight line leaning right. Now count the comparisons `contains` needs to find 15 (answer: 15, every node). Then insert the same numbers in this order - 8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15 - draw that tree, and count comparisons to find 15 (answer: 4). Same data, same code, 15 vs 4: that gap is the entire difference between "balanced" and "degenerate," and it's why real tree implementations rebalance. (For the full story - rotations, AVL invariants, red-black coloring - the canonical reference is Knuth's *The Art of Computer Programming*, Volume 3: Sorting and Searching.)

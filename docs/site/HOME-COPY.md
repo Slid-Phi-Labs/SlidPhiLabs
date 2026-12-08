@@ -1,12 +1,12 @@
 # Slid Phi Labs - Home (copy source of truth)
 
 **Hosting:** Fly app `slidphilabs` (`docs/site/`, deploys on push to `main`). Wix is retired; do not paste copy into Wix.
-**Canonical site:** https://www.slidphilabs.com  
+**Canonical site:** https://www.slidphilabs.com 
 **Tagline:** Tools that check. Proof before praise. (Small label only, not the headline.)
 
 **Homepage (Corey, 2026-11-24): the welcome page IS the homepage.** Greeting ("Welcome to Slid Phi Labs." / "Welcome, <first name>." when signed in), the 9-product carousel with links (Agent-Rider, Warrant, PERsiST, Chamber, CuNi, PCC, TRUSTREAM, AwLPay, TEACHAiD), then the mission (exact, bounded, receipted) and account / all-products buttons. No prices. /welcome shows the same page after sign-up. Previous headline (2026-11-21): "A name your agent can prove. A program that gives one answer."
-**Brand art:** https://raw.githubusercontent.com/ceedot-rock/splabs-brand/main/assets/brand/slid-phi-labs-master.jpg  
-**IP:** marketing + metrics only. No engine source, coefficients, or residual internals.  
+**Brand art:** https://raw.githubusercontent.com/ceedot-rock/splabs-brand/main/assets/brand/slid-phi-labs-master.jpg 
+**IP:** marketing + metrics only. No engine source, coefficients, or residual internals. 
 **Design pack:** `docs/site/` - `index.html`, `try.html`, `access.html` (source of truth for layout + links).
 
 ---
@@ -65,7 +65,7 @@ To make every claim checkable: compression that restores exactly what it stored,
 
 ## Product catalog reference
 
-The homepage no longer carries the full shipped ledger (it carries the four lines in §02 above); the full catalog lives on /products. This table remains the reference for product lines and where their prices appear (product pages and /pricing only - never the homepage).
+The homepage no longer carries the full shipped ledger (it carries the four lines in sec02 above); the full catalog lives on /products. This table remains the reference for product lines and where their prices appear (product pages and /pricing only - never the homepage).
 
 | Product | Line |
 |---------|------|
@@ -93,7 +93,7 @@ Dated, in progress, no vapor. Private R&D is labeled as such. Current items (Oct
 
 ## 03 Proof
 
-Public benches with numbers (Silesia scores, decode rates, test counts) now lead the homepage via the §01 costs table. Every claim links to its run. No claim without a receipt.
+Public benches with numbers (Silesia scores, decode rates, test counts) now lead the homepage via the sec01 costs table. Every claim links to its run. No claim without a receipt.
 
 ---
 
@@ -131,8 +131,8 @@ From `splabs-brand` **BRAND.md**: *gold ornate metal | teal/cyan glow | lotus | 
 | Third-eye fire | `#ff9a3c` | badge pulse |
 | Eye blue | `#5ba8ff` | secondary buttons |
 
-**Type:** Cinzel (gold banners / brand) + IBM Plex Sans/Mono  
-**House mark:** `/assets/logos/logo-slid-phi-labs.jpg?v=14`  
+**Type:** Cinzel (gold banners / brand) + IBM Plex Sans/Mono 
+**House mark:** `/assets/logos/logo-slid-phi-labs.jpg?v=14` 
 **Poster:** `https://www.slidphilabs.com/assets/now/og.jpg` (hero + footer strip)
 
 ---

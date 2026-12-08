@@ -10,9 +10,9 @@ Call path is the depot receipt route (`GET|POST /api/depot`), dispatched
 by `action`, JSON envelope `{ok:true,...}` / `{ok:false,...}`, fail-closed:
 
 ```
-GET  verify | price | repo-get | repos-list | pr-get | prs-list | blame
+GET verify | price | repo-get | repos-list | pr-get | prs-list | blame
 POST issue | verify | repo-create | branch-create | commit-record
-     | pr-open | pr-review | pr-merge
+ | pr-open | pr-review | pr-merge
 ```
 
 Rules: reads before writes (price, then act); a `null` issue result is a

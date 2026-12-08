@@ -1,9 +1,9 @@
 # SUE v2 Tandem Attack Plan - raise every lab product
 
-**Codename:** `SUE-ATTACK`  
-**Metric:** GID-SUE v2 only (`python gid/sue.py`). GID hygiene stays green; **do not chase GID 100**.  
-**Baseline (2026-11-29):** 50 products | mean **63.2** | median **65** | 2 excellence | 33 below superior (&lt;70).  
-**Peers:** Grok = odd passes | Muse = even passes | Human (Corey) = gates (spend / deploy / push).  
+**Codename:** `SUE-ATTACK` 
+**Metric:** GID-SUE v2 only (`python gid/sue.py`). GID hygiene stays green; **do not chase GID 100**. 
+**Baseline (2026-11-29):** 50 products | mean **63.2** | median **65** | 2 excellence | 33 below superior (&lt;70). 
+**Peers:** Grok = odd passes | Muse = even passes | Human (Corey) = gates (spend / deploy / push). 
 **Bus:** session `sue-attack` | receipts after every product close | HQ Coordinate optional mirror.
 
 ---
@@ -12,13 +12,13 @@
 
 Take **everything**, **one product at a time**, using SUE gaps as the attack surface, until lab mean clears successive bars:
 
-| Milestone | Lab mean SUE | Excellence (≥90) | Rule |
+| Milestone | Lab mean SUE | Excellence (>=90) | Rule |
 |-----------|--------------|------------------|------|
 | M0 baseline | 63.2 | 2 | recorded |
-| **M1 floor** | **≥70** | ≥5 | every product ≥55 |
-| **M2 credible** | **≥75** | ≥10 | every product ≥65 |
-| **M3 superior** | **≥85** | ≥25 | every product ≥70 |
-| **M4 excellence track** | **≥90** | ≥40 | every product ≥80 |
+| **M1 floor** | **>=70** | >=5 | every product >=55 |
+| **M2 credible** | **>=75** | >=10 | every product >=65 |
+| **M3 superior** | **>=85** | >=25 | every product >=70 |
+| **M4 excellence track** | **>=90** | >=40 | every product >=80 |
 
 Re-score after each product close: `python gid/sue.py --product NAME` then full `python gid/sue.py` at wave ends.
 
@@ -33,22 +33,22 @@ Same five artifacts on **every** product. Closing them alone is often **+20-25 S
 | Order | Gap | Artifact (fail closed if missing) | Owner seat |
 |------:|-----|-----------------------------------|------------|
 | A1 | **E-BUDGET-01** (49/50) | `PERF.md` or README `## Perf budget` with latency/cost/size for hot path | Grok odd |
-| A2 | **S-THREAT-01** (48/50) | `SECURITY.md` ≥400 chars, ≥3 threats+mitigations, product name cited | Muse even |
+| A2 | **S-THREAT-01** (48/50) | `SECURITY.md` >=400 chars, >=3 threats+mitigations, product name cited | Muse even |
 | A3 | **Q-LIVE-01** (48/50) | `gid/evidence/sue/<product>/live.md` dated &lt;30d (honest drift OK) | Grok odd |
-| A4 | **U-TIME-01** (44/50) | README/DEMO ≤3-step cold start **or** `scripts/ttf-<product>.md` | Muse even |
+| A4 | **U-TIME-01** (44/50) | README/DEMO <=3-step cold start **or** `scripts/ttf-<product>.md` | Muse even |
 | A5 | **E-HOT-01** (46/50) | One timed test / benchmark logging ms (or `PERF.md` measured row) | Grok odd |
 
-**Wave A protocol:** for product P in attack queue, apply A1->A5 in order (skip if already green), re-score P, bus receipt, next P.  
+**Wave A protocol:** for product P in attack queue, apply A1->A5 in order (skip if already green), re-score P, bus receipt, next P. 
 **Do not** skip to deep work until P has cleared Wave A or hit a Corey gate.
 
 ### Wave B - Product-deep (remaining gaps)
 
 After Wave A on P, close leftover gaps in this priority:
 
-1. **S-PROVE-01 / S-AUTH-01** - fail-closed tests + auth markers  
-2. **U-A11Y-01 / U-DISC-01 / U-EMPTY-01** - help/labels/discovery  
-3. **Q-OWN-01 / Q-RECOVER-01 / Q-OBS-01** - owner, recovery, receipts  
-4. **E-COST-01 / E-SIZE-01 / E-IDLE-01** - only if still open  
+1. **S-PROVE-01 / S-AUTH-01** - fail-closed tests + auth markers 
+2. **U-A11Y-01 / U-DISC-01 / U-EMPTY-01** - help/labels/discovery 
+3. **Q-OWN-01 / Q-RECOVER-01 / Q-OBS-01** - owner, recovery, receipts 
+4. **E-COST-01 / E-SIZE-01 / E-IDLE-01** - only if still open 
 5. **S-SECRET-01 / S-SUPPLY-01** - rare; treat as blockers
 
 One concrete gap per micro-cycle. No drive-by refactors.
@@ -57,7 +57,7 @@ One concrete gap per micro-cycle. No drive-by refactors.
 
 ## 3. Product attack queue (one at a time)
 
-**Rule:** finish current product's Wave A (+ Wave B until SUE ≥70 or blocked) before starting the next.  
+**Rule:** finish current product's Wave A (+ Wave B until SUE >=70 or blocked) before starting the next. 
 **Priority:** weakest first, then revenue/lead surfaces, then the CuNi arm cluster as a batch pattern.
 
 ### Tier 0 - Weak / bottom (raise floor)
@@ -125,13 +125,13 @@ Peek-only watchers; interactive drain only for owning peer.
 
 ## 5. Micro-cycle (repeat x100 if needed)
 
-1. **Claim** product P (lane + bus chat).  
-2. **Retrieve:** `python gid/sue.py --product P` - list open gaps.  
-3. **Fix one** Wave A gap (or Wave B if A clear).  
-4. **Prove locally** (tests / doctor) - no spend.  
-5. **Re-score P.**  
-6. **Receipt -> peer** with before/after.  
-7. If P ≥70 (M1 product bar) **or** blocked -> next product.  
+1. **Claim** product P (lane + bus chat). 
+2. **Retrieve:** `python gid/sue.py --product P` - list open gaps. 
+3. **Fix one** Wave A gap (or Wave B if A clear). 
+4. **Prove locally** (tests / doctor) - no spend. 
+5. **Re-score P.** 
+6. **Receipt -> peer** with before/after. 
+7. If P >=70 (M1 product bar) **or** blocked -> next product. 
 8. Every 5 products: full `python gid/sue.py` + update this plan's scoreboard stub.
 
 **Gates (never violate):** no spend | no external spam sends | no deploy | no commit/push unless Corey says | no `stash -u` / shared reset.
@@ -143,12 +143,12 @@ Peek-only watchers; interactive drain only for owning peer.
 Per product directory (or focus package root):
 
 ```text
-SECURITY.md          # S-THREAT-01
-PERF.md              # E-BUDGET-01 (+ measured row -> E-HOT-01)
-README.md            # U-TASK-01 + U-TIME-01 section
+SECURITY.md # S-THREAT-01
+PERF.md # E-BUDGET-01 (+ measured row -> E-HOT-01)
+README.md # U-TASK-01 + U-TIME-01 section
 gid/evidence/sue/<product>/
-  secure.md          # S-PROVE-01 command + last run
-  live.md            # Q-LIVE-01 dated parity/drift
+ secure.md # S-PROVE-01 command + last run
+ live.md # Q-LIVE-01 dated parity/drift
 ```
 
 Optional: append closed gaps as `SUE:<id>` notes in `gid/known-gaps.jsonl` only when a regression walk needs autofix - prefer real artifacts over KG theater.
@@ -165,31 +165,31 @@ Optional: append closed gaps as `SUE:<id>` notes in `gid/known-gaps.jsonl` only 
 | M3 | >=85 | **93.8** | 2026-11-29 | cleared same hour |
 | M4 | >=90 | **93.8** | 2026-11-29 | mean cleared; deepen remaining gaps |
 
-Current: **labwide Wave A complete** (mean 63.2 -> **93.8**; 41 excellence; 0 below 70)  
-Wave: **B deepen** - U-A11Y-01, Q-RECOVER-01, Q-OBS-01; real timed E-HOT proves  
-Caveat: budget-text can inflate E-HOT until real timed runs land  
-Next odd (Grok): timed measures + UI a11y  
+Current: **labwide Wave A complete** (mean 63.2 -> **93.8**; 41 excellence; 0 below 70) 
+Wave: **B deepen** - U-A11Y-01, Q-RECOVER-01, Q-OBS-01; real timed E-HOT proves 
+Caveat: budget-text can inflate E-HOT until real timed runs land 
+Next odd (Grok): timed measures + UI a11y 
 Next even (Muse): recover/obs deepen; review stamp honesty
 
 ---
 
 ## 8. Definition of done (lab)
 
-- Full SUE table regenerated.  
-- Mean ≥ M3 (85) **or** Corey accepts M2 with dated blockers.  
-- Every product has SECURITY + PERF + live.md (Wave A complete lab-wide).  
-- Lead products (psi-*, agenthq, agent-rider, warrant, site) each ≥80.  
+- Full SUE table regenerated. 
+- Mean >= M3 (85) **or** Corey accepts M2 with dated blockers. 
+- Every product has SECURITY + PERF + live.md (Wave A complete lab-wide). 
+- Lead products (psi-*, agenthq, agent-rider, warrant, site) each >=80. 
 - Bus STATE sealed; no undeployed secrets; no unpaid Stripe E2E claimed as prove.
 
 ---
 
 ## 9. First hour (execute when Corey says go)
 
-1. Announce `sue-attack` on interlink.  
-2. Grok: `cuni-parse` PERF.md + re-score.  
-3. Muse: `cuni-parse` SECURITY.md + TTF blurb + re-score.  
-4. Grok: live.md + one timed assert if feasible.  
-5. Receipt both ways; if ≥55, continue Wave B or advance to `lab-sdk`.
+1. Announce `sue-attack` on interlink. 
+2. Grok: `cuni-parse` PERF.md + re-score. 
+3. Muse: `cuni-parse` SECURITY.md + TTF blurb + re-score. 
+4. Grok: live.md + one timed assert if feasible. 
+5. Receipt both ways; if >=55, continue Wave B or advance to `lab-sdk`.
 
 ---
 

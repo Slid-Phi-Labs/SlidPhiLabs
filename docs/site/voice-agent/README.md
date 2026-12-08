@@ -25,8 +25,8 @@ copy .env.example .env
 
 ```
 .venv\Scripts\activate
-python agent.py dev      # LiveKit playground
-python agent.py start    # production dispatch
+python agent.py dev # LiveKit playground
+python agent.py start # production dispatch
 ```
 
 Browsers join room `tru8-guide` with a token from `POST /api/livekit-token`.
@@ -40,7 +40,7 @@ Browsers join room `tru8-guide` with a token from `POST /api/livekit-token`.
 ## Notes
 
 - `instructions.md` is the voice wording of the same brain as the SYSTEM
-  prompt in `api/tru8-chat.js`. Change one, change both.
+ prompt in `api/tru8-chat.js`. Change one, change both.
 - STT/TTS ride LiveKit Inference so no extra vendor keys are needed.
 - `requirements.txt` pins major versions; if the resolver disagrees on first
-  install, re-pin and note the working set here.
+ install, re-pin and note the working set here.

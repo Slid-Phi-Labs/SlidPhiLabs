@@ -18,83 +18,83 @@ export const CLAIM_LABELS = Object.freeze(["measured", "assumption", "hypothesis
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
 export function buildClaims(pricing) {
-  if (!isObj(pricing)) return { ok: false, reason: "bad_pricing", claims: [] };
-  const updated = String(pricing.updated || "");
-  const claims = [];
-  const math = isObj(pricing.math) ? pricing.math : {};
-  for (const [key, value] of Object.entries(math)) {
-    if (typeof value !== "number" || !Number.isFinite(value)) continue;
-    claims.push({
-      id: `math.${key}`,
-      text: `pricing math ${key} = ${value}`,
-      label: "measured",
-      source: `pricing.json:math.${key}`,
-      value,
-      updated,
-    });
-  }
-  const measured = isObj(pricing.measured) ? pricing.measured : {};
-  for (const [key, value] of Object.entries(measured)) {
-    claims.push({
-      id: `measured.${key}`,
-      text: `measured ${key} = ${value}`,
-      label: "measured",
-      source: `pricing.json:measured.${key}`,
-      value,
-      updated,
-    });
-  }
-  const products = isObj(pricing.products) ? pricing.products : {};
-  for (const [key, product] of Object.entries(products)) {
-    if (!isObj(product) || product.disputed === true) continue;
-    const plain = typeof product.plain === "string" ? product.plain : "";
-    claims.push({
-      id: `product.${key}`,
-      text: plain || String(product.name || key),
-      label: plain ? "measured" : "assumption",
-      source: `pricing.json:products.${key}`,
-      value: product.sku || product.lookup_key || key,
-      updated,
-    });
-  }
-  claims.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  return { ok: true, claims };
+ if (!isObj(pricing)) return { ok: false, reason: "bad_pricing", claims: [] };
+ const updated = String(pricing.updated || "");
+ const claims = [];
+ const math = isObj(pricing.math) ? pricing.math : {};
+ for (const [key, value] of Object.entries(math)) {
+ if (typeof value !== "number" || !Number.isFinite(value)) continue;
+ claims.push({
+ id: `math.${key}`,
+ text: `pricing math ${key} = ${value}`,
+ label: "measured",
+ source: `pricing.json:math.${key}`,
+ value,
+ updated,
+ });
+ }
+ const measured = isObj(pricing.measured) ? pricing.measured : {};
+ for (const [key, value] of Object.entries(measured)) {
+ claims.push({
+ id: `measured.${key}`,
+ text: `measured ${key} = ${value}`,
+ label: "measured",
+ source: `pricing.json:measured.${key}`,
+ value,
+ updated,
+ });
+ }
+ const products = isObj(pricing.products) ? pricing.products : {};
+ for (const [key, product] of Object.entries(products)) {
+ if (!isObj(product) || product.disputed === true) continue;
+ const plain = typeof product.plain === "string" ? product.plain : "";
+ claims.push({
+ id: `product.${key}`,
+ text: plain || String(product.name || key),
+ label: plain ? "measured" : "assumption",
+ source: `pricing.json:products.${key}`,
+ value: product.sku || product.lookup_key || key,
+ updated,
+ });
+ }
+ claims.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+ return { ok: true, claims };
 }
 
 export function validateClaims(claims) {
-  const errors = [];
-  if (!Array.isArray(claims)) return { ok: false, errors: ["claims_not_array"] };
-  const seen = new Set();
-  for (const c of claims) {
-    if (!isObj(c)) { errors.push("claim_not_object"); continue; }
-    if (!String(c.id || "")) errors.push("claim_missing_id");
-    else if (seen.has(c.id)) errors.push(`duplicate_claim:${c.id}`);
-    else seen.add(c.id);
-    if (!CLAIM_LABELS.includes(c.label)) errors.push(`bad_label:${c.id}`);
-    if (!String(c.text || "")) errors.push(`missing_text:${c.id}`);
-    if (!String(c.source || "")) errors.push(`missing_source:${c.id}`);
-    if (!String(c.updated || "")) errors.push(`missing_updated:${c.id}`);
-  }
-  return { ok: errors.length === 0, errors };
+ const errors = [];
+ if (!Array.isArray(claims)) return { ok: false, errors: ["claims_not_array"] };
+ const seen = new Set();
+ for (const c of claims) {
+ if (!isObj(c)) { errors.push("claim_not_object"); continue; }
+ if (!String(c.id || "")) errors.push("claim_missing_id");
+ else if (seen.has(c.id)) errors.push(`duplicate_claim:${c.id}`);
+ else seen.add(c.id);
+ if (!CLAIM_LABELS.includes(c.label)) errors.push(`bad_label:${c.id}`);
+ if (!String(c.text || "")) errors.push(`missing_text:${c.id}`);
+ if (!String(c.source || "")) errors.push(`missing_source:${c.id}`);
+ if (!String(c.updated || "")) errors.push(`missing_updated:${c.id}`);
+ }
+ return { ok: errors.length === 0, errors };
 }
 
 export function renderPricingData(pricing) {
-  return `${GENERATED_HEADER}\n// Regenerate: node docs/site/scripts/gen-pricing.mjs\nexport const PRICING = ${JSON.stringify(pricing, null, 2)};\n`;
+ return `${GENERATED_HEADER}\n// Regenerate: node docs/site/scripts/gen-pricing.mjs\nexport const PRICING = ${JSON.stringify(pricing, null, 2)};\n`;
 }
 
 export function renderClaims(pricing) {
-  const built = buildClaims(pricing);
-  return JSON.stringify({ version: CLAIMS_VERSION, generated_from: "pricing.json", claims: built.claims }, null, 2) + "\n";
+ const built = buildClaims(pricing);
+ return JSON.stringify({ version: CLAIMS_VERSION, generated_from: "pricing.json", claims: built.claims }, null, 2) + "\n";
 }
 
 /** Drift = on-disk content differs from freshly generated content. */
 export function checkDrift(pricing, onDisk = {}) {
-  const drift = [];
-  if (typeof onDisk.pricingData === "string" && onDisk.pricingData !== renderPricingData(pricing)) {
-    drift.push("assets/pricing-data.mjs");
-  }
-  if (typeof onDisk.claims === "string" && onDisk.claims !== renderClaims(pricing)) {
-    drift.push("claims.json");
-  }
-  return { ok: drift.length === 0, drift };
+ const drift = [];
+ if (typeof onDisk.pricingData === "string" && onDisk.pricingData !== renderPricingData(pricing)) {
+ drift.push("assets/pricing-data.mjs");
+ }
+ if (typeof onDisk.claims === "string" && onDisk.claims !== renderClaims(pricing)) {
+ drift.push("claims.json");
+ }
+ return { ok: drift.length === 0, drift };
 }

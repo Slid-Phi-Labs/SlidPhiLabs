@@ -19,33 +19,33 @@ const text = (f) => readFileSync(join(site, f), "utf8");
 const FALLBACK = [/coming soon/i, /lorem ipsum/i, new RegExp("TODO"), /\b1 GB\/month\b/];
 
 test("every page has a real og:description", () => {
-  assert.ok(pages.length > 50, "page inventory sanity");
-  const missing = pages.filter((p) => !/<meta property="og:description" content="[^"]{20,}"/.test(text(p)));
-  assert.deepEqual(missing, [], `pages without og:description: ${missing.join(",")}`);
-  for (const p of pages) {
-    const m = text(p).match(/<meta property="og:description" content="([^"]*)"/);
-    for (const re of FALLBACK) {
-      assert.ok(!re.test(m[1]), `${p} og:description looks like fallback: ${m[1].slice(0, 80)}`);
-    }
-  }
+ assert.ok(pages.length > 50, "page inventory sanity");
+ const missing = pages.filter((p) => !/<meta property="og:description" content="[^"]{20,}"/.test(text(p)));
+ assert.deepEqual(missing, [], `pages without og:description: ${missing.join(",")}`);
+ for (const p of pages) {
+ const m = text(p).match(/<meta property="og:description" content="([^"]*)"/);
+ for (const re of FALLBACK) {
+ assert.ok(!re.test(m[1]), `${p} og:description looks like fallback: ${m[1].slice(0, 80)}`);
+ }
+ }
 });
 
 const PRODUCTS = {
-  "chamber.html": ["20", "200"],
-  "rider.html": ["12", "49", "199"],
-  "lab-pass.html": ["899"],
-  "pps.html": ["0.25", "25"],
-  "warrant.html": ["8", "80"],
-  "cuni.html": ["0.05"],
+ "chamber.html": ["20", "200"],
+ "rider.html": ["12", "49", "199"],
+ "lab-pass.html": ["899"],
+ "pps.html": ["0.25", "25"],
+ "warrant.html": ["8", "80"],
+ "cuni.html": ["0.05"],
 };
 
 for (const [page, prices] of Object.entries(PRODUCTS)) {
-  test(`Product+Offer JSON-LD on ${page}`, () => {
-    const html = text(page);
-    assert.ok(html.includes('"@type":"Product"'), `${page} missing Product schema`);
-    assert.ok(html.includes('"@type":"Offer"'), `${page} missing Offer schema`);
-    for (const price of prices) {
-      assert.ok(html.includes(`"price":"${price}"`), `${page} missing offer price ${price}`);
-    }
-  });
+ test(`Product+Offer JSON-LD on ${page}`, () => {
+ const html = text(page);
+ assert.ok(html.includes('"@type":"Product"'), `${page} missing Product schema`);
+ assert.ok(html.includes('"@type":"Offer"'), `${page} missing Offer schema`);
+ for (const price of prices) {
+ assert.ok(html.includes(`"price":"${price}"`), `${page} missing offer price ${price}`);
+ }
+ });
 }

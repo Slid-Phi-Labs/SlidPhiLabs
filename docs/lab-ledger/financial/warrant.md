@@ -3,7 +3,7 @@
 Updated 2026-11-02. Source: `licensing.json`.
 
 - Grant: **$290/yr** (`warrant-year`). Free lane: 3 warrants + 10
-  receipts/operator/day, then seat.
+ receipts/operator/day, then seat.
 - Caps bypassed for owner gratis lane (10-28).
 - Revenue to date: $0.
 - Next money step: first paid warrant seat with repeat use.

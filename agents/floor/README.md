@@ -7,8 +7,8 @@ Live terminal chat + voice with all nine lab employees. See
 
 ```bash
 cd SlidPhiLabs/agents/floor
-python floor.py              # full floor (brief + Ollama + voice if ready)
-python floor.py --text-only  # skip the slow opening brief
+python floor.py # full floor (brief + Ollama + voice if ready)
+python floor.py --text-only # skip the slow opening brief
 python -m unittest tests.test_floor -v
 ```
 
@@ -22,7 +22,7 @@ text-only and says so.
 
 ```bash
 cd SlidPhiLabs/agents/floor
-FLOOR_TOKEN=<long-random> python server.py 8410   # localhost only
+FLOOR_TOKEN=<long-random> python server.py 8410 # localhost only
 ```
 
 Then one tunnel (install once: `winget install Cloudflare.cloudflared`):

@@ -12,11 +12,11 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location(
-    "lab_score", ROOT / "docs" / "lab-ledger" / "evidence" / "lab-score-2026-12-07.py"
+ "lab_score", ROOT / "docs" / "lab-ledger" / "evidence" / "lab-score-2026-12-07.py"
 )
 mod = importlib.util.module_from_spec(spec)
 with contextlib.redirect_stdout(io.StringIO()):
-    spec.loader.exec_module(mod)
+ spec.loader.exec_module(mod)
 
 new = {k: (g, mod.dec7.get(k, v)) for k, (g, v) in mod.dec6.items()}
 means, total = mod.score(new)
@@ -25,11 +25,11 @@ print(f"rest_mean {means['Rest']:.1f}")
 
 utf16 = 0
 for p in (ROOT / "docs" / "site").rglob("*.html"):
-    if "node_modules" in p.parts:
-        continue
-    try:
-        if p.open("rb").read(2) in (b"\xff\xfe", b"\xfe\xff"):
-            utf16 += 1
-    except OSError:
-        pass
+ if "node_modules" in p.parts:
+ continue
+ try:
+ if p.open("rb").read(2) in (b"\xff\xfe", b"\xfe\xff"):
+ utf16 += 1
+ except OSError:
+ pass
 print(f"site_utf16_html {utf16}")

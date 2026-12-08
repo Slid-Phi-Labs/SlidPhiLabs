@@ -13,11 +13,11 @@ codebase; pain is supervision - who changed what, which diff is safe.
 
 Why Conductor:
 - One panel shows every agent task, branch, and diff live (3s poll); the
-  human's job shrinks to approve/reject.
+ human's job shrinks to approve/reject.
 - Every push gets an automated review (secret/TODO/size/diffstat) before a
-  human sees it; approve is blocked until review is clean.
+ human sees it; approve is blocked until review is clean.
 - CuNi EXACT/REFUSE verdict gives a cross-language sameness proof no
-  generation agent ships today (see comparison one-pager).
+ generation agent ships today (see comparison one-pager).
 Entry motion: run the local demo on their own throwaway repo (seed script).
 Disqualify if: single-agent, single-repo, no review bottleneck.
 
@@ -29,11 +29,11 @@ dev). NOT a compliance claim - Conductor has no FedRAMP status.
 
 Why Conductor:
 - Fail-closed gate: no merge without a clean automated review; rejection is
-  one tap and closes the task.
+ one tap and closes the task.
 - Secret scan in the review pass catches committed keys before merge
-  (DEMO shot 3 is exactly this case).
+ (DEMO shot 3 is exactly this case).
 - Per-route agent identity scopes (`tasks:post`, `tasks:approve`, ...) and a
-  CuNi receipt per platform action give a per-action evidence trail.
+ CuNi receipt per platform action give a per-action evidence trail.
 Entry motion: pilot on a non-sensitive internal repo only; their security
 review reads README + PLATFORM_PLAN (revocation-lag disclosure included -
 do not hide it).
@@ -46,18 +46,18 @@ building internal agent infrastructure; they read code before calls.
 
 Why Conductor:
 - Open reference implementation (Apache-2.0): intent -> fork -> agent push ->
-  review -> approve/reject on Workers, with storage behind one
-  `store.ts` abstraction (Artifacts in prod, MemoryStore locally).
+ review -> approve/reject on Workers, with storage behind one
+ `store.ts` abstraction (Artifacts in prod, MemoryStore locally).
 - Surface registry pattern: multiple product surfaces behind one identity
-  + receipt scheme - reusable for their own internal platform.
+ + receipt scheme - reusable for their own internal platform.
 - They can verify everything themselves: `npm test` (52 tests green on the
-  shipped dist build, re-run by this GTM track 2026-11-28).
+ shipped dist build, re-run by this GTM track 2026-11-28).
 Entry motion: repo link + DEMO.md walkthrough; offer a paired teardown call.
 Disqualify if: locked to a non-Workers runtime with no evaluation window.
 
 ## Rules for filling the 10
 
 1. A profile becomes a named prospect only with a real, sourced contact -
-   added by Corey, never invented by an agent.
+ added by Corey, never invented by an agent.
 2. Mix is a goal, not a quota to fake: an empty slot stays empty.
 3. Every outreach uses 05-outreach-drafts.md only after Corey approval.

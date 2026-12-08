@@ -8,20 +8,20 @@
 | **https://slidphilabs.com** | Fly `slidphilabs` | same |
 | https://slidphilabs.fly.dev | Fly alternate | same app |
 
-Certs: `www.slidphilabs.com` | `slidphilabs.com` | **Issued** on Fly.  
+Certs: `www.slidphilabs.com` | `slidphilabs.com` | **Issued** on Fly. 
 Verify: `curl -sSI https://www.slidphilabs.com/pay | grep -i x-host` -> `fly-slidphilabs`.
 
 ## Law
 
-**Use the .com for all pub-facing and agent product URLs.**  
+**Use the .com for all pub-facing and agent product URLs.** 
 `slidphilabs.fly.dev` is **alternate only** (failover / debug), not the brand face.
 
 ## Fly addresses (reference)
 
 ```bash
 fly ips list -a slidphilabs
-# v4  66.241.125.123
-# v6  2a09:8280:1::164:6d7:0
+# v4 66.241.125.123
+# v6 2a09:8280:1::164:6d7:0
 ```
 
 ## History

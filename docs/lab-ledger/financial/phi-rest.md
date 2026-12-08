@@ -10,6 +10,6 @@ Updated 2026-11-02. Source: `packages/phi-rest` v0.1.0.
 ## History
 
 - 2026-08-15: born as portable package + createRest for fleet install
-  (`f7a48b0`).
+ (`f7a48b0`).
 - 2026-10-17: npm card + GPR mirror workflow (`b5a139a`).
 - No price ever attached. No revenue.

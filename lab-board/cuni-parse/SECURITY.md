@@ -12,7 +12,7 @@ its output and how much untrusted input they hand it.
 ### Threat 1 - Resource abuse via oversized input
 An attacker who controls `source` can supply a very large string and force a
 linear scan plus a name allocation on every call. **Mitigation:** callers must
-enforce the size budget in `PERF.md` (hot path budgeted at ≤4 KB) before
+enforce the size budget in `PERF.md` (hot path budgeted at <=4 KB) before
 calling, and treat this crate as one step in a pipeline that already caps input
 size. The function itself allocates only the returned declaration name.
 

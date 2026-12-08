@@ -8,9 +8,9 @@ statuses below are as observed 2026-11-27; the lab reprices often.
 ## How to read this
 
 - **Rank** is enterprise-value potential, not current revenue
-  (incoming is $0 until Stripe last-30-days fills - see lab ledger).
+ (incoming is $0 until Stripe last-30-days fills - see lab ledger).
 - Components of a bigger story (rider-api vs agent-rider) rank with
-  their story; standalone rank would be lower.
+ their story; standalone rank would be lower.
 - `suspended` (teachaid) caps near-term value regardless of TAM.
 
 ## The ranking
@@ -96,10 +96,10 @@ distribution - respect the decisions behind them.
 ## What would change this ranking
 
 - A signed enterprise pilot for PERsiST or the audit trail moves
-  either to #1 (paid proof beats thesis).
+ either to #1 (paid proof beats thesis).
 - Agent-rider seat revenue or a verification partnership moves it
-  past compression.
+ past compression.
 - CuNi Studio usage (not stars - *runs*) is the only metric that
-  moves CuNi up; everything else about it is vanity.
+ moves CuNi up; everything else about it is vanity.
 - If x402 commerce stalls lab-wide, agenthq, awlpay, and lab-pass
-  all drop two tiers together - they share one engine.
+ all drop two tiers together - they share one engine.

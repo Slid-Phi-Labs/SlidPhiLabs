@@ -1,16 +1,16 @@
 {
-  "agent_id": "fe812c12f3ab4ce6",
-  "bound_receipt": "receipt-1",
-  "build_hash": "5b62a4158ae1d7afc71d9ccf0705a8df802ef4be5f4cef52981aad9e3b3f747c",
-  "env": {
-    "api_key": "x",
-    "region": "us-east-2"
-  },
-  "evidence_id": "921e37fa-fbba-4032-8ee3-37d514580480",
-  "file_count": 1,
-  "issued_at": "2026-11-28T21:06:40Z",
-  "measurement": null,
-  "platform": "none",
-  "sig": "y3eNCEeP35loFMt3spQJGkSaXCtEw_jKzV6-VQiyruiiSfFdQN0YlYnBoLang4KEb7I2zR8_qMr9QrEF6ubUDg",
-  "v": 1
+ "agent_id": "fe812c12f3ab4ce6",
+ "bound_receipt": "receipt-1",
+ "build_hash": "5b62a4158ae1d7afc71d9ccf0705a8df802ef4be5f4cef52981aad9e3b3f747c",
+ "env": {
+ "api_key": "x",
+ "region": "us-east-2"
+ },
+ "evidence_id": "921e37fa-fbba-4032-8ee3-37d514580480",
+ "file_count": 1,
+ "issued_at": "2026-11-28T21:06:40Z",
+ "measurement": null,
+ "platform": "none",
+ "sig": "y3eNCEeP35loFMt3spQJGkSaXCtEw_jKzV6-VQiyruiiSfFdQN0YlYnBoLang4KEb7I2zR8_qMr9QrEF6ubUDg",
+ "v": 1
 }

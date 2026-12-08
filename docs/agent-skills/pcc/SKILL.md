@@ -8,14 +8,14 @@ version: 1.0.0
 
 Hosted lossless compression. Dual-licensed (AGPL-3.0-or-later or a paid grant). The host races every pathway it owns and keeps the smallest file that still restores every byte.
 
-Product: https://www.slidphilabs.com/pcc  
-API: POST https://www.slidphilabs.com/api/compress | POST /api/decompress  
-MCP: `spl_compress` / `spl_decompress` / `spl_zip` / `spl_unzip` / `spl_quote`  
-npm: `slid-phi` `compress()` / `decompress()` / `zip()` / `unzip()`  
-Source tag for OSCB: https://github.com/ceedot-rock/lbr1/tree/pcc-0.12.1  
+Product: https://www.slidphilabs.com/pcc 
+API: POST https://www.slidphilabs.com/api/compress | POST /api/decompress 
+MCP: `spl_compress` / `spl_decompress` / `spl_zip` / `spl_unzip` / `spl_quote` 
+npm: `slid-phi` `compress()` / `decompress()` / `zip()` / `unzip()` 
+Source tag for OSCB: https://github.com/ceedot-rock/lbr1/tree/pcc-0.12.1 
 
-TRUSTREAM is the same plan for live logs: https://www.slidphilabs.com/trustream  
-`.pcc` is the multi-file archive (our zip): https://www.slidphilabs.com/archive  
+TRUSTREAM is the same plan for live logs: https://www.slidphilabs.com/trustream 
+`.pcc` is the multi-file archive (our zip): https://www.slidphilabs.com/archive 
 
 ## Pay
 
@@ -34,6 +34,6 @@ Agents: POST `/api/x402-products` `{"sku":"suite"}` or `{"sku":"pcc-pro"}`. Huma
 | gzip-9 | 67,631,990 |
 | bzip2-9 | 54,506,769 |
 
-xz-6 is still smaller (~49.4M). Board: https://www.slidphilabs.com/silesia  
+xz-6 is still smaller (~49.4M). Board: https://www.slidphilabs.com/silesia 
 
 Lab squeeze (PCCX) is a separate verb: POST https://spl-lab-agent.fly.dev/v1/squeeze SKU `lab-squeeze` $0.10.

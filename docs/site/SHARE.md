@@ -1,7 +1,7 @@
 # Slid Phi Labs - public share kit
 
-**Canonical:** https://www.slidphilabs.com  
-**Press:** https://www.slidphilabs.com/press  
+**Canonical:** https://www.slidphilabs.com 
+**Press:** https://www.slidphilabs.com/press 
 **Position:** Hosted lossless compression. Dual-licensed. Send a file, get a smaller one, restore every byte.
 
 ## Live (2026-09-09)

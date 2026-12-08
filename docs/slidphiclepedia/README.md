@@ -18,16 +18,16 @@ Tavily API lands here. No pull evaporates in chat.
 - `d`: pull date (UTC).
 - `q`: exact Tavily query that surfaced it.
 - `title`, `url`: as returned.
-- `snippet`: short fair-use excerpt (≤280 chars), never full article text.
+- `snippet`: short fair-use excerpt (<=280 chars), never full article text.
 - `note`: one-line lab-relevance note added at ingest.
 
 ## Ingest rules
 
 1. Every Tavily search/extract/crawl in any session appends its results here
-   before anything else is built on them.
+ before anything else is built on them.
 2. Snippets stay short. Full third-party text is never vendored.
 3. Probe/empty pulls (e.g. connectivity checks) are logged with
-   `"note":"probe"` or skipped with the skip recorded in the session, never
-   silently dropped.
+ `"note":"probe"` or skipped with the skip recorded in the session, never
+ silently dropped.
 4. This store is append-only. Corrections supersede by new records; old lines
-   are never edited.
+ are never edited.

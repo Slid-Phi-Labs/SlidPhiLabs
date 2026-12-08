@@ -9,41 +9,41 @@ price is marked `[OWNER TO CONFIRM: ...]`, not decided.
 ## Sources read (full text, 2026-11-22)
 
 - `docs/site/pricing.json` in this checkout (read in full, including the
-  `disputed` block) and its hand-synced mirror
-  `docs/site/assets/pricing-data.mjs`.
+ `disputed` block) and its hand-synced mirror
+ `docs/site/assets/pricing-data.mjs`.
 - Live catalog: https://slidphilabs.fly.dev/api/x402-products (the current
-  deploy; www.slidphilabs.com serves a stale 2026-11-13 build behind a DNS
-  issue and was NOT used for prices).
+ deploy; www.slidphilabs.com serves a stale 2026-11-13 build behind a DNS
+ issue and was NOT used for prices).
 - `docs/site/pricing.html`, `docs/site/products.html`, `docs/site/index.html`
-  in this checkout (every price extracted).
+ in this checkout (every price extracted).
 - Live Merchant Gate offer: https://agentrider.fly.dev/ (homepage, read in
-  full; the "MERCHANT GATE - BASE" block is on the homepage itself).
+ full; the "MERCHANT GATE - BASE" block is on the homepage itself).
 - Comparable vendor pricing pages, read in full on 2026-11-22 (see
-  § Comparables). Used ONLY as a band check. No vendor price was copied.
+ sec Comparables). Used ONLY as a band check. No vendor price was copied.
 
 ## Decision 1 - Merchant Gate $11.99/mo vs Rider $12/$49/$199: DISTINCT products
 
 Conflicting values:
 
 - agentrider.fly.dev homepage: "MERCHANT GATE - BASE. Free for 7 days, then
-  $11.99/month" - rider issuance API, L0-L4 clearance levels, unlimited free
-  verification, self-describing 401s, 69 merchant-key status checks/month
-  included, then $0.15 each. Stripe-billed.
+ $11.99/month" - rider issuance API, L0-L4 clearance levels, unlimited free
+ verification, self-describing 401s, 69 merchant-key status checks/month
+ included, then $0.15 each. Stripe-billed.
 - Main site / pricing.json / live catalog: Rider Solo $12/mo, Team $49/mo,
-  Fleet $199/mo (identity seats with verification quotas: 500 / 5,000 /
-  50,000 per month).
+ Fleet $199/mo (identity seats with verification quotas: 500 / 5,000 /
+ 50,000 per month).
 
 Decided: both stand. They are different products with different buyers and
 different billing units, not two prices for one thing.
 
 - Merchant Gate sells the ability to ISSUE riders: the buyer is a merchant
-  who mints credentials for its own agents through a merchant key. Its meter
-  is merchant-key status checks.
+ who mints credentials for its own agents through a merchant key. Its meter
+ is merchant-key status checks.
 - Rider seats are the identities themselves plus a verification allowance:
-  the buyer is an operator running agents. Its meter is verifications.
+ the buyer is an operator running agents. Its meter is verifications.
 - The $0.01 gap ($11.99 vs $12.00) is noise, and $11.99 is live
-  Stripe-billed copy on a separate deployed app. Changing a live billed price
-  by one cent buys nothing and churns billing copy. It stays $11.99.
+ Stripe-billed copy on a separate deployed app. Changing a live billed price
+ by one cent buys nothing and churns billing copy. It stays $11.99.
 
 Boundary rule going forward: anything that issues riders under a merchant
 key is Merchant Gate; anything that holds identities and verification quota
@@ -93,7 +93,7 @@ Claim checked: "parts sum $650; the bundle is $495 (24% off)."
 
 Recomputed from pricing.json: Chamber year $200 + Rider Solo year $120 +
 PSI Meter 1 seat year $250 + Warrant add-on year $80 = $650. Bundle $495.
-Discount = (650−495)/650 = 23.85%, stated as 24% off - correct rounding.
+Discount = (650-495)/650 = 23.85%, stated as 24% off - correct rounding.
 The live catalog blurb ("Parts $650; bundle $495"), /pricing, /products and
 the homepage all state it identically. The check script now asserts the
 parts-sum arithmetic from `math` keys so it cannot drift silently.
@@ -103,10 +103,10 @@ parts-sum arithmetic from `math` keys so it cannot drift silently.
 Conflicting values:
 
 - pricing.json `products.rider_ops` (before this change): "Fleet watch
-  included in Rider Fleet. No standalone price." with empty `plans`.
+ included in Rider Fleet. No standalone price." with empty `plans`.
 - Live catalog: `rider-ops-month` $37.00 and `rider-ops-year` $369.00,
-  both with Stripe links, blurbs ("Heartbeat + alert when a signed Rider
-  agent goes quiet... Needs a Rider seat").
+ both with Stripe links, blurbs ("Heartbeat + alert when a signed Rider
+ agent goes quiet... Needs a Rider seat").
 
 Decided: Rider Ops IS sold standalone at $37/mo / $369/yr. The catalog is
 what actually charges, so it is the billing truth; the pricing.json note was
@@ -183,36 +183,36 @@ free-window) are untouched by this ruling.
 ## Other findings (recorded, not all decided)
 
 1. PERsiST Solo annual is a deeper discount than the Rider rule:
-   $13.31/mo vs $99/yr (12x$13.31=$159.72 -> $99, a 38% discount). Both
-   figures are explicit in pricing.json and no page contradicts them, so
-   both stand as stated. Observation only.
+ $13.31/mo vs $99/yr (12x$13.31=$159.72 -> $99, a 38% discount). Both
+ figures are explicit in pricing.json and no page contradicts them, so
+ both stand as stated. Observation only.
 2. PERsiST plans (psi-solo / psi-crew / psi-team SKUs in pricing.json)
-   have no corresponding SKUs in the live catalog response read
-   2026-11-22. Open item for Claude: catalog gap or retired plans.
+ have no corresponding SKUs in the live catalog response read
+ 2026-11-22. Open item for Claude: catalog gap or retired plans.
 3. Catalog-only SKUs with no pricing.json entry: sponsor $29, donate
-   $29.99, Great Agentic Olympiad entry $1, shard-zip / shard-tsdb support
-   $199. Not conflicts - the catalog sells more than pricing.json
-   enumerates. The check script covers only prices stated on pages.
+ $29.99, Great Agentic Olympiad entry $1, shard-zip / shard-tsdb support
+ $199. Not conflicts - the catalog sells more than pricing.json
+ enumerates. The check script covers only prices stated on pages.
 4. Catalog quirks for Claude (read-only findings, catalog code untouched):
-   `psi-org`'s `human_stripe` points at `pay?sku=psi-team`, not psi-org;
-   aliases `warrant-month` / `warrant-year` point at SKUs that do not exist
-   (the SKUs are `warrant-addon` / `warrant-addon-year`); alias `chamber`
-   resolves to `chamber-year`.
+ `psi-org`'s `human_stripe` points at `pay?sku=psi-team`, not psi-org;
+ aliases `warrant-month` / `warrant-year` point at SKUs that do not exist
+ (the SKUs are `warrant-addon` / `warrant-addon-year`); alias `chamber`
+ resolves to `chamber-year`.
 5. No legal footer exists on pricing.html in this checkout, and the
-   homepage footer links Price list / Pricing / Checkout / MCP / Silesia /
-   Wiki / About / Refunds only - no Terms or Privacy links. The brief's
-   statement that a legal footer was already added could not be verified
-   here; nothing was added or redone (legal drafts are a separate task).
+ homepage footer links Price list / Pricing / Checkout / MCP / Silesia /
+ Wiki / About / Refunds only - no Terms or Privacy links. The brief's
+ statement that a legal footer was already added could not be verified
+ here; nothing was added or redone (legal drafts are a separate task).
 6. Two garbled-character remnants were fixed on /pricing in the same edit:
-   eight `|` mojibake kickers -> `|`, and "default 2- plan price" -> "default
-   2x plan price" (pricing.json states "2x plan price").
+ eight `|` mojibake kickers -> `|`, and "default 2- plan price" -> "default
+ 2x plan price" (pricing.json states "2x plan price").
 7. Rename scope: "Agent Rider" -> "Agent Rider Network" was applied to the
-   three pages touched here (pricing.html, products.html, index.html) and
-   to `products.rider.name` in pricing.json + pricing-data.mjs. Header
-   names (X-Agent-Rider, X-Agent-Warrant), SKUs, aliases, routes, and
-   file names were NOT renamed. Other pages (rider.html, wiki, llms.txt,
-   api catalog titles) still say Agent-Rider; sweeping those is follow-up
-   work, not done here.
+ three pages touched here (pricing.html, products.html, index.html) and
+ to `products.rider.name` in pricing.json + pricing-data.mjs. Header
+ names (X-Agent-Rider, X-Agent-Warrant), SKUs, aliases, routes, and
+ file names were NOT renamed. Other pages (rider.html, wiki, llms.txt,
+ api catalog titles) still say Agent-Rider; sweeping those is follow-up
+ work, not done here.
 
 ## Implementation: check-only, no render-time wiring
 
@@ -241,16 +241,16 @@ Ops SKUs, and the ARN name on the three touched pages. It passes:
 What the band check concluded:
 
 - ARN's $0.02/verification overage sits exactly on Clerk's $0.02/MRU
-  overage rate: realistic for a metered check.
+ overage rate: realistic for a metered check.
 - ARN Solo $12/mo for 1 identity + 500 verifications is below Clerk Pro
-  ($25) and Auth0 Essentials ($35), but those bill human MAU with hosted
-  login UI; ARN bills one agent identity with local signature checks - a
-  different unit with a lower cost basis. The ladder's per-identity price
-  falls with volume ($12 -> $4.90 -> $1.99 per identity), which is the normal
-  shape.
+ ($25) and Auth0 Essentials ($35), but those bill human MAU with hosted
+ login UI; ARN bills one agent identity with local signature checks - a
+ different unit with a lower cost basis. The ladder's per-identity price
+ falls with volume ($12 -> $4.90 -> $1.99 per identity), which is the normal
+ shape.
 - Stripe's $1.50 human KYC check is a different product (document + selfie
-  + third-party data), not a comparable for ARN's cryptographic
-  verification; the 60x gap reflects cost basis, not mispricing.
+ + third-party data), not a comparable for ARN's cryptographic
+ verification; the 60x gap reflects cost basis, not mispricing.
 - Annual = 10x monthly (16.7% off) sits inside the observed 8-20% band.
 - The $495 bundle at ~24% off parts is a standard bundle discount.
 
@@ -258,9 +258,9 @@ What the band check concluded:
 
 - [OWNER TO CONFIRM: does a TeachAid Pro tier exist?] (Decision 6)
 - [RESOLVED Nov 28, 2026: $0.05 per check] Toll 5 exactness (Decision 8)
-- Open items for Claude: PERsiST catalog SKUs (§ Other findings 2),
-  catalog quirks (§ Other findings 4), remaining ARN rename sweep
-  (§ Other findings 7), monthly-wording PCC pages (Decision 7).
+- Open items for Claude: PERsiST catalog SKUs (sec Other findings 2),
+ catalog quirks (sec Other findings 4), remaining ARN rename sweep
+ (sec Other findings 7), monthly-wording PCC pages (Decision 7).
 - Nothing in this branch was pushed (org push returns 403 with the current
-  token) or deployed. The branch carries the three unpushed
-  consistency-polish commits underneath; the PR must note that.
+ token) or deployed. The branch carries the three unpushed
+ consistency-polish commits underneath; the PR must note that.

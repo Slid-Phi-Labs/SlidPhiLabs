@@ -20,7 +20,7 @@ What we would run on Llama API credits (90-day pilot):
 
 | Use case | Volume | Why Llama |
 |---|---|---|
-| Employee chat (9 seats, grounded briefs, ~150 tokens/reply) | ~50k replies | Open weights we can also self-host; consistent behavior local↔cloud |
+| Employee chat (9 seats, grounded briefs, ~150 tokens/reply) | ~50k replies | Open weights we can also self-host; consistent behavior local<->cloud |
 | tru8-chat fallback (our xAI key is at $0 credits today) | ~20k calls | Drop-in OpenAI-compatible endpoint |
 | Slidphiclepedia enrichment (research pulls, cited) | ~10k calls | Long-context summarization with citations |
 | Nightly eval sweeps (agent harness, pass/fail grading) | ~5k calls | Deterministic, low-temp grading |

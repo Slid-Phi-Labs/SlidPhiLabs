@@ -1,16 +1,16 @@
 # BETTERMENT-DISCOVERY-12 - x6 lab half (site discovery GEO/SEO/DEO/NEO)
 
-**Date:** 2026-12-02  
-**Branch:** `betterment/x12-discovery-lab`  
-**Worktree:** `%TEMP%\spl-token-deploy-wt`  
-**Base:** `origin/main` @ `3093ec65` (PR #169 site x10 merged)  
-**Surface:** `docs/site` discovery files + root `README.md` + `GET /api/agent`  
-**Pair:** ArN half of x12 is out of this worktree.  
+**Date:** 2026-12-02 
+**Branch:** `betterment/x12-discovery-lab` 
+**Worktree:** `%TEMP%\spl-token-deploy-wt` 
+**Base:** `origin/main` @ `3093ec65` (PR #169 site x10 merged) 
+**Surface:** `docs/site` discovery files + root `README.md` + `GET /api/agent` 
+**Pair:** ArN half of x12 is out of this worktree. 
 **Gates:** commit + push + PR. No Fly.
 
 ## Pass 0 - audit scores
 
-Rubric: stranger can find lead order, ArN 0.9.8 engines-under-OS, and SoT prices (PSI 79/790, Org 199, Lab Pass 899, suite 25¢, token packs) without inventing facts.
+Rubric: stranger can find lead order, ArN 0.9.8 engines-under-OS, and SoT prices (PSI 79/790, Org 199, Lab Pass 899, suite 25c, token packs) without inventing facts.
 
 | Surface | Human | Agent | Notes |
 |---------|------:|------:|-------|
@@ -52,7 +52,7 @@ Rubric: stranger can find lead order, ArN 0.9.8 engines-under-OS, and SoT prices
 | `sitemap` / `robots` | 88 | 90 |
 | **Overall** | **~91** | **~92** | Combined **~91.5** |
 
-Δ combined **~70 -> ~91.5** (+21.5).
+delta combined **~70 -> ~91.5** (+21.5).
 
 ## Verify (local)
 

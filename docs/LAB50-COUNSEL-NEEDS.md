@@ -23,7 +23,7 @@ Bring counsel:
 - Current assignment status per person (signed, draft, missing).
 - Contractor and advisor agreements - check work-for-hire / assignment clauses.
 - Pre-formation IP: anything built before the entity existed needs a written
-  assignment into the company.
+ assignment into the company.
 - Open-source dependencies with copyleft terms touching proprietary code.
 - Ask: a single assignment template going forward; cure plan for gaps.
 
@@ -32,9 +32,9 @@ Bring counsel:
 Bring CPA + counsel immediately; this deadline does not move:
 - Grant dates, vesting schedules, and FMV at grant for each founder grant.
 - Confirmation each grant is restricted stock / early-exercise (not options -
-  different treatment).
+ different treatment).
 - Mailing plan: 83(b) goes to the IRS service center within 30 days of grant,
-  plus copy to the company.
+ plus copy to the company.
 - Ask: who prepares, who mails certified, proof-of-filing retained where.
 
 ## 17. Patent - file or abandon
@@ -44,5 +44,5 @@ Bring counsel:
 - Any public disclosure dates (demos, posts, papers) - bars may already run.
 - Prior-art search results, if any.
 - Business call underneath: cost of provisional vs. value of protection vs.
-  trade-secret posture.
+ trade-secret posture.
 - Ask: provisional filing recommendation with a dated file-or-abandon decision.

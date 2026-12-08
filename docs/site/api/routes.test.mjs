@@ -1,8 +1,8 @@
 /** Live-routes smoke test. Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Covers every grouped route file with mock req/res (no network):
- *   rider.js, money.js, discovery.js, runs.js, ops.js,
- *   benchx.js, depot.js, conductor.js, catalog.js, solana.js
+ * rider.js, money.js, discovery.js, runs.js, ops.js,
+ * benchx.js, depot.js, conductor.js, catalog.js, solana.js
  * Each entry asserts the expected status for a sample call plus the
  * fail-closed JSON envelope shape ({ ok:true,... } / { ok:false,... }).
  */
@@ -19,48 +19,48 @@ import catalog from "./catalog.js";
 import solana from "./solana.js";
 
 function mockReq({ method = "GET", query = {}, body = undefined, url = "/api/smoke" } = {}) {
-  return { method, query, body, url, headers: {} };
+ return { method, query, body, url, headers: {} };
 }
 function mockRes() {
-  const chunks = [];
-  return {
-    statusCode: 200,
-    headers: {},
-    setHeader(k, v) {
-      this.headers[String(k).toLowerCase()] = v;
-    },
-    write(c) {
-      chunks.push(String(c));
-      return true;
-    },
-    end(c) {
-      if (c !== undefined) chunks.push(String(c));
-      this.body = chunks.join("");
-      this.ended = true;
-      return this;
-    },
-  };
+ const chunks = [];
+ return {
+ statusCode: 200,
+ headers: {},
+ setHeader(k, v) {
+ this.headers[String(k).toLowerCase()] = v;
+ },
+ write(c) {
+ chunks.push(String(c));
+ return true;
+ },
+ end(c) {
+ if (c !== undefined) chunks.push(String(c));
+ this.body = chunks.join("");
+ this.ended = true;
+ return this;
+ },
+ };
 }
 async function call(handler, opts) {
-  const req = mockReq(opts);
-  const res = mockRes();
-  await handler(req, res);
-  let json = null;
-  try {
-    json = JSON.parse(res.body);
-  } catch {
-    json = null;
-  }
-  return { status: res.statusCode, json, body: res.body };
+ const req = mockReq(opts);
+ const res = mockRes();
+ await handler(req, res);
+ let json = null;
+ try {
+ json = JSON.parse(res.body);
+ } catch {
+ json = null;
+ }
+ return { status: res.statusCode, json, body: res.body };
 }
 let n = 0;
 async function sample(handler, opts, allow, wantOk) {
-  const t = await call(handler, opts);
-  assert.ok(allow.includes(t.status), `${opts.method || "GET"} ${JSON.stringify(opts.query || opts.body)} -> ${t.status} ${t.body}`);
-  assert.ok(t.json && typeof t.json === "object", "json envelope");
-  assert.equal(t.json.ok, wantOk, `ok=${wantOk}: ${t.body}`);
-  n += 1;
-  return t;
+ const t = await call(handler, opts);
+ assert.ok(allow.includes(t.status), `${opts.method || "GET"} ${JSON.stringify(opts.query || opts.body)} -> ${t.status} ${t.body}`);
+ assert.ok(t.json && typeof t.json === "object", "json envelope");
+ assert.equal(t.json.ok, wantOk, `ok=${wantOk}: ${t.body}`);
+ n += 1;
+ return t;
 }
 
 // ---------- rider.js ----------
@@ -142,7 +142,7 @@ await sample(ops, { query: { action: "alert-rules" } }, [200], true);
 await sample(ops, { method: "POST", body: { action: "alert-evaluate", snapshot: {} } }, [200], true);
 await sample(ops, { query: { action: "audit-pack", rider_id: "smoke" } }, [200], true);
 for (const view of ["sales", "runs", "spend", "disputes", "receipts", "feed", "queue"]) {
-  await sample(ops, { query: { action: "ledger", view } }, [200], true);
+ await sample(ops, { query: { action: "ledger", view } }, [200], true);
 }
 await sample(ops, { query: { action: "ledger", view: "identity" } }, [400], false);
 await sample(ops, { method: "POST", body: { action: "analytics-rollup", receipts: [] } }, [200], true);

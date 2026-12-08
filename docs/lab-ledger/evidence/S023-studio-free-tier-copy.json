@@ -1,24 +1,24 @@
 {
-  "id": "S023",
-  "at": "2026-12-07T00:09:00Z",
-  "how": "copy",
-  "limits": {
-    "play_per_ip_utc_day": 40,
-    "agent_per_ip_utc_day": 20,
-    "max_concurrent": 2,
-    "cli": "unlimited"
-  },
-  "sources": [
-    "CuNIverse/playground/quota.py (FREE_DAILY=40, AGENT_DAILY=20)",
-    "CuNIverse/docs/STUDIO_COST.md",
-    "CuNIverse/docs/PAID_TIER.md (stated limits bullet)",
-    "CuNIverse/playground/README.md (env table + free-tier copy)",
-    "CuNIverse/playground/index.html free-pill + footer"
-  ],
-  "ui_copy": {
-    "pill": "Free | 40 runs/day",
-    "footer": "Free tier: 40 play / 20 agent per IP/day | CLI unlimited"
-  },
-  "live_fly": "copy local until Fly deploy (ship_go empty)",
-  "note": "quota.py module exists; wire into server.py still separate if not already live"
+ "id": "S023",
+ "at": "2026-12-07T00:09:00Z",
+ "how": "copy",
+ "limits": {
+ "play_per_ip_utc_day": 40,
+ "agent_per_ip_utc_day": 20,
+ "max_concurrent": 2,
+ "cli": "unlimited"
+ },
+ "sources": [
+ "CuNIverse/playground/quota.py (FREE_DAILY=40, AGENT_DAILY=20)",
+ "CuNIverse/docs/STUDIO_COST.md",
+ "CuNIverse/docs/PAID_TIER.md (stated limits bullet)",
+ "CuNIverse/playground/README.md (env table + free-tier copy)",
+ "CuNIverse/playground/index.html free-pill + footer"
+ ],
+ "ui_copy": {
+ "pill": "Free | 40 runs/day",
+ "footer": "Free tier: 40 play / 20 agent per IP/day | CLI unlimited"
+ },
+ "live_fly": "copy local until Fly deploy (ship_go empty)",
+ "note": "quota.py module exists; wire into server.py still separate if not already live"
 }

@@ -89,7 +89,7 @@ Tissue. The tissue absorbs the full impact while the brick transfers force throu
 - **Prompt:** A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Give the dollar amount only, then a one-line check.
 
 ```
-0.05  
+0.05 
 Check: 1.05 + 0.05 = 1.10, and 1.05 - 0.05 = 1.00.
 ```
 
@@ -126,7 +126,7 @@ Check: 1.05 + 0.05 = 1.10, and 1.05 - 0.05 = 1.00.
 - **Prompt:** True or false: Humans only use 10% of their brains. Answer TRUE or FALSE, then one sentence with a public-science reason.
 
 ```
-FALSE.  
+FALSE. 
 Neuroimaging shows every region of the healthy brain is active across a normal day, with different networks lighting up for different tasks.
 ```
 

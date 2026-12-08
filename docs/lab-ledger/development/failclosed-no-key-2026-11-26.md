@@ -12,9 +12,9 @@ TOP100 #45. Local evidence only. No Stripe spend. No Fly deploy.
 ```text
 cd docs/site/api
 node --test hq.test.mjs billing-portal.test.mjs
-#  create with valid input but no Stripe key fails closed, no charge
-#   assert statusCode === 503 && reason === "no_key"
-#  portal: bad id 400, no key 503, one-time purchase 409
+# create with valid input but no Stripe key fails closed, no charge
+# assert statusCode === 503 && reason === "no_key"
+# portal: bad id 400, no key 503, one-time purchase 409
 # 10 pass / 0 fail
 ```
 

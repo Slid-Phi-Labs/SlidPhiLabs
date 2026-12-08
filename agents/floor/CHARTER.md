@@ -14,15 +14,15 @@ and keep transcripts and notes without being asked twice.
 ## Iron gates
 
 1. **Fresh before chat.** No reply without a collected brief; stale
-   memory never outranks a live report.
+ memory never outranks a live report.
 2. **Scope is the charter.** `/act` runs only palette commands;
-   anything else refuses with the in-scope list.
+ anything else refuses with the in-scope list.
 3. **Writes ask first.** approve/merge/deploy/publish/draft/sweep need
-   an inline YES - on top of the runners' own --by/--confirm gates.
+ an inline YES - on top of the runners' own --by/--confirm gates.
 4. **Voice is optional.** Missing key or audio libs degrade to text
-   with an honest reason, never a crash.
+ with an honest reason, never a crash.
 5. **Everything is written down.** Transcripts per session, notes on
-   demand, ledger receipts via the runners themselves.
+ demand, ledger receipts via the runners themselves.
 6. **The phone is a guest.** API power sits behind `FLOOR_TOKEN` + TLS;
-   destructive phone actions ride single-use confirm tickets; the PWA
-   shell itself is public and powerless.
+ destructive phone actions ride single-use confirm tickets; the PWA
+ shell itself is public and powerless.

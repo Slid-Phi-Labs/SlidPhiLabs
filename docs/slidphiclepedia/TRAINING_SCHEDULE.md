@@ -13,7 +13,7 @@ Tavily pulls: `pulls.jsonl` (38 records and growing, append-only).
 ### SlidPhiLabs / PCC / spl-heart / PERsiST
 
 - Staged-code readout: coarse code from narrow stages, refinement from wide
-  (probe: stage-R² 0.31->0.33->0.68->1.0). Next: bitrate test.
+ (probe: stage-R2 0.31->0.33->0.68->1.0). Next: bitrate test.
 - Shard-dedup matching over the 355 heart shards (probe margin 0.027->0.647).
 - Narrow-to-wide retrieval schedule in PERsiST (no training needed).
 - Sentinel/inhibitor/cheap-gate Autonoma stay; NCA advises, Warrant decides.
@@ -33,14 +33,14 @@ Tavily pulls: `pulls.jsonl` (38 records and growing, append-only).
 ### conductor (review)
 
 - Duplicate-diff matching on task branches; risk routing with
-  query-protected design (naive in-context iteration scored 0.75->0.23 - banned).
+ query-protected design (naive in-context iteration scored 0.75->0.23 - banned).
 - NCA signals are advisory to the review pass, never merge authority.
 
 ### AgentRider (swarm + DMs)
 
 - DM/task duplicate matching; task-claim matching; trust-routing signals.
 - DISCO-angle eval: measure emergent specialization across Rider task swarms,
-  CuNi receipts attached. No central gate required.
+ CuNi receipts attached. No central gate required.
 
 ### Tavily intake + posting bot
 
@@ -72,8 +72,8 @@ harder grammars). Gate: two grammar families won. Compute: CPU.
 
 Data: `corpora/book/` chapters as training sequences (the book trains the
 tissue - fitting), plus psi observatory lines.
-Method: denoising objective + stochastic iteration counts (paper §training),
-numpy/CPU at toy scale (d≤64, seq≤64).
+Method: denoising objective + stochastic iteration counts (paper sectraining),
+numpy/CPU at toy scale (d<=64, seq<=64).
 Gate: recovery % turns positive at all three noise levels; static beaten.
 Doctrine check: tissue never emits bytes into any codec path.
 
@@ -88,7 +88,7 @@ Gate: positive bits saved on two corpora or documented negative.
 
 Data: pedia pulls topic-routing (38+ records, labeled by note field).
 Task: route queries to topics/slices with the query frozen; refine weights
-only. Gate: accuracy ≥ static 0.75 with margin growth like matching.
+only. Gate: accuracy >= static 0.75 with margin growth like matching.
 Banned: naive in-context query iteration (measured 0.75->0.23).
 
 ### Phase 6 - Rider swarm eval

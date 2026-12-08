@@ -12,20 +12,20 @@
 import { appendFileSync } from "node:fs";
 
 export const OPS_EVENTS = Object.freeze([
-  "run_completed",
-  "cap_tripped",
-  "payout_sent",
-  "dispute_opened",
+ "run_completed",
+ "cap_tripped",
+ "payout_sent",
+ "dispute_opened",
 ]);
 
 export const OPS_DEFAULT_TAIL = 10;
 
 function isPlainObject(v) {
-  return v !== null && typeof v === "object" && !Array.isArray(v);
+ return v !== null && typeof v === "object" && !Array.isArray(v);
 }
 
 function defaultNow() {
-  return new Date().toISOString();
+ return new Date().toISOString();
 }
 
 /**
@@ -36,49 +36,49 @@ function defaultNow() {
  * @param {function} [opts.now] injectable clock () => ISO string.
  */
 export function createOpsFeed(opts = {}) {
-  const file = opts.file || null;
-  const append = opts.append || ((path, line) => appendFileSync(path, line, "utf8"));
-  const now = opts.now || defaultNow;
-  let seq = 0;
-  const events = [];
+ const file = opts.file || null;
+ const append = opts.append || ((path, line) => appendFileSync(path, line, "utf8"));
+ const now = opts.now || defaultNow;
+ let seq = 0;
+ const events = [];
 
-  function emit(type, detail = {}) {
-    if (!OPS_EVENTS.includes(type)) {
-      return { ok: false, swallowed: true, error: "unknown_event" };
-    }
-    if (detail !== undefined && !isPlainObject(detail)) {
-      return { ok: false, swallowed: true, error: "invalid_detail" };
-    }
-    seq += 1;
-    const event = {
-      seq,
-      type,
-      at: now(),
-      detail: JSON.parse(JSON.stringify(detail || {})),
-    };
-    events.push(event);
-    if (file) {
-      try {
-        append(file, `${JSON.stringify(event)}\n`);
-        return { ok: true, event: { ...event }, persisted: true };
-      } catch {
-        return { ok: true, event: { ...event }, persisted: false, error: "persist_failed" };
-      }
-    }
-    return { ok: true, event: { ...event }, persisted: false };
-  }
+ function emit(type, detail = {}) {
+ if (!OPS_EVENTS.includes(type)) {
+ return { ok: false, swallowed: true, error: "unknown_event" };
+ }
+ if (detail !== undefined && !isPlainObject(detail)) {
+ return { ok: false, swallowed: true, error: "invalid_detail" };
+ }
+ seq += 1;
+ const event = {
+ seq,
+ type,
+ at: now(),
+ detail: JSON.parse(JSON.stringify(detail || {})),
+ };
+ events.push(event);
+ if (file) {
+ try {
+ append(file, `${JSON.stringify(event)}\n`);
+ return { ok: true, event: { ...event }, persisted: true };
+ } catch {
+ return { ok: true, event: { ...event }, persisted: false, error: "persist_failed" };
+ }
+ }
+ return { ok: true, event: { ...event }, persisted: false };
+ }
 
-  function tail(n = OPS_DEFAULT_TAIL) {
-    const count = Math.floor(Number(n));
-    if (!Number.isSafeInteger(count) || count <= 0) return [];
-    return events.slice(-count).map((e) => ({ ...e, detail: { ...e.detail } }));
-  }
+ function tail(n = OPS_DEFAULT_TAIL) {
+ const count = Math.floor(Number(n));
+ if (!Number.isSafeInteger(count) || count <= 0) return [];
+ return events.slice(-count).map((e) => ({ ...e, detail: { ...e.detail } }));
+ }
 
-  function clear() {
-    events.length = 0;
-    seq = 0;
-    return { ok: true };
-  }
+ function clear() {
+ events.length = 0;
+ seq = 0;
+ return { ok: true };
+ }
 
-  return { emit, tail, clear, types: OPS_EVENTS };
+ return { emit, tail, clear, types: OPS_EVENTS };
 }

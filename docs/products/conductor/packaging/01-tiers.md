@@ -4,7 +4,7 @@ Modeled prices only (2026-11-28). Anchors in [03-price-anchors.md](03-price-anch
 
 ## Tier table
 
-|  | Pilot (private deployment) | Team | Enterprise-Gov |
+| | Pilot (private deployment) | Team | Enterprise-Gov |
 |---|---|---|---|
 | Modeled price | $2,500 / mo flat, 3-mo pilot term | $49 / operator seat / mo | Custom annual; modeled floor $30,000/yr |
 | Operator seats included | 5 named ArN seats | Per-seat, min 3 | Pooled seats, contract-defined |

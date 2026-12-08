@@ -24,15 +24,15 @@ Private seat binaries are **not** shipped in this tree. Build or install them yo
 ## Env
 
 ```bash
-export SCOUT_LB=/path/to/lb          # or: export LB=lb  (PATH)
-export OHD_SNIPER=/path/to/npcc      # or install npcc on PATH
+export SCOUT_LB=/path/to/lb # or: export LB=lb (PATH)
+export OHD_SNIPER=/path/to/npcc # or install npcc on PATH
 # optional overrides:
 # export OHD_SCOUT=/path/to/scout-dial-a
-# export OHD_SNIPER_MAX_BYTES=4194304   # default 4 MiB host cap
+# export OHD_SNIPER_MAX_BYTES=4194304 # default 4 MiB host cap
 # export OHD_SNIPER_TIMEOUT_SEC=30
 # export OHD_SCOUT_TIMEOUT_SEC=30
-# export OHD_SNIPER_FORCE=1            # ignore size cap
-# export OHD_PICK=first                # v0 first-win
+# export OHD_SNIPER_FORCE=1 # ignore size cap
+# export OHD_PICK=first # v0 first-win
 ```
 
 ## Run

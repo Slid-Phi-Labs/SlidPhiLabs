@@ -6,8 +6,8 @@ sealing is not metered. 24-hour trial, keys-only open policy.
 
 ```js
 import { sealEnvelope, openEnvelope } from './docs/site/api/lib/chamber-seal.mjs';
-const sealed = sealEnvelope(fileBytes);   // max 64 KiB per envelope
-const opened = openEnvelope(sealed);      // throws on tamper
+const sealed = sealEnvelope(fileBytes); // max 64 KiB per envelope
+const opened = openEnvelope(sealed); // throws on tamper
 ```
 
 Rules: keep envelopes under 64 KiB (split larger files), never log key

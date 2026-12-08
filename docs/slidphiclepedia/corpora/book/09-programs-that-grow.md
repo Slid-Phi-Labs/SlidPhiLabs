@@ -28,18 +28,18 @@ The crucial distinction: **an interface is not an implementation.** The interfac
 
 ```python
 def total_price_loop(items):
-    """Interface: items is a list of numbers -> returns their sum."""
-    total = 0
-    for x in items:
-        total += x
-    return total
+ """Interface: items is a list of numbers -> returns their sum."""
+ total = 0
+ for x in items:
+ total += x
+ return total
 
 def total_price_builtin(items):
-    """Same interface, different implementation."""
-    return sum(items)
+ """Same interface, different implementation."""
+ return sum(items)
 ```
 
-Both functions accept a list of numbers and return the sum. A caller using either one correctly cannot tell which is running - and *should not be able to*. That indistinguishability is the entire point. It means you can replace the slow implementation with the fast one, fix a bug in the internals, or completely rewrite the machinery, and no caller changes a single line. This is why Chapter 7's efficiency work composes with everything else: you can swap an O(n²) sort for an O(n log n) sort behind the same interface, and the rest of the program never notices the surgery.
+Both functions accept a list of numbers and return the sum. A caller using either one correctly cannot tell which is running - and *should not be able to*. That indistinguishability is the entire point. It means you can replace the slow implementation with the fast one, fix a bug in the internals, or completely rewrite the machinery, and no caller changes a single line. This is why Chapter 7's efficiency work composes with everything else: you can swap an O(n2) sort for an O(n log n) sort behind the same interface, and the rest of the program never notices the surgery.
 
 The professional phrasing is **"program to the interface, not the implementation"**: write your code so it depends only on the promise, never on the machinery. When you catch yourself relying on *how* a function does its job - its speed, its error messages, the order it returns things in when the contract doesn't specify an order - you've coupled yourself to an implementation detail, and the next refactor will bill you for it.
 

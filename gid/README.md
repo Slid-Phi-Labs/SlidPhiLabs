@@ -52,14 +52,14 @@ Append a line to `known-gaps.jsonl` when a walk, review, or Corey note names a c
 ## Smart-fix policy
 
 - `safe` rubric fixes create only additive boilerplate the repo already requires
-  (`NOTICE`, `CHANGELOG.md`, minimal `README.md` stub). They never touch
-  source logic, secrets, pricing, or versions.
+ (`NOTICE`, `CHANGELOG.md`, minimal `README.md` stub). They never touch
+ source logic, secrets, pricing, or versions.
 - `safe` known-gap fixes may do an exact find->replace in a named file (walk-gap
-  copy, once-per-address wording). They never invent prices or secrets.
+ copy, once-per-address wording). They never invent prices or secrets.
 - `proposed` gaps (missing tests, secrets hygiene, stale docs, unversioned
-  packages) are written into the standings record with a concrete next step
-  but left for a human. The runner never invents credentials, never publishes,
-  never spends.
+ packages) are written into the standings record with a concrete next step
+ but left for a human. The runner never invents credentials, never publishes,
+ never spends.
 - Every fix is re-scored in the same run, so the recorded score is post-fix.
 
 ## Adding a product
@@ -74,11 +74,11 @@ Paths resolve from the `SlidPhiLabs/` repo root (`../` escapes to
 siblings like the `psi/` tree). Two extensions:
 
 - `focus: ["substring", ...]` - score one module inside a shared directory
-  (e.g. one `.mjs` lib among many). Entry-source, test, secret, and
-  placeholder checks scope to focus-matched files; manifest and license
-  resolve upward to the owning project. Focus entries are audit-grade:
-  GID scores them and proposes fixes but never writes stubs into a
-  shared dir.
+ (e.g. one `.mjs` lib among many). Entry-source, test, secret, and
+ placeholder checks scope to focus-matched files; manifest and license
+ resolve upward to the owning project. Focus entries are audit-grade:
+ GID scores them and proposes fixes but never writes stubs into a
+ shared dir.
 - Manifest lookup walks upward (module dir -> owning project, stopping
-  before the monorepo root, which packages nothing), and `LICENSE`
-  counts when an owning parent carries it.
+ before the monorepo root, which packages nothing), and `LICENSE`
+ counts when an owning parent carries it.

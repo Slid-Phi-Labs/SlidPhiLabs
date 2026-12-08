@@ -13,9 +13,9 @@
 Not estimated. Not benchmarked against a synthetic corpus. Measured on our own live agent fleet, today, with a SHA-256-verified receipt trail anyone can re-run.
 
 ```
-Naive agent:   61,637 tokens / turn
-PERsiST:        1,981 tokens / turn
-Savings:       59,656 tokens (96.8%)
+Naive agent: 61,637 tokens / turn
+PERsiST: 1,981 tokens / turn
+Savings: 59,656 tokens (96.8%)
 ```
 
 Source: `~/.slidphi/heart-index.json` - verified `355/355` shards, `2.93x` compression ratio, `20/20` Ed25519 receipts, Merkle root `277ab6b1818ff45c754432fbbb91190e61e63cd413a5ed7e9127cd15c782f2ff`.

@@ -1,6 +1,6 @@
 # Cross-project content calendar (2 weeks)
 
-**Projects:** SlidPhi (Compression) | CuNi | Agent^Rider | Quikgater  
+**Projects:** SlidPhi (Compression) | CuNi | Agent^Rider | Quikgater 
 **Updated:** 2026-08-07
 
 | Day | Channel | Project | Post / action | CTA |

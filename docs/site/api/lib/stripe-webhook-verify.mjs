@@ -16,19 +16,19 @@ export const DEFAULT_TOLERANCE_SEC = 300;
 
 /** Parse "t=..,v1=..[,v1=..][,v0=..]" into { t, v1: [] }. Returns null on garbage. */
 export function parseStripeSignatureHeader(header) {
-  if (!header || typeof header !== "string") return null;
-  let t = null;
-  const v1 = [];
-  for (const part of header.split(",")) {
-    const eq = part.indexOf("=");
-    if (eq < 1) continue;
-    const k = part.slice(0, eq).trim();
-    const v = part.slice(eq + 1).trim();
-    if (k === "t" && /^\d+$/.test(v)) t = Number(v);
-    else if (k === "v1" && /^[a-f0-9]{64}$/i.test(v)) v1.push(v.toLowerCase());
-  }
-  if (t === null || v1.length === 0) return null;
-  return { t, v1 };
+ if (!header || typeof header !== "string") return null;
+ let t = null;
+ const v1 = [];
+ for (const part of header.split(",")) {
+ const eq = part.indexOf("=");
+ if (eq < 1) continue;
+ const k = part.slice(0, eq).trim();
+ const v = part.slice(eq + 1).trim();
+ if (k === "t" && /^\d+$/.test(v)) t = Number(v);
+ else if (k === "v1" && /^[a-f0-9]{64}$/i.test(v)) v1.push(v.toLowerCase());
+ }
+ if (t === null || v1.length === 0) return null;
+ return { t, v1 };
 }
 
 /**
@@ -36,29 +36,29 @@ export function parseStripeSignatureHeader(header) {
  * Returns { ok:true, t } or { ok:false, reason } - never throws on bad input.
  */
 export function verifyStripeSignature(rawBody, header, secret, opts = {}) {
-  const toleranceSec = Number(opts.toleranceSec ?? DEFAULT_TOLERANCE_SEC);
-  const nowSec = Number(opts.nowSec ?? Math.floor(Date.now() / 1000));
-  if (!secret || typeof secret !== "string") return { ok: false, reason: "missing_secret" };
-  const parsed = parseStripeSignatureHeader(header);
-  if (!parsed) return { ok: false, reason: "bad_header" };
-  if (!Number.isFinite(nowSec) || Math.abs(nowSec - parsed.t) > toleranceSec) {
-    return { ok: false, reason: "stale_timestamp" };
-  }
-  const raw = Buffer.isBuffer(rawBody) ? rawBody : Buffer.from(String(rawBody ?? ""), "utf8");
-  const payload = Buffer.concat([Buffer.from(String(parsed.t), "utf8"), Buffer.from("."), raw]);
-  for (const sig of parsed.v1) {
-    const expect = createHmac("sha256", secret).update(payload).digest();
-    let got;
-    try {
-      got = Buffer.from(sig, "hex");
-    } catch {
-      continue;
-    }
-    if (got.length === expect.length && timingSafeEqual(got, expect)) {
-      return { ok: true, t: parsed.t };
-    }
-  }
-  return { ok: false, reason: "bad_signature" };
+ const toleranceSec = Number(opts.toleranceSec ?? DEFAULT_TOLERANCE_SEC);
+ const nowSec = Number(opts.nowSec ?? Math.floor(Date.now() / 1000));
+ if (!secret || typeof secret !== "string") return { ok: false, reason: "missing_secret" };
+ const parsed = parseStripeSignatureHeader(header);
+ if (!parsed) return { ok: false, reason: "bad_header" };
+ if (!Number.isFinite(nowSec) || Math.abs(nowSec - parsed.t) > toleranceSec) {
+ return { ok: false, reason: "stale_timestamp" };
+ }
+ const raw = Buffer.isBuffer(rawBody) ? rawBody : Buffer.from(String(rawBody ?? ""), "utf8");
+ const payload = Buffer.concat([Buffer.from(String(parsed.t), "utf8"), Buffer.from("."), raw]);
+ for (const sig of parsed.v1) {
+ const expect = createHmac("sha256", secret).update(payload).digest();
+ let got;
+ try {
+ got = Buffer.from(sig, "hex");
+ } catch {
+ continue;
+ }
+ if (got.length === expect.length && timingSafeEqual(got, expect)) {
+ return { ok: true, t: parsed.t };
+ }
+ }
+ return { ok: false, reason: "bad_signature" };
 }
 
 /**
@@ -66,18 +66,18 @@ export function verifyStripeSignature(rawBody, header, secret, opts = {}) {
  * checkout.session.completed, { ignored:true } otherwise. Never throws.
  */
 export function extractStripeSale(event) {
-  if (!event || typeof event !== "object") return { ignored: true, reason: "bad_event" };
-  if (event.type !== "checkout.session.completed") return { ignored: true, reason: "unhandled_type" };
-  const s = event.data && event.data.object ? event.data.object : {};
-  if (s.payment_status && s.payment_status !== "paid") return { ignored: true, reason: "unpaid" };
-  const meta = s.metadata && typeof s.metadata === "object" ? s.metadata : {};
-  return {
-    sale: {
-      sku: String(meta.sku || s.client_reference_id || "unknown"),
-      amountCents: Math.round(Number(s.amount_total) || 0),
-      currency: String(s.currency || "usd").toLowerCase(),
-      orderId: String(s.id || ""),
-      rail: "stripe",
-    },
-  };
+ if (!event || typeof event !== "object") return { ignored: true, reason: "bad_event" };
+ if (event.type !== "checkout.session.completed") return { ignored: true, reason: "unhandled_type" };
+ const s = event.data && event.data.object ? event.data.object : {};
+ if (s.payment_status && s.payment_status !== "paid") return { ignored: true, reason: "unpaid" };
+ const meta = s.metadata && typeof s.metadata === "object" ? s.metadata : {};
+ return {
+ sale: {
+ sku: String(meta.sku || s.client_reference_id || "unknown"),
+ amountCents: Math.round(Number(s.amount_total) || 0),
+ currency: String(s.currency || "usd").toLowerCase(),
+ orderId: String(s.id || ""),
+ rail: "stripe",
+ },
+ };
 }

@@ -48,171 +48,171 @@ Hard rules:
 - Tone: confident, minimal, residual-honest. No hype stacks.`;
 
 function cors(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+ res.setHeader("Access-Control-Allow-Origin", "*");
+ res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+ res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 }
 
 function json(res, status, body) {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  res.end(JSON.stringify(body));
+ res.statusCode = status;
+ res.setHeader("Content-Type", "application/json; charset=utf-8");
+ res.setHeader("Cache-Control", "no-store");
+ res.end(JSON.stringify(body));
 }
 
 // Security fix 2026-11-22: first X-Forwarded-For entry is client-controlled.
 function clientIp(req) {
-  return cleanIp(req) || "unknown";
+ return cleanIp(req) || "unknown";
 }
 
 function rateLimit(ip) {
-  const now = Date.now();
-  let row = hits.get(ip);
-  if (!row || now - row.t0 > RATE_WINDOW_MS) {
-    row = { n: 0, t0: now };
-    hits.set(ip, row);
-  }
-  row.n += 1;
-  return row.n <= RATE_MAX;
+ const now = Date.now();
+ let row = hits.get(ip);
+ if (!row || now - row.t0 > RATE_WINDOW_MS) {
+ row = { n: 0, t0: now };
+ hits.set(ip, row);
+ }
+ row.n += 1;
+ return row.n <= RATE_MAX;
 }
 
 function cleanMsg(m) {
-  if (!m || typeof m !== "object") return null;
-  const role = m.role === "assistant" ? "assistant" : m.role === "user" ? "user" : null;
-  if (!role) return null;
-  const content = String(m.content || "")
-    .trim()
-    .slice(0, MAX_MSG);
-  if (!content) return null;
-  return { role, content };
+ if (!m || typeof m !== "object") return null;
+ const role = m.role === "assistant" ? "assistant" : m.role === "user" ? "user" : null;
+ if (!role) return null;
+ const content = String(m.content || "")
+ .trim()
+ .slice(0, MAX_MSG);
+ if (!content) return null;
+ return { role, content };
 }
 
 async function handler(req, res) {
-  cors(res);
-  if (req.method === "OPTIONS") {
-    res.statusCode = 204;
-    return res.end();
-  }
+ cors(res);
+ if (req.method === "OPTIONS") {
+ res.statusCode = 204;
+ return res.end();
+ }
 
-  if (req.method === "GET") {
-    return json(res, 200, {
-      ok: true,
-      service: "tru8-chat",
-      provider: "Nebius",
-      api: "Nebius OpenAI-compatible",
-      base: NEBIUS_BASE,
-      model: MODEL,
-      endpoint: "POST /api/tru8-chat",
-      body: { message: "string", history: "[{role,content}] optional" },
-      note: "Public TRU8 product guide. Server-side NEBIUS_API_KEY required.",
-    });
-  }
+ if (req.method === "GET") {
+ return json(res, 200, {
+ ok: true,
+ service: "tru8-chat",
+ provider: "Nebius",
+ api: "Nebius OpenAI-compatible",
+ base: NEBIUS_BASE,
+ model: MODEL,
+ endpoint: "POST /api/tru8-chat",
+ body: { message: "string", history: "[{role,content}] optional" },
+ note: "Public TRU8 product guide. Server-side NEBIUS_API_KEY required.",
+ });
+ }
 
-  if (req.method !== "POST") {
-    return json(res, 405, { ok: false, error: "method_not_allowed" });
-  }
+ if (req.method !== "POST") {
+ return json(res, 405, { ok: false, error: "method_not_allowed" });
+ }
 
-  const key = process.env.NEBIUS_API_KEY;
-  if (!key) {
-    return json(res, 503, {
-      ok: false,
-      error: "llm_unconfigured",
-      message: "NEBIUS_API_KEY not set on server",
-    });
-  }
+ const key = process.env.NEBIUS_API_KEY;
+ if (!key) {
+ return json(res, 503, {
+ ok: false,
+ error: "llm_unconfigured",
+ message: "NEBIUS_API_KEY not set on server",
+ });
+ }
 
-  const ip = clientIp(req);
-  if (!rateLimit(ip)) {
-    return json(res, 429, { ok: false, error: "rate_limited", retry_after_s: 60 });
-  }
+ const ip = clientIp(req);
+ if (!rateLimit(ip)) {
+ return json(res, 429, { ok: false, error: "rate_limited", retry_after_s: 60 });
+ }
 
-  let body = req.body;
-  if (typeof body === "string") {
-    try {
-      body = JSON.parse(body);
-    } catch {
-      return json(res, 400, { ok: false, error: "invalid_json" });
-    }
-  }
-  body = body || {};
+ let body = req.body;
+ if (typeof body === "string") {
+ try {
+ body = JSON.parse(body);
+ } catch {
+ return json(res, 400, { ok: false, error: "invalid_json" });
+ }
+ }
+ body = body || {};
 
-  const message = String(body.message || body.prompt || "")
-    .trim()
-    .slice(0, MAX_MSG);
-  if (!message) {
-    return json(res, 400, { ok: false, error: "missing_message" });
-  }
+ const message = String(body.message || body.prompt || "")
+ .trim()
+ .slice(0, MAX_MSG);
+ if (!message) {
+ return json(res, 400, { ok: false, error: "missing_message" });
+ }
 
-  const history = Array.isArray(body.history)
-    ? body.history.map(cleanMsg).filter(Boolean).slice(-MAX_HISTORY)
-    : [];
+ const history = Array.isArray(body.history)
+ ? body.history.map(cleanMsg).filter(Boolean).slice(-MAX_HISTORY)
+ : [];
 
-  const messages = [
-    { role: "system", content: SYSTEM },
-    ...history,
-    { role: "user", content: message },
-  ];
+ const messages = [
+ { role: "system", content: SYSTEM },
+ ...history,
+ { role: "user", content: message },
+ ];
 
-  try {
-    // Chat Completions via Nebius (OpenAI-compatible).
-    let reply = null;
-    let modelUsed = MODEL;
-    const via = "nebius.chat.completions";
+ try {
+ // Chat Completions via Nebius (OpenAI-compatible).
+ let reply = null;
+ let modelUsed = MODEL;
+ const via = "nebius.chat.completions";
 
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 25000);
-    let chatRes;
-    try {
-      chatRes = await fetch(`${NEBIUS_BASE}/chat/completions`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages,
-        temperature: 0.4,
-        max_tokens: 700,
-      }),
-      signal: ctl.signal,
-    });
-    } catch (e) {
-      clearTimeout(timer);
-      console.error("[tru8-chat] nebius timeout/unreachable");
-      return json(res, 502, { ok: false, error: "llm_upstream", status: "timeout" });
-    }
-    clearTimeout(timer);
+ const ctl = new AbortController();
+ const timer = setTimeout(() => ctl.abort(), 25000);
+ let chatRes;
+ try {
+ chatRes = await fetch(`${NEBIUS_BASE}/chat/completions`, {
+ method: "POST",
+ headers: {
+ Authorization: `Bearer ${key}`,
+ "Content-Type": "application/json",
+ },
+ body: JSON.stringify({
+ model: MODEL,
+ messages,
+ temperature: 0.4,
+ max_tokens: 700,
+ }),
+ signal: ctl.signal,
+ });
+ } catch (e) {
+ clearTimeout(timer);
+ console.error("[tru8-chat] nebius timeout/unreachable");
+ return json(res, 502, { ok: false, error: "llm_upstream", status: "timeout" });
+ }
+ clearTimeout(timer);
 
-    if (!chatRes.ok) {
-      const errText = await chatRes.text();
-      console.error("[tru8-chat] nebius error", chatRes.status, errText.slice(0, 400));
-      return json(res, 502, {
-        ok: false,
-        error: "llm_upstream",
-        status: chatRes.status,
-      });
-    }
-    const data = await chatRes.json();
-    reply = data.choices?.[0]?.message?.content || null;
-    modelUsed = data.model || MODEL;
+ if (!chatRes.ok) {
+ const errText = await chatRes.text();
+ console.error("[tru8-chat] nebius error", chatRes.status, errText.slice(0, 400));
+ return json(res, 502, {
+ ok: false,
+ error: "llm_upstream",
+ status: chatRes.status,
+ });
+ }
+ const data = await chatRes.json();
+ reply = data.choices?.[0]?.message?.content || null;
+ modelUsed = data.model || MODEL;
 
-    if (!reply) {
-      return json(res, 502, { ok: false, error: "empty_reply" });
-    }
+ if (!reply) {
+ return json(res, 502, { ok: false, error: "empty_reply" });
+ }
 
-    return json(res, 200, {
-      ok: true,
-      reply: String(reply).trim(),
-      model: modelUsed,
-      provider: "Nebius",
-      via,
-      product: "TRU8",
-    });
-  } catch (e) {
-    console.error("[tru8-chat]", e);
-    return json(res, 500, { ok: false, error: "chat_failed", request_id: logInternal(req, "tru8-chat", e) });
-  }
+ return json(res, 200, {
+ ok: true,
+ reply: String(reply).trim(),
+ model: modelUsed,
+ provider: "Nebius",
+ via,
+ product: "TRU8",
+ });
+ } catch (e) {
+ console.error("[tru8-chat]", e);
+ return json(res, 500, { ok: false, error: "chat_failed", request_id: logInternal(req, "tru8-chat", e) });
+ }
 }
 
 export default withProductBox(handler, 'tru8');

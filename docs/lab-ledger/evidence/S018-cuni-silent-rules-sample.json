@@ -1,20 +1,20 @@
 {
-  "id": "S018",
-  "at": "2026-12-07T00:06:19Z",
-  "page": "docs/site/cuni-silent-rules.html",
-  "sample": "lab-board/cuni/samples/public-sample.mjs",
-  "npm_test": "3/3 pass",
-  "sample_run": {
-    "money float": [
-      "money-float"
-    ],
-    "money cents (clean)": [],
-    "time + crypto floats": [
-      "time-local",
-      "crypto-float"
-    ],
-    "UTC time (clean)": []
-  },
-  "live_www": "https://www.slidphilabs.com/cuni-silent-rules -> 404 until Fly deploy (ship_go empty; local sample+page ready)",
-  "sitemap": "docs/site/sitemap.xml includes /cuni-silent-rules"
+ "id": "S018",
+ "at": "2026-12-07T00:06:19Z",
+ "page": "docs/site/cuni-silent-rules.html",
+ "sample": "lab-board/cuni/samples/public-sample.mjs",
+ "npm_test": "3/3 pass",
+ "sample_run": {
+ "money float": [
+ "money-float"
+ ],
+ "money cents (clean)": [],
+ "time + crypto floats": [
+ "time-local",
+ "crypto-float"
+ ],
+ "UTC time (clean)": []
+ },
+ "live_www": "https://www.slidphilabs.com/cuni-silent-rules -> 404 until Fly deploy (ship_go empty; local sample+page ready)",
+ "sitemap": "docs/site/sitemap.xml includes /cuni-silent-rules"
 }

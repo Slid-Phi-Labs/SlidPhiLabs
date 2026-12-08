@@ -5,7 +5,7 @@ X's new portal often shows **only**:
 1. **Client ID**
 2. **Client Secret**
 
-Those are **OAuth 2.0 app credentials**.  
+Those are **OAuth 2.0 app credentials**. 
 They are **not** broken. They just **cannot post by themselves**.
 
 Old tutorials talk about 4 keys (OAuth 1.0a). You may never see those. **Use this path instead.**

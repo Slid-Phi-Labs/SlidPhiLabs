@@ -15,13 +15,13 @@ may touch any file in this repo.
 ## Iron gates (a merge that breaks these is a bug)
 
 1. **Warrant-bound repo.** Only `Slid-Phi-Labs/SlidPhiLabs` (see
-   `repos.json`). Anything else refuses, even with `--confirm`.
+ `repos.json`). Anything else refuses, even with `--confirm`.
 2. **Human approval receipt.** `merge` needs `approvals/<pr>.json` signed
-   with `--by NAME`, plus an explicit `--confirm` on the same command.
+ with `--by NAME`, plus an explicit `--confirm` on the same command.
 3. **Green checks first.** `merge` refuses when `gh pr checks` is not all-green.
 4. **No silent merges.** No auto-merge, no `--auto`, no force-push to the
-   default branch. Feature branches only; conflicts stop the run.
+ default branch. Feature branches only; conflicts stop the run.
 5. **Receipts on everything.** Every command appends to `ledger.jsonl`:
-   actor, action, subject, timestamp. Auditability first.
+ actor, action, subject, timestamp. Auditability first.
 6. **No secrets in the repo.** GitHub auth rides `gh`'s own credential
-   store / env at runtime. The repo holds shapes, never tokens.
+ store / env at runtime. The repo holds shapes, never tokens.

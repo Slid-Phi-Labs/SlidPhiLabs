@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import {
-  acceptCard,
-  chamberSeal,
-  chamberUnseal,
-  doCamp,
-  packWorld,
-  seedWorld,
-  unpackWorld,
+ acceptCard,
+ chamberSeal,
+ chamberUnseal,
+ doCamp,
+ packWorld,
+ seedWorld,
+ unpackWorld,
 } from "./ofa-sim.mjs";
 
 const w0 = seedWorld(27);

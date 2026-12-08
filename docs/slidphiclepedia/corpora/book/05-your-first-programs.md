@@ -60,11 +60,11 @@ So far our programs run top to bottom, once, like a recipe with no choices. Real
 hour = 14
 
 if hour < 12:
-    print("morning")
+ print("morning")
 elif hour < 18:
-    print("afternoon")
+ print("afternoon")
 else:
-    print("evening")
+ print("evening")
 ```
 
 Output:
@@ -79,7 +79,7 @@ Read it aloud: "if hour is less than 12, print morning; else-if hour is less tha
 
 ```python
 for day in ["Mon", "Tue", "Wed"]:
-    print("day:", day)
+ print("day:", day)
 ```
 
 Output:
@@ -96,7 +96,7 @@ Need to count? `range()` generates sequences of numbers: `range(5)` gives 0, 1, 
 
 ```python
 for i in range(5):
-    print("round", i)
+ print("round", i)
 ```
 
 Output:
@@ -114,8 +114,8 @@ round 4
 ```python
 n = 5
 while n > 0:
-    print(n)
-    n = n - 1
+ print(n)
+ n = n - 1
 print("liftoff")
 ```
 
@@ -140,7 +140,7 @@ You'll quickly notice yourself writing the same logic twice. The fix is a **func
 
 ```python
 def fahrenheit_to_celsius(f):
-    return (f - 32) * 5 / 9
+ return (f - 32) * 5 / 9
 
 print(fahrenheit_to_celsius(212))
 print(fahrenheit_to_celsius(32))
@@ -182,16 +182,16 @@ tries = 0
 print("I'm thinking of a number between 1 and 20.")
 
 while True:
-    guess = int(input("Your guess: "))
-    tries = tries + 1
+ guess = int(input("Your guess: "))
+ tries = tries + 1
 
-    if guess < secret:
-        print("Higher.")
-    elif guess > secret:
-        print("Lower.")
-    else:
-        print("Got it in", tries, "tries!")
-        break
+ if guess < secret:
+ print("Higher.")
+ elif guess > secret:
+ print("Lower.")
+ else:
+ print("Got it in", tries, "tries!")
+ break
 ```
 
 `import random` loads Python's random-number module (a library: other people's functions, free to use). `random.randint(1, 20)` picks a secret integer from 1 to 20. Then the `while True:` loop - `True` is always true, so this loop runs until something inside stops it. Each round: `input("Your guess: ")` prints the prompt and *waits for you to type*; `int(...)` converts your text to a number (input always arrives as a string - types matter). Then the decisions: too low, "Higher."; too high, "Lower."; exactly right - congratulations, and `break`, which exits the loop immediately.

@@ -10,23 +10,23 @@
 import { createHealthChecker } from "./lib/network-health.mjs";
 
 export function statusForHealth(result) {
-  return result && result.ok === true ? 200 : 503;
+ return result && result.ok === true ? 200 : 503;
 }
 
 const checker = createHealthChecker();
 
 function json(res, status, body) {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.end(JSON.stringify(body));
+ res.statusCode = status;
+ res.setHeader("Content-Type", "application/json; charset=utf-8");
+ res.end(JSON.stringify(body));
 }
 
 export default async function handler(req, res) {
-  if (req.method !== "GET") return json(res, 405, { ok: false, error: "get_only" });
-  const snap = await checker.check();
-  return json(res, statusForHealth(snap), {
-    ok: snap.ok === true,
-    at: new Date().toISOString(),
-    stages: snap.stages || [],
-  });
+ if (req.method !== "GET") return json(res, 405, { ok: false, error: "get_only" });
+ const snap = await checker.check();
+ return json(res, statusForHealth(snap), {
+ ok: snap.ok === true,
+ at: new Date().toISOString(),
+ stages: snap.stages || [],
+ });
 }

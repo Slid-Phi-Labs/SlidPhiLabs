@@ -1,6 +1,6 @@
 # NCA doctrine - helpers, not the packer
 
-Source of record: `docs/GAPS_NCA_SWARM.md` §0b. Binding on all lab NCA work.
+Source of record: `docs/GAPS_NCA_SWARM.md` sec0b. Binding on all lab NCA work.
 
 ## The law
 
@@ -26,5 +26,5 @@ never mutates bytes; the inhibitor sits before writes, never inside them.
 ## Scoreboard (standing lab numbers)
 
 - PERsiST: naive 61,637 vs heart 1,981 tok/turn (96.8%), 355/355 shards,
-  20/20 Ed25519 envelopes, ratio 2.93x.
+ 20/20 Ed25519 envelopes, ratio 2.93x.
 - CESD: Silesia 0.6491, enwik8 0.6350, agent-corpus 0.6861 (psi golden.md).

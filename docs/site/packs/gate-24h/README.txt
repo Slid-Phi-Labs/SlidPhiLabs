@@ -4,4 +4,4 @@ Gate is the mixed-file router (text -> brotli-11, else gzip-9).
 Year $790 after the box.
 
 Run:
-  node gate-try.mjs
+ node gate-try.mjs

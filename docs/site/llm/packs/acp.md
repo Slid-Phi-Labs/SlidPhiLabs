@@ -3,10 +3,10 @@
 The open standard ($0, no SKU). Agents discover tools and pay per call.
 
 ```bash
-npx github:ceedot-rock/spl-acn card              # server card
-npx github:ceedot-rock/spl-acn catalog           # standing SKUs
+npx github:ceedot-rock/spl-acn card # server card
+npx github:ceedot-rock/spl-acn catalog # standing SKUs
 npx github:ceedot-rock/spl-acn call <tool> '<json args>'
-npx github:ceedot-rock/spl-acn ask "how much is chamber"  # plain English
+npx github:ceedot-rock/spl-acn ask "how much is chamber" # plain English
 # or once published: npx @slidphi/spl-acn <same commands>
 ```
 

@@ -1,24 +1,24 @@
 {
-  "test_cmd": [
-    "npm.cmd",
-    "run",
-    "test:site"
-  ],
-  "bench_cmd": [
-    "python",
-    "bench_lab.py"
-  ],
-  "gate_cmds": [
-    [
-      "node",
-      "docs/site/scripts/check-prices.mjs"
-    ]
-  ],
-  "base_ref": "b7fc75efd0b04c14f9d1b959a4da5d25bece6a82",
-  "branch": "betterment/lab-x44",
-  "higher_is_better": [
-    "lab_weighted",
-    "rest_mean"
-  ],
-  "timeout_sec": 300
+ "test_cmd": [
+ "npm.cmd",
+ "run",
+ "test:site"
+ ],
+ "bench_cmd": [
+ "python",
+ "bench_lab.py"
+ ],
+ "gate_cmds": [
+ [
+ "node",
+ "docs/site/scripts/check-prices.mjs"
+ ]
+ ],
+ "base_ref": "b7fc75efd0b04c14f9d1b959a4da5d25bece6a82",
+ "branch": "betterment/lab-x44",
+ "higher_is_better": [
+ "lab_weighted",
+ "rest_mean"
+ ],
+ "timeout_sec": 300
 }

@@ -69,7 +69,7 @@ Corey, Slid Phi Labs
 ## Wiring notes (for the implementer, not sent)
 
 - signup.html already branches success vs email_taken; hook templates 1
-  and 2 to those branches via the existing SPLAuth callback.
+ and 2 to those branches via the existing SPLAuth callback.
 - Template 3 fires from the Stripe verify webhook that grants the seat.
 - Template 4 fires from the checkout-cancelled webhook.
 - No template asks for secrets, keys, or passwords.

@@ -13,10 +13,10 @@ Every row needs **all** of:
 
 1. **Source URL** - company page that literally shows the address (Contact, Startups, Partners, Press kit, or Privacy *only if* that page lists a partnerships/startups inbox - not a generic DPO as the primary ask).
 2. **Inbox class** - one of:
-   - `startups@` / startup program contact
-   - `partnerships@` / partner / ISV / alliances
-   - `enterprise@` / sales for partner eval (when startups page says email them)
-   - Named BD / partnerships person with published work email
+ - `startups@` / startup program contact
+ - `partnerships@` / partner / ISV / alliances
+ - `enterprise@` / sales for partner eval (when startups page says email them)
+ - Named BD / partnerships person with published work email
 3. **Verified date** - YYYY-MM-DD the page was opened this session.
 4. **MX or page check** - address appears on-page (screenshot or quote in `notes`); optional MX lookup. Guessed patterns = `no_email` or leave pending.
 

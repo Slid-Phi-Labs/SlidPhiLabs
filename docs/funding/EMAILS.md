@@ -14,7 +14,7 @@ Not raising a story about being #1. Raising to stay full-time and hire one perso
 
 ## NJIF Q&A only (optional, not an application)
 
-To: NJInnovationFellows@njeda.gov  
+To: NJInnovationFellows@njeda.gov 
 Subject: Cohort III eligibility - solo founder
 
 The program requires three full-time entrepreneurs. I am a solo founder of a live NJ technology lab (Slid Phi Labs, Cherry Hill). Confirming we should **not** apply as a one-person team, and that there is no solo exception for Cohort III.

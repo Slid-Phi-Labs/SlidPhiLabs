@@ -22,8 +22,8 @@ Ledger blocker: **Conductor demo with live `CUNI_BIN` prove** is not
 reproducible until:
 
 1. User installs a linkable Rust toolchain (**MSVC Build Tools** with C++
-   workload, or a complete mingw that provides `libgcc` - LLVM-MinGW alone
-   failed here with `-lgcc_eh` / `-lgcc` missing).
+ workload, or a complete mingw that provides `libgcc` - LLVM-MinGW alone
+ failed here with `-lgcc_eh` / `-lgcc` missing).
 2. `cargo test` / `cargo build --release` succeeds in `~/CuNIverse`.
 3. `CUNI_BIN` points at the built `cuni` binary.
 4. Optional: Wrangler/user-side worker run for Studio-shaped demos.
@@ -43,5 +43,5 @@ export CUNI_BIN=/path/to/cuni
 ## Next owner clicks
 
 - Install VS Build Tools (C++) **or** a full mingw-w64 with libgcc, then
-  re-run `python gid.py --product cuni-check` (expect 100 if suite green).
+ re-run `python gid.py --product cuni-check` (expect 100 if suite green).
 - Mark this ledger file done when a stranger machine reproduces without Muse help.

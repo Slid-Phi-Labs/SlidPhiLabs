@@ -1,7 +1,7 @@
 # BETTERMENT-SITE-DESIGN-1 - visible chrome + home interface
 
-**Date:** 2026-12-02  
-**Surface:** `docs/site` (chrome + home)  
+**Date:** 2026-12-02 
+**Surface:** `docs/site` (chrome + home) 
 **Why:** Prior x27 pass changed prices/honesty on a branch; live Fly still served `chrome.js?v=50`, so the site looked unchanged. This loop targets design/wording/placement and **deploys**.
 
 ## Pass 0 - weak links (live)

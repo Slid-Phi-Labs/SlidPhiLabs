@@ -12,7 +12,7 @@ Updated 2026-11-26. TOP100 #30. Canonical prices: `docs/site/pricing.json`. **Do
 
 ## Confusion killers
 
-- **PSI ≠ PERsiST.** Meter/Org/Embed are the sold seats. PERsiST is the empty-start memory product whose two rates are still unset.
+- **PSI != PERsiST.** Meter/Org/Embed are the sold seats. PERsiST is the empty-start memory product whose two rates are still unset.
 - **Do not** map `persist` checkout aliases to a PERsiST fee. Catalog aliases that point `persist` -> `psi-meter` sell the Meter seat, not a PERsiST rate.
 - **Do not** invent per-session or per-token-saved dollars for PERsiST. Say "rates not set."
 - Link: ledger [psi.md](./psi.md) | site `/persist` | `/wiki/psi` | `/pricing`.

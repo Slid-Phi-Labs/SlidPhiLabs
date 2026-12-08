@@ -1,1095 +1,1095 @@
 [
  {
-  "product": "spl-pay-per-suite",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\spl-pay-per-suite",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "spl-pay-per-suite",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\spl-pay-per-suite",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "spl-model-pay",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\spl-model-pay",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "spl-model-pay",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\spl-model-pay",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "phi-rest",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\phi-rest",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "phi-rest",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\phi-rest",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "spl-lab-calls",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\spl-lab-calls",
-   "manifests": [
-    "pyproject.toml",
-    "requirements.txt"
-   ],
-   "ecosystems": [
-    {
-     "eco": "python",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "spl-lab-calls",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\spl-lab-calls",
+ "manifests": [
+ "pyproject.toml",
+ "requirements.txt"
+ ],
+ "ecosystems": [
+ {
+ "eco": "python",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "trugame-v0.4",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\trugame-v0.4",
-   "manifests": [
-    "pyproject.toml",
-    "requirements.txt"
-   ],
-   "ecosystems": [
-    {
-     "eco": "python",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "trugame-v0.4",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\trugame-v0.4",
+ "manifests": [
+ "pyproject.toml",
+ "requirements.txt"
+ ],
+ "ecosystems": [
+ {
+ "eco": "python",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "persisted-registry",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "persisted-registry",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "usage-meter",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "usage-meter",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\cuni",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\cuni",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni-parse",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\cuni-parse",
-   "manifests": [
-    "Cargo.toml"
-   ],
-   "ecosystems": [
-    {
-     "eco": "cargo",
-     "direct": 0,
-     "locked": 1,
-     "lock": "Cargo.lock",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-parse",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\cuni-parse",
+ "manifests": [
+ "Cargo.toml"
+ ],
+ "ecosystems": [
+ {
+ "eco": "cargo",
+ "direct": 0,
+ "locked": 1,
+ "lock": "Cargo.lock",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni-api",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\monorepo\\apps\\cuni-api",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-api",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\monorepo\\apps\\cuni-api",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni-calls",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-calls",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "exact-odds",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "exact-odds",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni-check",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-check",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "cuni-translate",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni-ingest",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-translate",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "cuni-audit",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni-money",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-ingest",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "cuni-time",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni-chain",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-audit",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "cuni-ship",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "cuni-parity",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
-   "manifests": [
-    "Cargo.toml",
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    },
-    {
-     "eco": "cargo",
-     "direct": 5,
-     "locked": 41,
-     "lock": "Cargo.lock",
-     "deps": {
-      "ed25519-dalek": "registry 2",
-      "serde": "registry 1",
-      "serde_json": "registry 1",
-      "sha2": "registry 0.10",
-      "getrandom": "registry 0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-money",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "psi-persist",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\psi\\persist",
-   "manifests": [
-    "pyproject.toml",
-    "requirements.txt"
-   ],
-   "ecosystems": [
-    {
-     "eco": "python",
-     "direct": 0,
-     "locked": 0,
-     "lock": null,
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "psi-interlink",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\psi\\interlink",
-   "manifests": [
-    "pyproject.toml",
-    "requirements.txt"
-   ],
-   "ecosystems": [
-    {
-     "eco": "python",
-     "direct": 1,
-     "locked": 1,
-     "lock": "requirements.txt (all == pinned)",
-     "deps": {
-      "cryptography": "registry cryptography==50.0.2"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-time",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "rider-api",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\monorepo\\apps\\rider-api",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "lab-sdk",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\monorepo\\packages\\sdk",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-chain",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "lab-db",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\monorepo\\packages\\db",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "lab-dashboard",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\dashboard",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-ship",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "lab-identity",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\identity",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "slid-phi",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 1,
-     "locked": 103,
-     "lock": "package-lock.json",
-     "deps": {
-      "@modelcontextprotocol/sdk": "^1.30.1"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "cuni-parity",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\CuNIverse",
+ "manifests": [
+ "Cargo.toml",
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
  },
  {
-  "product": "site",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "eco": "cargo",
+ "direct": 5,
+ "locked": 41,
+ "lock": "Cargo.lock",
+ "deps": {
+ "ed25519-dalek": "registry 2",
+ "serde": "registry 1",
+ "serde_json": "registry 1",
+ "sha2": "registry 0.10",
+ "getrandom": "registry 0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "agenthq",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "psi-persist",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\psi\\persist",
+ "manifests": [
+ "pyproject.toml",
+ "requirements.txt"
+ ],
+ "ecosystems": [
+ {
+ "eco": "python",
+ "direct": 0,
+ "locked": 0,
+ "lock": null,
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "warrant",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "psi-interlink",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\psi\\interlink",
+ "manifests": [
+ "pyproject.toml",
+ "requirements.txt"
+ ],
+ "ecosystems": [
+ {
+ "eco": "python",
+ "direct": 1,
+ "locked": 1,
+ "lock": "requirements.txt (all == pinned)",
+ "deps": {
+ "cryptography": "registry cryptography==50.0.2"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "chamber",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "rider-api",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\monorepo\\apps\\rider-api",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "gitdepot",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "lab-sdk",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\monorepo\\packages\\sdk",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "trustream",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "lab-db",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\monorepo\\packages\\db",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "pcc",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "lab-dashboard",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\dashboard",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "quikgater",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "lab-identity",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\lab-board\\identity",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "arp",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "slid-phi",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 1,
+ "locked": 103,
+ "lock": "package-lock.json",
+ "deps": {
+ "@modelcontextprotocol/sdk": "^1.30.1"
+ }
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "arn",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "site",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "conductor",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "agenthq",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "awlpay",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "warrant",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "pulsar",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "chamber",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "mcp-host",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "gitdepot",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "tollkeeper",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "trustream",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "lab-pass",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "pcc",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "teachaid",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\teachaid",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 1,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "quikgater",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "agent-rider",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\Agent-Rider\\packages\\agent-rider",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 0,
-     "locked": 0,
-     "lock": "package-lock.json",
-     "deps": {}
-    }
-   ],
-   "secrets": []
-  }
+ "product": "arp",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "agent-rider-quickstart",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\Agent-Rider\\packages\\agent-rider-quickstart",
-   "manifests": [
-    "package.json"
-   ],
-   "ecosystems": [
-    {
-     "eco": "npm",
-     "direct": 1,
-     "locked": 1,
-     "lock": "package-lock.json",
-     "deps": {
-      "jose": "^6.2.3"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "arn",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "gitdepot-hub",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\gitdepot-hub",
-   "manifests": [
-    "pyproject.toml",
-    "requirements.txt"
-   ],
-   "ecosystems": [
-    {
-     "eco": "python",
-     "direct": 1,
-     "locked": 0,
-     "lock": null,
-     "deps": {
-      "\ufeffpytest": "registry \ufeffpytest>=7"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "conductor",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
  },
  {
-  "product": "slid-llm",
-  "inventory": {
-   "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\slid-llm",
-   "manifests": [
-    "pyproject.toml",
-    "requirements.txt"
-   ],
-   "ecosystems": [
-    {
-     "eco": "python",
-     "direct": 2,
-     "locked": 0,
-     "lock": null,
-     "deps": {
-      "requests": "registry requests>=2.31,<3",
-      "pytest": "registry pytest>=8,<9"
-     }
-    }
-   ],
-   "secrets": []
-  }
+ "product": "awlpay",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "pulsar",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "mcp-host",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "tollkeeper",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "lab-pass",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\site",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "teachaid",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\teachaid",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 1,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "agent-rider",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\Agent-Rider\\packages\\agent-rider",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 0,
+ "locked": 0,
+ "lock": "package-lock.json",
+ "deps": {}
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "agent-rider-quickstart",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\Agent-Rider\\packages\\agent-rider-quickstart",
+ "manifests": [
+ "package.json"
+ ],
+ "ecosystems": [
+ {
+ "eco": "npm",
+ "direct": 1,
+ "locked": 1,
+ "lock": "package-lock.json",
+ "deps": {
+ "jose": "^6.2.3"
+ }
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "gitdepot-hub",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\..\\gitdepot-hub",
+ "manifests": [
+ "pyproject.toml",
+ "requirements.txt"
+ ],
+ "ecosystems": [
+ {
+ "eco": "python",
+ "direct": 1,
+ "locked": 0,
+ "lock": null,
+ "deps": {
+ "\ufeffpytest": "registry \ufeffpytest>=7"
+ }
+ }
+ ],
+ "secrets": []
+ }
+ },
+ {
+ "product": "slid-llm",
+ "inventory": {
+ "manifest_dir": "C:\\Users\\ptasz\\SlidPhiLabs\\packages\\slid-llm",
+ "manifests": [
+ "pyproject.toml",
+ "requirements.txt"
+ ],
+ "ecosystems": [
+ {
+ "eco": "python",
+ "direct": 2,
+ "locked": 0,
+ "lock": null,
+ "deps": {
+ "requests": "registry requests>=2.31,<3",
+ "pytest": "registry pytest>=8,<9"
+ }
+ }
+ ],
+ "secrets": []
+ }
  }
 ]

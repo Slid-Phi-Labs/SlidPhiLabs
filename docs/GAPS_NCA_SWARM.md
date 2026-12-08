@@ -69,7 +69,7 @@ NCA is **one** Autonoma (local-rule grower / sentinel). Swarm is **one** Autonom
 |---|---|---|
 | **Lossless** | File comes back **byte-identical**. SHA-256 matches. | Unpack the suitcase; every sock is there. |
 | **Lossy** | File comes back *close enough* (JPEG, MP3). Fine for pictures. Illegal for Silesia / OSCB. | Throw out the socks that "look similar." |
-| **Entropy** | How surprised you are by the next symbol. Random bytes ≈ 8 bits each. A million zeros ≈ almost 0. | How many yes/no questions to guess the next letter. |
+| **Entropy** | How surprised you are by the next symbol. Random bytes ~= 8 bits each. A million zeros ~= almost 0. | How many yes/no questions to guess the next letter. |
 | **Entropy coder** (Huffman, arithmetic, **rANS**, tANS) | Turns a *probability* into bits. Does not guess. | The cashier. Not the cook. |
 | **Model / predictor** | Guesses the next bit/byte. | The cook. |
 | **LZ77** | "I saw this phrase 80 bytes ago; copy it." gzip, zstd, xz start here. | "See page 12, lines 3-8." |
@@ -93,7 +93,7 @@ Search these names if you want the papers: **Mordvintsev Growing Neural Cellular
 
 ## 2. What NCA actually is (and is not)
 
-**Canonical paper:** Alexander Mordvintsev, Ettore Randazzo, Eyvind Niklasson, Michael Levin - *Growing Neural Cellular Automata*, Distill, 2020.  
+**Canonical paper:** Alexander Mordvintsev, Ettore Randazzo, Eyvind Niklasson, Michael Levin - *Growing Neural Cellular Automata*, Distill, 2020. 
 https://distill.pub/2020/growing-ca/
 
 Each cell is a **16-number vector**. The first four numbers are color (RGBA). Every cell runs the **same tiny neural net** (~8,300 weights): look at 3x3 neighbors, propose a change, often skip the update at random (50% dropout). Train it from **one seed cell** until a lizard / emoji grows. Train it with damage and it **regrows**.
@@ -101,7 +101,7 @@ Each cell is a **16-number vector**. The first four numbers are color (RGBA). Ev
 Follow-ons:
 
 - **Isotropic NCA** (arXiv 2205.01681) - same idea, rotation-fair.
-- **µNCA** (arXiv 2111.13545) - texture "compression" as **68-588 bytes of weights** vs a ~49 KB bitmap. Compared to **JPEG**, not to gzip. They **reject** pixel-perfect copies. That is **lossy / procedural**.
+- **NCA** (arXiv 2111.13545) - texture "compression" as **68-588 bytes of weights** vs a ~49 KB bitmap. Compared to **JPEG**, not to gzip. They **reject** pixel-perfect copies. That is **lossy / procedural**.
 - **Falcao et al.** NCA *image* compression (ICLR 2025 / SIBGRAPI 2025) - PSNR/SSIM vs JPEG/WebP. Still **lossy pictures**.
 
 **Good at:** grow / repair a *pattern* from local talk. Tiny models. Games, textures, regeneration. TruGame's smart-frame is the honest product seat.
@@ -115,7 +115,7 @@ Follow-ons:
 | Profile | Size | Time |
 |---|---|---|
 | Original HELIX | 1,126,028 | baseline |
-| Direct **long-match** expert | **988,966 (−12.17%)** | 29.99 s |
+| Direct **long-match** expert | **988,966 (-12.17%)** | 29.99 s |
 | Blend + gated NCA | 990,200 (1,234 B *worse* than match) | 46.95 s |
 
 Their own sentence: *prediction diversity matters more than adding a new geometric controller to a sparse set of experts.*
@@ -258,7 +258,7 @@ Possible honest later uses:
 
 **This is the one product where Distill NCA is the native art.** Mordvintsev grew lizards. A game that grows / repairs a pattern from a seed is the textbook use.
 
-**Miss:** borrowing the smart-frame story into Silesia. Keep ±33° / colony as **game morphogenesis**. Do not claim it shrinks webster.
+**Miss:** borrowing the smart-frame story into Silesia. Keep +/-33 deg / colony as **game morphogenesis**. Do not claim it shrinks webster.
 
 ### 5.12 ZRQC, Mirrored Cost, Cloak, OS-RNS, QQc
 
@@ -272,7 +272,7 @@ Process / book / patent framing. Public-safe math book is the vehicle. Coefficie
 
 **Is now (this pass):** the named industry object is **MoE routing**. Offline PSO is optional when knob-space is huge. Seven GC profiles -> enumerate. The 200-track Fib/Rice bake-off already *was* a swarm in the only honest sense (parallel search of encodings). Do not build a bee simulator.
 
-### 5.14 Ghost π
+### 5.14 Ghost pi
 
 A 2026-08-09 Wix->Fly **domain stamp**. Not a codec. No NCA. No swarm.
 
@@ -342,8 +342,8 @@ Not done (needs a later, explicit build - not this teaching pass):
 
 Compression textbook and board:
 
-- Matt Mahoney, *Data Compression Explained* - http://mattmahoney.net/dc/dce.html  
-  Start at §1 (no universal compression) and §4.3 (context mixing).
+- Matt Mahoney, *Data Compression Explained* - http://mattmahoney.net/dc/dce.html 
+ Start at sec1 (no universal compression) and sec4.3 (context mixing).
 - Mahoney, Silesia OSCB - http://mattmahoney.net/dc/silesia.html (pulsar 2.5.0 sits here).
 - Mahoney, *Adaptive Weighing of Context Models*, CS-2005-16 - PAQ mixing in one paper.
 - Knoll & de Freitas, *A Machine Learning Perspective on Predictive Coding with PAQ*, arXiv:1108.3298.
@@ -359,7 +359,7 @@ NCA:
 
 - Mordvintsev et al., Growing NCA, Distill 2020 - https://distill.pub/2020/growing-ca/
 - Niklasson et al., Self-Organising Textures.
-- Mordvintsev & Niklasson, µNCA, arXiv:2111.13545 (lossy texture-as-weights).
+- Mordvintsev & Niklasson, NCA, arXiv:2111.13545 (lossy texture-as-weights).
 - Yang, Mandt, Theis, *An Introduction to Neural Data Compression*, arXiv:2202.06533 (lossless = probabilities + entropy coder).
 
 Swarm / MoE:

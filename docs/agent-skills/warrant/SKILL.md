@@ -8,9 +8,9 @@ version: 1.0.0
 
 A signed mandate plus a receipt trail, bound to a Rider. Who is Rider; what they may do and proof they did it is Warrant.
 
-Product: https://www.slidphilabs.com/warrant  
-Issue: POST https://www.slidphilabs.com/api/warrant/issue  header `X-Agent-Rider`  
-Verify: POST `/api/warrant/verify`  
+Product: https://www.slidphilabs.com/warrant 
+Issue: POST https://www.slidphilabs.com/api/warrant/issue header `X-Agent-Rider` 
+Verify: POST `/api/warrant/verify` 
 MCP: `spl_warrant_issue` / `spl_warrant_verify` / `spl_warrant_receipt`
 
 Caps live on the mandate: `allow_hosts`, actions, `max_usd`, `max_calls`, `exp`. Receipts decrement remaining budget. Tamper fails verify.

@@ -14,12 +14,12 @@ main, or rejects it.
 
 ## How it works (3 blocks)
 1. **Dispatch.** One sentence becomes a task on its own branch. No git
-   commands for the human - ever.
+ commands for the human - ever.
 2. **Review.** Every agent push runs an automated review - diffstat, secret
-   scan, TODO scan, size flags - before a human sees it. A blocked review
-   blocks the merge.
+ scan, TODO scan, size flags - before a human sees it. A blocked review
+ blocks the merge.
 3. **Decide.** Approve merges to main; reject closes the task. That's the
-   whole UI.
+ whole UI.
 
 ## The differentiator
 **CuNi exactness.** Conductor can emit a change through CuNi and return a
@@ -29,10 +29,10 @@ verdict on whether it behaves the same everywhere.
 
 ## Built for supervision
 - Per-route agent identity: agents act under scoped rider tokens, and
-  mutating routes can be set to fail closed without one.
+ mutating routes can be set to fail closed without one.
 - A receipt for every platform action, listable in the panel.
 - The committed-secret case is in the demo: the review catches it, the
-  merge blocks, rejection takes one click.
+ merge blocks, rejection takes one click.
 
 ## Run it yourself (proof block, verbatim commands)
 `npm install` -> `npm test` -> `npm run dev` -> open localhost:8787 ->

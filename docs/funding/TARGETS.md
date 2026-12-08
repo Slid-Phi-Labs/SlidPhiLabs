@@ -4,12 +4,12 @@
 
 ### 1. Y Combinator - Winter 2027 (primary)
 
-- Form: https://apply.ycombinator.com/home  
-- On-time: **2 Nov 2026, 8pm PT** -> decision by 11 Dec. Interviews Nov-Dec video.  
-- Batch: Jan-Mar 2027, **in person San Francisco**.  
-- Check: $500k ($125k / 7% + $375k uncapped MFN SAFE).  
-- Solo founders are accepted. Answer "why solo" in the form.  
-- Draft: `YC_W27_APPLICATION.md`.  
+- Form: https://apply.ycombinator.com/home 
+- On-time: **2 Nov 2026, 8pm PT** -> decision by 11 Dec. Interviews Nov-Dec video. 
+- Batch: Jan-Mar 2027, **in person San Francisco**. 
+- Check: $500k ($125k / 7% + $375k uncapped MFN SAFE). 
+- Solo founders are accepted. Answer "why solo" in the form. 
+- Draft: `YC_W27_APPLICATION.md`. 
 - **Blockers on Host:** 1-minute video, SF yes/no, Stripe last-30-days, legal entity.
 
 ### 2. Angels, parallel
@@ -20,7 +20,7 @@ Send `ONE_PAGER.md` only to people who asked or who Corey names. No spray. No "w
 
 | Program | Money | Why skip |
 |---------|-------|----------|
-| **NJ Innovation Fellows Cohort III** | $200k-$400k | **≥3 full-time founders.** We are one. Faking a team is fraud. Opens 9 Sep, due 4 Dec. $250 fee. Q&A inbox: NJInnovationFellows@njeda.gov - we may ask *eligibility* questions, we do not submit a 3-person fiction. |
+| **NJ Innovation Fellows Cohort III** | $200k-$400k | **>=3 full-time founders.** We are one. Faking a team is fraud. Opens 9 Sep, due 4 Dec. $250 fee. Q&A inbox: NJInnovationFellows@njeda.gov - we may ask *eligibility* questions, we do not submit a 3-person fiction. |
 | **CSIT Clean Tech Seed** | $75k | Wrong industry (clean tech / GHG). |
 | **CSIT SBIR Direct** | $25k | Needs an active federal Phase I. We do not have one. |
 

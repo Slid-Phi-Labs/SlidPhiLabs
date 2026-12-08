@@ -25,40 +25,40 @@ export const ATTORNEY_REVIEW_PENDING = true;
 
 /** Frozen waiver text (v1). Do not edit: freeze a v2 instead. */
 export const WAIVER_V1 = Object.freeze(
-  [
-    "SLID PHI LABS - AUTONOMOUS COMMERCE RIDER WAIVER (v1).",
-    "",
-    "By accepting, the rider operator (1) assumes full responsibility for every",
-    "action the rider takes under its safeguards, including spends, crossings,",
-    "and tool calls; (2) agrees the rider acts only within its issued safeguards",
-    "(spend cap, allowed crossings, velocity limit, allowed tools) and that any",
-    "attempt to exceed them is blocked, not billed; (3) accepts that rating,",
-    "reputation, stake, and slash outcomes are final once recorded; (4) agrees",
-    "that key rotation (rider recovery) does not erase history - prior actions",
-    "remain attributed through the rotation chain; (5) acknowledges this waiver",
-    "is experimental text pending attorney review (see ATTORNEY_REVIEW_PENDING)",
-    "and is NOT legal advice.",
-    "",
-    "Acceptance is recorded as a pinned receipt (version + text hash).",
-  ].join("\n")
+ [
+ "SLID PHI LABS - AUTONOMOUS COMMERCE RIDER WAIVER (v1).",
+ "",
+ "By accepting, the rider operator (1) assumes full responsibility for every",
+ "action the rider takes under its safeguards, including spends, crossings,",
+ "and tool calls; (2) agrees the rider acts only within its issued safeguards",
+ "(spend cap, allowed crossings, velocity limit, allowed tools) and that any",
+ "attempt to exceed them is blocked, not billed; (3) accepts that rating,",
+ "reputation, stake, and slash outcomes are final once recorded; (4) agrees",
+ "that key rotation (rider recovery) does not erase history - prior actions",
+ "remain attributed through the rotation chain; (5) acknowledges this waiver",
+ "is experimental text pending attorney review (see ATTORNEY_REVIEW_PENDING)",
+ "and is NOT legal advice.",
+ "",
+ "Acceptance is recorded as a pinned receipt (version + text hash).",
+ ].join("\n")
 );
 
 export function sha256hex(text) {
-  return createHash("sha256").update(String(text ?? ""), "utf8").digest("hex");
+ return createHash("sha256").update(String(text ?? ""), "utf8").digest("hex");
 }
 
 /** SHA-256 of the frozen text; acceptance receipts pin this value. */
 export function waiverHash() {
-  return sha256hex(WAIVER_V1);
+ return sha256hex(WAIVER_V1);
 }
 
 function nowMsOf(adapters) {
-  if (adapters && typeof adapters.nowMs === "function") return adapters.nowMs();
-  return Date.now();
+ if (adapters && typeof adapters.nowMs === "function") return adapters.nowMs();
+ return Date.now();
 }
 
 function isNonEmptyString(x) {
-  return typeof x === "string" && x.trim().length > 0;
+ return typeof x === "string" && x.trim().length > 0;
 }
 
 /**
@@ -68,21 +68,21 @@ function isNonEmptyString(x) {
  * { nowMs(): number }.
  */
 export function buildWaiverAcceptance(input = {}, adapters = {}) {
-  const root = input && typeof input === "object" ? input : {};
-  if (!isNonEmptyString(root.rider_id)) {
-    return { ok: false, reason: "missing_rider_id" };
-  }
-  return {
-    ok: true,
-    receipt: Object.freeze({
-      rider_id: root.rider_id.trim(),
-      waiver_version: WAIVER_VERSION,
-      waiver_hash: waiverHash(),
-      accepted: true,
-      at: nowMsOf(adapters),
-      attorney_review_pending: ATTORNEY_REVIEW_PENDING,
-    }),
-  };
+ const root = input && typeof input === "object" ? input : {};
+ if (!isNonEmptyString(root.rider_id)) {
+ return { ok: false, reason: "missing_rider_id" };
+ }
+ return {
+ ok: true,
+ receipt: Object.freeze({
+ rider_id: root.rider_id.trim(),
+ waiver_version: WAIVER_VERSION,
+ waiver_hash: waiverHash(),
+ accepted: true,
+ at: nowMsOf(adapters),
+ attorney_review_pending: ATTORNEY_REVIEW_PENDING,
+ }),
+ };
 }
 
 /**
@@ -90,35 +90,35 @@ export function buildWaiverAcceptance(input = {}, adapters = {}) {
  * pinned, and text hash matching the frozen WAIVER_V1.
  */
 export function verifyWaiverAcceptance(input, adapters = {}) {
-  void adapters;
-  const receipt =
-    input && typeof input === "object" && input.receipt && typeof input.receipt === "object"
-      ? input.receipt
-      : input;
-  if (!receipt || typeof receipt !== "object") {
-    return { ok: false, reason: "bad_receipt", detail: "receipt is required" };
-  }
-  if (!isNonEmptyString(receipt.rider_id)) {
-    return { ok: false, reason: "bad_receipt", detail: "receipt.rider_id is required" };
-  }
-  if (receipt.accepted !== true) {
-    return { ok: false, reason: "waiver_not_accepted", detail: "receipt.accepted must be true" };
-  }
-  if (receipt.waiver_version !== WAIVER_VERSION) {
-    return {
-      ok: false,
-      reason: "waiver_version_mismatch",
-      detail: `receipt.waiver_version must be ${WAIVER_VERSION}`,
-    };
-  }
-  if (receipt.waiver_hash !== waiverHash()) {
-    return { ok: false, reason: "waiver_hash_mismatch", detail: "receipt predates the frozen text" };
-  }
-  return {
-    ok: true,
-    rider_id: receipt.rider_id,
-    waiver_version: WAIVER_VERSION,
-    waiver_hash: receipt.waiver_hash,
-    attorney_review_pending: ATTORNEY_REVIEW_PENDING,
-  };
+ void adapters;
+ const receipt =
+ input && typeof input === "object" && input.receipt && typeof input.receipt === "object"
+ ? input.receipt
+ : input;
+ if (!receipt || typeof receipt !== "object") {
+ return { ok: false, reason: "bad_receipt", detail: "receipt is required" };
+ }
+ if (!isNonEmptyString(receipt.rider_id)) {
+ return { ok: false, reason: "bad_receipt", detail: "receipt.rider_id is required" };
+ }
+ if (receipt.accepted !== true) {
+ return { ok: false, reason: "waiver_not_accepted", detail: "receipt.accepted must be true" };
+ }
+ if (receipt.waiver_version !== WAIVER_VERSION) {
+ return {
+ ok: false,
+ reason: "waiver_version_mismatch",
+ detail: `receipt.waiver_version must be ${WAIVER_VERSION}`,
+ };
+ }
+ if (receipt.waiver_hash !== waiverHash()) {
+ return { ok: false, reason: "waiver_hash_mismatch", detail: "receipt predates the frozen text" };
+ }
+ return {
+ ok: true,
+ rider_id: receipt.rider_id,
+ waiver_version: WAIVER_VERSION,
+ waiver_hash: receipt.waiver_hash,
+ attorney_review_pending: ATTORNEY_REVIEW_PENDING,
+ };
 }

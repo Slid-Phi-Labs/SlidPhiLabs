@@ -15,14 +15,14 @@ teaches thousands wrong.
 ## Iron gates
 
 1. **Warrant-bound repo.** Only the `teachaid` repo dir in `scope.json`.
-   Anything else refuses.
+ Anything else refuses.
 2. **Deploy needs a human.** `deploy` requires `--by NAME` plus
-   `--confirm`, and only runs `fly deploy` from the repo dir. It prints
-   the spend reminder first: deploys that create paid resources still
-   need Corey's per-item go.
+ `--confirm`, and only runs `fly deploy` from the repo dir. It prints
+ the spend reminder first: deploys that create paid resources still
+ need Corey's per-item go.
 3. **Tests before deploy.** `deploy` refuses when `npm test` is red -
-   run `verify` first, or let `deploy` run it.
+ run `verify` first, or let `deploy` run it.
 4. **Pricing page pinned.** Pro $9/mo. Changes go through review, never
-   in a drive-by commit.
+ in a drive-by commit.
 5. **Receipts on everything.** Every command appends to `ledger.jsonl`.
 6. **No secrets in the repo.** Keys ride env at runtime only.

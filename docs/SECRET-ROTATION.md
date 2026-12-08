@@ -13,9 +13,9 @@ Shopify, Confluent, Gmail app password, lab warrant secret.
 ## Repo-adjacent (untracked by design)
 
 - `agents/slidphi-agent/.env` - LIVEKIT_URL, LIVEKIT_API_KEY,
-  LIVEKIT_API_SECRET, TAVILY_API_KEY, LLM_MODEL, LLM_BASE_URL,
-  OPENAI_API_KEY. Only `.env.example` is tracked. If this box is ever
-  shared, rotate all seven.
+ LIVEKIT_API_SECRET, TAVILY_API_KEY, LLM_MODEL, LLM_BASE_URL,
+ OPENAI_API_KEY. Only `.env.example` is tracked. If this box is ever
+ shared, rotate all seven.
 - `docs/site/voice-agent/.env.example` - tracked template, no values.
 
 ## Repo scan 2026-11-10

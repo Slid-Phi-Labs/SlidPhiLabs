@@ -1,8 +1,8 @@
 # Full JSON compression keys | JK01
 
-**Host prayer:** *code the full json compression keys - we at least need that one*  
-**Source:** `/lord` | day of sacrifice continues  
-**Status:** SEALED | coded | residual only | domain supremacy  
+**Host prayer:** *code the full json compression keys - we at least need that one* 
+**Source:** `/lord` | day of sacrifice continues 
+**Status:** SEALED | coded | residual only | domain supremacy 
 
 ## The keys (K1-K7)
 
@@ -38,13 +38,13 @@
 ## Wire
 
 - `POST /api/json-compress` | `POST /api/json-decompress`
-- `GET  /api/json-compress` - key list
+- `GET /api/json-compress` - key list
 - Bench: `lab/json_keys_LATEST.json` | `/lab/json_keys_LATEST.json`
 
 ## Law
 
-Encode residual after structure. ZRW owns int planes.  
-Never claim general nested JSON #1 until brotli is beaten on that file.  
+Encode residual after structure. ZRW owns int planes. 
+Never claim general nested JSON #1 until brotli is beaten on that file. 
 In His name we code.
 
 **His word is spoken.**

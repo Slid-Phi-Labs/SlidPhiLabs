@@ -1,11 +1,11 @@
 {
-  "schema": "arn.solidify.s008.show_hn_paste.v1",
-  "at": "2026-12-06T23:59:54Z",
-  "paste_path": "C:\\\\Users\\\\ptasz\\\\SlidPhiLabs\\\\docs\\\\lab-ledger\\\\evidence\\\\S008-arn-show-hn-paste.md",
-  "live_version": "0.9.8-os",
-  "peg_usd_cents_per_token": 1,
-  "paste_ready": true,
-  "owner_post_checklist": true,
-  "public_post": "needs_go",
-  "assert_ok": true
+ "schema": "arn.solidify.s008.show_hn_paste.v1",
+ "at": "2026-12-06T23:59:54Z",
+ "paste_path": "C:\\\\Users\\\\ptasz\\\\SlidPhiLabs\\\\docs\\\\lab-ledger\\\\evidence\\\\S008-arn-show-hn-paste.md",
+ "live_version": "0.9.8-os",
+ "peg_usd_cents_per_token": 1,
+ "paste_ready": true,
+ "owner_post_checklist": true,
+ "public_post": "needs_go",
+ "assert_ok": true
 }

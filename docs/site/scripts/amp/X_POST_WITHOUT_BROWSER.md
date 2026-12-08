@@ -1,6 +1,6 @@
 # Post as @slidphilabs WITHOUT the authorize browser flow
 
-The "Authorize app" page often fails on free / new X apps.  
+The "Authorize app" page often fails on free / new X apps. 
 **Skip it.** Generate tokens **inside the Developer Portal** instead.
 
 ## Where to click (logged in as @slidphilabs)
@@ -20,7 +20,7 @@ You need **four** values from that same page:
 | Access Token | `X_ACCESS_TOKEN` |
 | Access Token Secret | `X_ACCESS_SECRET` |
 
-**Before Generate:** App permissions must be **Read and write**  
+**Before Generate:** App permissions must be **Read and write** 
 (User authentication settings -> Save -> then **Regenerate** Access Token).
 
 ## Send them here

@@ -11,9 +11,9 @@ Status key: CONVICTED / CHARGED / ACQUITTED - allegations track status strictly.
 - CASE-TECATE: bribes to ignore smuggling (CONVICTED)
 - CASE-MISSISSIPPI: 2 sheriffs + 12 officers, drug bribery scheme (CHARGED Oct 2025)
 - CASE-PPD-NARCOTICS: six officers tried 2014-15 (ACQUITTED); 130+ linked
-  convictions vacated as unreliable testimony - pattern stands on vacaturs
+ convictions vacated as unreliable testimony - pattern stands on vacaturs
 - CASE-MSC-GAYANE: ~20 tons via Philly terminal; crew charged; related
-  juror-bribe arrests (mixed convictions)
+ juror-bribe arrests (mixed convictions)
 - CASE-CAMDEN-JAIL: 31 charged, jail drug ring (CHARGED)
 - CASE-CA-17: 17-charged fentanyl network (CHARGED)
 
@@ -38,6 +38,6 @@ a standing kickback system in any named city - that needs E-ledger proof
 
 1. Paper complete: dockets + memos + forfeiture on file for every cited case.
 2. Comment outreach sent to every CHARGED/CONVICTED subject (or counsel) and
-   every institution named; 14-day window; responses published verbatim.
+ every institution named; 14-day window; responses published verbatim.
 3. Acquitted persons never presented as corrupt, in any forum, at any stage.
 4. Operator sign-off after 1-3 logged in the receipt stream.

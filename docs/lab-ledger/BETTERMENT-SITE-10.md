@@ -1,9 +1,9 @@
 # BETTERMENT-SITE-10 - x10 site loop (ArN 0.9.8 engines honesty)
 
-**Date:** 2026-12-02  
-**Branch:** `betterment/x10-site-098`  
-**Worktree:** `%TEMP%\spl-token-deploy-wt`  
-**Surface:** `docs/site` (home, products, pricing, rider, persist, hq, chrome.js, llms.txt)  
+**Date:** 2026-12-02 
+**Branch:** `betterment/x10-site-098` 
+**Worktree:** `%TEMP%\spl-token-deploy-wt` 
+**Surface:** `docs/site` (home, products, pricing, rider, persist, hq, chrome.js, llms.txt) 
 **Gates:** commit on branch only. No push. No Fly (owner authorizes later).
 
 ## Pass 0 - audit scores (source walk)

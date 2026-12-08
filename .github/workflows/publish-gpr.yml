@@ -4,47 +4,47 @@
 # committed package.json files keep their npm names). Requires nothing but
 # the automatic GITHUB_TOKEN.
 #
-#   npm (canonical):  slid-phi, spl-pay-per-suite
-#   GPR (mirrors):    @ceedot-rock/slid-phi, @ceedot-rock/spl-pay-per-suite,
-#                     @ceedot-rock/phi-rest
+# npm (canonical): slid-phi, spl-pay-per-suite
+# GPR (mirrors): @ceedot-rock/slid-phi, @ceedot-rock/spl-pay-per-suite,
+# @ceedot-rock/phi-rest
 
 name: publish-gpr
 
 on:
-  push:
-    tags:
-      - "v*"
-  workflow_dispatch:
+ push:
+ tags:
+ - "v*"
+ workflow_dispatch:
 
 permissions:
-  contents: read
-  packages: write
+ contents: read
+ packages: write
 
 jobs:
-  publish:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        pkg:
-          - "."
-          - "packages/spl-pay-per-suite"
-          - "packages/phi-rest"
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "20"
-          registry-url: "https://npm.pkg.github.com"
-      - name: Mirror name to @ceedot-rock scope (CI checkout only)
-        working-directory: ${{ matrix.pkg }}
-        run: |
-          base="$(node -p "require('./package.json').name.split('/').pop()")"
-          npm pkg set "name=@ceedot-rock/$base"
-          npm pkg delete private
-          npm pkg set "publishConfig.registry=https://npm.pkg.github.com"
-          node -p "require('./package.json').name"
-      - run: npm publish
-        working-directory: ${{ matrix.pkg }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ publish:
+ runs-on: ubuntu-latest
+ strategy:
+ fail-fast: false
+ matrix:
+ pkg:
+ - "."
+ - "packages/spl-pay-per-suite"
+ - "packages/phi-rest"
+ steps:
+ - uses: actions/checkout@v7
+ - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+ with:
+ node-version: "20"
+ registry-url: "https://npm.pkg.github.com"
+ - name: Mirror name to @ceedot-rock scope (CI checkout only)
+ working-directory: ${{ matrix.pkg }}
+ run: |
+ base="$(node -p "require('./package.json').name.split('/').pop()")"
+ npm pkg set "name=@ceedot-rock/$base"
+ npm pkg delete private
+ npm pkg set "publishConfig.registry=https://npm.pkg.github.com"
+ node -p "require('./package.json').name"
+ - run: npm publish
+ working-directory: ${{ matrix.pkg }}
+ env:
+ NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

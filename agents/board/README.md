@@ -7,8 +7,8 @@
 
 ```bash
 cd SlidPhiLabs/agents/board
-python board.py meet              # interactive: reports, motions, rulings, minutes
-python board.py readout           # non-interactive: print + save minutes
+python board.py meet # interactive: reports, motions, rulings, minutes
+python board.py readout # non-interactive: print + save minutes
 python board.py record minutes/<file>.md "Motion title" deferred "note"
 python board.py ledger 5
 python -m unittest tests.test_board -v

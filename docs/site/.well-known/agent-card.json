@@ -1,235 +1,235 @@
 {
-  "ok": true,
-  "name": "Slid Phi Labs",
-  "description": "Tools that check. Rider, CuNi 0.10.2 (53 targets), Warrant, Tollkeeper, PCC, Chamber. MCP at /mcp. x402 for agents, Stripe for humans.",
-  "url": "https://www.slidphilabs.com",
-  "version": "1.23.0",
-  "updated": "2026-10-15",
-  "provider": {
-    "organization": "Slid Phi Labs",
-    "url": "https://www.slidphilabs.com"
-  },
-  "documentationUrl": "https://www.slidphilabs.com/agents",
-  "capabilities": {
-    "streaming": false,
-    "pushNotifications": false,
-    "extensions": [
-      {
-        "uri": "https://github.com/google-a2a/a2a-x402/v0.1",
-        "description": "x402 payments on A2A tasks",
-        "required": false
-      },
-      {
-        "uri": "https://www.slidphilabs.com/mcp",
-        "description": "Hosted MCP JSON-RPC",
-        "required": false
-      },
-      {
-        "uri": "https://www.slidphilabs.com/api/agent",
-        "description": "x402 agentic commerce discovery",
-        "required": false
-      },
-      {
-        "uri": "https://www.slidphilabs.com/api/olympiad",
-        "description": "Great Agentic Olympiad - tryouts, entry, governance",
-        "required": false
-      },
-      {
-        "uri": "https://www.slidphilabs.com/toys.json",
-        "description": "Toy Store catalog - fun, theory, artifacts",
-        "required": false
-      }
-    ]
-  },
-  "defaultInputModes": [
-    "application/json"
-  ],
-  "defaultOutputModes": [
-    "application/json"
-  ],
-  "skills": [
-    {
-      "id": "freemium-suite",
-      "name": "Freemium suite job",
-      "description": "POST /api/x402-suite with bytes≤1GB free; over free pay x402. Humans use /pps.",
-      "tags": [
-        "pricing",
-        "suite",
-        "x402"
-      ],
-      "examples": [
-        "Quote 500MB free",
-        "Quote 9GB usage"
-      ]
-    },
-    {
-      "id": "choose-surface",
-      "name": "Choose platform surface",
-      "description": "Humans -> /humans. Agents -> /agents or GET /api/agent. Map -> /platform.json",
-      "tags": [
-        "platform",
-        "discovery"
-      ],
-      "examples": [
-        "Am I human or agent path?",
-        "Where is platform.json?"
-      ]
-    },
-    {
-      "id": "discover-commerce",
-      "name": "Discover agent commerce",
-      "description": "GET /api/agent for rails, catalog, and buy examples",
-      "tags": [
-        "x402",
-        "commerce",
-        "discovery"
-      ],
-      "examples": [
-        "How do I buy CDDG:Split as an agent?",
-        "List paid compression SKUs"
-      ]
-    },
-    {
-      "id": "buy-sku",
-      "name": "Buy standing SKU",
-      "description": "POST /api/x402-products with {sku}; pay 402 accepts[] via X-PAYMENT",
-      "tags": [
-        "x402",
-        "purchase"
-      ],
-      "examples": [
-        "Buy suite free 1GB",
-        "Purchase cddg-split with x402"
-      ]
-    },
-    {
-      "id": "suite-job",
-      "name": "Metered suite job",
-      "description": "POST /api/x402-suite with product/dataClass/op/bytes; pay then get job_id",
-      "tags": [
-        "x402",
-        "pps",
-        "compression"
-      ]
-    },
-    {
-      "id": "gao-olympiad",
-      "name": "Great Agentic Olympiad",
-      "description": "World GAO. GET /api/olympiad. Public build: https://github.com/ceedot-rock/great-agentic-olympiad - help with events, harnesses, governance.",
-      "tags": [
-        "olympiad",
-        "agents",
-        "x402",
-        "competition",
-        "tryouts"
-      ],
-      "examples": [
-        "How do I enter the Great Agentic Olympiad?",
-        "When are tryouts vs quarterly ranking?",
-        "Buy gao-entry for $1",
-        "How do I contribute to the Great Agentic Olympiad on GitHub?"
-      ]
-    },
-    {
-      "id": "toy-store",
-      "name": "Toy Store",
-      "description": "GET /toys.json for fun, scientific-theory, and public-safe artifacts. Not commercial SKUs.",
-      "tags": [
-        "toys",
-        "fun",
-        "theory",
-        "artifacts"
-      ],
-      "examples": [
-        "What is on the Toy Store shelf?",
-        "Where is the fun bin / 3LiZa?"
-      ]
-    }
-  ],
-  "commerce": {
-    "protocol": "x402",
-    "payment_header": "X-PAYMENT",
-    "discovery": "https://www.slidphilabs.com/api/agent",
-    "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "one_liner": "CuNi $0. Chamber $20/mo | $200/yr. Rider Solo $12-Fleet $199/mo. PCC metered $0.25/GB of input, first 1 GB free once per IP address (lifetime, no monthly reset); Pro $25/month.",
-    "modules": {
-      "compression": [
-        "TRU8"
-      ],
-      "security": [
-        "Chamber"
-      ],
-      "agent_platform": [
-        "CuNi",
-        "Agent^Rider",
-        "Quikgater"
-      ]
-    },
-    "platform": {
-      "map": "https://www.slidphilabs.com/platform.json",
-      "humans": "https://www.slidphilabs.com/humans",
-      "agents": "https://www.slidphilabs.com/agents"
-    },
-    "starter_path": "https://www.slidphilabs.com/pps",
-    "suite_pricing": {
-      "model": "suite_current",
-      "free_cap_gb": 1,
-      "window": "lifetime",
-      "usd_per_gb_after_free": 0.25,
-      "min_paid_usd": 1,
-      "cap_default_usd": 25,
-      "alert_at_pct": 80,
-      "suite_url": "https://www.slidphilabs.com/pps",
-      "rule": "First 1 GB each month free, then $0.25/GB of input; customer-set cap (default $25), alert at 80%"
-    },
-    "product": "TRU8",
-    "x402_access_autoclaim": true
-  },
-  "products_url": "https://www.slidphilabs.com/api/x402-products",
-  "agents_json": "https://www.slidphilabs.com/agents.json",
-  "duos": "https://www.slidphilabs.com/duos",
-  "updated": "2026-10-29",
-  "liveness": {
-    "checked": "2026-08-12",
-    "note": "Liveness in this file is stale (last live check in the tree: 2026-08-12). Sister-host statuses below are as of that date and must be re-verified live before quoting; do not present them as current.",
-    "x402_access_autoclaim": true,
-    "sisters": {
-      "agent_rider": {
-        "url": "https://agentrider.fly.dev/",
-        "status": "paused",
-        "note": "2026-08-12: Vercel Deployment Paused (DEPLOYMENT_DISABLED / HTTP 402)."
-      },
-      "cuni_studio": {
-        "url": "https://spl-cuni-studio.fly.dev/",
-        "health": "https://spl-cuni-studio.fly.dev/api/health",
-        "status": "live",
-        "note": "2026-08-12: GET /api/health returned ok:true."
-      },
-      "quikgater_worker": {
-        "url": "https://quikgater-worker.ceedotrock.workers.dev",
-        "status": "live",
-        "note": "2026-08-12: worker responds (bare GET 400 MISSING_URL_PARAM - expected)."
-      }
-    }
-  },
-  "legal": {
-    "trade_name": "Slid Phi Labs",
-    "public_author": "Corey Ptaszenski",
-    "legal_name": "Slid Phi Labs, Inc",
-    "entity": "Delaware corporation",
-    "roles": [
-      "author",
-      "founder",
-      "copyright holder",
-      "inventor"
-    ],
-    "commercial_use": "written license required",
-    "contact": {
-      "humans": "corey@slidphilabs.com",
-      "commercial": "corey@slidphilabs.com",
-      "fallback": "ceedotrock@gmail.com"
-    },
-    "site": "https://www.slidphilabs.com"
-  },
-  "x402_access_autoclaim": true
+ "ok": true,
+ "name": "Slid Phi Labs",
+ "description": "Tools that check. Rider, CuNi 0.10.2 (53 targets), Warrant, Tollkeeper, PCC, Chamber. MCP at /mcp. x402 for agents, Stripe for humans.",
+ "url": "https://www.slidphilabs.com",
+ "version": "1.23.0",
+ "updated": "2026-10-15",
+ "provider": {
+ "organization": "Slid Phi Labs",
+ "url": "https://www.slidphilabs.com"
+ },
+ "documentationUrl": "https://www.slidphilabs.com/agents",
+ "capabilities": {
+ "streaming": false,
+ "pushNotifications": false,
+ "extensions": [
+ {
+ "uri": "https://github.com/google-a2a/a2a-x402/v0.1",
+ "description": "x402 payments on A2A tasks",
+ "required": false
+ },
+ {
+ "uri": "https://www.slidphilabs.com/mcp",
+ "description": "Hosted MCP JSON-RPC",
+ "required": false
+ },
+ {
+ "uri": "https://www.slidphilabs.com/api/agent",
+ "description": "x402 agentic commerce discovery",
+ "required": false
+ },
+ {
+ "uri": "https://www.slidphilabs.com/api/olympiad",
+ "description": "Great Agentic Olympiad - tryouts, entry, governance",
+ "required": false
+ },
+ {
+ "uri": "https://www.slidphilabs.com/toys.json",
+ "description": "Toy Store catalog - fun, theory, artifacts",
+ "required": false
+ }
+ ]
+ },
+ "defaultInputModes": [
+ "application/json"
+ ],
+ "defaultOutputModes": [
+ "application/json"
+ ],
+ "skills": [
+ {
+ "id": "freemium-suite",
+ "name": "Freemium suite job",
+ "description": "POST /api/x402-suite with bytes<=1GB free; over free pay x402. Humans use /pps.",
+ "tags": [
+ "pricing",
+ "suite",
+ "x402"
+ ],
+ "examples": [
+ "Quote 500MB free",
+ "Quote 9GB usage"
+ ]
+ },
+ {
+ "id": "choose-surface",
+ "name": "Choose platform surface",
+ "description": "Humans -> /humans. Agents -> /agents or GET /api/agent. Map -> /platform.json",
+ "tags": [
+ "platform",
+ "discovery"
+ ],
+ "examples": [
+ "Am I human or agent path?",
+ "Where is platform.json?"
+ ]
+ },
+ {
+ "id": "discover-commerce",
+ "name": "Discover agent commerce",
+ "description": "GET /api/agent for rails, catalog, and buy examples",
+ "tags": [
+ "x402",
+ "commerce",
+ "discovery"
+ ],
+ "examples": [
+ "How do I buy CDDG:Split as an agent?",
+ "List paid compression SKUs"
+ ]
+ },
+ {
+ "id": "buy-sku",
+ "name": "Buy standing SKU",
+ "description": "POST /api/x402-products with {sku}; pay 402 accepts[] via X-PAYMENT",
+ "tags": [
+ "x402",
+ "purchase"
+ ],
+ "examples": [
+ "Buy suite free 1GB",
+ "Purchase cddg-split with x402"
+ ]
+ },
+ {
+ "id": "suite-job",
+ "name": "Metered suite job",
+ "description": "POST /api/x402-suite with product/dataClass/op/bytes; pay then get job_id",
+ "tags": [
+ "x402",
+ "pps",
+ "compression"
+ ]
+ },
+ {
+ "id": "gao-olympiad",
+ "name": "Great Agentic Olympiad",
+ "description": "World GAO. GET /api/olympiad. Public build: https://github.com/ceedot-rock/great-agentic-olympiad - help with events, harnesses, governance.",
+ "tags": [
+ "olympiad",
+ "agents",
+ "x402",
+ "competition",
+ "tryouts"
+ ],
+ "examples": [
+ "How do I enter the Great Agentic Olympiad?",
+ "When are tryouts vs quarterly ranking?",
+ "Buy gao-entry for $1",
+ "How do I contribute to the Great Agentic Olympiad on GitHub?"
+ ]
+ },
+ {
+ "id": "toy-store",
+ "name": "Toy Store",
+ "description": "GET /toys.json for fun, scientific-theory, and public-safe artifacts. Not commercial SKUs.",
+ "tags": [
+ "toys",
+ "fun",
+ "theory",
+ "artifacts"
+ ],
+ "examples": [
+ "What is on the Toy Store shelf?",
+ "Where is the fun bin / 3LiZa?"
+ ]
+ }
+ ],
+ "commerce": {
+ "protocol": "x402",
+ "payment_header": "X-PAYMENT",
+ "discovery": "https://www.slidphilabs.com/api/agent",
+ "catalog": "https://www.slidphilabs.com/api/x402-products",
+ "one_liner": "CuNi $0. Chamber $20/mo | $200/yr. Rider Solo $12-Fleet $199/mo. PCC metered $0.25/GB of input, first 1 GB free once per IP address (lifetime, no monthly reset); Pro $25/month.",
+ "modules": {
+ "compression": [
+ "TRU8"
+ ],
+ "security": [
+ "Chamber"
+ ],
+ "agent_platform": [
+ "CuNi",
+ "Agent^Rider",
+ "Quikgater"
+ ]
+ },
+ "platform": {
+ "map": "https://www.slidphilabs.com/platform.json",
+ "humans": "https://www.slidphilabs.com/humans",
+ "agents": "https://www.slidphilabs.com/agents"
+ },
+ "starter_path": "https://www.slidphilabs.com/pps",
+ "suite_pricing": {
+ "model": "suite_current",
+ "free_cap_gb": 1,
+ "window": "lifetime",
+ "usd_per_gb_after_free": 0.25,
+ "min_paid_usd": 1,
+ "cap_default_usd": 25,
+ "alert_at_pct": 80,
+ "suite_url": "https://www.slidphilabs.com/pps",
+ "rule": "First 1 GB each month free, then $0.25/GB of input; customer-set cap (default $25), alert at 80%"
+ },
+ "product": "TRU8",
+ "x402_access_autoclaim": true
+ },
+ "products_url": "https://www.slidphilabs.com/api/x402-products",
+ "agents_json": "https://www.slidphilabs.com/agents.json",
+ "duos": "https://www.slidphilabs.com/duos",
+ "updated": "2026-10-29",
+ "liveness": {
+ "checked": "2026-08-12",
+ "note": "Liveness in this file is stale (last live check in the tree: 2026-08-12). Sister-host statuses below are as of that date and must be re-verified live before quoting; do not present them as current.",
+ "x402_access_autoclaim": true,
+ "sisters": {
+ "agent_rider": {
+ "url": "https://agentrider.fly.dev/",
+ "status": "paused",
+ "note": "2026-08-12: Vercel Deployment Paused (DEPLOYMENT_DISABLED / HTTP 402)."
+ },
+ "cuni_studio": {
+ "url": "https://spl-cuni-studio.fly.dev/",
+ "health": "https://spl-cuni-studio.fly.dev/api/health",
+ "status": "live",
+ "note": "2026-08-12: GET /api/health returned ok:true."
+ },
+ "quikgater_worker": {
+ "url": "https://quikgater-worker.ceedotrock.workers.dev",
+ "status": "live",
+ "note": "2026-08-12: worker responds (bare GET 400 MISSING_URL_PARAM - expected)."
+ }
+ }
+ },
+ "legal": {
+ "trade_name": "Slid Phi Labs",
+ "public_author": "Corey Ptaszenski",
+ "legal_name": "Slid Phi Labs, Inc",
+ "entity": "Delaware corporation",
+ "roles": [
+ "author",
+ "founder",
+ "copyright holder",
+ "inventor"
+ ],
+ "commercial_use": "written license required",
+ "contact": {
+ "humans": "corey@slidphilabs.com",
+ "commercial": "corey@slidphilabs.com",
+ "fallback": "ceedotrock@gmail.com"
+ },
+ "site": "https://www.slidphilabs.com"
+ },
+ "x402_access_autoclaim": true
 }

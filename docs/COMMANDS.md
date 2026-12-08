@@ -69,7 +69,7 @@ git pull
 ```bash
 git stash
 git pull
-git stash pop   # optional
+git stash pop # optional
 ```
 
 ### After pull - automation files
@@ -98,8 +98,8 @@ npm i @slidphi/spl-pay-per-suite
 ```bash
 cd ~/SlidPhiLabs
 git pull
-cat package.json | head -5    # check "version"
-npm test                      # if tests exist
+cat package.json | head -5 # check "version"
+npm test # if tests exist
 npm publish --access public
 npm view slid-phi version
 ```
@@ -118,11 +118,11 @@ npm view slid-phi version
 ### npm scripts
 
 ```bash
-npm run version:patch    # x.y.Z + 1  (package.json only)
-npm run version:minor    # x.Y.0
-npm run version:major    # X.0.0
+npm run version:patch # x.y.Z + 1 (package.json only)
+npm run version:minor # x.Y.0
+npm run version:major # X.0.0
 
-npm run release:patch    # bump + test + publish
+npm run release:patch # bump + test + publish
 npm run release:minor
 npm run release:major
 ```
@@ -132,10 +132,10 @@ npm run release:major
 ```bash
 chmod +x scripts/release.sh
 
-./scripts/release.sh patch     # bump patch, test, publish
+./scripts/release.sh patch # bump patch, test, publish
 ./scripts/release.sh minor
 ./scripts/release.sh major
-./scripts/release.sh publish   # publish current version only
+./scripts/release.sh publish # publish current version only
 ```
 
 ### Manual bump only
@@ -169,9 +169,9 @@ import { encode, decode, OMNI_META } from 'slid-phi'
 
 encode('universe', ids, { M: 10000 })
 encode('gaps', sortedIds)
-encode('dense', ids)              // default profile: auto
+encode('dense', ids) // default profile: auto
 encode('interp', sortedUnique)
-decode(frame)                     // frame has bytes + bitLen
+decode(frame) // frame has bytes + bitLen
 ```
 
 ---
@@ -220,8 +220,8 @@ npm view slid-phi version
 ## 10. Don't
 
 ```bash
-cd \~/SlidPhiLabs          # wrong - escapes ~
-npm publish                # if version already on npm
+cd \~/SlidPhiLabs # wrong - escapes ~
+npm publish # if version already on npm
 # paste recovery codes in chat
 # claim compression below ideal minimum on uniform 1..10k
 ```

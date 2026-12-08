@@ -28,39 +28,39 @@
 </head>
 <body>
 <main id="main" style="max-width:28rem;margin:2rem auto;padding:0 1.1rem 3rem">
-  <p style="letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:#7a5a12">One account</p>
-  <h1 style="font-size:1.8rem;margin:.3rem 0 .6rem">Sign up</h1>
-  <p style="margin:0 0 1rem;color:#3d3d39">One free account. The same login opens every door on this site. No card on this page.</p>
-  <p style="color:#5c5c57">Name, email, password. Then every door uses this login. Free.</p>
-  <form id="f" style="margin-top:1.2rem;display:grid;gap:.7rem">
-    <label>Name<input name="name" autocomplete="name" required style="width:100%;padding:.7rem;margin-top:.25rem"/></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required style="width:100%;padding:.7rem;margin-top:.25rem"/></label>
-    <label>Password (8+)<input name="password" type="password" autocomplete="new-password" minlength="8" required style="width:100%;padding:.7rem;margin-top:.25rem"/></label>
-    <button type="submit" style="padding:.85rem;font-weight:700;background:#141413;color:#141413;border:0;border-radius:8px;cursor:pointer">Create account</button>
-  </form>
-  <p id="err" style="color:#b42318;min-height:1.2em"></p>
-  <p>Already have one? <a id="login-link" href="/login">Log in</a></p>
+ <p style="letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:#7a5a12">One account</p>
+ <h1 style="font-size:1.8rem;margin:.3rem 0 .6rem">Sign up</h1>
+ <p style="margin:0 0 1rem;color:#3d3d39">One free account. The same login opens every door on this site. No card on this page.</p>
+ <p style="color:#5c5c57">Name, email, password. Then every door uses this login. Free.</p>
+ <form id="f" style="margin-top:1.2rem;display:grid;gap:.7rem">
+ <label>Name<input name="name" autocomplete="name" required style="width:100%;padding:.7rem;margin-top:.25rem"/></label>
+ <label>Email<input name="email" type="email" autocomplete="email" required style="width:100%;padding:.7rem;margin-top:.25rem"/></label>
+ <label>Password (8+)<input name="password" type="password" autocomplete="new-password" minlength="8" required style="width:100%;padding:.7rem;margin-top:.25rem"/></label>
+ <button type="submit" style="padding:.85rem;font-weight:700;background:#141413;color:#141413;border:0;border-radius:8px;cursor:pointer">Create account</button>
+ </form>
+ <p id="err" style="color:#b42318;min-height:1.2em"></p>
+ <p>Already have one? <a id="login-link" href="/login">Log in</a></p>
 </main>
 <script src="/assets/chrome.js?v=54" defer></script>
 <script src="/assets/lab-auth.js?v=50"></script>
 <script>
 (function () {
-  const q = location.search;
-  document.getElementById("login-link").href = "/login" + q;
-  document.getElementById("f").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const err = document.getElementById("err");
-    err.textContent = "";
-    const j = await SPLAuth.signup({ name: fd.get("name"), email: fd.get("email"), password: fd.get("password") });
-    if (!j.ok) {
-      err.textContent = j.error === "email_taken" ? "That email is already in. Log in." : (j.error || "Could not sign up");
-      return;
-    }
-    // Sent here from another page: go back there. Otherwise: the welcome page.
-    if (new URLSearchParams(location.search).get("next")) SPLAuth.goAfter(j.token);
-    else location.href = "/welcome";
-  });
+ const q = location.search;
+ document.getElementById("login-link").href = "/login" + q;
+ document.getElementById("f").addEventListener("submit", async (e) => {
+ e.preventDefault();
+ const fd = new FormData(e.target);
+ const err = document.getElementById("err");
+ err.textContent = "";
+ const j = await SPLAuth.signup({ name: fd.get("name"), email: fd.get("email"), password: fd.get("password") });
+ if (!j.ok) {
+ err.textContent = j.error === "email_taken" ? "That email is already in. Log in." : (j.error || "Could not sign up");
+ return;
+ }
+ // Sent here from another page: go back there. Otherwise: the welcome page.
+ if (new URLSearchParams(location.search).get("next")) SPLAuth.goAfter(j.token);
+ else location.href = "/welcome";
+ });
 })();
 </script>
 </body>

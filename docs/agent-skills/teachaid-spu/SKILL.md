@@ -3,15 +3,15 @@ name: teachaid-spu
 description: Discover and use Slid Phi University (SPU) powered by the TEACHAiD engine - personal teacher, curriculum, school factory, bursar, and double-entry books. Dual doors for humans and agents.
 version: 1.0.0
 metadata:
-  openclaw:
-    requires:
-      bins:
-        - curl
-    os: ["linux", "darwin", "win32"]
-  clawdbot:
-    requires:
-      bins:
-        - curl
+ openclaw:
+ requires:
+ bins:
+ - curl
+ os: ["linux", "darwin", "win32"]
+ clawdbot:
+ requires:
+ bins:
+ - curl
 ---
 
 # TEACHAiD | Slid Phi University (SPU)
@@ -47,7 +47,7 @@ curl -sL https://teachaid.fly.dev/llms-full.txt
 ### Teaching
 - Personal teacher via `POST /api/chat` (modes: meet | explain | continue | ask | check)
 - Not a password-gate game - open materials, mastery at 91-100
-- Curriculum create/append via `POST /api/curriculum` (needs ≥ ~40 chars of material)
+- Curriculum create/append via `POST /api/curriculum` (needs >= ~40 chars of material)
 - Neural TTS via `POST /api/tts`
 - Tracks: foundations | coding101 | college
 
@@ -85,8 +85,8 @@ curl -sL https://teachaid.fly.dev/api/host
 
 # Chat contract (expects a real question)
 curl -sL -X POST https://teachaid.fly.dev/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message":"What is SPU?"}'
+ -H "Content-Type: application/json" \
+ -d '{"message":"What is SPU?"}'
 ```
 
 ## Related lab surfaces

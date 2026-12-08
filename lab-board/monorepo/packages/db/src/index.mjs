@@ -21,12 +21,12 @@ export const LEDGER_POINTER = join(pkgRoot, "ledger.sql");
 
 /** Absolute path to the identity ledger schema (repo layout). */
 export const LEDGER_SCHEMA = join(
-  pkgRoot,
-  "..",
-  "..",
-  "..",
-  "identity",
-  "ledger.sql",
+ pkgRoot,
+ "..",
+ "..",
+ "..",
+ "identity",
+ "ledger.sql",
 );
 
 /**
@@ -34,7 +34,7 @@ export const LEDGER_SCHEMA = join(
  * @returns {string} Schema text (both ledger tables, idempotent DDL).
  */
 export function readLedgerSchema() {
-  return readFileSync(LEDGER_SCHEMA, "utf8");
+ return readFileSync(LEDGER_SCHEMA, "utf8");
 }
 
 /**
@@ -42,7 +42,7 @@ export function readLedgerSchema() {
  * @returns {string} Pointer file contents.
  */
 export function readLedgerPointer() {
-  return readFileSync(LEDGER_POINTER, "utf8");
+ return readFileSync(LEDGER_POINTER, "utf8");
 }
 
 /**
@@ -51,9 +51,9 @@ export function readLedgerPointer() {
  * @returns {string[]} Table names from `create table if not exists` lines.
  */
 export function ledgerTables(sql = readLedgerSchema()) {
-  return [...String(sql).matchAll(/create table if not exists (\w+)/gi)].map(
-    (m) => m[1],
-  );
+ return [...String(sql).matchAll(/create table if not exists (\w+)/gi)].map(
+ (m) => m[1],
+ );
 }
 
 /**
@@ -65,15 +65,15 @@ export function ledgerTables(sql = readLedgerSchema()) {
  * @throws {Error} `ledger schema drift: ...` naming what is missing.
  */
 export function assertLedgerSchema(sql = readLedgerSchema()) {
-  const text = String(sql);
-  const tables = ledgerTables(text);
-  const expected = ["agent_identity", "identity_receipt"];
-  const missing = expected.filter((t) => !tables.includes(t));
-  if (missing.length > 0) {
-    throw new Error(`ledger schema drift: missing table(s) ${missing.join(", ")}`);
-  }
-  if (!text.includes("references agent_identity(agent_id)")) {
-    throw new Error("ledger schema drift: missing identity_receipt foreign key");
-  }
-  return tables;
+ const text = String(sql);
+ const tables = ledgerTables(text);
+ const expected = ["agent_identity", "identity_receipt"];
+ const missing = expected.filter((t) => !tables.includes(t));
+ if (missing.length > 0) {
+ throw new Error(`ledger schema drift: missing table(s) ${missing.join(", ")}`);
+ }
+ if (!text.includes("references agent_identity(agent_id)")) {
+ throw new Error("ledger schema drift: missing identity_receipt foreign key");
+ }
+ return tables;
 }

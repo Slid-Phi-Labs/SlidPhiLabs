@@ -1,8 +1,8 @@
 # SlidPhiLabs | Encode/Decode Swarm Report
 
-**Agents:** 200 encode tracks | 200 decode tracks (family-batched)  
-**Date:** 2026-07-29  
-**Baseline:** classic Fib ~17.23 bits @ uniform M=10k | Shannon ≈13.29
+**Agents:** 200 encode tracks | 200 decode tracks (family-batched) 
+**Date:** 2026-07-29 
+**Baseline:** classic Fib ~17.23 bits @ uniform M=10k | Shannon ~=13.29
 
 ---
 
@@ -10,15 +10,15 @@
 
 | Workload | Winner | Avg bits | vs classic |
 |----------|--------|----------|------------|
-| Uniform 1..5k codebook | **hybrid (≤1x `11`)** | 13.43 | **−15.1%** |
-| Uniform + terminator | hybrid+`111` | 16.43 | vs classic+`11` 17.81 (**−7.8%**) |
-| Hybrid + low-bits k=4 | **15.35** | vs classic 15.81 (**−2.9%**) |
+| Uniform 1..5k codebook | **hybrid (<=1x `11`)** | 13.43 | **-15.1%** |
+| Uniform + terminator | hybrid+`111` | 16.43 | vs classic+`11` 17.81 (**-7.8%**) |
+| Hybrid + low-bits k=4 | **15.35** | vs classic 15.81 (**-2.9%**) |
 | Geometric p=0.2 (postings) | classic Fib | 3.13 | beats Rice-k (3.70+) |
 | Geometric p=0.5 | classic Fib | 1.82 | beats all Rice/Elias tested |
 
 **Takeaway**
 
-1. **Posting-list deltas (geometric):** classic Zeckendorf Fib is already best among universal codes tested (Rice k=0..5, Elias γ). Do not replace it with Golomb for pure geometric d-gaps.
+1. **Posting-list deltas (geometric):** classic Zeckendorf Fib is already best among universal codes tested (Rice k=0..5, Elias ). Do not replace it with Golomb for pure geometric d-gaps.
 2. **Dense integer sets / uniform:** allowing **one consecutive `11`** in the codeword densifies the codebook ~15%. Self-delimiting with terminator `111` + **low-bits binary (k=3..4)** recovers a clean hybrid win matching the product thesis (~3-8% depending on framing).
 3. **Gap unary** is bit-length equivalent to classic Fib (same Zeckendorf support) - useful representation, not a ratio win.
 4. **rANS on single-int gaps** loses to header overhead; only helps in **large blocks** (32-64 ints) where it approaches classic.
@@ -37,7 +37,7 @@
 | E126-175 | gaps Rice k=1,2 | Lossless; worse than classic on geo |
 | E176-200 | Tribonacci greedy | Smaller bits but **incomplete RT** - deferred v2 |
 | E-ANS | static rANS on gaps | Overhead-dominated for single ints |
-| E-H11 | ≤1 consecutive `11` codebook | **Best dense codebook** |
+| E-H11 | <=1 consecutive `11` codebook | **Best dense codebook** |
 | E-H11+k | hybrid11 + k low bits | **Best practical hybrid** at k=3..4 |
 
 ---
@@ -59,9 +59,9 @@ Decode priority: keep **TABLE256** path for classic (0.25 ops/bit claim). Hybrid
 
 Published product numbers (M=10k):
 
-- Shannon ≈13.29  
-- Classic ≈18.23  
-- Hybrid ≈17.45 (**~4.3%** smaller)
+- Shannon ~=13.29 
+- Classic ~=18.23 
+- Hybrid ~=17.45 (**~4.3%** smaller)
 
 Swarm convention differences (Fib indexing / terminator accounting) shift absolute levels by ~1 bit, but **relative hybrid win holds** under the "one `11` + `111` + low-bits" construction.
 
@@ -71,9 +71,9 @@ Skip any Fib base -> coverage 100%->76% (confirmed earlier brute force).
 
 ## Next ship targets
 
-1. **v1.1 hybrid encoder/decoder** - codebook or generative "at most one `11`" + `111` + k=4 low bits; full RT tests.  
-2. **TABLE256** for classic + hybrid core (encode & decode).  
-3. **Tribonacci complete system** (v2) once representation is proven unique.  
+1. **v1.1 hybrid encoder/decoder** - codebook or generative "at most one `11`" + `111` + k=4 low bits; full RT tests. 
+2. **TABLE256** for classic + hybrid core (encode & decode). 
+3. **Tribonacci complete system** (v2) once representation is proven unique. 
 4. Keep classic as default for **geometric postings**; hybrid as default for **dense/uniform integer streams**.
 
 ---

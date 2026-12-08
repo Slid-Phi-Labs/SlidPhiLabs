@@ -23,18 +23,18 @@ import { existsSync, readFileSync } from "node:fs";
 export const CORRUPT_STORE = "corrupt_store";
 
 export class CorruptStoreError extends Error {
-  constructor(path, cause) {
-    const detail = cause && (cause.message || cause) ? String(cause.message || cause) : "unparseable";
-    super(`corrupt store: ${String(path)}: ${detail}`);
-    this.name = "CorruptStoreError";
-    this.code = "CORRUPT_STORE";
-    this.path = String(path);
-    if (cause !== undefined) this.cause = cause;
-  }
+ constructor(path, cause) {
+ const detail = cause && (cause.message || cause) ? String(cause.message || cause) : "unparseable";
+ super(`corrupt store: ${String(path)}: ${detail}`);
+ this.name = "CorruptStoreError";
+ this.code = "CORRUPT_STORE";
+ this.path = String(path);
+ if (cause !== undefined) this.cause = cause;
+ }
 }
 
 export function isCorruptStoreError(e) {
-  return !!e && (e instanceof CorruptStoreError || e.code === "CORRUPT_STORE" || e.name === "CorruptStoreError");
+ return !!e && (e instanceof CorruptStoreError || e.code === "CORRUPT_STORE" || e.name === "CorruptStoreError");
 }
 
 /**
@@ -42,19 +42,19 @@ export function isCorruptStoreError(e) {
  * corrupt content throws CorruptStoreError (never a blank store).
  */
 export function loadJson(path, fallback) {
-  const f = String(path);
-  if (!existsSync(f)) return typeof fallback === "function" ? fallback() : fallback;
-  let raw;
-  try {
-    raw = readFileSync(f, "utf8");
-  } catch (e) {
-    throw new CorruptStoreError(f, e);
-  }
-  try {
-    return JSON.parse(raw);
-  } catch (e) {
-    throw new CorruptStoreError(f, e);
-  }
+ const f = String(path);
+ if (!existsSync(f)) return typeof fallback === "function" ? fallback() : fallback;
+ let raw;
+ try {
+ raw = readFileSync(f, "utf8");
+ } catch (e) {
+ throw new CorruptStoreError(f, e);
+ }
+ try {
+ return JSON.parse(raw);
+ } catch (e) {
+ throw new CorruptStoreError(f, e);
+ }
 }
 
 /**
@@ -62,10 +62,10 @@ export function loadJson(path, fallback) {
  * integers only; amounts below min fail closed with "bad_amount".
  */
 export function checkAmountCents(value, { min = 1 } = {}) {
-  const n = Math.floor(Number(value));
-  if (!Number.isSafeInteger(n)) return { ok: false, error: "bad_amount" };
-  const lo = Math.floor(Number(min));
-  if (!Number.isSafeInteger(lo)) return { ok: false, error: "bad_amount" };
-  if (n < lo) return { ok: false, error: "bad_amount" };
-  return { ok: true, cents: n };
+ const n = Math.floor(Number(value));
+ if (!Number.isSafeInteger(n)) return { ok: false, error: "bad_amount" };
+ const lo = Math.floor(Number(min));
+ if (!Number.isSafeInteger(lo)) return { ok: false, error: "bad_amount" };
+ if (n < lo) return { ok: false, error: "bad_amount" };
+ return { ok: true, cents: n };
 }

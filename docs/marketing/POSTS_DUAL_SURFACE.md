@@ -20,17 +20,17 @@ We got tired of sites that are only marketing OR only JSON.
 
 Slid Phi Labs is one platform with two attack vectors:
 
-• Pub Facing (humans): free web compress, standings, suite quotes, $9 try gate
-  https://www.slidphilabs.com/humans
+- Pub Facing (humans): free web compress, standings, suite quotes, $9 try gate
+ https://www.slidphilabs.com/humans
 
-• Agentic Minded (agents): GET /api/welcome -> /api/agent -> x402 catalog
-  https://www.slidphilabs.com/agents
-  https://www.slidphilabs.com/api/agent
-  https://www.slidphilabs.com/platform.json
+- Agentic Minded (agents): GET /api/welcome -> /api/agent -> x402 catalog
+ https://www.slidphilabs.com/agents
+ https://www.slidphilabs.com/api/agent
+ https://www.slidphilabs.com/platform.json
 
 Modules under both doors:
-  Compression (SPL Codec + CDDG)
-  Agent platform (CuNi | Agent^Rider | Quikgater)
+ Compression (SPL Codec + CDDG)
+ Agent platform (CuNi | Agent^Rider | Quikgater)
 
 IP guard: public outcomes only - no private process dumps.
 

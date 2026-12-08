@@ -26,9 +26,9 @@ Pay: https://www.slidphilabs.com/api/agent
 Live: https://spl-lab-agent.fly.dev/ | canonical catalog https://www.slidphilabs.com/.well-known/ai-products.json
 
 ```
-POST /v1/check      { "source": "say(1)" }
-POST /v1/translate  { "source": "print(1)", "from": "py", "to": "js" }
-POST /v1/squeeze    { "data_b64": "..." }
+POST /v1/check { "source": "say(1)" }
+POST /v1/translate { "source": "print(1)", "from": "py", "to": "js" }
+POST /v1/squeeze { "data_b64": "..." }
 ```
 
 Receipt always has `verb`, `ok`, `source_hash`, `pin`. `source_hash` is the SHA-256 of the raw input (UTF-8 for source verbs). `retry` is false on refuse. **402** on POST `/v1/check|translate|squeeze` without `Payment-Signature` or `X-PAYMENT`. Health, readiness, and catalog stay free.

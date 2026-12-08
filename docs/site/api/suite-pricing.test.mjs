@@ -1,14 +1,14 @@
 /** Suite pricing tests. Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE. */
 import assert from "node:assert/strict";
 import {
-  computeQuote, FREE_BYTES, FREE_GB, CENTS_PER_GB, PRO_CENTS_PER_GB, MIN_PAID_CENTS,
-  DEFAULT_CAP_CENTS, ALERT_FRACTION, capStatus, includedBytesForSku,
+ computeQuote, FREE_BYTES, FREE_GB, CENTS_PER_GB, PRO_CENTS_PER_GB, MIN_PAID_CENTS,
+ DEFAULT_CAP_CENTS, ALERT_FRACTION, capStatus, includedBytesForSku,
 } from "./suite-pricing.js";
 import { PRODUCT_CATALOG, SKU_ALIASES, resolveSku } from "./lib/payments-rails.js";
 
 const gib = 1024 * 1024 * 1024;
 
-// ---- Suite unpaid: 1 GB free once per address (lifetime), then 25¢/GB (20¢ bulk) ----
+// ---- Suite unpaid: 1 GB free once per address (lifetime), then 25c/GB (20c bulk) ----
 const under = computeQuote({ bytes: FREE_BYTES, used_bytes: 0 });
 assert.equal(under.free, true);
 assert.equal(under.amount_cents, 0);
@@ -18,26 +18,26 @@ assert.equal(atCap.free, true);
 
 const oneOver = computeQuote({ bytes: 1 * gib, used_bytes: FREE_BYTES });
 assert.equal(oneOver.free, false);
-assert.equal(oneOver.amount_cents, MIN_PAID_CENTS, "1 GB over is 25¢, min $0.25");
+assert.equal(oneOver.amount_cents, MIN_PAID_CENTS, "1 GB over is 25c, min $0.25");
 assert.equal(oneOver.breakdown.rates.usd_per_gb, 0.25);
 
 const twenty = computeQuote({ bytes: 20 * gib, used_bytes: 0 });
 assert.equal(twenty.free, false);
 {
-  const expect = Math.round(((20 * gib - FREE_BYTES) / gib) * 25);
-  assert.equal(twenty.breakdown.usage_cents, expect, "over first 1 GB free at 25¢");
-  assert.equal(twenty.amount_cents, expect);
+ const expect = Math.round(((20 * gib - FREE_BYTES) / gib) * 25);
+ assert.equal(twenty.breakdown.usage_cents, expect, "over first 1 GB free at 25c");
+ assert.equal(twenty.amount_cents, expect);
 }
 
 assert.equal(FREE_BYTES, Math.round(1 * gib));
 assert.equal(CENTS_PER_GB, 25);
 assert.equal(PRO_CENTS_PER_GB, 20);
 
-// Pro plan: 100 GB included, then 20¢/GB
+// Pro plan: 100 GB included, then 20c/GB
 const proUnder = computeQuote({ bytes: 10 * gib, used_bytes: 0, sku: "pcc-pro" });
 assert.equal(proUnder.free, true, "Pro includes 100 GB");
 const proOver = computeQuote({ bytes: 120 * gib, used_bytes: 0, sku: "pcc-pro" });
-assert.equal(proOver.breakdown.usage_cents, 400, "20 GB over at 20¢ = 400");
+assert.equal(proOver.breakdown.usage_cents, 400, "20 GB over at 20c = 400");
 assert.equal(proOver.amount_cents, 400);
 const proYear = computeQuote({ bytes: 10 * gib, used_bytes: 0, sku: "pcc-pro-year" });
 assert.equal(proYear.free, true, "Pro annual includes 100 GB/month");
@@ -45,7 +45,7 @@ assert.equal(proYear.free, true, "Pro annual includes 100 GB/month");
 // Lab Pass carries NO included GB (compression out of the bundle)
 const labPass = computeQuote({ bytes: 10 * gib, used_bytes: 0, sku: "lab-pass" });
 assert.equal(labPass.free, false, "Lab Pass unlocks no Pro allowance");
-assert.equal(labPass.breakdown.usage_cents, Math.round(((10 * gib - FREE_BYTES) / gib) * 25), "over first 1 GB free at 25¢");
+assert.equal(labPass.breakdown.usage_cents, Math.round(((10 * gib - FREE_BYTES) / gib) * 25), "over first 1 GB free at 25c");
 assert.equal(includedBytesForSku("lab-pass"), FREE_BYTES);
 
 // Retired gc-* SKUs fall back to the unpaid free cap
@@ -59,7 +59,7 @@ const d40 = computeQuote({ bytes: 40 * gib, op: "decompress" }).amount_cents;
 const r40 = computeQuote({ bytes: 40 * gib, op: "roundtrip" }).amount_cents;
 assert.equal(c40, d40);
 assert.equal(d40, r40);
-assert.equal(c40, Math.round(((40 * gib - FREE_BYTES) / gib) * 25), "over first 1 GB free at 25¢");
+assert.equal(c40, Math.round(((40 * gib - FREE_BYTES) / gib) * 25), "over first 1 GB free at 25c");
 
 // Cap / alert: default $25 cap, alert at 80% ($20)
 const cap = capStatus({ spent_cents: 2000, cap_cents: DEFAULT_CAP_CENTS });
@@ -104,9 +104,9 @@ assert.equal(price("grant-volume"), 39000);
 
 // Retired SKUs stay retired
 for (const sku of ["gc-day", "gc-month", "gc-year", "psi-month", "psi-year",
-  "warrant-month", "warrant-year", "rider-bundle", "rider-crew", "rider-shop",
-  "foundry-plus"]) {
-  assert.equal(PRODUCT_CATALOG[sku].retired, true, `${sku} retired`);
+ "warrant-month", "warrant-year", "rider-bundle", "rider-crew", "rider-shop",
+ "foundry-plus"]) {
+ assert.equal(PRODUCT_CATALOG[sku].retired, true, `${sku} retired`);
 }
 // Retired aliases resolve to the new SKUs
 assert.equal(resolveSku("gc-month"), "pcc-pro");
@@ -174,20 +174,20 @@ assert.equal(PRODUCT_CATALOG["psi-meter"].meter.included_tokens_saved, 50000000)
 
 // Claims ledger: no grant text names an unrecovered build; no one-fifth; no hosted-compression framing
 for (const [sku, p] of Object.entries(PRODUCT_CATALOG)) {
-  const text = `${p.name || ""} ${p.blurb || ""}`;
-  assert.ok(!text.includes("43,724,575") && !text.includes("45,813,567"),
-    `${sku} grant text names an unrecovered build`);
-  assert.ok(!text.includes("one-fifth"), `${sku} carries the one-fifth claim`);
-  if (!p.retired) {
-    assert.ok(!text.toLowerCase().includes("hosted compression") &&
-      !text.toLowerCase().includes("hosted compressor"), `${sku} hosted framing`);
-  }
+ const text = `${p.name || ""} ${p.blurb || ""}`;
+ assert.ok(!text.includes("43,724,575") && !text.includes("45,813,567"),
+ `${sku} grant text names an unrecovered build`);
+ assert.ok(!text.includes("one-fifth"), `${sku} carries the one-fifth claim`);
+ if (!p.retired) {
+ assert.ok(!text.toLowerCase().includes("hosted compression") &&
+ !text.toLowerCase().includes("hosted compressor"), `${sku} hosted framing`);
+ }
 }
 // TNSSRC grant names 0.1.0 only
 assert.ok(PRODUCT_CATALOG["tnssrc-grant"].blurb.includes("0.1.0"));
 
 console.log("suite-pricing + price-truth OK", {
-  twenty: twenty.amount_display,
-  proOver: proOver.amount_display,
-  labPass: labPass.amount_display,
+ twenty: twenty.amount_display,
+ proOver: proOver.amount_display,
+ labPass: labPass.amount_display,
 });

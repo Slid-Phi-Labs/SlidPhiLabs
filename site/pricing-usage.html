@@ -58,18 +58,18 @@
 <h2>One Rider credential gates metered usage.</h2>
 <p>Register (<code>POST /api/agents</code>) -> you hold a vault key (<code>ar_</code>, shown once) -> exchange it (<code>POST /api/rider/issue</code>) for a short-lived Rider JWT (ES256, iss agentrider.dev, 15-minute TTL) -> send it as <code>X-Agent-Rider</code> on metered calls. Funded riders settle; sandbox riders are read/verify-only (funded settle returns <code>sandbox_forbidden</code>). Verify via <code>/.well-known/jwks.json</code> or <code>POST /api/rider/verify</code>. Refusals carry <code>{error, issue_url, docs_url}</code> plus a Rider challenge - agents can self-serve the fix. Caller-pays keys (merchant/platform) cover server-side calls.</p>
 <pre>curl -X POST https://agentrider.fly.dev/api/agents \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"my-agent","type":"human"}'
+ -H 'Content-Type: application/json' \
+ -d '{"name":"my-agent","type":"human"}'
 # -&gt; {"api_key":"ar_... (shown once)","agent_id":"..."}
 
 curl -X POST https://agentrider.fly.dev/api/rider/issue \
-  -H "Authorization: Bearer ar_..." \
+ -H "Authorization: Bearer ar_..." \
 # -&gt; short-lived Rider JWT (ES256, 15-minute TTL)
 
 curl https://agentrider.fly.dev/api/mcp \
-  -H 'Content-Type: application/json' \
-  -H "X-Agent-Rider: &lt;rider-jwt&gt;" \
-  -d '{"method":"tools/list"}'</pre>
+ -H 'Content-Type: application/json' \
+ -H "X-Agent-Rider: &lt;rider-jwt&gt;" \
+ -d '{"method":"tools/list"}'</pre>
 </section>
 <footer class="spl-foot">
 <p>Hosted at www.slidphilabs.com (primary). License: AGPL-3.0-or-later OR commercial.</p>

@@ -3,9 +3,9 @@
 Single-source modules every lab runner imports (path-relative, no installs):
 
 - `acn.py` - seat discipline: load `seat.json`, warrant checks,
-  spend-cap checks, seat status, AcN receipts into the ledger.
+ spend-cap checks, seat status, AcN receipts into the ledger.
 - `psi.py` - experience memory: `remember(home, d, c, o)` appends a
-  lesson to `observatory.jsonl`; `recall(home, n)` reads them back.
+ lesson to `observatory.jsonl`; `recall(home, n)` reads them back.
 
 Import from any runner:
 

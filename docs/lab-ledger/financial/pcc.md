@@ -13,9 +13,9 @@ Updated 2026-11-02. Source: `licensing.json`, funding figures, STATUS.md.
 - 2026-08-10: standings v1.2.2 benches public; Try Gate language removed.
 - 2026-08-13: TRU8 locked as the only public compression face.
 - 2026-08-27: Combined GC floated as the one SKU ($9/$49/$490) - later
-  superseded by PCC seat pricing.
+ superseded by PCC seat pricing.
 - 2026-09-09: dual-licensed hosted compression shipped, .pcc archives,
-  press, npm clients (`316674d`).
+ press, npm clients (`316674d`).
 - 2026-09-11: PCC confirmed as the product face, AWARE -> alias (#15).
 - 2026-09-23: honest Silesia meter 51,498,645 published (not TNSSRC 43.7M).
 - 2026-10-28: price truth sweep era (retired ladder $369/$37); Lab Pass path separate.

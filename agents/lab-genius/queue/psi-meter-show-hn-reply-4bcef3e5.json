@@ -1,28 +1,28 @@
 {
-  "id": "psi-meter-show-hn-reply-4bcef3e5",
-  "cycle": "cycle-20261207T011150Z",
-  "product": "psi-meter",
-  "artifact": "show-hn-reply",
-  "score": 1.01,
-  "price": "$79/seat/mo \u00b7 $790/yr",
-  "checkout": "https://www.slidphilabs.com/pay?sku=psi-meter",
-  "channels": [
-    "hn",
-    "x",
-    "linkedin",
-    "lab-blog"
-  ],
-  "claims": [
-    "psi_meter_79_790",
-    "persist_0.25_session_1_per_1m",
-    "oct2026_lab_profile_116_vs_631"
-  ],
-  "gaps": [
-    "customer_logo",
-    "public_case_study"
-  ],
-  "status": "queued",
-  "flags": [],
-  "draft": "drafts/psi-meter-show-hn-reply-4bcef3e5.md",
-  "next_owner": "Approve then hand to AdSwarm publish, or edit and re-cycle."
+ "id": "psi-meter-show-hn-reply-4bcef3e5",
+ "cycle": "cycle-20261207T011150Z",
+ "product": "psi-meter",
+ "artifact": "show-hn-reply",
+ "score": 1.01,
+ "price": "$79/seat/mo \u00b7 $790/yr",
+ "checkout": "https://www.slidphilabs.com/pay?sku=psi-meter",
+ "channels": [
+ "hn",
+ "x",
+ "linkedin",
+ "lab-blog"
+ ],
+ "claims": [
+ "psi_meter_79_790",
+ "persist_0.25_session_1_per_1m",
+ "oct2026_lab_profile_116_vs_631"
+ ],
+ "gaps": [
+ "customer_logo",
+ "public_case_study"
+ ],
+ "status": "queued",
+ "flags": [],
+ "draft": "drafts/psi-meter-show-hn-reply-4bcef3e5.md",
+ "next_owner": "Approve then hand to AdSwarm publish, or edit and re-cycle."
 }

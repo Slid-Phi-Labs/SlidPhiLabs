@@ -46,15 +46,15 @@ no token leakage, and recovery by re-issue after expiry.
 ## Correctness contract
 
 - Token shape is exactly `{ body, sig, public_key }` (base64url strings);
-  claims are `{ agent_id, exp, alg: "Ed25519" }` with `exp` in epoch
-  seconds (default TTL 900s).
+ claims are `{ agent_id, exp, alg: "Ed25519" }` with `exp` in epoch
+ seconds (default TTL 900s).
 - `verifyIdentity` fails closed with `bad_signature` or `expired` for
-  well-formed tokens and may throw on malformed ones;
-  `verifyIdentitySafe` converts every failure - malformed included - into
-  `{ ok: false, reason }` and never throws.
+ well-formed tokens and may throw on malformed ones;
+ `verifyIdentitySafe` converts every failure - malformed included - into
+ `{ ok: false, reason }` and never throws.
 - Verification proves the embedded key signed the body and the token is
-  unexpired. It does not prove a trusted issuer, revocation status, or
-  authorization; gates belong to callers (see `SECURITY.md`).
+ unexpired. It does not prove a trusted issuer, revocation status, or
+ authorization; gates belong to callers (see `SECURITY.md`).
 
 ## Accessibility and help
 
@@ -87,11 +87,11 @@ version; no stored data changes shape.
 
 Dual-licensed AGPL-3.0-or-later OR the Slid Phi Labs, Inc Commercial License. See the LICENSE files at the owning project root.
 
-## Time to first success (≤15 min)
+## Time to first success (<=15 min)
 
 1. Open the product directory / surface for **rider-api**.
 2. Follow Install (or use the already-wired test command in the manifest).
 3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
-Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+Cold-start target: **<= 15 minutes** on a clean machine with documented runtimes.
 

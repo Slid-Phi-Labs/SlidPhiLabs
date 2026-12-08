@@ -1,23 +1,23 @@
 import assert from "node:assert/strict";
 import {
-  fitAffineExact,
-  packAffineInner,
-  unpackAffineInner,
-  priceAffineProgram,
-  inspectAffineProgram,
-  decodeLbhxAffine,
-  wrapLbhxPoly,
-  emitI32le,
-  parseI32le,
-  MODEL_AFFINE_I32,
-  AFFINE_I32_ZERO_HEADER,
+ fitAffineExact,
+ packAffineInner,
+ unpackAffineInner,
+ priceAffineProgram,
+ inspectAffineProgram,
+ decodeLbhxAffine,
+ wrapLbhxPoly,
+ emitI32le,
+ parseI32le,
+ MODEL_AFFINE_I32,
+ AFFINE_I32_ZERO_HEADER,
 } from "./affine-peel.mjs";
 import { priceWalkProgram } from "./walk-peel.mjs";
 
 function makeRamp(n) {
-  const a = new Int32Array(n);
-  for (let i = 0; i < n; i++) a[i] = i;
-  return emitI32le(a);
+ const a = new Int32Array(n);
+ for (let i = 0; i < n; i++) a[i] = i;
+ return emitI32le(a);
 }
 
 const ramp = makeRamp(65536);

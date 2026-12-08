@@ -31,7 +31,7 @@ curl -sL https://www.slidphilabs.com/.well-known/mcp/server-card.json
 | Agents | x402 POST https://www.slidphilabs.com/api/x402-products |
 | MCP | POST https://www.slidphilabs.com/mcp | `npx -y @slidphi/spl-pay-per-suite mcp` |
 | Smithery MCP | https://smithery.ai/servers/slidphi/lab |
-| Lab verbs | https://spl-lab-agent.fly.dev/healthz  check | translate | squeeze |
+| Lab verbs | https://spl-lab-agent.fly.dev/healthz check | translate | squeeze |
 
 ## What each product is
 

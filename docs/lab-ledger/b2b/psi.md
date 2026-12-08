@@ -5,7 +5,7 @@ Updated 2026-11-02. Source: SELL-KIT.md, licensing.json.
 - Buyer: solo devs / agent teams. PSI Meter is $25/seat/mo or $250/seat/yr.
 - Enterprise: on request only (invoice/wire/Stripe). None quoted yet.
 - Channels: HN Show HN drafted (unposted); dev.to/Hashnode/X/Reddit need
-  owner accounts + keys (see CONNECTIONS.md missing list).
+ owner accounts + keys (see CONNECTIONS.md missing list).
 - Pipeline: 0 leads, 0 trials. First signal = 3 strangers run doctor green.
 - Rule: license stated wherever code is offered; reply window after posting.
 

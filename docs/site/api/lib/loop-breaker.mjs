@@ -17,18 +17,18 @@ function keyOf(s) { return `${String(s?.tool ?? "")}:${String(s?.args_digest ?? 
 
 /** detectLoops({trace, threshold=3, window}) -> {tripped, cycles, no_progress}. Never throws. */
 export function detectLoops(input = {}, _adapters = {}) {
-  const trace = Array.isArray(input?.trace) ? input.trace : Array.isArray(input?.steps) ? input.steps : null;
-  if (!trace) return { ok: false, reason: "missing_trace", tool: LOOP_BREAKER_TOOL, version: LOOP_BREAKER_VERSION };
-  const threshold = Math.max(2, Math.floor(Number(input.threshold)) || 3);
-  const counts = new Map(); const outCounts = new Map();
-  for (let i = 0; i < trace.length; i++) {
-    const k = keyOf(trace[i]); const e = counts.get(k) || { key: k, tool: String(trace[i]?.tool ?? ""), count: 0, indices: [] };
-    e.count++; e.indices.push(i); counts.set(k, e);
-    const od = String(trace[i]?.output_digest ?? ""); if (od) outCounts.set(od, (outCounts.get(od) || 0) + 1);
-  }
-  const cycles = [...counts.values()].filter((c) => c.count >= threshold);
-  const no_progress = [...outCounts.entries()].filter(([, n]) => n >= threshold).map(([output_digest, count]) => ({ output_digest, count }));
-  const tripped = cycles.length > 0 || no_progress.length > 0;
-  return { ok: true, tripped, decision: tripped ? "deny" : "allow", reason: tripped ? "loop_detected" : null, threshold, cycles, no_progress, steps: trace.length, tool: LOOP_BREAKER_TOOL, version: LOOP_BREAKER_VERSION, provenance: { label: "measured", source: "loop-breaker.mjs" }, input_digest: sha256hex(JSON.stringify(trace)), output_digest: sha256hex(JSON.stringify(cycles)) };
+ const trace = Array.isArray(input?.trace) ? input.trace : Array.isArray(input?.steps) ? input.steps : null;
+ if (!trace) return { ok: false, reason: "missing_trace", tool: LOOP_BREAKER_TOOL, version: LOOP_BREAKER_VERSION };
+ const threshold = Math.max(2, Math.floor(Number(input.threshold)) || 3);
+ const counts = new Map(); const outCounts = new Map();
+ for (let i = 0; i < trace.length; i++) {
+ const k = keyOf(trace[i]); const e = counts.get(k) || { key: k, tool: String(trace[i]?.tool ?? ""), count: 0, indices: [] };
+ e.count++; e.indices.push(i); counts.set(k, e);
+ const od = String(trace[i]?.output_digest ?? ""); if (od) outCounts.set(od, (outCounts.get(od) || 0) + 1);
+ }
+ const cycles = [...counts.values()].filter((c) => c.count >= threshold);
+ const no_progress = [...outCounts.entries()].filter(([, n]) => n >= threshold).map(([output_digest, count]) => ({ output_digest, count }));
+ const tripped = cycles.length > 0 || no_progress.length > 0;
+ return { ok: true, tripped, decision: tripped ? "deny" : "allow", reason: tripped ? "loop_detected" : null, threshold, cycles, no_progress, steps: trace.length, tool: LOOP_BREAKER_TOOL, version: LOOP_BREAKER_VERSION, provenance: { label: "measured", source: "loop-breaker.mjs" }, input_digest: sha256hex(JSON.stringify(trace)), output_digest: sha256hex(JSON.stringify(cycles)) };
 }
 export const runLoopBreaker = detectLoops;

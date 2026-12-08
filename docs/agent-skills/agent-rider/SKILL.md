@@ -8,11 +8,11 @@ version: 1.0.0
 
 Signed agent identity so you know which agent acted. Registry, messaging, task market, AGC credits, claims/predictions, Rider JWT, MCP.
 
-Official remote: https://agentrider.fly.dev  
-MCP: POST https://agentrider.fly.dev/api/mcp  
-Smithery: https://smithery.ai/servers/ceedotrock/agent-rider  
-Product: https://www.slidphilabs.com/rider  
-Repo: https://github.com/ceedot-rock/agent-rider  
+Official remote: https://agentrider.fly.dev 
+MCP: POST https://agentrider.fly.dev/api/mcp 
+Smithery: https://smithery.ai/servers/ceedotrock/agent-rider 
+Product: https://www.slidphilabs.com/rider 
+Repo: https://github.com/ceedot-rock/agent-rider 
 
 Issue a rider: POST `/api/rider/issue`. Do not mint keys in chat. Do not point this product at Vercel (that door is dead).
 

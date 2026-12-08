@@ -1,8 +1,8 @@
 # Commercial license - Slid Phi Labs
 
-Owner: Corey Ptaszenski / Slid Phi Labs  
-Inbox: corey@slidphilabs.com  
-Machine-readable: https://www.slidphilabs.com/licensing.json  
+Owner: Corey Ptaszenski / Slid Phi Labs 
+Inbox: corey@slidphilabs.com 
+Machine-readable: https://www.slidphilabs.com/licensing.json 
 Public specialist machine: https://www.slidphilabs.com/specialist
 
 ## Plain English (read this first)
@@ -25,14 +25,14 @@ The production engine is private. A $199 OSS-support SKU is help, not a license,
 
 2. **Paid closed-source exception.** To ship pulsar or CuNi **inside a closed-source product**, you need a written exception. Pay the matching SKU; the invoice is the grant.
 
-   - pulsar exception: `$490 / year` | SKU `pulsar-exception` | https://www.slidphilabs.com/pay?sku=pulsar-exception
-   - CuNi exception: `$490 / year` | SKU `cuni-exception` | https://www.slidphilabs.com/pay?sku=cuni-exception
+ - pulsar exception: `$490 / year` | SKU `pulsar-exception` | https://www.slidphilabs.com/pay?sku=pulsar-exception
+ - CuNi exception: `$490 / year` | SKU `cuni-exception` | https://www.slidphilabs.com/pay?sku=cuni-exception
 
 ## Unified closed-use grant schedule
 
 Unified closed-use grant schedule for dual-licensed trees (TNSSRC, pulsar, CuNi, Chamber SDK, Agent-Rider source, Warrant source): **$490 per product per year**; **$190 for the first 10 grants** (founding rate); **$390 each for 3+ products**. **PSI Embed is separate:** **$990/product/year** (SKU `psi-embed-grant` / `psi-grant`), fair-use 1B tokens saved/year. Written grant, human-fulfilled, one product + one year per grant. Renewal at the then-current schedule price. TNSSRC grants cover **0.1.0 only**.
 
-   The public tree stays GPL / public. The exception is extra permission for one closed product, one year.
+ The public tree stays GPL / public. The exception is extra permission for one closed product, one year.
 
 3. **Hosted seat.** PCC, Chamber, Rider, Lab Pass, and related seats are **access**. You buy the right to run the product on our machines (or, for Chamber, to seal new JSON). You do not receive the production engine.
 

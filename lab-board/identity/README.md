@@ -33,21 +33,21 @@ and backup/restore live at the ledger layer (`@slidphi/db`), not here.
 ## See also
 
 - [`@slidphi/db`](../monorepo/packages/db/README.md) - Postgres ledger
-  schema for filed identities and receipts (revocation lives there).
+ schema for filed identities and receipts (revocation lives there).
 - [`@slidphi/sdk`](../monorepo/packages/sdk/README.md) - monorepo facade
-  re-exporting this issuer/verifier with observability receipts.
+ re-exporting this issuer/verifier with observability receipts.
 - [`@slidphi/rider-api`](../monorepo/apps/rider-api/README.md) - rider
-  package surface with the never-throws safe verifier.
+ package surface with the never-throws safe verifier.
 
 ## License
 
 Dual-licensed AGPL-3.0-or-later OR the Slid Phi Labs, Inc Commercial License. See the LICENSE files at the owning project root.
 
-## Time to first success (≤15 min)
+## Time to first success (<=15 min)
 
 1. Open the product directory / surface for **lab-identity**.
 2. Follow Install (or use the already-wired test command in the manifest).
 3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
-Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+Cold-start target: **<= 15 minutes** on a clean machine with documented runtimes.
 

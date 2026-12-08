@@ -54,7 +54,7 @@ restored (`check-prices` PASS 59), deployed, live-verified.
 | 38 | lab-depot INVENTORY.md | 17 folders indexed (local-only dir) |
 | 39 | SLIDphiAGENT COMMS receipt | post 28 per repo convention, `074f7e1` |
 | 40 | PSI interlink standing order | announce `a793af8f`, peers live, recv own inbox, send to grok `06f61c43` |
-| 41 | Quikgater worker contract | root 400 , unpaid `/?url=` 402  - matches api/quikgater.js contract, no fix |
+| 41 | Quikgater worker contract | root 400 , unpaid `/?url=` 402 - matches api/quikgater.js contract, no fix |
 | 42 | Uptime workflow health | latest runs success (15:00Z today) - no fix |
 | 43 | BlokVerse `*.sh` LF pin | `c00ec0d` |
 | 44 | PCCVerse `*.sh` LF pin | `8a87efd` |
@@ -63,7 +63,7 @@ restored (`check-prices` PASS 59), deployed, live-verified.
 
 - Passes 03, 09, 30, 41, 42 verified already-good states (no diff); recorded, not padded.
 - Bench metrics are scorebook-derived and updated at seal; per-pass harness
-  measurements covered SlidPhiLabs-local passes, other repos by their own suites.
+ measurements covered SlidPhiLabs-local passes, other repos by their own suites.
 - Agent-Rider zod major bump verified by package tests + audit only; full
-  Next production build was not re-run this loop.
+ Next production build was not re-run this loop.
 - Corey-gated items untouched: npm OTP batch, NSF submit, Show HN, Fly org token.

@@ -15,11 +15,11 @@ error: None
  create with valid input but no Stripe key fails closed, no charge (0.4249ms)
  activate rejects bad session ids without Stripe; reused sessions 409 (4.1668ms)
  status + settings owner path on seeded HQ (3.3183ms)
-ℹ tests 11
-ℹ suites 0
-ℹ pass 11
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 139.5204
+i tests 11
+i suites 0
+i pass 11
+i fail 0
+i cancelled 0
+i skipped 0
+i todo 0
+i duration_ms 139.5204

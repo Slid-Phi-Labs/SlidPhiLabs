@@ -25,17 +25,17 @@ curl -sS "https://www.slidphilabs.com/api/hq?action=status&name=demo"
 
 # Create Checkout (needs Stripe key on server; no key -> 503 no_key)
 curl -sS -X POST "https://www.slidphilabs.com/api/hq?action=create" \
-  -H "content-type: application/json" \
-  -d '{"name":"aurora","email":"you@example.com"}'
+ -H "content-type: application/json" \
+ -d '{"name":"aurora","email":"you@example.com"}'
 
 # Activate after paid return (?paid=1&session_id=cs_...)
 curl -sS -X POST "https://www.slidphilabs.com/api/hq?action=activate" \
-  -H "content-type: application/json" \
-  -d '{"session_id":"cs_live_..."}'
+ -H "content-type: application/json" \
+ -d '{"session_id":"cs_live_..."}'
 
 # Owner settings (Bearer = one-time management token from activate)
 curl -sS "https://www.slidphilabs.com/api/hq?action=settings&name=aurora" \
-  -H "authorization: Bearer <64-hex-token>"
+ -H "authorization: Bearer <64-hex-token>"
 ```
 
 Offer: **$29.99/mo** | Stripe product `spl_hq` | Price
@@ -56,11 +56,11 @@ node --test hq.test.mjs
 
 Dual: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See `/LICENSE`.
 
-## Time to first success (≤15 min)
+## Time to first success (<=15 min)
 
 1. Open the product directory / surface for **agenthq**.
 2. Follow Install (or use the already-wired test command in the manifest).
 3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
-Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+Cold-start target: **<= 15 minutes** on a clean machine with documented runtimes.
 

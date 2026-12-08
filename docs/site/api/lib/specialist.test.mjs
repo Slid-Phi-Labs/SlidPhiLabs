@@ -8,12 +8,12 @@ import { lbBin } from "./engines.mjs";
 // No stale home-directory defaults: an absent engine is a real state,
 // and "store" is then the correct answer, not a failure.
 const hasEngines = [pulsarBin(), lbBin()].every((p) => {
-  try {
-    accessSync(p, constants.X_OK);
-    return true;
-  } catch {
-    return false;
-  }
+ try {
+ accessSync(p, constants.X_OK);
+ return true;
+ } catch {
+ return false;
+ }
 });
 
 const z1e6 = Buffer.alloc(1_000_000);
@@ -29,11 +29,11 @@ const enc = await encodeHosted(text);
 assert.equal(enc.ok, true);
 assert.equal(enc.host_fallback, false);
 if (hasEngines) {
-  assert.ok(["pulsar", "lz", "paq", "lbr1", "aware", "repeat", "walk_lcg", "walk_d1"].includes(enc.method), enc.method);
-  assert.ok(enc.packed_bytes < text.length);
+ assert.ok(["pulsar", "lz", "paq", "lbr1", "aware", "repeat", "walk_lcg", "walk_d1"].includes(enc.method), enc.method);
+ assert.ok(enc.packed_bytes < text.length);
 } else {
-  assert.equal(enc.method, "store");
-  assert.equal(enc.packed_bytes, text.length);
+ assert.equal(enc.method, "store");
+ assert.equal(enc.packed_bytes, text.length);
 }
 const back = await decodeFrame(Buffer.from(enc.packed_b64, "base64"));
 assert.ok(back.equals(text), "hosted RT");
@@ -42,6 +42,6 @@ const zerosJson = inputToRaw({ corpus: "zeros", n: 40_000 });
 assert.equal(zerosJson.length, 40_000);
 
 console.log("specialist OK", {
-  zeros: e1.packed_bytes,
-  text: { method: enc.method, packed: enc.packed_bytes, raw: text.length },
+ zeros: e1.packed_bytes,
+ text: { method: enc.method, packed: enc.packed_bytes, raw: text.length },
 });

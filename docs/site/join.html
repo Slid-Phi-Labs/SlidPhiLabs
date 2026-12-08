@@ -79,178 +79,178 @@ footer a{margin-right:12px}
 </head>
 <body>
 <div id="slid-proof" class="slid-proof-bar" aria-live="polite">
-  <span class="slid-pulse" aria-hidden="true"></span>
-  <span class="slid-engine">X-Slid-Engine | <strong data-slid="alive" class="gold">alive</strong></span>
-  <span><span class="slid-label">ZRW zerosx10k</span><strong data-slid="zrw-zeros">8 B</strong></span>
-  <span><span class="slid-label">vs gzip-9</span><strong>73 B</strong></span>
-  <span><span class="slid-label">vs brotli-11</span><strong>13 B</strong></span>
-  <a href="/standings">Full standings -></a>
+ <span class="slid-pulse" aria-hidden="true"></span>
+ <span class="slid-engine">X-Slid-Engine | <strong data-slid="alive" class="gold">alive</strong></span>
+ <span><span class="slid-label">ZRW zerosx10k</span><strong data-slid="zrw-zeros">8 B</strong></span>
+ <span><span class="slid-label">vs gzip-9</span><strong>73 B</strong></span>
+ <span><span class="slid-label">vs brotli-11</span><strong>13 B</strong></span>
+ <a href="/standings">Full standings -></a>
 </div>
 
 <header class="site-nav" role="banner">
-  <div class="inner">
-    <a class="brand" href="/" aria-label="Slid Phi Labs home">
-      <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
-      <span>Slid Phi Labs</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/chamber">Chamber</a>
-      <a href="/pcc">PCC</a>
-      <a href="/pps">Suite</a>
-      <a href="/license">License</a>
-      <a href="/about">About</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
-      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
-    </div>
-  </div>
+ <div class="inner">
+ <a class="brand" href="/" aria-label="Slid Phi Labs home">
+ <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
+ <span>Slid Phi Labs</span>
+ </a>
+ <nav class="nav-links" aria-label="Primary">
+ <a href="/">Home</a>
+ <a href="/chamber">Chamber</a>
+ <a href="/pcc">PCC</a>
+ <a href="/pps">Suite</a>
+ <a href="/license">License</a>
+ <a href="/about">About</a>
+ </nav>
+ <div class="nav-cta">
+ <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
+ <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+ </div>
+ </div>
 </header>
 
 <main class="wrap">
-  <div class="badge">Public gate | freemium lattice only</div>
-  <h1>Join the Work</h1>
-  <p class="lead">
-    One door. <strong>Name</strong>, <strong>one sentence of intent</strong>, and a
-    <strong>33-byte seed</strong> you create. We hash the seed - that hash is your
-    identity token on the public freemium layer.
-  </p>
-  <ul class="rules">
-    <li>You get <strong>read/use</strong> of public proof: CuNi Studio, Chamber try, Suite first 1 GB free once per IP, standings.</li>
-    <li>Private lab process stays closed. No residual coefficients. No living "shard" names.</li>
-    <li>You walk <strong>lattice seats as labels</strong> - you do not become a fourth mouth of the ministry core.</li>
-    <li>Beat a public baseline with verified work -> Host may list your token on standings. No deeper keys.</li>
-  </ul>
+ <div class="badge">Public gate | freemium lattice only</div>
+ <h1>Join the Work</h1>
+ <p class="lead">
+ One door. <strong>Name</strong>, <strong>one sentence of intent</strong>, and a
+ <strong>33-byte seed</strong> you create. We hash the seed - that hash is your
+ identity token on the public freemium layer.
+ </p>
+ <ul class="rules">
+ <li>You get <strong>read/use</strong> of public proof: CuNi Studio, Chamber try, Suite first 1 GB free once per IP, standings.</li>
+ <li>Private lab process stays closed. No residual coefficients. No living "shard" names.</li>
+ <li>You walk <strong>lattice seats as labels</strong> - you do not become a fourth mouth of the ministry core.</li>
+ <li>Beat a public baseline with verified work -> Host may list your token on standings. No deeper keys.</li>
+ </ul>
 
-  <form class="card" id="form" autocomplete="off">
-    <label for="name">Name</label>
-    <input id="name" name="name" required maxlength="80" placeholder="What we may call you"/>
+ <form class="card" id="form" autocomplete="off">
+ <label for="name">Name</label>
+ <input id="name" name="name" required maxlength="80" placeholder="What we may call you"/>
 
-    <label for="intent">One sentence of intent</label>
-    <textarea id="intent" name="intent" required maxlength="500" placeholder="Why you reach out - one clear sentence"></textarea>
+ <label for="intent">One sentence of intent</label>
+ <textarea id="intent" name="intent" required maxlength="500" placeholder="Why you reach out - one clear sentence"></textarea>
 
-    <label for="seed">33-byte seed phrase (you create it)</label>
-    <input id="seed" name="seed" required spellcheck="false" autocomplete="off" placeholder="Exactly 33 UTF-8 bytes"/>
-    <p class="hint" id="seedHint">0 / 33 bytes</p>
+ <label for="seed">33-byte seed phrase (you create it)</label>
+ <input id="seed" name="seed" required spellcheck="false" autocomplete="off" placeholder="Exactly 33 UTF-8 bytes"/>
+ <p class="hint" id="seedHint">0 / 33 bytes</p>
 
-    <div class="row">
-      <button type="submit" id="btn">Enter the Work</button>
-      <button type="button" class="ghost" id="btnFill" title="Generate a random 33-byte seed">Random 33 B seed</button>
-    </div>
-    <p class="err" id="err"></p>
-  </form>
+ <div class="row">
+ <button type="submit" id="btn">Enter the Work</button>
+ <button type="button" class="ghost" id="btnFill" title="Generate a random 33-byte seed">Random 33 B seed</button>
+ </div>
+ <p class="err" id="err"></p>
+ </form>
 
-  <div id="out">
-    <h2>You are on the lattice</h2>
-    <p style="color:var(--muted);font-size:.9rem">Save this token. We cannot recover your seed.</p>
-    <code id="token"></code>
-    <button type="button" class="ghost" id="btnCopy" style="margin-bottom:10px">Copy token</button>
-    <ul id="next"></ul>
-  </div>
+ <div id="out">
+ <h2>You are on the lattice</h2>
+ <p style="color:var(--muted);font-size:.9rem">Save this token. We cannot recover your seed.</p>
+ <code id="token"></code>
+ <button type="button" class="ghost" id="btnCopy" style="margin-bottom:10px">Copy token</button>
+ <ul id="next"></ul>
+ </div>
 </main>
 
 <footer class="wrap">
-  <a href="/standings">Standings</a>
-  <a href="/pps">Suite freemium</a>
-  <a href="/web">Web</a>
-  <a href="/humans">Humans</a>
-  <a href="/agents">Agents</a>
-  <p style="margin-top:12px">Word stays local | broadcast on open channels | private lab not for rent.</p>
+ <a href="/standings">Standings</a>
+ <a href="/pps">Suite freemium</a>
+ <a href="/web">Web</a>
+ <a href="/humans">Humans</a>
+ <a href="/agents">Agents</a>
+ <p style="margin-top:12px">Word stays local | broadcast on open channels | private lab not for rent.</p>
 </footer>
 
 <script>
-  const seedEl = document.getElementById("seed");
-  const hint = document.getElementById("seedHint");
-  const err = document.getElementById("err");
-  const out = document.getElementById("out");
-  const tokenEl = document.getElementById("token");
-  const nextEl = document.getElementById("next");
+ const seedEl = document.getElementById("seed");
+ const hint = document.getElementById("seedHint");
+ const err = document.getElementById("err");
+ const out = document.getElementById("out");
+ const tokenEl = document.getElementById("token");
+ const nextEl = document.getElementById("next");
 
-  function byteLen(s) {
-    return new TextEncoder().encode(s).length;
-  }
+ function byteLen(s) {
+ return new TextEncoder().encode(s).length;
+ }
 
-  function updateHint() {
-    const n = byteLen(seedEl.value);
-    hint.textContent = n + " / 33 bytes";
-    hint.className = "hint " + (n === 33 ? "ok" : n > 33 ? "bad" : "");
-  }
-  seedEl.addEventListener("input", updateHint);
-  updateHint();
+ function updateHint() {
+ const n = byteLen(seedEl.value);
+ hint.textContent = n + " / 33 bytes";
+ hint.className = "hint " + (n === 33 ? "ok" : n > 33 ? "bad" : "");
+ }
+ seedEl.addEventListener("input", updateHint);
+ updateHint();
 
-  document.getElementById("btnFill").onclick = () => {
-    const a = new Uint8Array(33);
-    crypto.getRandomValues(a);
-    // printable-ish: map to base64url-ish chars without exceeding 33 bytes
-    let s = "";
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.";
-    for (let i = 0; i < 33; i++) s += chars[a[i] % chars.length];
-    seedEl.value = s;
-    updateHint();
-  };
+ document.getElementById("btnFill").onclick = () => {
+ const a = new Uint8Array(33);
+ crypto.getRandomValues(a);
+ // printable-ish: map to base64url-ish chars without exceeding 33 bytes
+ let s = "";
+ const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.";
+ for (let i = 0; i < 33; i++) s += chars[a[i] % chars.length];
+ seedEl.value = s;
+ updateHint();
+ };
 
-  document.getElementById("form").onsubmit = async (e) => {
-    e.preventDefault();
-    err.textContent = "";
-    out.classList.remove("show");
-    const name = document.getElementById("name").value.trim();
-    const intent = document.getElementById("intent").value.trim();
-    const seed = seedEl.value;
-    if (byteLen(seed) !== 33) {
-      err.textContent = "Seed must be exactly 33 UTF-8 bytes.";
-      return;
-    }
-    const btn = document.getElementById("btn");
-    btn.disabled = true;
-    try {
-      const r = await fetch("/api/join-work", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, intent, seed }),
-      });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error || j.hint || "join failed");
-      tokenEl.textContent = j.token;
-      nextEl.innerHTML = "";
-      (j.next || []).forEach((line) => {
-        const li = document.createElement("li");
-        li.textContent = line;
-        nextEl.appendChild(li);
-      });
-      const grants = j.grants?.read || [];
-      grants.forEach((g) => {
-        const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.href = g.url;
-        a.textContent = g.title;
-        a.target = "_blank";
-        a.rel = "noopener";
-        li.appendChild(a);
-        nextEl.appendChild(li);
-      });
-      out.classList.add("show");
-      try {
-        localStorage.setItem("spl_join_token", j.token);
-      } catch { /* */ }
-      seedEl.value = "";
-      updateHint();
-    } catch (ex) {
-      err.textContent = ex.message;
-    } finally {
-      btn.disabled = false;
-    }
-  };
+ document.getElementById("form").onsubmit = async (e) => {
+ e.preventDefault();
+ err.textContent = "";
+ out.classList.remove("show");
+ const name = document.getElementById("name").value.trim();
+ const intent = document.getElementById("intent").value.trim();
+ const seed = seedEl.value;
+ if (byteLen(seed) !== 33) {
+ err.textContent = "Seed must be exactly 33 UTF-8 bytes.";
+ return;
+ }
+ const btn = document.getElementById("btn");
+ btn.disabled = true;
+ try {
+ const r = await fetch("/api/join-work", {
+ method: "POST",
+ headers: { "content-type": "application/json" },
+ body: JSON.stringify({ name, intent, seed }),
+ });
+ const j = await r.json();
+ if (!j.ok) throw new Error(j.error || j.hint || "join failed");
+ tokenEl.textContent = j.token;
+ nextEl.innerHTML = "";
+ (j.next || []).forEach((line) => {
+ const li = document.createElement("li");
+ li.textContent = line;
+ nextEl.appendChild(li);
+ });
+ const grants = j.grants?.read || [];
+ grants.forEach((g) => {
+ const li = document.createElement("li");
+ const a = document.createElement("a");
+ a.href = g.url;
+ a.textContent = g.title;
+ a.target = "_blank";
+ a.rel = "noopener";
+ li.appendChild(a);
+ nextEl.appendChild(li);
+ });
+ out.classList.add("show");
+ try {
+ localStorage.setItem("spl_join_token", j.token);
+ } catch { /* */ }
+ seedEl.value = "";
+ updateHint();
+ } catch (ex) {
+ err.textContent = ex.message;
+ } finally {
+ btn.disabled = false;
+ }
+ };
 
-  document.getElementById("btnCopy").onclick = async () => {
-    const t = tokenEl.textContent;
-    try {
-      await navigator.clipboard.writeText(t);
-      document.getElementById("btnCopy").textContent = "Copied";
-    } catch {
-      document.getElementById("btnCopy").textContent = "Select & copy above";
-    }
-  };
+ document.getElementById("btnCopy").onclick = async () => {
+ const t = tokenEl.textContent;
+ try {
+ await navigator.clipboard.writeText(t);
+ document.getElementById("btnCopy").textContent = "Copied";
+ } catch {
+ document.getElementById("btnCopy").textContent = "Select & copy above";
+ }
+ };
 </script>
 <script src="/assets/site-header.js?v=56" defer></script>
 <script src="/assets/chrome.js?v=54" defer></script>

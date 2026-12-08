@@ -44,18 +44,18 @@ The step size is called the **learning rate**, and it is the algorithm's one gre
 Here it is, complete, in about fifteen lines. Read it slowly - this is the most important program in the chapter:
 
 ```python
-points = [(1, 2.1), (2, 4.0), (3, 5.9), (4, 8.2)]  # (x, y) examples
+points = [(1, 2.1), (2, 4.0), (3, 5.9), (4, 8.2)] # (x, y) examples
 
-m, b = 0.0, 0.0          # the knobs, starting at zero: we know nothing
-lr = 0.01                # learning rate: how big each downhill step is
+m, b = 0.0, 0.0 # the knobs, starting at zero: we know nothing
+lr = 0.01 # learning rate: how big each downhill step is
 n = len(points)
 
 for step in range(1000):
-    # gradient of the mean squared error with respect to each knob
-    dm = sum(2 * ((m * x + b) - y) * x for x, y in points) / n
-    db = sum(2 * ((m * x + b) - y)     for x, y in points) / n
-    m -= lr * dm           # step downhill
-    b -= lr * db
+ # gradient of the mean squared error with respect to each knob
+ dm = sum(2 * ((m * x + b) - y) * x for x, y in points) / n
+ db = sum(2 * ((m * x + b) - y) for x, y in points) / n
+ m -= lr * dm # step downhill
+ b -= lr * db
 
 loss = sum(((m * x + b) - y) ** 2 for x, y in points) / n
 print(f"m = {m:.4f}, b = {b:.4f}, loss = {loss:.6f}")
@@ -67,13 +67,13 @@ Run it. The output:
 m = 2.0096, b = 0.0307, loss = 0.012157
 ```
 
-Now, the honest comparison: the exact least-squares answer - computable with pencil, statistics, and patience - is `m = 2.02, b = 0.00`, with loss `0.0120`. Our machine, starting from total ignorance and taking a thousand dumb downhill steps, landed at `m ≈ 2.01, b ≈ 0.03` - within a whisker of optimal, and it derived nothing. It *walked* there.
+Now, the honest comparison: the exact least-squares answer - computable with pencil, statistics, and patience - is `m = 2.02, b = 0.00`, with loss `0.0120`. Our machine, starting from total ignorance and taking a thousand dumb downhill steps, landed at `m ~= 2.01, b ~= 0.03` - within a whisker of optimal, and it derived nothing. It *walked* there.
 
 State the falsifier, because this book always does: if the loss had *not* decreased - if it bounced around or exploded - the claim "this learns" would be wrong, and the bug would be real. That failure mode exists and has a name: divergence. The gradient is a local guide; follow it too eagerly and you fly off the landscape entirely.
 
 ## Neurons: dumb parts, smart piles
 
-A **neuron** - the atom of neural networks - does exactly three things, and you should insist on seeing all three whenever anyone waves the word around. It takes numbers `x₁ ... xₙ`; it computes a **weighted sum**, `w₁|x₁ + ... + wₙ|xₙ + b` (each input gets its own knob `wᵢ`, plus one shared knob `b`); and then it passes the result through a **nonlinearity** - a fixed squashing function like `max(0, z)`, which keeps positives and zeroes negatives, or a smooth S-shaped curve. Multiply, add, squash. That is the whole neuron. Frank Rosenblatt's **perceptron** (1958) - the seed the entire field grew from - was essentially this, plus a learning rule.
+A **neuron** - the atom of neural networks - does exactly three things, and you should insist on seeing all three whenever anyone waves the word around. It takes numbers `x1 ... xn`; it computes a **weighted sum**, `w1|x1 + ... + wn|xn + b` (each input gets its own knob `wi`, plus one shared knob `b`); and then it passes the result through a **nonlinearity** - a fixed squashing function like `max(0, z)`, which keeps positives and zeroes negatives, or a smooth S-shaped curve. Multiply, add, squash. That is the whole neuron. Frank Rosenblatt's **perceptron** (1958) - the seed the entire field grew from - was essentially this, plus a learning rule.
 
 A **neural network** stacks neurons in **layers**: the outputs of one layer become the inputs of the next. "Deep learning" just means many layers. Why layers, and why the nonlinearity? Here is the one-sentence proof sketch that justifies the entire architecture: *without* the nonlinearity, every layer is just a linear map, and a composition of linear maps is still a single linear map - `(Ax + b)` followed by `(Cx + d)` is just `(Ex + f)` with different letters - so a hundred linear layers would be no more expressive than one neuron, and lines cannot fit curves. The nonlinearity is what buys expressive power; depth is what buys *efficiency* - there are genuine theorems (depth-separation results) showing that deep networks can represent certain functions with exponentially fewer neurons than shallow ones. Intuition only beyond this sentence; the full statements need a semester.
 
@@ -111,4 +111,4 @@ Now the question that ends this chapter and opens the next: what happens when yo
 
 1. **Watch learning fail.** Run the line-fitter, then change `lr` to `0.5` and run it again. Python raises `OverflowError` - the parameters blow past the largest representable number. Write down in one sentence *why*: each step overshoots the minimum, lands higher on the opposite slope, and oscillates wider every time. Then find the largest learning rate that still converges. You now understand hyperparameter tuning, which is half of applied ML.
 2. **Feel the leverage of outliers.** Add a fifth point, `(5, 0.0)` - far off the line - and refit. Notice how one bad point drags the whole line toward itself: squared error gives outliers leverage. Now replace it with `(5, 10.1)`, which sits near the true line, and compare. Real datasets are full of `(5, 0.0)`s. Data cleaning is not janitorial work; it *is* the model.
-3. **Fit a parabola.** Model `y = a|x² + b|x + c` - three knobs now - fit by the same gradient descent to the points `(1,1), (2,4), (3,9), (4,16)`. Use `lr = 0.01`, 2000 steps. Checkable prediction: you should land near `a ≈ 0.99, b ≈ 0.04, c ≈ −0.05` - within a few percent of the obvious truth `y = x²`. Notice what didn't change: the algorithm is identical. Only the model - the function with knobs - got richer. That separation, model versus optimizer, is the whole game.
+3. **Fit a parabola.** Model `y = a|x2 + b|x + c` - three knobs now - fit by the same gradient descent to the points `(1,1), (2,4), (3,9), (4,16)`. Use `lr = 0.01`, 2000 steps. Checkable prediction: you should land near `a ~= 0.99, b ~= 0.04, c ~= -0.05` - within a few percent of the obvious truth `y = x2`. Notice what didn't change: the algorithm is identical. Only the model - the function with knobs - got richer. That separation, model versus optimizer, is the whole game.

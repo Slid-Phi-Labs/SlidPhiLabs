@@ -1,6 +1,6 @@
 # GID-SUE v2 - Superior | Secure | Efficient | Usable
 
-**Status:** score-only wired (2026-11-29). Runner: `python gid/sue.py`. Outputs: `SUE-STANDINGS.md`, `sue-standings.jsonl`. Does not change `gid.py`.  
+**Status:** score-only wired (2026-11-29). Runner: `python gid/sue.py`. Outputs: `SUE-STANDINGS.md`, `sue-standings.jsonl`. Does not change `gid.py`. 
 **Relation to GID:** GID (20x5) stays the **hygiene / shippability** gate. GID-SUE is a **separate** 1-100 scoreboard. A product can be GID 100 and GID-SUE 40.
 
 ## Why this exists
@@ -31,7 +31,7 @@ It does **not** measure threat resistance, live auth, perf budgets, human task s
 
 - **4 pillars x 5 checks x 5 pts = 100** (same arithmetic familiarity as GID).
 - Pillars: **Secure (25) | Usable (25) | Efficient (25) | Superior (25)**.
-  - "Superior" = product-quality bar beyond hygiene: correctness contracts, observability, recovery, ownership clarity.
+ - "Superior" = product-quality bar beyond hygiene: correctness contracts, observability, recovery, ownership clarity.
 
 ---
 
@@ -39,7 +39,7 @@ It does **not** measure threat resistance, live auth, perf budgets, human task s
 
 | ID | Check | Pass when (evidence) |
 |----|-------|----------------------|
-| S-THREAT-01 | Threat notes | `SECURITY.md` or `docs/threats.md` names ≥3 concrete threats + mitigations for *this* product (≥400 chars, product name or path cited). |
+| S-THREAT-01 | Threat notes | `SECURITY.md` or `docs/threats.md` names >=3 concrete threats + mitigations for *this* product (>=400 chars, product name or path cited). |
 | S-AUTH-01 | Auth / gate path | Mutating surfaces document fail-closed auth (rider/warrant/session/key). Grep finds enforce/reject on missing creds in entry sources *or* explicit "local-anon seat" + `ARN_AUTH_REQUIRED` style flag. |
 | S-SECRET-01 | Secret handling | No secrets in repo; config loads from env/vault; test fixtures use dummies. Extends G-SEC-02 with: CI or script that fails on high-entropy literals in non-test paths. |
 | S-SUPPLY-01 | Supply chain | Lockfile committed (libs may defer with written OWNER note); Dependabot/renovate *or* dated `docs/deps-audit.md` < 90 days. |
@@ -49,11 +49,11 @@ It does **not** measure threat resistance, live auth, perf budgets, human task s
 
 | ID | Check | Pass when (evidence) |
 |----|-------|----------------------|
-| U-TASK-01 | Primary task path | README or `/hq`/`DEMO` states the **one** primary user task in ≤3 steps a stranger can follow. |
+| U-TASK-01 | Primary task path | README or `/hq`/`DEMO` states the **one** primary user task in <=3 steps a stranger can follow. |
 | U-EMPTY-01 | Empty / error states | UI or CLI documents empty, error, and success copy (screenshots or golden strings in tests). |
 | U-A11Y-01 | Baseline a11y (UI) / help (CLI) | UI: labels on controls + keyboard path noted, or axe/pa11y script. CLI: `--help` exits 0 and names subcommands. Libs: public API typed or docstrings on entry exports. |
 | U-DISC-01 | Discoverability | Linked from site catalog / `llms.txt` / `.well-known` / package README "See also" - at least one inbound discovery pointer. |
-| U-TIME-01 | Time-to-first-success | Documented cold-start ≤15 minutes with measured or scripted dry-run (`scripts/ttf-*.md` or test). |
+| U-TIME-01 | Time-to-first-success | Documented cold-start <=15 minutes with measured or scripted dry-run (`scripts/ttf-*.md` or test). |
 
 ## Efficient (25)
 
@@ -80,9 +80,9 @@ It does **not** measure threat resistance, live auth, perf budgets, human task s
 ## Reporting
 
 ```
-product          GID   SUE   Secure Usable Eff  Sup   blockers
-psi-interlink    100    ?      /25    /25   /25  /25   ...
-agenthq          100    ?      ...
+product GID SUE Secure Usable Eff Sup blockers
+psi-interlink 100 ? /25 /25 /25 /25 ...
+agenthq 100 ? ...
 ```
 
 - `STANDINGS.md` stays GID-only until SUE is approved.

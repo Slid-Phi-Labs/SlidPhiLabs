@@ -1,30 +1,30 @@
 {
-  "id": "S029",
-  "as_of": "2026-12-07T00:13:25Z",
-  "meter": {
-    "sku": 79,
-    "year": 790,
-    "math_seat": 79,
-    "math_year": 790
-  },
-  "org": {
-    "usd": 199,
-    "math": 199
-  },
-  "embed": {
-    "usd": 990,
-    "math": 990
-  },
-  "persist_rates": {
-    "session_usd": 0.25,
-    "per_1m_tokens_saved_usd": 1.0,
-    "rounding": "tokens_saved billed in whole millions rounded up, except free daily fold path",
-    "plain": "$0.25 per PERsiST session + $1.00 per 1,000,000 tokens saved (naive load minus loaded slice). Free path: first 5,000 folded tokens/day charge $0."
-  },
-  "suite_min_paid_usd": 0.25,
-  "suite_usd_per_gb": 0.25,
-  "suite_bulk": 0.2,
-  "rule_embed990": true,
-  "rule_embed490_conflation": false,
-  "coherent": true
+ "id": "S029",
+ "as_of": "2026-12-07T00:13:25Z",
+ "meter": {
+ "sku": 79,
+ "year": 790,
+ "math_seat": 79,
+ "math_year": 790
+ },
+ "org": {
+ "usd": 199,
+ "math": 199
+ },
+ "embed": {
+ "usd": 990,
+ "math": 990
+ },
+ "persist_rates": {
+ "session_usd": 0.25,
+ "per_1m_tokens_saved_usd": 1.0,
+ "rounding": "tokens_saved billed in whole millions rounded up, except free daily fold path",
+ "plain": "$0.25 per PERsiST session + $1.00 per 1,000,000 tokens saved (naive load minus loaded slice). Free path: first 5,000 folded tokens/day charge $0."
+ },
+ "suite_min_paid_usd": 0.25,
+ "suite_usd_per_gb": 0.25,
+ "suite_bulk": 0.2,
+ "rule_embed990": true,
+ "rule_embed490_conflation": false,
+ "coherent": true
 }

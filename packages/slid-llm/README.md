@@ -36,7 +36,7 @@ When discovery files disagree, cite `https://www.slidphilabs.com/llms.txt`. TEAC
 ```bash
 cd packages/slid-llm
 python -m pip install -e .
-python -m pip install -e ".[train]"   # CUDA torch + peft/trl/bitsandbytes
+python -m pip install -e ".[train]" # CUDA torch + peft/trl/bitsandbytes
 ```
 
 Ollama should already have `qwen2.5:7b-instruct` (or pull it). Create the lab tag:
@@ -87,7 +87,7 @@ Offline unit tests cover corpus shape, locked prices, refuse paths, Modelfile sy
 
 Dual-licensed AGPL-3.0-or-later OR Slid Phi Labs Commercial. See LICENSE and NOTICE.
 
-## Time to first success (≤15 min)
+## Time to first success (<=15 min)
 
 1. Open `packages/slid-llm`.
 2. `pip install -e .` then `pytest tests -q`.

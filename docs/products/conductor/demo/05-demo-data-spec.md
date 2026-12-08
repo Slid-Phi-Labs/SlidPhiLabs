@@ -53,7 +53,7 @@ Use obviously fake values only.
 Intent only: `POST /api/intent {repo:"demo-shop", text:"Write a README section documenting the fee"}` -> stays `open`, "waiting for agent push".
 Panel shows **no** Approve/Reject buttons for `open`. Direct
 `POST /api/tasks/<T3>/approve` -> **409** "is not ready to merge (status: open...)".
-Use: objection card §2 proof that enforcement is server-side, not button-hiding.
+Use: objection card sec2 proof that enforcement is server-side, not button-hiding.
 
 ## 4. Spend-cap 402 beat - API ONLY (panel = REQUIRES-BUILD)
 
@@ -64,8 +64,8 @@ Terminal/API demonstration (only with a framed terminal):
 POST /api/cuni/emit
 {"source": "say(1)", "seats": ["a","b","c","d","e"]}
 -> 402 {"error": "seat fan-out 5 exceeds cap 4 (CUNI_MAX_SEATS); file a spend warrant",
-      "receipt": {"action":"cuni:emit", "status":"REFUSE",
-                  "detail":"Refused: 5 seats exceeds cap of 4 - file a spend warrant.", ...}}
+ "receipt": {"action":"cuni:emit", "status":"REFUSE",
+ "detail":"Refused: 5 seats exceeds cap of 4 - file a spend warrant.", ...}}
 ```
 
 | Variation | Expected (all test-proven, `platform.test.mjs` cycle 031) |
@@ -85,7 +85,7 @@ Presenter line: checklist F8 verbatim. Never describe the 501 as a successful em
 | Surface | Route / click | Expected content after T1 approve + T2 reject |
 |---|---|---|
 | Platform tab -> Platform receipts | `GET /api/receipts` | Newest-first cards: `task:reject`, `task:approve`, `task:intent` (x3), status EXACT, actor `local-operator`, sourceHash + timestamp. Panel shows first 30 |
-| Platform tab -> Surface registry | `GET /api/platform/surfaces` | ≥6 surfaces incl. `tasks, lab-store, evidence, cuni-arms, hire-rail, cuni-emit`, each with ownerSeat/backingStore/proofBinding |
+| Platform tab -> Surface registry | `GET /api/platform/surfaces` | >=6 surfaces incl. `tasks, lab-store, evidence, cuni-arms, hire-rail, cuni-emit`, each with ownerSeat/backingStore/proofBinding |
 | Evidence tab | `GET /api/evidence/packs` | Surface card + **only** `evidence:`-action verify receipts (empty/`No verify receipts yet` until a record is posted - do not promise T1/T2 receipts appear here) |
 | Record a verify receipt (optional, terminal) | `POST /api/evidence/record {pack:"demo-pack", ok:true, detail:"verify ok"}` | 201 receipt `evidence:verify`; then Evidence tab lists it. Missing `pack` -> 400 |
 | Harness / rail (optional props) | `POST /api/labstore/harness {suite, ok, detail}`; `POST /api/rail/annotate {kind:"dm", note, checkReceipt, dmSignature}` | 201 + receipts `labstore:harness` / `rail:annotate`; feeds are read-only GETs. Missing suite/note -> 400 |
@@ -96,7 +96,7 @@ construction via the local one-seat `judgeEmission` path (`src/index.ts
 receiptForAction`); REFUSE appears when a cap blocks before execution (402).
 Do not describe them as third-party attestation.
 
-## 6. Full expected end-state (verify checklist §C against this)
+## 6. Full expected end-state (verify checklist secC against this)
 
 | Item | State |
 |---|---|

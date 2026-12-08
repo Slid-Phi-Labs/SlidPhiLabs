@@ -22,13 +22,13 @@ trace to a row below. Anything not listed here is NOT claimable.
 ## Verified this track (2026-11-28, read-only)
 
 - `node --test tests/logic.test.mjs tests/tasks.test.mjs tests/worker.test.mjs
-  tests/platform.test.mjs` in `C:\Users\ptasz\conductor` against the
-  EXISTING `dist/` build: **52 pass, 0 fail** (tests import `../dist/*.js`).
+ tests/platform.test.mjs` in `C:\Users\ptasz\conductor` against the
+ EXISTING `dist/` build: **52 pass, 0 fail** (tests import `../dist/*.js`).
 - NOT verified here: a fresh `tsc` build (would write `dist/` in the x100
-  conductor track's fence - out of scope for this GTM track), a live deploy,
-  Wrangler run, or Artifacts binding (README Deploy says a manual
-  `wrangler login` is still needed; psi goals.md lists "Conductor demo fully
-  reproducible on user machine (needs user-side wrangler run)" as open).
+ conductor track's fence - out of scope for this GTM track), a live deploy,
+ Wrangler run, or Artifacts binding (README Deploy says a manual
+ `wrangler login` is still needed; psi goals.md lists "Conductor demo fully
+ reproducible on user machine (needs user-side wrangler run)" as open).
 
 ## NOT claimable (do not put in any draft)
 
@@ -36,11 +36,11 @@ trace to a row below. Anything not listed here is NOT claimable.
 - Any benchmark, speedup, accuracy, or market-size number: none measured.
 - Voice input as a feature: README marks it "stretch" (hook point only).
 - "144 languages" as independently verified here: it is the repo's own
-  CuNi claim (README/DEMO); GTM copy may attribute it as "CuNi targets 144
-  languages per project docs" but must not present it as audited.
+ CuNi claim (README/DEMO); GTM copy may attribute it as "CuNi targets 144
+ languages per project docs" but must not present it as audited.
 - FedRAMP / gov compliance status of any kind: none claimed in repo.
-  Regulated-segment copy may only cite in-repo mechanisms (fail-closed
-  review gate, secret scan, per-route rider scopes, receipts).
+ Regulated-segment copy may only cite in-repo mechanisms (fail-closed
+ review gate, secret scan, per-route rider scopes, receipts).
 - Rider revocation immediacy: README/PLATFORM_PLAN disclose revocation lag
-  (verify endpoint checks signature/issuer/expiry only). GTM must not claim
-  instant revocation.
+ (verify endpoint checks signature/issuer/expiry only). GTM must not claim
+ instant revocation.

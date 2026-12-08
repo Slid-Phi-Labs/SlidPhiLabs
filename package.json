@@ -1,155 +1,155 @@
 {
-  "name": "slid-phi",
-  "private": true,
-  "version": "2.3.2",
-  "description": "Dual-licensed client for PCC, our hosted lossless compressor. Open license or a paid grant. First 1 GB free once per address, then $0.25/GB. Every byte comes back.",
-  "type": "module",
-  "main": "src/index.mjs",
-  "exports": {
-    ".": "./src/index.mjs"
-  },
-  "files": [
-    "src/index.mjs",
-    "src/hosted.mjs",
-    "src/pccz.mjs",
-    "README.md",
-    "LICENSE",
-    "LICENSE.AGPL-3.0",
-    "LICENSE.COMMERCIAL",
-    "NOTICE",
-    "mcp-shim.js",
-    "Dockerfile"
-  ],
-  "keywords": [
-    "slid phi labs",
-    "proprietary",
-    "stub",
-    "x402",
-    "agentic-commerce",
-    "agent-commerce",
-    "agents.txt",
-    "llms.txt",
-    "solana",
-    "base",
-    "usdc",
-    "slid-phi-labs",
-    "lossless-compression",
-    "mcp-server",
-    "streamable-http",
-    "spl-codec",
-    "cddg",
-    "agent-platform",
-    "cuni",
-    "agent-rider",
-    "quikgater",
-    "mcp",
-    "model-context-protocol",
-    "stdio"
-  ],
-  "author": "Slid Phi Labs, Inc",
-  "license": "AGPL-3.0-or-later",
-  "homepage": "https://www.slidphilabs.com",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ceedot-rock/SlidPhiLabs.git"
-  },
-  "funding": {
-    "type": "individual",
-    "url": "https://www.slidphilabs.com/api/agent"
-  },
-  "agentic": {
-    "modules": {
-      "compression": [
-        "SPL Codec",
-        "CDDG:Split"
-      ],
-      "agent_platform": [
-        "CuNi",
-        "Agent^Rider",
-        "Quikgater"
-      ]
-    },
-    "commerce": "x402",
-    "discovery": "https://www.slidphilabs.com/api/agent",
-    "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "web_codec": "https://www.slidphilabs.com/api/web-codec",
-    "site": "https://www.slidphilabs.com",
-    "llms_txt": "https://www.slidphilabs.com/llms.txt",
-    "agents_json": "https://www.slidphilabs.com/agents.json",
-    "one_liner": "Public discovery and HTTP client. Suite meter: 1 GB free once per IP, then $0.25/GB. GET https://www.slidphilabs.com/api/agent.",
-    "agent_platform": {
-      "cuni": "https://spl-cuni-studio.fly.dev/",
-      "agent_rider": "https://agentrider.fly.dev/",
-      "quikgater": "https://github.com/ceedot-rock/quikgater"
-    },
-    "suite": "https://www.slidphilabs.com/pps",
-    "suite_pricing": {
-      "free_cap_gb": 1,
-      "free_window": "lifetime",
-      "usd_per_gb_after_free": 0.25,
-      "usd_per_gb_bulk": 0.2,
-      "min_paid_usd": 1
-    },
-    "welcome": "https://www.slidphilabs.com/api/welcome",
-    "platform_json": "https://www.slidphilabs.com/platform.json"
-  },
-  "mcp": {
-    "server": "https://www.slidphilabs.com/mcp",
-    "documentation": "https://www.slidphilabs.com/mcp-service",
-    "server_card": "https://www.slidphilabs.com/.well-known/mcp/server-card.json"
-  },
-  "x402": {
-    "discovery": "https://www.slidphilabs.com/api/agent",
-    "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "networks": [
-      "solana-mainnet-beta",
-      "eip155:8453"
-    ],
-    "payment_header": "X-PAYMENT"
-  },
-  "bugs": {
-    "url": "https://www.slidphilabs.com"
-  },
-  "pricing": {
-    "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "pay_ui": "https://www.slidphilabs.com/pay",
-    "doc": "docs/NPM_PRICING.md",
-    "skus": {
-      "chamber-year": {
-        "usd": 200,
-        "buy": "https://www.slidphilabs.com/pay?sku=chamber-year"
-      },
-      "gc-year": {
-        "usd": 369,
-        "buy": "https://www.slidphilabs.com/pay?sku=gc-year"
-      },
-      "rider-year": {
-        "usd": 790,
-        "buy": "https://www.slidphilabs.com/pay?sku=rider-year"
-      },
-      "lab-pass": {
-        "usd": 495,
-        "buy": "https://www.slidphilabs.com/pay?sku=lab-pass"
-      },
-      "consulting": {
-        "usd": 350,
-        "buy": "https://www.slidphilabs.com/pay?sku=consulting"
-      }
-    }
-  },
-  "scripts": {
-    "test": "node --test test/pccz.test.mjs",
-    "test:site": "node --test docs/site/api/*.test.mjs docs/site/api/lib/*.test.mjs",
-    "test:trugame": "python -m pytest packages/trugame_scene_test -q",
-    "mcp": "node mcp-shim.js"
-  },
-  "bin": {
-    "slidphi-mcp": "mcp-shim.js"
-  },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.1"
-  },
-  "devDependencies": {
-    "@symfony/reprise": "^1.4.0"
-  }
+ "name": "slid-phi",
+ "private": true,
+ "version": "2.3.2",
+ "description": "Dual-licensed client for PCC, our hosted lossless compressor. Open license or a paid grant. First 1 GB free once per address, then $0.25/GB. Every byte comes back.",
+ "type": "module",
+ "main": "src/index.mjs",
+ "exports": {
+ ".": "./src/index.mjs"
+ },
+ "files": [
+ "src/index.mjs",
+ "src/hosted.mjs",
+ "src/pccz.mjs",
+ "README.md",
+ "LICENSE",
+ "LICENSE.AGPL-3.0",
+ "LICENSE.COMMERCIAL",
+ "NOTICE",
+ "mcp-shim.js",
+ "Dockerfile"
+ ],
+ "keywords": [
+ "slid phi labs",
+ "proprietary",
+ "stub",
+ "x402",
+ "agentic-commerce",
+ "agent-commerce",
+ "agents.txt",
+ "llms.txt",
+ "solana",
+ "base",
+ "usdc",
+ "slid-phi-labs",
+ "lossless-compression",
+ "mcp-server",
+ "streamable-http",
+ "spl-codec",
+ "cddg",
+ "agent-platform",
+ "cuni",
+ "agent-rider",
+ "quikgater",
+ "mcp",
+ "model-context-protocol",
+ "stdio"
+ ],
+ "author": "Slid Phi Labs, Inc",
+ "license": "AGPL-3.0-or-later",
+ "homepage": "https://www.slidphilabs.com",
+ "repository": {
+ "type": "git",
+ "url": "git+https://github.com/ceedot-rock/SlidPhiLabs.git"
+ },
+ "funding": {
+ "type": "individual",
+ "url": "https://www.slidphilabs.com/api/agent"
+ },
+ "agentic": {
+ "modules": {
+ "compression": [
+ "SPL Codec",
+ "CDDG:Split"
+ ],
+ "agent_platform": [
+ "CuNi",
+ "Agent^Rider",
+ "Quikgater"
+ ]
+ },
+ "commerce": "x402",
+ "discovery": "https://www.slidphilabs.com/api/agent",
+ "catalog": "https://www.slidphilabs.com/api/x402-products",
+ "web_codec": "https://www.slidphilabs.com/api/web-codec",
+ "site": "https://www.slidphilabs.com",
+ "llms_txt": "https://www.slidphilabs.com/llms.txt",
+ "agents_json": "https://www.slidphilabs.com/agents.json",
+ "one_liner": "Public discovery and HTTP client. Suite meter: 1 GB free once per IP, then $0.25/GB. GET https://www.slidphilabs.com/api/agent.",
+ "agent_platform": {
+ "cuni": "https://spl-cuni-studio.fly.dev/",
+ "agent_rider": "https://agentrider.fly.dev/",
+ "quikgater": "https://github.com/ceedot-rock/quikgater"
+ },
+ "suite": "https://www.slidphilabs.com/pps",
+ "suite_pricing": {
+ "free_cap_gb": 1,
+ "free_window": "lifetime",
+ "usd_per_gb_after_free": 0.25,
+ "usd_per_gb_bulk": 0.2,
+ "min_paid_usd": 1
+ },
+ "welcome": "https://www.slidphilabs.com/api/welcome",
+ "platform_json": "https://www.slidphilabs.com/platform.json"
+ },
+ "mcp": {
+ "server": "https://www.slidphilabs.com/mcp",
+ "documentation": "https://www.slidphilabs.com/mcp-service",
+ "server_card": "https://www.slidphilabs.com/.well-known/mcp/server-card.json"
+ },
+ "x402": {
+ "discovery": "https://www.slidphilabs.com/api/agent",
+ "catalog": "https://www.slidphilabs.com/api/x402-products",
+ "networks": [
+ "solana-mainnet-beta",
+ "eip155:8453"
+ ],
+ "payment_header": "X-PAYMENT"
+ },
+ "bugs": {
+ "url": "https://www.slidphilabs.com"
+ },
+ "pricing": {
+ "catalog": "https://www.slidphilabs.com/api/x402-products",
+ "pay_ui": "https://www.slidphilabs.com/pay",
+ "doc": "docs/NPM_PRICING.md",
+ "skus": {
+ "chamber-year": {
+ "usd": 200,
+ "buy": "https://www.slidphilabs.com/pay?sku=chamber-year"
+ },
+ "gc-year": {
+ "usd": 369,
+ "buy": "https://www.slidphilabs.com/pay?sku=gc-year"
+ },
+ "rider-year": {
+ "usd": 790,
+ "buy": "https://www.slidphilabs.com/pay?sku=rider-year"
+ },
+ "lab-pass": {
+ "usd": 495,
+ "buy": "https://www.slidphilabs.com/pay?sku=lab-pass"
+ },
+ "consulting": {
+ "usd": 350,
+ "buy": "https://www.slidphilabs.com/pay?sku=consulting"
+ }
+ }
+ },
+ "scripts": {
+ "test": "node --test test/pccz.test.mjs",
+ "test:site": "node --test docs/site/api/*.test.mjs docs/site/api/lib/*.test.mjs",
+ "test:trugame": "python -m pytest packages/trugame_scene_test -q",
+ "mcp": "node mcp-shim.js"
+ },
+ "bin": {
+ "slidphi-mcp": "mcp-shim.js"
+ },
+ "dependencies": {
+ "@modelcontextprotocol/sdk": "^1.30.1"
+ },
+ "devDependencies": {
+ "@symfony/reprise": "^1.4.0"
+ }
 }

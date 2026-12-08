@@ -83,9 +83,9 @@ Do not size-tournament across seats in v0.
 export SCOUT_LB=/path/to/lb
 export OHD_SNIPER=/path/to/npcc
 cd lab/ohd && bash prove.sh
-SCOUT_PROFILE=fast  ./bin/scout-dial-a c testdata/hello.txt /tmp/h.pcc
+SCOUT_PROFILE=fast ./bin/scout-dial-a c testdata/hello.txt /tmp/h.pcc
 SCOUT_PROFILE=quality ./bin/scout-dial-a c testdata/hello.txt /tmp/h2.pcc
 ```
 
 Silesia: do not publish a new official PCC line from Fast profile.
-Sniper: any race prune must keep VERIFY.json 12/12 and packed ≤ 43,724,575.
+Sniper: any race prune must keep VERIFY.json 12/12 and packed <= 43,724,575.

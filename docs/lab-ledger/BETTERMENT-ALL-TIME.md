@@ -126,7 +126,7 @@ Seal: `Agent-Rider-Network/BETTERMENT-14.md` - landed
 
 0. Audit (fresh Pass 0 after x22)
 ## Pass 0 - Audit (complete)
-01. [DONE] [P0] `README.md` - Dual CuNi SKU table (arms 10¢ vs lab `/v1` $0.05); live doors (agentrider.fly.dev, rider-x402.fly.dev); drop "Everything is ArN now" overclaim
+01. [DONE] [P0] `README.md` - Dual CuNi SKU table (arms 10c vs lab `/v1` $0.05); live doors (agentrider.fly.dev, rider-x402.fly.dev); drop "Everything is ArN now" overclaim
 02. [DONE] [P0] `arms/README.md` - Dual price section + offline example resolve tip
 03. [DONE] [P0] `arn_instance.py` - Document ARN_PROTOCOL as 9-action hire/x402 spine vs 37 full protocol
 04. [DONE] [P1] `evidence/control_map.md` + `risk_register.md` - Relative links; `ensure_keypair` -> full receipts.py path
@@ -284,7 +284,7 @@ Seal: `Agent-Rider-Network/BETTERMENT-UI-10.md` - landed
 | 1 | Inspector **Meter | Engines | Desk** tab strip (`role="tablist"`) - collapses clutter |
 | 2 | **Engine card chrome** - teal left rule, status dot on `h3`, Engines lead banner |
 | 3 | **Primary CTAs** - Issue, Remember, Ensure room |
-| 4 | **Warrant labeled form** - Agent / Max ¢ fields |
+| 4 | **Warrant labeled form** - Agent / Max c fields |
 | 5 | **Memory + HQ labels** - Observation / Coord message |
 | 6 | **Sticky inspector tabs** + inspector width 312px (mobile-friendly strip) |
 | 7 | **Empty states** - Warrant / Memory / HQ coach-style copy; Tollkeeper Allowlisted count |
@@ -319,7 +319,7 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-10.md` - landed
 02. [DONE] [P0] Sync agent surfaces: `llms.txt` (prices + mojibake) | `agents.txt` | `ai.txt` | `agents.json` | `api/agent.js`
 03. [DONE] [P0] Sync human money pages: `pricing.html`, `products.html`, `lab-pass.html`, `persist.html`, `access*`, wiki lab-pass/psi, license/humans/metadata
 04. [DONE] [P0] Checkout honesty: `assets/buy.js` FALLBACK cents | `payments-rails.js` lab-pass blurb + suite `rate_cents` 25 | `suite-pricing.js`
-05. [DONE] [P0] `packages/spl-pay-per-suite`: remove duplicate `free_window`; raise unpaid meter **5¢->25¢** (bulk 20¢, min $0.25) to match Door 1; tests 16/16
+05. [DONE] [P0] `packages/spl-pay-per-suite`: remove duplicate `free_window`; raise unpaid meter **5c->25c** (bulk 20c, min $0.25) to match Door 1; tests 16/16
 06. [DONE] [P0] `lab-board/dashboard/SECURITY.md` - open local lab seat honesty (no fake Bearer)
 07. [DONE] [P0] `psi/interlink/STATE.md` - Workspace email policy; restore product-book dollar line
 08. [DONE] [P0] `docs/agent-skills/agent-rider/SKILL.md` - Lab Pass **$899/yr**
@@ -371,7 +371,7 @@ Seal: `SlidPhiLabs/docs/outreach/BETTERMENT-OUTREACH-20.md` - landed
 16. Partnership follow-up: pilot tokens + free-seat language aligned.
 17. SBL DM follow-up: ArN pilot CTA.
 18. Claims hygiene block centralized in master README.
-19. Cross-link packs (SBL ↔ solo-100; AI VC ↔ send-log).
+19. Cross-link packs (SBL <-> solo-100; AI VC <-> send-log).
 20. Seal this journal.
 
 ## Site discovery x12 lab half (x6)
@@ -393,7 +393,7 @@ Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-LAB-10-098.md` - 490 worktree
 
 ## Pass 0 - Audit
 01. Heal `pricing.json` SoT (math, suite, lab_pass, psi_spend, persist, rule)
-02. Raise suite meter to 25¢ in site `suite-pricing.js` + `@slidphi/spl-pay-per-suite`
+02. Raise suite meter to 25c in site `suite-pricing.js` + `@slidphi/spl-pay-per-suite`
 03. `buy.js` FALLBACK cents
 04. `payments-rails.js` SKU cents + suite meter
 05. `api/agent.js` catalog + one_liner + suite_pricing
@@ -404,7 +404,7 @@ Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-LAB-10-098.md` - 490 worktree
 10. Seal this journal
 ## Passes 1-10
 | 1 | `b5a29fb5` | `docs/site/pricing.json` - PSI 79/790, Org 199, Embed 990, Lab Pass 899/parts 1190, suite 0.25, PERsiST rates set |
-| 2 | `19eae9e0` | `docs/site/api/suite-pricing.js` + `packages/spl-pay-per-suite` (quote/README/package.json/mcp-server/tests) - 25¢, drop duplicate `free_window` |
+| 2 | `19eae9e0` | `docs/site/api/suite-pricing.js` + `packages/spl-pay-per-suite` (quote/README/package.json/mcp-server/tests) - 25c, drop duplicate `free_window` |
 | 3 | `3aa6431d` | `docs/site/assets/buy.js` FALLBACK: psi-meter 7900 | psi-org 19900 | psi-meter-year 79000 | lab-pass 89900 |
 | 4 | `e8c2badf` | `docs/site/api/lib/payments-rails.js` matching cents + suite rate_cents 25 |
 | 5 | `b9f8e6e6` | `docs/site/api/agent.js` STANDING + one_liner + suite_pricing; notes ArN 0.9.7-os |
@@ -806,14 +806,14 @@ Seal: `WalletVerse/awlpay/BETTERMENT-22.md` - landed in WalletVerse
 01. [DONE] [P0] `docs/site/awlpay.html` - real rails; drop Tron/BTC/Lightning/Stellar/BSC; price-lock honesty
 02. [DONE] [P0] README / llms / CITATION - host DNS NXDOMAIN; no false Live / revenue claim
 03. [DONE] [P0] `skills/awlpay/SKILL.md` - Python `/api/pay/*` product; honest install; rails table
-04. [DONE] [P0] README - remove duplicate 25¢ execute steps; `AWL_PAY_TO` -> 1¢
+04. [DONE] [P0] README - remove duplicate 25c execute steps; `AWL_PAY_TO` -> 1c
 05. [DONE] [P0] DEPLOY.md + fly.toml + create-machine.py - status vs DNS; retire `AWL_TEST_MODE` env
 06. [DONE] [P0] Soft-import `xrpl-py`; test skip; README Test baseline + requirements note
 07. [DONE] [P0] Expand `.gitignore` (secrets, caches, dist)
 08. [DONE] [P1] NOTICE + CHANGELOG + PERF + `pyproject.toml` version stamp
 09. [DONE] [P1] README - `js-sdk/` dist-only honesty
 10. [DONE] [P1] README - `sdk/` speaks `/api/pay/*` (was wrong `/v1` note)
-11. [DONE] [P1] openapi.yaml - current `/api/pay/*` + 1¢ + host note
+11. [DONE] [P1] openapi.yaml - current `/api/pay/*` + 1c + host note
 12. [DONE] [P1] Site/memory/skill - fresh quote at execute; oracle out of scope
 13. [DONE] [P1] `docs/any-asset.md` - DESIGN-ONLY / ARCHIVE banner
 14. [DONE] [P1] llms.txt - CCIP as path placeholder, not settled bridge
@@ -822,7 +822,7 @@ Seal: `WalletVerse/awlpay/BETTERMENT-22.md` - landed in WalletVerse
 17. [DONE] [P1] Site quote form - `Content-Type: application/json`; dead-host UX
 18. [DONE] [P2] README Test baseline section (date + command); scrub Green claim
 19. [DONE] [P2] Drop npm/PyPI badges until packages publish
-20. [DONE] [P2] 1¢ sweep in DEPLOY / env copy (historical PRICING "replaced 25¢" kept)
+20. [DONE] [P2] 1c sweep in DEPLOY / env copy (historical PRICING "replaced 25c" kept)
 21. [DONE] [P2] Shared rails table across site / skill / llms / memory
 22. [DONE] [P2] Strip unimplemented any-chain / gasless marketing from site; seal + verify
 
@@ -900,7 +900,7 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` - landed + deployed
 | 38 | lab-depot INVENTORY.md | 17 folders indexed (local-only dir) |
 | 39 | SLIDphiAGENT COMMS receipt | post 28 per repo convention, `074f7e1` |
 | 40 | PSI interlink standing order | announce `a793af8f`, peers live, recv own inbox, send to grok `06f61c43` |
-| 41 | Quikgater worker contract | root 400 , unpaid `/?url=` 402  - matches api/quikgater.js contract, no fix |
+| 41 | Quikgater worker contract | root 400 , unpaid `/?url=` 402 - matches api/quikgater.js contract, no fix |
 | 42 | Uptime workflow health | latest runs success (15:00Z today) - no fix |
 | 43 | BlokVerse `*.sh` LF pin | `c00ec0d` |
 | 44 | PCCVerse `*.sh` LF pin | `8a87efd` |
@@ -1074,7 +1074,7 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` - landed + deployed
 ## slid-llm tokens-first branch (branch betterment/slid-llm-tokens-first)
 
 - d4575c70 fix(slid-llm): 0.2.2 tokens-first - peg ASCII, tests green
-- fddf395d fix(slid-llm): 0.2.2 tokens-first pricing (1 ARN ≡ .01)
+- fddf395d fix(slid-llm): 0.2.2 tokens-first pricing (1 ARN = .01)
 - 0440b5d8 betterment(slid-llm): x37 price honesty + ArN/PSI engine framing (0.2.1) (#177)
 - 43778eaa fix(site): last-pass price honesty - all surfaces match locked book (#175)
 - 79e99e6d feat(site): claim SPL-ArN-pilot2026 $20 tokens on /claim and /pay (#174)
@@ -1132,11 +1132,11 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` - landed + deployed
 - d0d59845 Merge pull request #143 from Slid-Phi-Labs/muse/gid-96-tonight
 - cc80937a gid: register all programs; ArN/AcP branding; every score >=96.
 - a2aa992e Merge pull request #142 from Slid-Phi-Labs/muse/lanes-board
-- 09cb05a2 lab-dashboard: co-op lanes board for Muse↔Grok tandem.
+- 09cb05a2 lab-dashboard: co-op lanes board for Muse<->Grok tandem.
 - d959bf07 Merge pull request #141 from Slid-Phi-Labs/muse/mcp-all-products
 - 4c3c2dab mcp: add callable doors for every lab product (v1.23).
 - 3897ad33 Merge pull request #140 from Slid-Phi-Labs/muse/top100-attack
-- 9d8c51db Muse: fix live /pps path  serve pps/index.html at 1GB lifetime then $0.05/GB.
+- 9d8c51db Muse: fix live /pps path serve pps/index.html at 1GB lifetime then $0.05/GB.
 - a8c52b97 Merge pull request #136 from Slid-Phi-Labs/muse/top100-attack
 - 2dbb6b80 Muse: seo.test pps Offer prices match suite ($0.05 + Pro $25).
 - 1caccd13 Muse: suite free edge -> 1 GB lifetime (match PCC); TOP100 leftovers live-ready.

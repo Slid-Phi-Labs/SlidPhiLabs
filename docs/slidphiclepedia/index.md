@@ -144,8 +144,8 @@ Full records in `pulls.jsonl`. Rule in `README.md`.
 - LM-Eval-Harness (EleutherAI, open) / Inspect AI (UK AISI, Python lib MIT, py3.10+, prebuilt web/bash/tools) - eval frameworks, both open
 - METR RE-Bench (7 ML-research envs, 71x8h attempts by 61 experts; Hawk-on-Inspect; Task Standard) + time-horizons suite - autonomous R&D, open
 - ARC-AGI (interactive fluid-reasoning; humans ~100%, frontier <1% on AGI-3; pass@2 exact-grid; 1430-team prize) / BIG-bench (204 tasks, 442+ authors, 132 institutions; <20% avg) - generalization, open
-- MLPerf inference (Llama3.1-405B TTFT 6s/TPOT 175ms; Llama2-70B 450ms/40ms; Llama3.1-8B ≤2s/≤100ms; server+interactive scenarios) - latency/throughput, open MLCommons
-- Flaws meta (contamination everywhere; exploit-demos hit 100% on Verified/WebArena via hooks/trojans; scores≠production; no cost/safety/tail-failure) + harness meta (Python/GitHub norm) - see pulls.jsonl survey=A-benchmark-survey
+- MLPerf inference (Llama3.1-405B TTFT 6s/TPOT 175ms; Llama2-70B 450ms/40ms; Llama3.1-8B <=2s/<=100ms; server+interactive scenarios) - latency/throughput, open MLCommons
+- Flaws meta (contamination everywhere; exploit-demos hit 100% on Verified/WebArena via hooks/trojans; scores!=production; no cost/safety/tail-failure) + harness meta (Python/GitHub norm) - see pulls.jsonl survey=A-benchmark-survey
 
 ## Survey A cross-encoder-reranker pulls 2026-11-05 (9 records)
 
@@ -156,8 +156,8 @@ Full records in `pulls.jsonl`. Rule in `README.md`.
 
 ## Bitbucket git-product inventory pulls 2026-11-05 (6 records)
 
-- Cloud Free $0 (≤5 users): 1GB total repo storage + 1GB LFS + 50 build-min/mo (2025 cut to 1GB); Standard $3.65/u/mo; Premium $8/u/mo (was $7.25, +10% Oct 13 2026; annual-billing echoes $3.30/$6.60)
-- Pipelines: Free 50 min/mo; Standard 2500/u/mo pooled; Premium 3500/u/mo pooled; overage $10/1000min; self-hosted runners free to register ≤100, $15/mo per concurrent slot; failed builds consume minutes; unused allowance no rollover
+- Cloud Free $0 (<=5 users): 1GB total repo storage + 1GB LFS + 50 build-min/mo (2025 cut to 1GB); Standard $3.65/u/mo; Premium $8/u/mo (was $7.25, +10% Oct 13 2026; annual-billing echoes $3.30/$6.60)
+- Pipelines: Free 50 min/mo; Standard 2500/u/mo pooled; Premium 3500/u/mo pooled; overage $10/1000min; self-hosted runners free to register <=100, $15/mo per concurrent slot; failed builds consume minutes; unused allowance no rollover
 - Usage-based pricing Sep/Oct-Dec 2026: meters (build-min $10/1000, LFS $10/100GB, packages storage $0.35/GB/mo, network $0.70/GB/mo) move to Atlassian Admin, org-level pooling (monthly Oct 26 2026; annual Dec 3 2026); Standard drops 5-seat minimum
 - Secret scanning: native secret/dependency/IaC scanning bundled in Premium at no extra charge (no per-GB meter found); external Truffle scan found secrets across 2.6M public Bitbucket repos
 - Data Center annual tiers: $2300/25u, $4200/50u, $7600/100u, $15200/250u, $20200/500u, $30400/1000u, $303600/10000u (+$30300 per extra 1000u); TrustRadius cites ~$44000/yr per 500u band; FY25 DC hikes +15-25% by tier - see pulls.jsonl survey=bitbucket-inventory

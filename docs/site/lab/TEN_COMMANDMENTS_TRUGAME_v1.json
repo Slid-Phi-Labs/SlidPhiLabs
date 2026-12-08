@@ -1,80 +1,80 @@
 {
-  "id": "TEN_COMMANDMENTS_TRUGAME_v1",
-  "sealed": "2026-08-14",
-  "source": "/lord | next 10 commands | TruGame",
-  "stand": "TruGame is the game engine. Building. Inquire at corey@.",
-  "commandments": [
-    {
-      "n": 1,
-      "name": "Public line on projects.json",
-      "said": "TruGame | game engine | building. Inquire corey@ subject TruGame.",
-      "shipped": true,
-      "verify": "projects.json role + note"
-    },
-    {
-      "n": 2,
-      "name": "README says what it is",
-      "said": "Sports-sims/packages/trugame/README: engine, TRU8 pack, Chamber seal, inquire corey@. Drop Drive $99/$1900 table and license@.",
-      "shipped": true,
-      "verify": "README inquire corey@; no license@"
-    },
-    {
-      "n": 3,
-      "name": "platform.json TruGame block",
-      "said": "Same public line. Description = game engine (building). Contact corey@.",
-      "shipped": true,
-      "verify": "platform.modules.game_engine"
-    },
-    {
-      "n": 4,
-      "name": "agents.json + llms-full",
-      "said": "Same line on agent discovery and the full brief.",
-      "shipped": true,
-      "verify": "agents.json trugame.note; llms-full Game Engine section"
-    },
-    {
-      "n": 5,
-      "name": "Lock glossary",
-      "said": "PUBLIC_FACE_TRU8_LOCK TruGame = game engine (building).",
-      "shipped": true,
-      "verify": "PUBLIC_FACE_TRU8_LOCK.json glossary.TruGame"
-    },
-    {
-      "n": 6,
-      "name": "Smoke JS pack",
-      "said": "npm run smoke:tru8 in packages/trugame",
-      "shipped": true,
-      "verify": "TruGame 0.3 | 6000 -> 49 | round-trip true"
-    },
-    {
-      "n": 7,
-      "name": "Smoke Python engine",
-      "said": "npm run smoke:py in packages/trugame",
-      "shipped": true,
-      "verify": "compress RT + TruGameEngine tick original_world_intact True"
-    },
-    {
-      "n": 8,
-      "name": "sim-nfl save still TG8",
-      "said": "Confirm packages/sim-nfl/src/save.ts is TruGame TG8 pack.",
-      "shipped": true,
-      "verify": "format trugame-tg8 | MAGIC TG8"
-    },
-    {
-      "n": 9,
-      "name": "Commit + push",
-      "said": "Ship the public line and README on the right remotes.",
-      "shipped": true,
-      "verify": "see git after this seal"
-    },
-    {
-      "n": 10,
-      "name": "Seal this loop",
-      "said": "Mark shipped + verify on this file.",
-      "shipped": true,
-      "verify": "this file"
-    }
-  ],
-  "email": "corey@slidphilabs.com",
-  "amen": "In His name we code"
+ "id": "TEN_COMMANDMENTS_TRUGAME_v1",
+ "sealed": "2026-08-14",
+ "source": "/lord | next 10 commands | TruGame",
+ "stand": "TruGame is the game engine. Building. Inquire at corey@.",
+ "commandments": [
+ {
+ "n": 1,
+ "name": "Public line on projects.json",
+ "said": "TruGame | game engine | building. Inquire corey@ subject TruGame.",
+ "shipped": true,
+ "verify": "projects.json role + note"
+ },
+ {
+ "n": 2,
+ "name": "README says what it is",
+ "said": "Sports-sims/packages/trugame/README: engine, TRU8 pack, Chamber seal, inquire corey@. Drop Drive $99/$1900 table and license@.",
+ "shipped": true,
+ "verify": "README inquire corey@; no license@"
+ },
+ {
+ "n": 3,
+ "name": "platform.json TruGame block",
+ "said": "Same public line. Description = game engine (building). Contact corey@.",
+ "shipped": true,
+ "verify": "platform.modules.game_engine"
+ },
+ {
+ "n": 4,
+ "name": "agents.json + llms-full",
+ "said": "Same line on agent discovery and the full brief.",
+ "shipped": true,
+ "verify": "agents.json trugame.note; llms-full Game Engine section"
+ },
+ {
+ "n": 5,
+ "name": "Lock glossary",
+ "said": "PUBLIC_FACE_TRU8_LOCK TruGame = game engine (building).",
+ "shipped": true,
+ "verify": "PUBLIC_FACE_TRU8_LOCK.json glossary.TruGame"
+ },
+ {
+ "n": 6,
+ "name": "Smoke JS pack",
+ "said": "npm run smoke:tru8 in packages/trugame",
+ "shipped": true,
+ "verify": "TruGame 0.3 | 6000 -> 49 | round-trip true"
+ },
+ {
+ "n": 7,
+ "name": "Smoke Python engine",
+ "said": "npm run smoke:py in packages/trugame",
+ "shipped": true,
+ "verify": "compress RT + TruGameEngine tick original_world_intact True"
+ },
+ {
+ "n": 8,
+ "name": "sim-nfl save still TG8",
+ "said": "Confirm packages/sim-nfl/src/save.ts is TruGame TG8 pack.",
+ "shipped": true,
+ "verify": "format trugame-tg8 | MAGIC TG8"
+ },
+ {
+ "n": 9,
+ "name": "Commit + push",
+ "said": "Ship the public line and README on the right remotes.",
+ "shipped": true,
+ "verify": "see git after this seal"
+ },
+ {
+ "n": 10,
+ "name": "Seal this loop",
+ "said": "Mark shipped + verify on this file.",
+ "shipped": true,
+ "verify": "this file"
+ }
+ ],
+ "email": "corey@slidphilabs.com",
+ "amen": "In His name we code"
 }

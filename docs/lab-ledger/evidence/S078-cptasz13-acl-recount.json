@@ -1,263 +1,263 @@
 {
-  "id": "S078",
-  "checked_at": "2026-12-07T00:47:00Z",
-  "whoami": "cptasz13",
-  "endpoints": {
-    "user_cptasz13": 30,
-    "org_slidphi": 12,
-    "org_slidphilabs": 0
-  },
-  "live_count": 31,
-  "gone": [],
-  "packages": [
-    {
-      "name": "@cptasz13/tru8",
-      "vers": 5,
-      "latest": "0.2.1",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "Moved to @slidphi/tru8",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/agent-rider",
-      "vers": 1,
-      "latest": "0.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/blackjack-compression",
-      "vers": 1,
-      "latest": "1.6.1",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/exactodds",
-      "vers": 2,
-      "latest": "1.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/exactodds-mcp",
-      "vers": 2,
-      "latest": "1.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/json-chamber-mcp",
-      "vers": 1,
-      "latest": "1.2.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/residual-governance",
-      "vers": 2,
-      "latest": "0.1.1",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/shard-tsdb",
-      "vers": 1,
-      "latest": "0.3.1",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/shard-zip",
-      "vers": 1,
-      "latest": "0.4.1",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/spl-acn",
-      "vers": 2,
-      "latest": "0.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/spl-pay-per-suite",
-      "vers": 3,
-      "latest": "1.2.5",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/tru8",
-      "vers": 1,
-      "latest": "0.2.1",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "@slidphi/zero-range-wave-compression",
-      "vers": 2,
-      "latest": "5.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "agentill",
-      "vers": 5,
-      "latest": "0.3.2",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "agentrider",
-      "vers": 2,
-      "latest": "2.1.1",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "awlpay",
-      "vers": 2,
-      "latest": "0.1.1",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "blackjack-compression",
-      "vers": 15,
-      "latest": "1.6.1",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "Moved to @slidphi/blackjack-compression",
-      "status": "live"
-    },
-    {
-      "name": "cuni-accounting",
-      "vers": 3,
-      "latest": "0.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "cuni-compliance",
-      "vers": 3,
-      "latest": "0.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "cuni-payroll",
-      "vers": 3,
-      "latest": "0.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "exactodds",
-      "vers": 2,
-      "latest": "1.1.0",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "Moved to @slidphi/exactodds",
-      "status": "live"
-    },
-    {
-      "name": "exactodds-mcp",
-      "vers": 2,
-      "latest": "1.1.0",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "Moved to @slidphi/exactodds-mcp",
-      "status": "live"
-    },
-    {
-      "name": "json-chamber-mcp",
-      "vers": 1,
-      "latest": "1.2.0",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "Moved to @slidphi/json-chamber-mcp",
-      "status": "live"
-    },
-    {
-      "name": "residual-governance",
-      "vers": 1,
-      "latest": "0.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "shard-tsdb",
-      "vers": 16,
-      "latest": "0.3.1",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "Moved to @slidphi/shard-tsdb",
-      "status": "live"
-    },
-    {
-      "name": "shard-zip",
-      "vers": 11,
-      "latest": "0.4.1",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "slid-phi",
-      "vers": 14,
-      "latest": "2.3.1",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "slid-phi is retired. See https://www.slidphilabs.com for the current Slid Phi La",
-      "status": "live"
-    },
-    {
-      "name": "slidphilabs",
-      "vers": 2,
-      "latest": "0.2.0",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "Moved to @slidphi/slidphilabs",
-      "status": "live"
-    },
-    {
-      "name": "spl-model-pay",
-      "vers": 2,
-      "latest": "0.1.0",
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    },
-    {
-      "name": "spl-pay-per-suite",
-      "vers": 13,
-      "latest": "1.2.3",
-      "any_deprecated": true,
-      "latest_deprecated_msg": "Moved to @slidphi/spl-pay-per-suite",
-      "status": "live"
-    },
-    {
-      "name": "zero-range-wave-compression",
-      "vers": 0,
-      "latest": null,
-      "any_deprecated": false,
-      "latest_deprecated_msg": "",
-      "status": "live"
-    }
-  ],
-  "notes": "Post-cleanup ACL recount via public packuments. Cleanup unpublish/deprecate still incomplete (leak set still live). Unscoped zero-range-wave-compression gone."
+ "id": "S078",
+ "checked_at": "2026-12-07T00:47:00Z",
+ "whoami": "cptasz13",
+ "endpoints": {
+ "user_cptasz13": 30,
+ "org_slidphi": 12,
+ "org_slidphilabs": 0
+ },
+ "live_count": 31,
+ "gone": [],
+ "packages": [
+ {
+ "name": "@cptasz13/tru8",
+ "vers": 5,
+ "latest": "0.2.1",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "Moved to @slidphi/tru8",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/agent-rider",
+ "vers": 1,
+ "latest": "0.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/blackjack-compression",
+ "vers": 1,
+ "latest": "1.6.1",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/exactodds",
+ "vers": 2,
+ "latest": "1.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/exactodds-mcp",
+ "vers": 2,
+ "latest": "1.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/json-chamber-mcp",
+ "vers": 1,
+ "latest": "1.2.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/residual-governance",
+ "vers": 2,
+ "latest": "0.1.1",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/shard-tsdb",
+ "vers": 1,
+ "latest": "0.3.1",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/shard-zip",
+ "vers": 1,
+ "latest": "0.4.1",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/spl-acn",
+ "vers": 2,
+ "latest": "0.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/spl-pay-per-suite",
+ "vers": 3,
+ "latest": "1.2.5",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/tru8",
+ "vers": 1,
+ "latest": "0.2.1",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "@slidphi/zero-range-wave-compression",
+ "vers": 2,
+ "latest": "5.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "agentill",
+ "vers": 5,
+ "latest": "0.3.2",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "agentrider",
+ "vers": 2,
+ "latest": "2.1.1",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "awlpay",
+ "vers": 2,
+ "latest": "0.1.1",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "blackjack-compression",
+ "vers": 15,
+ "latest": "1.6.1",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "Moved to @slidphi/blackjack-compression",
+ "status": "live"
+ },
+ {
+ "name": "cuni-accounting",
+ "vers": 3,
+ "latest": "0.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "cuni-compliance",
+ "vers": 3,
+ "latest": "0.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "cuni-payroll",
+ "vers": 3,
+ "latest": "0.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "exactodds",
+ "vers": 2,
+ "latest": "1.1.0",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "Moved to @slidphi/exactodds",
+ "status": "live"
+ },
+ {
+ "name": "exactodds-mcp",
+ "vers": 2,
+ "latest": "1.1.0",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "Moved to @slidphi/exactodds-mcp",
+ "status": "live"
+ },
+ {
+ "name": "json-chamber-mcp",
+ "vers": 1,
+ "latest": "1.2.0",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "Moved to @slidphi/json-chamber-mcp",
+ "status": "live"
+ },
+ {
+ "name": "residual-governance",
+ "vers": 1,
+ "latest": "0.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "shard-tsdb",
+ "vers": 16,
+ "latest": "0.3.1",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "Moved to @slidphi/shard-tsdb",
+ "status": "live"
+ },
+ {
+ "name": "shard-zip",
+ "vers": 11,
+ "latest": "0.4.1",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "slid-phi",
+ "vers": 14,
+ "latest": "2.3.1",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "slid-phi is retired. See https://www.slidphilabs.com for the current Slid Phi La",
+ "status": "live"
+ },
+ {
+ "name": "slidphilabs",
+ "vers": 2,
+ "latest": "0.2.0",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "Moved to @slidphi/slidphilabs",
+ "status": "live"
+ },
+ {
+ "name": "spl-model-pay",
+ "vers": 2,
+ "latest": "0.1.0",
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ },
+ {
+ "name": "spl-pay-per-suite",
+ "vers": 13,
+ "latest": "1.2.3",
+ "any_deprecated": true,
+ "latest_deprecated_msg": "Moved to @slidphi/spl-pay-per-suite",
+ "status": "live"
+ },
+ {
+ "name": "zero-range-wave-compression",
+ "vers": 0,
+ "latest": null,
+ "any_deprecated": false,
+ "latest_deprecated_msg": "",
+ "status": "live"
+ }
+ ],
+ "notes": "Post-cleanup ACL recount via public packuments. Cleanup unpublish/deprecate still incomplete (leak set still live). Unscoped zero-range-wave-compression gone."
 }

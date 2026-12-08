@@ -73,7 +73,7 @@
 
 ## Stale + broken surfaces (63-82)
 
-63. docs.html stale meter (2GB/8¢/$37) vs pricing.json ($0.25/1GB/$25).
+63. docs.html stale meter (2GB/8c/$37) vs pricing.json ($0.25/1GB/$25).
 64. openapi.yaml same stale meter.
 65. HOME-COPY.md stale PCC/Rider/Chamber prices.
 66. pricing.html TNSSRC $490 vs pricing.json 369.
@@ -83,7 +83,7 @@
 70. Broken internal links: /stand, /the-word; dead /invest spec link.
 71. Sitemap missing ~11 indexable pages; docs page detached from openapi.yaml.
 72. ~50 pages no JSON-LD; 7 cuni pages no-og.
-73. spl-pay-per-suite: 2GB/month + 8¢ in README/quote.mjs vs 1GB-lifetime + 25¢ manifest.
+73. spl-pay-per-suite: 2GB/month + 8c in README/quote.mjs vs 1GB-lifetime + 25c manifest.
 74. MCP server.json lists 8 tools, code has 13.
 75. Scoped 1.2.5 vs unscoped 1.2.3 skew; root 2.3.1 vs tags v2.5.0; shim 1.20.2 untracked.
 76. 4/7 verses zero releases; SlidPhiLabs Pages 404; MemoryVerse/profile Pages 404.

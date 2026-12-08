@@ -84,116 +84,116 @@ footer a{margin-right:12px}
 </head>
 <body>
 <header class="site-nav" role="banner">
-  <div class="inner">
-    <a class="brand" href="/" aria-label="Slid Phi Labs home">
-      <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
-      <span>Slid Phi Labs</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/chamber">Chamber</a>
-      <a href="/pcc">PCC</a>
-      <a href="/pps">Suite</a>
-      <a href="/license">License</a>
-      <a href="/about">About</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
-      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
-    </div>
-  </div>
+ <div class="inner">
+ <a class="brand" href="/" aria-label="Slid Phi Labs home">
+ <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
+ <span>Slid Phi Labs</span>
+ </a>
+ <nav class="nav-links" aria-label="Primary">
+ <a href="/">Home</a>
+ <a href="/chamber">Chamber</a>
+ <a href="/pcc">PCC</a>
+ <a href="/pps">Suite</a>
+ <a href="/license">License</a>
+ <a href="/about">About</a>
+ </nav>
+ <div class="nav-cta">
+ <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
+ <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+ </div>
+ </div>
 </header>
 
 <header class="hero wrap" id="main">
-  <div class="badge">Lab feed | product | news | plans | social</div>
-  <h1>What's moving in the lab</h1>
-  <p class="lead">Curated updates we control - plus a live lane to <a href="https://x.com/slidphilabs" target="_blank" rel="noopener me">@slidphilabs</a> on X. Outcomes only.</p>
-  <p id="status">Loading feed...</p>
-  <div class="filters" id="filters" aria-label="Filter feed">
-    <button type="button" class="on" data-filter="all">All</button>
-    <button type="button" data-filter="product">Product</button>
-    <button type="button" data-filter="agent">Agents</button>
-    <button type="button" data-filter="proof">Proof</button>
-    <button type="button" data-filter="plan">Plans</button>
-    <button type="button" data-filter="social">Social</button>
-  </div>
+ <div class="badge">Lab feed | product | news | plans | social</div>
+ <h1>What's moving in the lab</h1>
+ <p class="lead">Curated updates we control - plus a live lane to <a href="https://x.com/slidphilabs" target="_blank" rel="noopener me">@slidphilabs</a> on X. Outcomes only.</p>
+ <p id="status">Loading feed...</p>
+ <div class="filters" id="filters" aria-label="Filter feed">
+ <button type="button" class="on" data-filter="all">All</button>
+ <button type="button" data-filter="product">Product</button>
+ <button type="button" data-filter="agent">Agents</button>
+ <button type="button" data-filter="proof">Proof</button>
+ <button type="button" data-filter="plan">Plans</button>
+ <button type="button" data-filter="social">Social</button>
+ </div>
 </header>
 
 <main class="wrap">
-  <div class="x-panel">
-    <h3>X | @slidphilabs</h3>
-    <p>Follow for short news and product chatter. Full product history stays on this feed (always available without an X account).</p>
-    <a class="btn btn-teal" href="https://x.com/slidphilabs" target="_blank" rel="noopener me">Open timeline on X</a>
-    <a class="btn btn-ghost" href="https://x.com/slidphilabs" target="_blank" rel="noopener" style="margin-left:8px">Share lab</a>
-  </div>
-  <div class="feed" id="feed" aria-live="polite"></div>
+ <div class="x-panel">
+ <h3>X | @slidphilabs</h3>
+ <p>Follow for short news and product chatter. Full product history stays on this feed (always available without an X account).</p>
+ <a class="btn btn-teal" href="https://x.com/slidphilabs" target="_blank" rel="noopener me">Open timeline on X</a>
+ <a class="btn btn-ghost" href="https://x.com/slidphilabs" target="_blank" rel="noopener" style="margin-left:8px">Share lab</a>
+ </div>
+ <div class="feed" id="feed" aria-live="polite"></div>
 </main>
 
 <footer class="wrap">
-  <a href="/">Home</a>
-  <a href="/updates.json">updates.json</a>
-  <a href="https://x.com/slidphilabs" target="_blank" rel="noopener me">@slidphilabs</a>
-  <a href="mailto:corey@slidphilabs.com">Contact</a>
+ <a href="/">Home</a>
+ <a href="/updates.json">updates.json</a>
+ <a href="https://x.com/slidphilabs" target="_blank" rel="noopener me">@slidphilabs</a>
+ <a href="mailto:corey@slidphilabs.com">Contact</a>
 </footer>
 <script src="/assets/platform-home.js?v=50" defer></script>
 <script>
 (function () {
-  const feedEl = document.getElementById('feed');
-  const status = document.getElementById('status');
-  let items = [];
-  let filter = 'all';
+ const feedEl = document.getElementById('feed');
+ const status = document.getElementById('status');
+ let items = [];
+ let filter = 'all';
 
-  function typeClass(t) {
-    return 'type type-' + (t || 'news');
-  }
+ function typeClass(t) {
+ return 'type type-' + (t || 'news');
+ }
 
-  function render() {
-    const list = filter === 'all' ? items : items.filter(function (i) {
-      return i.type === filter || (i.tags || []).indexOf(filter) >= 0;
-    });
-    feedEl.innerHTML = list.map(function (i) {
-      return (
-        '<article class="item" data-type="' + (i.type || '') + '">' +
-          '<div class="item-top">' +
-            '<span class="' + typeClass(i.type) + '">' + (i.type || 'update') + '</span>' +
-            '<span class="date">' + (i.date || '') + '</span>' +
-          '</div>' +
-          '<h2>' + escapeHtml(i.title) + '</h2>' +
-          '<p>' + escapeHtml(i.body) + '</p>' +
-          (i.href ? '<a class="go" href="' + i.href + '"' + (i.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
-            escapeHtml(i.href_label || 'Open') + ' -></a>' : '') +
-        '</article>'
-      );
-    }).join('');
-    if (!list.length) feedEl.innerHTML = '<p style="color:var(--muted)">No items in this filter.</p>';
-  }
+ function render() {
+ const list = filter === 'all' ? items : items.filter(function (i) {
+ return i.type === filter || (i.tags || []).indexOf(filter) >= 0;
+ });
+ feedEl.innerHTML = list.map(function (i) {
+ return (
+ '<article class="item" data-type="' + (i.type || '') + '">' +
+ '<div class="item-top">' +
+ '<span class="' + typeClass(i.type) + '">' + (i.type || 'update') + '</span>' +
+ '<span class="date">' + (i.date || '') + '</span>' +
+ '</div>' +
+ '<h2>' + escapeHtml(i.title) + '</h2>' +
+ '<p>' + escapeHtml(i.body) + '</p>' +
+ (i.href ? '<a class="go" href="' + i.href + '"' + (i.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
+ escapeHtml(i.href_label || 'Open') + ' -></a>' : '') +
+ '</article>'
+ );
+ }).join('');
+ if (!list.length) feedEl.innerHTML = '<p style="color:var(--muted)">No items in this filter.</p>';
+ }
 
-  function escapeHtml(s) {
-    return String(s || '').replace(/[&<>"']/g, function (c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-    });
-  }
+ function escapeHtml(s) {
+ return String(s || '').replace(/[&<>"']/g, function (c) {
+ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+ });
+ }
 
-  document.getElementById('filters').addEventListener('click', function (e) {
-    const b = e.target.closest('button[data-filter]');
-    if (!b) return;
-    filter = b.getAttribute('data-filter');
-    document.querySelectorAll('#filters button').forEach(function (x) { x.classList.toggle('on', x === b); });
-    render();
-  });
+ document.getElementById('filters').addEventListener('click', function (e) {
+ const b = e.target.closest('button[data-filter]');
+ if (!b) return;
+ filter = b.getAttribute('data-filter');
+ document.querySelectorAll('#filters button').forEach(function (x) { x.classList.toggle('on', x === b); });
+ render();
+ });
 
-  fetch('/updates.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (data) {
-      items = (data.items || []).slice().sort(function (a, b) {
-        return String(b.date).localeCompare(String(a.date));
-      });
-      status.textContent = items.length + ' updates | last pack ' + (data.updated || '');
-      render();
-    })
-    .catch(function () {
-      status.textContent = 'Could not load updates.json';
-    });
+ fetch('/updates.json', { cache: 'no-store' })
+ .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+ .then(function (data) {
+ items = (data.items || []).slice().sort(function (a, b) {
+ return String(b.date).localeCompare(String(a.date));
+ });
+ status.textContent = items.length + ' updates | last pack ' + (data.updated || '');
+ render();
+ })
+ .catch(function () {
+ status.textContent = 'Could not load updates.json';
+ });
 })();
 </script>
 <script src="/assets/site-header.js?v=56" defer></script>

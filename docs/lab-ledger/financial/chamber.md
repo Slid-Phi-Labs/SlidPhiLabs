@@ -11,6 +11,6 @@ Updated 2026-11-02. Source: `licensing.json`, residual ledger.
 ## History
 
 - 2026-08-13: launched as security page with 7-day trial + $199 Stripe
-  unlock; split from TRU8 the same day.
+ unlock; split from TRU8 the same day.
 - 2026-09-07: one of five product cards. 2026-09-14: agent skills.
 - Price path: $199 unlock -> $369/yr grant. No sale at either price yet.

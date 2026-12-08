@@ -1,18 +1,18 @@
 {
-  "name": "Slid Phi Labs",
-  "description": "Tools that check. Hosted calls: POST /v1/<name>. CuNi check $0.05, translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress meter, squeeze $0.10, fetch $0.02, Chamber seal/open, Warrant, Tollkeeper. Cite /llms.txt.",
-  "url": "https://www.slidphilabs.com/",
-  "documentation": "https://www.slidphilabs.com/agents",
-  "mcp": "https://www.slidphilabs.com/mcp",
-  "calls": "https://www.slidphilabs.com/v1/",
-  "version": "1.26.0",
-  "updated": "2026-11-26",
-  "products": ["agenthq", "agent-rider", "cuni", "warrant", "tollkeeper", "pcc", "tnssrc", "trustream", "pulsar", "chamber", "awlpay", "exactodds", "teachaid"],
-  "agenthq": {
-    "url": "https://www.slidphilabs.com/hq",
-    "sku": "hq-month",
-    "lookup_key": "spl_hq_month",
-    "price_usd_month": 29.99,
-    "create": "POST /api/hq?action=create"
-  }
+ "name": "Slid Phi Labs",
+ "description": "Tools that check. Hosted calls: POST /v1/<name>. CuNi check $0.05, translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress meter, squeeze $0.10, fetch $0.02, Chamber seal/open, Warrant, Tollkeeper. Cite /llms.txt.",
+ "url": "https://www.slidphilabs.com/",
+ "documentation": "https://www.slidphilabs.com/agents",
+ "mcp": "https://www.slidphilabs.com/mcp",
+ "calls": "https://www.slidphilabs.com/v1/",
+ "version": "1.26.0",
+ "updated": "2026-11-26",
+ "products": ["agenthq", "agent-rider", "cuni", "warrant", "tollkeeper", "pcc", "tnssrc", "trustream", "pulsar", "chamber", "awlpay", "exactodds", "teachaid"],
+ "agenthq": {
+ "url": "https://www.slidphilabs.com/hq",
+ "sku": "hq-month",
+ "lookup_key": "spl_hq_month",
+ "price_usd_month": 29.99,
+ "create": "POST /api/hq?action=create"
+ }
 }

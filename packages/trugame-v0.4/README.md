@@ -30,7 +30,7 @@ Spawn a mesh and tick it - modules load via `importlib` by path
 scene = scene_mod.Scene(name="demo")
 scene.add_mesh_instance("models/ship.obj", [1.0, 2.0, 3.0])
 physics_mod.PhysicsSystem().tick(scene.ecs, 1 / 60)
-scene.to_manifest()["entities"]  # 1
+scene.to_manifest()["entities"] # 1
 ```
 
 ## Testing
@@ -41,11 +41,11 @@ How to run the suite and what it covers.
 
 Dual-licensed per the repo-root LICENSE pairing; see NOTICE for attribution.
 
-## Time to first success (≤15 min)
+## Time to first success (<=15 min)
 
 1. Open the product directory / surface for **trugame-v0.4**.
 2. Follow Install (or use the already-wired test command in the manifest).
 3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
-Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+Cold-start target: **<= 15 minutes** on a clean machine with documented runtimes.
 

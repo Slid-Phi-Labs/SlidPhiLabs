@@ -7,7 +7,7 @@ Hosted lossless compression over the lab MCP server. Round-trip verified
 ENDPOINT=https://www.slidphilabs.com/api/mcp
 # quote first (free): bytes, product, op
 curl -s -X POST "$ENDPOINT" -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"spl_quote","arguments":{"bytes":1861035,"product":"auto","op":"compress"}}}'
+ -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"spl_quote","arguments":{"bytes":1861035,"product":"auto","op":"compress"}}}'
 # compress: base64 in, packed_b64 out (inside result.content[0].text JSON)
 # decompress: packed_b64 in, data_b64 out
 ```

@@ -1,17 +1,17 @@
 {
-  "id": "S065",
-  "at": "2026-12-07T00:42:46Z",
-  "how": "card regen",
-  "mcp_version": {"from": "1.23.0", "to": "1.24.0"},
-  "reason": "product-door tool descriptions/ops expanded (card|discover|seats|tools|studio) after S061; bump + regen",
-  "regen": {
-    "script": "docs/site/scripts/mcp-card.mjs",
-    "script_fix": "counts-line regex now tolerates leading whitespace",
-    "card": "docs/site/.well-known/mcp/server-card.json",
-    "tools": 106,
-    "catalogs": 13,
-    "commerce": 80,
-    "mcp_card_test": "3/3 pass"
-  },
-  "live_note": "www card still 1.23.0 until Fly/site deploy (needs_go); local SoT bumped to 1.24.0"
+ "id": "S065",
+ "at": "2026-12-07T00:42:46Z",
+ "how": "card regen",
+ "mcp_version": {"from": "1.23.0", "to": "1.24.0"},
+ "reason": "product-door tool descriptions/ops expanded (card|discover|seats|tools|studio) after S061; bump + regen",
+ "regen": {
+ "script": "docs/site/scripts/mcp-card.mjs",
+ "script_fix": "counts-line regex now tolerates leading whitespace",
+ "card": "docs/site/.well-known/mcp/server-card.json",
+ "tools": 106,
+ "catalogs": 13,
+ "commerce": 80,
+ "mcp_card_test": "3/3 pass"
+ },
+ "live_note": "www card still 1.23.0 until Fly/site deploy (needs_go); local SoT bumped to 1.24.0"
 }

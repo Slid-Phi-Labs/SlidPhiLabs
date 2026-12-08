@@ -13,44 +13,44 @@ const seats = ["seat-a", "seat-b", "seat-c"];
 const results = [];
 
 for (const seat of seats) {
-  const issued = warrant.issueWarrant({
-    demo: true,
-    max_usd: 1,
-    max_calls: 10,
-    ttl_seconds: 900,
-  });
-  assert.equal(issued.ok, true, seat);
-  let refused = null;
-  for (let i = 0; i < 6; i++) {
-    const row = warrant.reserveWarrant({
-      token: issued.token,
-      host: "www.slidphilabs.com",
-      action: "invoke",
-      usd: 0.2,
-      idempotency_key: `${seat}-${i}`,
-    });
-    if (!row.ok) refused = row.reason;
-  }
-  const again = warrant.reserveWarrant({
-    token: issued.token,
-    host: "www.slidphilabs.com",
-    action: "invoke",
-    usd: 0.2,
-    idempotency_key: `${seat}-0`,
-  });
-  results.push({
-    seat,
-    sixth_reason: refused,
-    retry_same_reservation: again.idempotent === true,
-  });
+ const issued = warrant.issueWarrant({
+ demo: true,
+ max_usd: 1,
+ max_calls: 10,
+ ttl_seconds: 900,
+ });
+ assert.equal(issued.ok, true, seat);
+ let refused = null;
+ for (let i = 0; i < 6; i++) {
+ const row = warrant.reserveWarrant({
+ token: issued.token,
+ host: "www.slidphilabs.com",
+ action: "invoke",
+ usd: 0.2,
+ idempotency_key: `${seat}-${i}`,
+ });
+ if (!row.ok) refused = row.reason;
+ }
+ const again = warrant.reserveWarrant({
+ token: issued.token,
+ host: "www.slidphilabs.com",
+ action: "invoke",
+ usd: 0.2,
+ idempotency_key: `${seat}-0`,
+ });
+ results.push({
+ seat,
+ sixth_reason: refused,
+ retry_same_reservation: again.idempotent === true,
+ });
 }
 
 const pass = results.every((row) => row.sixth_reason === "usd_exhausted" && row.retry_same_reservation);
 const decision = {
-  ran_at: new Date().toISOString(),
-  seats: results,
-  decision: pass ? "go" : "change",
-  note: "Three lab seats ran the warrant path on this machine. No outside team was emailed.",
+ ran_at: new Date().toISOString(),
+ seats: results,
+ decision: pass ? "go" : "change",
+ note: "Three lab seats ran the warrant path on this machine. No outside team was emailed.",
 };
 const out = path.resolve("lab-board/beta/decision.json");
 fs.writeFileSync(out, JSON.stringify(decision, null, 2));

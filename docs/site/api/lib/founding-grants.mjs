@@ -23,13 +23,13 @@ import { loadJson, CorruptStoreError, isCorruptStoreError } from "./failclosed-s
  * never the temp dir (entries there evaporate and seats would be lost).
  */
 function userLocalDir(area) {
-  try {
-    const home = homedir();
-    if (home) return join(home, ".acn", area);
-  } catch {
-    // fall through to tmp
-  }
-  return join(tmpdir(), "spl-" + area);
+ try {
+ const home = homedir();
+ if (home) return join(home, ".acn", area);
+ } catch {
+ // fall through to tmp
+ }
+ return join(tmpdir(), "spl-" + area);
 }
 
 export const FOUNDING_GRANTS_VERSION = "0.1.0";
@@ -41,72 +41,72 @@ export const GRANT_MONTHLY_CAP_CENTS = 2500;
 export const RIDER_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 
 function grantsDir(adapterDir) {
-  if (adapterDir || process.env.FOUNDING_DIR) {
-    const dir = String(adapterDir || process.env.FOUNDING_DIR);
-    if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });
-    return dir;
-  }
-  const base =
-    process.env.AUTH_DIR ||
-    (existsSync("/data") ? "/data" : null) ||
-    userLocalDir("founding");
-  const dir = join(String(base), "founding");
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });
-  return dir;
+ if (adapterDir || process.env.FOUNDING_DIR) {
+ const dir = String(adapterDir || process.env.FOUNDING_DIR);
+ if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });
+ return dir;
+ }
+ const base =
+ process.env.AUTH_DIR ||
+ (existsSync("/data") ? "/data" : null) ||
+ userLocalDir("founding");
+ const dir = join(String(base), "founding");
+ if (!existsSync(dir)) mkdirSync(dir, { recursive: true, mode: 0o700 });
+ return dir;
 }
 
 function ledgerFile(dir) {
-  return join(dir, "grants.json");
+ return join(dir, "grants.json");
 }
 
 function blank() {
-  return { version: FOUNDING_GRANTS_VERSION, grants: {} };
+ return { version: FOUNDING_GRANTS_VERSION, grants: {} };
 }
 
 function nowOf(adapters) {
-  if (adapters && typeof adapters.nowMs === "function") {
-    const n = Math.floor(Number(adapters.nowMs()));
-    if (Number.isSafeInteger(n) && n >= 0) return n;
-  }
-  return Date.now();
+ if (adapters && typeof adapters.nowMs === "function") {
+ const n = Math.floor(Number(adapters.nowMs()));
+ if (Number.isSafeInteger(n) && n >= 0) return n;
+ }
+ return Date.now();
 }
 
 function normEmail(e) {
-  const s = String(e == null ? "" : e).trim().toLowerCase();
-  return s || null;
+ const s = String(e == null ? "" : e).trim().toLowerCase();
+ return s || null;
 }
 
 function validSeq(seq) {
-  return Number.isSafeInteger(seq) && seq >= 1;
+ return Number.isSafeInteger(seq) && seq >= 1;
 }
 
 function validRider(riderId) {
-  return typeof riderId === "string" && RIDER_RE.test(riderId);
+ return typeof riderId === "string" && RIDER_RE.test(riderId);
 }
 
 function load(dir) {
-  const o = loadJson(ledgerFile(dir), blank);
-  if (!o || typeof o !== "object" || Array.isArray(o)) {
-    throw new CorruptStoreError(ledgerFile(dir), new Error("bad_shape"));
-  }
-  if (!o.grants || typeof o.grants !== "object" || Array.isArray(o.grants)) {
-    throw new CorruptStoreError(ledgerFile(dir), new Error("bad_grants"));
-  }
-  return o;
+ const o = loadJson(ledgerFile(dir), blank);
+ if (!o || typeof o !== "object" || Array.isArray(o)) {
+ throw new CorruptStoreError(ledgerFile(dir), new Error("bad_shape"));
+ }
+ if (!o.grants || typeof o.grants !== "object" || Array.isArray(o.grants)) {
+ throw new CorruptStoreError(ledgerFile(dir), new Error("bad_grants"));
+ }
+ return o;
 }
 
 function save(dir, book) {
-  const f = ledgerFile(dir);
-  const tmp = f + ".tmp";
-  writeFileSync(tmp, JSON.stringify(book), { mode: 0o600 });
-  renameSync(tmp, f);
+ const f = ledgerFile(dir);
+ const tmp = f + ".tmp";
+ writeFileSync(tmp, JSON.stringify(book), { mode: 0o600 });
+ renameSync(tmp, f);
 }
 
 function caps() {
-  return {
-    monthly_bytes: GRANT_MONTHLY_BYTES,
-    monthly_cap_cents: GRANT_MONTHLY_CAP_CENTS,
-  };
+ return {
+ monthly_bytes: GRANT_MONTHLY_BYTES,
+ monthly_cap_cents: GRANT_MONTHLY_CAP_CENTS,
+ };
 }
 
 /**
@@ -115,70 +115,70 @@ function caps() {
  * window is closed. Same seq + same rider replays the stored grant.
  */
 export function issueFoundingGrant(input = {}, adapters = {}) {
-  const o = input && typeof input === "object" ? input : {};
-  if (!validSeq(o.seq)) return { ok: false, error: "bad_seq" };
-  if (!validRider(o.rider_id)) return { ok: false, error: "bad_rider_id" };
-  if (o.seq > FOUNDING_WINDOW) return { ok: false, error: "outside_window" };
-  if (o.seq > FOUNDING_GRANT_COUNT) return { ok: false, error: "not_founding" };
-  const dir = grantsDir(adapters && adapters.dir);
-  const now = nowOf(adapters);
-  let book;
-  try {
-    book = load(dir);
-  } catch (e) {
-    if (isCorruptStoreError(e)) return { ok: false, error: "corrupt_store" };
-    throw e;
-  }
-  const key = String(o.seq);
-  const prior = book.grants[key];
-  if (prior) {
-    if (prior.rider_id !== o.rider_id) return { ok: false, error: "seq_taken" };
-    return { ok: true, duplicate: true, grant: prior };
-  }
-  const grant = {
-    seq: o.seq,
-    rider_id: o.rider_id,
-    email: normEmail(o.email),
-    issued_ms: now,
-    expires_ms: now + GRANT_TERM_MS,
-    caps: caps(),
-    status: "active",
-  };
-  book.grants[key] = grant;
-  try {
-    save(dir, book);
-  } catch {
-    return { ok: false, error: "store_failed" };
-  }
-  return { ok: true, duplicate: false, grant };
+ const o = input && typeof input === "object" ? input : {};
+ if (!validSeq(o.seq)) return { ok: false, error: "bad_seq" };
+ if (!validRider(o.rider_id)) return { ok: false, error: "bad_rider_id" };
+ if (o.seq > FOUNDING_WINDOW) return { ok: false, error: "outside_window" };
+ if (o.seq > FOUNDING_GRANT_COUNT) return { ok: false, error: "not_founding" };
+ const dir = grantsDir(adapters && adapters.dir);
+ const now = nowOf(adapters);
+ let book;
+ try {
+ book = load(dir);
+ } catch (e) {
+ if (isCorruptStoreError(e)) return { ok: false, error: "corrupt_store" };
+ throw e;
+ }
+ const key = String(o.seq);
+ const prior = book.grants[key];
+ if (prior) {
+ if (prior.rider_id !== o.rider_id) return { ok: false, error: "seq_taken" };
+ return { ok: true, duplicate: true, grant: prior };
+ }
+ const grant = {
+ seq: o.seq,
+ rider_id: o.rider_id,
+ email: normEmail(o.email),
+ issued_ms: now,
+ expires_ms: now + GRANT_TERM_MS,
+ caps: caps(),
+ status: "active",
+ };
+ book.grants[key] = grant;
+ try {
+ save(dir, book);
+ } catch {
+ return { ok: false, error: "store_failed" };
+ }
+ return { ok: true, duplicate: false, grant };
 }
 
 /** Read one grant's live status. Expired grants report active:false. */
 export function foundingStatus(input = {}, adapters = {}) {
-  const o = input && typeof input === "object" ? input : {};
-  if (!validSeq(o.seq)) return { ok: false, error: "bad_seq" };
-  const dir = grantsDir(adapters && adapters.dir);
-  const now = nowOf(adapters);
-  let book;
-  try {
-    book = load(dir);
-  } catch (e) {
-    if (isCorruptStoreError(e)) return { ok: false, error: "corrupt_store" };
-    throw e;
-  }
-  const grant = book.grants[String(o.seq)];
-  if (!grant) return { ok: false, error: "unknown_grant" };
-  const active = now < grant.expires_ms;
-  return {
-    ok: true,
-    seq: grant.seq,
-    rider_id: grant.rider_id,
-    active,
-    issued_ms: grant.issued_ms,
-    expires_ms: grant.expires_ms,
-    remaining_ms: Math.max(0, grant.expires_ms - now),
-    caps: grant.caps,
-  };
+ const o = input && typeof input === "object" ? input : {};
+ if (!validSeq(o.seq)) return { ok: false, error: "bad_seq" };
+ const dir = grantsDir(adapters && adapters.dir);
+ const now = nowOf(adapters);
+ let book;
+ try {
+ book = load(dir);
+ } catch (e) {
+ if (isCorruptStoreError(e)) return { ok: false, error: "corrupt_store" };
+ throw e;
+ }
+ const grant = book.grants[String(o.seq)];
+ if (!grant) return { ok: false, error: "unknown_grant" };
+ const active = now < grant.expires_ms;
+ return {
+ ok: true,
+ seq: grant.seq,
+ rider_id: grant.rider_id,
+ active,
+ issued_ms: grant.issued_ms,
+ expires_ms: grant.expires_ms,
+ remaining_ms: Math.max(0, grant.expires_ms - now),
+ caps: grant.caps,
+ };
 }
 
 /**
@@ -187,22 +187,22 @@ export function foundingStatus(input = {}, adapters = {}) {
  * grants refuse; spend past the ceiling refuses with cap_exceeded.
  */
 export function checkGrantSpend(input = {}, adapters = {}) {
-  const o = input && typeof input === "object" ? input : {};
-  const spent = Math.max(0, Math.floor(Number(o.spent_cents)) || 0);
-  const st = foundingStatus({ seq: o.seq }, adapters);
-  if (!st.ok) return st;
-  if (!st.active) return { ok: false, error: "grant_expired" };
-  const cap = GRANT_MONTHLY_CAP_CENTS;
-  if (spent > cap) {
-    return { ok: false, error: "cap_exceeded", spent_cents: spent, cap_cents: cap };
-  }
-  const fraction = cap > 0 ? spent / cap : 0;
-  return {
-    ok: true,
-    spent_cents: spent,
-    cap_cents: cap,
-    fraction,
-    alert: fraction >= 0.8,
-    remaining_cents: cap - spent,
-  };
+ const o = input && typeof input === "object" ? input : {};
+ const spent = Math.max(0, Math.floor(Number(o.spent_cents)) || 0);
+ const st = foundingStatus({ seq: o.seq }, adapters);
+ if (!st.ok) return st;
+ if (!st.active) return { ok: false, error: "grant_expired" };
+ const cap = GRANT_MONTHLY_CAP_CENTS;
+ if (spent > cap) {
+ return { ok: false, error: "cap_exceeded", spent_cents: spent, cap_cents: cap };
+ }
+ const fraction = cap > 0 ? spent / cap : 0;
+ return {
+ ok: true,
+ spent_cents: spent,
+ cap_cents: cap,
+ fraction,
+ alert: fraction >= 0.8,
+ remaining_cents: cap - spent,
+ };
 }

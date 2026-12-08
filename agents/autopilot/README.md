@@ -8,8 +8,8 @@ meter consensus; everything else becomes a proposal for `/board`.
 
 ```bash
 cd SlidPhiLabs/agents/autopilot
-python sweep.py sweep          # one pass; exit 1 when motions remain
-python sweep.py watch 60       # loop hourly until STOP file appears
+python sweep.py sweep # one pass; exit 1 when motions remain
+python sweep.py watch 60 # loop hourly until STOP file appears
 python sweep.py ledger 5
 python -m unittest tests.test_sweep -v
 ```

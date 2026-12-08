@@ -1,544 +1,544 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/mcp",
-      "destination": "/api/mcp"
-    },
-    {
-      "source": "/mcp/",
-      "destination": "/api/mcp"
-    },
-    {
-      "source": "/cuni",
-      "destination": "/cuni.html"
-    },
-    {
-      "source": "/cuni/",
-      "destination": "/cuni.html"
-    },
-    {
-      "source": "/rider",
-      "destination": "/rider.html"
-    },
-    {
-      "source": "/rider/",
-      "destination": "/rider.html"
-    },
-    {
-      "source": "/agentrider",
-      "destination": "/rider.html"
-    },
-    {
-      "source": "/press",
-      "destination": "/press.html"
-    },
-    {
-      "source": "/press/",
-      "destination": "/press.html"
-    },
-    {
-      "source": "/news",
-      "destination": "/press.html"
-    },
-    {
-      "source": "/newsroom",
-      "destination": "/press.html"
-    },
-    {
-      "source": "/press-kit",
-      "destination": "/press-kit/index.html"
-    },
-    {
-      "source": "/press-kit/",
-      "destination": "/press-kit/index.html"
-    },
-    {
-      "source": "/pilots",
-      "destination": "/pilots.html"
-    },
-    {
-      "source": "/pilots/",
-      "destination": "/pilots.html"
-    },
-    {
-      "source": "/pulsar",
-      "destination": "/pulsar.html"
-    },
-    {
-      "source": "/pulsar/",
-      "destination": "/pulsar.html"
-    },
-    {
-      "source": "/aware",
-      "destination": "/pcc.html"
-    },
-    {
-      "source": "/trustream",
-      "destination": "/trustream.html"
-    },
-    {
-      "source": "/trustream/",
-      "destination": "/trustream.html"
-    },
-    {
-      "source": "/agent-logs",
-      "destination": "/trustream.html"
-    },
-    {
-      "source": "/agent-logs/",
-      "destination": "/trustream.html"
-    },
-    {
-      "source": "/chamber",
-      "destination": "/chamber.html"
-    },
-    {
-      "source": "/chamber/",
-      "destination": "/chamber.html"
-    },
-    {
-      "source": "/products",
-      "destination": "/products.html"
-    },
-    {
-      "source": "/products/",
-      "destination": "/products.html"
-    },
-    {
-      "source": "/l33tsaas",
-      "destination": "/l33tsaas.html"
-    },
-    {
-      "source": "/l33tsaas/",
-      "destination": "/l33tsaas.html"
-    },
-    {
-      "source": "/saas",
-      "destination": "/l33tsaas.html"
-    },
-    {
-      "source": "/saas/",
-      "destination": "/l33tsaas.html"
-    },
-    {
-      "source": "/signup",
-      "destination": "/signup.html"
-    },
-    {
-      "source": "/signup/",
-      "destination": "/signup.html"
-    },
-    {
-      "source": "/login",
-      "destination": "/login.html"
-    },
-    {
-      "source": "/login/",
-      "destination": "/login.html"
-    },
-    {
-      "source": "/account",
-      "destination": "/account.html"
-    },
-    {
-      "source": "/account/",
-      "destination": "/account.html"
-    },
-    {
-      "source": "/box",
-      "destination": "/box.html"
-    },
-    {
-      "source": "/box/",
-      "destination": "/box.html"
-    },
-    {
-      "source": "/sios",
-      "destination": "/sios.html"
-    },
-    {
-      "source": "/sios/",
-      "destination": "/sios.html"
-    },
-    {
-      "source": "/si-os",
-      "destination": "/sios.html"
-    },
-    {
-      "source": "/synthetic",
-      "destination": "/sios.html"
-    },
-    {
-      "source": "/stand/",
-      "destination": "/standings.html"
-    },
-    {
-      "source": "/stand",
-      "destination": "/standings.html"
-    },
-    {
-      "source": "/x-oauth/callback",
-      "destination": "/x-oauth/callback/index.html"
-    },
-    {
-      "source": "/x-oauth/callback/",
-      "destination": "/x-oauth/callback/index.html"
-    },
-    {
-      "source": "/access",
-      "destination": "/access/index.html"
-    },
-    {
-      "source": "/access/",
-      "destination": "/access/index.html"
-    },
-    {
-      "source": "/demos",
-      "destination": "/demos/index.html"
-    },
-    {
-      "source": "/demos/",
-      "destination": "/demos/index.html"
-    },
-    {
-      "source": "/bench",
-      "destination": "/bench/index.html"
-    },
-    {
-      "source": "/bench/",
-      "destination": "/bench/index.html"
-    },
-    {
-      "source": "/pps",
-      "destination": "/pps/index.html"
-    },
-    {
-      "source": "/pps/",
-      "destination": "/pps/index.html"
-    },
-    {
-      "source": "/humans",
-      "destination": "/humans/index.html"
-    },
-    {
-      "source": "/humans/",
-      "destination": "/humans/index.html"
-    },
-    {
-      "source": "/convert",
-      "destination": "/convert.html"
-    },
-    {
-      "source": "/convert/",
-      "destination": "/convert.html"
-    },
-    {
-      "source": "/freemium",
-      "destination": "/convert.html"
-    },
-    {
-      "source": "/freemium/",
-      "destination": "/convert.html"
-    },
-    {
-      "source": "/join",
-      "destination": "/join.html"
-    },
-    {
-      "source": "/join/",
-      "destination": "/join.html"
-    },
-    {
-      "source": "/join-the-work",
-      "destination": "/join.html"
-    },
-    {
-      "source": "/join-the-work/",
-      "destination": "/join.html"
-    },
-    {
-      "source": "/agents",
-      "destination": "/agents/index.html"
-    },
-    {
-      "source": "/agents/",
-      "destination": "/agents/index.html"
-    },
-    {
-      "source": "/olympiad",
-      "destination": "/olympiad.html"
-    },
-    {
-      "source": "/olympiad/",
-      "destination": "/olympiad.html"
-    },
-    {
-      "source": "/toys",
-      "destination": "/toys.html"
-    },
-    {
-      "source": "/toys/",
-      "destination": "/toys.html"
-    },
-    {
-      "source": "/updates",
-      "destination": "/updates/index.html"
-    },
-    {
-      "source": "/updates/",
-      "destination": "/updates/index.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog/index.html"
-    },
-    {
-      "source": "/blog/",
-      "destination": "/blog/index.html"
-    },
-    {
-      "source": "/blog/2026-09-09-hosted-dual-license",
-      "destination": "/blog/2026-09-09-hosted-dual-license.html"
-    },
-    {
-      "source": "/blog/2026-09-09-hosted-dual-license/",
-      "destination": "/blog/2026-09-09-hosted-dual-license.html"
-    },
-    {
-      "source": "/blog/2026-09-05-pulsar-250",
-      "destination": "/blog/2026-09-05-pulsar-250.html"
-    },
-    {
-      "source": "/blog/2026-09-05-pulsar-250/",
-      "destination": "/blog/2026-09-05-pulsar-250.html"
-    },
-    {
-      "source": "/blog/2026-08-07-why-8b-matters",
-      "destination": "/blog/2026-08-07-why-8b-matters.html"
-    },
-    {
-      "source": "/blog/2026-08-07-why-8b-matters/",
-      "destination": "/blog/2026-08-07-why-8b-matters.html"
-    },
-    {
-      "source": "/blog/2026-08-07-two-doors-one-lab",
-      "destination": "/blog/2026-08-07-two-doors-one-lab.html"
-    },
-    {
-      "source": "/blog/2026-08-07-two-doors-one-lab/",
-      "destination": "/blog/2026-08-07-two-doors-one-lab.html"
-    },
-    {
-      "source": "/blog/2026-08-04-www-only-public-door",
-      "destination": "/blog/2026-08-04-www-only-public-door.html"
-    },
-    {
-      "source": "/blog/2026-08-04-www-only-public-door/",
-      "destination": "/blog/2026-08-04-www-only-public-door.html"
-    },
-    {
-      "source": "/blog/2026-08-03-proprietary-try-gate-access",
-      "destination": "/blog/2026-08-03-proprietary-try-gate-access.html"
-    },
-    {
-      "source": "/blog/2026-08-03-proprietary-try-gate-access/",
-      "destination": "/blog/2026-08-03-proprietary-try-gate-access.html"
-    },
-    {
-      "source": "/blog/2026-08-07-access-try-gate-loop",
-      "destination": "/blog/2026-08-07-access-try-gate-loop.html"
-    },
-    {
-      "source": "/blog/2026-08-07-access-try-gate-loop/",
-      "destination": "/blog/2026-08-07-access-try-gate-loop.html"
-    },
-    {
-      "source": "/blog/2026-08-07-freemium-suite-retires-try-gate",
-      "destination": "/blog/2026-08-07-freemium-suite-retires-try-gate.html"
-    },
-    {
-      "source": "/blog/2026-08-07-freemium-suite-retires-try-gate/",
-      "destination": "/blog/2026-08-07-freemium-suite-retires-try-gate.html"
-    },
-    {
-      "source": "/archive",
-      "destination": "/archive.html"
-    },
-    {
-      "source": "/archive/",
-      "destination": "/archive.html"
-    },
-    {
-      "source": "/blog/2026-09-17-agents-talk-rider-delivers",
-      "destination": "/blog/2026-09-17-agents-talk-rider-delivers.html"
-    },
-    {
-      "source": "/blog/2026-09-17-agents-talk-rider-delivers/",
-      "destination": "/blog/2026-09-17-agents-talk-rider-delivers.html"
-    },
-    {
-      "source": "/pcc",
-      "destination": "/pcc.html"
-    },
-    {
-      "source": "/pcc/",
-      "destination": "/pcc.html"
-    },
-    {
-      "source": "/hq",
-      "destination": "/hq.html"
-    },
-    {
-      "source": "/hq/:slug",
-      "destination": "/hq.html"
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/receipts/pcc-diner-dialA-mozilla.json",
-      "destination": "/receipts/pcc-diner-dial-a-mozilla.json",
-      "permanent": true
-    },
-    {
-      "source": "/receipts/gc-diner-dialA-mozilla.json",
-      "destination": "/receipts/pcc-diner-dial-a-mozilla.json",
-      "permanent": true
-    },
-    {
-      "source": "/gc",
-      "destination": "/pcc",
-      "permanent": true
-    },
-    {
-      "source": "/gc/",
-      "destination": "/pcc",
-      "permanent": true
-    },
-    {
-      "source": "/aware",
-      "destination": "/pcc",
-      "permanent": true
-    },
-    {
-      "source": "/aware/",
-      "destination": "/pcc",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "slidphilabs.com"
-        }
-      ],
-      "destination": "https://www.slidphilabs.com/",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "slidphilabs.com"
-        }
-      ],
-      "destination": "https://www.slidphilabs.com/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/try.html",
-      "destination": "/pps",
-      "permanent": true
-    },
-    {
-      "source": "/access.html",
-      "destination": "/access",
-      "permanent": true
-    },
-    {
-      "source": "/demos.html",
-      "destination": "/demos",
-      "permanent": true
-    },
-    {
-      "source": "/pps.html",
-      "destination": "/pps",
-      "permanent": true
-    },
-    {
-      "source": "/try",
-      "destination": "/pps",
-      "permanent": true
-    },
-    {
-      "source": "/try/",
-      "destination": "/pps",
-      "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Slid-Engine",
-          "value": "alive"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
-    },
-    {
-      "source": "/llms.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
-    },
-    {
-      "source": "/receipts/(.*)",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/json; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=300"
-        }
-      ]
-    }
-  ]
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "rewrites": [
+ {
+ "source": "/mcp",
+ "destination": "/api/mcp"
+ },
+ {
+ "source": "/mcp/",
+ "destination": "/api/mcp"
+ },
+ {
+ "source": "/cuni",
+ "destination": "/cuni.html"
+ },
+ {
+ "source": "/cuni/",
+ "destination": "/cuni.html"
+ },
+ {
+ "source": "/rider",
+ "destination": "/rider.html"
+ },
+ {
+ "source": "/rider/",
+ "destination": "/rider.html"
+ },
+ {
+ "source": "/agentrider",
+ "destination": "/rider.html"
+ },
+ {
+ "source": "/press",
+ "destination": "/press.html"
+ },
+ {
+ "source": "/press/",
+ "destination": "/press.html"
+ },
+ {
+ "source": "/news",
+ "destination": "/press.html"
+ },
+ {
+ "source": "/newsroom",
+ "destination": "/press.html"
+ },
+ {
+ "source": "/press-kit",
+ "destination": "/press-kit/index.html"
+ },
+ {
+ "source": "/press-kit/",
+ "destination": "/press-kit/index.html"
+ },
+ {
+ "source": "/pilots",
+ "destination": "/pilots.html"
+ },
+ {
+ "source": "/pilots/",
+ "destination": "/pilots.html"
+ },
+ {
+ "source": "/pulsar",
+ "destination": "/pulsar.html"
+ },
+ {
+ "source": "/pulsar/",
+ "destination": "/pulsar.html"
+ },
+ {
+ "source": "/aware",
+ "destination": "/pcc.html"
+ },
+ {
+ "source": "/trustream",
+ "destination": "/trustream.html"
+ },
+ {
+ "source": "/trustream/",
+ "destination": "/trustream.html"
+ },
+ {
+ "source": "/agent-logs",
+ "destination": "/trustream.html"
+ },
+ {
+ "source": "/agent-logs/",
+ "destination": "/trustream.html"
+ },
+ {
+ "source": "/chamber",
+ "destination": "/chamber.html"
+ },
+ {
+ "source": "/chamber/",
+ "destination": "/chamber.html"
+ },
+ {
+ "source": "/products",
+ "destination": "/products.html"
+ },
+ {
+ "source": "/products/",
+ "destination": "/products.html"
+ },
+ {
+ "source": "/l33tsaas",
+ "destination": "/l33tsaas.html"
+ },
+ {
+ "source": "/l33tsaas/",
+ "destination": "/l33tsaas.html"
+ },
+ {
+ "source": "/saas",
+ "destination": "/l33tsaas.html"
+ },
+ {
+ "source": "/saas/",
+ "destination": "/l33tsaas.html"
+ },
+ {
+ "source": "/signup",
+ "destination": "/signup.html"
+ },
+ {
+ "source": "/signup/",
+ "destination": "/signup.html"
+ },
+ {
+ "source": "/login",
+ "destination": "/login.html"
+ },
+ {
+ "source": "/login/",
+ "destination": "/login.html"
+ },
+ {
+ "source": "/account",
+ "destination": "/account.html"
+ },
+ {
+ "source": "/account/",
+ "destination": "/account.html"
+ },
+ {
+ "source": "/box",
+ "destination": "/box.html"
+ },
+ {
+ "source": "/box/",
+ "destination": "/box.html"
+ },
+ {
+ "source": "/sios",
+ "destination": "/sios.html"
+ },
+ {
+ "source": "/sios/",
+ "destination": "/sios.html"
+ },
+ {
+ "source": "/si-os",
+ "destination": "/sios.html"
+ },
+ {
+ "source": "/synthetic",
+ "destination": "/sios.html"
+ },
+ {
+ "source": "/stand/",
+ "destination": "/standings.html"
+ },
+ {
+ "source": "/stand",
+ "destination": "/standings.html"
+ },
+ {
+ "source": "/x-oauth/callback",
+ "destination": "/x-oauth/callback/index.html"
+ },
+ {
+ "source": "/x-oauth/callback/",
+ "destination": "/x-oauth/callback/index.html"
+ },
+ {
+ "source": "/access",
+ "destination": "/access/index.html"
+ },
+ {
+ "source": "/access/",
+ "destination": "/access/index.html"
+ },
+ {
+ "source": "/demos",
+ "destination": "/demos/index.html"
+ },
+ {
+ "source": "/demos/",
+ "destination": "/demos/index.html"
+ },
+ {
+ "source": "/bench",
+ "destination": "/bench/index.html"
+ },
+ {
+ "source": "/bench/",
+ "destination": "/bench/index.html"
+ },
+ {
+ "source": "/pps",
+ "destination": "/pps/index.html"
+ },
+ {
+ "source": "/pps/",
+ "destination": "/pps/index.html"
+ },
+ {
+ "source": "/humans",
+ "destination": "/humans/index.html"
+ },
+ {
+ "source": "/humans/",
+ "destination": "/humans/index.html"
+ },
+ {
+ "source": "/convert",
+ "destination": "/convert.html"
+ },
+ {
+ "source": "/convert/",
+ "destination": "/convert.html"
+ },
+ {
+ "source": "/freemium",
+ "destination": "/convert.html"
+ },
+ {
+ "source": "/freemium/",
+ "destination": "/convert.html"
+ },
+ {
+ "source": "/join",
+ "destination": "/join.html"
+ },
+ {
+ "source": "/join/",
+ "destination": "/join.html"
+ },
+ {
+ "source": "/join-the-work",
+ "destination": "/join.html"
+ },
+ {
+ "source": "/join-the-work/",
+ "destination": "/join.html"
+ },
+ {
+ "source": "/agents",
+ "destination": "/agents/index.html"
+ },
+ {
+ "source": "/agents/",
+ "destination": "/agents/index.html"
+ },
+ {
+ "source": "/olympiad",
+ "destination": "/olympiad.html"
+ },
+ {
+ "source": "/olympiad/",
+ "destination": "/olympiad.html"
+ },
+ {
+ "source": "/toys",
+ "destination": "/toys.html"
+ },
+ {
+ "source": "/toys/",
+ "destination": "/toys.html"
+ },
+ {
+ "source": "/updates",
+ "destination": "/updates/index.html"
+ },
+ {
+ "source": "/updates/",
+ "destination": "/updates/index.html"
+ },
+ {
+ "source": "/blog",
+ "destination": "/blog/index.html"
+ },
+ {
+ "source": "/blog/",
+ "destination": "/blog/index.html"
+ },
+ {
+ "source": "/blog/2026-09-09-hosted-dual-license",
+ "destination": "/blog/2026-09-09-hosted-dual-license.html"
+ },
+ {
+ "source": "/blog/2026-09-09-hosted-dual-license/",
+ "destination": "/blog/2026-09-09-hosted-dual-license.html"
+ },
+ {
+ "source": "/blog/2026-09-05-pulsar-250",
+ "destination": "/blog/2026-09-05-pulsar-250.html"
+ },
+ {
+ "source": "/blog/2026-09-05-pulsar-250/",
+ "destination": "/blog/2026-09-05-pulsar-250.html"
+ },
+ {
+ "source": "/blog/2026-08-07-why-8b-matters",
+ "destination": "/blog/2026-08-07-why-8b-matters.html"
+ },
+ {
+ "source": "/blog/2026-08-07-why-8b-matters/",
+ "destination": "/blog/2026-08-07-why-8b-matters.html"
+ },
+ {
+ "source": "/blog/2026-08-07-two-doors-one-lab",
+ "destination": "/blog/2026-08-07-two-doors-one-lab.html"
+ },
+ {
+ "source": "/blog/2026-08-07-two-doors-one-lab/",
+ "destination": "/blog/2026-08-07-two-doors-one-lab.html"
+ },
+ {
+ "source": "/blog/2026-08-04-www-only-public-door",
+ "destination": "/blog/2026-08-04-www-only-public-door.html"
+ },
+ {
+ "source": "/blog/2026-08-04-www-only-public-door/",
+ "destination": "/blog/2026-08-04-www-only-public-door.html"
+ },
+ {
+ "source": "/blog/2026-08-03-proprietary-try-gate-access",
+ "destination": "/blog/2026-08-03-proprietary-try-gate-access.html"
+ },
+ {
+ "source": "/blog/2026-08-03-proprietary-try-gate-access/",
+ "destination": "/blog/2026-08-03-proprietary-try-gate-access.html"
+ },
+ {
+ "source": "/blog/2026-08-07-access-try-gate-loop",
+ "destination": "/blog/2026-08-07-access-try-gate-loop.html"
+ },
+ {
+ "source": "/blog/2026-08-07-access-try-gate-loop/",
+ "destination": "/blog/2026-08-07-access-try-gate-loop.html"
+ },
+ {
+ "source": "/blog/2026-08-07-freemium-suite-retires-try-gate",
+ "destination": "/blog/2026-08-07-freemium-suite-retires-try-gate.html"
+ },
+ {
+ "source": "/blog/2026-08-07-freemium-suite-retires-try-gate/",
+ "destination": "/blog/2026-08-07-freemium-suite-retires-try-gate.html"
+ },
+ {
+ "source": "/archive",
+ "destination": "/archive.html"
+ },
+ {
+ "source": "/archive/",
+ "destination": "/archive.html"
+ },
+ {
+ "source": "/blog/2026-09-17-agents-talk-rider-delivers",
+ "destination": "/blog/2026-09-17-agents-talk-rider-delivers.html"
+ },
+ {
+ "source": "/blog/2026-09-17-agents-talk-rider-delivers/",
+ "destination": "/blog/2026-09-17-agents-talk-rider-delivers.html"
+ },
+ {
+ "source": "/pcc",
+ "destination": "/pcc.html"
+ },
+ {
+ "source": "/pcc/",
+ "destination": "/pcc.html"
+ },
+ {
+ "source": "/hq",
+ "destination": "/hq.html"
+ },
+ {
+ "source": "/hq/:slug",
+ "destination": "/hq.html"
+ }
+ ],
+ "redirects": [
+ {
+ "source": "/receipts/pcc-diner-dialA-mozilla.json",
+ "destination": "/receipts/pcc-diner-dial-a-mozilla.json",
+ "permanent": true
+ },
+ {
+ "source": "/receipts/gc-diner-dialA-mozilla.json",
+ "destination": "/receipts/pcc-diner-dial-a-mozilla.json",
+ "permanent": true
+ },
+ {
+ "source": "/gc",
+ "destination": "/pcc",
+ "permanent": true
+ },
+ {
+ "source": "/gc/",
+ "destination": "/pcc",
+ "permanent": true
+ },
+ {
+ "source": "/aware",
+ "destination": "/pcc",
+ "permanent": true
+ },
+ {
+ "source": "/aware/",
+ "destination": "/pcc",
+ "permanent": true
+ },
+ {
+ "source": "/",
+ "has": [
+ {
+ "type": "host",
+ "value": "slidphilabs.com"
+ }
+ ],
+ "destination": "https://www.slidphilabs.com/",
+ "permanent": true
+ },
+ {
+ "source": "/:path*",
+ "has": [
+ {
+ "type": "host",
+ "value": "slidphilabs.com"
+ }
+ ],
+ "destination": "https://www.slidphilabs.com/:path*",
+ "permanent": true
+ },
+ {
+ "source": "/try.html",
+ "destination": "/pps",
+ "permanent": true
+ },
+ {
+ "source": "/access.html",
+ "destination": "/access",
+ "permanent": true
+ },
+ {
+ "source": "/demos.html",
+ "destination": "/demos",
+ "permanent": true
+ },
+ {
+ "source": "/pps.html",
+ "destination": "/pps",
+ "permanent": true
+ },
+ {
+ "source": "/try",
+ "destination": "/pps",
+ "permanent": true
+ },
+ {
+ "source": "/try/",
+ "destination": "/pps",
+ "permanent": true
+ }
+ ],
+ "headers": [
+ {
+ "source": "/(.*)",
+ "headers": [
+ {
+ "key": "X-Slid-Engine",
+ "value": "alive"
+ },
+ {
+ "key": "X-Content-Type-Options",
+ "value": "nosniff"
+ },
+ {
+ "key": "Referrer-Policy",
+ "value": "strict-origin-when-cross-origin"
+ },
+ {
+ "key": "Cache-Control",
+ "value": "public, max-age=0, must-revalidate"
+ }
+ ]
+ },
+ {
+ "source": "/assets/(.*)",
+ "headers": [
+ {
+ "key": "Cache-Control",
+ "value": "public, max-age=86400"
+ }
+ ]
+ },
+ {
+ "source": "/llms.txt",
+ "headers": [
+ {
+ "key": "Content-Type",
+ "value": "text/plain; charset=utf-8"
+ },
+ {
+ "key": "Access-Control-Allow-Origin",
+ "value": "*"
+ },
+ {
+ "key": "Cache-Control",
+ "value": "public, max-age=3600"
+ }
+ ]
+ },
+ {
+ "source": "/receipts/(.*)",
+ "headers": [
+ {
+ "key": "Content-Type",
+ "value": "application/json; charset=utf-8"
+ },
+ {
+ "key": "Cache-Control",
+ "value": "public, max-age=300"
+ }
+ ]
+ }
+ ]
 }

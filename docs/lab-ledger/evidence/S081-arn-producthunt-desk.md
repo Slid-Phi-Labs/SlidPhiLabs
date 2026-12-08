@@ -16,8 +16,8 @@ If that editor 404s, recreate with fields below via PH MCP (`start_launch`) - st
 
 | Field | Value | Limit check |
 |-------|-------|-------------|
-| Name | ArN | ≤40 |
-| Tagline | Product OS to run and govern your agents | ≤60 |
+| Name | ArN | <=40 |
+| Tagline | Product OS to run and govern your agents | <=60 |
 | Product URL | https://spl-arn.fly.dev | canonical OS |
 | Description | see below | 6-500 |
 | Topics | Artificial Intelligence, Developer Tools, SaaS | max 3 |
@@ -31,7 +31,7 @@ If that editor 404s, recreate with fields below via PH MCP (`start_launch`) - st
 
 ArN is the product OS for agents and the humans who run them. One URL, one account, one workspace, one meter-token ledger, one mandate chain. Identity, budgets, tool policy, memory, and receipts are OS services - not nine competing front doors.
 
-Live now (0.9.8-os): Passport/Interlink, MandateChain + Outcome Bonds, fail-closed meter tokens (1 ≡ $0.01), MCP (OAuth 2.1), A2A, AG-UI, BYO LLM gateway, HITL. Engines underneath: Warrant, Tollkeeper, PERsiST, AgentHQ, PSI thrift.
+Live now (0.9.8-os): Passport/Interlink, MandateChain + Outcome Bonds, fail-closed meter tokens (1 = $0.01), MCP (OAuth 2.1), A2A, AG-UI, BYO LLM gateway, HITL. Engines underneath: Warrant, Tollkeeper, PERsiST, AgentHQ, PSI thrift.
 
 Try: register on spl-arn.fly.dev | pilot code SPL-ArN-pilot2026 (+2,000 tokens once) | facts at /llms.txt. Team $79/mo (7,900 tokens) via lab Stripe.
 
@@ -56,7 +56,7 @@ Happy to dig into MandateChain, meter honesty, or MCP OAuth in the thread.
 
 ## Owner checklist (submit day)
 
-1. [ ] Preview in PH editor; gallery ≥3 screenshots if available
+1. [ ] Preview in PH editor; gallery >=3 screenshots if available
 2. [ ] Confirm product URL still https://spl-arn.fly.dev (or owner-chosen canonical)
 3. [ ] Prices match pricing.json: arn-builder $0 | arn-team $79/mo | arn-team-year $790/yr
 4. [ ] Do **not** claim parked Rider features (file share, AMP settle, Nitro) as live

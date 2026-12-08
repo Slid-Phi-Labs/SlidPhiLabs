@@ -49,10 +49,10 @@ Happy to do a 20-minute call with you and Kaitlyn to pick which path, or to send
 
 Reply here works best. Looking forward to next steps.
 
-Corey Robert Ptaszenski  
-Founder, Slid Phi Labs Inc  
-corey@slidphilabs.com  
-https://slidphilabs.com  
+Corey Robert Ptaszenski 
+Founder, Slid Phi Labs Inc 
+corey@slidphilabs.com 
+https://slidphilabs.com 
 https://github.com/ceedot-rock/psi
 
 ---

@@ -1,7 +1,7 @@
 # CuNi Protocol
 
-**Canonical JSON:** https://www.slidphilabs.com/cuni-protocol.json  
-**This document:** https://www.slidphilabs.com/CUNI-PROTOCOL.md  
+**Canonical JSON:** https://www.slidphilabs.com/cuni-protocol.json 
+**This document:** https://www.slidphilabs.com/CUNI-PROTOCOL.md 
 **Source:** https://github.com/ceedot-rock/cuni/blob/master/PROTOCOL.md
 
 CuNi is 53 targets. CLI v0.10.2. One program. Same stdout on every catalog seat, or the compiler refuses. That rule is the protocol.
@@ -52,7 +52,7 @@ Formulas, fills, and order. House genes.
 | Law | Protects |
 |-----|----------|
 | `examples/compressors/pcc-ops.cuni` | PCC1 op ids |
-| `examples/compressors/never-expand.cuni` | coded ≥ raw -> keep raw |
+| `examples/compressors/never-expand.cuni` | coded >= raw -> keep raw |
 | `examples/compressors/zeros.cuni` | ZERO packed size |
 | `examples/compressors/math-arith.cuni` | MTH1 u8 ramp keep |
 | `examples/compressors/trustream.cuni` | 4 KiB tile gene order |

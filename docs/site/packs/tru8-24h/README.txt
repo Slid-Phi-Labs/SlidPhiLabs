@@ -4,6 +4,6 @@ Demos stay credited: Powered by TRU8 | Slid Phi Labs
 After 24 hours buy PCC Pro year $250.
 
 Run:
-  node tru8-try.mjs
+ node tru8-try.mjs
 
 Buy: /pay?sku=chamber-year

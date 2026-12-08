@@ -43,21 +43,21 @@
 <script src="/assets/lab-auth.js"></script>
 <script>
 (function () {
-  var q = location.search;
-  document.getElementById("login-link").href = "/login.html" + q;
-  document.getElementById("f").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var fd = new FormData(e.target);
-    var err = document.getElementById("err");
-    err.textContent = "";
-    SPLAuth.signup({ name: fd.get("name"), email: fd.get("email"), password: fd.get("password") }).then(function (j) {
-      if (!j.ok) {
-        err.textContent = j.error === "email_taken" ? "That email is already in. Log in." : (j.error || "Could not sign up");
-        return;
-      }
-      SPLAuth.goAfter(j.token);
-    });
-  });
+ var q = location.search;
+ document.getElementById("login-link").href = "/login.html" + q;
+ document.getElementById("f").addEventListener("submit", function (e) {
+ e.preventDefault();
+ var fd = new FormData(e.target);
+ var err = document.getElementById("err");
+ err.textContent = "";
+ SPLAuth.signup({ name: fd.get("name"), email: fd.get("email"), password: fd.get("password") }).then(function (j) {
+ if (!j.ok) {
+ err.textContent = j.error === "email_taken" ? "That email is already in. Log in." : (j.error || "Could not sign up");
+ return;
+ }
+ SPLAuth.goAfter(j.token);
+ });
+ });
 })();
 </script>
 </body>

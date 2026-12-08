@@ -1,145 +1,145 @@
 {
-  "id": "S061",
-  "at": "2026-12-07T00:40:47Z",
-  "product_mcp_version": "1.1.0",
-  "ops_by_product": {
-    "arn": [
-      "card",
-      "discover"
-    ],
-    "arp": [
-      "layers",
-      "card"
-    ],
-    "rider": [
-      "card",
-      "seats"
-    ],
-    "warrant": [
-      "card",
-      "tools",
-      "seats"
-    ],
-    "chamber": [
-      "seal",
-      "open",
-      "card"
-    ],
-    "pcc": [
-      "compress",
-      "decompress",
-      "quote",
-      "card"
-    ],
-    "trustream": [
-      "pack",
-      "unpack",
-      "card"
-    ],
-    "cuni": [
-      "card",
-      "tools",
-      "studio"
-    ],
-    "psi": [
-      "card",
-      "seats"
-    ],
-    "persist": [
-      "card",
-      "seats"
-    ],
-    "gitdepot": [
-      "receipt",
-      "quote",
-      "publish",
-      "retrieve",
-      "list",
-      "card"
-    ],
-    "conductor": [
-      "intent",
-      "list",
-      "get",
-      "push",
-      "review",
-      "approve",
-      "reject",
-      "diff_stat",
-      "card"
-    ],
-    "quikgater": [
-      "fetch",
-      "card"
-    ],
-    "exactodds": [
-      "draw",
-      "resolve",
-      "card"
-    ],
-    "awlpay": [
-      "quote",
-      "card"
-    ],
-    "pulsar": [
-      "encode",
-      "decode",
-      "card"
-    ],
-    "agenthq": [
-      "validate_slug",
-      "card"
-    ],
-    "teachaid": [
-      "card"
-    ],
-    "labpass": [
-      "card",
-      "seats"
-    ],
-    "trugame": [
-      "card"
-    ],
-    "tollkeeper": [
-      "list",
-      "card"
-    ],
-    "arn_mcp": [
-      "list"
-    ]
-  },
-  "deepened": {
-    "arn": [
-      "card",
-      "discover"
-    ],
-    "rider": [
-      "card",
-      "seats"
-    ],
-    "warrant": [
-      "card",
-      "tools",
-      "seats"
-    ],
-    "cuni": [
-      "card",
-      "tools",
-      "studio"
-    ],
-    "persist": [
-      "card",
-      "seats"
-    ],
-    "labpass": [
-      "card",
-      "seats"
-    ]
-  },
-  "server_card": "docs/site/.well-known/mcp/server-card.json regenerated (tool schemas/descriptions)",
-  "tests": {
-    "exit": 0,
-    "tail": "\u2139 tests 11\n\u2139 suites 0\n\u2139 pass 11\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 195.2696"
-  },
-  "page_parity": "card-only lead catalog pages now expose seats/tools/discover matching /rider /warrant /cuni /persist /lab-pass /mcp-service; teachaid stays card+suspended"
+ "id": "S061",
+ "at": "2026-12-07T00:40:47Z",
+ "product_mcp_version": "1.1.0",
+ "ops_by_product": {
+ "arn": [
+ "card",
+ "discover"
+ ],
+ "arp": [
+ "layers",
+ "card"
+ ],
+ "rider": [
+ "card",
+ "seats"
+ ],
+ "warrant": [
+ "card",
+ "tools",
+ "seats"
+ ],
+ "chamber": [
+ "seal",
+ "open",
+ "card"
+ ],
+ "pcc": [
+ "compress",
+ "decompress",
+ "quote",
+ "card"
+ ],
+ "trustream": [
+ "pack",
+ "unpack",
+ "card"
+ ],
+ "cuni": [
+ "card",
+ "tools",
+ "studio"
+ ],
+ "psi": [
+ "card",
+ "seats"
+ ],
+ "persist": [
+ "card",
+ "seats"
+ ],
+ "gitdepot": [
+ "receipt",
+ "quote",
+ "publish",
+ "retrieve",
+ "list",
+ "card"
+ ],
+ "conductor": [
+ "intent",
+ "list",
+ "get",
+ "push",
+ "review",
+ "approve",
+ "reject",
+ "diff_stat",
+ "card"
+ ],
+ "quikgater": [
+ "fetch",
+ "card"
+ ],
+ "exactodds": [
+ "draw",
+ "resolve",
+ "card"
+ ],
+ "awlpay": [
+ "quote",
+ "card"
+ ],
+ "pulsar": [
+ "encode",
+ "decode",
+ "card"
+ ],
+ "agenthq": [
+ "validate_slug",
+ "card"
+ ],
+ "teachaid": [
+ "card"
+ ],
+ "labpass": [
+ "card",
+ "seats"
+ ],
+ "trugame": [
+ "card"
+ ],
+ "tollkeeper": [
+ "list",
+ "card"
+ ],
+ "arn_mcp": [
+ "list"
+ ]
+ },
+ "deepened": {
+ "arn": [
+ "card",
+ "discover"
+ ],
+ "rider": [
+ "card",
+ "seats"
+ ],
+ "warrant": [
+ "card",
+ "tools",
+ "seats"
+ ],
+ "cuni": [
+ "card",
+ "tools",
+ "studio"
+ ],
+ "persist": [
+ "card",
+ "seats"
+ ],
+ "labpass": [
+ "card",
+ "seats"
+ ]
+ },
+ "server_card": "docs/site/.well-known/mcp/server-card.json regenerated (tool schemas/descriptions)",
+ "tests": {
+ "exit": 0,
+ "tail": "\u2139 tests 11\n\u2139 suites 0\n\u2139 pass 11\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 195.2696"
+ },
+ "page_parity": "card-only lead catalog pages now expose seats/tools/discover matching /rider /warrant /cuni /persist /lab-pass /mcp-service; teachaid stays card+suspended"
 }

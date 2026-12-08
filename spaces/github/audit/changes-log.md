@@ -9,42 +9,42 @@ tree and what each PR adds.
 ## Before-state (verified via API root listing)
 
 - Slid-Phi-Labs/cuni (master): had SECURITY.md, CONTRIBUTING.md,
-  .github/PULL_REQUEST_TEMPLATE.md, workflows, Cargo.toml, package.json.
-  Lacked: dependabot.yml, CODEOWNERS.
-  PR #31 adds: .github/dependabot.yml (cargo, npm), .github/CODEOWNERS.
+ .github/PULL_REQUEST_TEMPLATE.md, workflows, Cargo.toml, package.json.
+ Lacked: dependabot.yml, CODEOWNERS.
+ PR #31 adds: .github/dependabot.yml (cargo, npm), .github/CODEOWNERS.
 - Slid-Phi-Labs/CuNIverse (master): same shape as cuni.
-  PR #3 adds: .github/dependabot.yml (cargo, npm), .github/CODEOWNERS.
+ PR #3 adds: .github/dependabot.yml (cargo, npm), .github/CODEOWNERS.
 - Slid-Phi-Labs/slid-phi-mcp (main): had LICENSE, README.md, glama.json,
-  server.json. No package manifest, no workflow: Dependabot/CODEOWNERS
-  skipped per rule.
-  PR #2 adds: SECURITY.md, CONTRIBUTING.md,
-  .github/pull_request_template.md.
+ server.json. No package manifest, no workflow: Dependabot/CODEOWNERS
+ skipped per rule.
+ PR #2 adds: SECURITY.md, CONTRIBUTING.md,
+ .github/pull_request_template.md.
 - ceedot-rock/nebius-nvidia-entry (main): had Dockerfile, requirements.txt,
-  fly.toml. No .github dir.
-  PR #1 adds: SECURITY.md, CONTRIBUTING.md,
-  .github/pull_request_template.md, .github/dependabot.yml (pip, docker),
-  .github/CODEOWNERS.
+ fly.toml. No .github dir.
+ PR #1 adds: SECURITY.md, CONTRIBUTING.md,
+ .github/pull_request_template.md, .github/dependabot.yml (pip, docker),
+ .github/CODEOWNERS.
 - ceedot-rock/AgentBibleCodec (main): data repo, no manifest, no .github.
-  Dependabot/CODEOWNERS skipped per rule.
-  PR #1 adds: SECURITY.md, CONTRIBUTING.md,
-  .github/pull_request_template.md.
+ Dependabot/CODEOWNERS skipped per rule.
+ PR #1 adds: SECURITY.md, CONTRIBUTING.md,
+ .github/pull_request_template.md.
 - ceedot-rock/proofline (main): had .github/workflows, Makefile, C sources.
-  No package manifest: Dependabot skipped per rule.
-  PR #1 adds: SECURITY.md, CONTRIBUTING.md,
-  .github/pull_request_template.md, .github/CODEOWNERS.
+ No package manifest: Dependabot skipped per rule.
+ PR #1 adds: SECURITY.md, CONTRIBUTING.md,
+ .github/pull_request_template.md, .github/CODEOWNERS.
 - ceedot-rock/HonorAnchor (main): had package.json + package-lock.json, no
-  .github dir, **no LICENSE file** (see license note below).
-  PR #1 adds: SECURITY.md, CONTRIBUTING.md,
-  .github/pull_request_template.md, .github/dependabot.yml (npm),
-  .github/CODEOWNERS.
+ .github dir, **no LICENSE file** (see license note below).
+ PR #1 adds: SECURITY.md, CONTRIBUTING.md,
+ .github/pull_request_template.md, .github/dependabot.yml (npm),
+ .github/CODEOWNERS.
 - ceedot-rock/shard-tsdb (main): had package.json, no .github dir.
-  PR #1 adds: SECURITY.md, CONTRIBUTING.md,
-  .github/pull_request_template.md, .github/dependabot.yml (npm),
-  .github/CODEOWNERS.
+ PR #1 adds: SECURITY.md, CONTRIBUTING.md,
+ .github/pull_request_template.md, .github/dependabot.yml (npm),
+ .github/CODEOWNERS.
 - ceedot-rock/shard-zip (main): had package.json, .github/workflows.
-  PR #1 adds: SECURITY.md, CONTRIBUTING.md,
-  .github/pull_request_template.md, .github/dependabot.yml (npm),
-  .github/CODEOWNERS.
+ PR #1 adds: SECURITY.md, CONTRIBUTING.md,
+ .github/pull_request_template.md, .github/dependabot.yml (npm),
+ .github/CODEOWNERS.
 
 ## License note (no license chosen for anyone)
 

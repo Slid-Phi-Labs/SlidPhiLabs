@@ -52,7 +52,7 @@ nav .inner{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-it
 .btn-gold{background:#141413;color:#ffffff}
 .btn-ghost{background:transparent;color:var(--text);border-color:#d6d4cc}
 .hero{padding:32px 0 24px;border-bottom:1px solid #d6d4cc;
-  background:#ffffff}
+ background:#ffffff}
 .badge{display:inline-flex;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;color:#f5c85a;background:#141413;border:1px solid var(--border-gold);padding:4px 12px;border-radius:999px;margin-bottom:12px}
 h1{font-family:"IBM Plex Sans", system-ui, sans-serif;font-size:clamp(1.4rem,3.5vw,2rem);color:var(--gold);margin-bottom:10px}
 .lead{color:var(--muted);max-width:48rem}
@@ -74,87 +74,87 @@ footer a{color:var(--gold)}
 .chip{font-size:.78rem;padding:6px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);background:transparent;cursor:pointer;font-family:'IBM Plex Mono',monospace}
 .chip:hover{border-color:var(--border-gold);color:var(--gold)}
 </style>
-  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+ <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free web-codec demo | Slid Phi Labs","description":"Free HTML/CSS/JS/JSON compress demo. Bulk jobs are Suite (first 1 GB once per IP address then $0.25/GB). Production TRU8 is its own ladder. TRU8 Year includes Chamber.","url":"https://www.slidphilabs.com/web","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=54"/>
 </head>
 <body>
 <header class="site-nav" role="banner">
-  <div class="inner">
-    <a class="brand" href="/" aria-label="Slid Phi Labs home">
-      <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
-      <span>Slid Phi Labs</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/chamber">Chamber</a>
-      <a href="/pcc">PCC</a>
-      <a href="/pps">Suite</a>
-      <a href="/license">License</a>
-      <a href="/about">About</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
-      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
-    </div>
-  </div>
+ <div class="inner">
+ <a class="brand" href="/" aria-label="Slid Phi Labs home">
+ <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
+ <span>Slid Phi Labs</span>
+ </a>
+ <nav class="nav-links" aria-label="Primary">
+ <a href="/">Home</a>
+ <a href="/chamber">Chamber</a>
+ <a href="/pcc">PCC</a>
+ <a href="/pps">Suite</a>
+ <a href="/license">License</a>
+ <a href="/about">About</a>
+ </nav>
+ <div class="nav-cta">
+ <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
+ <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+ </div>
+ </div>
 </header>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="badge">Web-codec demo</div>
-    <h1>Free web-codec demo</h1>
-    <p class="lead">
-      HTML/CSS/JS/JSON compress (min of <strong>brotli-11</strong> / <strong>gzip-9</strong>). Free here.
-      Bulk jobs are <a href="/pps">Suite</a> (first 1 GB once per IP address then $0.25/GB).
-      Production TRU8 is a <a href="/demos">TRU8 Day / Month / Year</a> plan.
-    </p>
-  </div>
+ <div class="wrap">
+ <div class="badge">Web-codec demo</div>
+ <h1>Free web-codec demo</h1>
+ <p class="lead">
+ HTML/CSS/JS/JSON compress (min of <strong>brotli-11</strong> / <strong>gzip-9</strong>). Free here.
+ Bulk jobs are <a href="/pps">Suite</a> (first 1 GB once per IP address then $0.25/GB).
+ Production TRU8 is a <a href="/demos">TRU8 Day / Month / Year</a> plan.
+ </p>
+ </div>
 </header>
 
 <main class="wrap">
-  <div class="panel">
-    <label for="type">Type</label>
-    <div class="row">
-      <select id="type">
-        <option value="auto">auto-detect</option>
-        <option value="html">html</option>
-        <option value="css">css</option>
-        <option value="js">js</option>
-        <option value="json">json</option>
-        <option value="text">text</option>
-      </select>
-      <button class="btn btn-gold" type="button" id="btnCompress">Compress</button>
-      <button class="btn btn-teal" type="button" id="btnBench">Bench</button>
-      <button class="btn btn-ghost" type="button" id="btnDecompress">Decompress last</button>
-    </div>
-    <div class="chips">
-      <button type="button" class="chip" data-sample="html">Sample: lab HTML</button>
-      <button type="button" class="chip" data-sample="json">Sample: agents.json</button>
-      <button type="button" class="chip" data-sample="css">Sample: CSS</button>
-      <button type="button" class="chip" data-sample="js">Sample: JS</button>
-    </div>
-    <label for="input">Payload (utf-8)</label>
-    <textarea id="input" placeholder="Paste HTML, CSS, JS, JSON, or text..."></textarea>
-    <div class="stats" id="stats"></div>
-    <div class="out" id="out">Results appear here.</div>
-  </div>
-  <div class="panel">
-    <p style="color:var(--muted);font-size:.92rem">
-      <strong style="color:var(--gold)">API</strong>
-      <code style="color:var(--teal-bright)">POST /api/web-codec</code>
-      | ops: <code>compress</code> | <code>decompress</code> | <code>bench</code><br/>
-      Agents: discovery still <a href="/api/agent">/api/agent</a>.
-      Track standings: <a href="/standings">/standings</a>.
-    </p>
-  </div>
+ <div class="panel">
+ <label for="type">Type</label>
+ <div class="row">
+ <select id="type">
+ <option value="auto">auto-detect</option>
+ <option value="html">html</option>
+ <option value="css">css</option>
+ <option value="js">js</option>
+ <option value="json">json</option>
+ <option value="text">text</option>
+ </select>
+ <button class="btn btn-gold" type="button" id="btnCompress">Compress</button>
+ <button class="btn btn-teal" type="button" id="btnBench">Bench</button>
+ <button class="btn btn-ghost" type="button" id="btnDecompress">Decompress last</button>
+ </div>
+ <div class="chips">
+ <button type="button" class="chip" data-sample="html">Sample: lab HTML</button>
+ <button type="button" class="chip" data-sample="json">Sample: agents.json</button>
+ <button type="button" class="chip" data-sample="css">Sample: CSS</button>
+ <button type="button" class="chip" data-sample="js">Sample: JS</button>
+ </div>
+ <label for="input">Payload (utf-8)</label>
+ <textarea id="input" placeholder="Paste HTML, CSS, JS, JSON, or text..."></textarea>
+ <div class="stats" id="stats"></div>
+ <div class="out" id="out">Results appear here.</div>
+ </div>
+ <div class="panel">
+ <p style="color:var(--muted);font-size:.92rem">
+ <strong style="color:var(--gold)">API</strong>
+ <code style="color:var(--teal-bright)">POST /api/web-codec</code>
+ | ops: <code>compress</code> | <code>decompress</code> | <code>bench</code><br/>
+ Agents: discovery still <a href="/api/agent">/api/agent</a>.
+ Track standings: <a href="/standings">/standings</a>.
+ </p>
+ </div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p><a href="/">Home</a> | <a href="/standings">Standings</a> | <a href="/api/web-codec">Web Codec API</a></p>
-    <p style="margin-top:8px">corey@slidphilabs.com | © 2026 Slid Phi Labs, Inc</p>
-  </div>
+ <div class="wrap">
+ <p><a href="/">Home</a> | <a href="/standings">Standings</a> | <a href="/api/web-codec">Web Codec API</a></p>
+ <p style="margin-top:8px">corey@slidphilabs.com | (c) 2026 Slid Phi Labs, Inc</p>
+ </div>
 </footer>
 
 <script>
@@ -166,86 +166,86 @@ let lastPacked = null;
 let lastMethod = null;
 
 async function loadSample(kind) {
-  const map = {
-    html: '/assets/web-samples/home.html',
-    json: '/assets/web-samples/agents.json',
-    css: '/assets/web-samples/styles.css',
-    js: '/assets/web-samples/app.js',
-  };
-  const url = map[kind];
-  if (!url) return;
-  const t = await fetch(url).then(r => r.text());
-  input.value = t.slice(0, 120000);
-  typeEl.value = kind === 'html' ? 'html' : kind;
+ const map = {
+ html: '/assets/web-samples/home.html',
+ json: '/assets/web-samples/agents.json',
+ css: '/assets/web-samples/styles.css',
+ js: '/assets/web-samples/app.js',
+ };
+ const url = map[kind];
+ if (!url) return;
+ const t = await fetch(url).then(r => r.text());
+ input.value = t.slice(0, 120000);
+ typeEl.value = kind === 'html' ? 'html' : kind;
 }
 
 document.querySelectorAll('.chip').forEach(b => {
-  b.addEventListener('click', () => loadSample(b.dataset.sample));
+ b.addEventListener('click', () => loadSample(b.dataset.sample));
 });
 
 function showStats(s) {
-  if (!s) { stats.innerHTML = ''; return; }
-  stats.innerHTML = `
-    <div class="stat"><b>${s.raw}</b><span>raw B</span></div>
-    <div class="stat"><b>${s.chosen}</b><span>chosen B</span></div>
-    <div class="stat"><b>${s.gzip9}</b><span>gzip-9</span></div>
-    <div class="stat"><b>${s.brotli11}</b><span>brotli-11</span></div>
-    <div class="stat"><b>${(s.ratio*100).toFixed(2)}%</b><span>of raw</span></div>
-  `;
+ if (!s) { stats.innerHTML = ''; return; }
+ stats.innerHTML = `
+ <div class="stat"><b>${s.raw}</b><span>raw B</span></div>
+ <div class="stat"><b>${s.chosen}</b><span>chosen B</span></div>
+ <div class="stat"><b>${s.gzip9}</b><span>gzip-9</span></div>
+ <div class="stat"><b>${s.brotli11}</b><span>brotli-11</span></div>
+ <div class="stat"><b>${(s.ratio*100).toFixed(2)}%</b><span>of raw</span></div>
+ `;
 }
 
 async function post(body) {
-  out.className = 'out';
-  out.textContent = 'Working...';
-  const r = await fetch('/api/web-codec', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const j = await r.json();
-  if (!j.ok) {
-    out.className = 'out err';
-    out.textContent = JSON.stringify(j, null, 2);
-    return j;
-  }
-  out.className = 'out ok';
-  return j;
+ out.className = 'out';
+ out.textContent = 'Working...';
+ const r = await fetch('/api/web-codec', {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify(body),
+ });
+ const j = await r.json();
+ if (!j.ok) {
+ out.className = 'out err';
+ out.textContent = JSON.stringify(j, null, 2);
+ return j;
+ }
+ out.className = 'out ok';
+ return j;
 }
 
 document.getElementById('btnCompress').onclick = async () => {
-  const j = await post({ op: 'compress', type: typeEl.value, data: input.value, encoding: 'utf8' });
-  if (!j || !j.ok) return;
-  lastPacked = j.payload_base64;
-  lastMethod = j.method;
-  showStats({ ...j.sizes, ratio: j.ratio });
-  out.textContent = JSON.stringify({
-    method: j.method,
-    type: j.type,
-    prep: j.prep,
-    sizes: j.sizes,
-    ratio: j.ratio,
-    percent_of_raw: j.percent_of_raw,
-    payload_base64_preview: (j.payload_base64 || '').slice(0, 120) + '...',
-  }, null, 2);
+ const j = await post({ op: 'compress', type: typeEl.value, data: input.value, encoding: 'utf8' });
+ if (!j || !j.ok) return;
+ lastPacked = j.payload_base64;
+ lastMethod = j.method;
+ showStats({ ...j.sizes, ratio: j.ratio });
+ out.textContent = JSON.stringify({
+ method: j.method,
+ type: j.type,
+ prep: j.prep,
+ sizes: j.sizes,
+ ratio: j.ratio,
+ percent_of_raw: j.percent_of_raw,
+ payload_base64_preview: (j.payload_base64 || '').slice(0, 120) + '...',
+ }, null, 2);
 };
 
 document.getElementById('btnBench').onclick = async () => {
-  const j = await post({ op: 'bench', type: typeEl.value, data: input.value, encoding: 'utf8' });
-  if (!j || !j.ok) return;
-  showStats({ ...j.sizes, ratio: j.ratio });
-  out.textContent = JSON.stringify(j, null, 2);
+ const j = await post({ op: 'bench', type: typeEl.value, data: input.value, encoding: 'utf8' });
+ if (!j || !j.ok) return;
+ showStats({ ...j.sizes, ratio: j.ratio });
+ out.textContent = JSON.stringify(j, null, 2);
 };
 
 document.getElementById('btnDecompress').onclick = async () => {
-  if (!lastPacked) {
-    out.className = 'out err';
-    out.textContent = 'Compress something first.';
-    return;
-  }
-  const j = await post({ op: 'decompress', method: lastMethod, data: lastPacked, encoding: 'base64' });
-  if (!j || !j.ok) return;
-  out.textContent = j.data.slice(0, 4000) + (j.data.length > 4000 ? '\n...' : '');
-  showStats({ raw: j.sizes.raw, chosen: j.sizes.compressed, gzip9: '-', brotli11: '-', ratio: j.sizes.compressed / j.sizes.raw });
+ if (!lastPacked) {
+ out.className = 'out err';
+ out.textContent = 'Compress something first.';
+ return;
+ }
+ const j = await post({ op: 'decompress', method: lastMethod, data: lastPacked, encoding: 'base64' });
+ if (!j || !j.ok) return;
+ out.textContent = j.data.slice(0, 4000) + (j.data.length > 4000 ? '\n...' : '');
+ showStats({ raw: j.sizes.raw, chosen: j.sizes.compressed, gzip9: '-', brotli11: '-', ratio: j.sizes.compressed / j.sizes.raw });
 };
 
 // default sample

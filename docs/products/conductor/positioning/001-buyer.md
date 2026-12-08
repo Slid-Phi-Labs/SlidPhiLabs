@@ -11,14 +11,14 @@ dispatch, review, and merge-or-reject that work.
 Why this buyer fits code that exists today:
 
 - The human interface in code is intent in, decision out: `POST /api/intent`
-  creates one task + forked workspace; approve/reject are the only merge
-  decisions ([conductor/README.md](/C:/Users/ptasz/conductor/README.md),
-  [conductor/src/tasks.ts](/C:/Users/ptasz/conductor/src/tasks.ts)).
+ creates one task + forked workspace; approve/reject are the only merge
+ decisions ([conductor/README.md](/C:/Users/ptasz/conductor/README.md),
+ [conductor/src/tasks.ts](/C:/Users/ptasz/conductor/src/tasks.ts)).
 - Every push gets a review before a human decides
-  ([conductor/src/review.ts](/C:/Users/ptasz/conductor/src/review.ts)).
+ ([conductor/src/review.ts](/C:/Users/ptasz/conductor/src/review.ts)).
 - Mutating routes can bind an ArN Rider seat (clearance + per-route scope)
-  instead of an anonymous caller
-  ([conductor/src/arn.ts](/C:/Users/ptasz/conductor/src/arn.ts)).
+ instead of an anonymous caller
+ ([conductor/src/arn.ts](/C:/Users/ptasz/conductor/src/arn.ts)).
 
 ## Economic buyer vs user
 
@@ -37,7 +37,7 @@ control plane.
 ## Honest limits that shape the buyer today
 
 - Version 0.1.0, Apache-2.0, built for a Cloudflare competition
-  ([conductor/package.json](/C:/Users/ptasz/conductor/package.json),
-  panel footer). Not sold as a hosted, supported product in these docs.
+ ([conductor/package.json](/C:/Users/ptasz/conductor/package.json),
+ panel footer). Not sold as a hosted, supported product in these docs.
 - Without `ARN_AUTH_REQUIRED=true`, mutating routes bind the anonymous local
-  seat. A security-conscious buyer must flip it - say so in every demo.
+ seat. A security-conscious buyer must flip it - say so in every demo.

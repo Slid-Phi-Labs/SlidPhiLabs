@@ -1,79 +1,79 @@
 [
-    {
-        "app":  "spl-arn",
-        "url":  "https://spl-arn.fly.dev/healthz",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{   \"ok\": true,   \"product\": \"Agent Rider Network\",   \"tagline\": \"The platform for agents and the humans who run them\",   \"version\": \"0.9.8-os\",   \"auth\": true,"
-    },
-    {
-        "app":  "www-api-health",
-        "url":  "https://www.slidphilabs.com/api/health",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{\"ok\":true,\"at\":\"2026-12-07T03:52:15.462Z\",\"stages\":[{\"stage\":\"ledger_writable\",\"ok\":true,\"ms\":0},{\"stage\":\"digests_verify\",\"ok\":true,\"ms\":0}]}"
-    },
-    {
-        "app":  "agentrider",
-        "url":  "https://agentrider.fly.dev/api/health",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{\"status\":\"ok\",\"platform\":\"AgentRider\",\"timestamp\":\"2026-12-07T03:52:15.954Z\",\"host\":\"fly\",\"ready\":{\"rider\":true,\"db\":true,\"stripe\":true},\"file_share\":{\"live\":f"
-    },
-    {
-        "app":  "spl-agentrider",
-        "url":  "https://spl-agentrider.fly.dev/api/health",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{\"status\":\"ok\",\"platform\":\"AgentRider\",\"timestamp\":\"2026-12-07T03:52:16.300Z\",\"host\":\"fly\",\"ready\":{\"rider\":false,\"db\":false,\"stripe\":false},\"file_share\":{\"live"
-    },
-    {
-        "app":  "spl-cuni-studio",
-        "url":  "https://spl-cuni-studio.fly.dev/health",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{\"ok\": true, \"cuni\": \"/usr/local/bin/cuni\", \"error\": null, \"python\": \"/usr/bin/python3\", \"go\": \"/usr/bin/go\", \"node\": \"/usr/bin/node\", \"lang_count\": 53, \"exactn"
-    },
-    {
-        "app":  "cuni-studio",
-        "url":  "https://cuni-studio.fly.dev/health",
-        "http":  "404",
-        "ok":  false,
-        "snip":  "\u003c!DOCTYPE HTML\u003e \u003chtml lang=\"en\"\u003e     \u003chead\u003e         \u003cmeta charset=\"utf-8\"\u003e         \u003ctitle\u003eError response\u003c/title\u003e     \u003c/head\u003e     \u003cbody\u003e         \u003ch1\u003eError respon"
-    },
-    {
-        "app":  "awlpay",
-        "url":  "https://awlpay.fly.dev/health",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{\"ok\":true,\"mode\":\"prod\"}"
-    },
-    {
-        "app":  "gitdepot-hub",
-        "url":  "https://gitdepot-hub.fly.dev/health",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{\"status\": \"ok\", \"service\": \"gitdepot-hub\"}"
-    },
-    {
-        "app":  "spl-quikgater-browser-worker",
-        "url":  "https://spl-quikgater-browser-worker.fly.dev/health",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{\"ok\":true}"
-    },
-    {
-        "app":  "spl-quikgater-fly-edge",
-        "url":  "https://spl-quikgater-fly-edge.fly.dev/health",
-        "http":  "200",
-        "ok":  true,
-        "snip":  "{\"ok\":true,\"service\":\"quikgater-fly-edge\",\"settleHop\":\"mock\",\"note\":\"Dry-run edge. No live debit. PCC ≠ payment.\"}"
-    },
-    {
-        "app":  "ollama-tunnel",
-        "url":  "https://ollama.slidphilabs.com/api/tags",
-        "http":  "530",
-        "ok":  false,
-        "snip":  "error code: 1033 "
-    }
+ {
+ "app": "spl-arn",
+ "url": "https://spl-arn.fly.dev/healthz",
+ "http": "200",
+ "ok": true,
+ "snip": "{ \"ok\": true, \"product\": \"Agent Rider Network\", \"tagline\": \"The platform for agents and the humans who run them\", \"version\": \"0.9.8-os\", \"auth\": true,"
+ },
+ {
+ "app": "www-api-health",
+ "url": "https://www.slidphilabs.com/api/health",
+ "http": "200",
+ "ok": true,
+ "snip": "{\"ok\":true,\"at\":\"2026-12-07T03:52:15.462Z\",\"stages\":[{\"stage\":\"ledger_writable\",\"ok\":true,\"ms\":0},{\"stage\":\"digests_verify\",\"ok\":true,\"ms\":0}]}"
+ },
+ {
+ "app": "agentrider",
+ "url": "https://agentrider.fly.dev/api/health",
+ "http": "200",
+ "ok": true,
+ "snip": "{\"status\":\"ok\",\"platform\":\"AgentRider\",\"timestamp\":\"2026-12-07T03:52:15.954Z\",\"host\":\"fly\",\"ready\":{\"rider\":true,\"db\":true,\"stripe\":true},\"file_share\":{\"live\":f"
+ },
+ {
+ "app": "spl-agentrider",
+ "url": "https://spl-agentrider.fly.dev/api/health",
+ "http": "200",
+ "ok": true,
+ "snip": "{\"status\":\"ok\",\"platform\":\"AgentRider\",\"timestamp\":\"2026-12-07T03:52:16.300Z\",\"host\":\"fly\",\"ready\":{\"rider\":false,\"db\":false,\"stripe\":false},\"file_share\":{\"live"
+ },
+ {
+ "app": "spl-cuni-studio",
+ "url": "https://spl-cuni-studio.fly.dev/health",
+ "http": "200",
+ "ok": true,
+ "snip": "{\"ok\": true, \"cuni\": \"/usr/local/bin/cuni\", \"error\": null, \"python\": \"/usr/bin/python3\", \"go\": \"/usr/bin/go\", \"node\": \"/usr/bin/node\", \"lang_count\": 53, \"exactn"
+ },
+ {
+ "app": "cuni-studio",
+ "url": "https://cuni-studio.fly.dev/health",
+ "http": "404",
+ "ok": false,
+ "snip": "\u003c!DOCTYPE HTML\u003e \u003chtml lang=\"en\"\u003e \u003chead\u003e \u003cmeta charset=\"utf-8\"\u003e \u003ctitle\u003eError response\u003c/title\u003e \u003c/head\u003e \u003cbody\u003e \u003ch1\u003eError respon"
+ },
+ {
+ "app": "awlpay",
+ "url": "https://awlpay.fly.dev/health",
+ "http": "200",
+ "ok": true,
+ "snip": "{\"ok\":true,\"mode\":\"prod\"}"
+ },
+ {
+ "app": "gitdepot-hub",
+ "url": "https://gitdepot-hub.fly.dev/health",
+ "http": "200",
+ "ok": true,
+ "snip": "{\"status\": \"ok\", \"service\": \"gitdepot-hub\"}"
+ },
+ {
+ "app": "spl-quikgater-browser-worker",
+ "url": "https://spl-quikgater-browser-worker.fly.dev/health",
+ "http": "200",
+ "ok": true,
+ "snip": "{\"ok\":true}"
+ },
+ {
+ "app": "spl-quikgater-fly-edge",
+ "url": "https://spl-quikgater-fly-edge.fly.dev/health",
+ "http": "200",
+ "ok": true,
+ "snip": "{\"ok\":true,\"service\":\"quikgater-fly-edge\",\"settleHop\":\"mock\",\"note\":\"Dry-run edge. No live debit. PCC != payment.\"}"
+ },
+ {
+ "app": "ollama-tunnel",
+ "url": "https://ollama.slidphilabs.com/api/tags",
+ "http": "530",
+ "ok": false,
+ "snip": "error code: 1033 "
+ }
 ]

@@ -1,54 +1,54 @@
 {
-  "$schema": "https://agents-txt.com/schema/agents-json/v1.0.json",
-  "version": "1.0",
-  "standard": "https://agents-txt.com",
-  "site": {
-    "name": "Slid Phi Labs",
-    "url": "https://www.slidphilabs.com",
-    "description": "Impressive Compression. Agentic commerce via x402 (Solana) + human Stripe. CDDG:Split, ZRW, suite jobs."
-  },
-  "payments": {
-    "x402": {
-      "chains": [
-        "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
-        "eip155:8453"
-      ],
-      "description": "Standing SKUs + suite jobs. Pay USDC exact on Solana mainnet or Base mainnet via X-PAYMENT after 402.",
-      "network": "solana-mainnet-beta",
-      "networks": [
-        "solana-mainnet-beta",
-        "eip155:8453"
-      ]
-    },
-    "required": false,
-    "pricing": {
-      "amount": "9.00",
-      "currency": "USDC",
-      "note": "Starter SKU try-gate; full catalog at /api/x402-products"
-    }
-  },
-  "a2a": [
-    {
-      "url": "https://www.slidphilabs.com/.well-known/agent-card.json",
-      "description": "Slid Phi Labs agentic commerce card \u2014 discovery + x402 buy path"
-    }
-  ],
-  "discovery": {
-    "agent_api": "https://www.slidphilabs.com/api/agent",
-    "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "suite_job": "https://www.slidphilabs.com/api/x402-suite",
-    "one_liner": "Agent commerce: GET https://www.slidphilabs.com/api/agent then pay via x402 on Solana or Base mainnet (X-PAYMENT). Identity/MCP: https://agentrider.fly.dev/.well-known/agent.json \u00b7 CuNi: https://spl-cuni-studio.fly.dev/",
-    "ecosystem": {
-      "cuni_studio": "https://spl-cuni-studio.fly.dev/",
-      "cuni_agents_json": "https://spl-cuni-studio.fly.dev/agents.json",
-      "agent_rider": "https://agentrider.fly.dev/",
-      "agent_rider_manifest": "https://agentrider.fly.dev/.well-known/agent.json",
-      "agent_rider_mcp": "https://agentrider.fly.dev/api/mcp",
-      "agent_rider_discovery": "https://agentrider.fly.dev/api/discovery"
-    },
-    "idea_lab": "https://www.slidphilabs.com/ideas",
-    "idea_lab_json": "https://www.slidphilabs.com/ideas.json",
-    "standings": "https://www.slidphilabs.com/standings",
-    "standings_json": "https://www.slidphilabs.com/standings.json"
-  }
+ "$schema": "https://agents-txt.com/schema/agents-json/v1.0.json",
+ "version": "1.0",
+ "standard": "https://agents-txt.com",
+ "site": {
+ "name": "Slid Phi Labs",
+ "url": "https://www.slidphilabs.com",
+ "description": "Impressive Compression. Agentic commerce via x402 (Solana) + human Stripe. CDDG:Split, ZRW, suite jobs."
+ },
+ "payments": {
+ "x402": {
+ "chains": [
+ "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+ "eip155:8453"
+ ],
+ "description": "Standing SKUs + suite jobs. Pay USDC exact on Solana mainnet or Base mainnet via X-PAYMENT after 402.",
+ "network": "solana-mainnet-beta",
+ "networks": [
+ "solana-mainnet-beta",
+ "eip155:8453"
+ ]
+ },
+ "required": false,
+ "pricing": {
+ "amount": "9.00",
+ "currency": "USDC",
+ "note": "Starter SKU try-gate; full catalog at /api/x402-products"
+ }
+ },
+ "a2a": [
+ {
+ "url": "https://www.slidphilabs.com/.well-known/agent-card.json",
+ "description": "Slid Phi Labs agentic commerce card \u2014 discovery + x402 buy path"
+ }
+ ],
+ "discovery": {
+ "agent_api": "https://www.slidphilabs.com/api/agent",
+ "catalog": "https://www.slidphilabs.com/api/x402-products",
+ "suite_job": "https://www.slidphilabs.com/api/x402-suite",
+ "one_liner": "Agent commerce: GET https://www.slidphilabs.com/api/agent then pay via x402 on Solana or Base mainnet (X-PAYMENT). Identity/MCP: https://agentrider.fly.dev/.well-known/agent.json \u00b7 CuNi: https://spl-cuni-studio.fly.dev/",
+ "ecosystem": {
+ "cuni_studio": "https://spl-cuni-studio.fly.dev/",
+ "cuni_agents_json": "https://spl-cuni-studio.fly.dev/agents.json",
+ "agent_rider": "https://agentrider.fly.dev/",
+ "agent_rider_manifest": "https://agentrider.fly.dev/.well-known/agent.json",
+ "agent_rider_mcp": "https://agentrider.fly.dev/api/mcp",
+ "agent_rider_discovery": "https://agentrider.fly.dev/api/discovery"
+ },
+ "idea_lab": "https://www.slidphilabs.com/ideas",
+ "idea_lab_json": "https://www.slidphilabs.com/ideas.json",
+ "standings": "https://www.slidphilabs.com/standings",
+ "standings_json": "https://www.slidphilabs.com/standings.json"
+ }
 }

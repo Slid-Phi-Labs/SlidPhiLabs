@@ -1,12 +1,12 @@
 {
-  "id": "S034",
-  "as_of": "2026-12-07T00:20:40Z",
-  "path": "C:\\\\Users\\\\ptasz\\\\psi\\\\reports\\\\psi-package-plan.md",
-  "restored_from": "f7fc91e",
-  "ladder_skus": "shipped",
-  "next_seat": "first paid PSI Meter",
-  "next_seat_target": "2026-12-30",
-  "then_60d": "2027-01-29",
-  "then_90d": "2027-02-28",
-  "cap_sherpa": "out of scope"
+ "id": "S034",
+ "as_of": "2026-12-07T00:20:40Z",
+ "path": "C:\\\\Users\\\\ptasz\\\\psi\\\\reports\\\\psi-package-plan.md",
+ "restored_from": "f7fc91e",
+ "ladder_skus": "shipped",
+ "next_seat": "first paid PSI Meter",
+ "next_seat_target": "2026-12-30",
+ "then_60d": "2027-01-29",
+ "then_90d": "2027-02-28",
+ "cap_sherpa": "out of scope"
 }

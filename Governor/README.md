@@ -9,8 +9,8 @@ Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
 
 ```bash
 forge create --rpc-url base --private-key $DEPLOYER \
-  Governor/SpendingGovernor.sol:SpendingGovernor \
-  --constructor-args 100000000000000000  # 0.1 ETH/day starting cap
+ Governor/SpendingGovernor.sol:SpendingGovernor \
+ --constructor-args 100000000000000000 # 0.1 ETH/day starting cap
 ```
 
 ## Configure

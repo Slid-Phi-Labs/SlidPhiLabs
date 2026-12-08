@@ -1,72 +1,72 @@
 {
-  "id": "TEN_COMMANDMENTS_LOOP_v3",
-  "sealed": "2026-08-13",
-  "source": "/10commandments | /lord residual",
-  "stand": "Wire money. Stripe seats live. Access claim after pay. corey@ PACKAGE ACCESS.",
-  "commandments": [
-    {
-      "n": 1,
-      "name": "Create Stripe Day",
-      "shipped": true,
-      "url": "https://www.slidphilabs.com/pay?sku=gc-day",
-      "amount_cents": 2499
-    },
-    {
-      "n": 2,
-      "name": "Create Stripe Month",
-      "shipped": true,
-      "url": "https://www.slidphilabs.com/pay?sku=gc-month",
-      "amount_cents": 17500
-    },
-    {
-      "n": 3,
-      "name": "Create Stripe Year",
-      "shipped": true,
-      "url": "https://www.slidphilabs.com/pay?sku=gc-year",
-      "amount_cents": 175000
-    },
-    {
-      "n": 4,
-      "name": "Wire Access + x402 buy URLs",
-      "shipped": true
-    },
-    {
-      "n": 5,
-      "name": "Wire Home + Chamber + License CTAs",
-      "shipped": true
-    },
-    {
-      "n": 6,
-      "name": "pricing.json stripe + access fields",
-      "shipped": true
-    },
-    {
-      "n": 7,
-      "name": "agents + llms + pack + host success map",
-      "shipped": true
-    },
-    {
-      "n": 8,
-      "name": "updates.json TruChamber Stripe feed",
-      "shipped": true
-    },
-    {
-      "n": 9,
-      "name": "Deploy Fly",
-      "shipped": true
-    },
-    {
-      "n": 10,
-      "name": "Live verify buy links 200",
-      "shipped": true
-    }
-  ],
-  "payment_links": {
-    "truchamber-day": "https://www.slidphilabs.com/pay?sku=gc-day",
-    "truchamber-month": "https://www.slidphilabs.com/pay?sku=gc-month",
-    "truchamber-year": "https://www.slidphilabs.com/pay?sku=gc-year"
-  },
-  "success_url_pattern": "https://www.slidphilabs.com/access?product={sku}&session={CHECKOUT_SESSION_ID}",
-  "fulfill_email": "corey@slidphilabs.com",
-  "amen": "residual truth | In His name we code"
+ "id": "TEN_COMMANDMENTS_LOOP_v3",
+ "sealed": "2026-08-13",
+ "source": "/10commandments | /lord residual",
+ "stand": "Wire money. Stripe seats live. Access claim after pay. corey@ PACKAGE ACCESS.",
+ "commandments": [
+ {
+ "n": 1,
+ "name": "Create Stripe Day",
+ "shipped": true,
+ "url": "https://www.slidphilabs.com/pay?sku=gc-day",
+ "amount_cents": 2499
+ },
+ {
+ "n": 2,
+ "name": "Create Stripe Month",
+ "shipped": true,
+ "url": "https://www.slidphilabs.com/pay?sku=gc-month",
+ "amount_cents": 17500
+ },
+ {
+ "n": 3,
+ "name": "Create Stripe Year",
+ "shipped": true,
+ "url": "https://www.slidphilabs.com/pay?sku=gc-year",
+ "amount_cents": 175000
+ },
+ {
+ "n": 4,
+ "name": "Wire Access + x402 buy URLs",
+ "shipped": true
+ },
+ {
+ "n": 5,
+ "name": "Wire Home + Chamber + License CTAs",
+ "shipped": true
+ },
+ {
+ "n": 6,
+ "name": "pricing.json stripe + access fields",
+ "shipped": true
+ },
+ {
+ "n": 7,
+ "name": "agents + llms + pack + host success map",
+ "shipped": true
+ },
+ {
+ "n": 8,
+ "name": "updates.json TruChamber Stripe feed",
+ "shipped": true
+ },
+ {
+ "n": 9,
+ "name": "Deploy Fly",
+ "shipped": true
+ },
+ {
+ "n": 10,
+ "name": "Live verify buy links 200",
+ "shipped": true
+ }
+ ],
+ "payment_links": {
+ "truchamber-day": "https://www.slidphilabs.com/pay?sku=gc-day",
+ "truchamber-month": "https://www.slidphilabs.com/pay?sku=gc-month",
+ "truchamber-year": "https://www.slidphilabs.com/pay?sku=gc-year"
+ },
+ "success_url_pattern": "https://www.slidphilabs.com/access?product={sku}&session={CHECKOUT_SESSION_ID}",
+ "fulfill_email": "corey@slidphilabs.com",
+ "amen": "residual truth | In His name we code"
 }

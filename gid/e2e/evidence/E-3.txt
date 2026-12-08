@@ -4,5 +4,5 @@ exit: 0
 duration_ms: 953
 error: None
 --- output tail ---
-...........                                                              [100%]
+........... [100%]
 11 passed in 0.49s

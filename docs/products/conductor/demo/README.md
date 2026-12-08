@@ -32,7 +32,7 @@ edits no product code.
 | CuNi EXACT (py+js, `0.5 / 0.0499 / 12.5`) | **LIVE as seeded artifact** | `public/demo/cuni-example.json` `verdict.status=EXACT`, seats `[py,js]` |
 | Spend cap 402 REFUSE (>4 seats default) | **LIVE via API only - REQUIRES-BUILD for a panel button** | `POST /api/cuni/emit`; `platform.test.mjs` 402 test. No emit form exists in `public/` |
 | Evidence / receipts view | **LIVE read-only tabs** | Platform tab (`/api/receipts`), Evidence tab (`/api/evidence/packs`) |
-| Evidence **export/download** | **REQUIRES-BUILD** | No export route or download button in `src/index.ts` / `public/app.js`; JSON APIs only (see spec §5) |
+| Evidence **export/download** | **REQUIRES-BUILD** | No export route or download button in `src/index.ts` / `public/app.js`; JSON APIs only (see spec sec5) |
 | Voice input | **REQUIRES-BUILD (stretch)** | Voice button only shows an alert (`app.js`); never click it live expecting STT |
 | LLM review summary | **REQUIRES-BUILD (binding)** | `review.ts` hook; `llmSummary=null` without an AI binding. Script says "heuristic" |
 | "144 languages" on stage | **DO NOT SCRIPT** | `DEMO.md` claims 144; this demo proves **2 seats (py, js)** only. Say "two seats, byte-identical" |

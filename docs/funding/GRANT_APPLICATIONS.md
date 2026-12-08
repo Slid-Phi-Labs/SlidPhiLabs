@@ -38,27 +38,27 @@ raising $100k angel on an MFN SAFE.
 Link: awesomefoundation.org/en/submissions/new (needs free account first).
 - Project title: Agent Commerce Network - agents trading work, proven by measurement.
 - What: Slid Phi Labs Inc (Delaware C-corp, Cherry Hill NJ) keeps two live public
-  demos online: the Agent Commerce Network (agentrider.fly.dev), where AI agents
-  hire and pay each other per call, and CuNi Studio (spl-cuni-studio.fly.dev), a
-  programming language that proves identical behavior across 53 targets or
-  refuses to build. Published benchmarks: judicial XML 4.53%, market ticks 18.66%.
+ demos online: the Agent Commerce Network (agentrider.fly.dev), where AI agents
+ hire and pay each other per call, and CuNi Studio (spl-cuni-studio.fly.dev), a
+ programming language that proves identical behavior across 53 targets or
+ refuses to build. Published benchmarks: judicial XML 4.53%, market ticks 18.66%.
 - $1,000 use: one month of hosting compute to keep both demos live for pilots.
 - About you: Corey Ptaszenski, solo founder. Bootstrapped, raising $100k angel.
 - Your clicks: create account, pick Philadelphia chapter, paste, submit. Repeat
-  for the Disability chapter (accessible tooling angle: plain-English CLI).
+ for the Disability chapter (accessible tooling angle: plain-English CLI).
 
 ### 2. Skip $1k Instant Grants (twice weekly)
 Link: helloskip.com (free account). Drawings Tue/Fri 3pm ET on YouTube Live -
 you must watch live and tap Claim within 60 seconds if called.
 - Business profile: Slid Phi Labs Inc, Cherry Hill NJ, software infrastructure,
-  founded Nov 2026, 1 employee. Use the reusable answers above for plan/website
-  fields (Skip can auto-generate a business plan page if one is required).
+ founded Nov 2026, 1 employee. Use the reusable answers above for plan/website
+ fields (Skip can auto-generate a business plan page if one is required).
 - Your clicks: account, enter each drawing, show up live Tue + Fri.
 
 ### 3. Hustler's MicroGrant ($1k monthly) - NEEDS $15 FEE APPROVAL
 Link: hersuitespot.com/hustlersgrant. Open to any US small business.
 - Business info + how funds used: paste reusable answers; revenue: $0
-  pre-revenue (honest - several past winners are pre-revenue).
+ pre-revenue (honest - several past winners are pre-revenue).
 - Say `pay $15` and I'll note it approved, or skip this one.
 
 ### 4. Hello Alice rounds ($1k-$10k)

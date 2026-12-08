@@ -35,7 +35,7 @@ Runner: `python gid/sue.py` -> `gid/SUE-STANDINGS.md`.
 | Threat notes | S-THREAT-01 | `SECURITY.md` in product dirs + `evidence/sue/<name>/SECURITY.md` |
 | Perf budget | E-BUDGET-01 | `PERF.md` dir + evidence |
 | Timed/proxy measure | E-HOT-01 | budget ms + Wave B `HOT.md` microbench ms |
-| TTF ≤15m | U-TIME-01 / U-TASK-01 | README blurb + `TTF.md` |
+| TTF <=15m | U-TIME-01 / U-TASK-01 | README blurb + `TTF.md` |
 | Live parity | Q-LIVE-01 | `evidence/sue/<name>/live.md` |
 | Prove log | S-PROVE-01 | `evidence/sue/<name>/secure.md` |
 | Ownership | Q-OWN-01 | owner strings in SECURITY stamps |

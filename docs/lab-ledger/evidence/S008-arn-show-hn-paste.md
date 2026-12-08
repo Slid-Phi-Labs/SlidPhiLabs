@@ -26,8 +26,8 @@ Live now (0.9.8-os, healthz green):
 - First-party engines under the OS: Warrant, Tollkeeper, PERsiST memory, AgentHQ room, meter thrift
 
 Thrift engine numbers (PSI corpus under ArN - keep these as separate headlines, not one blended "% saved"):
-- Cache hit ≈ 95.8-95.9% (sticky prefixes / CacheLint-class behavior on the dated corpus)
-- Cost-basis savings ≈ 84.8-85.0% under stated Anthropic-class weights (cached input 0.1x, etc.)
+- Cache hit ~= 95.8-95.9% (sticky prefixes / CacheLint-class behavior on the dated corpus)
+- Cost-basis savings ~= 84.8-85.0% under stated Anthropic-class weights (cached input 0.1x, etc.)
 - Avoid / diet / fold-demo stay separate meters; we do not collapse them into a vanity figure
 
 Try it:
@@ -45,7 +45,7 @@ What I want from HN: tear into the OS framing. Is "product OS for agents" the ri
 - Pricing -> tokens-first peg; Team 7,900 ($79); pilot 2,000 ($20); cite llms.txt
 - vs LangSmith / AgentCore / Portkey -> ArN is product OS desk; those are eval/runtime/gateway peers; honest gaps: enterprise IdP, LangSmith time-travel, AgentCore microVMs
 - Open source? -> commercial OS; engines/patterns discussable; PSI has AGPL grandfather note for pre-2026-10-28 only
-- Numbers fake? -> dated corpus labels; cache ≠ cost; fold is demo-only; no savings guarantee
+- Numbers fake? -> dated corpus labels; cache != cost; fold is demo-only; no savings guarantee
 - slid-llm? -> local lab brain; does not automatically lift ArN thrift headlines
 - Discord? -> not required; in-OS AgentHQ room on the desk (Engines -> AgentHQ -> Ensure room)
 

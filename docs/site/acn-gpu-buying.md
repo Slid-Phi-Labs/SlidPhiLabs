@@ -29,7 +29,7 @@ plus route fees. Re-quote at purchase time; stock moves.
 
 ```js
 buyGpuCompute({ gpu, max_hours, callback, operator })
-  -> { ok, quote_usdc, receipt_id }
+ -> { ok, quote_usdc, receipt_id }
 provisionReceipt(receipt_id) -> { ok, pod_id } | { ok: false, reason }
 closeJob(receipt_id, usage_minutes) -> { ok, used_usdc, credit_usdc }
 ```

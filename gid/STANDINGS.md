@@ -5,7 +5,7 @@ Last run: 2026-11-30 23:50 UTC (run-start / record time). Scores 1-100 per `rubr
 Lab as a whole: 50 products, mean 99.8, median 100 (upper-median), 50/50 shippable (>=90), 2 open gaps.
 Dimension means: Docs 20.0/20, Functionality 20.0/20, Ops 20.0/20, Reliability 19.8/20, Security 20.0/20.
 
-| Rank | Product | Score | Band | Δ vs last | Open gaps | Fixes applied |
+| Rank | Product | Score | Band | delta vs last | Open gaps | Fixes applied |
 |-----:|---------|------:|------|----------:|-----------|---------------|
 | 1 | agent-rider | 100 | shippable | 0 | none | - |
 | 2 | agent-rider-quickstart | 100 | shippable | 0 | none | - |

@@ -7,19 +7,19 @@ requires-python = ">=3.10"
 license = { text = "AGPL-3.0-or-later OR LicenseRef-SlidPhiLabs-Commercial" }
 authors = [{ name = "Slid Phi Labs, Inc." }]
 dependencies = [
-  "requests>=2.31",
+ "requests>=2.31",
 ]
 
 [project.optional-dependencies]
 train = [
-  "torch>=2.2",
-  "transformers>=4.44",
-  "peft>=0.12",
-  "trl>=0.9",
-  "datasets>=2.20",
-  "bitsandbytes>=0.43",
-  "accelerate>=0.33",
-  "sentencepiece>=0.2",
+ "torch>=2.2",
+ "transformers>=4.44",
+ "peft>=0.12",
+ "trl>=0.9",
+ "datasets>=2.20",
+ "bitsandbytes>=0.43",
+ "accelerate>=0.33",
+ "sentencepiece>=0.2",
 ]
 
 [project.scripts]

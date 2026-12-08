@@ -33,9 +33,9 @@ who do not run CuNi workloads; the proof would not apply to their code.
 ## Lines we must not use (and why)
 
 - "144 languages proven" - README/DEMO state CuNi targets 144 languages; the
-  demo in this repo proves 2 seats (Python + JavaScript). Say "proven on the
-  demo seats; broader seat claims need a fresh compiler run."
+ demo in this repo proves 2 seats (Python + JavaScript). Say "proven on the
+ demo seats; broader seat claims need a fresh compiler run."
 - "Autonomous, no human needed" - false by design; approve is human and
-  fail-closed.
+ fail-closed.
 - "Deployed / used by teams" - no such evidence in the repo; never invent it.
 - "Voice-controlled" as a headline - voice is marked *stretch* in README/panel.

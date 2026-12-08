@@ -101,6 +101,6 @@ acknowledged; segregable release requested."
 4. R5 + R6 (state portals; 5-30 business days typical).
 5. Log every submission (date, portal, tracking no.) in KEYMAP gaps section.
 6. Fee-waiver plea to attach: "Disclosure serves the public interest in
-   oversight of narcotics-corruption enforcement and is not primarily for
-   commercial use; requester is an independent researcher publishing findings
-   with subject right-of-reply."
+ oversight of narcotics-corruption enforcement and is not primarily for
+ commercial use; requester is an independent researcher publishing findings
+ with subject right-of-reply."

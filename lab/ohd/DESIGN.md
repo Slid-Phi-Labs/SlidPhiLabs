@@ -1,9 +1,9 @@
 # Omni Head Display (OHD) - Design Card
 
-**Status:** VERTICAL_GREEN (smallest-among-DECODE_OK)  
-**Lab name:** Omni Head Display / OHD  
-**Identity:** **OHD = OmniWave** (Corey lock 2026-09-18) - same router; lab rename only. Not a second product.  
-**Role:** Router + dispatch only. **Not a codec.** Seats compress; OHD peeks, tries, gates.  
+**Status:** VERTICAL_GREEN (smallest-among-DECODE_OK) 
+**Lab name:** Omni Head Display / OHD 
+**Identity:** **OHD = OmniWave** (Corey lock 2026-09-18) - same router; lab rename only. Not a second product. 
+**Role:** Router + dispatch only. **Not a codec.** Seats compress; OHD peeks, tries, gates. 
 **Public product:** **PCC** (see site / suite). OHD is the lab router name.
 
 ---
@@ -25,13 +25,13 @@
 
 ```
 Input bytes
-  -> cheap peek (features only; no encode)
-  -> ordered seat try-list (registry ∩ available binaries ∩ caps)
-  -> for each seat: encode -> decode -> cmp(raw)
-       keep DECODE_OK + shrinks-vs-raw
-  -> pick smallest packed; tie -> scout
-  -> write framed blob (meta + payload)
-  -> print seat id
+ -> cheap peek (features only; no encode)
+ -> ordered seat try-list (registry available binaries caps)
+ -> for each seat: encode -> decode -> cmp(raw)
+ keep DECODE_OK + shrinks-vs-raw
+ -> pick smallest packed; tie -> scout
+ -> write framed blob (meta + payload)
+ -> print seat id
 ```
 
 If no seat returns DECODE_OK -> fail loud (non-zero exit). No soft fallback.
@@ -71,8 +71,8 @@ npcc d <in> <out>
 Scout CLI (Dial A / PCC):
 
 ```text
-scout-dial-a c <in> <out>   # Dial A env + lb pcc
-scout-dial-a d <in> <out>   # lb decode (PCC1)
+scout-dial-a c <in> <out> # Dial A env + lb pcc
+scout-dial-a d <in> <out> # lb decode (PCC1)
 ```
 
 Try order: **scout then sniper**. Winner is smallest DECODE_OK, not first success.
@@ -91,7 +91,7 @@ Among seats that produce **DECODE_OK** and shrink vs raw, keep the shortest pack
 ## DECODE gate
 
 ```text
-DECODE_OK ⇔ decode(encode(raw)) == raw  (byte-identical)
+DECODE_OK decode(encode(raw)) == raw (byte-identical)
 ```
 
 Anything else (encode fail, decode fail, timeout, length mismatch, byte mismatch) -> drop that seat.
@@ -100,25 +100,25 @@ Anything else (encode fail, decode fail, timeout, length mismatch, byte mismatch
 
 ## Frame / meta
 
-Magic: `OHD1` (4 bytes ASCII)  
-Then: `u32be` JSON length  
-Then: UTF-8 JSON meta  
+Magic: `OHD1` (4 bytes ASCII) 
+Then: `u32be` JSON length 
+Then: UTF-8 JSON meta 
 Then: packed payload bytes
 
 Meta fields (v1):
 
 ```json
 {
-  "magic": "OHD1",
-  "seat": "sniper",
-  "raw_size": 6,
-  "packed_size": 42,
-  "decode_ok": true,
-  "elapsed_sec": 0.12,
-  "pick": "smallest",
-  "raced": [{"seat": "scout", "decode_ok": true, "packed_size": 50, "elapsed_sec": 0.04}],
-  "peek": { "size": 6, "entropy_proxy": 2.25, "zero_frac": 0.0, "ascii_frac": 1.0 },
-  "label": "sniper"
+ "magic": "OHD1",
+ "seat": "sniper",
+ "raw_size": 6,
+ "packed_size": 42,
+ "decode_ok": true,
+ "elapsed_sec": 0.12,
+ "pick": "smallest",
+ "raced": [{"seat": "scout", "decode_ok": true, "packed_size": 50, "elapsed_sec": 0.04}],
+ "peek": { "size": 6, "entropy_proxy": 2.25, "zero_frac": 0.0, "ascii_frac": 1.0 },
+ "label": "sniper"
 }
 ```
 
@@ -131,14 +131,14 @@ Meta fields (v1):
 ### CLI (vertical)
 
 ```bash
-ohd compress <in> <out>     # peek -> race seats -> smallest DECODE_OK -> framed out; prints seat
-ohd decompress <out> <raw>  # unframe -> seat.d -> raw
+ohd compress <in> <out> # peek -> race seats -> smallest DECODE_OK -> framed out; prints seat
+ohd decompress <out> <raw> # unframe -> seat.d -> raw
 ```
 
 ### HTTP (sketch only; not required for vertical)
 
 ```http
-POST /v1/compress   body: raw octets -> 200 + OHD1 frame; header X-OHD-Seat: sniper
+POST /v1/compress body: raw octets -> 200 + OHD1 frame; header X-OHD-Seat: sniper
 POST /v1/decompress body: OHD1 frame -> 200 + raw octets
 ```
 

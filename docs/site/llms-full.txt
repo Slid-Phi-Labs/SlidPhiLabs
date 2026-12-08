@@ -19,17 +19,17 @@ One-liner: Tools that check. PSI first (memory/meter at /persist), then Agent Ri
 ## Compression - numbers with provenance (read this before quoting any of them)
 - Silesia input: 211,938,580 bytes, 12 files, whole files, DECODE_OK.
 - TNSSRC 0.1.0: 43,724,575 bytes (about 43.72 million) on the official Silesia 12. That is the
-  figure listed for TNSSRC 0.1.0 on Matt Mahoney's benchmark tables, and it is the only TNSSRC
-  Silesia number we publish. All 12 files come back byte for byte. It beats xz-9. It is not a
-  #1 claim.
+ figure listed for TNSSRC 0.1.0 on Matt Mahoney's benchmark tables, and it is the only TNSSRC
+ Silesia number we publish. All 12 files come back byte for byte. It beats xz-9. It is not a
+ #1 claim.
 - PCC: 51,498,645 bytes, 12/12, verified (not a #1 claim). pulsar 2.5.0: 55,745,438 bytes,
-  12/12. champ: 50,541,135 bytes, 12/12. gzip-9: 67,631,990. bzip2-9: 54,506,769.
-  xz-6 (about 49.4M) still beats PCC; TNSSRC beats both.
+ 12/12. champ: 50,541,135 bytes, 12/12. gzip-9: 67,631,990. bzip2-9: 54,506,769.
+ xz-6 (about 49.4M) still beats PCC; TNSSRC beats both.
 - Rules: never expand (a pathway that would expand stores RAW instead); decode restores
-  every byte or the path refuses; live bench at /bench is a live 4 MiB-cap demo against
-  gzip-9 and brotli-11, not the official Silesia board. Do not quote local bench JSONs
-  as lab numbers - quoted compression numbers come from CLI/box-reported results and
-  the board above.
+ every byte or the path refuses; live bench at /bench is a live 4 MiB-cap demo against
+ gzip-9 and brotli-11, not the official Silesia board. Do not quote local bench JSONs
+ as lab numbers - quoted compression numbers come from CLI/box-reported results and
+ the board above.
 
 ### Lead | PSI
 - Page: https://www.slidphilabs.com/persist
@@ -79,8 +79,8 @@ One-liner: Tools that check. PSI first (memory/meter at /persist), then Agent Ri
 - CuNi Studio: https://spl-cuni-studio.fly.dev (llms.txt, bank, cuni-protocol.json)
 - Quikgater worker: https://quikgater-worker.ceedotrock.workers.dev
 - Source: https://github.com/ceedot-rock/pulsar-best | https://github.com/ceedot-rock/cuni
-  | https://github.com/Slid-Phi-Labs/RiderVerse | https://github.com/ceedot-rock/SlidPhiLabs
-  | https://github.com/ceedot-rock/json-chamber-sdk | https://github.com/ceedot-rock/json-chamber-mcp
+ | https://github.com/Slid-Phi-Labs/RiderVerse | https://github.com/ceedot-rock/SlidPhiLabs
+ | https://github.com/ceedot-rock/json-chamber-sdk | https://github.com/ceedot-rock/json-chamber-mcp
 
 ## Official project list
 https://www.slidphilabs.com/projects.json

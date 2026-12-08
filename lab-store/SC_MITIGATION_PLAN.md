@@ -34,10 +34,10 @@ there is too expensive - gate + batch instead).
 - Gating hides timing, not size: pair with `pad_body`.
 - Padding hides size, not timing: pair with the gate.
 - Batching hides per-request shape but adds queueing latency and a
-  batch-membership signal under load; keep windows short.
+ batch-membership signal under load; keep windows short.
 - None of these fix the deposit oracle's 404-vs-200 *status* signal -
-  that needs a product decision (uniform 200 with empty body vs
-  authenticated reads), flagged as a follow-up, not implemented here.
+ that needs a product decision (uniform 200 with empty body vs
+ authenticated reads), flagged as a follow-up, not implemented here.
 
 ## Paid-infra tracks (NO spend - exact ask)
 

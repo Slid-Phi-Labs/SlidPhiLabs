@@ -41,18 +41,18 @@ export { silentErrors };
  * @returns {{ findings: SilentFinding[], receipt: ScanReceipt }}
  */
 export function scanSource(source, options = {}) {
-  const opts = options ?? {};
-  const text = String(source || "");
-  const started = performance.now();
-  const findings = silentErrors(text);
-  const receipt = {
-    correlation_id: opts.correlation_id || randomUUID(),
-    fn: "silentErrors",
-    ok: true,
-    duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
-    source_sha256: createHash("sha256").update(text).digest("hex"),
-    finding_count: findings.length,
-  };
-  if (typeof opts.onReceipt === "function") opts.onReceipt(receipt);
-  return { findings, receipt };
+ const opts = options ?? {};
+ const text = String(source || "");
+ const started = performance.now();
+ const findings = silentErrors(text);
+ const receipt = {
+ correlation_id: opts.correlation_id || randomUUID(),
+ fn: "silentErrors",
+ ok: true,
+ duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
+ source_sha256: createHash("sha256").update(text).digest("hex"),
+ finding_count: findings.length,
+ };
+ if (typeof opts.onReceipt === "function") opts.onReceipt(receipt);
+ return { findings, receipt };
 }

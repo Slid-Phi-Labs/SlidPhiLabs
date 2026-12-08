@@ -1,6 +1,6 @@
 # Agentic + human attraction playbook
 
-**Platform:** dual surface  
+**Platform:** dual surface 
 **Slogan:** One mission | two attack vectors | one team
 
 ## Crawl engines (GEO | SEO | MEO | NEO)
@@ -47,19 +47,19 @@ See `DISCOVERY.md`.
 
 ## Shared mission lines
 
-1. *Impressive compression that proves out.*  
-2. *Agent systems that stay exact.*  
+1. *Impressive compression that proves out.* 
+2. *Agent systems that stay exact.* 
 3. *Same lab products on both doors.*
 
 ## Weekly checklist
 
-- [ ] /humans and /agents return 200  
-- [ ] /api/agent version ≥ 1.4 with `platform.surfaces`  
-- [ ] /platform.json reachable  
-- [ ] Free /web demo works  
-- [ ] One human post (HN/Reddit/X)  
-- [ ] One agent surface ping (index llms / agents.json still correct)  
-- [ ] Respond to Idea Lab / support within SLA  
+- [ ] /humans and /agents return 200 
+- [ ] /api/agent version >= 1.4 with `platform.surfaces` 
+- [ ] /platform.json reachable 
+- [ ] Free /web demo works 
+- [ ] One human post (HN/Reddit/X) 
+- [ ] One agent surface ping (index llms / agents.json still correct) 
+- [ ] Respond to Idea Lab / support within SLA 
 
 ## Contact
 corey@slidphilabs.com

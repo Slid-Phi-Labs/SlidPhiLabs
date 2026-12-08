@@ -1,9 +1,9 @@
 # dViNE CodEX - Release 1.1
 
-**Seal day:** 2026-08-08 (8.8)  
-**Stats revision:** 2026-08-10  
-**Version:** `1.1.0-lab-story-stats`  
-**Status:** LIVE LAW  
+**Seal day:** 2026-08-08 (8.8) 
+**Stats revision:** 2026-08-10 
+**Version:** `1.1.0-lab-story-stats` 
+**Status:** LIVE LAW 
 
 ## Artifacts
 
@@ -24,10 +24,10 @@
 
 ## Public Fly
 
-- https://www.slidphilabs.com/codex.html  
-- https://www.slidphilabs.com/lab/DIVINE_CODEX.json  
-- https://www.slidphilabs.com/api/process  
-- https://www.slidphilabs.com/weights-vs-files  
+- https://www.slidphilabs.com/codex.html 
+- https://www.slidphilabs.com/lab/DIVINE_CODEX.json 
+- https://www.slidphilabs.com/api/process 
+- https://www.slidphilabs.com/weights-vs-files 
 
 ## Release notes 1.1
 
@@ -35,9 +35,9 @@ Statistical freeze and lab-story expansion. Industry Silesia remains **field bas
 
 ## Host decisions still open
 
-1. High-entropy corpus campaign  
-2. Weights public-safe fixture scoreboard  
-3. Full commerce rail verification  
+1. High-entropy corpus campaign 
+2. Weights public-safe fixture scoreboard 
+3. Full commerce rail verification 
 
 ## Amen
 

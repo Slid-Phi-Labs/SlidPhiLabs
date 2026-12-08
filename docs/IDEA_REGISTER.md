@@ -1,10 +1,10 @@
 # Slid Phi Labs - Idea Register
 
-**As of:** 2026-08-08  
+**As of:** 2026-08-08 
 **Live public lab:** https://www.slidphilabs.com/ideas | JSON: https://www.slidphilabs.com/ideas.json (includes first-pursued dates)
-**Purpose:** One-line inventory of distinct ideas (worked-out or not).  
+**Purpose:** One-line inventory of distinct ideas (worked-out or not). 
 **Not legal advice.** Status is recall + board/repo state, not a patent claim chart.
-**Fun bin:** playful / parked ideas - **do not ship** until explicitly pulled from the bin.  
+**Fun bin:** playful / parked ideas - **do not ship** until explicitly pulled from the bin. 
 **Toy Store (public):** https://www.slidphilabs.com/toys | JSON https://www.slidphilabs.com/toys.json - light floor for fun, scientific-theory sketches, and public-safe artifacts (feeds from fun bin + theory stubs).
 
 **Legend**
@@ -23,7 +23,7 @@
 |---|------|--------------|---------|---------|----------|
 | 1 | **ZRQC** | Umbrella substrate: quasi-computing stance that unifies residual + wave family under "code structure, not soup." | public name | secret engine | patent | book | brand | partial |
 | 2 | **CDDG** | Continuous Dark-Degree Geometry - lead residual geometry (replaces pure discrete-360 lead story). | public as CDDG:Split | process secret | patent | product | book | solid (framing) / partial (engine on this host) |
-| 3 | **Mirrored Cost** | Cost identity framing (ΔE+ΔC≈0 class; mirror error near zero) as quality/efficiency story. | public outcomes | math detail careful | patent | book | solid (story) / partial (full proofs here) |
+| 3 | **Mirrored Cost** | Cost identity framing (deltaE+deltaC~=0 class; mirror error near zero) as quality/efficiency story. | public outcomes | math detail careful | patent | book | solid (story) / partial (full proofs here) |
 | 4 | **Residual coding** | Encode only what remains after structure is accounted for. | public slogan | secret coefficients | patent | product | solid |
 | 5 | **Cloak** | Collapse control / aperiodicity forcing so hierarchy doesn't die into trivial attractors. | mostly secret | outcomes public | patent | research | partial |
 | 6 | **OS-RNS / residual colonies** | Multi-colony residual paces; ablation still compensated in reported benches. | secret process | public % bands | patent | research | partial |
@@ -92,7 +92,7 @@
 
 ## F. Fun bin (parked / playful) -> Toy Store shelf
 
-Public shelf: **[Toy Store](https://www.slidphilabs.com/toys)** | `toys.json`.  
+Public shelf: **[Toy Store](https://www.slidphilabs.com/toys)** | `toys.json`. 
 Aisles: **fun** | **theory** | **artifact** | **history**. Commercial SKUs stay off this floor.
 
 | # | Name | One sentence | Surface | Vehicle | Maturity |
@@ -134,16 +134,16 @@ Aisles: **fun** | **theory** | **artifact** | **history**. Commercial SKUs stay 
 
 ## Gaps / still thin on this host
 
-1. Full private residual engine + champion drawings (handoff zips)  
-2. SmartSwarm / M40 - teaching pass 2026-09-05: MoE routing is the real name (`GAPS_NCA_SWARM.md`). Still no PSO loop; do not build one until enumeration loses.  
-3. Single reconciled pricing ladder (board $9/$29/$199 vs live ZRW/CDDG map)  
-4. External successful x402 paid proof on mainnet  
-5. Complete multi-corpus leaderboard (gzip/brotli/zstd/...) on private corpora  
+1. Full private residual engine + champion drawings (handoff zips) 
+2. SmartSwarm / M40 - teaching pass 2026-09-05: MoE routing is the real name (`GAPS_NCA_SWARM.md`). Still no PSO loop; do not build one until enumeration loses. 
+3. Single reconciled pricing ladder (board $9/$29/$199 vs live ZRW/CDDG map) 
+4. External successful x402 paid proof on mainnet 
+5. Complete multi-corpus leaderboard (gzip/brotli/zstd/...) on private corpora 
 
 ---
 
 ## Maintenance
 
-- Update when a name is **elevated**, **demoted**, or **killed**.  
-- New row only if it is a *distinct* idea (not a new SKU price).  
+- Update when a name is **elevated**, **demoted**, or **killed**. 
+- New row only if it is a *distinct* idea (not a new SKU price). 
 - IP Guard: never put secret coefficients in this public-ish register if the file leaves private control.

@@ -1,20 +1,20 @@
 {
-  "law": "examples/laws/catalog-plans.cuni",
-  "currency": "usd",
-  "unit": "cents",
-  "skus": {
-    "suite": 0,
-    "pcc-pro": 2500,
-    "pcc-pro-year": 25000,
-    "chamber-month": 2000,
-    "chamber-year": 20000,
-    "rider-solo": 1200,
-    "rider-solo-year": 12000,
-    "rider-team": 4900,
-    "rider-team-year": 49000,
-    "rider-fleet": 19900,
-    "rider-fleet-year": 199000,
-    "cuni-studio": 0,
-    "cuni-exception": 49000
-  }
+ "law": "examples/laws/catalog-plans.cuni",
+ "currency": "usd",
+ "unit": "cents",
+ "skus": {
+ "suite": 0,
+ "pcc-pro": 2500,
+ "pcc-pro-year": 25000,
+ "chamber-month": 2000,
+ "chamber-year": 20000,
+ "rider-solo": 1200,
+ "rider-solo-year": 12000,
+ "rider-team": 4900,
+ "rider-team-year": 49000,
+ "rider-fleet": 19900,
+ "rider-fleet-year": 199000,
+ "cuni-studio": 0,
+ "cuni-exception": 49000
+ }
 }

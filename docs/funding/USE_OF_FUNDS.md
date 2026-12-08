@@ -1,6 +1,6 @@
 # Use of funds
 
-**Ask:** YC $500k **or** $750k seed outside YC.  
+**Ask:** YC $500k **or** $750k seed outside YC. 
 **Runway target:** 18 months, one founder + one hire.
 
 Until Stripe last-30-days is filled, treat **incoming as $0** in the model.
@@ -30,14 +30,14 @@ Same as above, plus:
 
 ## What we will not spend it on
 
-- A second compressor brand.  
-- Ads that say we beat xz.  
-- Putting Combined GC on GitHub.  
+- A second compressor brand. 
+- Ads that say we beat xz. 
+- Putting Combined GC on GitHub. 
 - A three-founder NJIF application.
 
 ## Milestones (18 months)
 
-1. **Month 3:** Stripe + x402 numbers public to investors (even if small). Suite jobs with DECODE_OK receipts.  
-2. **Month 6:** One paying seat category (Chamber, PCC, or Rider) with repeat.  
-3. **Month 12:** Either YC Demo Day **or** a priced seed close; one named customer in bulk/ops.  
+1. **Month 3:** Stripe + x402 numbers public to investors (even if small). Suite jobs with DECODE_OK receipts. 
+2. **Month 6:** One paying seat category (Chamber, PCC, or Rider) with repeat. 
+3. **Month 12:** Either YC Demo Day **or** a priced seed close; one named customer in bulk/ops. 
 4. **Month 18:** Default-alive on seats + suite, or a clean shutdown.

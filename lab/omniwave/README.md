@@ -4,15 +4,15 @@
 
 **Private complementary generalist** for Slid Phi Labs. Occupants must be lab engines. Host gzip/brotli/xz are opponents.
 
-- **Strong where ZRW is weak:** general bytes, high-entropy, floats, text/nested  
-- **Router preserves ZRW** on zeros / ramps / walks (high structured score)  
-- **Exact lossless** on implemented reverse paths  
+- **Strong where ZRW is weak:** general bytes, high-entropy, floats, text/nested 
+- **Router preserves ZRW** on zeros / ramps / walks (high structured score) 
+- **Exact lossless** on implemented reverse paths 
 - **Agent-ready** framed output (`OMWV` + JSON meta + payload)
 
 ## IP Guard
 
-- Lab-only scaffold. **Do not** publish private engines, coefficients, or production process.  
-- Public site remains outcomes + freemium suite commerce.  
+- Lab-only scaffold. **Do not** publish private engines, coefficients, or production process. 
+- Public site remains outcomes + freemium suite commerce. 
 - Wire real ZRW via constructor callables; do not embed closed source here.
 
 ## Layout
@@ -51,13 +51,13 @@ Same seats. Occupants are lab engines. Host gzip / brotli / xz are not genes.
 
 ```
 Input -> classify (Fill / Sparse / Text / Binary)
-  -> ZRW_delegate     TRU8 / TR8X          (zeros, ramps, sparse)
-  -> struct_text      pulsar BW22          (was brotli-11 skin)
-  -> general          LBR1                 (was gzip-9 skin)
-  -> mixed            LBHX                 (own split, ≥8% mixed)
-  -> CDDG             residual / Split     (not a Silesia GP)
-  -> AWARE            private own-path     (legacy seat label; competes with struct_text + general)
-  -> float_xor        vacant               (lossy quantize retired)
+ -> ZRW_delegate TRU8 / TR8X (zeros, ramps, sparse)
+ -> struct_text pulsar BW22 (was brotli-11 skin)
+ -> general LBR1 (was gzip-9 skin)
+ -> mixed LBHX (own split, >=8% mixed)
+ -> CDDG residual / Split (not a Silesia GP)
+ -> AWARE private own-path (legacy seat label; competes with struct_text + general)
+ -> float_xor vacant (lossy quantize retired)
 -> lab magics only + DECODE_OK
 ```
 
@@ -67,12 +67,12 @@ Private house: `house_best.py` **combines the private encoder with** those genes
 
 ## Next (production)
 
-1. Real ZRW handoff (live compress/decompress)  
-2. Structural JSON tokenizer (keys / strings / numbers streams)  
-3. Replace zlib with zstd/brotli/ANS  
-4. Cascade: top-2 specialists + GP, pick smallest  
-5. Public API: route label + sizes only (no process leak)  
-6. Bench vs gzip/brotli/zstd on general JSON corpus  
+1. Real ZRW handoff (live compress/decompress) 
+2. Structural JSON tokenizer (keys / strings / numbers streams) 
+3. Replace zlib with zstd/brotli/ANS 
+4. Cascade: top-2 specialists + GP, pick smallest 
+5. Public API: route label + sizes only (no process leak) 
+6. Bench vs gzip/brotli/zstd on general JSON corpus 
 
 ## Pricing note
 

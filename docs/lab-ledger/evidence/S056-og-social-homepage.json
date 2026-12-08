@@ -1,35 +1,35 @@
 {
-    "id":  "S056",
-    "local_sp_og":  {
-                        "path":  "docs/site/assets/brand/sp-og.png",
-                        "dims":  "1200x630",
-                        "bytes":  145132
-                    },
-    "og_head":  {
-                    "content_length":  145132,
-                    "status":  200,
-                    "content_type":  "image/png"
-                },
-    "live_asset_heads":  {
-                             "now/og.jpg":  200,
-                             "card-lab.jpg":  200,
-                             "sp-og.png":  200,
-                             "og-alive.jpg":  200
-                         },
-    "social_assets":  [
-                          "docs/site/assets/social/card-lab.jpg",
-                          "docs/site/assets/social/card-catalog.jpg",
-                          "docs/site/assets/social/chart-silesia.jpg",
-                          "docs/site/assets/social/chart-zeros.jpg",
-                          "docs/site/assets/og-alive.jpg"
-                      ],
-    "at":  "2026-12-07T00:36:55.1010178Z",
-    "live_meta":  {
-                      "twitter:image":  "https://www.slidphilabs.com/assets/brand/sp-og.png",
-                      "twitter:card":  "summary_large_image",
-                      "og:image:height":  "630",
-                      "og:image:width":  "1200",
-                      "og:image":  "https://www.slidphilabs.com/assets/brand/sp-og.png"
-                  },
-    "homepage_og_image":  "https://www.slidphilabs.com/assets/brand/sp-og.png"
+ "id": "S056",
+ "local_sp_og": {
+ "path": "docs/site/assets/brand/sp-og.png",
+ "dims": "1200x630",
+ "bytes": 145132
+ },
+ "og_head": {
+ "content_length": 145132,
+ "status": 200,
+ "content_type": "image/png"
+ },
+ "live_asset_heads": {
+ "now/og.jpg": 200,
+ "card-lab.jpg": 200,
+ "sp-og.png": 200,
+ "og-alive.jpg": 200
+ },
+ "social_assets": [
+ "docs/site/assets/social/card-lab.jpg",
+ "docs/site/assets/social/card-catalog.jpg",
+ "docs/site/assets/social/chart-silesia.jpg",
+ "docs/site/assets/social/chart-zeros.jpg",
+ "docs/site/assets/og-alive.jpg"
+ ],
+ "at": "2026-12-07T00:36:55.1010178Z",
+ "live_meta": {
+ "twitter:image": "https://www.slidphilabs.com/assets/brand/sp-og.png",
+ "twitter:card": "summary_large_image",
+ "og:image:height": "630",
+ "og:image:width": "1200",
+ "og:image": "https://www.slidphilabs.com/assets/brand/sp-og.png"
+ },
+ "homepage_og_image": "https://www.slidphilabs.com/assets/brand/sp-og.png"
 }

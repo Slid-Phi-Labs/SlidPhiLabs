@@ -1,19 +1,19 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/agent-card.json",
-  "title": "Signed agent card (psi cards.py / Agent-Rider agent-card-verify.ts)",
-  "type": "object",
-  "required": ["agent_id", "caps", "evidence_ref", "expires_at", "issued_at", "pk", "ring_id", "v", "sig"],
-  "properties": {
-    "v": { "type": "integer", "const": 1 },
-    "agent_id": { "type": "string", "description": "pk-bound: sha256(pk)[:16]" },
-    "caps": { "type": "array", "items": { "type": "string" } },
-    "evidence_ref": { "type": ["string", "null"] },
-    "expires_at": { "type": ["string", "null"] },
-    "issued_at": { "type": "string" },
-    "pk": { "type": "string", "description": "base64url Ed25519 raw 32B" },
-    "ring_id": { "type": "string" },
-    "sig": { "type": "string", "description": "base64url Ed25519 over canonical CARD_FIELDS" }
-  },
-  "additionalProperties": false
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://www.slidphilabs.com/acn-protocol/schemas/agent-card.json",
+ "title": "Signed agent card (psi cards.py / Agent-Rider agent-card-verify.ts)",
+ "type": "object",
+ "required": ["agent_id", "caps", "evidence_ref", "expires_at", "issued_at", "pk", "ring_id", "v", "sig"],
+ "properties": {
+ "v": { "type": "integer", "const": 1 },
+ "agent_id": { "type": "string", "description": "pk-bound: sha256(pk)[:16]" },
+ "caps": { "type": "array", "items": { "type": "string" } },
+ "evidence_ref": { "type": ["string", "null"] },
+ "expires_at": { "type": ["string", "null"] },
+ "issued_at": { "type": "string" },
+ "pk": { "type": "string", "description": "base64url Ed25519 raw 32B" },
+ "ring_id": { "type": "string" },
+ "sig": { "type": "string", "description": "base64url Ed25519 over canonical CARD_FIELDS" }
+ },
+ "additionalProperties": false
 }

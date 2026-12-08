@@ -1,63 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+ <meta charset="UTF-8"/>
+ <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>PQ Quad Sentinels for agents - fail-closed by default | Slid Phi Labs Blog</title>
-  <meta name="description" content="PASSPORT, TRAFFIC, SEAL, EDGE: post-quantum gate guardians on ArN and Rider. Platform must, default ON, honest limits - not a TLS replacement claim."/>
-  <link rel="canonical" href="https://www.slidphilabs.com/blog/2026-12-07-pq-quad-sentinels"/>
-  <meta name="robots" content="index,follow"/>
-  <meta property="og:type" content="article"/>
-  <meta property="og:site_name" content="Slid Phi Labs"/>
-  <meta property="og:title" content="PQ Quad Sentinels for agents - fail-closed by default"/>
-  <meta property="og:description" content="Four sentinels. Default ON. Unauthenticated MCP and DM get 403."/>
-  <meta property="og:url" content="https://www.slidphilabs.com/blog/2026-12-07-pq-quad-sentinels"/>
-  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-  <meta property="article:published_time" content="2026-12-07"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="PQ Quad Sentinels for agents"/>
-  <meta name="twitter:description" content="PASSPORT | TRAFFIC | SEAL | EDGE - platform must on live gates."/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"PQ Quad Sentinels for agents - fail-closed by default","datePublished":"2026-12-07","author":{"@type":"Organization","name":"Slid Phi Labs"},"publisher":{"@type":"Organization","name":"Slid Phi Labs"},"mainEntityOfPage":"https://www.slidphilabs.com/blog/2026-12-07-pq-quad-sentinels","description":"Post-quantum Quad Sentinels as platform policy on ArN and Rider."}</script>
-  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+ <title>PQ Quad Sentinels for agents - fail-closed by default | Slid Phi Labs Blog</title>
+ <meta name="description" content="PASSPORT, TRAFFIC, SEAL, EDGE: post-quantum gate guardians on ArN and Rider. Platform must, default ON, honest limits - not a TLS replacement claim."/>
+ <link rel="canonical" href="https://www.slidphilabs.com/blog/2026-12-07-pq-quad-sentinels"/>
+ <meta name="robots" content="index,follow"/>
+ <meta property="og:type" content="article"/>
+ <meta property="og:site_name" content="Slid Phi Labs"/>
+ <meta property="og:title" content="PQ Quad Sentinels for agents - fail-closed by default"/>
+ <meta property="og:description" content="Four sentinels. Default ON. Unauthenticated MCP and DM get 403."/>
+ <meta property="og:url" content="https://www.slidphilabs.com/blog/2026-12-07-pq-quad-sentinels"/>
+ <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+ <meta property="article:published_time" content="2026-12-07"/>
+ <meta name="twitter:card" content="summary_large_image"/>
+ <meta name="twitter:title" content="PQ Quad Sentinels for agents"/>
+ <meta name="twitter:description" content="PASSPORT | TRAFFIC | SEAL | EDGE - platform must on live gates."/>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"PQ Quad Sentinels for agents - fail-closed by default","datePublished":"2026-12-07","author":{"@type":"Organization","name":"Slid Phi Labs"},"publisher":{"@type":"Organization","name":"Slid Phi Labs"},"mainEntityOfPage":"https://www.slidphilabs.com/blog/2026-12-07-pq-quad-sentinels","description":"Post-quantum Quad Sentinels as platform policy on ArN and Rider."}</script>
+ <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
 <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
 </head>
 <body>
-  <main class="spl-page" id="main">
-    <p class="spl-kicker">Blog | 2026-12-07 | Security</p>
-    <h1>PQ Quad Sentinels for agents - fail-closed by default</h1>
-    <div class="spl-prose">
-      <p>Agents talk to tools, wallets, and each other over paths that will outlive classical public-key assumptions. We treat post-quantum gatekeeping as a <strong>platform must</strong> - not a brochure checkbox.</p>
-      <p>The package is <code>rider-pq-sentinels</code> <strong>v0.1.0</strong> (vendored into ArN). Four sentinels:</p>
-      <ul>
-        <li><strong>PASSPORT</strong> - hybrid identity (Ed25519 + ML-DSA-65 class).</li>
-        <li><strong>TRAFFIC</strong> - Rider credential required on protected paths.</li>
-        <li><strong>SEAL</strong> - mandate / warrant / bond binding.</li>
-        <li><strong>EDGE</strong> - ML-KEM-768 class + egress blocklist hooks.</li>
-      </ul>
-      <h2>Live, measured</h2>
-      <ul>
-        <li><a href="https://spl-arn.fly.dev/healthz">spl-arn /healthz</a> reports <code>pq_sentinels: true</code> and <code>pq_quad: PASSPORT, TRAFFIC, SEAL, EDGE</code>.</li>
-        <li>Unauthenticated <code>POST /mcp</code> on ArN -> <strong>403</strong>.</li>
-        <li>Unauthenticated <code>POST /api/dm</code> on <code>spl-agentrider</code> -> <strong>403 TRAFFIC</strong> (<code>rider_credential_required</code>).</li>
-        <li>Discovery stays open: <code>/healthz</code>, <code>/llms.txt</code>, JWKS.</li>
-      </ul>
-      <p>Flags default <strong>ON</strong> (<code>ARN_PQ_SENTINELS</code>, <code>RIDER_PQ_SENTINELS</code>). Emergency bypass is explicit <code>*=0</code> only - never an accidental off switch.</p>
-      <h2>Honest limits</h2>
-      <p>We do <strong>not</strong> claim full TLS replacement, NIST/FIPS certification, or that every lab hostname already matches. Classical JWKS dual-publish and full hybrid edge are still on the hardening loop. Brand <code>agentrider.fly.dev</code> may lag the owned <code>spl-agentrider</code> image.</p>
-      <p>What we do claim: gated agent surfaces fail closed when the sentinel package is required and the credential is missing - today, on production Fly apps you can curl.</p>
-      <h2>Try the contract</h2>
-      <p>OS facts: <a href="https://spl-arn.fly.dev/llms.txt">spl-arn.fly.dev/llms.txt</a>. Identity seats: <a href="https://agentrider.fly.dev">agentrider.fly.dev</a>. Product OS desk: <a href="https://spl-arn.fly.dev">spl-arn.fly.dev</a>.</p>
-    </div>
-    <p class="spl-actions">
-      <a class="spl-btn spl-btn-dark" href="https://spl-arn.fly.dev/healthz">ArN healthz</a>
-      <a class="spl-btn spl-btn-line" href="/rider">Rider</a>
-      <a class="spl-btn spl-btn-line" href="/products">Products</a>
-      <a class="spl-btn spl-btn-line" href="/blog">Blog</a>
-    </p>
-  </main>
-  <script src="/assets/chrome.js?v=50" defer></script>
+ <main class="spl-page" id="main">
+ <p class="spl-kicker">Blog | 2026-12-07 | Security</p>
+ <h1>PQ Quad Sentinels for agents - fail-closed by default</h1>
+ <div class="spl-prose">
+ <p>Agents talk to tools, wallets, and each other over paths that will outlive classical public-key assumptions. We treat post-quantum gatekeeping as a <strong>platform must</strong> - not a brochure checkbox.</p>
+ <p>The package is <code>rider-pq-sentinels</code> <strong>v0.1.0</strong> (vendored into ArN). Four sentinels:</p>
+ <ul>
+ <li><strong>PASSPORT</strong> - hybrid identity (Ed25519 + ML-DSA-65 class).</li>
+ <li><strong>TRAFFIC</strong> - Rider credential required on protected paths.</li>
+ <li><strong>SEAL</strong> - mandate / warrant / bond binding.</li>
+ <li><strong>EDGE</strong> - ML-KEM-768 class + egress blocklist hooks.</li>
+ </ul>
+ <h2>Live, measured</h2>
+ <ul>
+ <li><a href="https://spl-arn.fly.dev/healthz">spl-arn /healthz</a> reports <code>pq_sentinels: true</code> and <code>pq_quad: PASSPORT, TRAFFIC, SEAL, EDGE</code>.</li>
+ <li>Unauthenticated <code>POST /mcp</code> on ArN -> <strong>403</strong>.</li>
+ <li>Unauthenticated <code>POST /api/dm</code> on <code>spl-agentrider</code> -> <strong>403 TRAFFIC</strong> (<code>rider_credential_required</code>).</li>
+ <li>Discovery stays open: <code>/healthz</code>, <code>/llms.txt</code>, JWKS.</li>
+ </ul>
+ <p>Flags default <strong>ON</strong> (<code>ARN_PQ_SENTINELS</code>, <code>RIDER_PQ_SENTINELS</code>). Emergency bypass is explicit <code>*=0</code> only - never an accidental off switch.</p>
+ <h2>Honest limits</h2>
+ <p>We do <strong>not</strong> claim full TLS replacement, NIST/FIPS certification, or that every lab hostname already matches. Classical JWKS dual-publish and full hybrid edge are still on the hardening loop. Brand <code>agentrider.fly.dev</code> may lag the owned <code>spl-agentrider</code> image.</p>
+ <p>What we do claim: gated agent surfaces fail closed when the sentinel package is required and the credential is missing - today, on production Fly apps you can curl.</p>
+ <h2>Try the contract</h2>
+ <p>OS facts: <a href="https://spl-arn.fly.dev/llms.txt">spl-arn.fly.dev/llms.txt</a>. Identity seats: <a href="https://agentrider.fly.dev">agentrider.fly.dev</a>. Product OS desk: <a href="https://spl-arn.fly.dev">spl-arn.fly.dev</a>.</p>
+ </div>
+ <p class="spl-actions">
+ <a class="spl-btn spl-btn-dark" href="https://spl-arn.fly.dev/healthz">ArN healthz</a>
+ <a class="spl-btn spl-btn-line" href="/rider">Rider</a>
+ <a class="spl-btn spl-btn-line" href="/products">Products</a>
+ <a class="spl-btn spl-btn-line" href="/blog">Blog</a>
+ </p>
+ </main>
+ <script src="/assets/chrome.js?v=50" defer></script>
 </body>
 </html>

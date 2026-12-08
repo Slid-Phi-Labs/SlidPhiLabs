@@ -1,18 +1,18 @@
 {
-  "id": "S063",
-  "at": "2026-12-07T00:40:47Z",
-  "docs": [
-    "lab-board/monorepo/packages/sdk/README.md#Private install (keep private: true)",
-    "docs/PRODUCT-CATALOG.md lab-sdk section"
-  ],
-  "install_paths_documented": [
-    "workspace/pnpm",
-    "file:",
-    "git+ssh path",
-    "npm publish blocked without GO"
-  ],
-  "publish": "blocked needs_go \u2014 private:true retained; no npm mutate",
-  "readme_has_private_install": true,
-  "package_private": true,
-  "version": "0.2.0"
+ "id": "S063",
+ "at": "2026-12-07T00:40:47Z",
+ "docs": [
+ "lab-board/monorepo/packages/sdk/README.md#Private install (keep private: true)",
+ "docs/PRODUCT-CATALOG.md lab-sdk section"
+ ],
+ "install_paths_documented": [
+ "workspace/pnpm",
+ "file:",
+ "git+ssh path",
+ "npm publish blocked without GO"
+ ],
+ "publish": "blocked needs_go \u2014 private:true retained; no npm mutate",
+ "readme_has_private_install": true,
+ "package_private": true,
+ "version": "0.2.0"
 }

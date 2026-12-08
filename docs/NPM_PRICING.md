@@ -1,14 +1,14 @@
 # npm | product prices (canonical)
 
-**Updated:** 2026-09-05  
-**Live product host:** https://www.slidphilabs.com  
-**Catalog:** https://www.slidphilabs.com/api/x402-products  
-**Pay UI:** https://www.slidphilabs.com/pay  
-**Team Mesh:** https://spl-team-mesh.fly.dev  
+**Updated:** 2026-09-05 
+**Live product host:** https://www.slidphilabs.com 
+**Catalog:** https://www.slidphilabs.com/api/x402-products 
+**Pay UI:** https://www.slidphilabs.com/pay 
+**Team Mesh:** https://spl-team-mesh.fly.dev 
 
-Public product face is **TRU8** (not these npm names).  
-`shard-zip` and `shard-tsdb` are already-public OSS libraries. `blackjack-compression` is deprecated (consolidated into `slid-phi`). The $199 site SKU is **support / integration / indemnification** - not a secret extra engine.  
-`slid-phi`, `zero-range-wave-compression`, and `spl-pay-per-suite` are **stubs or quote rails**.  
+Public product face is **TRU8** (not these npm names). 
+`shard-zip` and `shard-tsdb` are already-public OSS libraries. `blackjack-compression` is deprecated (consolidated into `slid-phi`). The $199 site SKU is **support / integration / indemnification** - not a secret extra engine. 
+`slid-phi`, `zero-range-wave-compression`, and `spl-pay-per-suite` are **stubs or quote rails**. 
 Access after pay is an entitlement claim, not a private-engine dump. x402 auto-claim is not wired.
 
 ## Standing SKU prices (USD)
@@ -48,33 +48,33 @@ Each commercial package should expose:
 
 ```json
 {
-  "homepage": "https://www.slidphilabs.com",
-  "funding": {
-    "type": "individual",
-    "url": "https://www.slidphilabs.com/pay"
-  },
-  "pricing": {
-    "sku": "<sku>",
-    "amount_usd": "199.00",
-    "amount_cents": 19900,
-    "currency": "usd",
-    "buy": "https://buy.stripe.com/...",
-    "checkout": "https://www.slidphilabs.com/api/checkout",
-    "access": "https://www.slidphilabs.com/access?product=<sku>",
-    "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "pay_ui": "https://www.slidphilabs.com/pay"
-  },
-  "agentic": {
-    "discovery": "https://www.slidphilabs.com/api/agent",
-    "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "suite_pricing": { "free_cap_gb": 1, "free_window": "lifetime-per-address", "usd_per_gb_after_free": 0.05, "usd_per_gb_bulk": 0.04, "min_paid_usd": 0.05 }
-  },
-  "x402": {
-    "discovery": "https://www.slidphilabs.com/api/agent",
-    "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "networks": ["solana-mainnet-beta", "eip155:8453"],
-    "payment_header": "X-PAYMENT"
-  }
+ "homepage": "https://www.slidphilabs.com",
+ "funding": {
+ "type": "individual",
+ "url": "https://www.slidphilabs.com/pay"
+ },
+ "pricing": {
+ "sku": "<sku>",
+ "amount_usd": "199.00",
+ "amount_cents": 19900,
+ "currency": "usd",
+ "buy": "https://buy.stripe.com/...",
+ "checkout": "https://www.slidphilabs.com/api/checkout",
+ "access": "https://www.slidphilabs.com/access?product=<sku>",
+ "catalog": "https://www.slidphilabs.com/api/x402-products",
+ "pay_ui": "https://www.slidphilabs.com/pay"
+ },
+ "agentic": {
+ "discovery": "https://www.slidphilabs.com/api/agent",
+ "catalog": "https://www.slidphilabs.com/api/x402-products",
+ "suite_pricing": { "free_cap_gb": 1, "free_window": "lifetime-per-address", "usd_per_gb_after_free": 0.05, "usd_per_gb_bulk": 0.04, "min_paid_usd": 0.05 }
+ },
+ "x402": {
+ "discovery": "https://www.slidphilabs.com/api/agent",
+ "catalog": "https://www.slidphilabs.com/api/x402-products",
+ "networks": ["solana-mainnet-beta", "eip155:8453"],
+ "payment_header": "X-PAYMENT"
+ }
 }
 ```
 
@@ -93,7 +93,7 @@ Each commercial package should expose:
 
 **Canonical suite (must match API + MCP + npm):** unpaid **1 GB free once per address (lifetime)** | then **$0.05/GB** | bulk **$0.04/GB** | min **$0.05**.
 
-## Handoff | This Grok ↔ Other Grok
+## Handoff | This Grok <-> Other Grok
 
 ### This Grok (session) **did / owns**
 - Stripe Payment Links split per SKU (no shared $199 link)
@@ -103,11 +103,11 @@ Each commercial package should expose:
 - Team Mesh context
 
 ### **Other Grok** (or Host with npm auth) **must**
-1. `npm publish` each package with bumped version after price field patch  
-2. Confirm npm page shows new `funding` / readme buy links  
-3. `npm login` on this machine, then publish local versions above  
-4. Optionally rewrite published package descriptions that still say 100 GB free / Try Gate / 1.5¢  
+1. `npm publish` each package with bumped version after price field patch 
+2. Confirm npm page shows new `funding` / readme buy links 
+3. `npm login` on this machine, then publish local versions above 
+4. Optionally rewrite published package descriptions that still say 100 GB free / Try Gate / 1.5c 
 
 ### Either side
-- Do not invent new SKU prices without Host lock  
-- Public homepage is https://www.slidphilabs.com  
+- Do not invent new SKU prices without Host lock 
+- Public homepage is https://www.slidphilabs.com 

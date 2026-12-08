@@ -19,35 +19,35 @@ const liveNames = TOOLS.map((t) => t.name).sort();
 const missing = liveNames.filter((n) => !cardNames.includes(n));
 const extra = cardNames.filter((n) => !liveNames.includes(n));
 if (missing.length || extra.length) {
-  console.error(`tools/list vs card mismatch. missing=${missing.join(",")} extra=${extra.join(",")}`);
-  process.exit(1);
+ console.error(`tools/list vs card mismatch. missing=${missing.join(",")} extra=${extra.join(",")}`);
+ process.exit(1);
 }
 
 writeFileSync(join(site, ".well-known", "mcp", "server-card.json"),
-  JSON.stringify(SERVER_CARD, null, 2) + "\n");
+ JSON.stringify(SERVER_CARD, null, 2) + "\n");
 
 const countsLine =
-  `<p><strong>${TOOLS.length} tools</strong> | ` +
-  `<strong>${CATALOGS.length} catalogs</strong> | ` +
-  `<strong>${COMMERCE.length} commerce tools</strong> | ` +
-  `<strong>0 steps to start</strong></p>`;
+ `<p><strong>${TOOLS.length} tools</strong> | ` +
+ `<strong>${CATALOGS.length} catalogs</strong> | ` +
+ `<strong>${COMMERCE.length} commerce tools</strong> | ` +
+ `<strong>0 steps to start</strong></p>`;
 const page = join(site, "mcp-service.html");
 const html = readFileSync(page, "utf8");
 const countsRe =
-  /\s*<p><strong>\d+ tools<\/strong> | <strong>\d+ catalogs<\/strong> | <strong>\d+ commerce tools<\/strong> | <strong>0 steps to start<\/strong><\/p>/;
+ /\s*<p><strong>\d+ tools<\/strong> | <strong>\d+ catalogs<\/strong> | <strong>\d+ commerce tools<\/strong> | <strong>0 steps to start<\/strong><\/p>/;
 if (!countsRe.test(html)) {
-  console.error("counts line not found in mcp-service.html");
-  process.exit(1);
+ console.error("counts line not found in mcp-service.html");
+ process.exit(1);
 }
 // Already-current counts are success, not "not found": the replace below
 // is a no-op in that case.
-const next = html.replace(countsRe, "\n    " + countsLine);
+const next = html.replace(countsRe, "\n " + countsLine);
 const withLede = next.replace(
-  /<p class="lede">\d+ tools\./,
-  `<p class="lede">${TOOLS.length} tools.`);
+ /<p class="lede">\d+ tools\./,
+ `<p class="lede">${TOOLS.length} tools.`);
 if (withLede === next && !next.includes(`<p class="lede">${TOOLS.length} tools.`)) {
-  console.error("lede tool count not found in mcp-service.html");
-  process.exit(1);
+ console.error("lede tool count not found in mcp-service.html");
+ process.exit(1);
 }
 writeFileSync(page, withLede);
 console.log(`mcp card OK: ${TOOLS.length} tools, ${CATALOGS.length} catalogs, ${COMMERCE.length} commerce`);

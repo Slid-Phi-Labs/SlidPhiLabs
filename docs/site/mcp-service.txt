@@ -8,12 +8,12 @@ Transport: Streamable HTTP | authentication optional.
 Rate limits are not published in this tree - do not quote a per-minute or per-hour number.
 
 Hosted tools on /mcp (from api/mcp.js in this tree):
-  spl_discover, spl_lab_auth, spl_signup, spl_agent_key, spl_catalog, spl_quote,
-  spl_compress, spl_decompress, spl_zip, spl_unzip,
-  spl_warrant_issue, spl_warrant_verify, spl_warrant_receipt, spl_warrant_reserve,
-  spl_warrant_release, cuni_bank.
+ spl_discover, spl_lab_auth, spl_signup, spl_agent_key, spl_catalog, spl_quote,
+ spl_compress, spl_decompress, spl_zip, spl_unzip,
+ spl_warrant_issue, spl_warrant_verify, spl_warrant_receipt, spl_warrant_reserve,
+ spl_warrant_release, cuni_bank.
 Catalog lookup tools on /mcp (from api/lib/mcp-catalogs.mjs):
-  pcc_search, pcc_get.
+ pcc_search, pcc_get.
 Each catalog exposes a _search (free text or code) and a _get (one entry with notes,
 child codes and cross-references). Further catalogs are reached via spl_catalog.
 SKU succession works the same way year-over-year questions work on a coding catalog:
@@ -26,11 +26,11 @@ Do not advertise 100 GB free or 2 GB free.
 Config:
 
 {
-  "mcpServers": {
-    "slid-phi-labs": {
-      "url": "https://www.slidphilabs.com/mcp"
-    }
-  }
+ "mcpServers": {
+ "slid-phi-labs": {
+ "url": "https://www.slidphilabs.com/mcp"
+ }
+ }
 }
 
 Chamber stdio MCP: npx -y @slidphi/json-chamber-mcp

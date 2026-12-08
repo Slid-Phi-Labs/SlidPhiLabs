@@ -24,13 +24,13 @@ Picture it:
 
 ```
 /home/corey/
-├── documents/
-│   ├── novel.txt
-│   └── budget.csv
-├── photos/
-│   └── birthday.jpg
-└── code/
-    └── hello.py
+- documents/
+- - novel.txt
+- - budget.csv
+- photos/
+- - birthday.jpg
+- code/
+ - hello.py
 ```
 
 **Define before using:** a *tree* in computing means a hierarchy with one root and branches that never loop back. At the very top is the **root**, written `/`. Everything hangs below it. `/home/corey/documents/novel.txt` is a **path**: directions from the root down to the file, each folder separated by `/`. Reading a path left to right is like reading a postal address from country to street.
@@ -66,7 +66,7 @@ $ pwd
 
 ```bash
 $ ls
-documents  photos  code
+documents photos code
 ```
 
 **`ls`** - *list*. It shows what's in the current directory. No path given, so it lists where you're standing.
@@ -76,7 +76,7 @@ $ cd documents
 $ pwd
 /home/corey/documents
 $ ls
-novel.txt  budget.csv
+novel.txt budget.csv
 ```
 
 **`cd`** - *change directory*. It moves you. `cd documents` steps into the folder; `cd ..` steps back up one level (`..` always means "the parent folder"); `cd` alone returns you home. Note the rhythm: `cd`, then `pwd` to confirm, then `ls` to look around. That three-step is the explorer's gait - you'll do it ten thousand times.
@@ -87,7 +87,7 @@ Now make something:
 $ cd
 $ mkdir lab
 $ ls
-documents  photos  code  lab
+documents photos code lab
 ```
 
 **`mkdir`** - *make directory*. You just created a folder called `lab` in your home directory. It didn't exist a second ago; now it does, permanently, on storage. You have already altered the machine's state with four keystrokes. This is what "commanding the machine" feels like. Get used to it.

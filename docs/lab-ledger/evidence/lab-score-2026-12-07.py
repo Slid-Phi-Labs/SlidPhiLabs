@@ -75,12 +75,12 @@ dec7 = {
 }
 
 def score(table):
-    groups = {"Lead": [], "Site": [], "Eng": [], "Rest": []}
-    for k, (g, v) in table.items():
-        groups[g].append(v)
-    m = {g: sum(v) / len(v) for g, v in groups.items()}
-    total = 0.50 * m["Lead"] + 0.25 * m["Site"] + 0.15 * m["Eng"] + 0.10 * m["Rest"]
-    return m, total
+ groups = {"Lead": [], "Site": [], "Eng": [], "Rest": []}
+ for k, (g, v) in table.items():
+ groups[g].append(v)
+ m = {g: sum(v) / len(v) for g, v in groups.items()}
+ total = 0.50 * m["Lead"] + 0.25 * m["Site"] + 0.15 * m["Eng"] + 0.10 * m["Rest"]
+ return m, total
 
 m6, t6 = score(dec6)
 new = {k: (g, dec7.get(k, v)) for k, (g, v) in dec6.items()}
@@ -90,4 +90,4 @@ print(f"DEC7 groups Lead={m7['Lead']:.1f} Site={m7['Site']:.1f} Eng={m7['Eng']:.
 print(f"Delta vs recomputed Dec6: {t7 - t6:+.1f}; vs printed 777: {t7 - 777:+.1f}; gap to 855: {855 - t7:+.1f}")
 print("\nChanged rows:")
 for k in sorted(dec7):
-    print(f"  {dec6[k][1]:>4} -> {dec7[k]:>4}  {k}")
+ print(f" {dec6[k][1]:>4} -> {dec7[k]:>4} {k}")

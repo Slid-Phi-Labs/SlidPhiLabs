@@ -17,16 +17,16 @@ Three definitions, then the workflow:
 The minimal workflow - six commands that cover 90% of real use:
 
 ```bash
-git init                    # turn this folder into a repository (once)
-git add .                   # stage all changes: "these go in the next snapshot"
+git init # turn this folder into a repository (once)
+git add . # stage all changes: "these go in the next snapshot"
 git commit -m "Add binary search from Ch 7"
-                            # take the snapshot, with a message
-git log --oneline           # read the history: one line per commit
+ # take the snapshot, with a message
+git log --oneline # read the history: one line per commit
 
-git switch -c experiment    # create branch "experiment" and move to it
+git switch -c experiment # create branch "experiment" and move to it
 # ... do risky work ...
-git switch main             # go back to the safe timeline
-git merge experiment        # fold the experiment back in
+git switch main # go back to the safe timeline
+git merge experiment # fold the experiment back in
 ```
 
 Two pieces of opinionated advice, earned the hard way. First: **commit messages are letters to your future self.** "Fix stuff" is a letter that says nothing; "Fix off-by-one in binary_search hi bound" is a letter you'll be grateful for at 2 a.m. Second: **commit small and often.** A commit should be one idea. When a commit contains one idea, reverting it is surgery; when it contains twelve, reverting it is amputation. The professionals you admire aren't smarter than you - they just have smaller, better-labeled save points.
@@ -47,13 +47,13 @@ A **debugger** lets you pause the program mid-run and inspect everything - varia
 
 ```python
 def binary_search(items, target):
-    lo, hi = 0, len(items) - 1
-    while lo <= hi:
-        mid = (lo + hi) // 2
-        breakpoint()          # pause here; inspect lo, hi, mid, then continue
-        if items[mid] == target:
-            return mid
-        ...
+ lo, hi = 0, len(items) - 1
+ while lo <= hi:
+ mid = (lo + hi) // 2
+ breakpoint() # pause here; inspect lo, hi, mid, then continue
+ if items[mid] == target:
+ return mid
+ ...
 ```
 
 Run it, and the program stops at `breakpoint()`, handing you an interactive prompt where you can type `lo`, `mid`, `items[mid]` - anything. Type `c` to continue, `q` to quit. Use print-debugging for quick questions ("what is this value right here?") and the debugger for structural confusion ("how did execution *get* here?"). Knowing both, and knowing which question you're asking, is the whole skill.
@@ -66,12 +66,12 @@ A **unit test** is a small program that checks one small unit of behavior: does 
 
 ```python
 def add(a, b):
-    return a + b
+ return a + b
 
 def test_add():
-    assert add(2, 3) == 5       # the obvious case
-    assert add(-1, 1) == 0      # the boundary case: negatives
-    assert add(0, 0) == 0       # the edge case: zeros
+ assert add(2, 3) == 5 # the obvious case
+ assert add(-1, 1) == 0 # the boundary case: negatives
+ assert add(0, 0) == 0 # the edge case: zeros
 
 test_add()
 print("all tests passed")

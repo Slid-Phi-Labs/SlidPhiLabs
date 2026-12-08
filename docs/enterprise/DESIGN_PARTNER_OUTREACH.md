@@ -16,11 +16,11 @@ green; what we lack is an outside team running it in production.
 
 The pilot (30 days, free):
 - We scope ONE workflow with you (e.g., cap an agent's tool spend with
-  Warrant, or cut a support agent's context bill with PERsiST).
+ Warrant, or cut a support agent's context bill with PERsiST).
 - You keep every receipt and token measurement we produce.
 - We ask for two things at the end: a short quote we may publish, and
-  permission to cite one aggregate metric (e.g., "% tokens saved",
-  "over-ceiling calls refused").
+ permission to cite one aggregate metric (e.g., "% tokens saved",
+ "over-ceiling calls refused").
 
 You get: working guardrails on a real workflow, a security FAQ and DPA
 (https://www.slidphilabs.com/security) for your reviewers, and direct

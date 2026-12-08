@@ -14,13 +14,13 @@ hosted exposure, if ever, is the integration owner's sequential
 
 ```sh
 cd docs/site/api/lib
-node agent-ops.mjs list                 # 10 products + status
-node agent-ops.mjs sample cache-lint    # deterministic shipped fixture, executed
+node agent-ops.mjs list # 10 products + status
+node agent-ops.mjs sample cache-lint # deterministic shipped fixture, executed
 node agent-ops.mjs drift-radar '{"before":{"x":1},"after":{"x":9},"thresholds":{"x":2}}'
 node --test cache-lint.test.mjs loop-breaker.test.mjs outcome-ledger.test.mjs \
-  route-bench.test.mjs failure-foundry.test.mjs agent-passport.test.mjs \
-  replay-vault.test.mjs fold-api.test.mjs drift-radar.test.mjs \
-  outcome-escrow.test.mjs agent-ops.test.mjs   # 23 pass
+ route-bench.test.mjs failure-foundry.test.mjs agent-passport.test.mjs \
+ replay-vault.test.mjs fold-api.test.mjs drift-radar.test.mjs \
+ outcome-escrow.test.mjs agent-ops.test.mjs # 23 pass
 ```
 
 Library: `import { runAgentOp, runAgentOpSample, listAgentOps } from "./agent-ops.mjs"`,

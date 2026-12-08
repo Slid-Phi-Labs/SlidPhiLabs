@@ -4,73 +4,73 @@ name: uptime
 # ~8,600 Actions minutes a month - past the free quota - so the <5min
 # alert leg belongs to a free external monitor, see UPTIME.md).
 on:
-  schedule:
-    - cron: "7 * * * *"
-  workflow_dispatch:
+ schedule:
+ - cron: "7 * * * *"
+ workflow_dispatch:
 
 jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Probe health surfaces
-        id: probe
-        run: |
-          fail=0
-          body=$(mktemp)
-          trap 'rm -f "$body"' EXIT
-          check() {
-            local url="$1" name="$2" contract="$3" response code seconds
-            if ! response=$(curl -sS -o "$body" -w "%{http_code} %{time_total}" --max-time 10 "$url"); then
-              echo "::error::$name did not answer within the request timeout"
-              fail=1
-              return
-            fi
-            read -r code seconds <<< "$response"
-            echo "$name -> HTTP $code in ${seconds}s"
-            if [ "$code" != "200" ]; then
-              echo "::error::$name returned HTTP $code"
-              fail=1
-            elif [ -n "$contract" ] && ! jq -e "$contract" "$body" >/dev/null; then
-              echo "::error::$name returned an unhealthy response"
-              fail=1
-            fi
-            if awk -v seconds="$seconds" 'BEGIN { exit !(seconds > 2) }'; then
-              echo "::warning::$name exceeded the 2-second latency target"
-            fi
-          }
-          check "https://www.slidphilabs.com/api/health" "site-readiness" '.ok == true'
-          check "https://www.slidphilabs.com/api/ops?action=health" "site-ops" '.ok == true'
-          check "https://spl-arn.fly.dev/healthz" "arn" '.ok == true'
-          check "https://spl-cuni-studio.fly.dev/health" "cuni-studio" '.ok == true'
-          check "https://agentrider.fly.dev/.well-known/jwks.json" "rider-identity" '.keys | type == "array" and length > 0'
-          check "https://www.slidphilabs.com/pay?sku=psi-meter" "checkout-page" ""
-          echo "fail=$fail" >> "$GITHUB_OUTPUT"
-          exit $fail
-      - name: File incident issue on failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh issue create --repo "${{ github.repository }}" \
-            --title "Uptime probe failed $(date -u +%FT%TZ)" \
-            --body "Hourly sweep failed. See run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. <5min alerting needs the external monitor in UPTIME.md plus SMTP secrets." \
-            --label "incident" || true
+ probe:
+ runs-on: ubuntu-latest
+ steps:
+ - name: Probe health surfaces
+ id: probe
+ run: |
+ fail=0
+ body=$(mktemp)
+ trap 'rm -f "$body"' EXIT
+ check() {
+ local url="$1" name="$2" contract="$3" response code seconds
+ if ! response=$(curl -sS -o "$body" -w "%{http_code} %{time_total}" --max-time 10 "$url"); then
+ echo "::error::$name did not answer within the request timeout"
+ fail=1
+ return
+ fi
+ read -r code seconds <<< "$response"
+ echo "$name -> HTTP $code in ${seconds}s"
+ if [ "$code" != "200" ]; then
+ echo "::error::$name returned HTTP $code"
+ fail=1
+ elif [ -n "$contract" ] && ! jq -e "$contract" "$body" >/dev/null; then
+ echo "::error::$name returned an unhealthy response"
+ fail=1
+ fi
+ if awk -v seconds="$seconds" 'BEGIN { exit !(seconds > 2) }'; then
+ echo "::warning::$name exceeded the 2-second latency target"
+ fi
+ }
+ check "https://www.slidphilabs.com/api/health" "site-readiness" '.ok == true'
+ check "https://www.slidphilabs.com/api/ops?action=health" "site-ops" '.ok == true'
+ check "https://spl-arn.fly.dev/healthz" "arn" '.ok == true'
+ check "https://spl-cuni-studio.fly.dev/health" "cuni-studio" '.ok == true'
+ check "https://agentrider.fly.dev/.well-known/jwks.json" "rider-identity" '.keys | type == "array" and length > 0'
+ check "https://www.slidphilabs.com/pay?sku=psi-meter" "checkout-page" ""
+ echo "fail=$fail" >> "$GITHUB_OUTPUT"
+ exit $fail
+ - name: File incident issue on failure
+ if: failure()
+ env:
+ GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ run: |
+ gh issue create --repo "${{ github.repository }}" \
+ --title "Uptime probe failed $(date -u +%FT%TZ)" \
+ --body "Hourly sweep failed. See run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. <5min alerting needs the external monitor in UPTIME.md plus SMTP secrets." \
+ --label "incident" || true
 
-  canonical:
-    name: Canonical host + certificate
-    runs-on: ubuntu-latest
-    steps:
-      - name: www serves, apex redirects, cert validates
-        run: |
-          set -e
-          www=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 https://www.slidphilabs.com/)
-          test "$www" = "200"
-          echo "www -> 200 (TLS verified by curl)"
-          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 https://slidphilabs.com/)
-          redir=$(curl -s -o /dev/null -w "%{redirect_url}" --max-time 25 https://slidphilabs.com/)
-          echo "apex -> $code $redir"
-          test "$code" = "301" -o "$code" = "308"
-          case "$redir" in https://www.slidphilabs.com/*) ;; *) exit 1;; esac
-          fly=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 https://slidphilabs.fly.dev/api/health) || fly="000"
-          echo "fly.dev alternate -> $fly (informational)"
-          echo "canonical host checks passed"
+ canonical:
+ name: Canonical host + certificate
+ runs-on: ubuntu-latest
+ steps:
+ - name: www serves, apex redirects, cert validates
+ run: |
+ set -e
+ www=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 https://www.slidphilabs.com/)
+ test "$www" = "200"
+ echo "www -> 200 (TLS verified by curl)"
+ code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 https://slidphilabs.com/)
+ redir=$(curl -s -o /dev/null -w "%{redirect_url}" --max-time 25 https://slidphilabs.com/)
+ echo "apex -> $code $redir"
+ test "$code" = "301" -o "$code" = "308"
+ case "$redir" in https://www.slidphilabs.com/*) ;; *) exit 1;; esac
+ fly=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 https://slidphilabs.fly.dev/api/health) || fly="000"
+ echo "fly.dev alternate -> $fly (informational)"
+ echo "canonical host checks passed"

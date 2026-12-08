@@ -24,7 +24,7 @@ Listings optimize for **findability**. They do not own the stranger's fail-close
 | Discovery | Strong (cards, search, install) | Secondary (`/llms.txt`, MCP, A2A card) |
 | Signed agent identity | Rare / optional | Rider + Passport / Interlink |
 | Budget that only shrinks | Usually absent | MandateChain + Warrant attenuation |
-| Fail-closed meter unit | Usually absent | ARN tokens (1 ≡ $0.01 packs) |
+| Fail-closed meter unit | Usually absent | ARN tokens (1 = $0.01 packs) |
 | Tool policy / toll | Soft or host-side | Tollkeeper + PQ TRAFFIC gates |
 | Memory / thrift | Bring-your-own | PSI / PERsiST engines under the OS |
 | Human approvals / bonds | Rare | HITL channels + Outcome Bonds |

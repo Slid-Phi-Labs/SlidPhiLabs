@@ -1,9 +1,9 @@
 # BETTERMENT-34 - slid-llm (2026-12-07)
 
-**Surface:** `packages/slid-llm`  
-**Branch:** `betterment/x34-slid-llm` (worktree `%TEMP%\spl-slid-llm-x34-wt`)  
-**Base:** `origin/main` @ `28da20d1`  
-**Version:** 0.2.2 -> **0.2.3**  
+**Surface:** `packages/slid-llm` 
+**Branch:** `betterment/x34-slid-llm` (worktree `%TEMP%\spl-slid-llm-x34-wt`) 
+**Base:** `origin/main` @ `28da20d1` 
+**Version:** 0.2.2 -> **0.2.3** 
 **Gates:** no push / no Fly / no Ollama recreate / no QLoRA retrain unless operator go.
 
 ## Pass 0 - audit
@@ -64,8 +64,8 @@
 ## Verify
 
 ```
-python -m pytest tests -q          -> 19 passed
-python scripts/smoke_prices.py     -> ok slid-llm 0.2.3 tokens-first smoke
+python -m pytest tests -q -> 19 passed
+python scripts/smoke_prices.py -> ok slid-llm 0.2.3 tokens-first smoke
 python -m slid_llm.corpus --repo ... -> 52 rows (discovery + priced QAs)
 ```
 

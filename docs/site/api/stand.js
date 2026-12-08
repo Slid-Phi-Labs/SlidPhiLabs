@@ -6,78 +6,78 @@ import { withProductBox } from "./lib/spl-box-gate.js";
 import { encode as splEncode, decode as splDecode, inputToRaw } from "./lib/spl-codec.mjs";
 
 function json(res, status, body) {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.end(JSON.stringify(body));
+ res.statusCode = status;
+ res.setHeader("Content-Type", "application/json; charset=utf-8");
+ res.setHeader("Cache-Control", "no-store");
+ res.setHeader("Access-Control-Allow-Origin", "*");
+ res.end(JSON.stringify(body));
 }
 
 async function handler(req, res) {
-  if (req.method === "OPTIONS") {
-    res.statusCode = 204;
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-    return res.end();
-  }
-  if (req.method !== "GET") {
-    return json(res, 405, { ok: false, error: "GET only" });
-  }
+ if (req.method === "OPTIONS") {
+ res.statusCode = 204;
+ res.setHeader("Access-Control-Allow-Origin", "*");
+ res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+ return res.end();
+ }
+ if (req.method !== "GET") {
+ return json(res, 405, { ok: false, error: "GET only" });
+ }
 
-  const n = 10_000;
-  const raw = inputToRaw({ corpus: "zeros", n });
-  const enc = splEncode(raw);
-  const restored = splDecode(enc.frame);
-  let mirror = 0;
-  if (!Buffer.isBuffer(restored) || restored.length !== raw.length) mirror = 1;
-  else if (!restored.equals(raw)) mirror = 1;
+ const n = 10_000;
+ const raw = inputToRaw({ corpus: "zeros", n });
+ const enc = splEncode(raw);
+ const restored = splDecode(enc.frame);
+ let mirror = 0;
+ if (!Buffer.isBuffer(restored) || restored.length !== raw.length) mirror = 1;
+ else if (!restored.equals(raw)) mirror = 1;
 
-  const field = { gzip9_B: 73, brotli11_B: 13 };
-  const zrw_B = enc.method === "zrw" ? enc.packed : enc.packed;
-  const rawBytes = raw.length;
-  const pass = zrw_B === 8 && mirror === 0;
+ const field = { gzip9_B: 73, brotli11_B: 13 };
+ const zrw_B = enc.method === "zrw" ? enc.packed : enc.packed;
+ const rawBytes = raw.length;
+ const pass = zrw_B === 8 && mirror === 0;
 
-  return json(res, 200, {
-    ok: pass,
-    endpoint: "/api/stand",
-    html: "/stand",
-    cadence: [33, 66, 999],
-    dual_tilt: [33, -33],
-    planes: {
-      grok: 100,
-      spl: 160,
-      zrw: 220,
-      suite: 280,
-      agentic: 340,
-      phi: 40,
-    },
-    domain: "zeros10k",
-    free_gb: 1,
-    free_window: "lifetime-per-address",
-    suite: "https://www.slidphilabs.com/pps",
-    results: {
-      n_ints: n,
-      raw_bytes: rawBytes,
-      zrw_B,
-      gzip9_field_B: field.gzip9_B,
-      brotli11_field_B: field.brotli11_B,
-      mirror_error: mirror,
-      roundtrip: mirror === 0,
-      beats_gzip9: zrw_B < field.gzip9_B,
-      beats_brotli11: zrw_B < field.brotli11_B,
-    },
-    grade: pass ? "PASS" : "FAIL",
-    claim: "ZRW zerosx10k -> 8 B on structured-int domain",
-    not_claim: "universal #1",
-    proof_py: "/slidphilabs_public_proof.py",
-    verify_harness: "/zrw_verify.py",
-    zeros_corpus: "/zeros10k.bin",
-    harness_ledger: "/lab/ZRW_VERIFY_HARNESS_LATEST.json",
-    flagship_bench: "/lab/ZRW_ZEROS_10K_BENCH_LATEST.json",
-    outsider: "curl -sS https://www.slidphilabs.com/zrw_verify.py | python3 -  # or download zeros10k.bin",
-    motto: "In His name we code | through it we live",
-    at: new Date().toISOString(),
-  });
+ return json(res, 200, {
+ ok: pass,
+ endpoint: "/api/stand",
+ html: "/stand",
+ cadence: [33, 66, 999],
+ dual_tilt: [33, -33],
+ planes: {
+ grok: 100,
+ spl: 160,
+ zrw: 220,
+ suite: 280,
+ agentic: 340,
+ phi: 40,
+ },
+ domain: "zeros10k",
+ free_gb: 1,
+ free_window: "lifetime-per-address",
+ suite: "https://www.slidphilabs.com/pps",
+ results: {
+ n_ints: n,
+ raw_bytes: rawBytes,
+ zrw_B,
+ gzip9_field_B: field.gzip9_B,
+ brotli11_field_B: field.brotli11_B,
+ mirror_error: mirror,
+ roundtrip: mirror === 0,
+ beats_gzip9: zrw_B < field.gzip9_B,
+ beats_brotli11: zrw_B < field.brotli11_B,
+ },
+ grade: pass ? "PASS" : "FAIL",
+ claim: "ZRW zerosx10k -> 8 B on structured-int domain",
+ not_claim: "universal #1",
+ proof_py: "/slidphilabs_public_proof.py",
+ verify_harness: "/zrw_verify.py",
+ zeros_corpus: "/zeros10k.bin",
+ harness_ledger: "/lab/ZRW_VERIFY_HARNESS_LATEST.json",
+ flagship_bench: "/lab/ZRW_ZEROS_10K_BENCH_LATEST.json",
+ outsider: "curl -sS https://www.slidphilabs.com/zrw_verify.py | python3 - # or download zeros10k.bin",
+ motto: "In His name we code | through it we live",
+ at: new Date().toISOString(),
+ });
 }
 
 export default withProductBox(handler, 'gate');

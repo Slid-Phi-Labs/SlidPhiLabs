@@ -4,7 +4,7 @@ Updated 2026-11-02. Source: NPM pricing, git log.
 
 - The zeros demo lane: free. "1e6 zero bytes -> 8 B, round-trip."
 - Old SKUs retired (N00b/Pro/L33t - do not sell). Deprecated into slid-phi
-  09-21. No current price, no revenue, none expected.
+ 09-21. No current price, no revenue, none expected.
 - Role: funnel face, not product.
 
 ## History

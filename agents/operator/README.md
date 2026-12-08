@@ -7,7 +7,7 @@ See [CHARTER.md](CHARTER.md) for the mission and iron gates.
 
 ```bash
 cd SlidPhiLabs/agents/operator
-python yolegion.py                 # standby for "Yolegion"
+python yolegion.py # standby for "Yolegion"
 WAKE_WORD="hey lab" python yolegion.py
 python -m unittest tests.test_operator -v
 ```

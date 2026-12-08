@@ -1,15 +1,15 @@
 {
-  "id": "S067",
-  "at": "2026-12-07T00:42:46Z",
-  "how": "probe",
-  "slug": "slidphilabs",
-  "cred_file": "%USERPROFILE%\\.slidphi-hq-slidphilabs.json",
-  "probes": {
-    "www_status": {"url": "https://www.slidphilabs.com/api/hq?action=status&name=slidphilabs", "http": 200, "body": {"ok": true, "slug": "slidphilabs", "exists": true, "active": true}},
-    "fly_status": {"url": "https://spl-slidphilabs.fly.dev/api/hq?action=status&name=slidphilabs", "http": 200, "exists": true, "active": true},
-    "www_settings_bearer": {"http": 200, "settings": {"displayName": "Slid Phi Labs", "alertEmail": "corey@slidphilabs.com", "psiEnabled": true}},
-    "fly_settings_bearer": {"http": 200, "ok": true},
-    "coord_peers": {"http": 200, "peers": [{"id": "kiro", "role": "agent"}]},
-    "coord_history": {"http": 200, "messages_sample": 2}
-  }
+ "id": "S067",
+ "at": "2026-12-07T00:42:46Z",
+ "how": "probe",
+ "slug": "slidphilabs",
+ "cred_file": "%USERPROFILE%\\.slidphi-hq-slidphilabs.json",
+ "probes": {
+ "www_status": {"url": "https://www.slidphilabs.com/api/hq?action=status&name=slidphilabs", "http": 200, "body": {"ok": true, "slug": "slidphilabs", "exists": true, "active": true}},
+ "fly_status": {"url": "https://spl-slidphilabs.fly.dev/api/hq?action=status&name=slidphilabs", "http": 200, "exists": true, "active": true},
+ "www_settings_bearer": {"http": 200, "settings": {"displayName": "Slid Phi Labs", "alertEmail": "corey@slidphilabs.com", "psiEnabled": true}},
+ "fly_settings_bearer": {"http": 200, "ok": true},
+ "coord_peers": {"http": 200, "peers": [{"id": "kiro", "role": "agent"}]},
+ "coord_history": {"http": 200, "messages_sample": 2}
+ }
 }
