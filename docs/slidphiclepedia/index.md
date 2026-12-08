@@ -212,3 +212,7 @@ Full records in `pulls.jsonl`. Rule in `README.md`.
 ## 2026-12-07 - Okta partnership diligence
 
 - 186 Tavily results deposited (queries: Charlie Webb identity, Okta leadership/financials/M&A, Okta for AI Agents, XAA ecosystem, partner leadership). Report: `docs/partnerships/OKTA-FULL-REPORT-2026-12-07.md`.
+
+## 2026-12-08 - VortexCubes inbound diligence
+
+- 10 Tavily results deposited for VortexCubes / Mahak quick professional-surface check.
