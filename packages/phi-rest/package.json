@@ -21,5 +21,11 @@
     "SECURITY.md",
     "NOTICE",
     "PERF.md"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Slid-Phi-Labs/SlidPhiLabs.git",
+    "directory": "packages/phi-rest"
+  },
+  "homepage": "https://www.slidphilabs.com"
 }

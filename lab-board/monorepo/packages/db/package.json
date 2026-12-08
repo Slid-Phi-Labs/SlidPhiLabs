@@ -10,5 +10,12 @@
   },
   "scripts": {
     "test": "node --test db.test.mjs"
-  }
+  },
+  "license": "(AGPL-3.0-or-later OR LicenseRef-SlidPhiLabs-Commercial)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Slid-Phi-Labs/SlidPhiLabs.git",
+    "directory": "lab-board/monorepo/packages/db"
+  },
+  "homepage": "https://www.slidphilabs.com"
 }

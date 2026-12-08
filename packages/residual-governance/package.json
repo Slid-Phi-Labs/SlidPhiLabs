@@ -1,0 +1,37 @@
+{
+  "name": "@slidphi/residual-governance",
+  "version": "0.1.2",
+  "description": "Residual-governed tool gate for agentic systems (Slid Phi Labs commercial product). Public package is a stub only.",
+  "main": "src/index.js",
+  "type": "module",
+  "keywords": [
+    "residual-governance",
+    "agent-safety",
+    "inhibitor",
+    "slid-phi",
+    "zrqc"
+  ],
+  "author": "Slid Phi Labs",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Slid-Phi-Labs/SlidPhiLabs.git",
+    "directory": "packages/residual-governance"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://www.slidphilabs.com",
+  "scripts": {
+    "test": "node --test test/stub.test.mjs"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
+}
