@@ -14,8 +14,8 @@
       "docs/site/scripts/check-prices.mjs"
     ]
   ],
-  "base_ref": "b7fc75efd0b04c14f9d1b959a4da5d25bece6a82",
-  "branch": "betterment/lab-x44",
+  "base_ref": "977736ce150d691475b27eb164bc41bcbfbf190e",
+  "branch": "betterment/rest-x47",
   "higher_is_better": [
     "lab_weighted",
     "rest_mean"
