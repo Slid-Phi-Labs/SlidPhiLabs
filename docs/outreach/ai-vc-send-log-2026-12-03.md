@@ -12,7 +12,7 @@
 
 - Cache hit **95.94%** (live 2026-12-03; Nov-30 pin ~95.81%)
 - Cost-basis **85.0%** at cached=0.1x / output=3x / avoid=1x
-- Diet A/B **−31.4%**
+- Diet A/B **-31.4%**
 - Industry: hit ~70-84% strong / ~90-95% elite; bill cuts ~60-84% input; Anthropic-class 0.10x reads
 - Honesty: lab readings; no live production customers yet; pre-seed/seed ask
 

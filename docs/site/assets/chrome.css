@@ -189,7 +189,7 @@ body.spl-chrome .spl-nav a.spl-buy-cta:hover { background: var(--l-signal); colo
 }
 .spl-drop { position: relative; }
 .spl-drop > summary { list-style: none; cursor: pointer; }
-.spl-drop > summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
+.spl-drop > summary::after { content: ""; margin-left: 6px; font-size: 11px; }
 .spl-drop > summary::-webkit-details-marker { display: none; }
 .spl-drop-menu {
   position: absolute; right: 0; top: calc(100% + 8px); min-width: 15rem;

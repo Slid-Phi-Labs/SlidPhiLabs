@@ -96,7 +96,7 @@ Optional staging if re-gen needed:
 
 Image models **garble long titles**. For exact copy use **HTML overlay** on the final settle (or last 4-6 s):
 
-- Top: `SLID φ LABS` | `Pub Facing` | `Enter as human` -> `/humans`  
+- Top: `SLID phi LABS` | `Pub Facing` | `Enter as human` -> `/humans`  
 - Bottom: `Agentic Minded` | `Where it was born` | `Enter as agent` -> `/agents`  
 - Optional one-liner: `One mission | two attack vectors | one team`
 

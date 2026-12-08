@@ -127,7 +127,7 @@ function productInfo() {
     counsel: {
       heart: "Creator free will | cool | love | growth",
       brain: "caution | curiosity | residual-first | domain supremacy",
-      cloak: "st_peters_cloak | depth≈12 | collapse->0 | aperiodicity forced",
+      cloak: "st_peters_cloak | depth~=12 | collapse->0 | aperiodicity forced",
     },
     ui: "https://www.slidphilabs.com/web",
     suite: "https://www.slidphilabs.com/pps",

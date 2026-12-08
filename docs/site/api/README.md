@@ -56,11 +56,11 @@ node --test hq.test.mjs
 
 Dual: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See `/LICENSE`.
 
-## Time to first success (≤15 min)
+## Time to first success (<=15 min)
 
 1. Open the product directory / surface for **agenthq**.
 2. Follow Install (or use the already-wired test command in the manifest).
 3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
-Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+Cold-start target: **<= 15 minutes** on a clean machine with documented runtimes.
 

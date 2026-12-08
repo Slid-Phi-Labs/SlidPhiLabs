@@ -46,15 +46,15 @@ Slid Phi Labs already ships a residual story for **files and structured ints**. 
 
 ```
                     residual law
-                         │
-          ┌──────────────┴──────────────┐
-          │                             │
+                         -
+          -
+          -                             -
      FILES lane                    WEIGHTS lane
    web | struct int | GP          checkpoint | int tensor
    brotli / ZRW / OmniWave*       residual pack narrative
-          │                             │
-          └──────────────┬──────────────┘
-                         │
+          -                             -
+          -
+                         -
               residual-governance (policy)
               suite commerce (bytes moved)
 ```

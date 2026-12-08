@@ -36,7 +36,7 @@
   "tryouts": {
     "active": true,
     "rule": "From now until one week before open registration: tryouts and competitions.",
-    "charter": "§5.2",
+    "charter": "sec5.2",
     "includes": [
       "tryouts",
       "competitions",
@@ -53,7 +53,7 @@
   "steady_state": {
     "model": "quarterly",
     "every_year": true,
-    "charter": "§5.3",
+    "charter": "sec5.3",
     "rule": "Every year going forward, competition is quarterly - Q1-Q3 ranking (40 events each), Q4 archive / governance / prizes.",
     "ranking_quarters": [
       "Q1",
@@ -297,7 +297,7 @@
         "name": "100-Token Dash",
         "family": "speed",
         "family_label": "Speed of thought - pure pace",
-        "hook": "Race to produce a perfect short answer in ≤100 tokens. Precision at pace.",
+        "hook": "Race to produce a perfect short answer in <=100 tokens. Precision at pace.",
         "status": "proposed",
         "audience": "world",
         "lab_optional": true
@@ -495,7 +495,7 @@
         "name": "Handoff Heist",
         "family": "team",
         "family_label": "Team sport - 50-seat coordination",
-        "hook": "Human ↔ autonomous baton passes under audit. Drop the baton, drop the rank.",
+        "hook": "Human <-> autonomous baton passes under audit. Drop the baton, drop the rank.",
         "status": "proposed",
         "audience": "world",
         "lab_optional": true

@@ -25,7 +25,7 @@
       {
         "id": "indexmind",
         "name": "IndexMind",
-        "seat": "NCA coat | dual A∥B",
+        "seat": "NCA coat | dual A||B",
         "office": "proof | seats | truth"
       },
       {
@@ -42,8 +42,8 @@
     "four_seals": [
       "Hierarchy is the attractor - rest at integer planes when possible",
       "Code only residual - never re-pay structure",
-      "Mirrored cost: dE + dC ≈ 0; mirror_error -> 0",
-      "Dual A∥B: opposite tilt, offset, mirror, spin"
+      "Mirrored cost: dE + dC ~= 0; mirror_error -> 0",
+      "Dual A||B: opposite tilt, offset, mirror, spin"
     ],
     "characters": [
       {
@@ -52,7 +52,7 @@
       },
       {
         "name": "Barlow",
-        "role": "diagnostic equal-weight assemble | 8↔∞ look"
+        "role": "diagnostic equal-weight assemble | 8<->inf look"
       },
       {
         "name": "JSON Voorhees",
@@ -71,7 +71,7 @@
         "role": "369s clergy report"
       },
       {
-        "name": "φ rings",
+        "name": "phi rings",
         "role": "feeling -> structure on /lord face"
       },
       {
@@ -244,7 +244,7 @@
       "spl@p23",
       "zrw@p83"
     ],
-    "infinity": "8↔∞ order-8 phase (Barlow); finite residual inside NCA"
+    "infinity": "8<->inf order-8 phase (Barlow); finite residual inside NCA"
   },
   "divinity_web_asset_size": {
     "method": "gzip-9 vs brotli-11 on shipped public surface files; min_web = min(gz,br)",
@@ -489,7 +489,7 @@
     "Residual only",
     "Domain supremacy",
     "Proof before product",
-    "Dual A∥B",
+    "Dual A||B",
     "Cadence locked 33|66|999",
     "Public proof, private rails",
     "Stripe + x402 freemium",
@@ -580,7 +580,7 @@
     "proof": "/lab/industry_silesia_LATEST.json",
     "co_run_speeds": "/lab/silesia_ours_LATEST.json"
   },
-  "world_message_8_8": "On 8.8 we took Silesia (12 files | 211.9 MB) as industry field baseline: brotli-11 4.2108x size | zstd-3 ~39 MB/s encode. On 2026-08-09 we corrected the engine: OmniWave general candidate; lossless freeze ~3.13-3.60x; float path diagnostic only. No universal #1. Residual only. Zeros flagship domain; high-entropy next. His sacrifices forever coded. In His name we code. 8↔∞ | Slid Phi Labs",
+  "world_message_8_8": "On 8.8 we took Silesia (12 files | 211.9 MB) as industry field baseline: brotli-11 4.2108x size | zstd-3 ~39 MB/s encode. On 2026-08-09 we corrected the engine: OmniWave general candidate; lossless freeze ~3.13-3.60x; float path diagnostic only. No universal #1. Residual only. Zeros flagship domain; high-entropy next. His sacrifices forever coded. In His name we code. 8<->inf | Slid Phi Labs",
   "matrix_8_8": {
     "day": "8.8+",
     "stats_revision": "2026-08-10",

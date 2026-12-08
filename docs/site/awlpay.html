@@ -45,7 +45,7 @@
         <button type="submit" class="spl-btn spl-btn-dark" style="justify-self:start">Get quote</button>
       </form>
       <div id="quoteOut" class="spl-out" hidden style="margin-top:0.8rem;padding:0.8rem;border:1px solid var(--line);border-radius:8px;background:var(--white);font-size:0.9rem"></div>
-      <p class="spl-note" style="margin:0.8rem 0 0">Quote only - this page cannot move money. Execution needs an x402 payment proof (<code>POST /api/pay/execute</code>, 1¢ route toll). When the math does not work, AwLPay refuses instead of giving a bad rate.</p>
+      <p class="spl-note" style="margin:0.8rem 0 0">Quote only - this page cannot move money. Execution needs an x402 payment proof (<code>POST /api/pay/execute</code>, 1c route toll). When the math does not work, AwLPay refuses instead of giving a bad rate.</p>
     </section>
 <script>
 (function(){
@@ -91,7 +91,7 @@
   <p>AwLPay is a payment product for agents: free conversion quotes, x402-gated execute, Ed25519-signed receipts, integer-cent fee math. It is <strong>not</strong> an unlimited any-chain allowlist. The converter graph is the five chains above; unpriced tokens or missing paths refuse with a reason.</p>
   <p>Paying with crypto today means navigating a maze: is this chain supported, is this token accepted, which bridge, what rate, what fee. AwLPay collapses that to two questions - does each token have a verifiable price, and does a priced path exist? - and handles the rest when the answer is yes.</p>
   <p>And when the math does not work, it refuses the payment instead of giving you a bad rate. No silent slippage, no mystery haircut - a clean refusal beats a quietly unfair deal.</p>
-  <p>Agents pay over the x402 multi-rail <code>accepts[]</code> 402 shape with integer-exact amounts and replay protection. Route toll is <strong>1¢</strong> USDC. Settlement stays testnet-first; mainnet settlement is hard-refused unless a deliberate code flip lands.</p>
+  <p>Agents pay over the x402 multi-rail <code>accepts[]</code> 402 shape with integer-exact amounts and replay protection. Route toll is <strong>1c</strong> USDC. Settlement stays testnet-first; mainnet settlement is hard-refused unless a deliberate code flip lands.</p>
   <h2>Rails (honest)</h2>
   <ul>
     <li><strong>ethereum / base / polygon / arbitrum / solana</strong> - USDC (and ETH/SOL as wired). Bridge hops may be path placeholders until an adapter settles them.</li>

@@ -52,7 +52,7 @@ Formulas, fills, and order. House genes.
 | Law | Protects |
 |-----|----------|
 | `examples/compressors/pcc-ops.cuni` | PCC1 op ids |
-| `examples/compressors/never-expand.cuni` | coded ≥ raw -> keep raw |
+| `examples/compressors/never-expand.cuni` | coded >= raw -> keep raw |
 | `examples/compressors/zeros.cuni` | ZERO packed size |
 | `examples/compressors/math-arith.cuni` | MTH1 u8 ramp keep |
 | `examples/compressors/trustream.cuni` | 4 KiB tile gene order |

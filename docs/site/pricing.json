@@ -710,7 +710,7 @@
       "unit_of_account": "ARN meter tokens",
       "peg": {
         "usd_cents_per_token": 1,
-        "plain": "1 token ≡ $0.01 at pack price"
+        "plain": "1 token = $0.01 at pack price"
       },
       "plans": {
         "builder": {
@@ -885,7 +885,7 @@
     "name": "lab meter tokens",
     "usd_cents_per_token": 1,
     "usd_per_token": 0.01,
-    "plain": "1 ARN meter token ≡ $0.01 USD at pack purchase price. Off-chain ledger; Stripe/x402/AwLPay buy packs or seat refills only.",
+    "plain": "1 ARN meter token = $0.01 USD at pack purchase price. Off-chain ledger; Stripe/x402/AwLPay buy packs or seat refills only.",
     "on_chain": false,
     "os": "https://spl-arn.fly.dev",
     "starter_grant": 500,

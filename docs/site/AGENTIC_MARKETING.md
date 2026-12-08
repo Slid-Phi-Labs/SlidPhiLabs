@@ -54,7 +54,7 @@ See `DISCOVERY.md`.
 ## Weekly checklist
 
 - [ ] /humans and /agents return 200  
-- [ ] /api/agent version ≥ 1.4 with `platform.surfaces`  
+- [ ] /api/agent version >= 1.4 with `platform.surfaces`  
 - [ ] /platform.json reachable  
 - [ ] Free /web demo works  
 - [ ] One human post (HN/Reddit/X)  

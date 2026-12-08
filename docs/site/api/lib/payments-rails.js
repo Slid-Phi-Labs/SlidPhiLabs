@@ -1182,7 +1182,7 @@ export async function createStripeCheckoutSession({
   }
   const subscription = typeof priceId === "string" && priceId.startsWith("price_");
   if (!subscription && (!amountCents || amountCents < 50)) {
-    const err = new Error("amount_cents must be ≥ 50 ($0.50)");
+    const err = new Error("amount_cents must be >= 50 ($0.50)");
     err.code = "amount_too_small";
     throw err;
   }

@@ -4,7 +4,7 @@ const SPEAK = 36;
 const EVENTS = [
   { id: "good", title: "Clear street", blurb: "Lux 120. Quiet. Organs want to spend.", lux: 120, noise: 20, temp: 32, speed: 0 },
   { id: "bar", title: "Dark noisy bar", blurb: "Oculus blinds. Auris starves. Leftover wants a home.", lux: 3, noise: 85, temp: 34, speed: 0 },
-  { id: "thermal", title: "Skin 46.5 °C", blurb: "Cor vetoes vision. Hold meaning or go black.", lux: 40, noise: 25, temp: 46.5, speed: 0 },
+  { id: "thermal", title: "Skin 46.5  degC", blurb: "Cor vetoes vision. Hold meaning or go black.", lux: 40, noise: 25, temp: 46.5, speed: 0 },
   { id: "run", title: "Hard run", blurb: "Gait eats the bid. Flash or lose the mile.", lux: 90, noise: 40, temp: 41, speed: 3.2 },
   { id: "upload", title: "Desk pipe starves", blurb: "Nexus wants the watt. Videns can wait.", lux: 180, noise: 15, temp: 38, speed: 0 },
   { id: "empty", title: "Range almost gone", blurb: "Pack is empty. Gait gets a sip.", lux: 70, noise: 20, temp: 36, speed: 1.1 },

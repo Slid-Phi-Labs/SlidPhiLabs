@@ -120,7 +120,7 @@ button.on {
 }
 button:disabled { opacity: 0.38; cursor: not-allowed; }
 
-/* ── Splash / title ─────────────────────────────────────── */
+/* - Splash / title - */
 .title, .splash {
   text-align: center;
   position: relative;
@@ -180,7 +180,7 @@ button:disabled { opacity: 0.38; cursor: not-allowed; }
   font-weight: 400;
 }
 
-/* ── Office chrome ──────────────────────────────────────── */
+/* - Office chrome - */
 .office {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -297,7 +297,7 @@ button:disabled { opacity: 0.38; cursor: not-allowed; }
 }
 .actions { display: flex; gap: 0.4rem; }
 
-/* ── Cards / tables / bars ──────────────────────────────── */
+/* - Cards / tables / bars - */
 .card {
   background:
     linear-gradient(165deg, rgba(255, 255, 255, 0.03), transparent 40%),

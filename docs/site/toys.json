@@ -108,7 +108,7 @@
       "aisle": "theory",
       "status": "story",
       "price": "story",
-      "blurb": "Cost identity framing (ΔE+ΔC≈0 class; mirror error near zero) as a quality and efficiency story - not the private tables.",
+      "blurb": "Cost identity framing (deltaE+deltaC~=0 class; mirror error near zero) as a quality and efficiency story - not the private tables.",
       "tags": [
         "mirrored_cost",
         "theory",
@@ -172,7 +172,7 @@
       "aisle": "artifact",
       "status": "lab_local",
       "price": "curiosity",
-      "blurb": "360° codon / rectangle tilt diagrams from the Smart Box lab desk - structure as spectacle, not a commercial SKU.",
+      "blurb": "360 deg codon / rectangle tilt diagrams from the Smart Box lab desk - structure as spectacle, not a commercial SKU.",
       "tags": [
         "codon",
         "360",

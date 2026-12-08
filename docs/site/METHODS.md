@@ -18,7 +18,7 @@ SoT methods (this file)
 - Retired: AWARE+XZ1 **47,752,368**. That line occupied host xz. Off this scoreboard.
 - Zeros: 1e6 zero bytes -> **8 B**, round-trip.
 - Hosted API: 4 MiB, 45s, `/bench`. Not official Silesia.
-- Law: coded ≥ raw -> raw + flag. Never expand. Not a #1 claim.
+- Law: coded >= raw -> raw + flag. Never expand. Not a #1 claim.
 
 ## Gate
 

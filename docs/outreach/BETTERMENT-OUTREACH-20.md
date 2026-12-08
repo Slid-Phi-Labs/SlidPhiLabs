@@ -41,7 +41,7 @@
 16. Partnership follow-up: pilot tokens + free-seat language aligned.
 17. SBL DM follow-up: ArN pilot CTA.
 18. Claims hygiene block centralized in master README.
-19. Cross-link packs (SBL ↔ solo-100; AI VC ↔ send-log).
+19. Cross-link packs (SBL <-> solo-100; AI VC <-> send-log).
 20. Seal this journal.
 
 ## Verify

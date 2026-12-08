@@ -294,8 +294,8 @@ details.adv summary{
   list-style:none;display:flex;align-items:center;justify-content:space-between;
 }
 details.adv summary::-webkit-details-marker{display:none}
-details.adv summary::after{content:"＋";color:var(--gold);font-size:.9rem}
-details.adv[open] summary::after{content:"－"}
+details.adv summary::after{content:"+";color:var(--gold);font-size:.9rem}
+details.adv[open] summary::after{content:"-"}
 details.adv .adv-body{padding-bottom:14px}
 
 /* quote rail */
@@ -462,7 +462,7 @@ footer.suite-foot a{color:var(--teal-bright);font-weight:600}
       <p class="hint">Upload optional - size alone is enough for a quote.</p>
 
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload project file">
-        <div class="ico" aria-hidden="true">↑</div>
+        <div class="ico" aria-hidden="true">^</div>
         <strong>Drop data here</strong>
         <span>or click to browse | any format</span>
         <div class="meta" id="fileMeta">No file yet</div>
@@ -605,7 +605,7 @@ npx spl-pps x402-req --bytes 1e6 --class zeros</pre>
     </div>
     <div class="legal-row">
       <img src="/assets/brand/sp-icon-192.png" width="28" height="28" alt=""/>
-      <span>© 2026 Slid Phi Labs, Inc | <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> | <a href="/">Lab home</a></span>
+      <span>(c) 2026 Slid Phi Labs, Inc | <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> | <a href="/">Lab home</a></span>
     </div>
   
     <p class="note agentic-marketing" style="margin-top:12px;font-size:0.9rem">
@@ -623,7 +623,7 @@ npx spl-pps x402-req --bytes 1e6 --class zeros</pre>
 <script>
 (function () {
   const PPP_LINK = 'https://www.slidphilabs.com/pps';
-  /* Freemium usage - match api/suite-pricing.js: first 1 GB free once per address (lifetime), then 25¢/GB (20¢ bulk) */
+  /* Freemium usage - match api/suite-pricing.js: first 1 GB free once per address (lifetime), then 25c/GB (20c bulk) */
   const FREE_GB = 1;
   const FREE_BYTES = Math.round(FREE_GB * 1024 * 1024 * 1024);
   const CENTS_PER_GB = 5;
@@ -1031,7 +1031,7 @@ npx spl-pps x402-req --bytes 1e6 --class zeros</pre>
     showBanner('warn', 'Checkout canceled - tweak the quote and try again when ready.');
   }
 
-  // ── Suite data folder + session drive (stays on site) ─────────────
+  // - Suite data folder + session drive (stays on site) -
   const SESSION_KEY = 'spl_pps_session_drive_v1';
   /** @type {{id:string,name:string,mime:string,b64:string,bytes:number,kind:string,from:string,at:string}[]} */
   let sessionDrive = [];

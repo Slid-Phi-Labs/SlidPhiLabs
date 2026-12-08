@@ -169,7 +169,7 @@
     (kids || []).forEach((c) => c && n.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
     return n;
   }
-  // Lab meter tokens: 1 token ≡ $0.01 (amount_cents). Always show tokens with dollars.
+  // Lab meter tokens: 1 token = $0.01 (amount_cents). Always show tokens with dollars.
   const tokensOf = (c) => Math.max(0, Math.round(Number(c) || 0));
   const usd = (c) => {
     const t = tokensOf(c);
