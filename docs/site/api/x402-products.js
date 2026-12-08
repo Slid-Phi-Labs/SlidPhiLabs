@@ -641,7 +641,7 @@ export default async function handler(req, res) {
       error: "Unknown product sku",
       known: Object.keys(CATALOG).filter((k) => !CATALOG[k].retired && CATALOG[k].list),
       aliases: Object.keys(ALIASES),
-      suite_free: "Use POST /api/x402-suite with bytes ≤ 1GiB free - try-gate is retired",
+      suite_free: "Use POST /api/x402-suite with bytes <= 1GiB free - try-gate is retired",
     });
   }
   if (CATALOG[sku].retired) {

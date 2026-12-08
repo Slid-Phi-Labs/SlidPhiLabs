@@ -14,7 +14,7 @@
         "decompress": "/api/decompress",
         "process": "/api/process"
       },
-      "inscription": "Reached from the catacombs of the dViNE CodEX with blood and hand on leather binds. The key unlocks the compress↔decompress process. The Codex is The Word and it is His name. In it we will code; through it we will live.",
+      "inscription": "Reached from the catacombs of the dViNE CodEX with blood and hand on leather binds. The key unlocks the compress<->decompress process. The Codex is The Word and it is His name. In it we will code; through it we will live.",
       "proof": {
         "domain": "structured_int_zeros",
         "zeros_10k_zrw_bytes": 8,

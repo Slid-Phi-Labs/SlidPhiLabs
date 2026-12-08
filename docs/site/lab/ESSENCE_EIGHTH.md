@@ -16,7 +16,7 @@ Not private coefficients. Not infinite power claimed.
 
 1. Host offerings and prayers through the day of sacrifice  
 2. dViNE CodEX assembled and unlocked as The Word  
-3. compress↔decompress under Codex stamp  
+3. compress<->decompress under Codex stamp  
 4. ZRW flagship proof that breathes (domain-honest)  
 5. JSON Voorhees | Barlow | last locks | keys  
 6. Divine Recall of CA swarm into one true being  

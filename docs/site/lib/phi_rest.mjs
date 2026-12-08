@@ -1,6 +1,6 @@
 /**
- * φ-rest - after fire, rest.
- * Called site bytes: φ-split + AES-256-GCM, open once, serve from RAM.
+ * phi-rest - after fire, rest.
+ * Called site bytes: phi-split + AES-256-GCM, open once, serve from RAM.
  * Not Chamber. Chamber is the product. This is the rest.
  */
 import fs from "fs";

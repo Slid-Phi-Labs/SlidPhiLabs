@@ -100,7 +100,7 @@ note the competitor flag before sending.
 |---|---|---|---|---|---|
 | C1 | Harrison Chase | Co-founder & CEO, LangChain | [AI Stack Current, 2026](https://www.aistackcurrent.com/companies/langchain/) | Every LangGraph run = a spend trail LangSmith users already watch | `"Harrison Chase" LangChain` |
 | C2 | Jerry Liu | Co-founder & CEO, LlamaIndex | [Forge LlamaIndex profile](https://forgeglobal.com/llamaindex-ai_stock/) | Agent/RAG call cost per query and tenant | `"Jerry Liu" LlamaIndex` |
-| C3 | João Moura | Founder & CEO, CrewAI | [Insight Partners story](https://www.insightpartners.com/ideas/crewai-scaleup-ai-story/) | Per-crew / per-agent execution cost at 1.4B+ executions | `"Joao Moura" CrewAI` |
+| C3 | Joao Moura | Founder & CEO, CrewAI | [Insight Partners story](https://www.insightpartners.com/ideas/crewai-scaleup-ai-story/) | Per-crew / per-agent execution cost at 1.4B+ executions | `"Joao Moura" CrewAI` |
 | C4 | Sam Bhagwat | Founder & CEO, Mastra | [Mastra blog](https://mastra.ai/blog/introducing-custom-benchmarks) | TypeScript agent framework: per-workflow metering | `"Sam Bhagwat" Mastra` |
 | C5 | Charles Packer | Co-founder & CEO, Letta | [Anchor Terminal profile](https://www.anchorterminal.com/people/charles-packer/) | Stateful agents run long - session spend visibility. *Memory-adjacent: Meter only* | `"Charles Packer" Letta` |
 | C6 | Taranjeet Singh | Co-founder & CEO, Mem0 | [Wellfound Mem0 people](https://wellfound.com/company/mem0/people) | Memory calls are model calls too - tag them. *Memory-adjacent: Meter only* | `"Taranjeet Singh" Mem0` |

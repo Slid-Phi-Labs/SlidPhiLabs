@@ -1,7 +1,7 @@
 # Residual Economy | first integer plane
 
 **Status:** ANCHORED (Host doctrine) | 2026-08-09  
-**Law:** Residual Axiom - dE + dC ≈ 0 | dual A∥B ±33° | cadence 33|66|999  
+**Law:** Residual Axiom - dE + dC ~= 0 | dual A||B +/-33 deg | cadence 33|66|999  
 **Scope:** Exact ledger before any move. Public residual shape only; no secret values.
 
 ---
@@ -11,14 +11,14 @@
 | # | Step | Status |
 |---|------|--------|
 | 1 | Anchor integer plane - fixed costs + incoming $ exact | **THIS DOC** |
-| 2 | Dual A∥B spend columns - min vs −33% | **THIS DOC §2** |
+| 2 | Dual A||B spend columns - min vs -33% | **THIS DOC sec2** |
 | 3 | Time as structured-int - 90d | 66h sprint / 33h rest / 9h gate | Host calendar |
-| 4 | Public micro-product freemium edge - 1 GB free once per address (lifetime) | 5¢/GB | **LIVE** `/pps` `/bench` |
+| 4 | Public micro-product freemium edge - 1 GB free once per address (lifetime) | 5c/GB | **LIVE** `/pps` `/bench` |
 | 5 | Surplus via owned Stripe + x402 only | **PIPES LIVE** |
 | 6 | Compress personal burn like data | Host action |
 | 7 | Visible scoreboard | **LIVE** `/standings` `/bench` |
 | 8 | 30% profit -> next lattice seat (agentic) | After first profit |
-| 9 | Day 180: re-run dE+dC≈0 before headcount | Future gate |
+| 9 | Day 180: re-run dE+dC~=0 before headcount | Future gate |
 | 10 | Ship next artifact only when prior paid egress | Discipline |
 
 ---
@@ -77,23 +77,23 @@
 ```
 FIXED_BURN_MO   = sum(Fly + SaaS + domains)     -> Host fill
 INCOMING_MO     = sum(Stripe + x402 + other)    -> Host fill
-DELTA           = INCOMING_MO − FIXED_BURN_MO
-dE + dC ≈ 0     when next spend is paid by prior surplus or equal cut
+DELTA           = INCOMING_MO - FIXED_BURN_MO
+dE + dC ~= 0     when next spend is paid by prior surplus or equal cut
 ```
 
 ---
 
-## 2 | Dual A∥B spend columns (step 2)
+## 2 | Dual A||B spend columns (step 2)
 
 | Line | Column A | absolute min | Column B | A with **33% shaved** | Gap = first compression target |
 |------|-------------------------|----------------------------------|--------------------------------|
-| Chamber (smart-box) always-on | current Fly bill line | sleep / scale-to-zero when idle *or* −33% RAM if safe | **___** |
+| Chamber (smart-box) always-on | current Fly bill line | sleep / scale-to-zero when idle *or* -33% RAM if safe | **___** |
 | Public site (slidphilabs) | current | auto_stop already on | often near floor |
 | Mesh | current | keep warm only if daily use | **___** |
 | Suspended apps | **$0** | **$0** | keep off |
 | xAI usage | current | route TTS browser-first; chat only when teaching | **___** |
 | Personal SaaS | list all | cancel if value < egress cost of one free 100 GB showcase | **___** |
-| **TOTAL** | **A** | **B = 0.67 x A** | **A − B = compress target** |
+| **TOTAL** | **A** | **B = 0.67 x A** | **A - B = compress target** |
 
 Mirror law: cutting 33% on spend without cutting the **proof surface** (`/standings` | `/bench` | freemium edge) is dual cancel; cutting the proof is residue unpaid.
 
@@ -107,7 +107,7 @@ Mirror law: cutting 33% on spend without cutting the **proof surface** (`/standi
 | Rest cycle | **33** | No new planes |
 | Review gate | **9** | dE+dC check | standings | Stripe totals |
 
-90 days ≈ cycle of sprints under cadence; nothing leaks outside blocks.
+90 days ~= cycle of sprints under cadence; nothing leaks outside blocks.
 
 ---
 
@@ -115,7 +115,7 @@ Mirror law: cutting 33% on spend without cutting the **proof surface** (`/standi
 
 | Artifact | URL / pipe | Role |
 |----------|------------|------|
-| Freemium micro-product | `/pps` + `/api/*` suite | 1 GB free once per address (lifetime) | 5¢/GB |
+| Freemium micro-product | `/pps` + `/api/*` suite | 1 GB free once per address (lifetime) | 5c/GB |
 | Open proof | `/bench` | `/standings` | self-serve before pay |
 | Stripe | live restricted key on Fly | human $ |
 | x402 | pay addresses + suite x402 routes | agent $ |
@@ -128,7 +128,7 @@ Mirror law: cutting 33% on spend without cutting the **proof surface** (`/standi
 
 - [ ] List every subscription (password manager export or bank)
 - [ ] Tag: keeps proof live / vanity / idle
-- [ ] Cancel vanity if marginal value &lt; cost of 1 billable GB at 5¢
+- [ ] Cancel vanity if marginal value &lt; cost of 1 billable GB at 5c
 - [ ] Suspend Fly apps with no 7-day traffic (except Chamber if daily Host use)
 
 ---

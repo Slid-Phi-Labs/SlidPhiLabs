@@ -86,7 +86,7 @@
         if (r.ok) {
           const j = await r.json();
           if (j && (j.meter_unlimited || j.unlimited)) {
-            el.textContent = "∞ tokens";
+            el.textContent = "inf tokens";
             el.closest(".spl-token-meter")?.setAttribute("data-unlimited", "1");
             return;
           }
@@ -158,7 +158,7 @@
         <a href="/refund-policy">Refunds</a>
       </div>
     </div>
-    <p class="legal">© ${new Date().getFullYear()} Slid Phi Labs, Inc. | Cherry Hill, New Jersey | <a href="mailto:corey@slidphilabs.com" style="display:inline;min-height:0;font-size:inherit">corey@slidphilabs.com</a></p>
+    <p class="legal">(c) ${new Date().getFullYear()} Slid Phi Labs, Inc. | Cherry Hill, New Jersey | <a href="mailto:corey@slidphilabs.com" style="display:inline;min-height:0;font-size:inherit">corey@slidphilabs.com</a></p>
   </footer>`;
   }
 

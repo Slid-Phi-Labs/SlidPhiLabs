@@ -51,7 +51,7 @@
     {
       "id": "freemium-suite",
       "name": "Freemium suite job",
-      "description": "POST /api/x402-suite with bytes≤1GB free; over free pay x402. Humans use /pps.",
+      "description": "POST /api/x402-suite with bytes<=1GB free; over free pay x402. Humans use /pps.",
       "tags": [
         "pricing",
         "suite",

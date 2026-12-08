@@ -182,7 +182,7 @@
           const j = await r.json();
           if (j && (j.meter_unlimited || j.unlimited)) {
             const el = meter.querySelector("[data-spl-token-count]");
-            if (el) el.textContent = "∞ tokens";
+            if (el) el.textContent = "inf tokens";
             return;
           }
           if (typeof j.balance === "number") bal = j.balance;

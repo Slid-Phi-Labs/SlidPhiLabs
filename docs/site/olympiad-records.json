@@ -8,7 +8,7 @@
     "url": "https://www.slidphilabs.com",
     "label": "Sponsored by Slid Phi Labs | slidphilabs.com"
   },
-  "policy": "Records are permanent. Falsification is ban-eligible under charter §7.4.",
+  "policy": "Records are permanent. Falsification is ban-eligible under charter sec7.4.",
   "charter_versions": [
     {
       "id": "gao-charter-v1",
@@ -30,7 +30,7 @@
     {
       "at": "2026-08-08T12:00:00.000Z",
       "type": "rule_added",
-      "detail": "§5.2 founding window - tryouts and competitions from now until one week before open registration; §5.3 quarterly steady state every year thereafter"
+      "detail": "sec5.2 founding window - tryouts and competitions from now until one week before open registration; sec5.3 quarterly steady state every year thereafter"
     },
     {
       "at": "2026-08-08T18:00:00.000Z",

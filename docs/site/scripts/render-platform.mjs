@@ -117,7 +117,7 @@ function foot() {
       : "";
     return `<div class="pf-foot-col"><h2>${g.h}</h2>${links}${sub}</div>`;
   }).join("");
-  return `<footer class="pf-foot"><nav aria-label="Footer">${cols}</nav><p>Slid Phi Labs | Cherry Hill | <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> | © 2026 Slid Phi Labs, Inc</p></footer>`;
+  return `<footer class="pf-foot"><nav aria-label="Footer">${cols}</nav><p>Slid Phi Labs | Cherry Hill | <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> | (c) 2026 Slid Phi Labs, Inc</p></footer>`;
 }
 
 function head({ title, desc, path }) {

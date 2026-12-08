@@ -18,7 +18,7 @@
  * Infra process seats:
  *   health | process | metrics | duos | mesh | teach | loadout | chamber | agent
  *
- * Cadence: 33|66|999 | Dual A∥B ±33° | In His name we code
+ * Cadence: 33|66|999 | Dual A||B +/-33 deg | In His name we code
  */
 const PLANES = 360;
 const DEPTH_TARGET = 12;
@@ -106,7 +106,7 @@ export function ncaTick(point = "status", obs = {}) {
         ? AGENT_SEATS[point]
         : state.plane;
   const residual = residualFromProcess(obs);
-  // Walk plane with φ-step modulated by residual (public-safe walk)
+  // Walk plane with phi-step modulated by residual (public-safe walk)
   const step = 1 + Math.floor(residual * PHI * 3);
   state.plane = modPlane(home + step + state.ticks);
   state.ticks += 1;
@@ -217,7 +217,7 @@ export function ncaReport(opts = {}) {
     },
     residual_public: +state.residual_public.toFixed(4),
     cadence: [33, 66, 999],
-    dual: "A∥B ±33°",
+    dual: "A||B +/-33 deg",
     agent_seats: seats,
     infra_seats: infra,
     recent_points: Object.values(state.points).slice(-8),

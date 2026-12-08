@@ -254,7 +254,7 @@ const STALE = [
   [/0\.9\.7-os live/, "stale ArN 0.9.7-os live note"],
   [/PCC Pro \$49/, "PCC Pro $49"],
   [/PCC month is \$49/, "PCC month $49"],
-  [/8¢/, "8¢/GB meter"],
+  [/8c/, "8c/GB meter"],
   [/first 2 GB/i, "first 2 GB free allowance"],
   [/2 GB\/month/, "2 GB/month free allowance"],
   [/2 GB \/ month/, "2 GB / month free allowance"],

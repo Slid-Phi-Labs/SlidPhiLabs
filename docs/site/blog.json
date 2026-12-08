@@ -15,7 +15,7 @@
       "title": "Warrants only get narrower - the attenuation thesis",
       "slug": "2026-12-07-warrant-attenuation",
       "url": "https://www.slidphilabs.com/blog/2026-12-07-warrant-attenuation",
-      "summary": "Agent spend slips that only shrink: 100¢ -> 40¢ -> 15¢, widen refused, over-budget denied. Attenuation as the liability shape for agent commerce.",
+      "summary": "Agent spend slips that only shrink: 100c -> 40c -> 15c, widen refused, over-budget denied. Attenuation as the liability shape for agent commerce.",
       "tags": [
         "warrant",
         "arn",
@@ -102,7 +102,7 @@
       "title": "Hosted compression is dual-licensed. npm clients call the live host.",
       "slug": "2026-09-09-hosted-dual-license",
       "url": "https://www.slidphilabs.com/blog/2026-09-09-hosted-dual-license",
-      "summary": "AWARE is live under a dual license. slid-phi 2.3.1, spl-pay-per-suite 1.2.2, blackjack-compression 1.6.1, and @cptasz13/tru8 0.2.1 call POST /api/compress. First 1 GB free once per address, then 8¢/GB.",
+      "summary": "AWARE is live under a dual license. slid-phi 2.3.1, spl-pay-per-suite 1.2.2, blackjack-compression 1.6.1, and @cptasz13/tru8 0.2.1 call POST /api/compress. First 1 GB free once per address, then 8c/GB.",
       "tags": [
         "pcc",
         "release",
@@ -146,7 +146,7 @@
       "title": "Try Gate retired: 1 GB free once per address (lifetime), then usage",
       "slug": "2026-08-07-freemium-suite-retires-try-gate",
       "url": "https://www.slidphilabs.com/blog/2026-08-07-freemium-suite-retires-try-gate",
-      "summary": "$9 Try Gate removed. Freemium suite is the eval path: 1 GB free once per address (lifetime), then ~5¢/GB under cloud egress.",
+      "summary": "$9 Try Gate removed. Freemium suite is the eval path: 1 GB free once per address (lifetime), then ~5c/GB under cloud egress.",
       "tags": [
         "pricing",
         "freemium",

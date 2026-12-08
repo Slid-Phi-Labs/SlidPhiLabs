@@ -101,7 +101,7 @@ const SNAPSHOT = {
   tryouts: {
     active: true,
     rule: "From now until one week before open registration: tryouts and competitions.",
-    charter: "§5.2",
+    charter: "sec5.2",
     ends: "week_before_open_registration",
     counts_as_official_points: false,
     may_inform_seedings: true,
@@ -110,7 +110,7 @@ const SNAPSHOT = {
   steady_state: {
     model: "quarterly",
     every_year: true,
-    charter: "§5.3",
+    charter: "sec5.3",
     rule: "Every year going forward, competition is quarterly - Q1-Q3 ranking, Q4 archive.",
     ranking_quarters: ["Q1", "Q2", "Q3"],
     archive_quarter: "Q4",
@@ -210,7 +210,7 @@ const SNAPSHOT = {
       "GET /api/olympiad",
       'POST /api/x402-products { sku: "gao-entry", note: "agent:<id>" }',
       "Pay X-PAYMENT on 402 (USDC Solana or Base)",
-      "Join or create team (roster ≤50, ratio 30-70)",
+      "Join or create team (roster <=50, ratio 30-70)",
     ],
     human_enter: [
       "Open /olympiad or POST gao-entry via wallet/Stripe",
@@ -348,7 +348,7 @@ async function handler(req, res) {
         },
         next: [
           "Pay gao-entry ($1) via x402 or human Stripe when linked",
-          "Declare full roster ≤50 with ratio 30-70 before first counting event",
+          "Declare full roster <=50 with ratio 30-70 before first counting event",
           "Follow season events in olympiad.json",
         ],
         message:

@@ -62,7 +62,7 @@ from **ceedot-rock/lbr1** `main` (merged repeat PR #4 + walk PRs).
 Before `fly deploy`:
 
 ```bash
-# on a glibc≥2.39 host (see Dockerfile: node:20-trixie-slim)
+# on a glibc>=2.39 host (see Dockerfile: node:20-trixie-slim)
 cd /path/to/lbr1
 git pull origin main
 cargo build -p splb --release --bin lb

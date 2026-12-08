@@ -14,7 +14,7 @@
 
 ## Cancel remainders
 
-1. **Dual A∥B:** if \(a + b = 0\), both -> 0  
+1. **Dual A||B:** if \(a + b = 0\), both -> 0  
 2. **Cadence pairs:** pair \(i\) with \(i+33\), \(i+66\), \(i+999\) and mirror beats  
 3. **Adjacent inverse:** \(x_i = -x_{i+1}\) -> cancel  
 4. **Phase residual:** residualOf -> nearest integer attractor  

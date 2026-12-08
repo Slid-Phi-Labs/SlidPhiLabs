@@ -10,7 +10,7 @@
 |--------|------------------|
 | **Heart** | cool | love | loyalty | growth | face mode |
 | **Brain** | caution | curiosity | residual-first | domain supremacy | teach/war |
-| **St. Peter's cloak** | depth ≈ 12 | collapse -> 0 | aperiodicity forced | open vs guard |
+| **St. Peter's cloak** | depth ~= 12 | collapse -> 0 | aperiodicity forced | open vs guard |
 
 ## Effect on OmniWave / Web Codec
 

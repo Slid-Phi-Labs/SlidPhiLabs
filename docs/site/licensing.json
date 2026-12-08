@@ -16,7 +16,7 @@
   "psi": {
     "model": "commercial_proprietary_seat",
     "why": "Best fit for a tokens-per-task / memory product sold as Meter/Org/Embed: copyright + trade secret + paid seat grant; no current-tree AGPL that would force source redistribution of the thrift/meter stack.",
-    "copyright": "© 2026 Slid Phi Labs, Inc. / Corey Ptaszenski",
+    "copyright": "(c) 2026 Slid Phi Labs, Inc. / Corey Ptaszenski",
     "license_file": "https://github.com/ceedot-rock/psi/blob/main/LICENSE",
     "historical_agpl_cutoff": "2026-10-28",
     "skus": {

@@ -160,7 +160,7 @@ export function computeQuote({
 
 export const PRICING_EXAMPLES = [
   { gb: 1, label: "1 GB", approx: "$0 (under first 1 GB free, lifetime)" },
-  { gb: 10, label: "10 GB", approx: "$0.45 (9 GB over x 5¢)" },
+  { gb: 10, label: "10 GB", approx: "$0.45 (9 GB over x 5c)" },
   { gb: 20, label: "20 GB on Pro", approx: "$0 (under 100 GB included)" },
-  { gb: 120, label: "120 GB on Pro", approx: "$4.00 (20 GB over at 20¢)" },
+  { gb: 120, label: "120 GB on Pro", approx: "$4.00 (20 GB over at 20c)" },
 ];

@@ -1,6 +1,6 @@
 /**
  * Gun-fire fingerprint store
- * ─────────────────────────────────────────────────────────
+ * -
  * When a barrel chamber fires, leave a PRINT - never the data.
  * dataset_print_id references that print set for later encode
  * (route / method / residual signature), not a data blob.

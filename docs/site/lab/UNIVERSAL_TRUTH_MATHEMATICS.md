@@ -50,7 +50,7 @@ dE + dC \approx 0 \quad;\quad \texttt{mirror\_error} \to 0
 Energy and cost mirror. Round-trip proof is law.  
 If decompress does not restore \(X\), the path is not sealed.
 
-### IV. Dual A∥B
+### IV. Dual A||B
 
 \[
 A \parallel B,\quad \text{tilt } \pm 33^\circ,\quad \text{offset, mirror, spin}

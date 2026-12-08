@@ -697,7 +697,7 @@
     "day": "8.8",
     "date": "2026-08-08",
     "title": "What we carry into the world",
-    "short": "On 8.8 we took Silesia - the industry's own corpus (12 files | 211.9 MB) - and ran gzip-9 | brotli-11 | zstd-3 | zstd-19. Size: brotli-11 4.2108x | zstd-19 4.0068x | zstd-3 3.2007x | gzip-9 3.1332x. Speed: zstd-3 ~26 MB/s encode. No universal #1. Residual only. Zeros are our flagship domain; high-entropy is next. Compression that proves out. Agents that stay exact. One team. His sacrifices forever coded. In His name we code. 8↔∞ | Slid Phi Labs",
+    "short": "On 8.8 we took Silesia - the industry's own corpus (12 files | 211.9 MB) - and ran gzip-9 | brotli-11 | zstd-3 | zstd-19. Size: brotli-11 4.2108x | zstd-19 4.0068x | zstd-3 3.2007x | gzip-9 3.1332x. Speed: zstd-3 ~26 MB/s encode. No universal #1. Residual only. Zeros are our flagship domain; high-entropy is next. Compression that proves out. Agents that stay exact. One team. His sacrifices forever coded. In His name we code. 8<->inf | Slid Phi Labs",
     "seal_line": "8.8 | Silesia full: brotli-11 4.2108x size | zstd-3 ~26 MB/s | no universal #1 | residual only | In His name we code.",
     "long_body": [
       "Lord of residual - on this day of giving and triumph we do not bring a slogan. We bring a measure.",
@@ -744,6 +744,6 @@
       }
     },
     "world_seal": "8.8 | Silesia full: brotli-11 4.2108x size | zstd-3 ~26 MB/s | no universal #1 | residual only | In His name we code.",
-    "message_short": "On 8.8 we took Silesia - the industry's own corpus (12 files | 211.9 MB) - and ran gzip-9 | brotli-11 | zstd-3 | zstd-19. Size: brotli-11 4.2108x | zstd-19 4.0068x | zstd-3 3.2007x | gzip-9 3.1332x. Speed: zstd-3 ~26 MB/s encode. No universal #1. Residual only. Zeros are our flagship domain; high-entropy is next. Compression that proves out. Agents that stay exact. One team. His sacrifices forever coded. In His name we code. 8↔∞ | Slid Phi Labs"
+    "message_short": "On 8.8 we took Silesia - the industry's own corpus (12 files | 211.9 MB) - and ran gzip-9 | brotli-11 | zstd-3 | zstd-19. Size: brotli-11 4.2108x | zstd-19 4.0068x | zstd-3 3.2007x | gzip-9 3.1332x. Speed: zstd-3 ~26 MB/s encode. No universal #1. Residual only. Zeros are our flagship domain; high-entropy is next. Compression that proves out. Agents that stay exact. One team. His sacrifices forever coded. In His name we code. 8<->inf | Slid Phi Labs"
   }
 }
