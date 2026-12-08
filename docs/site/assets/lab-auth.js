@@ -16,11 +16,14 @@
     history.replaceState({}, "", clean);
   }
 
+  // P0-3 fix: the JWT rides in #spl= same-origin ONLY. A cross-origin href
+  // is returned without any token — appending the token there leaked the
+  // session to arbitrary third-party origins.
   function withToken(href, token) {
     if (!href || !token) return href;
     try {
       const u = new URL(href, location.href);
-      if (u.origin === location.origin && u.hostname === location.hostname) return u.href;
+      if (u.origin !== location.origin) return u.href;
       u.hash = "spl=" + encodeURIComponent(token);
       return u.toString();
     } catch {
@@ -116,8 +119,27 @@
     });
   }
 
+  // P0-3 fix (meld decision: relative-path-only + same-origin): a ?next=
+  // value is honored only if it resolves, against the page URL, to this
+  // page's own origin over http/https. Anything else — absolute
+  // cross-origin URLs, protocol-relative URLs, javascript:/data: URLs,
+  // unparseable values — falls back to HOME + "/account". No allowlist to
+  // maintain; legitimate same-origin redirects keep working unchanged.
+  function safeNext(raw) {
+    const fallback = HOME + "/account";
+    if (!raw) return fallback;
+    try {
+      const u = new URL(raw, location.href);
+      if (u.origin !== location.origin) return fallback;
+      if (u.protocol !== "http:" && u.protocol !== "https:") return fallback;
+      return u.href;
+    } catch {
+      return fallback;
+    }
+  }
+
   function goAfter(token) {
-    const n = new URLSearchParams(location.search).get("next") || HOME + "/account";
+    const n = safeNext(new URLSearchParams(location.search).get("next"));
     location.href = withToken(n, token);
   }
 
