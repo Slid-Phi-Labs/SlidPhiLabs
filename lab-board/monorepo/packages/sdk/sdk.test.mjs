@@ -139,3 +139,17 @@ test("sdk SdkError shape", () => {
   assert.equal(err.message, "demo message");
   assert.equal(err.details.n, 1);
 });
+
+test("sdk error paths fail closed (rest-x47 pass 32)", async () => {
+  // Documented: mcpCall with an empty name throws SdkError("missing_tool").
+  await assert.rejects(() => mcpCall({ name: "" }), (err) => {
+    assert.equal(err.name, "SdkError");
+    assert.equal(err.code, "missing_tool");
+    return true;
+  });
+  // Observed: a malformed identity token is refused, never verified.
+  assert.deepEqual(verifyIdentity("garbage.token.here"), {
+    ok: false,
+    reason: "malformed",
+  });
+});

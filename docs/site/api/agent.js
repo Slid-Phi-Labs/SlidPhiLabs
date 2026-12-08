@@ -234,7 +234,7 @@ export default async function handler(req, res) {
       forever_cut: true,
       gift: "MOTIS · anyone submit · anyone take · 100 years",
       note:
-        "TEACHAiD suspended / not on sale / residual. Host stopped; restart-or-sunset pending. Do not cite teachaid.fly.dev as live.",
+        "TEACHAiD product suspended / not on sale / residual, pending an owner revive-or-retire decision. The app itself answers live at teachaid.fly.dev (host outside the lab Fly account; verified 2026-12-07, tests 419/419). Sale status and app liveness are different facts; do not conflate them.",
     },
     platform: {
       map: "https://www.slidphilabs.com/platform.json",
