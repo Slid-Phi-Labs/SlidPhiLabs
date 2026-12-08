@@ -208,3 +208,7 @@ Full records in `pulls.jsonl`. Rule in `README.md`.
 - Governance: unique non-human identity, least-privilege short-lived credentials, human principal/actor chain, policy-as-code, approval gates, trajectory audit, continuous monitoring and red-teaming. NIST/CSA coverage says end-to-end monitoring remains uncommon.
 - MCP/tool control: OAuth authenticates but does not authorize intent; per-tool/task authorization, audience-bound short-lived tokens, sandboxing and prompt-injection defenses must sit outside the model.
 - Inference control: attribute every call to tenant/agent/task; hard step/tool/token budgets fail closed; route by step complexity; judge routing with cost per successful task, including retries and failed runs.
+
+## 2026-12-07 - Okta partnership diligence
+
+- 186 Tavily results deposited (queries: Charlie Webb identity, Okta leadership/financials/M&A, Okta for AI Agents, XAA ecosystem, partner leadership). Report: `docs/partnerships/OKTA-FULL-REPORT-2026-12-07.md`.
