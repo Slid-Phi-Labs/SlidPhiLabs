@@ -1,13 +1,29 @@
 {
   "service": "Slid Phi Labs - Weekly Blog",
   "version": "1.0.0",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "canonical": "https://www.slidphilabs.com/blog",
   "social": {
     "x": "https://x.com/slidphilabs",
     "handle": "@slidphilabs"
   },
   "posts": [
+    {
+      "id": "2026-12-08-better-loop",
+      "week_of": "2026-12-08",
+      "published": "2026-12-08",
+      "title": "Better_Loop by Slid Phi Labs",
+      "slug": "2026-12-08-better-loop",
+      "url": "https://www.slidphilabs.com/blog/2026-12-08-better-loop",
+      "summary": "Audit -> one fix -> measure -> journal. Seal with receipts. betterment-loop 0.3.1 harness dogfooded on ArN, CuNi, site, outreach. Seat 2,500 tokens ()/mo.",
+      "tags": [
+        "better-loop",
+        "betterment",
+        "lab",
+        "arn",
+        "cuni"
+      ]
+    },
     {
       "id": "2026-12-07-warrant-attenuation",
       "week_of": "2026-12-07",
