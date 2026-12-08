@@ -8,6 +8,12 @@ vaulted passwords) — everything about *this* deal's terms remains an open
 question until the thread is in hand. Companion negotiation doc:
 [OKTA-WORKUP-2026-12-07.md](OKTA-WORKUP-2026-12-07.md).
 
+**Update later 2026-12-07:** Corey spoke with Charlie Webb. Charlie said
+his AE will contact Corey directly the same day. This supports the
+SDR/inside-sales → AE handoff read below; Charlie remains the entry point,
+not the partnership decision-maker. Call prep:
+[OKTA-AE-CALL-PREP-2026-12-07.md](OKTA-AE-CALL-PREP-2026-12-07.md).
+
 # Half 1 — People and company
 
 ## Charlie Webb (our named contact) — identity assessment
