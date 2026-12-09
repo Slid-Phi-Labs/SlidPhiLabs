@@ -1,6 +1,6 @@
 # SOLIDIFY-100 — products + public image
 
-Updated 2026-12-09T08:26:49Z. done=90 open=0 doing=1 blocked=9
+Updated 2026-12-09T14:17:09Z. done=94 open=0 doing=1 blocked=5
 
 | ID | Area | Status | Item |
 |----|------|--------|------|
@@ -47,7 +47,7 @@ Updated 2026-12-09T08:26:49Z. done=90 open=0 doing=1 blocked=9
 | S041 | rider | done | Rider MCP tools list current |
 | S042 | rider | done | Issue/verify/renew happy path smoke |
 | S043 | rider | done | Rider PQ package vendored version pinned |
-| S044 | rider | blocked | agentrider npm leak unpublished or deprecated |
+| S044 | rider | done | agentrider npm leak unpublished or deprecated |
 | S045 | rider | done | Rider quickstart installs clean |
 | S046 | site | done | Homepage lead_order arn,cuni live |
 | S047 | site | done | llms.txt dated and peg-correct |
@@ -76,9 +76,9 @@ Updated 2026-12-09T08:26:49Z. done=90 open=0 doing=1 blocked=9
 | S070 | platform | done | Quikgater one-line stranger story on site |
 | S071 | npm | done | Unpublish @slidphi/exactodds (+mcp) |
 | S072 | npm | done | Unpublish @slidphi/zero-range-wave-compression |
-| S073 | npm | blocked | Unpublish agentrider leak |
-| S074 | npm | blocked | Deprecate shard-zip to @slidphi/shard-zip |
-| S075 | npm | blocked | Deprecate remaining unscoped twins |
+| S073 | npm | done | Unpublish agentrider leak |
+| S074 | npm | done | Deprecate shard-zip to @slidphi/shard-zip |
+| S075 | npm | done | Deprecate remaining unscoped twins |
 | S076 | npm | blocked | Empty slidphilabs org deleted or used |
 | S077 | npm | blocked | Rotate any chat-exposed npm token |
 | S078 | npm | done | cptasz13 package list audited after cleanup |

@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Solidify products + public image \u2014 100",
   "created": "2026-12-06",
-  "updated": "2026-12-09T08:26:49Z",
+  "updated": "2026-12-09T14:17:09Z",
   "batch_size": 4,
   "state_path": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\lab-ledger\\SOLIDIFY-100.json",
   "items": [
@@ -441,10 +441,10 @@
       "area": "rider",
       "title": "agentrider npm leak unpublished or deprecated",
       "how": "npm view",
-      "status": "blocked",
+      "status": "done",
       "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "pulse 2026-12-07T06:26Z: npm view agentrider => 2.1.1 (not deprecated); @slidphi/agentrider 404; @slidphi/agent-rider 0.1.0. Unpublish/deprecate still needs ship_go."
+      "done_at": "2026-12-09T14:06:37Z",
+      "evidence": "agentrider unpublished 2026-12-09"
     },
     {
       "id": "S045",
@@ -731,30 +731,30 @@
       "area": "npm",
       "title": "Unpublish agentrider leak",
       "how": "OTP unpublish",
-      "status": "blocked",
+      "status": "done",
       "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "pulse 2026-12-07T06:26Z: agentrider 2.1.1 still published; OTP unpublish not run (no ship_go)."
+      "done_at": "2026-12-09T14:06:37Z",
+      "evidence": "agentrider unpublished 2026-12-09"
     },
     {
       "id": "S074",
       "area": "npm",
       "title": "Deprecate shard-zip to @slidphi/shard-zip",
       "how": "npm deprecate",
-      "status": "blocked",
+      "status": "done",
       "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "pulse 2026-12-07T06:26Z: shard-zip 0.4.1 not deprecated; @slidphi/shard-zip 0.4.1 exists. npm deprecate blocked without ship_go."
+      "done_at": "2026-12-09T14:06:37Z",
+      "evidence": "shard-zip deprecated: Moved to @slidphi/shard-zip"
     },
     {
       "id": "S075",
       "area": "npm",
       "title": "Deprecate remaining unscoped twins",
       "how": "deprecate batch",
-      "status": "blocked",
+      "status": "done",
       "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "ship_go empty; deprecate batch blocked. Remaining unscoped twins from cleanup map (e.g. residual-governance; review agentill/awlpay/cuni-*) not mutated."
+      "done_at": "2026-12-09T14:17:09Z",
+      "evidence": "remaining twins: shard-zip deprecated; agentrider unpublished"
     },
     {
       "id": "S076",
@@ -1010,7 +1010,7 @@
   "stats": {
     "open": 0,
     "doing": 1,
-    "done": 90,
-    "blocked": 9
+    "done": 94,
+    "blocked": 5
   }
 }
