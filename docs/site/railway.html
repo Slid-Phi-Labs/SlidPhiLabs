@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
+  <title>Deploy Agent Rider Gate on Railway | Slid Phi Labs</title>
+  <meta name="description" content="One-click Railway template that gives any AI agent a signed spend cap, checks each action before it runs, and files a signed receipt for every decision."/>
+  <link rel="canonical" href="https://www.slidphilabs.com/railway"/>
+  <meta property="og:title" content="Deploy Agent Rider Gate on Railway"/>
+  <meta property="og:url" content="https://www.slidphilabs.com/railway"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <meta property="og:description" content="Spend caps, pre-action checks and signed receipts for AI agents, in one click on Railway."/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Deploy Agent Rider Gate on Railway"/>
+  <meta name="twitter:description" content="Spend caps, pre-action checks and signed receipts for AI agents, in one click on Railway."/>
+  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Deploy Agent Rider Gate on Railway","description":"How to deploy Agent Rider Gate on Railway with one click and wire an AI agent to it.","url":"https://www.slidphilabs.com/railway","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"publisher":{"@type":"Organization","name":"Slid Phi Labs, Inc."},"inLanguage":"en"}</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=54"/>
+</head>
+<body>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">Agent Rider Gate | Railway template | open source</p>
+    <h1>Give your agent a spending limit in one click.</h1>
+    <p class="lede">Agent Rider Gate is a small service your AI agent asks before it acts. It checks the action against a signed spend cap (a Warrant), allows or refuses it, and files a signed receipt for every decision. Deploy it on Railway with one click: the gate, a Postgres database and every secret are set up for you.</p>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="https://railway.com/deploy/agent-rider-gate">Deploy on Railway</a>
+      <a class="spl-btn spl-btn-line" href="https://github.com/Slid-Phi-Labs/RiderVerse/tree/main/agent-rider-gate">Source code</a>
+      <a class="spl-btn spl-btn-line" href="/rider">About Agent Rider</a>
+    </p>
+
+    <section class="spl-prose spl-full" aria-labelledby="what-h">
+      <h2 id="what-h">What you get</h2>
+      <ul>
+        <li><strong>A hard cap.</strong> Each agent carries a Warrant: a signed permission slip with a dollar limit and an expiry. The gate never lets spending go past it, even when many calls arrive at once.</li>
+        <li><strong>A check before every action.</strong> The agent sends the action and its cost to the gate first, and only proceeds when the gate says yes.</li>
+        <li><strong>A receipt for every decision.</strong> Each allow or refusal is signed, chained to the one before it, and names the rule it was checked against by that rule's source hash. Change a receipt and the chain shows it.</li>
+      </ul>
+
+      <h2 id="deploy-h">Deploy it</h2>
+      <ol>
+        <li>Open the <a href="https://railway.com/deploy/agent-rider-gate">Agent Rider Gate template</a> and click <strong>Deploy Now</strong>. No values to fill in: Railway generates the three secrets and connects the gate to its Postgres over the private network.</li>
+        <li>Wait for both services to show <strong>Online</strong>. Railway only marks the gate online after its <code>/health</code> check confirms the database.</li>
+        <li>Open the gate service's <strong>Variables</strong> tab and copy <code>GATE_ADMIN_TOKEN</code>. Keep it private: it is what mints Warrants.</li>
+      </ol>
+
+      <h2 id="use-h">Wire up your agent</h2>
+      <p>Mint a Warrant for an agent. This one allows $25.00 over 24 hours:</p>
+      <pre><code>curl -X POST https://YOUR-GATE.up.railway.app/v1/warrants \
+  -H "Authorization: Bearer $GATE_ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"agent_id":"research-agent","max_cents":2500,"ttl_seconds":86400}'</code></pre>
+      <p>Give the returned <code>warrant</code> to the agent. Before each paid action, the agent asks the gate:</p>
+      <pre><code>curl -X POST https://YOUR-GATE.up.railway.app/v1/check \
+  -H "Content-Type: application/json" \
+  -d '{"warrant": WARRANT_JSON, "workflow_id": "run-42",
+       "action": {"name": "buy_api_credits", "vendor": "example"},
+       "amount_cents": 300,
+       "rule_source": "amount_cents &lt;= remaining_cap"}'</code></pre>
+      <p>The reply says <code>allow</code> true or false and carries <code>remaining_cents</code>, the rule's <code>rule_source_hash</code> and a signed <code>receipt</code>. The agent acts only on <code>allow: true</code>.</p>
+
+      <h2 id="audit-h">Check the record</h2>
+      <ul>
+        <li><code>POST /v1/receipts/verify</code> with a receipt confirms its signature and that it is on file.</li>
+        <li><code>GET /v1/workflows/{id}/receipts</code> with the admin token returns the whole chain for one run, refusals included.</li>
+      </ul>
+
+      <h2 id="vars-h">Settings</h2>
+      <ul>
+        <li><code>DATABASE_URL</code>: set automatically to the bundled Postgres.</li>
+        <li><code>WARRANT_SIGNING_SECRET</code>, <code>RECEIPT_SIGNING_SECRET</code>, <code>GATE_ADMIN_TOKEN</code>: generated per deploy, 64 characters each. Changing the Warrant secret revokes every outstanding Warrant.</li>
+        <li><code>WARRANT_MAX_TTL_SECONDS</code> (optional): the longest Warrant lifetime the gate will mint. Default 86400 (24 hours).</li>
+      </ul>
+
+      <h2 id="license-h">License</h2>
+      <p>Agent Rider Gate is open source under AGPL-3.0-or-later, or the Slid Phi Labs Commercial License for teams that cannot use AGPL. See <a href="/licensing">licensing</a>.</p>
+    </section>
+  </main>
+  <script src="/assets/chrome.js?v=54" defer></script>
+</body>
+</html>

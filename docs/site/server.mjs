@@ -93,6 +93,7 @@ const REWRITES = {
   "/about": "/about.html",
   "/about/": "/about.html",
   "/chamber": "/chamber.html",
+  "/railway": "/railway.html",
   "/chamber/": "/chamber.html",
   "/sios": "/sios.html",
   "/sios/": "/sios.html",
