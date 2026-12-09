@@ -29,3 +29,15 @@ test("new flagship destinations are routed and discoverable", () => {
   assert.equal(benchmark.length, 12);
   assert.equal(benchmark[0].name, "diamond_hub_c");
 });
+
+test("homepage puts proof before payment and links the new destinations", () => {
+  const site = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const home = readFileSync(join(site, "index.html"), "utf8");
+  const proof = home.indexOf('href="#start">Try a free proof</a>');
+  const start = home.indexOf('id="start"');
+  const prices = home.indexOf('class="spl-prices"');
+  assert.ok(proof >= 0 && start > proof && prices > start);
+  for (const slug of ["atlas", "nature-27", "loops"]) {
+    assert.match(home, new RegExp(`href="/${slug}/"`));
+  }
+});
