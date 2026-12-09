@@ -1,5 +1,5 @@
 /**
- * pccz archive roundtrip — local, no network.
+ * pccz archive roundtrip - local, no network.
  * Tests the real packArchive/parseArchive/crc32/isPccz code path.
  */
 import { test } from "node:test";

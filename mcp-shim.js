@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * mcp-shim.js — Slid Phi Labs MCP stdio shim.
+ * mcp-shim.js - Slid Phi Labs MCP stdio shim.
  *
  * A tiny public proxy that Glama (or any MCP host) can build and start.
  * It speaks MCP over stdio and forwards tools/list + tools/call to the

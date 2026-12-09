@@ -1,5 +1,5 @@
 /**
- * Feedback hub — POST /api/feedback-submit
+ * Feedback hub - POST /api/feedback-submit
  * kinds: partner | loi | investor | comment | suggestion | donate-note
  * Logs to Notion Notes for Grok when NOTION_TOKEN is set; always accepts payload.
  */
@@ -110,7 +110,7 @@ export default async function handler(req, res) {
     suggestion: "SUGGESTION",
     "donate-note": "DONATE-NOTE",
   };
-  const title = `SITE ${labels[kind]} — ${name || email || "anon"} — ${new Date().toISOString().slice(0, 10)}`;
+  const title = `SITE ${labels[kind]} - ${name || email || "anon"} - ${new Date().toISOString().slice(0, 10)}`;
   const note = [
     `kind: ${kind}`,
     name && `name: ${name}`,
@@ -128,7 +128,7 @@ export default async function handler(req, res) {
   try {
     notion = await notionCreate(title, note);
   } catch (e) {
-    // Still accept — lab can recover from logs if Notion fails
+    // Still accept - lab can recover from logs if Notion fails
     notion = { ok: false, reason: String(e.message || e) };
   }
 
@@ -138,11 +138,11 @@ export default async function handler(req, res) {
     logged: !!notion.ok,
     message:
       kind === "loi"
-        ? "Thanks — we received your LOI interest and will follow up by email."
+        ? "Thanks - we received your LOI interest and will follow up by email."
         : kind === "partner"
-          ? "Thanks — partner note received. We will review and reply."
+          ? "Thanks - partner note received. We will review and reply."
           : kind === "investor"
-            ? "Thanks — investor note received. We will follow up if there is a fit."
-            : "Thanks — your note is in. We read every one.",
+            ? "Thanks - investor note received. We will follow up if there is a fit."
+            : "Thanks - your note is in. We read every one.",
   });
 }

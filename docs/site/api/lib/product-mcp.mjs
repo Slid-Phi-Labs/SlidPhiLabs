@@ -4,7 +4,7 @@
  *
  * Every named lab product gets a `spl_<product>` tool with an `op` argument.
  * Engines reuse existing libs; live adapters fail closed when unset.
- * Do not invent prices here — cards point at /pay and pricing.json SKUs.
+ * Do not invent prices here - cards point at /pay and pricing.json SKUs.
  */
 import { createHash } from "node:crypto";
 import { buildDepotReceipt, defaultDepotPrice, DEPOT_FREE_BYTES, DEPOT_OPS } from "./depot-receipts.mjs";
@@ -66,14 +66,14 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_arn",
     ops: ["card", "discover"],
     page: SITE + "/mcp-service",
-    note: "ArN — Agent Commerce Network — hosted MCP at /mcp (branding ArN, not ACN)",
+    note: "ArN - Agent Commerce Network - hosted MCP at /mcp (branding ArN, not ACN)",
   },
   {
     id: "arp",
     tool: "spl_arp",
     ops: ["layers", "card"],
     page: SITE + "/acp",
-    note: "ArP — Agent Commerce Protocol layers (branding ArP, not ACP/AcP)",
+    note: "ArP - Agent Commerce Protocol layers (branding ArP, not ACP/AcP)",
   },
   {
     id: "rider",
@@ -87,7 +87,7 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_warrant",
     ops: ["card", "tools", "seats"],
     page: SITE + "/warrant",
-    note: "Spend mandate — use spl_warrant_* family for issue/verify/reserve/receipt",
+    note: "Spend mandate - use spl_warrant_* family for issue/verify/reserve/receipt",
   },
   {
     id: "chamber",
@@ -101,7 +101,7 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_pcc",
     ops: ["compress", "decompress", "quote", "card"],
     page: SITE + "/pcc",
-    note: "Hosted lossless compression — also spl_compress / spl_quote",
+    note: "Hosted lossless compression - also spl_compress / spl_quote",
   },
   {
     id: "trustream",
@@ -115,7 +115,7 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_cuni",
     ops: ["card", "tools", "studio"],
     page: SITE + "/cuni",
-    note: "Exactness — use translate/check/audit CuNi tools and cuni_bank",
+    note: "Exactness - use translate/check/audit CuNi tools and cuni_bank",
   },
   {
     id: "psi",
@@ -185,7 +185,7 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_teachaid",
     ops: ["card"],
     page: SITE + "/teachaid",
-    note: "Suspended residual campus app — not on sale; host stopped",
+    note: "Suspended residual campus app - not on sale; host stopped",
   },
   {
     id: "labpass",
@@ -206,7 +206,7 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_tollkeeper",
     ops: ["list", "card"],
     page: SITE + "/rider",
-    note: "Rider toll tools — call pcc-compress, exactodds-draw, chamber-seal, …",
+    note: "Rider toll tools - call pcc-compress, exactodds-draw, chamber-seal, ...",
   },
   {
     id: "arn_mcp",
@@ -441,7 +441,7 @@ async function callPcc(op, args, req, deps) {
   if (op === "card") {
     return cardFor("pcc", {
       free: "first 1 GB once per address (lifetime)",
-      after: "$0.05/GB suite after-rate on pps; compress door may differ — use spl_quote",
+      after: "$0.05/GB suite after-rate on pps; compress door may differ - use spl_quote",
     });
   }
   if (op === "quote") {
@@ -520,7 +520,7 @@ export const PRODUCT_TOOLS = Object.freeze([
     },
     ["op"],
   ),
-  tool("spl_cuni", "CuNi product door. op=card|tools|studio. Runtime verbs: translate, check, audit, cuni_bank, …", { op: opProp(["card", "tools", "studio"]) }, ["op"]),
+  tool("spl_cuni", "CuNi product door. op=card|tools|studio. Runtime verbs: translate, check, audit, cuni_bank, ...", { op: opProp(["card", "tools", "studio"]) }, ["op"]),
   tool(
     "spl_psi",
     "PSI / Meter product door. op=card|seats. Source is commercial/private; seats via psi-meter SKUs.",
@@ -596,7 +596,7 @@ export const PRODUCT_TOOLS = Object.freeze([
     { op: opProp(["validate_slug", "card"]), slug: { type: "string" }, name: { type: "string" } },
     ["op"],
   ),
-  tool("spl_teachaid", "TeachAid product door. op=card. Suspended residual — not on sale.", { op: opProp(["card"]) }, ["op"]),
+  tool("spl_teachaid", "TeachAid product door. op=card. Suspended residual - not on sale.", { op: opProp(["card"]) }, ["op"]),
   tool("spl_labpass", "Lab Pass product door. op=card|seats.", { op: opProp(["card", "seats"]) }, ["op"]),
   tool("spl_trugame", "TRUgame product door. op=card.", { op: opProp(["card"]) }, ["op"]),
   tool(
@@ -740,8 +740,8 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
             "psi-org": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-org" },
             "psi-embed-grant": { usd: 490, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
           },
-          source: "private commercial — https://github.com/Slid-Phi-Labs/psi (private)",
-          interlink: "local mesh under ~/.psi/a2a — not exposed on this MCP host",
+          source: "private commercial - https://github.com/Slid-Phi-Labs/psi (private)",
+          interlink: "local mesh under ~/.psi/a2a - not exposed on this MCP host",
         });
       }
       break;
@@ -783,14 +783,14 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
           fly: "teachaid (historical)",
           status: "suspended",
           on_sale: false,
-          note: "Residual campus app — host stopped; not on sale",
+          note: "Residual campus app - host stopped; not on sale",
         });
       }
       break;
     case "labpass":
       if (op === "card" || op === "seats") {
         return cardFor("labpass", {
-          note: "Bundle seat — buy via /pay and catalog; includes product doors per grant",
+          note: "Bundle seat - buy via /pay and catalog; includes product doors per grant",
           seats: {
             "lab-pass": { usd: 899, period: "year", pay: SITE + "/pay?sku=lab-pass", tokens: 89900 },
           },
@@ -798,7 +798,7 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
       }
       break;
     case "trugame":
-      if (op === "card") return cardFor("trugame", { sku: "undecided — see catalog" });
+      if (op === "card") return cardFor("trugame", { sku: "undecided - see catalog" });
       break;
     case "tollkeeper":
       if (op === "card" || op === "list") {

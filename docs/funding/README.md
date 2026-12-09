@@ -1,10 +1,10 @@
-# Seed packet · Slid Phi Labs
+# Seed packet | Slid Phi Labs
 
 **Date:** 2026-09-06  
-**Founder:** Corey Ptaszenski · Cherry Hill, NJ · corey@slidphilabs.com · https://www.slidphilabs.com  
+**Founder:** Corey Ptaszenski | Cherry Hill, NJ | corey@slidphilabs.com | https://www.slidphilabs.com  
 **Legal:** Delaware C-corp file 10826980; EIN on file with company (digits not in this repo). Host still fills Stripe totals. Do not invent revenue.
 
-This folder is the lab’s public-honest seed kit. No “#1 compressor.” The private encoder stays private. Public product is **PCC**. pulsar is the public GPLv3 cousin.
+This folder is the lab's public-honest seed kit. No "#1 compressor." The private encoder stays private. Public product is **PCC**. pulsar is the public GPLv3 cousin.
 
 | File | Use |
 |------|-----|
@@ -19,9 +19,9 @@ This folder is the lab’s public-honest seed kit. No “#1 compressor.” The p
 | Target | Status | Why |
 |--------|--------|-----|
 | **Y Combinator Winter 2027** | **Open.** On-time deadline **2 Nov 2026, 8pm PT**. $500k standard deal. | Solo founder is allowed. Product is live. Needs Corey video + Stripe truth. |
-| **NJ Innovation Fellows Cohort III** | Opens **9 Sep 2026**, due **4 Dec 2026**. Up to $400k income replacement. | **Skip.** Requires **≥3 full-time founders**. We are one person. Do not fake a team. |
+| **NJ Innovation Fellows Cohort III** | Opens **9 Sep 2026**, due **4 Dec 2026**. Up to $400k income replacement. | **Skip.** Requires **>=3 full-time founders**. We are one person. Do not fake a team. |
 | **CSIT Catalyst R&D Voucher** | Rolling. Up to $40k. No fee. | Only if we need NJ university / lab equipment. Not general seed. |
-| **CSIT Catalyst Seed Grant** | Periodic (~Q2). $75–150k. | Prep for the next round. Not open as a general check today. |
+| **CSIT Catalyst Seed Grant** | Periodic (~Q2). $75-150k. | Prep for the next round. Not open as a general check today. |
 | **NSF SBIR Phase I** | Federal. ~$275k typical. | Separate science proposal. Outline later; not a weekend submit. |
 | **Angels (parallel)** | Anytime | One-pager + Stripe numbers. No spam lists. |
 
@@ -29,7 +29,7 @@ This folder is the lab’s public-honest seed kit. No “#1 compressor.” The p
 
 1. Last 30 days Stripe + x402 **exact** dollars (or $0).  
 2. Entity name and state (LLC / corp / none).  
-3. Whether Corey can be in San Francisco Jan–Mar 2027 for YC.  
+3. Whether Corey can be in San Francisco Jan-Mar 2027 for YC.  
 4. One-minute webcam video (all founders = Corey).  
 
 Until (1) is filled, applications say **pre-revenue / revenue not disclosed**, never a made-up MRR.

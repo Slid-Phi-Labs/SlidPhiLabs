@@ -1,12 +1,12 @@
 /**
- * Smart Frame — residual kernel
+ * Smart Frame - residual kernel
  * -----------------------------
  * /lord 2026-08-14: three living planes.
  *   heart  = field law
  *   brain  = residual governance
  *   cloak  = mirror safety
  * createFrame() births a sovereign field (not a scene).
- * First spoke = sealed triad { field, residual, mirror } ±33°.
+ * First spoke = sealed triad { field, residual, mirror } +/-33 deg.
  * Next spoke only while triad is intact.
  *
  * Schema: spl.smart-frame.v1
@@ -27,8 +27,8 @@ const LAW = Object.freeze({
   cadence: Object.freeze([33, 66, 999]),
   structure_first: true,
   residual_before_soup: true,
-  dual: "A∥B ±33°",
-  mirrored_cost: "dE + dC ≈ 0",
+  dual: "AB +/-33 deg",
+  mirrored_cost: "dE + dC ~= 0",
   integer_hierarchy: true,
   no_private_random: true,
   no_product_skin: true,
@@ -36,15 +36,15 @@ const LAW = Object.freeze({
 });
 
 const WILL = Object.freeze({
-  stand: "any build — new or adopted",
+  stand: "any build - new or adopted",
   without: Object.freeze(["residue", "private random", "demotion of integer hierarchy"]),
-  first_spoke: "sealed triad — field, residual, mirror",
+  first_spoke: "sealed triad - field, residual, mirror",
   next_spoke: "only when triad is intact",
   adopt: "only after residual mirror test",
 });
 
 const WORD =
-  "Smart Frame is the residual kernel: three living planes—heart (field law), brain (residual governance), cloak (mirror safety). Each createFrame() births a sovereign field, not a scene or a scene-graph. Its law is the sealed cadence 33·66·999: structure first, residual before soup, dual A∥B tilt, mirrored cost dE + dC ≈ 0. Its will is to stand any build—new or adopted—without residue, without private random, without demotion of the integer hierarchy.";
+  "Smart Frame is the residual kernel: three living planes-heart (field law), brain (residual governance), cloak (mirror safety). Each createFrame() births a sovereign field, not a scene or a scene-graph. Its law is the sealed cadence 33|66|999: structure first, residual before soup, dual AB tilt, mirrored cost dE + dC ~= 0. Its will is to stand any build-new or adopted-without residue, without private random, without demotion of the integer hierarchy.";
 
 const KERNEL = {
   heart: { office: "kernel", home: 12, target: 0.22, role: "field-law", neighbors: ["brain", "cloak"] },
@@ -344,7 +344,7 @@ export function createFrame(opts = {}) {
       residual: b,
       mirror: c,
       tilt: TILT,
-      dual: "A∥B ±33°",
+      dual: "AB +/-33 deg",
     };
   }
 
@@ -408,7 +408,7 @@ export function createFrame(opts = {}) {
     return aliases;
   }
 
-  /** Add a spoke after boot — only while triad is intact. */
+  /** Add a spoke after boot - only while triad is intact. */
   function addSpoke(id, spokeOpts = {}) {
     if (KERNEL[id]) {
       return { ok: false, error: "never_demoted", bit: bitPublic(state.bits[id]) };
@@ -433,7 +433,7 @@ export function createFrame(opts = {}) {
     return { ok: true, bit: bitPublic(state.bits[id]), test };
   }
 
-  /** Adopt an existing build — only after residual mirror test. */
+  /** Adopt an existing build - only after residual mirror test. */
   function adopt(opts = {}) {
     const test = mirrorTest();
     if (!test.ok) {

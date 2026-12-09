@@ -1,4 +1,4 @@
-/* Homepage project carousel — vanilla JS, no dependencies.
+/* Homepage project carousel - vanilla JS, no dependencies.
    Pattern: W3C APG grouped carousel; accessibility.build carousel guidance.
    No auto-advance; the prev/next buttons and the dot picker are the primary
    path. Left/Right keys and touch swipe are conveniences. Focus never moves

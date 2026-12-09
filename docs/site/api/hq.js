@@ -126,7 +126,7 @@ export function buildHqCheckoutParams({ origin, slug, email, priceId }) {
     params.set("line_items[0][price_data][product_data][name]", "AgentHQ");
     params.set(
       "line_items[0][price_data][product_data][description]",
-      "AgentHQ hosted dashboard — $29.99/mo, cancel anytime"
+      "AgentHQ hosted dashboard - $29.99/mo, cancel anytime"
     );
   }
   // Stripe retired payment_method_types on Checkout Sessions; Dashboard defaults apply.
@@ -401,7 +401,7 @@ export default async function hqHandler(req, res) {
     writeRecord(v.slug, rec);
     return send(res, 200, { ok: true, settings: rec.settings });
   }
-  // Coordination room — human monitors N agents in one HQ chat window.
+  // Coordination room - human monitors N agents in one HQ chat window.
   if (req.method === "GET" && action === "coord_history") {
     const v = validateSlug(q.get("name"));
     if (!v.ok) return send(res, 400, { ok: false, reason: "bad_name" });

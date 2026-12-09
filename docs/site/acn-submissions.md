@@ -10,7 +10,7 @@ with publisher creds pastes these; nothing here auto-posts.
 - Price: free tier 1 GB lifetime per IP; paid from $0.02/verb; seats from $8/mo
 - Receipt: signed JSON { stage, ok, tool, toolVersion, sha256/size/tx } per
   run step; x402 proofs are txHash + payerSig on Base/Solana
-- Endpoints: card GET /api/mcp · tools POST /mcp · catalog via spl_catalog
+- Endpoints: card GET /api/mcp | tools POST /mcp | catalog via spl_catalog
 
 ## Agent marketplaces
 

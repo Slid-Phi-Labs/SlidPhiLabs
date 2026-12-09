@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builder-law scholar runner — status, lookup, brief, review, ledger.
+"""Builder-law scholar runner - status, lookup, brief, review, ledger.
 
 Researches licenses/terms/grants, drafts cited briefs into briefs/.
 Writes nothing outside scope owns. Home override: LAW_HOME env var.
@@ -51,7 +51,7 @@ def sh(cmd, cwd):
 def status(run=sh):
     ok, git = run("git status --short", LAB)
     return "\n".join([
-        "SEAT: builder-law — licenses, terms, grant language. Drafts only.",
+        "SEAT: builder-law - licenses, terms, grant language. Drafts only.",
         "BRIEFS: %s" % ", ".join(sorted(
             f for f in os.listdir(_p("briefs")) if f.endswith(".md"))
             if os.path.isdir(_p("briefs")) else []),
@@ -77,7 +77,7 @@ def brief(topic, post=None):
     os.makedirs(_p("briefs"), exist_ok=True)
     path = _p("briefs", "%s-%s.md" % (time.strftime("%Y-%m-%d", time.gmtime()), slug))
     with open(path, "w", encoding="utf-8") as f:
-        f.write("# Brief (DRAFT — human approves before use): %s\n\n" % topic)
+        f.write("# Brief (DRAFT - human approves before use): %s\n\n" % topic)
         f.write("_Pulled %s. Every claim below needs its pull citation before use._\n\n" %
                 time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         f.write("```\n%s\n```\n" % out[:4000])

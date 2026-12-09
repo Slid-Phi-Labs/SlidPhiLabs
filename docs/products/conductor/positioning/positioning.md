@@ -1,17 +1,17 @@
-# Conductor — Positioning (consolidated, cycles 001–008)
+# Conductor - Positioning (consolidated, cycles 001-008)
 
 Status: DRAFT for owner review. No spend, no external send, no deployment or
 customer claim is made anywhere in this folder. Sources: conductor code and
 docs opened file-by-file; external products only from official pages opened
-2026-11-28 (see cycles 005–006). Detail lives in the cycle files; this is
+2026-11-28 (see cycles 005-006). Detail lives in the cycle files; this is
 the one-page synthesis.
 
 ## Buyer and job
 
 - **Buyer:** the eng/platform lead whose team already runs multiple coding
   agents on one codebase.
-- **Job:** one supervised lane per unit of agent work — intent → isolated
-  branch → automatic review → human approve/reject — so nothing reaches
+- **Job:** one supervised lane per unit of agent work - intent -> isolated
+  branch -> automatic review -> human approve/reject - so nothing reaches
   main unreviewed, unattributed, or over a spend cap.
   (Detail: [001-buyer.md](001-buyer.md), [002-jtbd.md](002-jtbd.md).)
 
@@ -26,7 +26,7 @@ Alternatives and banned lines: [003-pitch.md](003-pitch.md).
 
 ## Category
 
-**Agent control / governance layer for git work** — above generators (which
+**Agent control / governance layer for git work** - above generators (which
 write code) and above runtimes (which execute agents). It owns dispatch,
 identity & authority, the review/merge gate, and receipts with spend caps.
 It is not a model, not a generator, not an editor, not an agent runtime.
@@ -35,7 +35,7 @@ It is not a model, not a generator, not an editor, not an agent runtime.
 ## Differentiation
 
 - **Vs generation (Copilot / Devin / Cursor):** different layer, no quality
-  claim. Keep your generator; Conductor decides whether its work may land —
+  claim. Keep your generator; Conductor decides whether its work may land -
   under whose Rider seat, at what cap, with what receipt.
   ([005-vs-generation.md](005-vs-generation.md).)
 - **Vs Cloudflare Agents SDK:** the SDK gives an agent state, scheduling,
@@ -45,9 +45,9 @@ It is not a model, not a generator, not an editor, not an agent runtime.
 
 ## Proof stack
 
-Rider seats (who, clearance, scope) → Warrant caps (fan-out stops at 402
-with a REFUSE receipt) → heuristic review (secret `block`, fail-closed
-approve) → CuNi EXACT/REFUSE (byte-identical or refused with the diff) →
+Rider seats (who, clearance, scope) -> Warrant caps (fan-out stops at 402
+with a REFUSE receipt) -> heuristic review (secret `block`, fail-closed
+approve) -> CuNi EXACT/REFUSE (byte-identical or refused with the diff) ->
 a receipt per action. Each layer's limit travels with its claim.
 (Detail: [008-proof-stack.md](008-proof-stack.md).)
 
@@ -66,7 +66,7 @@ anyone who would run it with `ARN_AUTH_REQUIRED` off and call it governance.
   `package.json` (0.1.0, Apache-2.0); `src/index.ts` seat/cap lines via search.
 - Counts (command-run, not a test pass): 9 files in `src/`, 4 test files in
   `tests/`, 63 `test(/it(` grep hits. `npm test` was **not** run in this
-  track — it builds into the shared conductor checkout owned by the other
+  track - it builds into the shared conductor checkout owned by the other
   loop; the README's "52 tests, all green" line is therefore quoted intent,
   not a result observed here.
 - External: 4 official pages fetched HTTP 200 (GitHub Copilot docs,

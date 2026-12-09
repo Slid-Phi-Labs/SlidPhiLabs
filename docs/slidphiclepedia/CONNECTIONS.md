@@ -1,4 +1,4 @@
-# CONNECTIONS — every external connection, live or missing
+# CONNECTIONS - every external connection, live or missing
 
 Standing order (operator, 2026-10-28): whenever this seat finds it lacks a
 connection, it makes it. Where making it needs human identity, money, or

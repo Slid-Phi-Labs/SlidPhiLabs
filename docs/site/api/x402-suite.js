@@ -1,15 +1,15 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * SPL Pay Per Suite — agentic commerce (x402)
+ * SPL Pay Per Suite - agentic commerce (x402)
  *
  * Humans: Stripe on /pps
  * Agents: POST /api/x402-suite
- *   1) No payment → 402 + requirements (compatible with x402-client payFetch)
- *   2) X-PAYMENT / PAYMENT-SIGNATURE header → verify Solana SPL transfer → job intake
+ *   1) No payment -> 402 + requirements (compatible with x402-client payFetch)
+ *   2) X-PAYMENT / PAYMENT-SIGNATURE header -> verify Solana SPL transfer -> job intake
  *
  * Env:
  *   X402_PAY_TO          Solana recipient pubkey (required for live 402)
- *   X402_ASSET           SPL mint (default: USDC mainnet mint EPjFW… (override with X402_ASSET))
+ *   X402_ASSET           SPL mint (default: USDC mainnet mint EPjFW... (override with X402_ASSET))
  *   X402_NETWORK         solana-devnet | solana-mainnet-beta (default solana-mainnet-beta)
  *   X402_TOKEN_DECIMALS  default 6 (USDC)
  *   SOLANA_RPC_URL       RPC for send+confirm
@@ -101,7 +101,7 @@ function isSolanaNetwork(n) {
   return s.includes("solana") || s.startsWith("solana:");
 }
 
-/** USD cents → raw SPL integer string */
+/** USD cents -> raw SPL integer string */
 function centsToRawAmount(cents, decimals) {
   // amount = cents/100 * 10^decimals
   const whole = BigInt(cents);
@@ -131,7 +131,7 @@ function buildAccepts(quote) {
       asset: sol.asset,
       payTo: sol.payTo,
       resource: "spl-pay-per-suite",
-      description: `SPL Pay Per Suite · $${quote.amount_display} · Solana USDC`,
+      description: `SPL Pay Per Suite | $${quote.amount_display} | Solana USDC`,
       mimeType: "application/json",
       extra: { ...extra, chain: "solana" },
     });
@@ -144,7 +144,7 @@ function buildAccepts(quote) {
       asset: base.asset,
       payTo: base.payTo,
       resource: "spl-pay-per-suite",
-      description: `SPL Pay Per Suite · $${quote.amount_display} · Base USDC`,
+      description: `SPL Pay Per Suite | $${quote.amount_display} | Base USDC`,
       mimeType: "application/json",
       extra: { ...extra, chain: "base", eip3009: true },
     });
@@ -229,7 +229,7 @@ async function verifySolanaPayment(proof, expected) {
         { encoding: "base64", preflightCommitment: "confirmed", skipPreflight: false },
       ]);
     } catch (e) {
-      // may already be submitted — try extract signature via simulate or re-throw if no sig
+      // may already be submitted - try extract signature via simulate or re-throw if no sig
       const msg = String(e.message || e);
       if (/already|duplicate|been processed/i.test(msg) && sigOnly) {
         signature = sigOnly;
@@ -258,7 +258,7 @@ async function verifySolanaPayment(proof, expected) {
       }
       await new Promise((r) => setTimeout(r, 500));
     }
-    // optimistic accept if submitted (agentic latency) — still return signature
+    // optimistic accept if submitted (agentic latency) - still return signature
     return {
       ok: true,
       signature,
@@ -342,10 +342,10 @@ function discovery() {
       stripe_checkout: "POST /api/ppp-checkout",
     },
     flow: [
-      "POST /api/x402-suite with job JSON (no payment) → 402 + accepts[]",
+      "POST /api/x402-suite with job JSON (no payment) -> 402 + accepts[]",
       "Pay via x402-client payFetch or sign SPL transfer for maxAmountRequired",
       "Retry same POST with X-PAYMENT header (base64 payment proof)",
-      "200 + job_id — lab fulfills offline / email",
+      "200 + job_id - lab fulfills offline / email",
     ],
     payment: {
       scheme: "exact",
@@ -489,7 +489,7 @@ export default async function handler(req, res) {
   // Either rail is enough to take payment: Solana (X402_PAY_TO) or Base (X402_PAY_TO_BASE).
   const payTo = networkConfig().payTo || (baseConfig().enabled ? baseConfig().payTo : "");
 
-  // Free showcase — first 1 GB free once per IP, no x402 payment
+  // Free showcase - first 1 GB free once per IP, no x402 payment
   if (quote.free || quote.amount_cents === 0) {
     const jobId = "free_" + Date.now().toString(36);
     return json(res, 200, {
@@ -499,7 +499,7 @@ export default async function handler(req, res) {
       job_id: jobId,
       quote,
       message:
-        "First 1 GB of input is free once per IP — no payment. Job accepted for lab intake.",
+        "First 1 GB of input is free once per IP - no payment. Job accepted for lab intake.",
       access_url: "https://www.slidphilabs.com/access?product=suite-free&free=1",
     });
   }
@@ -524,7 +524,7 @@ export default async function handler(req, res) {
     });
   }
 
-  // Payment present — verify
+  // Payment present - verify
   let paymentResult = { ok: false };
   if (process.env.X402_DEV_BYPASS === "1" && devHdr === "ok") {
     paymentResult = { ok: true, signature: "dev-bypass", network: accept0.network, note: "X402_DEV_BYPASS" };
@@ -571,11 +571,11 @@ export default async function handler(req, res) {
   if (!spent.ok) {
     return json(res, 409, alreadyUsedResponse(spent.prior, requirements));
   }
-  const title = `X402-JOB ${id} · ${op} · ${tool}`;
+  const title = `X402-JOB ${id} | ${op} | ${tool}`;
   const detail = [
     `Job: ${id}`,
     `Rail: x402 agentic`,
-    `Email: ${email || "(none — agent job)"}`,
+    `Email: ${email || "(none - agent job)"}`,
     `Amount: $${quote.amount_display} (${quote.amount_cents} cents)`,
     `Token raw: ${accept0.maxAmountRequired}`,
     `Network: ${accept0.network}`,

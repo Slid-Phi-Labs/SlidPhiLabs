@@ -185,7 +185,7 @@
       "name": "TEACHAiD",
       "role": "teaching",
       "url": "https://www.slidphilabs.com/products",
-      "note": "Suspended. Residual campus app with a personal teacher that cites the textbook. Host stopped; restart-or-sunset pending. Historical plan sheet is archive only — do not treat as a live offer. https://www.slidphilabs.com/teachaid"
+      "note": "Suspended. Residual campus app with a personal teacher that cites the textbook. Host stopped; restart-or-sunset pending. Historical plan sheet is archive only - do not treat as a live offer. https://www.slidphilabs.com/teachaid"
     }
   ],
   "agent_centerpiece": {
@@ -239,7 +239,7 @@
         "actions": [
           "POST /api/x402-products {\"sku\":\"psi-meter\"}",
           "POST /api/x402-products {\"sku\":\"rider-solo\"}",
-          "HTTP 402 accepts[] (USDC on Base) → pay → retry with X-PAYMENT → claim_token / access_url"
+          "HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url"
         ],
         "honesty": "402 OK; live settle via XPay in flight. Do not invent a completed debit \u2014 XPay is in flight."
       },

@@ -10,14 +10,14 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-<title>Try Gate Access loop: pay → verify → instant seat — Slid Phi Labs Blog</title>
-<meta name="description" content="We closed the Try Gate delivery loop: Stripe session verify on Access unlocks an evaluation seat immediately — guide, checklist, entitlement JSON. Process without secret sauce."/>
+<title>Try Gate Access loop: pay -> verify -> instant seat - Slid Phi Labs Blog</title>
+<meta name="description" content="We closed the Try Gate delivery loop: Stripe session verify on Access unlocks an evaluation seat immediately - guide, checklist, entitlement JSON. Process without secret sauce."/>
 <link rel="canonical" href="https://www.slidphilabs.com/blog/2026-08-07-access-try-gate-loop"/>
 <link rel="me" href="https://x.com/slidphilabs"/>
 <meta name="robots" content="index,follow"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="Slid Phi Labs"/>
-<meta property="og:title" content="Try Gate Access loop: pay → verify → instant seat"/>
+<meta property="og:title" content="Try Gate Access loop: pay -> verify -> instant seat"/>
 <meta property="og:description" content="Instant evaluation seat after Stripe verify. Public demos unlocked. Private engines stay private."/>
 <meta property="og:url" content="https://www.slidphilabs.com/blog/2026-08-07-access-try-gate-loop"/>
 <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
@@ -25,8 +25,8 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@slidphilabs"/>
 <meta name="twitter:creator" content="@slidphilabs"/>
-<meta name="twitter:title" content="Try Gate Access loop closed — Slid Phi Labs"/>
-<meta name="twitter:description" content="Pay → verify → instant seat. No secret sauce dump."/>
+<meta name="twitter:title" content="Try Gate Access loop closed - Slid Phi Labs"/>
+<meta name="twitter:description" content="Pay -> verify -> instant seat. No secret sauce dump."/>
 <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta name="theme-color" content="#f7f6f2"/>
 <link rel="stylesheet" href="/assets/brand-header.css?v=50"/>
@@ -36,7 +36,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Try Gate Access loop: pay → verify → instant seat",
+  "headline": "Try Gate Access loop: pay -> verify -> instant seat",
   "datePublished": "2026-08-07",
   "author": { "@type": "Organization", "name": "Slid Phi Labs" },
   "publisher": { "@type": "Organization", "name": "Slid Phi Labs", "url": "https://www.slidphilabs.com/" },
@@ -62,29 +62,29 @@
       <a href="/about">About</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year · $200</a>
+      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
       <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
 
 <article class="wrap" style="padding:28px 0 8px" id="main">
-  <div class="badge">Weekly · commerce · access</div>
-  <h1>Try Gate Access loop: pay → verify → instant seat</h1>
-<p class="meta-line">Published <time datetime="2026-08-07">2026-08-07</time> · Same day as dual-surface platform ships</p>
+  <div class="badge">Weekly | commerce | access</div>
+  <h1>Try Gate Access loop: pay -> verify -> instant seat</h1>
+<p class="meta-line">Published <time datetime="2026-08-07">2026-08-07</time> | Same day as dual-surface platform ships</p>
   <p class="lead">We said the next move was one closed money loop. Here it is: <strong>$9 Try Gate</strong> now unlocks a real evaluation seat on Access the moment Stripe says paid.</p>
 
   <div class="prose">
     <h2>The loop (process)</h2>
     <ol>
       <li>Buyer opens <a href="/try">/try</a> and chips in $9 (Stripe).</li>
-      <li>Success lands on <code>/access?product=try-gate&amp;session=cs_…</code> (configure Payment Link success URL — see host note).</li>
+      <li>Success lands on <code>/access?product=try-gate&amp;session=cs_...</code> (configure Payment Link success URL - see host note).</li>
       <li><code>GET /api/access-verify</code> reads the Checkout Session.</li>
-      <li>If paid → <strong>instant</strong> deliverable: seat id, entitlement JSON download, eval guide, checklist, step links to web/standings/suite.</li>
-      <li>If full product SKU (CDDG, ZRW tiers) → paid confirmed + structured PACKAGE ACCESS email path for private install.</li>
+      <li>If paid -> <strong>instant</strong> deliverable: seat id, entitlement JSON download, eval guide, checklist, step links to web/standings/suite.</li>
+      <li>If full product SKU (CDDG, ZRW tiers) -> paid confirmed + structured PACKAGE ACCESS email path for private install.</li>
     </ol>
 
-    <h2>What “instant” means</h2>
+    <h2>What "instant" means</h2>
     <ul>
       <li>Entitlement JSON you can save (seat id, session, unlocks list)</li>
       <li><a href="/access/packs/try-gate/eval-guide.md">Evaluation guide</a></li>
@@ -94,7 +94,7 @@
     <p>What it does not mean: open-sourcing the vault. Licensed packages remain a separate buy + fulfillment step.</p>
 
     <h2>Why this is the process story</h2>
-    <p>Trust dies when “Access” means “email us forever.” Trust grows when payment maps to something you can hold in under a minute — even if that something is an evaluation seat rather than the private core.</p>
+    <p>Trust dies when "Access" means "email us forever." Trust grows when payment maps to something you can hold in under a minute - even if that something is an evaluation seat rather than the private core.</p>
 
     <div class="cta-row">
       <a class="btn btn-gold" href="/try">Try Gate $9</a>
@@ -104,7 +104,7 @@
   </div>
 
   <nav class="nav-posts">
-    <a href="/blog/2026-08-07-two-doors-one-lab">← Dual surfaces</a>
+    <a href="/blog/2026-08-07-two-doors-one-lab"><- Dual surfaces</a>
     <a href="/blog">All posts</a>
   </nav>
 </article>

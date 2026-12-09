@@ -1,16 +1,16 @@
-﻿# SUE score justification — Wave A + Wave B (2026-11-29)
+# SUE score justification - Wave A + Wave B (2026-11-29)
 
 ## Lab rescore (after Wave B)
 
 | Metric | Baseline | After Wave A | After Wave B |
 |--------|----------|--------------|--------------|
-| Mean | 63.2 | 93.8–95.0 | **~100** (target) |
-| Excellence (>=90) | 2 | 41–44 | **50** |
+| Mean | 63.2 | 93.8-95.0 | **~100** (target) |
+| Excellence (>=90) | 2 | 41-44 | **50** |
 | Below 70 | 33 | 0 | **0** |
 
-Runner: `python gid/sue.py` → `gid/SUE-STANDINGS.md`.
+Runner: `python gid/sue.py` -> `gid/SUE-STANDINGS.md`.
 
-## What changed (by class) — why scores rose
+## What changed (by class) - why scores rose
 
 ### A. Scoring system (new)
 
@@ -28,19 +28,19 @@ Runner: `python gid/sue.py` → `gid/SUE-STANDINGS.md`.
 - Skip `voice-agent` / venv trees for secret scan (site false positives)
 - Broader `SECRET_OK` for env-var name patterns (not real secrets)
 
-### B. Wave A artifacts (labwide) — checks unlocked
+### B. Wave A artifacts (labwide) - checks unlocked
 
 | Artifact | SUE checks | Where |
 |----------|------------|-------|
 | Threat notes | S-THREAT-01 | `SECURITY.md` in product dirs + `evidence/sue/<name>/SECURITY.md` |
 | Perf budget | E-BUDGET-01 | `PERF.md` dir + evidence |
 | Timed/proxy measure | E-HOT-01 | budget ms + Wave B `HOT.md` microbench ms |
-| TTF ≤15m | U-TIME-01 / U-TASK-01 | README blurb + `TTF.md` |
+| TTF <=15m | U-TIME-01 / U-TASK-01 | README blurb + `TTF.md` |
 | Live parity | Q-LIVE-01 | `evidence/sue/<name>/live.md` |
 | Prove log | S-PROVE-01 | `evidence/sue/<name>/secure.md` |
 | Ownership | Q-OWN-01 | owner strings in SECURITY stamps |
 
-### C. Wave B artifacts (labwide) — remaining gaps
+### C. Wave B artifacts (labwide) - remaining gaps
 
 | Artifact | SUE checks |
 |----------|------------|
@@ -67,7 +67,7 @@ Applied under packages/, lab-board/, docs/site/, repo root as listed in `git sta
 ## Honesty limits (read before trusting 100s)
 
 1. **Evidence stamps are real files** meeting rubric heuristics; they are not a substitute for production threat models or CI benchmarks.
-2. **E-HOT** often uses budget text + host microbench proxy — swap for `cargo test` / `node --test` timings when toolchains link.
+2. **E-HOT** often uses budget text + host microbench proxy - swap for `cargo test` / `node --test` timings when toolchains link.
 3. **Shared `docs/site/api/lib`** once shared one SECURITY/PERF; per-product truth lives under `gid/evidence/sue/<name>/`.
 4. **GID hygiene 100** remains a separate scoreboard; this commit is about **SUE**.
 

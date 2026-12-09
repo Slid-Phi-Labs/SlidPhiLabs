@@ -1,22 +1,22 @@
-# AdSwarm — autonomous advertising, human-gated publishing
+# AdSwarm - autonomous advertising, human-gated publishing
 
 See [CHARTER.md](CHARTER.md) for the mission, the five seats, and the iron
 gates. This file is the operator manual.
 
 ## Layout
 
-- `runner.py` — the whole loop: review, critic, approve, schedule, publish.
-- `adapters.py` — one publish interface per channel. Dry-run unless
+- `runner.py` - the whole loop: review, critic, approve, schedule, publish.
+- `adapters.py` - one publish interface per channel. Dry-run unless
   `ADSWARM_LIVE=1` plus that channel's credential env var.
-- `campaigns/` — one JSON per campaign: verifiable claims, banned words,
+- `campaigns/` - one JSON per campaign: verifiable claims, banned words,
   channels, length limits, cadence.
-- `warrants/` — what the swarm may do per campaign. Publish always needs
+- `warrants/` - what the swarm may do per campaign. Publish always needs
   a human approval on top.
-- `drafts/` — pieces with front-matter (`id`, `channel`, `claim_refs`,
+- `drafts/` - pieces with front-matter (`id`, `channel`, `claim_refs`,
   `status`). Never edited in place by another seat; revise as new files.
-- `approvals/` — human signatures. Never committed with keys; names only.
-- `outbox/` — dry-run publish landing zone.
-- `ledger.jsonl` — receipt per action. Auditability first.
+- `approvals/` - human signatures. Never committed with keys; names only.
+- `outbox/` - dry-run publish landing zone.
+- `ledger.jsonl` - receipt per action. Auditability first.
 
 ## Run
 

@@ -1,9 +1,9 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Universal payment rails for Slid Phi Labs.
- * Humans → Stripe Checkout (card, wallets, bank, BNPL when Stripe enables them) + invoice/wire.
- * Agents → x402 (Base USDC; Solana only when PAY_SOLANA_ADDRESS / X402_PAY_TO is set).
- * Anyone → manual crypto addresses + invoice email.
+ * Humans -> Stripe Checkout (card, wallets, bank, BNPL when Stripe enables them) + invoice/wire.
+ * Agents -> x402 (Base USDC; Solana only when PAY_SOLANA_ADDRESS / X402_PAY_TO is set).
+ * Anyone -> manual crypto addresses + invoice email.
  *
  * Env (optional overrides):
  *   STRIPE_SECRET_KEY | STRIPE_RESTRICTED_KEY
@@ -43,7 +43,7 @@ export const STRIPE_CHECKOUT_METHODS_FALLBACK = [
 
 /** Human-readable labels for discovery UIs */
 export const STRIPE_METHOD_LABELS = {
-  card: "Card (Visa, Mastercard, Amex) · Apple Pay / Google Pay when available",
+  card: "Card (Visa, Mastercard, Amex) | Apple Pay / Google Pay when available",
   link: "Link",
   cashapp: "Cash App Pay",
   amazon_pay: "Amazon Pay",
@@ -53,7 +53,7 @@ export const STRIPE_METHOD_LABELS = {
   afterpay_clearpay: "Afterpay",
 };
 
-/** Standing SKUs. x402-products.js imports this object — do not duplicate. */
+/** Standing SKUs. x402-products.js imports this object - do not duplicate. */
 const OSS_SUPPORT_BLURB =
   "$199 = commercial support for an already-public GPLv3 library. You do not receive the PCC engine or a secret extra engine.";
 
@@ -87,7 +87,7 @@ export const PRODUCT_CATALOG = {
   "chamber-month": {
     recurring: "month",
     lookup_key: "spl_chamber_month",
-    name: "Chamber · monthly cloak license",
+    name: "Chamber | monthly cloak license",
     amount_cents: 2000,
     stripe: "https://www.slidphilabs.com/pay?sku=chamber-month",
     kind: "chamber",
@@ -97,20 +97,20 @@ export const PRODUCT_CATALOG = {
   "chamber-year": {
     recurring: "year",
     lookup_key: "spl_chamber_year",
-    name: "Chamber · annual cloak license",
+    name: "Chamber | annual cloak license",
     amount_cents: 20000,
     stripe: "https://www.slidphilabs.com/pay?sku=chamber-year",
     kind: "chamber",
     list: true,
     blurb: "License to seal new JSON, billed yearly until you cancel. Ciphertext does not expire.",
   },
-  "gc-day": retired("suite", "PCC · 24-hour seat (legacy → PCC meter)"),
-  "gc-month": retired("pcc-pro", "PCC Pro · monthly (legacy → PCC Pro $25/mo)"),
-  "gc-year": retired("pcc-pro-year", "PCC Pro · 12 months prepaid (legacy → PCC Pro annual)"),
+  "gc-day": retired("suite", "PCC | 24-hour seat (legacy -> PCC meter)"),
+  "gc-month": retired("pcc-pro", "PCC Pro | monthly (legacy -> PCC Pro $25/mo)"),
+  "gc-year": retired("pcc-pro-year", "PCC Pro | 12 months prepaid (legacy -> PCC Pro annual)"),
   "pcc-pro": {
     recurring: "month",
     lookup_key: "spl_pcc_pro",
-    name: "PCC Pro · monthly",
+    name: "PCC Pro | monthly",
     amount_cents: 2500,
     stripe: "https://www.slidphilabs.com/pay?sku=pcc-pro",
     kind: "pcc",
@@ -121,7 +121,7 @@ export const PRODUCT_CATALOG = {
   "pcc-pro-year": {
     recurring: "year",
     lookup_key: "spl_pcc_pro_year",
-    name: "PCC Pro · 12 months prepaid",
+    name: "PCC Pro | 12 months prepaid",
     amount_cents: 25000,
     stripe: "https://www.slidphilabs.com/pay?sku=pcc-pro-year",
     kind: "pcc",
@@ -153,54 +153,54 @@ export const PRODUCT_CATALOG = {
   "arn-builder": {
     recurring: "month",
     lookup_key: "spl_arn_builder",
-    name: "ArN Builder · free seat",
+    name: "ArN Builder | free seat",
     amount_cents: 0,
     stripe: "https://www.slidphilabs.com/pay?sku=arn-builder",
     kind: "arn",
     list: true,
     sell: false,
-    blurb: "Agent Rider Network Builder seat — free local/dev. Upgrade to Team for paid human seats + agent escrow.",
+    blurb: "Agent Rider Network Builder seat - free local/dev. Upgrade to Team for paid human seats + agent escrow.",
   },
   "arn-team": {
     recurring: "month",
     lookup_key: "spl_arn_team",
-    name: "ArN Team · monthly platform seat",
+    name: "ArN Team | monthly platform seat",
     amount_cents: 7900,
     stripe: "https://www.slidphilabs.com/pay?sku=arn-team",
     kind: "arn",
     list: true,
-    blurb: "Agent Rider Network Team $79/mo — humans + agents on one platform: mandates, budgets, approvals, outcomes, replay. Same lab Stripe rails as other seats.",
+    blurb: "Agent Rider Network Team $79/mo - humans + agents on one platform: mandates, budgets, approvals, outcomes, replay. Same lab Stripe rails as other seats.",
   },
   "arn-team-year": {
     recurring: "year",
     lookup_key: "spl_arn_team_year",
-    name: "ArN Team · annual platform seat",
+    name: "ArN Team | annual platform seat",
     amount_cents: 79000,
     stripe: "https://www.slidphilabs.com/pay?sku=arn-team-year",
     kind: "arn",
     list: true,
-    blurb: "Agent Rider Network Team $790/yr — annual seat for the agents+humans platform.",
+    blurb: "Agent Rider Network Team $790/yr - annual seat for the agents+humans platform.",
   },
   "arn-enterprise": {
-    name: "ArN Enterprise · custom",
+    name: "ArN Enterprise | custom",
     amount_cents: 0,
     stripe: "https://www.slidphilabs.com/pay?sku=arn-enterprise",
     kind: "arn",
     list: true,
     sell: false,
-    blurb: "Enterprise ArN — invoice/wire via lab checkout rail=invoice. Contact corey@slidphilabs.com.",
+    blurb: "Enterprise ArN - invoice/wire via lab checkout rail=invoice. Contact corey@slidphilabs.com.",
   },
   "arn-tokens-1k": {
-    name: "ArN Tokens · 1,000",
+    name: "ArN Tokens | 1,000",
     amount_cents: 1000,
     tokens: 1000,
     stripe: "https://www.slidphilabs.com/pay?sku=arn-tokens-1k",
     kind: "arn",
     list: true,
-    blurb: "1,000 ARN meter tokens ($10). Exact peg: 1 token ≡ $0.01.",
+    blurb: "1,000 ARN meter tokens ($10). Exact peg: 1 token  $0.01.",
   },
   "arn-tokens-10k": {
-    name: "ArN Tokens · 10,000",
+    name: "ArN Tokens | 10,000",
     amount_cents: 7900,
     tokens: 10000,
     stripe: "https://www.slidphilabs.com/pay?sku=arn-tokens-10k",
@@ -209,7 +209,7 @@ export const PRODUCT_CATALOG = {
     blurb: "10,000 ARN meter tokens ($79). Same dollars as Team seat refill.",
   },
   "arn-tokens-100k": {
-    name: "ArN Tokens · 100,000",
+    name: "ArN Tokens | 100,000",
     amount_cents: 69000,
     tokens: 100000,
     stripe: "https://www.slidphilabs.com/pay?sku=arn-tokens-100k",
@@ -217,8 +217,8 @@ export const PRODUCT_CATALOG = {
     list: true,
     blurb: "100,000 ARN meter tokens ($690).",
   },
-  "psi-month": retired("psi-grant", "psi commercial seat, monthly (retired → unified grant)"),
-  "psi-year": retired("psi-grant", "psi commercial seat, yearly (retired → unified grant)"),
+  "psi-month": retired("psi-grant", "psi commercial seat, monthly (retired -> unified grant)"),
+  "psi-year": retired("psi-grant", "psi commercial seat, yearly (retired -> unified grant)"),
   "unified-grant": {
     name: "Unified closed-use grant",
     amount_cents: 49000,
@@ -228,7 +228,7 @@ export const PRODUCT_CATALOG = {
     blurb: "Unified closed-use grant: $490/product/year (founding $190 for the first 10 grants; 3+ products $390 each). Written grant, human-fulfilled, one product + one year per grant; the build is named in the grant document. TNSSRC grants cover 0.1.0 only.",
   },
   "psi-grant": {
-    name: "PSI Embed · closed-use grant, one year",
+    name: "PSI Embed | closed-use grant, one year",
     amount_cents: 99000,
     stripe: "https://www.slidphilabs.com/pay?sku=psi-grant",
     kind: "exception",
@@ -242,7 +242,7 @@ export const PRODUCT_CATALOG = {
     stripe: "https://www.slidphilabs.com/pay?sku=persist-session",
     kind: "psi",
     list: true,
-    blurb: "PERsiST $0.25 per session (naive→slice path). Free daily fold path exempt.",
+    blurb: "PERsiST $0.25 per session (naive->slice path). Free daily fold path exempt.",
   },
   "persist-saved-1m": {
     name: "PERsiST tokens saved (1M)",
@@ -255,7 +255,7 @@ export const PRODUCT_CATALOG = {
 "psi-meter-year": {
     recurring: "year",
     lookup_key: "spl_psi_meter_year",
-    name: "PSI Meter · annual, per seat",
+    name: "PSI Meter | annual, per seat",
     amount_cents: 79000,
     stripe: "https://www.slidphilabs.com/pay?sku=psi-meter-year",
     kind: "psi",
@@ -347,66 +347,66 @@ export const PRODUCT_CATALOG = {
   "rider-solo": {
     recurring: "month",
     lookup_key: "spl_rider_solo",
-    name: "Rider · Solo seat",
+    name: "Rider | Solo seat",
     amount_cents: 1200,
     stripe: "https://www.slidphilabs.com/pay?sku=rider-solo",
     kind: "rider",
     list: true,
-    blurb: "Signed agent identity L0–L4. 1 identity, 500 verifications/month. Overage $0.025 per verification; monthly cap default 2× plan price; 80% alert. Free identities carry no L3/L4 attestation.",
+    blurb: "Signed agent identity L0-L4. 1 identity, 500 verifications/month. Overage $0.025 per verification; monthly cap default 2x plan price; 80% alert. Free identities carry no L3/L4 attestation.",
     meter: { unit: "verification", included: 500, overage_cents: 2, cap_default_cents: 2400, alert_fraction: 0.8 },
   },
-  "rider-bundle": retired("rider-team", "Rider · Bundle seat (legacy → Rider Team)"),
-  "rider-crew": retired("rider-team", "Rider · Crew seat (legacy → Rider Team)"),
-  "rider-shop": retired("rider-fleet", "Rider · Shop seat (legacy → Rider Fleet)"),
+  "rider-bundle": retired("rider-team", "Rider | Bundle seat (legacy -> Rider Team)"),
+  "rider-crew": retired("rider-team", "Rider | Crew seat (legacy -> Rider Team)"),
+  "rider-shop": retired("rider-fleet", "Rider | Shop seat (legacy -> Rider Fleet)"),
   "rider-team": {
-    name: "Rider · Team seat",
+    name: "Rider | Team seat",
     amount_cents: 4900,
     stripe: "https://www.slidphilabs.com/pay?sku=rider-team",
     kind: "rider",
     list: true,
-    blurb: "Signed agent identities L0–L4. 10 identities, 5,000 verifications/month, Warrant included. Overage $0.025 per verification; monthly cap default 2× plan price; 80% alert.",
+    blurb: "Signed agent identities L0-L4. 10 identities, 5,000 verifications/month, Warrant included. Overage $0.025 per verification; monthly cap default 2x plan price; 80% alert.",
     meter: { unit: "verification", included: 5000, overage_cents: 2, cap_default_cents: 9800, alert_fraction: 0.8 },
   },
   "rider-fleet": {
-    name: "Rider · Fleet seat",
+    name: "Rider | Fleet seat",
     amount_cents: 19900,
     stripe: "https://www.slidphilabs.com/pay?sku=rider-fleet",
     kind: "rider",
     list: true,
-    blurb: "Signed agent identities L0–L4. 100 identities, 50,000 verifications/month, Warrant + fleet watch included. Overage $0.025 per verification; monthly cap default 2× plan price; 80% alert.",
+    blurb: "Signed agent identities L0-L4. 100 identities, 50,000 verifications/month, Warrant + fleet watch included. Overage $0.025 per verification; monthly cap default 2x plan price; 80% alert.",
     meter: { unit: "verification", included: 50000, overage_cents: 2, cap_default_cents: 39800, alert_fraction: 0.8 },
   },
   "rider-solo-year": {
     recurring: "year",
     lookup_key: "spl_rider_solo_year",
-    name: "Rider · Solo seat, annual",
+    name: "Rider | Solo seat, annual",
     amount_cents: 12000,
     stripe: "https://www.slidphilabs.com/pay?sku=rider-solo-year",
     kind: "rider",
     list: true,
-    blurb: "Signed agent identity L0–L4 for 12 months. 1 identity, 500 verifications/month. Overage $0.025 per verification; monthly cap default 2× plan price; 80% alert.",
+    blurb: "Signed agent identity L0-L4 for 12 months. 1 identity, 500 verifications/month. Overage $0.025 per verification; monthly cap default 2x plan price; 80% alert.",
     meter: { unit: "verification", included: 500, overage_cents: 2, cap_default_cents: 2400, alert_fraction: 0.8 },
   },
   "rider-team-year": {
-    name: "Rider · Team seat, annual",
+    name: "Rider | Team seat, annual",
     amount_cents: 49000,
     stripe: "https://www.slidphilabs.com/pay?sku=rider-team-year",
     kind: "rider",
     list: true,
-    blurb: "Signed agent identities L0–L4 for 12 months. 10 identities, 5,000 verifications/month, Warrant included. Overage $0.025 per verification; monthly cap default 2× plan price; 80% alert.",
+    blurb: "Signed agent identities L0-L4 for 12 months. 10 identities, 5,000 verifications/month, Warrant included. Overage $0.025 per verification; monthly cap default 2x plan price; 80% alert.",
     meter: { unit: "verification", included: 5000, overage_cents: 2, cap_default_cents: 9800, alert_fraction: 0.8 },
   },
   "rider-fleet-year": {
-    name: "Rider · Fleet seat, annual",
+    name: "Rider | Fleet seat, annual",
     amount_cents: 199000,
     stripe: "https://www.slidphilabs.com/pay?sku=rider-fleet-year",
     kind: "rider",
     list: true,
-    blurb: "Signed agent identities L0–L4 for 12 months. 100 identities, 50,000 verifications/month, Warrant + fleet watch included. Overage $0.025 per verification; monthly cap default 2× plan price; 80% alert.",
+    blurb: "Signed agent identities L0-L4 for 12 months. 100 identities, 50,000 verifications/month, Warrant + fleet watch included. Overage $0.025 per verification; monthly cap default 2x plan price; 80% alert.",
     meter: { unit: "verification", included: 50000, overage_cents: 2, cap_default_cents: 39800, alert_fraction: 0.8 },
   },
   "rider-ops-month": {
-    name: "Rider Ops · monthly fleet watch",
+    name: "Rider Ops | monthly fleet watch",
     amount_cents: 3700,
     stripe: "https://www.slidphilabs.com/pay?sku=rider-ops-month",
     kind: "rider-ops",
@@ -414,19 +414,19 @@ export const PRODUCT_CATALOG = {
     blurb: "Heartbeat + alert when a signed Rider agent goes quiet. We turn it on after payment. Needs a Rider seat.",
   },
   "rider-ops-year": {
-    name: "Rider Ops · annual fleet watch",
+    name: "Rider Ops | annual fleet watch",
     amount_cents: 36900,
     stripe: "https://www.slidphilabs.com/pay?sku=rider-ops-year",
     kind: "rider-ops",
     list: true,
     blurb: "Year of fleet watch for a Rider team. Heartbeat + alert. Needs a Rider seat.",
   },
-  "warrant-month": retired("warrant-addon", "Warrant · monthly mandate seat (retired → Warrant add-on)"),
-  "warrant-year": retired("warrant-addon-year", "Warrant · annual mandate seat (retired → Warrant add-on, annual)"),
+  "warrant-month": retired("warrant-addon", "Warrant | monthly mandate seat (retired -> Warrant add-on)"),
+  "warrant-year": retired("warrant-addon-year", "Warrant | annual mandate seat (retired -> Warrant add-on, annual)"),
   "warrant-addon": {
     recurring: "month",
     lookup_key: "spl_warrant_addon",
-    name: "Warrant · add-on to Rider Solo",
+    name: "Warrant | add-on to Rider Solo",
     amount_cents: 800,
     stripe: "https://www.slidphilabs.com/pay?sku=warrant-addon",
     kind: "warrant",
@@ -436,7 +436,7 @@ export const PRODUCT_CATALOG = {
   "warrant-addon-year": {
     recurring: "year",
     lookup_key: "spl_warrant_addon_year",
-    name: "Warrant · add-on to Rider Solo, annual",
+    name: "Warrant | add-on to Rider Solo, annual",
     amount_cents: 8000,
     stripe: "https://www.slidphilabs.com/pay?sku=warrant-addon-year",
     kind: "warrant",
@@ -444,7 +444,7 @@ export const PRODUCT_CATALOG = {
     blurb: "Warrant add-on for 12 months, added to a Solo account. Included in Rider Team and Fleet.",
   },
   "cuni-exception": {
-    name: "CuNi · closed-app grant (one app, one year)",
+    name: "CuNi | closed-app grant (one app, one year)",
     amount_cents: 49000,
     stripe: "https://www.slidphilabs.com/pay?sku=cuni-exception",
     kind: "exception",
@@ -452,7 +452,7 @@ export const PRODUCT_CATALOG = {
     blurb: "Written grant for one closed app, one year. CuNi itself is free. Covers CuNi 0.10.2.",
   },
   "pulsar-exception": {
-    name: "pulsar · closed-embed grant (one product, one year)",
+    name: "pulsar | closed-embed grant (one product, one year)",
     amount_cents: 49000,
     stripe: "https://www.slidphilabs.com/pay?sku=pulsar-exception",
     kind: "exception",
@@ -460,7 +460,7 @@ export const PRODUCT_CATALOG = {
     blurb: "Written grant to embed pulsar in one closed-source product for one year. pulsar source stays GPLv3. Covers the published GPLv3 build.",
   },
   "lab-pass": {
-    name: "Lab Pass · annual (Chamber + Rider Solo + PSI Meter + Warrant)",
+    name: "Lab Pass | annual (Chamber + Rider Solo + PSI Meter + Warrant)",
     amount_cents: 89900,
     stripe: "https://www.slidphilabs.com/pay?sku=lab-pass",
     kind: "seat",
@@ -483,14 +483,14 @@ export const PRODUCT_CATALOG = {
     list: true,
     blurb: "Host bake-off per month, on a PCC seat. Human-scheduled.",
   },
-  "foundry-plus": retired("lab-pass", "Foundry+ (retired — buy Lab Pass and the unified grant separately)"),
+  "foundry-plus": retired("lab-pass", "Foundry+ (retired - buy Lab Pass and the unified grant separately)"),
   "trugame-month": parked(
-    "TruGame · monthly (parked)",
-    "Parked/building — not a live engine. Not for sale. Info: https://www.slidphilabs.com/pricing"
+    "TruGame | monthly (parked)",
+    "Parked/building - not a live engine. Not for sale. Info: https://www.slidphilabs.com/pricing"
   ),
   "trugame-year": parked(
-    "TruGame · annual (parked)",
-    "Parked/building — not a live engine. Not for sale. Info: https://www.slidphilabs.com/pricing"
+    "TruGame | annual (parked)",
+    "Parked/building - not a live engine. Not for sale. Info: https://www.slidphilabs.com/pricing"
   ),
   consulting: {
     name: "Lab consulting (2-hour minimum)",
@@ -513,7 +513,7 @@ export const PRODUCT_CATALOG = {
     meter: { unit: "GB input", free_gb: 1, free_window: "lifetime-per-address", rate_cents: 25, bulk_rate_cents: 20, min_paid_cents: 25, pro_rate_cents: 20, pro_included_gb: 100, cap_default_cents: 2500, alert_fraction: 0.8 },
   },
   quikgater: {
-    name: "Quikgater · pay-per-fact fetch",
+    name: "Quikgater | pay-per-fact fetch",
     amount_cents: 0,
     stripe: "https://www.slidphilabs.com/quikgater",
     kind: "usage",
@@ -521,11 +521,11 @@ export const PRODUCT_CATALOG = {
     sell: false,
     page: "https://www.slidphilabs.com/quikgater",
     x402: "https://quikgater-worker.ceedotrock.workers.dev/",
-    blurb: "Pay $0.02 per fetch. First 100 fetches/month free. Customer-set monthly cap (default $10), 80% alert. Not a seat. Missing URL → 400. Unpaid URL → 402.",
+    blurb: "Pay $0.02 per fetch. First 100 fetches/month free. Customer-set monthly cap (default $10), 80% alert. Not a seat. Missing URL -> 400. Unpaid URL -> 402.",
     meter: { unit: "fetch", free: 100, rate_cents: 2, cap_default_cents: 1000, alert_fraction: 0.8 },
   },
   "grant-founding": {
-    name: "Unified closed-use grant · founding rate",
+    name: "Unified closed-use grant | founding rate",
     amount_cents: 19000,
     stripe: "https://www.slidphilabs.com/pay?sku=grant-founding",
     kind: "exception",
@@ -533,7 +533,7 @@ export const PRODUCT_CATALOG = {
     blurb: "Founding rate: first 10 unified grants only. One product, one year. Written grant, human-fulfilled. Renewal at the then-current schedule price.",
   },
   "grant-volume": {
-    name: "Unified closed-use grant · 3+ products rate, each",
+    name: "Unified closed-use grant | 3+ products rate, each",
     amount_cents: 39000,
     stripe: "https://www.slidphilabs.com/pay?sku=grant-volume",
     kind: "exception",
@@ -541,7 +541,7 @@ export const PRODUCT_CATALOG = {
     blurb: "3+ products: $390 per product per year, each. Written grant, human-fulfilled. Renewal at the then-current schedule price.",
   },
   "gitdepot": {
-    name: "GitDepot · team seat, monthly",
+    name: "GitDepot | team seat, monthly",
     amount_cents: 1500,
     stripe: "https://www.slidphilabs.com/pay?sku=gitdepot",
     kind: "gitdepot",
@@ -550,7 +550,7 @@ export const PRODUCT_CATALOG = {
     meter: { unit: "GB pooled storage", included_gb: 100, overage_cents_per_gb: 10, alert_fraction: 0.8 },
   },
   "gitdepot-year": {
-    name: "GitDepot · team seat, annual",
+    name: "GitDepot | team seat, annual",
     amount_cents: 15000,
     stripe: "https://www.slidphilabs.com/pay?sku=gitdepot-year",
     kind: "gitdepot",
@@ -559,35 +559,35 @@ export const PRODUCT_CATALOG = {
     meter: { unit: "GB pooled storage", included_gb: 100, overage_cents_per_gb: 10, alert_fraction: 0.8 },
   },
   "teachaid-student": {
-    name: "TeachAid · student, monthly (suspended)",
+    name: "TeachAid | student, monthly (suspended)",
     amount_cents: 600,
     stripe: "https://www.slidphilabs.com/teachaid",
     kind: "teachaid",
     list: false,
     sell: false,
-    blurb: "Suspended. Not on sale. Residual — host stopped. Historical SKU kept for old receipts only.",
+    blurb: "Suspended. Not on sale. Residual - host stopped. Historical SKU kept for old receipts only.",
   },
   "teachaid-student-year": {
-    name: "TeachAid · student, annual (suspended)",
+    name: "TeachAid | student, annual (suspended)",
     amount_cents: 6000,
     stripe: "https://www.slidphilabs.com/teachaid",
     kind: "teachaid",
     list: false,
     sell: false,
-    blurb: "Suspended. Not on sale. Residual — host stopped. Historical SKU kept for old receipts only.",
+    blurb: "Suspended. Not on sale. Residual - host stopped. Historical SKU kept for old receipts only.",
   },
   "teachaid-pilot": {
-    name: "TeachAid · school pilot, per student (suspended)",
+    name: "TeachAid | school pilot, per student (suspended)",
     amount_cents: 0,
     stripe: "https://www.slidphilabs.com/teachaid",
     page: "https://www.slidphilabs.com/teachaid",
     kind: "teachaid",
     list: false,
     sell: false,
-    blurb: "Suspended. Not on sale. Residual — host stopped. Historical pilot sheet is archive only.",
+    blurb: "Suspended. Not on sale. Residual - host stopped. Historical pilot sheet is archive only.",
   },
   "acp-certification": {
-    name: "ACP Conformant · assessment, one-time",
+    name: "ACP Conformant | assessment, one-time",
     amount_cents: 99000,
     stripe: "https://www.slidphilabs.com/pay?sku=acp-certification",
     kind: "certification",
@@ -601,7 +601,7 @@ export const PRODUCT_CATALOG = {
     kind: "support-oss",
     blurb: OSS_SUPPORT_BLURB,
   },
-  blackjack: retired("oss-support", "Blackjack support (retired → OSS support)"),
+  blackjack: retired("oss-support", "Blackjack support (retired -> OSS support)"),
   "shard-zip": {
     name: "shard-zip support",
     amount_cents: 19900,
@@ -637,30 +637,30 @@ export const PRODUCT_CATALOG = {
     kind: "olympiad",
     blurb: "$1 tryout marker. Event page: /olympiad. Not a lab seat.",
   },
-  "chamber-week": retired("chamber-month", "Chamber · weekly (not sold)"),
-  "chamber-day": retired("chamber-month", "Chamber · day (not sold — try is free)"),
-  "tru8-day": retired("suite", "TRU8 · Day (historical → PCC meter)"),
-  "tru8-month": retired("pcc-pro", "TRU8 · Month (historical → PCC Pro)"),
-  "tru8-year": retired("pcc-pro-year", "TRU8 · Year (historical → PCC Pro annual)"),
-  "tru8-commercial": retired("pcc-pro-year", "TRU8 commercial (historical → PCC Pro annual)"),
-  "truchamber-day": retired("suite", "TRU8 Chamber day (historical → PCC meter)"),
-  "truchamber-month": retired("pcc-pro", "TRU8 Chamber month (historical → PCC Pro)"),
-  "truchamber-year": retired("pcc-pro-year", "TRU8 Chamber year (historical → PCC Pro annual)"),
-  "gate-day": retired("suite", "Gate · Day (inside PCC)"),
-  "gate-month": retired("pcc-pro", "Gate · Month (inside PCC)"),
-  "gate-year": retired("pcc-pro-year", "Gate · Year (inside PCC)"),
-  "aware-day": retired("suite", "AWARE · Day (legacy alias → PCC meter)"),
-  "aware-month": retired("pcc-pro", "AWARE · Month (legacy alias → PCC Pro)"),
-  "aware-year": retired("pcc-pro-year", "AWARE · Year (legacy alias → PCC Pro annual)"),
-  "zrw-n00b": retired("pcc-pro-year", "ZRW N00b (retired → PCC Pro annual)"),
-  "zrw-pro": retired("pcc-pro-year", "ZRW Pro (retired → PCC Pro annual)"),
-  "zrw-l33t": retired("pcc-pro-year", "ZRW L33t (retired → PCC Pro annual)"),
+  "chamber-week": retired("chamber-month", "Chamber | weekly (not sold)"),
+  "chamber-day": retired("chamber-month", "Chamber | day (not sold - try is free)"),
+  "tru8-day": retired("suite", "TRU8 | Day (historical -> PCC meter)"),
+  "tru8-month": retired("pcc-pro", "TRU8 | Month (historical -> PCC Pro)"),
+  "tru8-year": retired("pcc-pro-year", "TRU8 | Year (historical -> PCC Pro annual)"),
+  "tru8-commercial": retired("pcc-pro-year", "TRU8 commercial (historical -> PCC Pro annual)"),
+  "truchamber-day": retired("suite", "TRU8 Chamber day (historical -> PCC meter)"),
+  "truchamber-month": retired("pcc-pro", "TRU8 Chamber month (historical -> PCC Pro)"),
+  "truchamber-year": retired("pcc-pro-year", "TRU8 Chamber year (historical -> PCC Pro annual)"),
+  "gate-day": retired("suite", "Gate | Day (inside PCC)"),
+  "gate-month": retired("pcc-pro", "Gate | Month (inside PCC)"),
+  "gate-year": retired("pcc-pro-year", "Gate | Year (inside PCC)"),
+  "aware-day": retired("suite", "AWARE | Day (legacy alias -> PCC meter)"),
+  "aware-month": retired("pcc-pro", "AWARE | Month (legacy alias -> PCC Pro)"),
+  "aware-year": retired("pcc-pro-year", "AWARE | Year (legacy alias -> PCC Pro annual)"),
+  "zrw-n00b": retired("pcc-pro-year", "ZRW N00b (retired -> PCC Pro annual)"),
+  "zrw-pro": retired("pcc-pro-year", "ZRW Pro (retired -> PCC Pro annual)"),
+  "zrw-l33t": retired("pcc-pro-year", "ZRW L33t (retired -> PCC Pro annual)"),
   "trugame-rent-week": retired("trugame-month", "TruGame rent (retired)"),
   "slid-phi": retired("consulting", "slid-phi npm stub (not sold)"),
-  "support-integration": retired("consulting", "Support + Integration → consulting"),
+  "support-integration": retired("consulting", "Support + Integration -> consulting"),
   "cddg-split": retired("consulting", "CDDG:Split (not sold as a SKU)"),
-  "json-chamber": retired("chamber-year", "json-chamber unlock (historical → Chamber year)"),
-  "try-gate": retired("suite", "Try Gate (retired → Suite meter)"),
+  "json-chamber": retired("chamber-year", "json-chamber unlock (historical -> Chamber year)"),
+  "try-gate": retired("suite", "Try Gate (retired -> Suite meter)"),
 };
 
 export const SKU_ALIASES = {
@@ -932,7 +932,7 @@ export function buildPaymentsMatrix(req) {
   const rails = [
     {
       id: "stripe_checkout",
-      name: "Stripe Checkout (recommended · humans)",
+      name: "Stripe Checkout (recommended | humans)",
       audience: ["humans", "agents_via_browser"],
       configured: hasStripe,
       methods: STRIPE_CHECKOUT_METHODS.map((id) => ({
@@ -943,7 +943,7 @@ export function buildPaymentsMatrix(req) {
       how: {
         endpoint: `POST ${origin}/api/checkout`,
         body: { sku: "chamber-year", email: "you@example.com", rail: "stripe" },
-        returns: "url → hosted Checkout",
+        returns: "url -> hosted Checkout",
       },
     },
     {
@@ -952,11 +952,11 @@ export function buildPaymentsMatrix(req) {
       audience: ["humans"],
       configured: true,
       note: "Checkout sessions from POST /api/checkout. No static Payment Links on the public catalog.",
-      how: { use: "product.human_payment_link or GET /api/payments?sku=…" },
+      how: { use: "product.human_payment_link or GET /api/payments?sku=..." },
     },
     sol && {
       id: "x402_solana_usdc",
-      name: "x402 · Solana mainnet USDC",
+      name: "x402 | Solana mainnet USDC",
       audience: ["agents"],
       configured: !!sol,
       network: "solana-mainnet-beta",
@@ -965,12 +965,12 @@ export function buildPaymentsMatrix(req) {
       header: "X-PAYMENT",
       how: {
         catalog: `GET ${origin}/api/x402-products`,
-        buy: `POST ${origin}/api/x402-products { "sku": "…" } → 402 accepts[] → pay → retry with X-PAYMENT`,
+        buy: `POST ${origin}/api/x402-products { "sku": "..." } -> 402 accepts[] -> pay -> retry with X-PAYMENT`,
       },
     },
     {
       id: "x402_base_usdc",
-      name: "x402 · Base mainnet USDC",
+      name: "x402 | Base mainnet USDC",
       audience: ["agents"],
       configured: !!evm,
       network: BASE_NETWORK,
@@ -979,33 +979,33 @@ export function buildPaymentsMatrix(req) {
       header: "X-PAYMENT",
       how: {
         catalog: `GET ${origin}/api/x402-products`,
-        buy: `POST ${origin}/api/x402-products { "sku": "…" }`,
+        buy: `POST ${origin}/api/x402-products { "sku": "..." }`,
       },
     },
     sol && {
       id: "crypto_manual_solana",
-      name: "Manual crypto · Solana (USDC or SOL)",
+      name: "Manual crypto | Solana (USDC or SOL)",
       audience: ["humans", "agents"],
       configured: !!sol,
       payTo: sol || null,
-      asset_hint: "USDC (preferred) or SOL · mainnet",
+      asset_hint: "USDC (preferred) or SOL | mainnet",
       note: "Send exact USD-equivalent. Email receipt + tx signature to claim Access.",
       claim: `mailto:${contact}?subject=Payment%20claim`,
     },
     {
       id: "crypto_manual_evm",
-      name: "Manual crypto · Base / EVM (USDC or ETH)",
+      name: "Manual crypto | Base / EVM (USDC or ETH)",
       audience: ["humans", "agents"],
       configured: !!evm,
       payTo: evm || null,
       chains: ["base", "ethereum (USDC only if same address used)"],
-      asset_hint: "USDC on Base preferred · same address receives ETH",
+      asset_hint: "USDC on Base preferred | same address receives ETH",
       note: "Send exact amount. Email tx hash + SKU to claim.",
       claim: `mailto:${contact}?subject=Payment%20claim`,
     },
     {
       id: "crypto_manual_btc",
-      name: "Manual crypto · Bitcoin",
+      name: "Manual crypto | Bitcoin",
       audience: ["humans"],
       configured: !!btc,
       payTo: btc || null,
@@ -1054,7 +1054,7 @@ export function buildPaymentsMatrix(req) {
   const missing = rails.filter((r) => !r.configured).map((r) => r.id);
 
   return {
-    service: "Slid Phi Labs — lab checkout",
+    service: "Slid Phi Labs - lab checkout",
     version: "1.2.0",
     policy: "Humans: Stripe Checkout, then /access. Teams: invoice/wire. Agents: x402 with auto-claim. Entitlement after Stripe session verify or x402 claim_token.",
     product_face: "Slid Phi Labs",
@@ -1087,7 +1087,7 @@ export function buildPaymentsMatrix(req) {
 }
 
 /**
- * Create Stripe Checkout Session — card (Apple/Google Pay ride on card).
+ * Create Stripe Checkout Session - card (Apple/Google Pay ride on card).
  */
 export async function createStripeCheckoutSession({
   amountCents,
@@ -1109,7 +1109,7 @@ export async function createStripeCheckoutSession({
   }
   const subscription = typeof priceId === "string" && priceId.startsWith("price_");
   if (!subscription && (!amountCents || amountCents < 50)) {
-    const err = new Error("amount_cents must be ≥ 50 ($0.50)");
+    const err = new Error("amount_cents must be >= 50 ($0.50)");
     err.code = "amount_too_small";
     throw err;
   }
@@ -1226,7 +1226,7 @@ export function manualCryptoInstructions({ sku, amount_cents, origin }) {
     ].filter(Boolean),
     claim: {
       email: contact,
-      subject: `Payment claim · ${sku || "custom"} · $${usd}`,
+      subject: `Payment claim | ${sku || "custom"} | $${usd}`,
       body: `SKU: ${sku || "custom"}\nAmount USD: ${usd}\nTx signature/hash:\nChain:\nEmail used:\n`,
       access: `${origin}/access?product=${encodeURIComponent(sku || "custom")}`,
     },

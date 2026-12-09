@@ -42,8 +42,8 @@ export const CATALOGS = [
     entries: [
       { id: "lab", name: "www.slidphilabs.com", url: SITE, note: "Public site, checkout, and APIs." },
       { id: "studio", name: "spl-cuni-studio.fly.dev", url: "https://spl-cuni-studio.fly.dev/", note: "Free CuNi playground. Write once, print many languages. Python, Go, and JS must match, or refuse. Bank: /bank." },
-      { id: "rider", name: "agentrider.fly.dev", url: "https://agentrider.fly.dev/", note: "Signed agent identity. Solo $12/mo · Team $49/mo · Fleet $199/mo." },
-      { id: "teachaid", name: "TEACHAiD (suspended)", url: "https://www.slidphilabs.com/teachaid", note: "Campus app with a teacher that cites the textbook. Suspended. Not on sale. Residual — host stopped." },
+      { id: "rider", name: "agentrider.fly.dev", url: "https://agentrider.fly.dev/", note: "Signed agent identity. Solo $12/mo | Team $49/mo | Fleet $199/mo." },
+      { id: "teachaid", name: "TEACHAiD (suspended)", url: "https://www.slidphilabs.com/teachaid", note: "Campus app with a teacher that cites the textbook. Suspended. Not on sale. Residual - host stopped." },
       { id: "mcp", name: "/mcp", url: SITE + "/mcp", note: "This server. Catalog, prices, and quotes." },
     ],
   },
@@ -61,7 +61,7 @@ export const CATALOGS = [
     id: "chamber",
     title: "Chamber",
     entries: [
-      { id: "seal", name: "Two-key JSON", note: "Seal a JSON secret with two keys. $20/mo · $200/yr to make new seals. Opening later takes both keys, not another payment.", url: SITE + "/chamber" },
+      { id: "seal", name: "Two-key JSON", note: "Seal a JSON secret with two keys. $20/mo | $200/yr to make new seals. Opening later takes both keys, not another payment.", url: SITE + "/chamber" },
       { id: "try24", name: "24h box", note: "Try Chamber for 24 hours, then buy a seat.", url: SITE + "/box" },
     ],
   },
@@ -69,7 +69,7 @@ export const CATALOGS = [
     id: "rider",
     title: "Agent-Rider",
     entries: [
-      { id: "issue", name: "Issue rider", note: "Issue a signed agent credential. POST /api/rider/issue with a merchant key. Seats: Solo $12/mo · Team $49/mo · Fleet $199/mo.", url: "https://agentrider.fly.dev/docs" },
+      { id: "issue", name: "Issue rider", note: "Issue a signed agent credential. POST /api/rider/issue with a merchant key. Seats: Solo $12/mo | Team $49/mo | Fleet $199/mo.", url: "https://agentrider.fly.dev/docs" },
       { id: "verify", name: "Verify rider", note: "Check a credential locally, free, no callback.", url: "https://agentrider.fly.dev/demo" },
     ],
   },
@@ -95,9 +95,9 @@ export const CATALOGS = [
     id: "measure",
     title: "How pulsar compares",
     entries: [
-      { id: "silesia-gzip9", name: "gzip -9 Silesia", note: "Opponent size — 67,631,990 · 0.319. Cite silesia.json." },
-      { id: "silesia-pulsar", name: "pulsar 2.5.0 Silesia", note: "Public GPLv3 compressor — 55,745,438 · 0.263. Free to build; $490/yr to embed closed." },
-      { id: "silesia-xz6", name: "xz -6 Silesia", note: "Opponent size — 49,408,952 · 0.233." },
+      { id: "silesia-gzip9", name: "gzip -9 Silesia", note: "Opponent size - 67,631,990 | 0.319. Cite silesia.json." },
+      { id: "silesia-pulsar", name: "pulsar 2.5.0 Silesia", note: "Public GPLv3 compressor - 55,745,438 | 0.263. Free to build; $490/yr to embed closed." },
+      { id: "silesia-xz6", name: "xz -6 Silesia", note: "Opponent size - 49,408,952 | 0.233." },
     ],
   },
   {
@@ -176,17 +176,17 @@ export function getCatalog(id, entryId) {
 const CATALOG_COPY = {
   sku: { about: "PCC Pro, Chamber, Rider seats, Lab Pass, consulting, and OSS support", examples: "pcc-pro, chamber-month, rider-team" },
   license: { about: "public licenses (GPLv3, AGPL), hosted seats, and closed-app exceptions", examples: "gplv3, seat, exception" },
-  surface: { about: "where to use lab products — the public site, CuNi Studio, Agent-Rider, TeachAid, and this MCP server", examples: "rider, studio, mcp" },
-  cuni: { about: "CuNi exactness — the law, the check gate, the spend-control example, and CuNi Bank", examples: "bank, law, check" },
+  surface: { about: "where to use lab products - the public site, CuNi Studio, Agent-Rider, TeachAid, and this MCP server", examples: "rider, studio, mcp" },
+  cuni: { about: "CuNi exactness - the law, the check gate, the spend-control example, and CuNi Bank", examples: "bank, law, check" },
   chamber: { about: "Chamber two-key JSON seals and the 24-hour try box", examples: "seal, try24" },
-  rider: { about: "Agent-Rider signed identity — issuing and verifying agent credentials", examples: "issue, verify" },
-  pcc: { about: "PCC compression served through your tools — the engine, the 4 KiB stream pipe, and the meter", examples: "engine, stream, meter" },
+  rider: { about: "Agent-Rider signed identity - issuing and verifying agent credentials", examples: "issue, verify" },
+  pcc: { about: "PCC compression served through your tools - the engine, the 4 KiB stream pipe, and the meter", examples: "engine, stream, meter" },
   pulsar: { about: "pulsar, the free GPLv3 compressor, its closed-embed exception, and the Silesia measurement", examples: "cousin, exception, silesia" },
-  measure: { about: "how pulsar compares on Silesia — gzip -9, pulsar 2.5.0, and xz -6 sizes", examples: "silesia-pulsar, silesia-gzip9, silesia-xz6" },
-  rail: { about: "how to pay — Stripe for humans, x402 USDC for agents", examples: "stripe, x402" },
+  measure: { about: "how pulsar compares on Silesia - gzip -9, pulsar 2.5.0, and xz -6 sizes", examples: "silesia-pulsar, silesia-gzip9, silesia-xz6" },
+  rail: { about: "how to pay - Stripe for humans, x402 USDC for agents", examples: "stripe, x402" },
   box: { about: "the 24-hour try box", examples: "law" },
-  npm: { about: "public npm packages — slid-phi, spl-pay-per-suite, shard-zip, shard-tsdb, and pulsar", examples: "spl-pay-per-suite, slid-phi, pulsar" },
-  docs: { about: "lab docs — SKILL.md, llms.txt, the MCP server card, platform discovery, pricing, and licensing", examples: "card, skill, pricing" },
+  npm: { about: "public npm packages - slid-phi, spl-pay-per-suite, shard-zip, shard-tsdb, and pulsar", examples: "spl-pay-per-suite, slid-phi, pulsar" },
+  docs: { about: "lab docs - SKILL.md, llms.txt, the MCP server card, platform discovery, pricing, and licensing", examples: "card, skill, pricing" },
 };
 
 /** Catalog reads are pure local lookups: no state change, no network. */
@@ -203,7 +203,7 @@ export function catalogTools() {
     const copy = CATALOG_COPY[c.id] || { about: c.title, examples: "" };
     tools.push({
       name: c.id + "_search",
-      description: `Search the ${c.title} catalog by free text — ${copy.about}. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use ${c.id}_get when you already know the entry id.`,
+      description: `Search the ${c.title} catalog by free text - ${copy.about}. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use ${c.id}_get when you already know the entry id.`,
       inputSchema: {
         type: "object",
         properties: {

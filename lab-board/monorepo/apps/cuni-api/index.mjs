@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { silentErrors } from "../../../cuni/silent-rules.mjs";
 
 /**
- * @slidphi/cuni-api — package surface for the CuNi silent-error rules.
+ * @slidphi/cuni-api - package surface for the CuNi silent-error rules.
  * Implementation lives in lab-board/cuni/silent-rules.mjs, shared with the
  * site lab and the SDK. This module re-exports those rules unchanged and
  * adds {@link scanSource}: the same scan wrapped in a source-free receipt
@@ -10,7 +10,7 @@ import { silentErrors } from "../../../cuni/silent-rules.mjs";
  *
  * Contract: `silentErrors(source)` coerces nullish input to empty text and
  * always returns an array of findings (possibly empty). Findings are
- * advisory lint signals, not proofs — callers decide whether a rule gates
+ * advisory lint signals, not proofs - callers decide whether a rule gates
  * their pipeline. Both functions are pure: no I/O, no state, safe to
  * re-run after any caller-side failure.
  *

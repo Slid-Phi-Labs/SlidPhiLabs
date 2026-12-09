@@ -1,6 +1,6 @@
 # residual-governance
 
-**Commercial product — Slid Phi Labs**
+**Commercial product - Slid Phi Labs**
 
 Public npm package is a **stub only**.
 
@@ -18,11 +18,11 @@ in this package.
 
 - Site: https://www.slidphilabs.com
 - Try Gate / Stripe offers on the site
-- Proprietary license only — no MIT, no Apache, no open-source grant
+- Proprietary license only - no MIT, no Apache, no open-source grant
 
 ## Patent
 
 Provisional application Docket **SLID-PHI-ZRQC-CDDG-001**  
 (Continuous Dark-Degree Quasicrystal Substrate with Mirrored Residual-Cost Governance)
 
-© 2026 Slid Phi Labs. All rights reserved.
+(c) 2026 Slid Phi Labs. All rights reserved.

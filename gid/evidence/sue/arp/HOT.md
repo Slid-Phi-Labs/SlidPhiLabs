@@ -1,4 +1,4 @@
-# Hot-path measure — arp
+# Hot-path measure - arp
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

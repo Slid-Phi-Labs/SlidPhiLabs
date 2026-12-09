@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-<title>InterTwine — SiOS team arm · $0 · Slid Phi Labs</title>
+<title>InterTwine - SiOS team arm | $0 | Slid Phi Labs</title>
 <meta name="description" content="InterTwine is a SiOS arm. Visual, theorist, intern, clones. $0. Not a SKU. Chamber and TRU8 stay the products."/>
 <meta name="theme-color" content="#f7f6f2"/>
 <meta name="robots" content="index,follow"/>
@@ -23,12 +23,12 @@
 <link rel="alternate" type="application/json" href="https://www.slidphilabs.com/agents.json" title="agents.json"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Slid Phi Labs"/>
-<meta property="og:title" content="InterTwine — SiOS team arm · $0"/>
+<meta property="og:title" content="InterTwine - SiOS team arm | $0"/>
 <meta property="og:description" content="SiOS arm. Nine-plus seats. Visual, theorist, intern, clones. Not a product."/>
 <meta property="og:url" content="https://www.slidphilabs.com/intertwine"/>
 <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="InterTwine — SiOS team arm · $0"/>
+<meta name="twitter:title" content="InterTwine - SiOS team arm | $0"/>
 <meta name="twitter:description" content="SiOS arm. Visual, theorist, intern, clones. Not a SKU."/>
 <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta name="product" content="Slid Phi Labs"/>
@@ -75,7 +75,7 @@
       <a href="/license">License</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/license">Chamber Year · $200</a>
+      <a class="btn btn-primary btn-sm" href="/license">Chamber Year | $200</a>
       <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -83,7 +83,7 @@
 
 <main>
   <section class="hero wrap">
-    <p class="hero-kicker"><span class="trial-badge">SIOS ARM · $0</span></p>
+    <p class="hero-kicker"><span class="trial-badge">SIOS ARM | $0</span></p>
     <h1 class="hero-title">InterTwine</h1>
     <p class="hero-line">The team sits in the OS.</p>
     <p class="hero-sub">Visual, theorist, intern, and the clones. The team sits in SiOS.</p>
@@ -92,7 +92,7 @@
       <a class="btn btn-secondary" href="/api/sios">Live roster</a>
     </div>
     <div class="sios-live" id="arm-live" hidden>
-      <div class="sios-live-top"><strong>Live</strong><span id="arm-stamp">…</span></div>
+      <div class="sios-live-top"><strong>Live</strong><span id="arm-stamp">...</span></div>
       <div class="sios-kv" id="arm-kv"></div>
       <div class="sios-boards">
         <div class="sios-board"><h3>Leads</h3><ul id="arm-leads"></ul></div>
@@ -112,7 +112,7 @@
         <div class="chamber-card"><h3>theorist</h3><p>Residual. Public TRU8 numbers against real encodes.</p></div>
         <div class="chamber-card"><h3>intern</h3><p>Sweep. Leftovers, stale prices, OG misses.</p></div>
         <div class="chamber-card"><h3>brand</h3><p>Fabric. Master image on every reflection.</p></div>
-        <div class="chamber-card"><h3>price</h3><p>Ladder. Chamber $20/$200. PCC meter $0.25/GB, Pro $25/$250. Rider Solo $12–Fleet $199.</p></div>
+        <div class="chamber-card"><h3>price</h3><p>Ladder. Chamber $20/$200. PCC meter $0.25/GB, Pro $25/$250. Rider Solo $12-Fleet $199.</p></div>
         <div class="chamber-card"><h3>product</h3><p>Doors. Two products. No memo.</p></div>
         <div class="chamber-card"><h3>games</h3><p>Play.</p></div>
         <div class="chamber-card"><h3>os</h3><p>House. SiOS $0. Suite is a meter.</p></div>
@@ -124,7 +124,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>Slid Phi Labs · InterTwine $0 · Chamber $20 / $200 · PCC meter $0.25/GB, Pro $25 / $250</span>
+    <span>Slid Phi Labs | InterTwine $0 | Chamber $20 / $200 | PCC meter $0.25/GB, Pro $25 / $250</span>
   </div>
 </footer>
 <script src="/assets/site-header.js?v=15"></script>
@@ -142,17 +142,17 @@
       ? list.map(function (m) {
           return "<li><span>" + (m.id || m.member || "") + "</span><span>" + (m.role || m.job || "") + "</span></li>";
         }).join("")
-      : "<li><span>—</span></li>";
+      : "<li><span>-</span></li>";
   }
   function paint(d) {
     box.hidden = false;
     document.getElementById("arm-stamp").textContent =
-      (d.name || "InterTwine") + " · " + (d.note || "idle") + (d.sku === false ? " · not a SKU" : "");
+      (d.name || "InterTwine") + " | " + (d.note || "idle") + (d.sku === false ? " | not a SKU" : "");
     document.getElementById("arm-kv").innerHTML =
       cell("count", d.count || 0) +
       cell("kind", d.kind || "arm") +
       cell("usd", d.usd === 0 || d.usd ? String(d.usd) : "0") +
-      cell("pulse", d.pulse_age_s != null ? d.pulse_age_s + "s" : "—");
+      cell("pulse", d.pulse_age_s != null ? d.pulse_age_s + "s" : "-");
     rows(document.getElementById("arm-leads"), d.seniors);
     rows(document.getElementById("arm-clones"), d.clones);
     rows(document.getElementById("arm-jobs"), d.jobs);

@@ -1,5 +1,5 @@
 /**
- * ArN Workspace tests — run: node --test docs/site/arn-workspace/workspace.test.mjs
+ * ArN Workspace tests - run: node --test docs/site/arn-workspace/workspace.test.mjs
  * (from SlidPhiLabs root). Owners under test are the real hq-* modules;
  * fixtures/schemas are the canonical acn-protocol files.
  */

@@ -1,4 +1,4 @@
-# Dev tokens request — OpenAI
+# Dev tokens request - OpenAI
 
 Status: DRAFT, unsent. Fill TO: before sending.
 
@@ -8,14 +8,14 @@ Subject: $2,500 in credits to power an open-core agent lab?
 
 Hi OpenAI team,
 
-We're Slid Phi Labs — please, we're a tiny lab doing real work on a
+We're Slid Phi Labs - please, we're a tiny lab doing real work on a
 local 7B box, and we've hit its ceiling. Our eleven employee agents
-(triage, review, compression, learning, research — all with warrants,
+(triage, review, compression, learning, research - all with warrants,
 ledgers, and receipts, all AGPL open-core) talk through that one
 little model, and it shows.
 
 What we've built: signed agent identity, a 53-target exactness
-language, chapter-by-chapter learning software, hosted compression —
+language, chapter-by-chapter learning software, hosted compression -
 measured across 5 operator sessions at 787.7M input / 6.35M output
 tokens with ~94% cache hit. We are cheap by construction.
 
@@ -30,4 +30,4 @@ open-sourced. Or point me to the right form and I'll fill it in
 today.
 
 Thank you for reading this far.
-Corey — Slid Phi Labs, https://www.slidphilabs.com
+Corey - Slid Phi Labs, https://www.slidphilabs.com

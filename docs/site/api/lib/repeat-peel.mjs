@@ -1,20 +1,20 @@
 /**
- * Hosted AWARE byte-repeat helpers — JS twin of lbr1 splb::poly MODEL_REPEAT.
+ * Hosted AWARE byte-repeat helpers - JS twin of lbr1 splb::poly MODEL_REPEAT.
  *
- * Platform note (lib-internal by design — no ACN stage or HTTP route wires
+ * Platform note (lib-internal by design - no ACN stage or HTTP route wires
  * this module): pricing/inspection helpers for SKU metadata and tests only.
  * Canonical seating is `lb aware` after Ship refreshes docs/site/bin/lb.
  *
  * Metadata / pricing / tests only. Kolmogorov seating (33 B / 61 B aware crowns
  * on published periodic fixtures) rides rebuilt docs/site/bin/lb from
  * ceedot-rock/lbr1 main via `lb aware`. Do not claim the crown off this twin
- * alone — see FLY_PUBLIC.md Ship refresh.
+ * alone - see FLY_PUBLIC.md Ship refresh.
  *
  * Wire (LBHX KIND_POLY carries raw_len outside):
  *   repeat (model_id=7): model_id | unit_len:u32 | unit_bytes | n:u32
  *   decoder: repeat(unit)[:n]  (byte-wise wrap; rem mandatory)
  *
- * Crowns: text_repeat_256k → 33 B aware (period 24); json_128k → 61 B (period 52).
+ * Crowns: text_repeat_256k -> 33 B aware (period 24); json_128k -> 61 B (period 52).
  */
 import { wrapLbhxPoly, unwrapLbhx, KIND_POLY, LBHX_HDR } from "./walk-peel.mjs";
 
@@ -25,7 +25,7 @@ export const REPEAT_HDR_OVERHEAD = 9;
 
 export { wrapLbhxPoly, unwrapLbhx, KIND_POLY, LBHX_HDR };
 
-/** Expand `repeat(unit)[:n]` — byte-wise wrap (Theory wire). */
+/** Expand `repeat(unit)[:n]` - byte-wise wrap (Theory wire). */
 export function expandRepeat(unit, n) {
   const u = Buffer.from(unit);
   const out = Buffer.allocUnsafe(n >>> 0);
@@ -109,7 +109,7 @@ export function inspectRepeatProgram(blob) {
 
 /**
  * Price the repeat program from raw bytes (SKU metadata).
- * Does not seat the hosted crown — that is `lb aware` after Ship refreshes bin/lb.
+ * Does not seat the hosted crown - that is `lb aware` after Ship refreshes bin/lb.
  */
 export function priceRepeatProgram(raw) {
   const b = Buffer.from(raw);

@@ -117,7 +117,7 @@ function foot() {
       : "";
     return `<div class="pf-foot-col"><h2>${g.h}</h2>${links}${sub}</div>`;
   }).join("");
-  return `<footer class="pf-foot"><nav aria-label="Footer">${cols}</nav><p>Slid Phi Labs · Cherry Hill · <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> · © 2026 Slid Phi Labs, Inc</p></footer>`;
+  return `<footer class="pf-foot"><nav aria-label="Footer">${cols}</nav><p>Slid Phi Labs | Cherry Hill | <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> | (c) 2026 Slid Phi Labs, Inc</p></footer>`;
 }
 
 function head({ title, desc, path }) {
@@ -197,7 +197,7 @@ add({
     S("get", "What you receive", `<p>You receive a signed credential with <code>agent_id</code>, <code>operator_id</code>, level, scopes, and <code>jti</code>. You receive a public key set anyone can cache. You receive a revocation list and a revoke route so a cancelled passport stops clearing. The published verifier is the JavaScript package <code>@slidphi/agent-rider</code>.</p>`),
     S("price", "Price", `<p>Solo is $12 a month ($120 a year): 1 identity, 500 verifications a month. Team is $49 a month ($490 a year): 10 identities, 5,000 verifications a month, Warrant included. Fleet is $199 a month ($1,990 a year): 100 identities, 50,000 verifications a month, Warrant and fleet watch included. Overage is $0.025 per verification, with a customer-set monthly cap (default twice the plan price) and an alert at 80% of the cap. Free: 1 identity, 100 verifications a month, no L3/L4 attestation. Agents buy through the x402 catalog. Each credential is a fresh 15-minute mint.</p>`),
     S("with", "Works with", `<p>Add <a href="/wiki/warrant">Warrant</a> when the seat needs a mandate and a receipt. Add <a href="/wiki/cuni">CuNi</a> when the job should carry an exactness receipt from Python, Go, and JavaScript. Add <a href="/wiki/chamber">Chamber</a> when a secret needs two keys. <a href="/wiki/tollkeeper">Tollkeeper</a> prices the crossings on this road.</p>`),
-    S("open", "Open it", `<p><a href="/rider">Rider page</a> · <a href="https://agentrider.fly.dev/">Open Agent-Rider</a> · <a href="https://agentrider.fly.dev/docs">Walkthrough</a> · <a href="/pay?sku=rider-solo">Solo seat</a></p>`),
+    S("open", "Open it", `<p><a href="/rider">Rider page</a> | <a href="https://agentrider.fly.dev/">Open Agent-Rider</a> | <a href="https://agentrider.fly.dev/docs">Walkthrough</a> | <a href="/pay?sku=rider-solo">Solo seat</a></p>`),
   ],
 });
 
@@ -214,7 +214,7 @@ add({
     S("get", "What you receive", `<p>You receive either identical stdout on the seats you asked for, or a refusal that names why the path stopped. You receive a free Studio, a Bank, and a protocol document. A closed-app grant for one product is a separate license.</p>`),
     S("price", "Price", `<p>CuNi and Studio are free. The closed-app grant is $490 a year for one app under the unified grant: $490 a year for one product, $190 for the first 10 grants, $390 each for 3 or more products. Written, human-fulfilled, one product and one year, renewal at the then-current price. Per-check API: the first 100 checks a month are free, then $0.05 per check, with a customer-set monthly cap and an alert at 80% of the cap. The open license is AGPL-3.0-or-later.</p>`),
     S("with", "Works with", `<p>Put the receipt beside a <a href="/wiki/agent-rider">Rider</a> job when you want proof the program matched. <a href="/wiki/exactodds">ExactOdds</a> is the same rule on five seats and a pair of dice. Toll 5 on <a href="/wiki/tollkeeper">Tollkeeper</a> is the listed price of selling that check.</p>`),
-    S("open", "Open it", `<p><a href="/cuni">CuNi page</a> · <a href="https://spl-cuni-studio.fly.dev/">Studio</a> · <a href="https://spl-cuni-studio.fly.dev/bank">Bank</a> · <a href="https://www.slidphilabs.com/cuni-protocol.json">Protocol</a></p>`),
+    S("open", "Open it", `<p><a href="/cuni">CuNi page</a> | <a href="https://spl-cuni-studio.fly.dev/">Studio</a> | <a href="https://spl-cuni-studio.fly.dev/bank">Bank</a> | <a href="https://www.slidphilabs.com/cuni-protocol.json">Protocol</a></p>`),
   ],
 });
 
@@ -231,7 +231,7 @@ add({
     S("get", "What you receive", `<p>You receive a signed mandate you can verify anywhere, and a receipt for each job that ran inside it. You receive a hard stop when the expiry or the cap is reached.</p>`),
     S("price", "Price", `<p>$8 a month ($80 a year) as an add-on to Rider Solo. Included in Rider Team and Fleet. There is no standalone Warrant SKU.</p>`),
     S("with", "Works with", `<p>Every Warrant sits on a <a href="/wiki/agent-rider">Rider</a>. A secret that needs two people goes in <a href="/wiki/chamber">Chamber</a> as well: the mandate says who may ask, and the two shares open the seal. Spend quotes live on <a href="/wiki/awlpay">AwLPay</a>.</p>`),
-    S("open", "Open it", `<p><a href="/warrant">Warrant page</a> · <a href="/pay?sku=warrant-addon">Month</a> · <a href="/pay?sku=warrant-addon-year">Year</a></p>`),
+    S("open", "Open it", `<p><a href="/warrant">Warrant page</a> | <a href="/pay?sku=warrant-addon">Month</a> | <a href="/pay?sku=warrant-addon-year">Year</a></p>`),
   ],
 });
 
@@ -240,7 +240,7 @@ add({
   title: "Tollkeeper",
   kicker: "Crossings",
   h1: "Seven protection tolls, plus ten metered tools.",
-  lede: "Tollkeeper is the price sheet on Rider’s road. The caller pays. A cleared crossing returns a signed receipt. Ten metered tools are live on the Rider toll gates.",
+  lede: "Tollkeeper is the price sheet on Rider's road. The caller pays. A cleared crossing returns a signed receipt. Ten metered tools are live on the Rider toll gates.",
   summary: "Seven protection tolls, plus ten live metered tools. Caller pays. Signed receipt.",
   sections: [
     S("is", "What it is", `<p>Tollkeeper prices the crossings agents make all day: proving an identity, finding a capable agent, moving value through escrow, delegating authority, proving a computation, staking on work, and carrying memory. The caller pays. A clean crossing returns a signed receipt: what, when, how much, for whom. A crossing that stops returns a reason a machine can read.</p><p>A second shelf is live on the Rider: pcc-compress, pcc-verify, attest-notarize, attest-exactness, exactodds-draw, exactodds-resolve, cuni-proof, trustream-pack, chamber-seal, and awlpay-quote. Each one returns a signed receipt on pass and on refuse. Prices are on <a href="/tollkeeper">/tollkeeper</a> and at <a href="https://agentrider.fly.dev/api/toll/schema">/api/toll/schema</a>.</p>`),
@@ -257,7 +257,7 @@ add({
     S("get", "What you receive", `<p>You receive a public price for each crossing and a signed receipt when that crossing clears. The receipt is the record you keep with the Rider and the Warrant.</p>`),
     S("price", "Price", `<p>The table above is the price list on <a href="/tollkeeper">/tollkeeper</a>. Identity stays cheap on purpose. The money is in the volume of a working road.</p>`),
     S("with", "Works with", `<p>The road is <a href="/wiki/agent-rider">Rider</a>. The exactness check is a <a href="/wiki/cuni">CuNi</a> receipt. The grant matches a <a href="/wiki/warrant">Warrant</a>. Catalog purchases go through <a href="/wiki/x402">x402</a>.</p>`),
-    S("open", "Open it", `<p><a href="/tollkeeper">Tollkeeper page</a> · <a href="/wiki/agent-rider">Rider booklet</a> · <a href="/standings">Standings</a></p>`),
+    S("open", "Open it", `<p><a href="/tollkeeper">Tollkeeper page</a> | <a href="/wiki/agent-rider">Rider booklet</a> | <a href="/standings">Standings</a></p>`),
   ],
 });
 
@@ -274,7 +274,7 @@ add({
     S("get", "What you receive", `<p>You receive a ciphertext you can back up, and two shares that only work as a pair. You receive a license to seal new secrets for the month or the year you bought.</p>`),
     S("price", "Price", `<p>$20 a month or $200 a year. Sealing is not metered. A 24-hour try is free; opening already-sealed blobs is free forever. SKUs <code>chamber-month</code> and <code>chamber-year</code>.</p>`),
     S("with", "Works with", `<p>A <a href="/wiki/agent-rider">Rider</a> names who is asking. A <a href="/wiki/warrant">Warrant</a> says they are allowed to ask. The shares still have to meet before the secret opens. <a href="/wiki/lab-pass">Lab Pass</a> includes a Chamber year.</p>`),
-    S("open", "Open it", `<p><a href="/chamber">Chamber page</a> · <a href="https://pypi.org/project/json-chamber/">PyPI</a> · <a href="/pay?sku=chamber-year">Year</a></p>`),
+    S("open", "Open it", `<p><a href="/chamber">Chamber page</a> | <a href="https://pypi.org/project/json-chamber/">PyPI</a> | <a href="/pay?sku=chamber-year">Year</a></p>`),
   ],
 });
 
@@ -291,7 +291,7 @@ add({
     S("get", "What you receive", `<p>You receive a memory you can write, read, and drop, with the same bytes coming back. You receive a public health URL and the source.</p>`),
     S("price", "Price", `<p>The public door is the service linked from the Ring page. Tollkeeper lists hosted memory transfer at $0.02 when you use that crossing.</p>`),
     S("with", "Works with", `<p><a href="/wiki/agent-rider">Rider</a> names the writer. <a href="/wiki/chamber">Chamber</a> seals a secret that must stay split. <a href="/wiki/pcc">PCC</a> packs a file you want to keep smaller than the original.</p>`),
-    S("open", "Open it", `<p><a href="/aos-ring">Ring page</a> · <a href="https://aos-ring.fly.dev/health">Health</a> · <a href="https://github.com/ceedot-rock/aos-ring">Source</a></p>`),
+    S("open", "Open it", `<p><a href="/aos-ring">Ring page</a> | <a href="https://aos-ring.fly.dev/health">Health</a> | <a href="https://github.com/ceedot-rock/aos-ring">Source</a></p>`),
   ],
 });
 
@@ -308,7 +308,7 @@ add({
     S("get", "What you receive", `<p>You receive a 402 you can pay, then a claim that opens the product you bought. The SKU list is the same one humans see on <a href="/pricing">/pricing</a>.</p>`),
     S("price", "Price", `<p>Examples on the catalog: Rider Solo $12 a month, Warrant $8 a month as an add-on to Rider Solo, Chamber $20 a month or $200 a year, CuNi closed-app grant $490 a year. PCC prices sit on the PCC page. The 402 body is the amount for that request.</p>`),
     S("with", "Works with", `<p>The buyer can carry a <a href="/wiki/agent-rider">Rider</a>. A spend cap is a <a href="/wiki/warrant">Warrant</a>. One page, one fee, is <a href="/wiki/quikgater">Quikgater</a>. Quotes across assets are <a href="/wiki/awlpay">AwLPay</a>.</p>`),
-    S("open", "Open it", `<p><a href="/x402">x402 page</a> · <a href="/pay">Human pay</a> · <a href="/pricing">Pricing</a> · <a href="/api/agent">/api/agent</a></p>`),
+    S("open", "Open it", `<p><a href="/x402">x402 page</a> | <a href="/pay">Human pay</a> | <a href="/pricing">Pricing</a> | <a href="/api/agent">/api/agent</a></p>`),
   ],
 });
 
@@ -325,7 +325,7 @@ add({
     S("get", "What you receive", `<p>You receive the fetched page and a receipt for that payment. The fee is the 402 for the fetch.</p>`),
     S("price", "Price", `<p>Each fetch is $0.02; the first 100 fetches a month are free. Customer-set monthly cap (default $10), with an alert at 80% of the cap. The 402 body carries the amount for that URL. A Rider seat is a separate SKU on <a href="/pricing">/pricing</a>.</p>`),
     S("with", "Works with", `<p>Name the caller with <a href="/wiki/agent-rider">Rider</a>. Buy a catalog SKU with <a href="/wiki/x402">x402</a>. Pack the bytes you keep with <a href="/wiki/pcc">PCC</a>.</p>`),
-    S("open", "Open it", `<p><a href="/quikgater">Quikgater page</a> · <a href="/wiki/x402">x402 booklet</a></p>`),
+    S("open", "Open it", `<p><a href="/quikgater">Quikgater page</a> | <a href="/wiki/x402">x402 booklet</a></p>`),
   ],
 });
 
@@ -342,7 +342,7 @@ add({
     S("get", "What you receive", `<p>You receive a quote with a locked fee and a named rail, or a refusal that says why the book stopped. You receive the fee table: 0.5% per payment with no fixed fee, Pro $39 a month, L33t $799 a month.</p>`),
     S("price", "Price", `<p>Free tier 0.5% per payment, no fixed fee. Pro $39 a month. L33t $799 a month. Route fees sit on top of the platform fee and are part of the quote.</p>`),
     S("with", "Works with", `<p>The 15-minute session matches a <a href="/wiki/agent-rider">Rider</a>. The split secret matches <a href="/wiki/chamber">Chamber</a>. The spend cap matches <a href="/wiki/warrant">Warrant</a>. A captured agent payment matches <a href="/wiki/x402">x402</a>.</p>`),
-    S("open", "Open it", `<p><a href="/awlpay">AwLPay page</a> · <a href="/pay">Stripe</a> · <a href="/wiki/x402">x402</a></p>`),
+    S("open", "Open it", `<p><a href="/awlpay">AwLPay page</a> | <a href="/pay">Stripe</a> | <a href="/wiki/x402">x402</a></p>`),
   ],
 });
 
@@ -359,7 +359,7 @@ add({
     S("get", "What you receive", `<p>You receive a local pack, a decode, and a published stamp: 43,724,575 bytes on that Silesia run, 12/12. The open path is AGPL. The grant is the paid license.</p>`),
     S("price", "Price", `<p>Free under copyleft (AGPL) at $0. Commercial use is the unified grant: $490 a year for one product, $190 for the first 10 grants, $390 each for 3 or more products. Written, human-fulfilled, one product and one year, renewal at the then-current price. TNSSRC grants cover 0.1.0 only. No per-GB meter.</p>`),
     S("with", "Works with", `<p><a href="/wiki/pcc">PCC</a> is the service through your tools. <a href="/wiki/pulsar">pulsar</a> is the free demo binary. <a href="/wiki/cuni">CuNi</a> checks that a pathway prints the same stdout on the languages it claims.</p>`),
-    S("open", "Open it", `<p><a href="/silesia">Board</a> · <a href="/products">Products</a> · <a href="/compare">Compare</a></p>`),
+    S("open", "Open it", `<p><a href="/silesia">Board</a> | <a href="/products">Products</a> | <a href="/compare">Compare</a></p>`),
   ],
 });
 
@@ -376,7 +376,7 @@ add({
     S("get", "What you receive", `<p>You receive a packed file and a decode that restores the original. You receive the official Silesia number 51,498,645 as the PCC stamp. The local engine publishes its own stamp on the TNSSRC booklet.</p>`),
     S("price", "Price", `<p>Metered at $0.25 per GB of input; the first 1 GB a month is free. Pro is $25 a month including 100 GB, then $0.20 per GB. Customer-set monthly spend cap (default $25 pay-as-you-go), with an alert at 80% of the cap or allowance. Humans pay on Stripe. Agents pay the x402 SKU. Read <a href="/pricing">/pricing</a> for the current numbers.</p>`),
     S("with", "Works with", `<p><a href="/wiki/trustream">TRUSTREAM</a> packs live tiles on the same plan. <a href="/wiki/tnssrc">TNSSRC</a> is the local engine. <a href="/wiki/pulsar">pulsar</a> is the free binary you run yourself. <a href="/wiki/tru8">TRU8</a> packs zeros.</p>`),
-    S("open", "Open it", `<p><a href="/pcc">PCC page</a> · <a href="/silesia">Silesia board</a> · <a href="/bench">Bench</a> · <a href="/docs">API</a></p>`),
+    S("open", "Open it", `<p><a href="/pcc">PCC page</a> | <a href="/silesia">Silesia board</a> | <a href="/bench">Bench</a> | <a href="/docs">API</a></p>`),
   ],
 });
 
@@ -392,8 +392,8 @@ add({
     S("how", "How it works", `<ol><li>Open a PCC seat.</li><li>Point the live source at the TRUSTREAM door on the product page.</li><li>Keep the packed tiles.</li><li>Restore the stream when you need the original lines.</li></ol>`),
     S("get", "What you receive", `<p>You receive a smaller stream where the data allowed it, and a restore of the original stream. The seat is the PCC plan you already hold.</p>`),
     S("price", "Price", `<p>TRUSTREAM is included with PCC. The meter is the PCC meter on <a href="/pricing">/pricing</a>.</p>`),
-    S("with", "Works with", `<p>Files go to <a href="/wiki/pcc">PCC</a>. The sender’s name is a <a href="/wiki/agent-rider">Rider</a>. A secret inside the log can be sealed with <a href="/wiki/chamber">Chamber</a> before it hits the stream.</p>`),
-    S("open", "Open it", `<p><a href="/trustream">TRUSTREAM page</a> · <a href="/pcc">PCC</a></p>`),
+    S("with", "Works with", `<p>Files go to <a href="/wiki/pcc">PCC</a>. The sender's name is a <a href="/wiki/agent-rider">Rider</a>. A secret inside the log can be sealed with <a href="/wiki/chamber">Chamber</a> before it hits the stream.</p>`),
+    S("open", "Open it", `<p><a href="/trustream">TRUSTREAM page</a> | <a href="/pcc">PCC</a></p>`),
   ],
 });
 
@@ -427,7 +427,7 @@ add({
     S("get", "What you receive", `<p>You receive a tiny pack and a restore of every zero you sent. You receive the npm package under <code>@slidphi/tru8</code>.</p>`),
     S("price", "Price", `<p>The specialist page and <a href="/pricing">/pricing</a> list the seat. The package itself is public.</p>`),
     S("with", "Works with", `<p><a href="/wiki/pcc">PCC</a> packs a general file. <a href="/wiki/trustream">TRUSTREAM</a> packs a live tile. TRU8 packs the zeros.</p>`),
-    S("open", "Open it", `<p><a href="/specialist">Specialist</a> · <a href="/npm">npm</a></p>`),
+    S("open", "Open it", `<p><a href="/specialist">Specialist</a> | <a href="/npm">npm</a></p>`),
   ],
 });
 
@@ -444,7 +444,7 @@ add({
     S("get", "What you receive", `<p>You receive source that prints the same roll on each of the five seats, and an MCP server for that roll.</p>`),
     S("price", "Price", `<p>The open-source package is public. A commercial license is the dual-license note on <a href="/exactodds">/exactodds</a>.</p>`),
     S("with", "Works with", `<p>The 53-target catalog is <a href="/wiki/cuni">CuNi</a>. A named player is a <a href="/wiki/agent-rider">Rider</a>.</p>`),
-    S("open", "Open it", `<p><a href="/exactodds">ExactOdds page</a> · <a href="/wiki/cuni">CuNi booklet</a></p>`),
+    S("open", "Open it", `<p><a href="/exactodds">ExactOdds page</a> | <a href="/wiki/cuni">CuNi booklet</a></p>`),
   ],
 });
 
@@ -461,7 +461,7 @@ add({
     S("get", "What you receive", `<p>You receive a public package at the same version the old name published, under a name the org owns.</p>`),
     S("price", "Price", `<p>The packages are public. Seats and meters are the SKUs on <a href="/pricing">/pricing</a>.</p>`),
     S("with", "Works with", `<p>Identity client: <a href="/wiki/agent-rider">Rider</a>. Seal client: <a href="/wiki/chamber">Chamber</a>. Compression client: <a href="/wiki/pcc">PCC</a>.</p>`),
-    S("open", "Open it", `<p><a href="/npm">npm page</a> · <a href="https://www.npmjs.com/package/@slidphi/agent-rider">@slidphi/agent-rider</a></p>`),
+    S("open", "Open it", `<p><a href="/npm">npm page</a> | <a href="https://www.npmjs.com/package/@slidphi/agent-rider">@slidphi/agent-rider</a></p>`),
   ],
 });
 
@@ -478,7 +478,7 @@ add({
     S("get", "What you receive", `<p>You receive a year of new Chamber seals, Rider Solo, a PSI Meter seat, and the Warrant add-on. After the year, the pass page says the box closes.</p>`),
     S("price", "Price", `<p>$899 a year. SKU <code>lab-pass</code>. The four parts bought separately cost $650.</p>`),
     S("with", "Works with", `<p>The tools inside the pass are <a href="/wiki/chamber">Chamber</a>, <a href="/wiki/agent-rider">Rider</a>, <a href="/wiki/psi">PSI Meter</a>, and <a href="/wiki/warrant">Warrant</a>.</p>`),
-    S("open", "Open it", `<p><a href="/lab-pass">Lab Pass page</a> · <a href="/pricing">Pricing</a></p>`),
+    S("open", "Open it", `<p><a href="/lab-pass">Lab Pass page</a> | <a href="/pricing">Pricing</a></p>`),
   ],
 });
 
@@ -487,10 +487,10 @@ const GROUPS = ["Platform", "Pay", "Memory and secrets", "Engines", "Lab bench"]
 function renderBook(page) {
   const list = H.map(([id]) => page.sections.find((s) => s.id === id)).filter(Boolean);
   const path = "/wiki/" + page.slug;
-  const html = `${head({ title: page.title + " · SlidWiki", desc: page.lede, path })}
+  const html = `${head({ title: page.title + " | SlidWiki", desc: page.lede, path })}
 ${chrome("/wiki")}
 <main class="pf-wrap" id="main">
-  <p class="pf-kicker">${page.kicker} · SlidWiki</p>
+  <p class="pf-kicker">${page.kicker} | SlidWiki</p>
   <div class="pf-layout">
     ${toc(list)}
     <article>
@@ -534,7 +534,7 @@ ${foot()}
 
 function renderHome() {
   const html = `${head({
-    title: "Slid Phi Labs — signed agents, exact programs",
+    title: "Slid Phi Labs - signed agents, exact programs",
     desc: "Rider gives an agent a signed name. CuNi checks that one program prints the same result in Python, Go, and JavaScript. Warrant writes the permission and the receipt.",
     path: "/",
   })}
@@ -542,36 +542,36 @@ ${chrome("/")}
 <main class="pf-wrap" id="main">
   <section class="pf-hero">
     <img class="pf-logo" src="/assets/brand/sp-icon-512.png" width="512" height="512" alt="Slid Phi Labs" fetchpriority="high">
-    <p class="pf-kicker">Slid Phi Labs · Cherry Hill</p>
+    <p class="pf-kicker">Slid Phi Labs | Cherry Hill</p>
     <h1>Signed seats. Exact programs. Receipts.</h1>
     <p class="pf-lede">Rider gives an agent a signed name for about fifteen minutes. Anyone can check it on the public keys. CuNi takes one program and checks that Python, Go, and JavaScript print the same stdout. Warrant writes what the agent may do, then files the receipt when it does.</p>
     <p class="pf-actions">
       <a class="pf-btn pf-btn-solid" href="/wiki/agent-rider">Read Rider</a>
       <a class="pf-btn pf-btn-line" href="/wiki">Open SlidWiki</a>
     </p>
-    <p class="pf-fact">ES256 · about 15 minutes · L0 issued identity · CuNi gate py / go / js · Studio free</p>
+    <p class="pf-fact">ES256 | about 15 minutes | L0 issued identity | CuNi gate py / go / js | Studio free</p>
   </section>
   <section class="pf-lanes" aria-label="Platform">
     <article class="pf-lane">
-      <p class="pf-kicker">01 · Identity</p>
+      <p class="pf-kicker">01 | Identity</p>
       <h2>Rider</h2>
       <p>Register a seat. Mint a credential. Peers verify it on the public keys and the public revocation list.</p>
       <p class="pf-fact">agentrider.fly.dev</p>
-      <p><a href="/wiki/agent-rider">Booklet</a> · <a href="/rider">Open Rider</a></p>
+      <p><a href="/wiki/agent-rider">Booklet</a> | <a href="/rider">Open Rider</a></p>
     </article>
     <article class="pf-lane">
-      <p class="pf-kicker">02 · Exactness</p>
+      <p class="pf-kicker">02 | Exactness</p>
       <h2>CuNi</h2>
       <p>One source. 53 targets in the catalog. Python, Go, and JavaScript print the same stdout, or the path refuses.</p>
-      <p class="pf-fact">Studio is free · CLI v0.10.2</p>
-      <p><a href="/wiki/cuni">Booklet</a> · <a href="/cuni">Open CuNi</a></p>
+      <p class="pf-fact">Studio is free | CLI v0.10.2</p>
+      <p><a href="/wiki/cuni">Booklet</a> | <a href="/cuni">Open CuNi</a></p>
     </article>
     <article class="pf-lane">
-      <p class="pf-kicker">03 · Receipts</p>
+      <p class="pf-kicker">03 | Receipts</p>
       <h2>Warrant</h2>
       <p>Hosts, actions, spend, calls, expiry. Then a receipt with the hashes and the dollars.</p>
-      <p class="pf-fact">$8 / mo add-on · $80 / yr</p>
-      <p><a href="/wiki/warrant">Booklet</a> · <a href="/warrant">Open Warrant</a></p>
+      <p class="pf-fact">$8 / mo add-on | $80 / yr</p>
+      <p><a href="/wiki/warrant">Booklet</a> | <a href="/warrant">Open Warrant</a></p>
     </article>
   </section>
   <section>
@@ -593,7 +593,7 @@ ${chrome("/")}
         <p class="pf-kicker">Pay</p>
         <h2>Stripe, x402, Tollkeeper</h2>
         <p>People check out on Stripe. Agents pay a 402 in USDC. Tollkeeper prices seven protection tolls, plus ten live metered tools, and stamps a receipt.</p>
-        <p><a href="/wiki/x402">x402</a> · <a href="/wiki/tollkeeper">Tolls</a> · <a href="/wiki/awlpay">AwLPay</a></p>
+        <p><a href="/wiki/x402">x402</a> | <a href="/wiki/tollkeeper">Tolls</a> | <a href="/wiki/awlpay">AwLPay</a></p>
       </article>
     </div>
   </section>

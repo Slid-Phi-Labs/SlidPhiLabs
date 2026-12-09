@@ -1,4 +1,4 @@
-/* Slid Phi Labs — Ledger design system.
+/* Slid Phi Labs - Ledger design system.
    Paper, ink, hairlines, one teal signal; gold lives on ink blocks and the SP mark.
    Same class names as the old chrome, so every page picks this up. */
 
@@ -158,7 +158,7 @@ body.spl-chrome .spl-nav a.spl-buy-cta:hover { background: var(--l-signal); colo
 }
 .spl-drop { position: relative; }
 .spl-drop > summary { list-style: none; cursor: pointer; }
-.spl-drop > summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
+.spl-drop > summary::after { content: ""; margin-left: 6px; font-size: 11px; }
 .spl-drop > summary::-webkit-details-marker { display: none; }
 .spl-drop-menu {
   position: absolute; right: 0; top: calc(100% + 8px); min-width: 15rem;
@@ -426,7 +426,7 @@ body.spl-chrome .home-agents a { color: #f5c85a; }
 .home-faq details { border-bottom: 1px solid var(--l-rule); }
 .home-faq summary { cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
 .home-faq summary::after { content: "+"; font-family: var(--l-mono); }
-.home-faq details[open] summary::after { content: "–"; }
+.home-faq details[open] summary::after { content: "-"; }
 .home-faq summary::-webkit-details-marker { display: none; }
 .home-faq p { margin: 0 0 16px; color: var(--l-ink-2); max-width: 46rem; }
 @media (max-width: 800px) {

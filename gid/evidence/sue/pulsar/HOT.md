@@ -1,4 +1,4 @@
-# Hot-path measure — pulsar
+# Hot-path measure - pulsar
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

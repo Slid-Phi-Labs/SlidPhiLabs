@@ -1,11 +1,11 @@
 /**
- * Session state (.dSF) — work persists between logins, local-first.
+ * Session state (.dSF) - work persists between logins, local-first.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Bulk stays on the rider's own disk (ledgers, blobs, checkouts). Exactly
  * one small pointer file per rider, `.dsf/<rider_id>`, lives in the shared
  * depot so the next login resumes anywhere: last goal, step, and content
- * hashes — never secrets, never bulk. The depot publish overwrites the
+ * hashes - never secrets, never bulk. The depot publish overwrites the
  * name, so saves carry prev_sha: a stale prev_sha refuses with "conflict"
  * instead of silently forking two logins. A local mirror under ~/.acn
  * keeps the last known state readable with zero network.
@@ -99,7 +99,7 @@ async function latestPointer(store, name) {
 /**
  * Save state for a rider. prev_sha chains saves: pass the sha the last
  * load/save returned; a mismatch means another login wrote first and this
- * save refuses with "conflict" plus the winning sha — re-load, merge, retry.
+ * save refuses with "conflict" plus the winning sha - re-load, merge, retry.
  */
 export async function saveSessionState(store, input = {}) {
   const o = input && typeof input === "object" ? input : {};

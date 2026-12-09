@@ -5,67 +5,67 @@ duration_ms: 1561
 error: None
 --- output tail ---
 spend caps and feeds (119.9457ms)
-▶ PlatformLog memory semantics
-  ✔ newest-first reads (0.1064ms)
-  ✔ receipts and harness reads are newest-first and honor the limit (0.1036ms)
-✔ PlatformLog memory semantics (0.2751ms)
-▶ registry lookup and invariants
-  ✔ getSurface resolves known names and returns null for unknown ones (0.0582ms)
-  ✔ surface names are unique, kinds valid, links non-empty (0.1249ms)
-✔ registry lookup and invariants (0.2377ms)
-▶ ARN_AUTH_REQUIRED parsing and reach
-  ✔ "1" fail-closes exactly like "true" (0.2815ms)
-  ✔ values other than "true"/"1" stay in anonymous local mode (0.8962ms)
-  ✔ fail-closed covers harness, evidence, rail, and cuni mutating routes (0.7131ms)
-✔ ARN_AUTH_REQUIRED parsing and reach (1.9802ms)
-▶ CUNI_MAX_SEATS parsing
-  ✔ custom cap 2 refuses 3 seats (402) and lets 2 through to the 501 service check (0.317ms)
-  ✔ fractional caps floor; invalid and non-positive caps fall back to 4 (1.6669ms)
-✔ CUNI_MAX_SEATS parsing (2.0484ms)
-▶ CUNI_ARMS_URL and LABSTORE_URL env behavior
-  ✔ CUNI_ARMS_URL builds <base>/<arm> hrefs with the trailing slash stripped (0.1764ms)
-  ✔ unset CUNI_ARMS_URL yields linked-external placeholders naming the env var (0.119ms)
-  ✔ LABSTORE_URL is reflected exactly and marks the probe configured (0.3895ms)
-[amplitude] AMPLITUDE_API_KEY is not set — no events will be sent
-  ✔ unset LABSTORE_URL probes the built-in default and says so via configured:false (40.3162ms)
-✔ CUNI_ARMS_URL and LABSTORE_URL env behavior (41.1972ms)
-▶ checkSeat against a stubbed rider verifier
-  ✔ binds the canonical id when the verifier returns one, agent_id otherwise (0.5966ms)
-  ✔ invalid rider -> 401 with reason; verify HTTP error -> 502; unreachable -> 502 (0.522ms)
-  ✔ missing token fails 401 before any network call (0.0796ms)
-  ✔ clearance: below minimum -> 403; unknown level ranks below L0 (0.2554ms)
-  ✔ scope: exact and trailing-* prefix match; absent scope -> 403 (0.3085ms)
-  ✔ resolveSeat: headerless binds LOCAL_SEAT unless auth is required; header delegates to verify (0.2539ms)
-✔ checkSeat against a stubbed rider verifier (2.1823ms)
-▶ reject receipts, 404s, and registry links
-  ✔ reject emits a seat-bound task:reject receipt visible in /api/receipts (0.6971ms)
-  ✔ unknown paths and wrong methods on known paths are JSON 404s (0.3084ms)
-[amplitude] AMPLITUDE_API_KEY is not set — no events will be sent
-  ✔ every internal registry link resolves on GET, except POST-only /api/cuni/emit (34.9151ms)
-  ✔ evidence packs surface only evidence: receipts, never other actions (0.5431ms)
-✔ reject receipts, 404s, and registry links (36.642ms)
-▶ platform write validation
-  ✔ missing required fields are clean 400s, not 500s (0.436ms)
-✔ platform write validation (0.4817ms)
-▶ task lifecycle
-  ✔ intent -> push -> review -> approve merges to main (1.0798ms)
-  ✔ reject closes the task without merging (0.2447ms)
-  ✔ review flags a committed secret as blocking (0.286ms)
-  ✔ unknown task ids are 404s (0.3066ms)
-  ✔ approve refuses open tasks that were never pushed (fail-closed) (0.1528ms)
-  ✔ approve refuses tasks with blocking review findings (0.2524ms)
-  ✔ approve refuses rejected tasks (0.8729ms)
-✔ task lifecycle (3.8921ms)
-[amplitude] AMPLITUDE_API_KEY is not set — no events will be sent
-[amplitude] AMPLITUDE_API_KEY is not set — no events will be sent
-[amplitude] AMPLITUDE_API_KEY is not set — no events will be sent
-▶ worker API
-  ✔ full demo arc: intent -> push -> review -> approve (14.2056ms)
-  ✔ rejects empty intents and unknown tasks cleanly (0.5454ms)
-  ✔ cuni emit without a service URL is an honest 501 (0.3222ms)
-  ✔ demo push is disabled without DEMO_ENABLED (fail-closed) (0.4476ms)
-  ✔ approve requires a clean review (fail-closed) (0.692ms)
-✔ worker API (16.8651ms)
+ PlatformLog memory semantics
+   newest-first reads (0.1064ms)
+   receipts and harness reads are newest-first and honor the limit (0.1036ms)
+ PlatformLog memory semantics (0.2751ms)
+ registry lookup and invariants
+   getSurface resolves known names and returns null for unknown ones (0.0582ms)
+   surface names are unique, kinds valid, links non-empty (0.1249ms)
+ registry lookup and invariants (0.2377ms)
+ ARN_AUTH_REQUIRED parsing and reach
+   "1" fail-closes exactly like "true" (0.2815ms)
+   values other than "true"/"1" stay in anonymous local mode (0.8962ms)
+   fail-closed covers harness, evidence, rail, and cuni mutating routes (0.7131ms)
+ ARN_AUTH_REQUIRED parsing and reach (1.9802ms)
+ CUNI_MAX_SEATS parsing
+   custom cap 2 refuses 3 seats (402) and lets 2 through to the 501 service check (0.317ms)
+   fractional caps floor; invalid and non-positive caps fall back to 4 (1.6669ms)
+ CUNI_MAX_SEATS parsing (2.0484ms)
+ CUNI_ARMS_URL and LABSTORE_URL env behavior
+   CUNI_ARMS_URL builds <base>/<arm> hrefs with the trailing slash stripped (0.1764ms)
+   unset CUNI_ARMS_URL yields linked-external placeholders naming the env var (0.119ms)
+   LABSTORE_URL is reflected exactly and marks the probe configured (0.3895ms)
+[amplitude] AMPLITUDE_API_KEY is not set - no events will be sent
+   unset LABSTORE_URL probes the built-in default and says so via configured:false (40.3162ms)
+ CUNI_ARMS_URL and LABSTORE_URL env behavior (41.1972ms)
+ checkSeat against a stubbed rider verifier
+   binds the canonical id when the verifier returns one, agent_id otherwise (0.5966ms)
+   invalid rider -> 401 with reason; verify HTTP error -> 502; unreachable -> 502 (0.522ms)
+   missing token fails 401 before any network call (0.0796ms)
+   clearance: below minimum -> 403; unknown level ranks below L0 (0.2554ms)
+   scope: exact and trailing-* prefix match; absent scope -> 403 (0.3085ms)
+   resolveSeat: headerless binds LOCAL_SEAT unless auth is required; header delegates to verify (0.2539ms)
+ checkSeat against a stubbed rider verifier (2.1823ms)
+ reject receipts, 404s, and registry links
+   reject emits a seat-bound task:reject receipt visible in /api/receipts (0.6971ms)
+   unknown paths and wrong methods on known paths are JSON 404s (0.3084ms)
+[amplitude] AMPLITUDE_API_KEY is not set - no events will be sent
+   every internal registry link resolves on GET, except POST-only /api/cuni/emit (34.9151ms)
+   evidence packs surface only evidence: receipts, never other actions (0.5431ms)
+ reject receipts, 404s, and registry links (36.642ms)
+ platform write validation
+   missing required fields are clean 400s, not 500s (0.436ms)
+ platform write validation (0.4817ms)
+ task lifecycle
+   intent -> push -> review -> approve merges to main (1.0798ms)
+   reject closes the task without merging (0.2447ms)
+   review flags a committed secret as blocking (0.286ms)
+   unknown task ids are 404s (0.3066ms)
+   approve refuses open tasks that were never pushed (fail-closed) (0.1528ms)
+   approve refuses tasks with blocking review findings (0.2524ms)
+   approve refuses rejected tasks (0.8729ms)
+ task lifecycle (3.8921ms)
+[amplitude] AMPLITUDE_API_KEY is not set - no events will be sent
+[amplitude] AMPLITUDE_API_KEY is not set - no events will be sent
+[amplitude] AMPLITUDE_API_KEY is not set - no events will be sent
+ worker API
+   full demo arc: intent -> push -> review -> approve (14.2056ms)
+   rejects empty intents and unknown tasks cleanly (0.5454ms)
+   cuni emit without a service URL is an honest 501 (0.3222ms)
+   demo push is disabled without DEMO_ENABLED (fail-closed) (0.4476ms)
+   approve requires a clean review (fail-closed) (0.692ms)
+ worker API (16.8651ms)
 ℹ tests 52
 ℹ suites 16
 ℹ pass 52

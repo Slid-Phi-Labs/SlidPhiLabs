@@ -1,5 +1,5 @@
 /**
- * OFA machine loop: seed → accept/decline → camp/fight → next.
+ * OFA machine loop: seed -> accept/decline -> camp/fight -> next.
  * Embeds tissue cell; leftover recorded each tick.
  */
 import { imprint, makeTissue, tickTissue } from "./cell.mjs";

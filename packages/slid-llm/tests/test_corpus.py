@@ -1,4 +1,4 @@
-"""Corpus builder tests — offline, no GPU."""
+"""Corpus builder tests - offline, no GPU."""
 
 from __future__ import annotations
 

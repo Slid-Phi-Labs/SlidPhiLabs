@@ -1,4 +1,4 @@
-# Operator — manual
+# Operator - manual
 
 Voice-controlled hands on the Legion. Wake word: **Yolegion**.
 See [CHARTER.md](CHARTER.md) for the mission and iron gates.
@@ -27,7 +27,7 @@ answers. Standby sips audio and only spends STT on loud blocks.
 
 ## Layout
 
-- `operator.py` — wake loop, router, confirms.
-- `machine.py` — closed verbs, redaction, blocklist, ledger.
-- `scope.json` — wake word, apps, irreversible patterns, blocklist.
-- `ledger.jsonl` — receipt per wake and acted order.
+- `operator.py` - wake loop, router, confirms.
+- `machine.py` - closed verbs, redaction, blocklist, ledger.
+- `scope.json` - wake word, apps, irreversible patterns, blocklist.
+- `ledger.jsonl` - receipt per wake and acted order.

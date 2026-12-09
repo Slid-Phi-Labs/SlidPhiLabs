@@ -11,12 +11,12 @@
   "psi_license": "https://github.com/ceedot-rock/psi/blob/main/LICENSE",
   "machine": "https://www.slidphilabs.com/specialist",
   "api": "https://www.slidphilabs.com/api/specialist",
-  "plain": "PSI / PERsiST / interlink / persist are commercial-only (seat or embed grant). No AGPL offer for current psi. Pre-2026-10-28 AGPL copies of psi stay AGPL for those versions only. Most other public trees are dual-licensed (copyleft OR paid closed-use grant). Signing keys, Chamber kernel secrets, AUTH_DIR, ~/.psi runtime, Combined GC / private engines, and unpublished methods are operator-only / trade secret — never licensed by a seat.",
+  "plain": "PSI / PERsiST / interlink / persist are commercial-only (seat or embed grant). No AGPL offer for current psi. Pre-2026-10-28 AGPL copies of psi stay AGPL for those versions only. Most other public trees are dual-licensed (copyleft OR paid closed-use grant). Signing keys, Chamber kernel secrets, AUTH_DIR, ~/.psi runtime, Combined GC / private engines, and unpublished methods are operator-only / trade secret - never licensed by a seat.",
   "rule": "PSI = commercial seat license. Dual-license where listed. Operator-only assets never ship with a seat. Trademarks not licensed. Patents not licensed by these files. Trade secrets remain proprietary until published under a written grant.",
   "psi": {
     "model": "commercial_proprietary_seat",
     "why": "Best fit for a tokens-per-task / memory product sold as Meter/Org/Embed: copyright + trade secret + paid seat grant; no current-tree AGPL that would force source redistribution of the thrift/meter stack.",
-    "copyright": "© 2026 Slid Phi Labs, Inc. / Corey Ptaszenski",
+    "copyright": "(c) 2026 Slid Phi Labs, Inc. / Corey Ptaszenski",
     "license_file": "https://github.com/ceedot-rock/psi/blob/main/LICENSE",
     "historical_agpl_cutoff": "2026-10-28",
     "skus": {
@@ -47,8 +47,8 @@
     "ip_layers": {
       "copyright": "automatic on original code and docs; asserted in LICENSE/NOTICE",
       "trade_secret": "meters, operator practice, unpublished methods, private engines, keys",
-      "trademark": "word marks claimed in commerce; federal registration TBD with counsel — no TM license in seat",
-      "patent": "no patent license granted; provisionals unfiled as of 2026-11 — do not claim numbers"
+      "trademark": "word marks claimed in commerce; federal registration TBD with counsel - no TM license in seat",
+      "patent": "no patent license granted; provisionals unfiled as of 2026-11 - do not claim numbers"
     }
   },
   "dual": {

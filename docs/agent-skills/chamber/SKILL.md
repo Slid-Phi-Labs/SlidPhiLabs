@@ -11,7 +11,7 @@ Two-key JSON (and binary) seal. You store the blob. Opening needs **both** share
 Product: https://www.slidphilabs.com/chamber  
 pypi: `json-chamber` 1.4.1  
 MCP: `npx -y json-chamber-mcp`  
-Format: chamber-v1 · algo `chamber-aes256gcm-phi` · AAD `chamber-v1`
+Format: chamber-v1 | algo `chamber-aes256gcm-phi` | AAD `chamber-v1`
 
 Construction: 32-byte AES-256 key, φ-split into Share K and Share R, word-encoded. Ciphertext is AES-GCM. License is to **seal new** secrets; already-sealed objects open with the keys, not another payment.
 
@@ -22,4 +22,4 @@ sealed = cloak_json({"api_key": "sk-live-...", "webhook": "https://example.com/h
 
 ## Pay
 
-$20/mo SKU `chamber-month` · $200/yr SKU `chamber-year`. Agents: POST `/api/x402-products`. Humans: `/pay`. Dual license AGPL-3.0-or-later or commercial grant.
+$20/mo SKU `chamber-month` | $200/yr SKU `chamber-year`. Agents: POST `/api/x402-products`. Humans: `/pay`. Dual license AGPL-3.0-or-later or commercial grant.

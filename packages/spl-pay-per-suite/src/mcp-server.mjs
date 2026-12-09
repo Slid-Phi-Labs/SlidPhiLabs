@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SPL Pay Per Suite — MCP server (stdio JSON-RPC / tools-list style)
+ * SPL Pay Per Suite - MCP server (stdio JSON-RPC / tools-list style)
  *
  * Tools:
  *   spl_pps_quote
@@ -56,13 +56,13 @@ import {
 } from "./index.mjs";
 
 const SUITE_LINE =
-  "First 1 GB free once per address (lifetime) · then $0.25/GB · bulk $0.20/GB · min $0.25 · Pro: 100 GB included, then $0.20/GB";
+  "First 1 GB free once per address (lifetime) | then $0.25/GB | bulk $0.20/GB | min $0.25 | Pro: 100 GB included, then $0.20/GB";
 
 const TOOLS = [
   {
     name: "cuni_bank",
     description:
-      "CuNi Bank: paste N, get X. Ingest → emit → prove, or refuse. v1 from Python. Args: source, from (py|cuni), to (js|go|py|ts).",
+      "CuNi Bank: paste N, get X. Ingest -> emit -> prove, or refuse. v1 from Python. Args: source, from (py|cuni), to (js|go|py|ts).",
     inputSchema: {
       type: "object",
       properties: {
@@ -105,7 +105,7 @@ const TOOLS = [
     description:
       "SPL Pay Per Suite overview: " +
       SUITE_LINE +
-      " Stripe (humans) + x402 (agents). Seats: Chamber $20/$200 · PCC Pro $25/$250 · Rider Solo $12 Team $49 Fleet $199 · Lab Pass $495 · consulting $350.",
+      " Stripe (humans) + x402 (agents). Seats: Chamber $20/$200 | PCC Pro $25/$250 | Rider Solo $12 Team $49 Fleet $199 | Lab Pass $495 | consulting $350.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -123,7 +123,7 @@ const TOOLS = [
   {
     name: "spl_pps_x402_buy",
     description:
-      "Buy a standing license product via x402. Without paymentHeader → returns 402 requirements. With paymentHeader (or devBypass) → order_id + access_url. Not for suite jobs — use spl_pps_x402_submit.",
+      "Buy a standing license product via x402. Without paymentHeader -> returns 402 requirements. With paymentHeader (or devBypass) -> order_id + access_url. Not for suite jobs - use spl_pps_x402_submit.",
     inputSchema: {
       type: "object",
       properties: {
@@ -143,7 +143,7 @@ const TOOLS = [
   {
     name: "spl_pps_x402_requirements",
     description:
-      "Probe POST /api/x402-suite. Free first 1 GB once per IP (no pay). Over free → 402 accepts[] for usage ($0.25/GB of input · $1 card minimum).",
+      "Probe POST /api/x402-suite. Free first 1 GB once per IP (no pay). Over free -> 402 accepts[] for usage ($0.25/GB of input | $1 card minimum).",
     inputSchema: {
       type: "object",
       properties: {
@@ -184,7 +184,7 @@ const TOOLS = [
   {
     name: "spl_pps_quote",
     description:
-      "Instant quote: free first 1 GB once per IP ($0), then $0.25/GB of input · $1 card minimum. Inputs: product, dataClass, op, bytes.",
+      "Instant quote: free first 1 GB once per IP ($0), then $0.25/GB of input | $1 card minimum. Inputs: product, dataClass, op, bytes.",
     inputSchema: {
       type: "object",
       properties: {
@@ -252,7 +252,7 @@ const TOOLS = [
       properties: {
         sample_base64: {
           type: "string",
-          description: "Base64 of file head (≤8KB recommended)",
+          description: "Base64 of file head (<=8KB recommended)",
         },
       },
       required: ["sample_base64"],
@@ -352,8 +352,8 @@ async function callTool(name, args = {}) {
           "rider-ops-month": 37,
           "rider-ops-year": 369,
           "lab-pass": 495,
-          "trugame-month": 0, // parked — not sold
-          "trugame-year": 0, // parked — not sold
+          "trugame-month": 0, // parked - not sold
+          "trugame-year": 0, // parked - not sold
           consulting: 350,
           "oss-support": 199,
         },

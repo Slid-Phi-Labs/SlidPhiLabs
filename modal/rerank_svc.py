@@ -1,4 +1,4 @@
-"""rerank-svc — production MiniLM reranker web endpoint (compressor 0.2 default).
+"""rerank-svc - production MiniLM reranker web endpoint (compressor 0.2 default).
 
 Fine-tuned weights: /hf-cache/minilm-ft on Modal volume 'hf-cache'
 (shared mount; this app only reads the weights, never writes the volume).

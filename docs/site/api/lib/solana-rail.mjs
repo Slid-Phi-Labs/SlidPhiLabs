@@ -1,5 +1,5 @@
 /**
- * Solana USDC rail 0.1.0 — RECEIVE-ONLY rail config plus a fail-closed
+ * Solana USDC rail 0.1.0 - RECEIVE-ONLY rail config plus a fail-closed
  * receipt verifier stub.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
@@ -13,7 +13,7 @@
  * with { ok:false, error:"unimplemented_keystore_locked" }. On-chain
  * receipt verification needs RPC signing material and the operator
  * keystore is password-locked and absent in this environment, so there is
- * no trusted verifier to call — returning "unverified" or attempting a
+ * no trusted verifier to call - returning "unverified" or attempting a
  * half-check would be worse than refusing. Wire a real verifier via the
  * verifyReceipt adapter (verifySolanaReceipt(..., { verifyReceipt })), or
  * replace the stub once signing material exists. Until then every caller
@@ -23,7 +23,7 @@
  * is the ONLY way to obtain signing material. It fails closed without a
  * password ({ ok:false, error:"keystore_password_required" }) and fails
  * closed without an injected unlock adapter ({ ok:false,
- * error:"unimplemented_keystore_locked" }) — this environment never holds
+ * error:"unimplemented_keystore_locked" }) - this environment never holds
  * the password or the keystore (see SOLANA_KEYSTORE_PATH /
  * SOLANA_KEYSTORE_PASSWORD env wiring below; values stay in env, never in
  * code). Inject { unlock } once operator signing material is provisioned.
@@ -127,7 +127,7 @@ export const SOLANA_KEYSTORE_PATH_ENV = "SOLANA_KEYSTORE_PATH";
 export const SOLANA_KEYSTORE_PASSWORD_ENV = "SOLANA_KEYSTORE_PASSWORD";
 
 /**
- * Keystore env wiring (paths and names only — secrets stay in env, never
+ * Keystore env wiring (paths and names only - secrets stay in env, never
  * in code). Returns { path, has_password } so operators can document which
  * unlock inputs are present without ever reading the password here.
  */

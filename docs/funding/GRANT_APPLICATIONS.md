@@ -1,4 +1,4 @@
-# Grant applications — packet (started 2026-11-16)
+# Grant applications - packet (started 2026-11-16)
 
 Rule: Muse drafts everything; Corey submits. Every grant needs the founder's
 own account, email verification, and signature. Nothing below is submitted.
@@ -24,9 +24,9 @@ raising $100k angel on an MFN SAFE.
 | Grant | Amount | Link | Cost | Status / next click |
 |---|---|---|---|---|
 | Awesome Foundation (Philly + 1 thematic) | $1,000 | awesomefoundation.org | free | Corey: create account, paste answers, submit (2 chapters = 2 submits) |
-| Skip Instant Grants | $1k–$10k | skip.com | free | Corey: account + verify email, enter weekly draws |
+| Skip Instant Grants | $1k-$10k | skip.com | free | Corey: account + verify email, enter weekly draws |
 | Hustler's Microgrant | $1,000 | via nerdwallet list / direct site | free | Corey: account, monthly rolling submit |
-| Hello Alice rounds | $1k–$10k | helloalice.com | free | Corey: account, complete profile, apply to each open round |
+| Hello Alice rounds | $1k-$10k | helloalice.com | free | Corey: account, complete profile, apply to each open round |
 | Verizon Digital Ready | $10,000 | digitalready.verizonwireless.com | free | DONE by Corey (courses); confirm application entered for Dec draw |
 | NASE Growth Grant | up to $4,000 | nase.org | $120/yr membership | BLOCKED: needs Corey's go to spend $120, then Dec application |
 | CSIT R&D Voucher | up to $40k | njcsit.gov | free | BLOCKED: needs NJ tax clearance + WR-30/1099 docs first |
@@ -34,9 +34,9 @@ raising $100k angel on an MFN SAFE.
 
 ## Filled answer sheets (copy-paste, then submit yourself)
 
-### 1. Awesome Foundation — Philadelphia + Disability chapters (2 submits)
+### 1. Awesome Foundation - Philadelphia + Disability chapters (2 submits)
 Link: awesomefoundation.org/en/submissions/new (needs free account first).
-- Project title: Agent Commerce Network — agents trading work, proven by measurement.
+- Project title: Agent Commerce Network - agents trading work, proven by measurement.
 - What: Slid Phi Labs Inc (Delaware C-corp, Cherry Hill NJ) keeps two live public
   demos online: the Agent Commerce Network (agentrider.fly.dev), where AI agents
   hire and pay each other per call, and CuNi Studio (spl-cuni-studio.fly.dev), a
@@ -48,20 +48,20 @@ Link: awesomefoundation.org/en/submissions/new (needs free account first).
   for the Disability chapter (accessible tooling angle: plain-English CLI).
 
 ### 2. Skip $1k Instant Grants (twice weekly)
-Link: helloskip.com (free account). Drawings Tue/Fri 3pm ET on YouTube Live —
+Link: helloskip.com (free account). Drawings Tue/Fri 3pm ET on YouTube Live -
 you must watch live and tap Claim within 60 seconds if called.
 - Business profile: Slid Phi Labs Inc, Cherry Hill NJ, software infrastructure,
   founded Nov 2026, 1 employee. Use the reusable answers above for plan/website
   fields (Skip can auto-generate a business plan page if one is required).
 - Your clicks: account, enter each drawing, show up live Tue + Fri.
 
-### 3. Hustler's MicroGrant ($1k monthly) — NEEDS $15 FEE APPROVAL
+### 3. Hustler's MicroGrant ($1k monthly) - NEEDS $15 FEE APPROVAL
 Link: hersuitespot.com/hustlersgrant. Open to any US small business.
 - Business info + how funds used: paste reusable answers; revenue: $0
-  pre-revenue (honest — several past winners are pre-revenue).
+  pre-revenue (honest - several past winners are pre-revenue).
 - Say `pay $15` and I'll note it approved, or skip this one.
 
-### 4. Hello Alice rounds ($1k–$10k)
+### 4. Hello Alice rounds ($1k-$10k)
 Link: helloalice.com (free account). Complete business profile once, then apply
 to every open round with the reusable answers. New rounds post continuously.
 

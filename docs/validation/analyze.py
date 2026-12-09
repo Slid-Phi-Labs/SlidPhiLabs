@@ -80,7 +80,7 @@ def main():
                   f"{t['ratio']:.4f} | {t['encode_mb_s']:.2f} | {t['decode_mb_s']:.2f} | "
                   f"{t['peak_rss_kb']/1024:.1f} | pass |")
     (outdir / "bench-results.md").write_text(
-        f"## Throughput — {env.get('cpu', '?')} / {env.get('kernel', '?')} / "
+        f"## Throughput - {env.get('cpu', '?')} / {env.get('kernel', '?')} / "
         f"{env.get('ram', '?')} / core {env.get('core', '?')} / "
         f"{env.get('runs', '?')} runs + {env.get('warmup', '?')} warm-up\n\n"
         + "\n".join(md) + "\n")

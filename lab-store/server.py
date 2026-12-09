@@ -187,7 +187,7 @@ def deposit_put(source_hash: str, blob: bytes) -> dict:
             ok=False,
             source_hash=got,
             pin="lab20-7",
-            refuse="hash mismatch — this is a new object",
+            refuse="hash mismatch - this is a new object",
             retry=False,
         )
     if len(blob) > MAX_DEPOSIT_BYTES:
@@ -323,7 +323,7 @@ def do_squeeze(data: bytes) -> dict:
                 ok=False,
                 source_hash=h,
                 pin=PIN_PCCX,
-                refuse="never-expand: packed ≥ raw",
+                refuse="never-expand: packed >= raw",
                 raw_bytes=len(data),
                 packed_bytes=len(packed),
             )
@@ -540,7 +540,7 @@ class Handler(BaseHTTPRequestHandler):
                 {
                     "ok": True if path != "/readyz" else ready,
                     "service": "slidphilabs-agent-store",
-                    "about": "Slid Phi Labs agent store — nine CuNi calls plus squeeze. Receipt or refuse.",
+                    "about": "Slid Phi Labs agent store - nine CuNi calls plus squeeze. Receipt or refuse.",
                     "ready": ready,
                     "endpoints": {
                         "health": ["/", "/health", "/healthz"],
@@ -597,7 +597,7 @@ class Handler(BaseHTTPRequestHandler):
                     rec = paywall(verb, pin)
                     rec["detail"] = (paid_body.get("error") or paid_body.get("detail") or "payment not verified")[:300]
                     return self._send(402, rec)
-                # verified — fall through to the verb
+                # verified - fall through to the verb
             if path == "/v1/deposit":
                 if data.get("data_b64") is not None:
                     try:
@@ -692,7 +692,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main() -> None:
     httpd = ThreadingHTTPServer((HOST, PORT), Handler)
-    print(f"lab-agent store → http://{HOST}:{PORT}/  cuni={Path(CUNI).is_file()} pccx={Path(PCCX).is_file()}")
+    print(f"lab-agent store -> http://{HOST}:{PORT}/  cuni={Path(CUNI).is_file()} pccx={Path(PCCX).is_file()}")
     httpd.serve_forever()
 
 

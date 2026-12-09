@@ -198,6 +198,8 @@ const REWRITES = {
   "/updates/": "/updates/index.html",
   "/blog": "/blog/index.html",
   "/blog/": "/blog/index.html",
+  "/blog/2026-12-08-better-loop": "/blog/2026-12-08-better-loop.html",
+  "/blog/2026-12-08-better-loop/": "/blog/2026-12-08-better-loop.html",
   "/standings": "/standings.html",
   "/standings/": "/standings.html",
   "/stand": "/standings.html",

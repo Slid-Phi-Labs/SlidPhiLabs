@@ -1,4 +1,4 @@
-# Security prove log — rider-api
+# Security prove log - rider-api
 
 Dated: 2026-11-29.
 
@@ -6,7 +6,7 @@ Dated: 2026-11-29.
 
 Run the product's wired test command (see README / package manifest). Paste last green output here.
 
-Stamp hour: evidence scaffold only — replace with real command transcript on next odd/even pass.
+Stamp hour: evidence scaffold only - replace with real command transcript on next odd/even pass.
 
 ## Fail-closed notes
 

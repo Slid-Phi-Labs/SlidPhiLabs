@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verify_offline.py — usage example for all four cuni arms, offline.
+"""verify_offline.py - usage example for all four cuni arms, offline.
 
 No network, no spend. Builds a 3-envelope chamber trail with the real
 receipts + cuni_protocol modules (check/emit/ingest semantics), lists
@@ -40,7 +40,7 @@ def main() -> None:
     seat_a = bytes(SigningKey.generate())
     seat_b = bytes(SigningKey.generate())
 
-    # arm: cuni-check — one envelope verifies offline, verdict present
+    # arm: cuni-check - one envelope verifies offline, verdict present
     trail = receipts.CrewTrail(tmp / "trail.jsonl", iss_priv,
                                key_id="ex:issuer",
                                audit_id="cuni-arms/example",
@@ -50,7 +50,7 @@ def main() -> None:
     check("cuni-check: envelope verifies, verdict=%s" % r1["verdict"],
           r1["envelope_valid"] and r1["verdict"] == "RECORDED")
 
-    # arm: cuni-emit + cuni-ingest — records round-trip through the trail
+    # arm: cuni-emit + cuni-ingest - records round-trip through the trail
     env2 = P.emit_to_trail(trail, "delivery.accepted", seat_a,
                            task_id="t1", artifact_sha256="ab" * 32)
     env3 = P.emit_to_trail(trail, "pedia.pulled", seat_b,
@@ -59,7 +59,7 @@ def main() -> None:
              for e in (env2, env3))
     check("cuni-emit/ingest: 2 more envelopes verify", ok)
 
-    # arm: cuni-seats — distinct seat key ids in the chamber trail
+    # arm: cuni-seats - distinct seat key ids in the chamber trail
     seats = sorted({e["tool_receipt"]["signer_pubkey"]
                     for e in (env1, env2, env3)})
     check("cuni-seats: 2 seat key ids listed", len(seats) == 2)

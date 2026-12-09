@@ -1,7 +1,7 @@
 {
   "id": "TEN_COMMANDMENTS_LOOP_v4",
   "sealed": "2026-08-14",
-  "source": "/10commandments · two-product residual",
+  "source": "/10commandments | two-product residual",
   "stand": "Two products. Chamber = security (half). TRU8 = compression. TRU8 Year $1,900 = both. Suite is a meter. One inbox corey@.",
   "commandments": [
     {
@@ -21,14 +21,14 @@
     {
       "n": 3,
       "name": "Home sells both ladders",
-      "said": "Home CTA TRU8 Year $1,900 + Chamber only. Header Chamber · TRU8.",
+      "said": "Home CTA TRU8 Year $1,900 + Chamber only. Header Chamber | TRU8.",
       "shipped": true,
       "verify": "index hero + nav"
     },
     {
       "n": 4,
       "name": "Chamber sells Chamber-only Stripe",
-      "said": "Chamber Day $12.50 · Month $87.50 · Year $950. No TRU8.",
+      "said": "Chamber Day $12.50 | Month $87.50 | Year $950. No TRU8.",
       "shipped": true,
       "verify": "chamber.html security only + live Stripe 200"
     },
@@ -48,7 +48,7 @@
     },
     {
       "n": 7,
-      "name": "Stripe success map · six SKUs",
+      "name": "Stripe success map | six SKUs",
       "said": "Host doc lists Chamber + TRU8 Day/Month/Year cents and Payment Links.",
       "shipped": true,
       "verify": "access/HOST_STRIPE_SUCCESS_URL.md"
@@ -65,7 +65,7 @@
       "name": "Deploy",
       "said": "fly deploy slidphilabs + git push as ceedot-rock",
       "shipped": true,
-      "verify": "deployment-01M00A3S8PVD4JW9JRZRPY1PG7 · git 0675dce"
+      "verify": "deployment-01M00A3S8PVD4JW9JRZRPY1PG7 | git 0675dce"
     },
     {
       "n": 10,
@@ -84,5 +84,5 @@
     "email": "corey@slidphilabs.com",
     "pricing": "https://www.slidphilabs.com/pricing.json"
   },
-  "amen": "residual truth · In His name we code"
+  "amen": "residual truth | In His name we code"
 }

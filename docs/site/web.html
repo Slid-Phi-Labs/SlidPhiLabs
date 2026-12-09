@@ -6,7 +6,7 @@
 <meta property="og:description" content="Free HTML/CSS/JS/JSON compress demo. For bulk jobs: first 1 GB free once per IP address on /pps, then $0.25/GB."/>
 <meta property="og:site_name" content="Slid Phi Labs"/>
 <meta property="og:type" content="website"/>
-<meta name="twitter:title" content="TRU8 / historical web codec door · Slid Phi Labs"/>
+<meta name="twitter:title" content="TRU8 / historical web codec door | Slid Phi Labs"/>
 <meta name="twitter:description" content="Free HTML/CSS/JS/JSON compress demo. For bulk jobs: first 1 GB free once per IP address on /pps, then $0.25/GB."/>
 <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 
@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-<title>Free web-codec demo · Slid Phi Labs</title>
+<title>Free web-codec demo | Slid Phi Labs</title>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@slidphilabs"/>
 <meta name="twitter:creator" content="@slidphilabs"/>
@@ -27,7 +27,7 @@
 <link rel="alternate" type="application/json" href="https://www.slidphilabs.com/api/agent" title="Agent commerce"/>
 <meta name="agent-discovery" content="https://www.slidphilabs.com/api/agent"/>
 <meta name="lab-compression" content="TRU8,CDDG:Split"/>
-<meta property="og:title" content="TRU8 / historical web codec door · Slid Phi Labs"/>
+<meta property="og:title" content="TRU8 / historical web codec door | Slid Phi Labs"/>
 <meta property="og:url" content="https://www.slidphilabs.com/web"/>
 <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta name="theme-color" content="#f7f6f2"/>
@@ -75,7 +75,7 @@ footer a{color:var(--gold)}
 .chip:hover{border-color:var(--border-gold);color:var(--gold)}
 </style>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free web-codec demo · Slid Phi Labs","description":"Free HTML/CSS/JS/JSON compress demo. Bulk jobs are Suite (first 1 GB once per IP address then $0.25/GB). Production TRU8 is its own ladder. TRU8 Year includes Chamber.","url":"https://www.slidphilabs.com/web","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free web-codec demo | Slid Phi Labs","description":"Free HTML/CSS/JS/JSON compress demo. Bulk jobs are Suite (first 1 GB once per IP address then $0.25/GB). Production TRU8 is its own ladder. TRU8 Year includes Chamber.","url":"https://www.slidphilabs.com/web","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
 </head>
 <body>
@@ -94,7 +94,7 @@ footer a{color:var(--gold)}
       <a href="/about">About</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year · $200</a>
+      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
       <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -135,7 +135,7 @@ footer a{color:var(--gold)}
       <button type="button" class="chip" data-sample="js">Sample: JS</button>
     </div>
     <label for="input">Payload (utf-8)</label>
-    <textarea id="input" placeholder="Paste HTML, CSS, JS, JSON, or text…"></textarea>
+    <textarea id="input" placeholder="Paste HTML, CSS, JS, JSON, or text..."></textarea>
     <div class="stats" id="stats"></div>
     <div class="out" id="out">Results appear here.</div>
   </div>
@@ -143,7 +143,7 @@ footer a{color:var(--gold)}
     <p style="color:var(--muted);font-size:.92rem">
       <strong style="color:var(--gold)">API</strong>
       <code style="color:var(--teal-bright)">POST /api/web-codec</code>
-      · ops: <code>compress</code> · <code>decompress</code> · <code>bench</code><br/>
+      | ops: <code>compress</code> | <code>decompress</code> | <code>bench</code><br/>
       Agents: discovery still <a href="/api/agent">/api/agent</a>.
       Track standings: <a href="/standings">/standings</a>.
     </p>
@@ -152,8 +152,8 @@ footer a{color:var(--gold)}
 
 <footer>
   <div class="wrap">
-    <p><a href="/">Home</a> · <a href="/standings">Standings</a> · <a href="/api/web-codec">Web Codec API</a></p>
-    <p style="margin-top:8px">corey@slidphilabs.com · © 2026 Slid Phi Labs, Inc</p>
+    <p><a href="/">Home</a> | <a href="/standings">Standings</a> | <a href="/api/web-codec">Web Codec API</a></p>
+    <p style="margin-top:8px">corey@slidphilabs.com | (c) 2026 Slid Phi Labs, Inc</p>
   </div>
 </footer>
 
@@ -196,7 +196,7 @@ function showStats(s) {
 
 async function post(body) {
   out.className = 'out';
-  out.textContent = 'Working…';
+  out.textContent = 'Working...';
   const r = await fetch('/api/web-codec', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -225,7 +225,7 @@ document.getElementById('btnCompress').onclick = async () => {
     sizes: j.sizes,
     ratio: j.ratio,
     percent_of_raw: j.percent_of_raw,
-    payload_base64_preview: (j.payload_base64 || '').slice(0, 120) + '…',
+    payload_base64_preview: (j.payload_base64 || '').slice(0, 120) + '...',
   }, null, 2);
 };
 
@@ -244,8 +244,8 @@ document.getElementById('btnDecompress').onclick = async () => {
   }
   const j = await post({ op: 'decompress', method: lastMethod, data: lastPacked, encoding: 'base64' });
   if (!j || !j.ok) return;
-  out.textContent = j.data.slice(0, 4000) + (j.data.length > 4000 ? '\n…' : '');
-  showStats({ raw: j.sizes.raw, chosen: j.sizes.compressed, gzip9: '—', brotli11: '—', ratio: j.sizes.compressed / j.sizes.raw });
+  out.textContent = j.data.slice(0, 4000) + (j.data.length > 4000 ? '\n...' : '');
+  showStats({ raw: j.sizes.raw, chosen: j.sizes.compressed, gzip9: '-', brotli11: '-', ratio: j.sizes.compressed / j.sizes.raw });
 };
 
 // default sample

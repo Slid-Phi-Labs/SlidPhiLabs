@@ -1,8 +1,8 @@
-# Floor Charter — live chat with every employee
+# Floor Charter - live chat with every employee
 
 One terminal, nine seats. Anyone who walks onto the floor gets the
 fresh truth, a voice if they want one, and hands that can actually act
-— inside each seat's warrant, never outside it.
+- inside each seat's warrant, never outside it.
 
 ## Job
 
@@ -18,7 +18,7 @@ and keep transcripts and notes without being asked twice.
 2. **Scope is the charter.** `/act` runs only palette commands;
    anything else refuses with the in-scope list.
 3. **Writes ask first.** approve/merge/deploy/publish/draft/sweep need
-   an inline YES — on top of the runners' own --by/--confirm gates.
+   an inline YES - on top of the runners' own --by/--confirm gates.
 4. **Voice is optional.** Missing key or audio libs degrade to text
    with an honest reason, never a crash.
 5. **Everything is written down.** Transcripts per session, notes on

@@ -1,4 +1,4 @@
-Slid Phi Labs — for humans
+Slid Phi Labs - for humans
 Primary: https://www.slidphilabs.com
 
 Agent Rider gives your agent a signed name so receipts show who did the work.

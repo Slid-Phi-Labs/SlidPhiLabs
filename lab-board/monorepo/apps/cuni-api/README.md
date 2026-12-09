@@ -5,12 +5,12 @@ API for lab tooling. `silentErrors(source)` scans a source snippet for three
 classes of quiet correctness bugs (money as floats, local-time dates, crypto
 amounts as floats) and returns advisory findings. `scanSource` wraps the same
 scan with a source-free observability receipt. The rule implementation is
-shared with the site lab and the SDK — this package never forks it.
+shared with the site lab and the SDK - this package never forks it.
 
 ## Install
 
 Node with ESM support; no package dependencies beyond Node built-ins, no
-environment variables, and no services. This package is `private: true` —
+environment variables, and no services. This package is `private: true` -
 consume it inside the monorepo by relative import from `index.mjs`. Scanned
 source can contain secrets: findings and receipts never echo it, and callers
 must keep raw source out of logs (see Observability).
@@ -51,7 +51,7 @@ identical findings.
 `silentErrors` and `scanSource` coerce nullish input to empty text and
 always return findings as an array of `{ rule, detail }` (possibly empty);
 they do not throw on ordinary bad input. Findings are heuristic lint
-signals from regexes over the shared rule file — a finding is a prompt to
+signals from regexes over the shared rule file - a finding is a prompt to
 inspect, not proof of a bug, and a clean scan is not proof of exactness.
 Only `observe`-style misuse of `scanSource` options follows ordinary JS
 semantics; the scan itself never mutates its input.
@@ -70,7 +70,7 @@ executable; any future CLI must provide `--help` and full keyboard use.
 
 `silentErrors` is silent. `scanSource` returns (and can push via
 `onReceipt`) a receipt `{ correlation_id, fn, ok, duration_ms,
-source_sha256, finding_count }` — one structured log line per scan with a
+source_sha256, finding_count }` - one structured log line per scan with a
 hash of the source for correlation, never the source itself. That keeps
 scans auditable in shared logs without leaking the code being scanned.
 
@@ -87,11 +87,11 @@ never as a fork inside this package.
 
 Dual-licensed AGPL-3.0-or-later OR the Slid Phi Labs, Inc Commercial License. See the LICENSE files at the owning project root.
 
-## Time to first success (≤15 min)
+## Time to first success (<=15 min)
 
 1. Open the product directory / surface for **cuni-api**.
 2. Follow Install (or use the already-wired test command in the manifest).
-3. Run the default test or Usage example — expect a clear pass or an honest toolchain block (no fake green).
+3. Run the default test or Usage example - expect a clear pass or an honest toolchain block (no fake green).
 
-Cold-start target: **≤ 15 minutes** on a clean machine with documented runtimes.
+Cold-start target: **<= 15 minutes** on a clean machine with documented runtimes.
 

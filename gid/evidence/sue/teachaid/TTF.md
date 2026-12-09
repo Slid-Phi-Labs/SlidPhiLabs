@@ -1,4 +1,4 @@
-# Time to first success — teachaid
+# Time to first success - teachaid
 
 Dated: 2026-11-29.
 

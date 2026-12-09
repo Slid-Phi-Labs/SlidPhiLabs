@@ -1,4 +1,4 @@
-# Observability — spl-pay-per-suite
+# Observability - spl-pay-per-suite
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

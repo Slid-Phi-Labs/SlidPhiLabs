@@ -44,7 +44,7 @@ assert.equal(s5.length, 40_000);
 assert.ok(emitI32le(makeWalk(10000, 1, 1)).equals(s1), "makeWalk s1 bit-exact");
 assert.ok(emitI32le(makeWalk(10000, 5, 2)).equals(s5), "makeWalk s5 bit-exact");
 
-// Param recovery (may be an equivalent {±step,seed} pair — same as Rust/lb search order)
+// Param recovery (may be an equivalent {+/-step,seed} pair - same as Rust/lb search order)
 const v1 = parseI32le(s1);
 const v5 = parseI32le(s5);
 const r1 = tryWalkLcgParams(v1);
@@ -63,7 +63,7 @@ assert.equal(p5.length, 9);
 assert.equal(p1[0], 6);
 assert.equal(p5[0], 6);
 
-// Roundtrip LBHX walk_lcg via JS helpers (metadata twin — not hosted seating claim)
+// Roundtrip LBHX walk_lcg via JS helpers (metadata twin - not hosted seating claim)
 for (const [raw, recovered] of [
   [s1, r1],
   [s5, r5],
@@ -83,7 +83,7 @@ for (const [raw, recovered] of [
   assert.equal(prog.seed, recovered.seed);
 }
 
-// SKU pricing from raw — 9 B crown price; step/seed match search twin (≡ published)
+// SKU pricing from raw - 9 B crown price; step/seed match search twin ( published)
 const sku1 = priceWalkProgram(s1);
 assert.equal(sku1.model, "walk_lcg");
 assert.equal(sku1.aware_bytes, 9);

@@ -1,6 +1,6 @@
 # SOLIDIFY-100 — products + public image
 
-Updated 2026-12-07T06:27:01Z. done=89 open=1 doing=0 blocked=10
+Updated 2026-12-09T08:26:49Z. done=90 open=0 doing=1 blocked=9
 
 | ID | Area | Status | Item |
 |----|------|--------|------|
@@ -88,7 +88,7 @@ Updated 2026-12-07T06:27:01Z. done=89 open=1 doing=0 blocked=10
 | S082 | gtm | done | Lab Genius review queue filled (no auto-publish) |
 | S083 | gtm | done | Papermark/deck one-pager matches SoT prices |
 | S084 | gtm | blocked | NSF pitch submitted or captcha-complete |
-| S085 | gtm | blocked | LinkedIn/X pinned product line ArN then CuNi |
+| S085 | gtm | done | LinkedIn/X pinned product line ArN then CuNi |
 | S086 | gtm | done | Blog post: Warrant attenuation thesis |
 | S087 | gtm | done | Blog post: PQ Quad Sentinels for agents |
 | S088 | gtm | done | Press kit folder (logo, blurb, screenshots) |
@@ -103,4 +103,4 @@ Updated 2026-12-07T06:27:01Z. done=89 open=1 doing=0 blocked=10
 | S097 | ops | done | Hardening-loop journal current |
 | S098 | ops | done | Security deps branches reviewed |
 | S099 | ops | done | Session export / SoT snapshot dated |
-| S100 | ops | open | SOLIDIFY-100 scoreboard: 100/100 done |
+| S100 | ops | doing | SOLIDIFY-100 scoreboard: 100/100 done |

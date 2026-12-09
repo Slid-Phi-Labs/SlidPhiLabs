@@ -1,4 +1,4 @@
-# S097 — Hardening-loop journal current
+# S097 - Hardening-loop journal current
 
 Updated **2026-12-07**.
 

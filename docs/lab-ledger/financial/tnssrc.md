@@ -1,4 +1,4 @@
-# TNSSRC — financial
+# TNSSRC - financial
 
 Updated 2026-11-02. Source: `licensing.json`.
 

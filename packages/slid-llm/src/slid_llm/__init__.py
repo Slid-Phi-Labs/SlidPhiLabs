@@ -1,4 +1,4 @@
-"""slid-llm — Slid Phi Labs own local LLM (QLoRA + Ollama host)."""
+"""slid-llm - Slid Phi Labs own local LLM (QLoRA + Ollama host)."""
 
 __version__ = "0.2.0"
 

@@ -67,7 +67,7 @@
     },
     {
       "id": "lab-lanes-ops",
-      "title": "Run Muse↔Grok tandem through co-op lanes board",
+      "title": "Run Muse<->Grok tandem through co-op lanes board",
       "source": "lab-task"
     }
   ]

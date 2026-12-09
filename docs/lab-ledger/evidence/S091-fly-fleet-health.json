@@ -1,4 +1,4 @@
-﻿[
+[
     {
         "app":  "spl-arn",
         "url":  "https://spl-arn.fly.dev/healthz",
@@ -67,7 +67,7 @@
         "url":  "https://spl-quikgater-fly-edge.fly.dev/health",
         "http":  "200",
         "ok":  true,
-        "snip":  "{\"ok\":true,\"service\":\"quikgater-fly-edge\",\"settleHop\":\"mock\",\"note\":\"Dry-run edge. No live debit. PCC ≠ payment.\"}"
+        "snip":  "{\"ok\":true,\"service\":\"quikgater-fly-edge\",\"settleHop\":\"mock\",\"note\":\"Dry-run edge. No live debit. PCC != payment.\"}"
     },
     {
         "app":  "ollama-tunnel",

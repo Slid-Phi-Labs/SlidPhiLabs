@@ -1,6 +1,6 @@
 # OmniWave / Apex Path (lab scaffold)
 
-**Teach:** seats are jobs. Occupants are specialists that know encode/decode. See `lbr1/JOBS.md`. Router does not compress. Packer does not parse. Host gzip/brotli/xz are not genes. The private encoder knows compression — meld or alongside in the house, never copied into pulsar. Public product is **PCC**. Vertical rename + router CLI: see [`lab/ohd/`](../ohd/) (OHD = OmniWave).
+**Teach:** seats are jobs. Occupants are specialists that know encode/decode. See `lbr1/JOBS.md`. Router does not compress. Packer does not parse. Host gzip/brotli/xz are not genes. The private encoder knows compression - meld or alongside in the house, never copied into pulsar. Public product is **PCC**. Vertical rename + router CLI: see [`lab/ohd/`](../ohd/) (OHD = OmniWave).
 
 **Private complementary generalist** for Slid Phi Labs. Occupants must be lab engines. Host gzip/brotli/xz are opponents.
 
@@ -50,20 +50,20 @@ raw = ow.decompress(framed)
 Same seats. Occupants are lab engines. Host gzip / brotli / xz are not genes.
 
 ```
-Input → classify (Fill / Sparse / Text / Binary)
-  → ZRW_delegate     TRU8 / TR8X          (zeros, ramps, sparse)
-  → struct_text      pulsar BW22          (was brotli-11 skin)
-  → general          LBR1                 (was gzip-9 skin)
-  → mixed            LBHX                 (own split, ≥8% mixed)
-  → CDDG             residual / Split     (not a Silesia GP)
-  → AWARE            private own-path     (legacy seat label; competes with struct_text + general)
-  → float_xor        vacant               (lossy quantize retired)
-→ lab magics only + DECODE_OK
+Input -> classify (Fill / Sparse / Text / Binary)
+  -> ZRW_delegate     TRU8 / TR8X          (zeros, ramps, sparse)
+  -> struct_text      pulsar BW22          (was brotli-11 skin)
+  -> general          LBR1                 (was gzip-9 skin)
+  -> mixed            LBHX                 (own split, >=8% mixed)
+  -> CDDG             residual / Split     (not a Silesia GP)
+  -> AWARE            private own-path     (legacy seat label; competes with struct_text + general)
+  -> float_xor        vacant               (lossy quantize retired)
+-> lab magics only + DECODE_OK
 ```
 
 Public CLI: `lb best` = TRU8 / LBR1 / pulsar. The private encoder is **not** copied into pulsar.
 
-Private house: `house_best.py` **combines the private encoder with** those genes — same OmniWave seats, min() the smallest DECODE_OK blob. Encoder source stays private.
+Private house: `house_best.py` **combines the private encoder with** those genes - same OmniWave seats, min() the smallest DECODE_OK blob. Encoder source stays private.
 
 ## Next (production)
 

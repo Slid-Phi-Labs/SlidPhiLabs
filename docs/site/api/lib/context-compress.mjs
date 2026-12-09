@@ -1,5 +1,5 @@
 /**
- * Context compressor 0.3.0 — extractive-first LLM context reduction.
+ * Context compressor 0.3.0 - extractive-first LLM context reduction.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Build-order decisions (research-backed, 2026-11-05):
@@ -141,7 +141,7 @@ export function normalizeReranker(name) {
 }
 
 /** Deterministic token estimate: whitespace/punctuation runs. Stable across
- *  runs and platforms; NOT a model tokenizer — receipts say est. */
+ *  runs and platforms; NOT a model tokenizer - receipts say est. */
 export function estimateTokens(text) {
   const m = String(text || "").match(/\S+/g);
   return m ? m.length : 0;
@@ -249,7 +249,7 @@ export function scoreChunks(chunks, query) {
 }
 
 /**
- * Full pipeline: chunk → dedup → query-score → budget to targetRatio →
+ * Full pipeline: chunk -> dedup -> query-score -> budget to targetRatio ->
  * order-preserving emit + drop report. Pure, deterministic.
  */
 export function compressContext({ text, query = "", targetRatio = DEFAULT_TARGET_RATIO, maxTokens = DEFAULT_MAX_CHUNK_TOKENS, reranker = RERANKER_DEFAULT, rerankFn = null, rerankTopK = null, mode = EXTRACTIVE_MODE, foldBudget = DEFAULT_FOLD_BUDGET_TOKENS } = {}) {
@@ -537,7 +537,7 @@ export function verifyCompression({ input, output, query = "" } = {}) {
   // Subset proof, fixed 0.3.0: every output LINE must occur somewhere in the
   // whole normalized input. The old check normalized first (collapsing all
   // newlines) and then compared whole blobs, which rejected every honest
-  // multi-chunk assembly — extractive included. Per-line containment keeps
+  // multi-chunk assembly - extractive included. Per-line containment keeps
   // the moon-cheese negative green while accepting gapped outputs.
   const inHay = normalizeChunk(input);
   const outLines = String(output ?? "").split("\n").map((l) => normalizeChunk(l).trim()).filter(Boolean);

@@ -1,12 +1,12 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * GET|POST /api/bench — open self-serve compression proof
+ * GET|POST /api/bench - open self-serve compression proof
  *
- * Streams (NDJSON) or returns JSON: structured · float · mixed
- * engines: SPL OmniWave · ZRW · gzip-9 · brotli-11
+ * Streams (NDJSON) or returns JSON: structured | float | mixed
+ * engines: SPL OmniWave | ZRW | gzip-9 | brotli-11
  * metrics: packed_bytes, ratio, encode_ms, decode_ms (where applicable)
  *
- * Suite: first 1 GB free once per address (lifetime), then 5¢/GB — this page proves method
+ * Suite: first 1 GB free once per address (lifetime), then 5¢/GB - this page proves method
  * on public synthetic slices so visitors verify before they pay.
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
@@ -72,7 +72,7 @@ function buildClass(klass, bytes) {
   const buf = Buffer.allocUnsafe(n);
   if (klass === "structured") {
     // Unchanged test vector: int32 ramp / plateau every 64 bytes (16 int32 holds).
-    // Attack lives in the encoder (stride residual → ZRW), not in the corpus.
+    // Attack lives in the encoder (stride residual -> ZRW), not in the corpus.
     const view = new DataView(buf.buffer, buf.byteOffset, n - (n % 4));
     let v = 0;
     for (let i = 0; i + 4 <= n; i += 4) {
@@ -83,7 +83,7 @@ function buildClass(klass, bytes) {
     return {
       buf,
       label: "structured",
-      note: "int32 ramp · residual integer plane",
+      note: "int32 ramp | residual integer plane",
     };
   }
   if (klass === "float") {
@@ -93,7 +93,7 @@ function buildClass(klass, bytes) {
       view.setFloat32(i, Math.sin(t / 17) * 100 + Math.cos(t / 31) * 40, true);
     }
     for (let i = n - (n % 4); i < n; i++) buf[i] = 0;
-    return { buf, label: "float", note: "float32 smooth series · OmniWave float path" };
+    return { buf, label: "float", note: "float32 smooth series | OmniWave float path" };
   }
   // mixed: text + float + high-entropy tail
   const tLen = Math.floor(n * 0.4);
@@ -112,7 +112,7 @@ function buildClass(klass, bytes) {
   return {
     buf,
     label: "mixed",
-    note: "text 40% · float 35% · high-entropy 25% · OmniWave private routes",
+    note: "text 40% | float 35% | high-entropy 25% | OmniWave private routes",
   };
 }
 
@@ -177,7 +177,7 @@ async function benchZrw(buf) {
       reason: "not_int32_aligned",
     };
   }
-  // Attack vector (not test change): multi-angle residual → ZRW via OmniWave assassin
+  // Attack vector (not test change): multi-angle residual -> ZRW via OmniWave assassin
   // angle4 = stride-16 deinterleave for step-64 plateaus
   try {
     const t0 = nowMs();
@@ -232,7 +232,7 @@ async function benchZrw(buf) {
         domain_note: "direct ZRW",
       };
     }
-    // Report payload (pre-frame) when available — fair vs gzip/brotli bare sizes
+    // Report payload (pre-frame) when available - fair vs gzip/brotli bare sizes
     const payload =
       (out.meta?.sizes && out.meta.sizes.payload) != null
         ? out.meta.sizes.payload
@@ -247,7 +247,7 @@ async function benchZrw(buf) {
       mode: out.meta?.zrw?.mode,
       method: out.meta?.method,
       domain_note:
-        "multi-angle residual · angle4 stride-16 plateaus → unit ramps",
+        "multi-angle residual | angle4 stride-16 plateaus -> unit ramps",
       roundtrip: true,
     };
   } catch (e) {
@@ -320,7 +320,7 @@ async function runClass(klass, sizeBytes, emit) {
   if (emit) emit(head);
 
   const engines = [];
-  // Order: SPL (full story) · ZRW · gzip · brotli
+  // Order: SPL (full story) | ZRW | gzip | brotli
   const spl = await benchSpl(built.buf);
   engines.push(spl);
   if (emit) emit({ event: "engine", class: built.label, ...spl });
@@ -430,10 +430,10 @@ async function handler(req, res) {
         engines: ["spl_omniwave", "zrw", "gzip-9", "brotli-11"],
         freemium: {
           first_gb: 1,
-          note: "Live paid jobs after the free 1 GB (once per IP); this open bench uses public synthetic slices ≤512 KiB so proof is free and self-serve.",
+          note: "Live paid jobs after the free 1 GB (once per IP); this open bench uses public synthetic slices <=512 KiB so proof is free and self-serve.",
         },
-        stream: "GET /api/bench?stream=1&bytes=65536 → NDJSON events",
-        json: "GET /api/bench?bytes=65536 → full JSON report",
+        stream: "GET /api/bench?stream=1&bytes=65536 -> NDJSON events",
+        json: "GET /api/bench?bytes=65536 -> full JSON report",
         pricing: "https://www.slidphilabs.com/pps",
         standings: "https://www.slidphilabs.com/standings",
       }),
@@ -504,7 +504,7 @@ async function handler(req, res) {
       })),
       cta: {
         suite: "https://www.slidphilabs.com/pps",
-        note: "First 1 GB free once per address (lifetime), then 5¢/GB — proof is above.",
+        note: "First 1 GB free once per address (lifetime), then 5¢/GB - proof is above.",
       },
     });
     recordMeteredBytes(req, benchBytes);

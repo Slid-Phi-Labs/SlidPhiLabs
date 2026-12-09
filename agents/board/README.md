@@ -1,4 +1,4 @@
-# Board — operator manual
+# Board - operator manual
 
 `/board` starts a meeting with all agents reporting. See
 [CHARTER.md](CHARTER.md) for the mission and iron gates.
@@ -20,6 +20,6 @@ taken conversationally and filed with `record`.
 
 ## Layout
 
-- `board.py` — collect, motions, chair, minutes, record, ledger.
-- `minutes/` — one file per meeting. Created on first meeting.
-- `ledger.jsonl` — receipt per meeting and ruling.
+- `board.py` - collect, motions, chair, minutes, record, ledger.
+- `minutes/` - one file per meeting. Created on first meeting.
+- `ledger.jsonl` - receipt per meeting and ruling.

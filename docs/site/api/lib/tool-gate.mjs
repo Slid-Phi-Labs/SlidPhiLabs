@@ -2,7 +2,7 @@
  * Tool gate: hosted compression runs only when called through a tool.
  *
  * A call counts as tool-called when it carries a machine credential:
- * - a valid x402 claim (spl1.…) -> via "claim" (verified, seat stamped)
+ * - a valid x402 claim (spl1....) -> via "claim" (verified, seat stamped)
  * - any other Authorization Bearer token or X-API-Key value -> via "key"
  *   (marks a machine caller: CLI apiKey, SDK, script, agent key; only
  *   claims are cryptographically verified)
@@ -40,7 +40,7 @@ export function toolGate(req, seat) {
 /**
  * Per-tool/action HTTP gateway: tool credential first, then the pure policy
  * decision (warrant actions/hosts/caps, sandbox, approval). Dispatch stays
- * downstream of an allow — callers use authorizeToolCall to enforce that.
+ * downstream of an allow - callers use authorizeToolCall to enforce that.
  */
 export function warrantToolGate(req, input = {}, adapters = {}) {
   const gate = toolGate(req);

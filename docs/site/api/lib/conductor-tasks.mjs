@@ -1,5 +1,5 @@
 /**
- * Conductor tasks 0.1.0 — Worker lifecycle mirrored as receipts.
+ * Conductor tasks 0.1.0 - Worker lifecycle mirrored as receipts.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Pure deterministic state machine: intent -> pushed -> in_review ->
@@ -63,7 +63,7 @@ export function createMemoryStore() {
  * persisted as one JSON file (atomic tmp + rename). Deterministic offline:
  * the fs surface ({ readFile, writeFile, rename, mkdir }) is injectable so
  * tests never touch disk. load() tolerates a missing file (fresh store);
- * save() never throws — persistence faults return { ok:false } envelopes.
+ * save() never throws - persistence faults return { ok:false } envelopes.
  */
 export function createFileStore({ path, fs = null } = {}) {
   if (typeof path !== "string" || path === "") throw new Error("conductor-tasks: file store path required");

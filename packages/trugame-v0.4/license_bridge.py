@@ -1,5 +1,5 @@
 """
-TruGame → json-chamber Black Box control plane bridge.
+TruGame -> json-chamber Black Box control plane bridge.
 
 All TruGame engine entry points call require_alive("trugame")
 before doing real work.

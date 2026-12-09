@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Floor — live terminal chat + voice with all lab employees.
+"""Floor - live terminal chat + voice with all lab employees.
 
   python floor.py                      # chat floor (Ollama brain)
   python floor.py --text-only          # skip the opening brief's slow calls
@@ -108,7 +108,7 @@ class Floor:
     def tell(self, seat, message, speak_also=None):
         if seat not in SEATS:
             return "no such seat (try: %s)" % ", ".join(SEATS)
-        notes.log(HERE, "Corey→@%s" % seat, message)
+        notes.log(HERE, "Corey->@%s" % seat, message)
         hist = self.history[seat][-8:]
         ok, reply = brain.chat(self.system_for(seat), hist, message)
         if ok:
@@ -132,13 +132,13 @@ class Floor:
         if cmd not in actions.palette(seat):
             return "@%s cannot %r (in scope: %s)" % (seat, cmd, ", ".join(actions.palette(seat)))
         if actions.needs_confirm(cmd):
-            print("Destructive: @%s %s %s — type YES to proceed."
+            print("Destructive: @%s %s %s - type YES to proceed."
                   % (seat, cmd, " ".join(args)))
             if input().strip() != "YES":
                 return "stood down."
-        notes.log(HERE, "Corey⚙@%s" % seat, "%s %s" % (cmd, " ".join(args)))
+        notes.log(HERE, "Corey@%s" % seat, "%s %s" % (cmd, " ".join(args)))
         ok, out = actions.run(seat, cmd, args, AGENTS)
-        notes.log(HERE, "@%s⚙" % seat, ("OK: " if ok else "FAIL: ") + out[:500])
+        notes.log(HERE, "@%s" % seat, ("OK: " if ok else "FAIL: ") + out[:500])
         return ("OK\n" if ok else "FAILED\n") + actions.trim(out)
 
     def refresh(self):
@@ -177,7 +177,7 @@ class Floor:
                     "act <seat> <cmd...> (writes ask YES) | recall [n] | seat\n"
                     "note <text> | notes | voice on|off|status | talk <seat> | say <text> | quit")
         if cmd == "seats":
-            return "\n".join("@%s — %s" % (s, self.cards[s]["identity"].splitlines()[0][:80]) for s in SEATS)
+            return "\n".join("@%s - %s" % (s, self.cards[s]["identity"].splitlines()[0][:80]) for s in SEATS)
         if cmd == "use" and rest[0] in SEATS:
             self.active = rest[0]
             return "talking to @%s" % self.active
@@ -209,7 +209,7 @@ class Floor:
             if rest[0] == "on":
                 ok, msg = self.voice_status()
                 self.voice_on = ok
-                return ("voice on — replies will speak" if ok else msg)
+                return ("voice on - replies will speak" if ok else msg)
             if rest[0] == "off":
                 self.voice_on = False
                 return "voice off"
@@ -227,7 +227,7 @@ class Floor:
                 return msg
             vok, vmsg = v.speak(line[1:].split(None, 1)[1], HERE)
             return vmsg
-        return "unknown command — try help"
+        return "unknown command - try help"
 
 
 def main():

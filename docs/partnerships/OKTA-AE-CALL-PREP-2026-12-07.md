@@ -1,4 +1,4 @@
-# Okta AE call prep — 2026-12-07
+# Okta AE call prep - 2026-12-07
 
 Status: Corey spoke with Charlie Webb on 2026-12-07. Charlie said his AE
 (Account Executive) will contact Corey directly the same day. Charlie's own
@@ -6,7 +6,7 @@ title/identity still must be confirmed from email signature or the AE.
 
 ## What this likely means
 
-This is probably an SDR/BDR → AE handoff. Default Okta motion will be
+This is probably an SDR/BDR -> AE handoff. Default Okta motion will be
 **sell-to discovery** unless the frame is changed early. Do not let the call
 become a procurement cycle before the partnership path is identified.
 
@@ -57,7 +57,7 @@ your org."
 
 - ArN product OS is live (spl-arn 0.9.8-os): MCP is fail-closed unauthenticated,
   OAuth protected-resource metadata published, MandateChain + meter live.
-- Independent stranger bench on prod: register → pilot promo → ops-ready →
+- Independent stranger bench on prod: register -> pilot promo -> ops-ready ->
   meter debit, 9/9 steps green.
 - Test posture re-run 2026-12-07: ArN 175 passed; site suite 960 pass;
   TeachAid 419 pass (context: lab engineering discipline).

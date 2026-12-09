@@ -16,8 +16,8 @@
 - agents.txt: https://www.slidphilabs.com/agents.txt
 - agents.json: https://www.slidphilabs.com/agents.json
 - Catalog (free GET): https://www.slidphilabs.com/api/x402-products
-- Buy standing SKU (POST → 402 → X-PAYMENT): https://www.slidphilabs.com/api/x402-products
-- Metered suite job (POST → 402): https://www.slidphilabs.com/api/x402-suite
+- Buy standing SKU (POST -> 402 -> X-PAYMENT): https://www.slidphilabs.com/api/x402-products
+- Metered suite job (POST -> 402): https://www.slidphilabs.com/api/x402-suite
 - One line: Agent commerce: GET https://www.slidphilabs.com/api/agent then pay via x402 (X-PAYMENT) on catalog POST.
 
 ## Humans
@@ -39,7 +39,7 @@
 ## Ecosystem platforms (same lab)
 - CuNi Studio (exact multi-runtime): https://spl-cuni-studio.fly.dev/
 - CuNi agents.json: https://spl-cuni-studio.fly.dev/agents.json
-- Agent^Rider (identity · trust · MCP): https://agentrider.fly.dev/
+- Agent^Rider (identity | trust | MCP): https://agentrider.fly.dev/
 - Agent^Rider manifest: https://agentrider.fly.dev/.well-known/agent.json
 - Agent^Rider discovery: https://agentrider.fly.dev/api/discovery
 - Agent^Rider MCP: https://agentrider.fly.dev/api/mcp

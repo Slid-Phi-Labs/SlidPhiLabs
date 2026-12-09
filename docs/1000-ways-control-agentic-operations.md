@@ -1,11 +1,11 @@
 # 1000 Ways to Control Agentic Operations
 
-**Slid Phi Labs · ArN OS / PSI thrift engine**  
-Catalog date: 2026-12-03 · Exactly **1000** concrete controls
+**Slid Phi Labs | ArN OS / PSI thrift engine**  
+Catalog date: 2026-12-03 | Exactly **1000** concrete controls
 
 ## Why this exists
 
-Agentic operations fail open by default: tools, models, memory, and egress will spend, loop, and leak unless the desk binds them. ArN treats control as the product — Passport, MandateChain, meter tokens, Tollkeeper, HITL, thrift, and fail-closed spend — not a bolt-on compliance checklist.
+Agentic operations fail open by default: tools, models, memory, and egress will spend, loop, and leak unless the desk binds them. ArN treats control as the product - Passport, MandateChain, meter tokens, Tollkeeper, HITL, thrift, and fail-closed spend - not a bolt-on compliance checklist.
 
 Honesty: many items below are **implemented or partially implemented** in ArN 0.9.x / PSI; others are **design targets**. The list is an operations catalog, not a claim that all 1000 ship today.
 
@@ -639,7 +639,7 @@ Honesty: many items below are **implemented or partially implemented** in ArN 0.
 569. Replay sealed sessions for audit without re-spend.
 570. Attach thrift scoreboard snapshot to outcome seals.
 571. Require human confirm for paid settle paths.
-572. Mark pending_webhook until Stripe confirms — never pretend activated.
+572. Mark pending_webhook until Stripe confirms - never pretend activated.
 573. Bind outcome criteria to mandate success tests.
 574. Export receipts with classical+PQ signatures when hybrid required.
 575. Seal Passport with HMAC.
@@ -697,7 +697,7 @@ Honesty: many items below are **implemented or partially implemented** in ArN 0.
 625. Retain audit logs longer than operational logs.
 626. Correlate mandate_id, session_id, rider_id on every event.
 627. Alert on scoreboard regressions vs pinned corpus.
-628. Prove EXEC with pytest/evidence packs — no green theater.
+628. Prove EXEC with pytest/evidence packs - no green theater.
 629. Snapshot store only under admin token with redaction.
 630. Trace MCP/A2A/AG-UI protocol surfaces separately.
 631. Record intercept-plane foreign proxy decisions.
@@ -1024,7 +1024,7 @@ Honesty: many items below are **implemented or partially implemented** in ArN 0.
 
 939. Default deny for unknown tools, models, and hosts.
 940. Feature-flag risky engines off until healthz green.
-941. Progressive trust: scout → spend → settle.
+941. Progressive trust: scout -> spend -> settle.
 942. Chaos-test deny paths in CI.
 943. Document every control with owner and evidence path.
 944. Prefer measured controls over aspirational toggles.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compression agent runner — status, verify, price-check, ledger.
+"""Compression agent runner - status, verify, price-check, ledger.
 
 Owns the paths in scope.json (PCC/TRUSTREAM/pulsar). Stdlib only.
 Shell runner is injectable for tests: pass run=<fake> to verify().

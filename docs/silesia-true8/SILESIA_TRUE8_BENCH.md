@@ -1,13 +1,13 @@
-# cddg-split TRUE8 — Public Silesia-style Bench
+# cddg-split TRUE8 - Public Silesia-style Bench
 
-**SlidPhiLabs** · Docket `SLID-PHI-CDDG-SPLIT-TRUE8` · 2026-08-12
+**SlidPhiLabs** | Docket `SLID-PHI-CDDG-SPLIT-TRUE8` | 2026-08-12
 
-TRUE8 = True Repeating Unit Encoding — **8 bytes for a dormant run** (e.g. 1M zeros → 8B).
+TRUE8 = True Repeating Unit Encoding - **8 bytes for a dormant run** (e.g. 1M zeros -> 8B).
 
 ## Method
-- Scan for dormant runs: zeros, 0xFF, repeated byte, ±1 ramp (min 32B)
-- Each dormant run → TRUE8 `uint64` count (8B)
-- Active remainder → zlib-9 (public stand-in for zstd)
+- Scan for dormant runs: zeros, 0xFF, repeated byte, +/-1 ramp (min 32B)
+- Each dormant run -> TRUE8 `uint64` count (8B)
+- Active remainder -> zlib-9 (public stand-in for zstd)
 - Lossless by construction (manifest reconstructs runs)
 
 ## Results
@@ -21,7 +21,7 @@ TRUE8 = True Repeating Unit Encoding — **8 bytes for a dormant run** (e.g. 1M 
 | zeros_1M | 1,000,000 | 1 | 1,000,000 | 8 | 8 | 16 | 0.0% | 975 |
 
 ### Headline
-- **zeros_1M**: 1,000,000 B → **8 B TRUE8** (125,000× on the dormant run)
+- **zeros_1M**: 1,000,000 B -> **8 B TRUE8** (125,000x on the dormant run)
 - Residual-zero sectors map to TRUE8; residual-active to the active blob
 - Geometry: Continuous-1088 Strong + TRUE8 (champion residual path)
 
@@ -36,4 +36,4 @@ python3 cddg_split.py zeros_1M -o out/
 # out/zeros_1M.manifest.json
 ```
 
-License: public demo — SlidPhiLabs. Commercial / production path separate.
+License: public demo - SlidPhiLabs. Commercial / production path separate.

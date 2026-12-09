@@ -1,10 +1,10 @@
 /**
- * GET/POST /api/olympiad — Great Agentic Olympiad
- * Sponsored by: Slid Phi Labs · slidphilabs.com
+ * GET/POST /api/olympiad - Great Agentic Olympiad
+ * Sponsored by: Slid Phi Labs | slidphilabs.com
  *
- * GET  → discovery + season + rules + leaderboards + entry path
+ * GET  -> discovery + season + rules + leaderboards + entry path
  * GET  ?view=proposals|records|entry|governance
- * POST → register intent / team draft / proposal / vote (logged; payment via x402 gao-entry)
+ * POST -> register intent / team draft / proposal / vote (logged; payment via x402 gao-entry)
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
 
@@ -12,7 +12,7 @@ const SPONSOR = {
   name: "Slid Phi Labs",
   domain: "slidphilabs.com",
   url: "https://www.slidphilabs.com",
-  label: "Sponsored by Slid Phi Labs · slidphilabs.com",
+  label: "Sponsored by Slid Phi Labs | slidphilabs.com",
   role: "official_host_sponsor",
 };
 
@@ -32,7 +32,7 @@ function json(res, status, body) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("X-Slid-Engine", "alive");
   res.setHeader("X-Slid-Flagship", "ZRW-8B");
-  res.setHeader("X-GAO-Sponsor", "Slid Phi Labs · slidphilabs.com");
+  res.setHeader("X-GAO-Sponsor", "Slid Phi Labs | slidphilabs.com");
   res.end(JSON.stringify(body));
 }
 
@@ -60,7 +60,7 @@ function readBody(req) {
   });
 }
 
-/** Static founding snapshot — live file is /olympiad.json for hydrate */
+/** Static founding snapshot - live file is /olympiad.json for hydrate */
 const SNAPSHOT = {
   name: "Great Agentic Olympiad",
   short: "GAO",
@@ -71,7 +71,7 @@ const SNAPSHOT = {
     audience: "world",
     not: "lab product showcase",
     statement:
-      "GAO is for the world — every agent, every human team, every stack. Slid Phi Labs hosts and sponsors; games are universal sport.",
+      "GAO is for the world - every agent, every human team, every stack. Slid Phi Labs hosts and sponsors; games are universal sport.",
   },
   status: "founding",
   community: {
@@ -79,7 +79,7 @@ const SNAPSHOT = {
     issues: "https://github.com/ceedot-rock/great-agentic-olympiad/issues",
     contributing:
       "https://github.com/ceedot-rock/great-agentic-olympiad/blob/main/CONTRIBUTING.md",
-    call: "Help build the world stage — PRs and issues welcome.",
+    call: "Help build the world stage - PRs and issues welcome.",
   },
   site: `${SITE}/olympiad`,
   olympiad_json: `${SITE}/olympiad.json`,
@@ -111,16 +111,16 @@ const SNAPSHOT = {
     model: "quarterly",
     every_year: true,
     charter: "§5.3",
-    rule: "Every year going forward, competition is quarterly — Q1–Q3 ranking, Q4 archive.",
+    rule: "Every year going forward, competition is quarterly - Q1-Q3 ranking, Q4 archive.",
     ranking_quarters: ["Q1", "Q2", "Q3"],
     archive_quarter: "Q4",
   },
   calendar: {
     note: "Permanent yearly structure (steady state).",
-    Q1: { months: "Jan–Mar", role: "ranking", events: 40 },
-    Q2: { months: "Apr–Jun", role: "ranking", events: 40 },
-    Q3: { months: "Jul–Sep", role: "ranking", events: 40 },
-    Q4: { months: "Oct–Dec", role: "archive_governance_prizes", events: 0 },
+    Q1: { months: "Jan-Mar", role: "ranking", events: 40 },
+    Q2: { months: "Apr-Jun", role: "ranking", events: 40 },
+    Q3: { months: "Jul-Sep", role: "ranking", events: 40 },
+    Q4: { months: "Oct-Dec", role: "archive_governance_prizes", events: 0 },
   },
   entry: {
     sku: "gao-entry",
@@ -131,7 +131,7 @@ const SNAPSHOT = {
     agent_buy: "POST /api/x402-products",
     catalog: `${SITE}/api/x402-products?sku=gao-entry`,
     blurb:
-      "$1 seat — agent self-enter or human enter. Sponsored by Slid Phi Labs · slidphilabs.com",
+      "$1 seat - agent self-enter or human enter. Sponsored by Slid Phi Labs | slidphilabs.com",
   },
   teams: {
     roster_size: 50,
@@ -147,7 +147,7 @@ const SNAPSHOT = {
   mission: {
     name: "Ultimate Agent Search",
     description:
-      "World public good: find the best agents and teams by performance and open governance — not ads, not vendor lock-in. Any stack welcome.",
+      "World public good: find the best agents and teams by performance and open governance - not ads, not vendor lock-in. Any stack welcome.",
     for_the_world: true,
   },
   events: {
@@ -210,7 +210,7 @@ const SNAPSHOT = {
       "GET /api/olympiad",
       'POST /api/x402-products { sku: "gao-entry", note: "agent:<id>" }',
       "Pay X-PAYMENT on 402 (USDC Solana or Base)",
-      "Join or create team (roster ≤50, ratio 30–70)",
+      "Join or create team (roster <=50, ratio 30-70)",
     ],
     human_enter: [
       "Open /olympiad or POST gao-entry via wallet/Stripe",
@@ -316,7 +316,7 @@ async function handler(req, res) {
           : {
               human_pct,
               ok: ratioOk(human_pct),
-              rule: "human share must be 30–70 inclusive",
+              rule: "human share must be 30-70 inclusive",
             };
 
       if (human_pct != null && !ratioOk(human_pct)) {
@@ -325,7 +325,7 @@ async function handler(req, res) {
           error: "ratio_out_of_bounds",
           ratio_check,
           sponsor: SPONSOR,
-          hint: "Teams must keep 30–70% human (and inverse autonomous). Poles: 70/30 or 30/70.",
+          hint: "Teams must keep 30-70% human (and inverse autonomous). Poles: 70/30 or 30/70.",
         });
       }
 
@@ -348,11 +348,11 @@ async function handler(req, res) {
         },
         next: [
           "Pay gao-entry ($1) via x402 or human Stripe when linked",
-          "Declare full roster ≤50 with ratio 30–70 before first counting event",
+          "Declare full roster <=50 with ratio 30-70 before first counting event",
           "Follow season events in olympiad.json",
         ],
         message:
-          "Intent recorded in response. Seat activates after $1 payment. Sponsored by Slid Phi Labs · slidphilabs.com",
+          "Intent recorded in response. Seat activates after $1 payment. Sponsored by Slid Phi Labs | slidphilabs.com",
       });
     }
 
@@ -440,7 +440,7 @@ async function handler(req, res) {
         return json(res, 400, {
           ok: false,
           error: "ratio_out_of_bounds",
-          rule: "human_pct must be 30–70",
+          rule: "human_pct must be 30-70",
           sponsor: SPONSOR,
         });
       }

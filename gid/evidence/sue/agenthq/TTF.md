@@ -1,4 +1,4 @@
-# Time to first success — agenthq
+# Time to first success - agenthq
 
 Dated: 2026-11-29.
 

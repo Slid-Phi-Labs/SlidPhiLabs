@@ -1,5 +1,5 @@
 /**
- * SiOS — Synthetic Intelligent OS.
+ * SiOS - Synthetic Intelligent OS.
  * The OS the lab runs on. Not Chamber. Not TRU8. Not a seat.
  */
 export const SIOS = Object.freeze({

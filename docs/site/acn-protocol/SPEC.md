@@ -1,4 +1,4 @@
-# ACN Protocol 1.0.0 — Agent Commerce Network
+# ACN Protocol 1.0.0 - Agent Commerce Network
 
 Machine-readable message formats live in `schemas/` (JSON Schema
 draft 2020-12); canonical valid messages live in `examples/`;
@@ -20,25 +20,25 @@ string) plus `structuredContent`. Tool errors are data, not throws.
 ## Auth
 
 Free tools need nothing. Paid seats send the claim token as
-`Authorization: Bearer <claim>` — format `claim-token.json`
+`Authorization: Bearer <claim>` - format `claim-token.json`
 (`spl1.<base64url(payload)>.<base64url(hmac)>`). Identity-gated
 tools take a Rider JWT (`rider` arg); spend-capped tools take a
 warrant token (`warrant` arg, `warrant.json`).
 
 ## Artifacts
 
-| Schema | Artifact | Producer → consumer |
+| Schema | Artifact | Producer -> consumer |
 |---|---|---|
-| `run-receipt.json` | per-step signed receipt (stage, ok, tool, toolVersion + sha256/size/tx) | every staged run → SDK `verifyReceipt`, filings |
-| `warrant.json` | spend mandate (`wrt_`/`wrt_demo_` ids, actions, caps, iat/exp) | `spl_warrant_issue` → verify/reserve/receipt |
-| `warrant-receipt-filing.json` | receipt filing args | agent → `spl_warrant_receipt` |
-| `claim-token.json` | paid-seat bearer | `spl_agent_key`/checkout → paid calls |
-| `catalog-product.json` | one standing SKU | `spl_catalog` → quote/buy |
-| `payment-required.json` | 402 refusal with `accepts` | paid tool → payer, then retry unchanged |
-| `plan-spec.json` | staged-run plan (action/host/url/bytes + stage keys) | agent → `spl_agentic_plan` |
-| `quote-args.json` | suite quote args | agent/CLI → `spl_quote` |
-| `research-args.json` | web-search args | agent → `spl_research` (Tavily) |
-| `error.json` | refusal envelope (`ok:false` + `error` or `reason`) | everything → caller |
+| `run-receipt.json` | per-step signed receipt (stage, ok, tool, toolVersion + sha256/size/tx) | every staged run -> SDK `verifyReceipt`, filings |
+| `warrant.json` | spend mandate (`wrt_`/`wrt_demo_` ids, actions, caps, iat/exp) | `spl_warrant_issue` -> verify/reserve/receipt |
+| `warrant-receipt-filing.json` | receipt filing args | agent -> `spl_warrant_receipt` |
+| `claim-token.json` | paid-seat bearer | `spl_agent_key`/checkout -> paid calls |
+| `catalog-product.json` | one standing SKU | `spl_catalog` -> quote/buy |
+| `payment-required.json` | 402 refusal with `accepts` | paid tool -> payer, then retry unchanged |
+| `plan-spec.json` | staged-run plan (action/host/url/bytes + stage keys) | agent -> `spl_agentic_plan` |
+| `quote-args.json` | suite quote args | agent/CLI -> `spl_quote` |
+| `research-args.json` | web-search args | agent -> `spl_research` (Tavily) |
+| `error.json` | refusal envelope (`ok:false` + `error` or `reason`) | everything -> caller |
 
 ## Refusal codes (machine reasons, never bare text)
 

@@ -1,7 +1,7 @@
 {
   "schema": "spl.residual_economy.v1",
   "anchored_at": "2026-08-09",
-  "law": "dE+dC≈0 · dual A∥B · cadence 33·66·999",
+  "law": "dE+dC~=0 | dual AB | cadence 33|66|999",
   "steps": [
     { "n": 1, "id": "ledger_exact", "status": "anchored_template" },
     { "n": 2, "id": "dual_ab_spend", "status": "template", "shave": 0.33 },

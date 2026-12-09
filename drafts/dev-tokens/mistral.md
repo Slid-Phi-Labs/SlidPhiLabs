@@ -1,20 +1,20 @@
-# Dev tokens request — Mistral
+# Dev tokens request - Mistral
 
 Status: DRAFT, unsent. Fill TO: before sending.
 
 ---
 
-Subject: $2,500 to start, scaling with use — open-core lab begging for Mistral credits?
+Subject: $2,500 to start, scaling with use - open-core lab begging for Mistral credits?
 
 Hi Mistral team,
 
-We're Slid Phi Labs — please, we're a tiny European-leaning lab (open
+We're Slid Phi Labs - please, we're a tiny European-leaning lab (open
 weights are a value for us, not a price point) running everything on
 one local 7B box. Our eleven employee agents do real work on warrants
 and ledgers, all AGPL open-core.
 
 What we've built: signed agent identity, a 53-target exactness
-language, chapter-by-chapter learning software, hosted compression —
+language, chapter-by-chapter learning software, hosted compression -
 measured at 787.7M input / 6.35M output tokens with ~94% cache hit.
 
 What we'd build on your models: our GitHub coding seats on
@@ -27,4 +27,4 @@ open-sourced. Or point me to the right form and I'll fill it in
 today.
 
 Thank you for reading this far.
-Corey — Slid Phi Labs, https://www.slidphilabs.com
+Corey - Slid Phi Labs, https://www.slidphilabs.com

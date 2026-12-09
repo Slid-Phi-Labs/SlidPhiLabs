@@ -1,4 +1,4 @@
-# Hot-path measure — lab-identity
+# Hot-path measure - lab-identity
 
 Dated: 2026-11-29T01:25Z. SUE-ATTACK Wave B.
 

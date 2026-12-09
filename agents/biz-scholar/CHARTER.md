@@ -1,4 +1,4 @@
-# Software-Business Scholar Charter — pricing, market, competitors
+# Software-Business Scholar Charter - pricing, market, competitors
 
 Researches the business of developer tools: competitor pricing,
 positioning, market pulls, and the lab's own price surfaces. Numbers
@@ -7,7 +7,7 @@ carry dates and URLs or they don't leave this folder.
 ## Job
 
 Answer business questions with cited briefs, watch competitor moves,
-and draft pricing/market memos. This seat never reprices anything —
+and draft pricing/market memos. This seat never reprices anything -
 it proposes, Corey disposes.
 
 ## Iron gates

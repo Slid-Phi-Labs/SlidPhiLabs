@@ -1,13 +1,13 @@
 {
   "id": "TEN_COMMANDMENTS_TRUGAME_v1",
   "sealed": "2026-08-14",
-  "source": "/lord · next 10 commands · TruGame",
+  "source": "/lord | next 10 commands | TruGame",
   "stand": "TruGame is the game engine. Building. Inquire at corey@.",
   "commandments": [
     {
       "n": 1,
       "name": "Public line on projects.json",
-      "said": "TruGame · game engine · building. Inquire corey@ subject TruGame.",
+      "said": "TruGame | game engine | building. Inquire corey@ subject TruGame.",
       "shipped": true,
       "verify": "projects.json role + note"
     },
@@ -44,7 +44,7 @@
       "name": "Smoke JS pack",
       "said": "npm run smoke:tru8 in packages/trugame",
       "shipped": true,
-      "verify": "TruGame 0.3 · 6000 -> 49 · round-trip true"
+      "verify": "TruGame 0.3 | 6000 -> 49 | round-trip true"
     },
     {
       "n": 7,
@@ -58,7 +58,7 @@
       "name": "sim-nfl save still TG8",
       "said": "Confirm packages/sim-nfl/src/save.ts is TruGame TG8 pack.",
       "shipped": true,
-      "verify": "format trugame-tg8 · MAGIC TG8"
+      "verify": "format trugame-tg8 | MAGIC TG8"
     },
     {
       "n": 9,

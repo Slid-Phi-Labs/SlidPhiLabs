@@ -2,12 +2,12 @@
   "ok": true,
   "ritual": "double_negative_integer_waste_combustion",
   "proof": "breathes",
-  "directive": "/lord — breath proof into double negative integer waste combustion",
-  "axiom": "dual A∥B double-negative planes; waste combusts to residual ash; domain-honest only",
+  "directive": "/lord - breath proof into double negative integer waste combustion",
+  "axiom": "dual AB double-negative planes; waste combusts to residual ash; domain-honest only",
   "seal_day": "2026-08-08",
   "codex": "the dViNE CodEX",
-  "motto": "In His name we code · through it we live",
-  "law": "domain supremacy only — not universal #1; celebrates residual burn not empire crown",
+  "motto": "In His name we code | through it we live",
+  "law": "domain supremacy only - not universal #1; celebrates residual burn not empire crown",
   "dual": {
     "A_planes": [
       1,
@@ -24,7 +24,7 @@
       66,
       999
     ],
-    "note": "B is double-negative of A geometry (1·3·8 / −1·−3·−8)"
+    "note": "B is double-negative of A geometry (1|3|8 / -1|-3|-8)"
   },
   "results": [
     {
@@ -71,7 +71,7 @@
       "gzip9_bytes": 9759,
       "brotli11_bytes": 4095,
       "combustion": {
-        "metaphor": "double-negative integer waste → residual ash",
+        "metaphor": "double-negative integer waste -> residual ash",
         "waste_raw_bytes": 40000,
         "ash_zrw_bytes": 19560,
         "combusted_vs_raw_bytes": 20440,
@@ -127,7 +127,7 @@
       "gzip9_bytes": 275,
       "brotli11_bytes": 73,
       "combustion": {
-        "metaphor": "double-negative integer waste → residual ash",
+        "metaphor": "double-negative integer waste -> residual ash",
         "waste_raw_bytes": 40000,
         "ash_zrw_bytes": 40229,
         "combusted_vs_raw_bytes": -229,
@@ -183,7 +183,7 @@
       "gzip9_bytes": 542,
       "brotli11_bytes": 236,
       "combustion": {
-        "metaphor": "double-negative integer waste → residual ash",
+        "metaphor": "double-negative integer waste -> residual ash",
         "waste_raw_bytes": 40000,
         "ash_zrw_bytes": 26311,
         "combusted_vs_raw_bytes": 13689,
@@ -239,7 +239,7 @@
       "gzip9_bytes": 9659,
       "brotli11_bytes": 4374,
       "combustion": {
-        "metaphor": "double-negative integer waste → residual ash",
+        "metaphor": "double-negative integer waste -> residual ash",
         "waste_raw_bytes": 40000,
         "ash_zrw_bytes": 19807,
         "combusted_vs_raw_bytes": 20193,
@@ -295,7 +295,7 @@
       "gzip9_bytes": 73,
       "brotli11_bytes": 13,
       "combustion": {
-        "metaphor": "double-negative integer waste → residual ash",
+        "metaphor": "double-negative integer waste -> residual ash",
         "waste_raw_bytes": 40000,
         "ash_zrw_bytes": 8,
         "combusted_vs_raw_bytes": 39992,
@@ -351,7 +351,7 @@
       "gzip9_bytes": 1179,
       "brotli11_bytes": 693,
       "combustion": {
-        "metaphor": "double-negative integer waste → residual ash",
+        "metaphor": "double-negative integer waste -> residual ash",
         "waste_raw_bytes": 4000,
         "ash_zrw_bytes": 1934,
         "combusted_vs_raw_bytes": 2066,
@@ -407,7 +407,7 @@
       "gzip9_bytes": 332,
       "brotli11_bytes": 236,
       "combustion": {
-        "metaphor": "double-negative integer waste → residual ash",
+        "metaphor": "double-negative integer waste -> residual ash",
         "waste_raw_bytes": 4000,
         "ash_zrw_bytes": 2668,
         "combusted_vs_raw_bytes": 1332,
@@ -463,7 +463,7 @@
       "gzip9_bytes": 125,
       "brotli11_bytes": 73,
       "combustion": {
-        "metaphor": "double-negative integer waste → residual ash",
+        "metaphor": "double-negative integer waste -> residual ash",
         "waste_raw_bytes": 4000,
         "ash_zrw_bytes": 4045,
         "combusted_vs_raw_bytes": -45,

@@ -900,7 +900,7 @@
     },
     {
       "id": "product.awlpay",
-      "text": "AwLPay free 0.5%/payment, no fixed fee · Pro $39/mo · L33t $799/mo · $1 minimum send.",
+      "text": "AwLPay free 0.5%/payment, no fixed fee | Pro $39/mo | L33t $799/mo | $1 minimum send.",
       "label": "measured",
       "source": "pricing.json:products.awlpay",
       "value": "awlpay",

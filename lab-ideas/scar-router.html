@@ -2,21 +2,21 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>01 · Scar-router for teams</title>
+<title>01 | Scar-router for teams</title>
 <link rel="stylesheet" href="styles.css">
 <main>
 <header class="site"><a href="index.html">Slid Phi Labs</a> <span>/ ideas / 01</span></header>
 <h1>Scar-router for teams</h1>
-<p class="dek">One shared lesson log for every agent in an org, scored by fit to the task — never recency.</p>
+<p class="dek">One shared lesson log for every agent in an org, scored by fit to the task - never recency.</p>
 <dl class="meta">
-<dt>Theory root</dt><dd>psi retrieval scorer (<code>retrieval/score.py</code>) — scars over RAG</dd>
+<dt>Theory root</dt><dd>psi retrieval scorer (<code>retrieval/score.py</code>) - scars over RAG</dd>
 <dt>Shape</dt><dd><code>model.route</code>-style endpoint on the interlink bus; signed receipts per lesson reused</dd>
 <dt>Price sketch</dt><dd>Per-seat, metered like PSI Meter</dd>
 <dt>Status</dt><dd>Theory with a running scorer; needs a hosted endpoint</dd>
 </dl>
 <section>
 <h2>How it works</h2>
-<p>Every agent session in the org appends lessons to one log with runnable checks behind them. When any agent starts a task, it queries the log; the scorer ranks past mistakes by fit to the task string — stdlib token overlap today, embeddings later. The right past mistake surfaces, not the newest log line. Lessons carry receipts, so reuse is auditable.</p>
+<p>Every agent session in the org appends lessons to one log with runnable checks behind them. When any agent starts a task, it queries the log; the scorer ranks past mistakes by fit to the task string - stdlib token overlap today, embeddings later. The right past mistake surfaces, not the newest log line. Lessons carry receipts, so reuse is auditable.</p>
 </section>
 <section>
 <h2>Why now</h2>

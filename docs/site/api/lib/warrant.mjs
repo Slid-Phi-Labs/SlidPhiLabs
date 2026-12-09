@@ -1,5 +1,5 @@
 /**
- * Warrant — signed mandate + receipts for a Rider identity.
+ * Warrant - signed mandate + receipts for a Rider identity.
  * Rider says who acted. Warrant says what they may do. A receipt is the paper trail.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  */

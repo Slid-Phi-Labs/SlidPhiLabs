@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Gate try — 24h box. Live /api/process zeros rail. */
+/** Gate try - 24h box. Live /api/process zeros rail. */
 const BASE = process.env.SPL_HOST || "https://www.slidphilabs.com";
 const open = await fetch(BASE + "/api/box", { method: "POST" });
 const g = await open.json();
@@ -15,4 +15,4 @@ const r = await fetch(BASE + "/api/process", {
 });
 const j = await r.json();
 console.log("process", r.status, "zrw_bytes", j.zrw_bytes, "hours_left", g.hours_left);
-console.log("PCC Pro year $250 → https://www.slidphilabs.com/pay?sku=pcc-pro-year");
+console.log("PCC Pro year $250 -> https://www.slidphilabs.com/pay?sku=pcc-pro-year");

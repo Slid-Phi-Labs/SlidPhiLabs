@@ -1,4 +1,4 @@
-# Perf budget — lab-sdk
+# Perf budget - lab-sdk
 
 Product: **lab-sdk**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 
@@ -6,8 +6,8 @@ Product: **lab-sdk**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
 
 | Metric | Budget | Notes |
 |--------|--------|-------|
-| Hot-path p50 | ≤ 50 ms (lib/API) or ≤ 2 s (page TTFB) | Adjust per surface class |
-| Hot-path p95 | ≤ 200 ms / ≤ 5 s | Investigate regressions |
+| Hot-path p50 | <= 50 ms (lib/API) or <= 2 s (page TTFB) | Adjust per surface class |
+| Hot-path p95 | <= 200 ms / <= 5 s | Investigate regressions |
 | Cost / primary action | Documented in price book or \ local | No surprise spend in default tests |
 | Idle | Default tests need no live Stripe/CUNI_BIN | Live prove behind env flags |
 

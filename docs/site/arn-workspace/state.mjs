@@ -1,5 +1,5 @@
 /**
- * ArN Workspace state 0.1.0 — demo workspace seeded through the real
+ * ArN Workspace state 0.1.0 - demo workspace seeded through the real
  * AgentHQ owners (hq-agents, hq-approvals, async-runs, hq-kill).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
@@ -7,7 +7,7 @@
  * production owner modules in-memory, so their envelopes, fail-closed
  * expiry, and kill semantics are the real ones. Mandate text, warrants,
  * JWKS status, budget spend, and traces are DEMO FIXTURES (labeled
- * `label:"demo-fixture"` everywhere they appear) — no live credential is
+ * `label:"demo-fixture"` everywhere they appear) - no live credential is
  * issued, verified, or spent by this prototype. Canonical schemas and the
  * two shared fixtures are read from ../acn-protocol/schemas at build time.
  */
@@ -84,7 +84,7 @@ function demoInspector() {
     label: DEMO,
     jwks: {
       status: "fixture-only",
-      detail: "No live JWKS fetched by this prototype. Production verify lives in Agent-Rider (agentrider.fly.dev) — see README.",
+      detail: "No live JWKS fetched by this prototype. Production verify lives in Agent-Rider (agentrider.fly.dev) - see README.",
       kid: "demo-kid-001", alg: "EdDSA",
     },
     credential: {
@@ -131,7 +131,7 @@ export function createWorkspace(opts = {}) {
   check("enqueue:spend-approval", approvals.enqueue(
     { id: "appr_demo_spend", run_id: r2.run_id, agent_id: "rider_charlie", verdict: "spend_over_threshold", findings: ["budget.threshold:80% (demo)"], expires_at: future }));
   check("enqueue:expired-approval", approvals.enqueue(
-    { id: "appr_demo_expired", run_id: r1.run_id, agent_id: "rider_alpha", verdict: "stale_review", findings: ["expired demo approval — must stay unapprovable"], expires_at: past }));
+    { id: "appr_demo_expired", run_id: r1.run_id, agent_id: "rider_alpha", verdict: "stale_review", findings: ["expired demo approval - must stay unapprovable"], expires_at: past }));
 
   const mandate = demoMandate();
   const events = [

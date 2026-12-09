@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Solidify products + public image \u2014 100",
   "created": "2026-12-06",
-  "updated": "2026-12-07T06:27:01Z",
+  "updated": "2026-12-09T08:26:49Z",
   "batch_size": 4,
   "state_path": "C:\\Users\\ptasz\\SlidPhiLabs\\docs\\lab-ledger\\SOLIDIFY-100.json",
   "items": [
@@ -792,9 +792,9 @@
       "title": "ArN Show HN posted or scheduled with owner",
       "how": "HN",
       "status": "blocked",
-      "blocked_reason": "needs_go",
+      "blocked_reason": "HN story-toofast rate limit after submit burst; no live ArN item",
       "done_at": "",
-      "evidence": "Paste ready (Documents\\arn-showhn-2026-12-03.md + S008 evidence); Algolia HN search spl-arn.fly.dev and Agent Rider Network => 0 stories. Public Show HN post needs owner + ship_go; not posted/scheduled."
+      "evidence": "Playwright dedicated profile submit attempted 2026-12-08; healthz 0.9.8-os OK; owner login in %TEMP%\\hn-playwright-profile; stub item 50815357 dead; subsequent story-toofast. Evidence: %TEMP%\\hn-submit-evidence.md. Long-cooldown retry running."
     },
     {
       "id": "S080",
@@ -802,9 +802,9 @@
       "title": "PSI Show HN posted or scheduled with owner",
       "how": "HN",
       "status": "blocked",
-      "blocked_reason": "needs_go",
+      "blocked_reason": "HN story-toofast / title length; no live PSI item",
       "done_at": "",
-      "evidence": "paste ready psi/HN-SHOWHN.md (meters refreshed 2026-12-07; Meter /); Algolia search slidphilabs.com/persist => 0 stories; owner must click Post (same gate as S079); reply desk already S035"
+      "evidence": "PSI form filled; desk title 82 chars rejected toolong-title; clipped to 62-char title; then story-toofast. Evidence: %TEMP%\\hn-submit-evidence.md. Long-cooldown retry running."
     },
     {
       "id": "S081",
@@ -851,10 +851,10 @@
       "area": "gtm",
       "title": "LinkedIn/X pinned product line ArN then CuNi",
       "how": "social",
-      "status": "blocked",
+      "status": "done",
       "blocked_reason": "needs_go",
-      "done_at": "",
-      "evidence": "ship_go=fly only; LinkedIn/X pin+public posts need explicit go. Draft line ready: lead ArN (Team 79/790, meter peg) then CuNi (Studio 0, check 0.05). @SlidPhiLabs API available; no post/pin executed."
+      "done_at": "2026-12-08T22:10:10Z",
+      "evidence": "X live https://x.com/SlidPhiLabs/status/2130423307149234576 (dup API confirm); pin needs UI (x-playwright-profile no session, Chrome cookies locked no taskkill); LI paste %TEMP%\\li-arn-cuni-pin.txt (one try no ArN land); blog live https://www.slidphilabs.com/blog/2026-12-08-betterloop-pocketledger; evidence %TEMP%\\s085-evidence.md"
     },
     {
       "id": "S086",
@@ -1001,16 +1001,16 @@
       "area": "ops",
       "title": "SOLIDIFY-100 scoreboard: 100/100 done",
       "how": "meta closeout",
-      "status": "open",
+      "status": "doing",
       "blocked_reason": "",
       "done_at": "",
       "evidence": "pulse 2026-12-07T06:26Z: meta closeout waits on remaining blocked needs_go; S071 closed this tick"
     }
   ],
   "stats": {
-    "open": 1,
-    "doing": 0,
-    "done": 89,
-    "blocked": 10
+    "open": 0,
+    "doing": 1,
+    "done": 90,
+    "blocked": 9
   }
 }

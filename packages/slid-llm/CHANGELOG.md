@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — 2026-11-27
+## 0.2.0 - 2026-11-27
 
 - First shippable slid-llm package: corpus builder from public discovery files,
   QLoRA trainer for Qwen2.5-7B-Instruct, Ollama/OpenAI-compatible host client,
@@ -12,6 +12,6 @@
 - GID: registered product scored 100 (gaps none) across betterment + 11
   score-only passes.
 
-## 0.1.0 — 2026-11-27
+## 0.1.0 - 2026-11-27
 
 - Scaffold only (superseded the same day by 0.2.0).

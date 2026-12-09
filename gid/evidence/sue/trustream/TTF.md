@@ -1,4 +1,4 @@
-# Time to first success — trustream
+# Time to first success - trustream
 
 Dated: 2026-11-29.
 

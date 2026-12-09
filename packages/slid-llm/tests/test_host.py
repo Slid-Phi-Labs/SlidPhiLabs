@@ -1,4 +1,4 @@
-"""Host door tests — refuse paths + mocked Ollama response."""
+"""Host door tests - refuse paths + mocked Ollama response."""
 
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ class HostTests(unittest.TestCase):
             def read(self):
                 return json.dumps(payload).encode("utf-8")
 
-        # First call (openai path) returns empty; fallback ollama also empty → error.
+        # First call (openai path) returns empty; fallback ollama also empty -> error.
         with mock.patch("slid_llm.host.urllib.request.urlopen", return_value=Resp()):
             with self.assertRaises(HostError) as ctx:
                 chat("hello")

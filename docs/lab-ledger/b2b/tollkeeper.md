@@ -1,4 +1,4 @@
-# Tollkeeper — B2B
+# Tollkeeper - B2B
 
 Updated 2026-11-26. Source: `/tollkeeper`, TOP100 #59.
 

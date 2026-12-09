@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/rider — grouped rider-identity route.
+ * GET|POST /api/rider - grouped rider-identity route.
  *
  * Dispatches by `action` (query for GET, body or query for POST):
  *   GET  verify-standing | verify-rotation | verify-sub | reputation
@@ -19,7 +19,7 @@
  * stay on the module default (auto-seed): only receipts need to survive
  * restarts for verify-rotation, and an injected secrets registry would
  * fail new riders closed instead of seeding. A corrupt store
- * file fails every rider action closed with ledger_corrupt — never a
+ * file fails every rider action closed with ledger_corrupt - never a
  * silent memory fallback.
  * No key material in code (env only).
  */

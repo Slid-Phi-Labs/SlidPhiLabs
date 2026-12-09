@@ -14,7 +14,7 @@
  * pollute another tenant's bucket by guessing filenames.
  *
  * Server secret: USAGE_IDENTITY_SECRET env. When unset, the fallback is a
- * deterministic per-process salt (`weak-process:<pid>:<ppid>`) — DOCUMENTED
+ * deterministic per-process salt (`weak-process:<pid>:<ppid>`) - DOCUMENTED
  * WEAK: it is predictable to local observers and changes on every restart,
  * which rotates ALL IP buckets (quota state resets). Set
  * USAGE_IDENTITY_SECRET in production.

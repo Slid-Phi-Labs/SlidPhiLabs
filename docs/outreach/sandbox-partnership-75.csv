@@ -1,0 +1,76 @@
+id,company,category,email,first,contact_name,source,ask,status,message_id,notes
+1,E2B,agent-sandbox,hello@e2b.dev,team,General / product,e2b.dev/contact.md,sandbox-credits,sent,1a256e27957ca2ac,verified
+2,E2B Enterprise,agent-sandbox,enterprise@e2b.dev,team,Enterprise / architecture,e2b.dev/contact,enterprise-sandbox,sent,1a256e258f18c2d0,verified
+3,Modal,agent-sandbox,startups@modal.com,team,Startups program,modal.com/startups,startup-credits,sent,1a256e25937f297e,verified
+4,Daytona,agent-sandbox,support@daytona.io,team,Support / Startup Grid,daytona privacy + Stripe marketplace,sandbox-credits,sent,1a256e259753deda,verified
+5,Together AI,inference,support@together.ai,team,Support / Startup Accelerator,support.together.ai,startup-accelerator,sent,1a256e258659ce73,verified
+6,LangChain,agent-framework,gtm@langchain.dev,team,Partner / GTM,LangChain partner network (X),partner-network,sent,1a256e25863027e5,verified
+7,Helicone,observability,help@helicone.ai,team,Help / contact,helicone.ai/terms,partnership,sent,1a256e2a99b7e8e2,verified
+8,Render,cloud-runtime,support@render.com,team,Support / migration credits,render.com/contact,migration-credits,sent,1a256e262ad0abc5,verified
+9,RunPod,gpu-cloud,support@runpod.io,team,Support,tavily company card,gpu-sandbox,sent,1a256e259e521004,verified
+10,Polyguard,identity-sandbox,partnerships@polyguard.ai,team,Partnerships,polyguard.ai/contact,sandbox-access,bounced,1a256e2588ab7be8,verified | bounce: address not found
+11,Vast.ai,gpu-cloud,support@vast.ai,team,Support,vast.ai/privacy,gpu-sandbox,sent,1a256e2a876d7368,verified
+12,Vast.ai Contact,gpu-cloud,contact@vast.ai,team,Contact,vast.ai/privacy,partnership,sent,1a256e2a9190ec45,verified
+13,Replicate,inference,privacy@replicate.com,team,Privacy / contact,replicate.com/privacy,partnership,sent,1a256e2a8a8e0ebd,verified
+14,Anyscale,ray-platform,privacy@anyscale.com,team,Privacy / contact,anyscale.com/privacy,partnership,sent,1a256e2a8314a40f,verified
+15,Baseten,inference,privacy@baseten.co,team,Privacy / contact,baseten.co/privacy-policy,partnership,sent,1a256e2a99aa8c05,verified
+16,Groq,inference,privacy@groq.com,team,Privacy / contact,groq.com/privacy-policy,partnership,sent,1a256e2a8e70a8d0,verified
+17,Fireworks AI,inference,security@fireworks.ai,team,Security / trust,trust.fireworks.ai,partnership-forward,sent,1a256e2a89b0ed47,verified
+18,Vercel,sandbox-platform,privacy@vercel.com,team,Privacy / contact,vercel.com/legal/privacy-policy,sandbox-partnership,sent,1a256e2a88c0921f,verified
+19,Fly.io,cloud-runtime,compliance@fly.io,team,Compliance / contact,fly.io/legal/privacy-policy,partnership-forward,sent,1a256e2a8d307870,verified
+20,Cloudflare,edge-sandbox,privacyquestions@cloudflare.com,team,Privacy questions,cloudflare.com/privacypolicy,startup-sandbox,sent,1a256e2a9d08a2f0,verified
+21,Supabase,backend,privacy@supabase.com,team,Privacy / contact,supabase.com/privacy,startup-partnership,sent,1a256e2c5d34cfb7,verified
+22,Hugging Face,ml-platform,privacy@huggingface.co,team,Privacy / contact,huggingface.co/privacy,startup-partnership,sent,1a256e2c2fb2dbd1,verified
+23,Anthropic,model-lab,privacy@anthropic.com,team,Privacy / contact,anthropic.com/privacy,startup-credits,sent,1a256e2c313c2958,verified
+24,OpenAI,model-lab,privacy@openai.com,team,Privacy / contact,openai.com/policies/privacy-policy,startup-credits,sent,1a256e2c2685f3f0,verified
+25,Databricks,data-ai,privacy@databricks.com,team,Privacy / contact,databricks.com/legal/privacynotice,startup-sandbox,sent,1a256e2c23f065af,verified
+26,Snowflake,data-cloud,privacy@snowflake.com,team,Privacy / contact,snowflake.com/privacy-policy,startup-partnership,sent,1a256e2c24c05ddc,verified
+27,Clerk,auth,support@clerk.com,team,Support / sales,clerk.com/contact,partnership,sent,1a256e2c54f012cf,verified
+28,Mistral AI,model-lab,press@mistral.ai,team,Press / contact,mistral.ai/contact,forward-startups,sent,1a256e2c3a9c7716,verified
+29,Polyguard Sales,identity-sandbox,sales@polyguard.ai,team,Sales / sandbox,polyguard.ai/contact,sandbox-demo,sent,1a256e2ee10d1160,verified
+30,Firmly,commerce-api,firmlydocs@firmly.ai,team,Docs / sandbox access,developers.firmly.ai/contact,sandbox-access,sent,1a256e2c59b1fbed,verified
+31,Weights and Biases,mlops,support@wandb.com,team,Support,common published support,partnership,sent,1a256e309cd9ee91,common_public_inbox
+32,Pinecone,vector-db,support@pinecone.io,team,Support,common published support,partnership,sent,1a256e3085957da2,common_public_inbox
+33,Weaviate,vector-db,hello@weaviate.io,team,Hello,common published hello,partnership,sent,1a256e308cba735e,common_public_inbox
+34,Qdrant,vector-db,info@qdrant.tech,team,Info,common published,partnership,sent,1a256e308d3704c2,common_public_inbox
+35,Chroma,vector-db,team@trychroma.com,team,Team,common published,partnership,sent,1a256e30899fedc1,common_public_inbox
+36,LlamaIndex,agent-framework,hello@llamaindex.ai,team,Hello / contact,common published,partnership,bounced,1a256e309aaf68ce,common_public_inbox | bounce: address not found 550
+37,CrewAI,agent-framework,hello@crewai.com,team,Hello,common published,partnership,bounced,1a256e3080220f05,common_public_inbox | bounce: address not found 550
+38,Haystack deepset,agent-framework,hello@deepset.ai,team,Hello,common published,partnership,sent,1a256e30896c6550,common_public_inbox
+39,Prefect,orchestration,hello@prefect.io,team,Hello,common published,partnership,sent,1a256e309151655d,common_public_inbox
+40,Dagster,orchestration,hello@dagsterlabs.com,team,Hello,common published,partnership,sent,1a256e308d55dd3d,common_public_inbox
+41,Temporal,orchestration,hello@temporal.io,team,Hello,common published,partnership,bounced,1a256e324396abab,common_public_inbox | bounce: address not found 550
+42,LaunchDarkly,platform,support@launchdarkly.com,team,Support,common published,partnership,sent,1a256e324d7695dc,common_public_inbox
+43,PostHog,analytics,hey@posthog.com,team,Hey,common published,partnership,sent,1a256e3248d36f3f,common_public_inbox
+44,Segment Twilio,cdp,friends@segment.com,team,Friends,common published,partnership,sent,1a256e325177c1de,common_public_inbox
+45,Amplitude,analytics,support@amplitude.com,team,Support,common published,partnership,sent,1a256e32571de63c,common_public_inbox
+46,Mixpanel,analytics,support@mixpanel.com,team,Support,common published,partnership,sent,1a256e3242236b60,common_public_inbox
+47,Sentry,observability,support@sentry.io,team,Support,common published,partnership,sent,1a256e325c28d505,common_public_inbox
+48,Datadog,observability,support@datadoghq.com,team,Support,common published,partnership,sent,1a256e32498dd5e6,common_public_inbox
+49,New Relic,observability,support@newrelic.com,team,Support,common published,partnership,sent,1a256e3240d98e67,common_public_inbox
+50,PagerDuty,ops,support@pagerduty.com,team,Support,common published,partnership,sent,1a256e32710966f0,common_public_inbox
+51,Auth0 Okta,auth,support@auth0.com,team,Support,common published,isv-sandbox,sent,1a256e33688026f7,common_public_inbox
+52,Descope,auth,hello@descope.com,team,Hello,common published,partnership,bounced,1a256e3373819da4,common_public_inbox | bounce: address not found 550
+53,SuperTokens,auth,support@supertokens.com,team,Support,common published,partnership,sent,1a256e3373abc8e3,common_public_inbox
+54,Kinde,auth,support@kinde.com,team,Support,common published,partnership,sent,1a256e33782ade11,common_public_inbox
+55,PropelAuth,auth,support@propelauth.com,team,Support,common published,partnership,sent,1a256e33598d1788,common_public_inbox
+56,PlanetScale,database,support@planetscale.com,team,Support,common published,partnership,sent,1a256e336a1d4ea7,common_public_inbox
+57,MongoDB,database,support@mongodb.com,team,Support,common published,startup-credits,sent,1a256e336c89419d,common_public_inbox
+58,Redis,database,support@redis.com,team,Support,common published,partnership,sent,1a256e3413001167,common_public_inbox
+59,Upstash,database,support@upstash.com,team,Support,common published,partnership,sent,1a256e334ceb1822,common_public_inbox
+60,Turso,database,hello@turso.tech,team,Hello,common published,partnership,bounced,1a256e336da8a461,common_public_inbox | bounce: address not found 550
+61,Convex,backend,support@convex.dev,team,Support,common published,partnership,sent,1a256e35aa578363,common_public_inbox
+62,Appwrite,backend,hello@appwrite.io,team,Hello,common published,partnership,bounced,1a256e35ddbb580c,common_public_inbox | bounce: address not found
+63,Nhost,backend,support@nhost.io,team,Support,common published,partnership,sent,1a256e35d80c7c5c,common_public_inbox
+64,Hasura,backend,support@hasura.io,team,Support,common published,partnership,sent,1a256e35c52c12a8,common_public_inbox
+65,Stripe,payments,support@stripe.com,team,Support,common published,startup-partnership,sent,1a256e35c4c74aad,common_public_inbox
+66,Plaid,fintech,support@plaid.com,team,Support,common published,sandbox,sent,1a256e35d2c04675,common_public_inbox
+67,Twilio,comms,support@twilio.com,team,Support,common published,startup-credits,sent,1a256e35d417efe9,common_public_inbox
+68,SendGrid,comms,support@sendgrid.com,team,Support,common published,partnership,bounced,1a256e35c1b1c981,common_public_inbox | bounce: message blocked by admin
+69,Resend,comms,support@resend.com,team,Support,common published,partnership,sent,1a256e35a9c51469,common_public_inbox
+70,Postmark,comms,support@postmarkapp.com,team,Support,common published,partnership,sent,1a256e35cfc4f495,common_public_inbox
+71,Loom,product,support@loom.com,team,Support,common published,partnership,sent,1a256e3695d228ff,common_public_inbox
+72,Linear,product,support@linear.app,team,Support,common published,partnership,sent,1a256e368f6733b0,common_public_inbox
+73,Notion,product,team@makenotion.com,team,Team,common published,startup-partnership,bounced,1a256e369aa2c9cf,common_public_inbox | bounce: group may not exist / no post permission (likely)
+74,Airtable,product,support@airtable.com,team,Support,common published,partnership,sent,1a256e37117dc647,common_public_inbox
+75,Zapier,automation,contact@zapier.com,team,Contact,common published,partnership,sent,1a256e369cb18eef,common_public_inbox

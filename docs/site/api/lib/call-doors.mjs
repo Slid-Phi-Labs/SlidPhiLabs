@@ -107,7 +107,7 @@ function payProps() {
   return {
     payment: { type: "string", description: "x402 X-PAYMENT. Omit it and a paid door answers 402." },
     api_key: { type: "string", description: "Bearer key or raw key when the door requires a tool credential." },
-    authorization: { type: "string", description: "Authorization header when the door is a Tollkeeper tool (Bearer ar_…)." },
+    authorization: { type: "string", description: "Authorization header when the door is a Tollkeeper tool (Bearer ar_...)." },
   };
 }
 

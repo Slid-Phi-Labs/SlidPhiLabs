@@ -1,5 +1,5 @@
 /**
- * TRUGAME STUDIO — one house, every sport.
+ * TRUGAME STUDIO - one house, every sport.
  * Same chrome as a first-party EA menu: condensed type, gold tick,
  * cut corners, giant year, sport wash. The sport changes. The studio does not.
  */
@@ -120,7 +120,7 @@ button.on {
 }
 button:disabled { opacity: 0.38; cursor: not-allowed; }
 
-/* ── Splash / title ─────────────────────────────────────── */
+/*  Splash / title  */
 .title, .splash {
   text-align: center;
   position: relative;
@@ -180,7 +180,7 @@ button:disabled { opacity: 0.38; cursor: not-allowed; }
   font-weight: 400;
 }
 
-/* ── Office chrome ──────────────────────────────────────── */
+/*  Office chrome  */
 .office {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -297,7 +297,7 @@ button:disabled { opacity: 0.38; cursor: not-allowed; }
 }
 .actions { display: flex; gap: 0.4rem; }
 
-/* ── Cards / tables / bars ──────────────────────────────── */
+/*  Cards / tables / bars  */
 .card {
   background:
     linear-gradient(165deg, rgba(255, 255, 255, 0.03), transparent 40%),
@@ -497,7 +497,7 @@ button.heat { background: var(--st-heat); border-color: var(--st-heat); color: #
 .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 1.4rem; }
 a.card { display: block; text-decoration: none; color: inherit; min-height: 7.5rem; }
 
-/* Seamless — any screen, notch-safe */
+/* Seamless - any screen, notch-safe */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body {
   margin: 0;

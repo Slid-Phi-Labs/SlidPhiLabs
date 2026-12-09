@@ -1,5 +1,5 @@
 /**
- * Message transport 0.1.0 — outbox/inbox file queues with at-least-once delivery.
+ * Message transport 0.1.0 - outbox/inbox file queues with at-least-once delivery.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline: messages are JSON files under <dir>/outbox and

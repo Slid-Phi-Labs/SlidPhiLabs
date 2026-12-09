@@ -1,5 +1,5 @@
 /**
- * ArN Workspace local server — zero-dependency, local only. DO NOT DEPLOY.
+ * ArN Workspace local server - zero-dependency, local only. DO NOT DEPLOY.
  * Run:  node docs/site/arn-workspace/server.mjs   (from SlidPhiLabs root)
  * Then: http://localhost:4173/
  */

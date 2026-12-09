@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub WebDev employee — full-stack owner of Slid-Phi-Labs/SlidPhiLabs.
+"""GitHub WebDev employee - full-stack owner of Slid-Phi-Labs/SlidPhiLabs.
 
 Commands (run from this folder):
   triage                    open issues + PRs

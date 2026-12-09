@@ -1,11 +1,11 @@
-# phi-rest — financial
+# phi-rest - financial
 
 Updated 2026-11-02. Source: `packages/phi-rest` v0.1.0.
 
 - "After fire, rest. Open once, serve from RAM." No SKU, no meter.
 - Positioning: toy / pattern, not a priced product.
 - Revenue to date: $0, none expected.
-- Next money step: none — keep as pattern library or sunset.
+- Next money step: none - keep as pattern library or sunset.
 
 ## History
 

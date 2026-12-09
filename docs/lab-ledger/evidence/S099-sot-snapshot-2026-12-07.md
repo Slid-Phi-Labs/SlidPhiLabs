@@ -1,4 +1,4 @@
-# Session / SoT snapshot — 2026-12-07
+# Session / SoT snapshot - 2026-12-07
 
 Companion topic: `topics/lab-sot-now.md` (updated same day). **No EIN digits here.**
 
@@ -7,14 +7,14 @@ Companion topic: `topics/lab-sot-now.md` (updated same day). **No EIN digits her
 | Field | Where |
 |-------|--------|
 | Legal | Delaware C-corp Slid Phi Labs, Inc. |
-| EIN | offline only — `~/.slidphi/vault.env` / DPAPI — not sot/git |
+| EIN | offline only - `~/.slidphi/vault.env` / DPAPI - not sot/git |
 | UEI / Delaware file | sot + vault (public-ok UEI) |
 | Contact | corey@slidphilabs.com |
 
 ## Product priority
 
-1. ArN OS — https://spl-arn.fly.dev  
-2. CuNi co-lead  
+1. ArN OS - https://spl-arn.fly.dev
+2. CuNi co-lead
 Else engines.
 
 ## Live probe (this pulse)

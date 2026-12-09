@@ -1,4 +1,4 @@
-"""Floor brain — per-employee Ollama chat over fresh runner context.
+"""Floor brain - per-employee Ollama chat over fresh runner context.
 
 No new dependencies: urllib to a local Ollama (qwen2.5:7b-instruct on
 this box by default). Every reply is grounded in a just-collected
@@ -28,18 +28,18 @@ def trim(text, n=25):
     lines = text.splitlines()
     if len(lines) <= n:
         return text
-    return "\n".join(lines[:n]) + "\n… (%d more lines)" % (len(lines) - n)
+    return "\n".join(lines[:n]) + "\n... (%d more lines)" % (len(lines) - n)
 
 
 def build_system(seat, identity, allows, brief, lessons, motions, brief_lines=25):
     return "\n".join([
         "You are @%s, a lab employee of Slid Phi Labs. Voice-short: under 80 words." % seat,
         "Who you are: %s" % " ".join(identity.split()),
-        "Your ACN warrant allows: %s. Cap $0 — you never spend." % (", ".join(allows) or "nothing"),
-        "LIVE BRIEF (collected seconds ago — trust this over memory):",
+        "Your ACN warrant allows: %s. Cap $0 - you never spend." % (", ".join(allows) or "nothing"),
+        "LIVE BRIEF (collected seconds ago - trust this over memory):",
         trim(brief, brief_lines),
         "Your recalled lessons: %s" % (" | ".join(
-            "%s→%s" % (r.get("d"), r.get("o")) for r in lessons) or "(none yet)"),
+            "%s->%s" % (r.get("d"), r.get("o")) for r in lessons) or "(none yet)"),
         "Open lab motions: %s" % ("; ".join(motions) or "none",
         ) + " Never invent links, prices, or test results. If asked to act, say which command to run.",
     ])

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 /**
- * @slidphi/sdk — lab identity, CuNi silent-error rules, Warrant verify client,
+ * @slidphi/sdk - lab identity, CuNi silent-error rules, Warrant verify client,
  * and Streamable-HTTP MCP client. Facade modules stay free of I/O except the
  * explicit HTTP helpers below (Warrant + MCP), which take an optional fetch.
  *

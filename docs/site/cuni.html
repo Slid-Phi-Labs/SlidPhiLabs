@@ -6,11 +6,11 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>CuNi — Same program. Same output. Or refuse. | Slid Phi Labs</title>
+  <title>CuNi - Same program. Same output. Or refuse. | Slid Phi Labs</title>
   <meta name="description" content="CuNi hosted calls: check $0.05, translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. Same stdout or refuse. Studio free. POST /v1."/>
   <link rel="canonical" href="https://www.slidphilabs.com/cuni"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:title" content="CuNi — Same program. Same output. Or refuse. | Slid Phi Labs"/>
+  <meta property="og:title" content="CuNi - Same program. Same output. Or refuse. | Slid Phi Labs"/>
   <meta property="og:description" content="Nine hosted CuNi calls at /v1. check $0.05 through audit $1.00. Studio free. Same stdout, or refuse."/>
   <meta property="og:url" content="https://www.slidphilabs.com/cuni"/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"/>
@@ -60,29 +60,29 @@
 </head>
 <body>
   <main class="spl-page" id="main">
-    <p class="spl-kicker">CuNi · nine hosted calls · Studio free</p>
+    <p class="spl-kicker">CuNi | nine hosted calls | Studio free</p>
     <h1>Same program. Same output. Or refuse.</h1>
     <p class="lede">Nine calls at <a href="/v1/check">/v1</a>: check $0.05 per check (first 100 a month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. Same name on MCP and in the Python client. Studio stays free. A hosted translate bills. A local binary does not.</p>
     <p class="spl-actions">
       <a class="spl-btn spl-btn-dark" href="https://spl-cuni-studio.fly.dev/">Open Studio</a>
-      <a class="spl-btn spl-btn-line" href="https://spl-cuni-studio.fly.dev/bank">Studio bank — free</a>
+      <a class="spl-btn spl-btn-line" href="https://spl-cuni-studio.fly.dev/bank">Studio bank - free</a>
       <a class="spl-btn spl-btn-line" href="/pay?sku=cuni-exception">Closed-app $490/yr</a>
       <a class="spl-btn spl-btn-line" href="/rider">Execute on Rider seats</a>
     </p>
     <section class="spl-prose spl-full" id="what-is-cuni" aria-labelledby="what-is-cuni-h">
       <div data-spl-buy="cuni"></div>
 <h2 id="what-is-cuni-h">What CuNi is</h2>
-      <p>CuNi is a programming language with one hard rule: write your code once, and it either behaves <em>exactly</em> the same in every language it builds for — or it refuses to build at all.</p>
+      <p>CuNi is a programming language with one hard rule: write your code once, and it either behaves <em>exactly</em> the same in every language it builds for - or it refuses to build at all.</p>
       <p>Here is why that matters. A program written in Python and the &ldquo;same&rdquo; program rewritten in JavaScript are never quite the same program. Tiny differences creep in: how numbers round, how text is handled, what happens at the edges. Most of the time nobody notices. Then money or data is on the line, and a rounding difference becomes a real loss.</p>
-      <p>CuNi eliminates that whole class of problem. You write one source file. CuNi can turn it into 53 catalog targets — the top 50 languages plus 3 onchain profiles, including Python, JavaScript, Rust, C, Go, and onchain emitters for ink!, Move, Vyper, Cairo, Clarity, and Cadence. Before it hands you any of them, <code>cuni check</code> emits and runs every target: byte-identical stdout, or it refuses the path.</p>
-      <p>Two types carry the exactness. <code>dec</code> is fixed-point decimals — scale 10^4, truncation toward zero, no float anywhere. <code>time</code> is int64 unix epochs, UTC only, strict ISO-8601. And <code>cuni audit</code> lets you state a money law once and prove a foreign implementation matches byte-for-byte; the proof files as a signed Ed25519 receipt.</p>
+      <p>CuNi eliminates that whole class of problem. You write one source file. CuNi can turn it into 53 catalog targets - the top 50 languages plus 3 onchain profiles, including Python, JavaScript, Rust, C, Go, and onchain emitters for ink!, Move, Vyper, Cairo, Clarity, and Cadence. Before it hands you any of them, <code>cuni check</code> emits and runs every target: byte-identical stdout, or it refuses the path.</p>
+      <p>Two types carry the exactness. <code>dec</code> is fixed-point decimals - scale 10^4, truncation toward zero, no float anywhere. <code>time</code> is int64 unix epochs, UTC only, strict ISO-8601. And <code>cuni audit</code> lets you state a money law once and prove a foreign implementation matches byte-for-byte; the proof files as a signed Ed25519 receipt.</p>
       <p>The refusal is the product. Other tools try to paper over differences. CuNi treats a difference as a failed build.</p>
       <p><em>Logs are a claim. Receipts are proof.</em></p>
-      <p>When two companies' agents transact and the numbers don't match, each side produces its logs — and logs belong to whoever keeps them. They can be edited, re-ordered, or "lost," and everyone in the dispute knows it. CuNi replaces that standoff with evidence: a tamper-evident receipt for every cross-agent action, with receipt batches Merkle-anchored on-chain. Anyone holding the trail — a counterparty, an auditor, your own compliance team — can verify it independently, offline, without our permission and without trusting us. We proved the mechanism end-to-end: 19/19 receipt proofs verified against the anchored root, and in the full hire-to-settlement scenario, run twice on the live rail, 12/12 receipts verified in each run with spend reconciled exactly. Build your agent operations on a trail that ends arguments instead of starting them.</p>
-      <p>This is why CuNi pairs with Agent Rider. Agents that write and run code across systems cannot tolerate &ldquo;close enough.&rdquo; Prove exactness on CuNi when you want the receipt; execute on open Rider seats either way. Rider&rsquo;s require-PASS gate is off today — seats still run without a citizen PASS.</p>
+      <p>When two companies' agents transact and the numbers don't match, each side produces its logs - and logs belong to whoever keeps them. They can be edited, re-ordered, or "lost," and everyone in the dispute knows it. CuNi replaces that standoff with evidence: a tamper-evident receipt for every cross-agent action, with receipt batches Merkle-anchored on-chain. Anyone holding the trail - a counterparty, an auditor, your own compliance team - can verify it independently, offline, without our permission and without trusting us. We proved the mechanism end-to-end: 19/19 receipt proofs verified against the anchored root, and in the full hire-to-settlement scenario, run twice on the live rail, 12/12 receipts verified in each run with spend reconciled exactly. Build your agent operations on a trail that ends arguments instead of starting them.</p>
+      <p>This is why CuNi pairs with Agent Rider. Agents that write and run code across systems cannot tolerate &ldquo;close enough.&rdquo; Prove exactness on CuNi when you want the receipt; execute on open Rider seats either way. Rider&rsquo;s require-PASS gate is off today - seats still run without a citizen PASS.</p>
     </section>
     <div class="spl-note">
-      <p><strong>Shared Spine:</strong> Our compression doors share one TNSSRC Shared Spine (board stamp 43.72M). Cash face <a href="/pcc">/pcc</a> — PCC is the lossless compressor only. CuNi is exactness across languages, not a compression door.</p>
+      <p><strong>Shared Spine:</strong> Our compression doors share one TNSSRC Shared Spine (board stamp 43.72M). Cash face <a href="/pcc">/pcc</a> - PCC is the lossless compressor only. CuNi is exactness across languages, not a compression door.</p>
     </div>
 
     <section class="spl-prose spl-full" id="rider-intertwine" aria-labelledby="rider-intertwine-h">
@@ -91,7 +91,7 @@
         <article class="spl-card">
           <p class="spl-kicker">Translate</p>
           <h3>CuNi exactness</h3>
-          <p>Write once. Same stdout on every seat — or refuse. Studio is free.</p>
+          <p>Write once. Same stdout on every seat - or refuse. Studio is free.</p>
         </article>
         <article class="spl-card">
           <p class="spl-kicker">Fund</p>
@@ -105,7 +105,7 @@
         </article>
       </div>
       <div class="spl-note">
-        <p><strong>Honesty:</strong> Rider’s require-PASS flag (<code>CUNI_STUDIO_PASS_REQUIRED</code>) stays <strong>off</strong> until CoS re-smokes it. We are not claiming a live citizen PASS gate on Rider. Check exactness here when you want the proof; execute on Rider either way.</p>
+        <p><strong>Honesty:</strong> Rider's require-PASS flag (<code>CUNI_STUDIO_PASS_REQUIRED</code>) stays <strong>off</strong> until CoS re-smokes it. We are not claiming a live citizen PASS gate on Rider. Check exactness here when you want the proof; execute on Rider either way.</p>
       </div>
     </section>
 
@@ -124,12 +124,12 @@
       <article class="spl-card">
         <p class="spl-kicker">3</p>
         <h3>Bank: paste N, get X</h3>
-        <p>Paste N→X: deposit with <code>--from py|cuni</code>, emit another catalog id, then prove. Tag <code>cuni-bank-0.1.0</code>. UI <a href="https://spl-cuni-studio.fly.dev/bank">/bank</a> · API <code>POST /api/bank</code>.</p>
+        <p>Paste N->X: deposit with <code>--from py|cuni</code>, emit another catalog id, then prove. Tag <code>cuni-bank-0.1.0</code>. UI <a href="https://spl-cuni-studio.fly.dev/bank">/bank</a> | API <code>POST /api/bank</code>.</p>
       </article>
       <article class="spl-card">
         <p class="spl-kicker">4</p>
         <h3>Check exactness</h3>
-        <p>Studio <code>POST /api/pass</code> is live on the py / go / js gate — PASS or refuse, no soft pass. Rider require-PASS (<code>CUNI_STUDIO_PASS_REQUIRED</code>) is off today; seats still run either way.</p>
+        <p>Studio <code>POST /api/pass</code> is live on the py / go / js gate - PASS or refuse, no soft pass. Rider require-PASS (<code>CUNI_STUDIO_PASS_REQUIRED</code>) is off today; seats still run either way.</p>
       </article>
     </div>
 
@@ -153,20 +153,20 @@
       <h2 id="how-simple-h">How it works</h2>
       <ol>
         <li>Write a <code>.cuni</code> program once.</li>
-        <li>Check and emit across the catalog — same stdout, or refuse.</li>
-        <li>Optional: Bank paste N → emit X → prove.</li>
-        <li>Optional: Studio <code>POST /api/pass</code> (py / go / js) — exactness PASS or refuse.</li>
+        <li>Check and emit across the catalog - same stdout, or refuse.</li>
+        <li>Optional: Bank paste N -> emit X -> prove.</li>
+        <li>Optional: Studio <code>POST /api/pass</code> (py / go / js) - exactness PASS or refuse.</li>
         <li>Use the program on <a href="/rider">Rider seats</a> when you are ready (Rider does not currently require the PASS receipt).</li>
       </ol>
-      <p>Native seats today: py, go, js, ts, c, cpp, rs, rb, lua, sol. Protocol: <a href="https://www.slidphilabs.com/cuni-protocol.json">cuni-protocol.json</a> (install <code>v0.10.2</code> · 53 targets).</p>
+      <p>Native seats today: py, go, js, ts, c, cpp, rs, rb, lua, sol. Protocol: <a href="https://www.slidphilabs.com/cuni-protocol.json">cuni-protocol.json</a> (install <code>v0.10.2</code> | 53 targets).</p>
       <div class="spl-note">
-        <p><strong>Honesty:</strong> Studio <code>/api/pass</code> is live. Rider’s require-PASS env (<code>CUNI_STUDIO_PASS_REQUIRED</code>) is unset/off until CoS greens Fly — prove on CuNi when you want the receipt; execute on Rider either way.</p>
+        <p><strong>Honesty:</strong> Studio <code>/api/pass</code> is live. Rider's require-PASS env (<code>CUNI_STUDIO_PASS_REQUIRED</code>) is unset/off until CoS greens Fly - prove on CuNi when you want the receipt; execute on Rider either way.</p>
       </div>
     </section>
 
     <div class="spl-prose spl-full">
       <h2>What it is</h2>
-      <p>A language of exactness. You write one <code>.cuni</code> source. The catalog holds 53 entries — the top 50 languages plus 3 onchain profiles — with emitters for ink!, Move, Vyper, Cairo, Clarity, and Cadence. If stdout would drift, CuNi refuses — no soft PASS, no approximate. Software already exists in more languages than teams can keep honest — CuNi sells the proof that they match.</p>
+      <p>A language of exactness. You write one <code>.cuni</code> source. The catalog holds 53 entries - the top 50 languages plus 3 onchain profiles - with emitters for ink!, Move, Vyper, Cairo, Clarity, and Cadence. If stdout would drift, CuNi refuses - no soft PASS, no approximate. Software already exists in more languages than teams can keep honest - CuNi sells the proof that they match.</p>
       <div class="spl-note">
         <p><strong>Future use (not live yet):</strong> a tiny runtime that lands on any OS and emits the local seat; pricing and license rules printed into every language a company ships; CI that fails when Go and Python would disagree.</p>
       </div>
@@ -181,10 +181,10 @@
     </div>
 <section class="spl-prose spl-full" id="cuni-is-isnt" aria-labelledby="cuni-is-isnt-h">
   <h2 id="cuni-is-isnt-h">What it is / what it isn't</h2>
-  <p><strong>What it is:</strong> The evidence layer. Every cross-agent action produces a tamper-evident receipt; batches are Merkle-anchored on-chain, so the whole trail can be verified independently and offline by anyone holding it — a counterparty, an auditor, a court — without access to our systems and without trusting us. (Proof completed on Base Sepolia: 19/19 receipt proofs verified against the anchored root.)</p>
-  <p><strong>What it isn't:</strong> Not a blockchain company and not a token — the chain is an anchor, not the product. Not a logging service: ordinary logs can be edited by whoever holds them; a CuNi trail proves it <em>wasn't</em>. And it isn't a black box — verification is the product, so verification is public by design.</p>
+  <p><strong>What it is:</strong> The evidence layer. Every cross-agent action produces a tamper-evident receipt; batches are Merkle-anchored on-chain, so the whole trail can be verified independently and offline by anyone holding it - a counterparty, an auditor, a court - without access to our systems and without trusting us. (Proof completed on Base Sepolia: 19/19 receipt proofs verified against the anchored root.)</p>
+  <p><strong>What it isn't:</strong> Not a blockchain company and not a token - the chain is an anchor, not the product. Not a logging service: ordinary logs can be edited by whoever holds them; a CuNi trail proves it <em>wasn't</em>. And it isn't a black box - verification is the product, so verification is public by design.</p>
 </section>
-    <p class="spl-note"><span>© 2026 Slid Phi Labs, Inc. All rights reserved.</span></p>
+    <p class="spl-note"><span>(c) 2026 Slid Phi Labs, Inc. All rights reserved.</span></p>
 </main>
   <script src="/assets/chrome.js?v=50" defer></script>
 <script src="/assets/buy.js?v=50" defer></script>

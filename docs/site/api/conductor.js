@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/conductor — conductor tasks + review route.
+ * GET|POST /api/conductor - conductor tasks + review route.
  *
  * Dispatches by `action` (query for GET, body or query for POST):
  *   GET  task-get | tasks-list | diff-stat

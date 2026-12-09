@@ -6,7 +6,7 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>Compression bench — live numbers · Slid Phi Labs</title>
+  <title>Compression bench - live numbers | Slid Phi Labs</title>
   <meta name="description" content="Live PCC compression through your tools vs gzip-9 and brotli-11 on the same bytes. 4 MiB cap. DECODE_OK. Not a ranking claim."/>
   <meta name="theme-color" content="#f7f6f2"/>
   <meta name="robots" content="index,follow"/>
@@ -28,15 +28,15 @@
   <meta name="twitter:description" content="Live POST /api/compress numbers. gzip-9 and brotli-11 as opponents. Not official Silesia."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Compression bench — live numbers · Slid Phi Labs","description":"Live PCC compression through your tools vs gzip-9 and brotli-11 on the same bytes. 4 MiB cap. DECODE_OK. Not a ranking claim.","url":"https://www.slidphilabs.com/bench","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Compression bench - live numbers | Slid Phi Labs","description":"Live PCC compression through your tools vs gzip-9 and brotli-11 on the same bytes. 4 MiB cap. DECODE_OK. Not a ranking claim.","url":"https://www.slidphilabs.com/bench","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
 </head>
 <body>
   <main class="spl-page" id="main">
-    <p class="spl-kicker">Bench · live host</p>
+    <p class="spl-kicker">Bench | live host</p>
     <h1>Compression, measured.</h1>
-    <p class="lede">These numbers come from the live machine: <code>POST /api/compress</code>, then <code>POST /api/decompress</code>. Every keep restores. gzip-9 and brotli-11 ran on the same bytes as opponents — they are not what we ship. Requests are capped at 4 MiB. Silesia rows are the first N bytes of those files, not the official 12-file total. Not a #1 claim.</p>
-    <p class="spl-note" id="meta">Loading <a href="/bench.json">bench.json</a>…</p>
+    <p class="lede">These numbers come from the live machine: <code>POST /api/compress</code>, then <code>POST /api/decompress</code>. Every keep restores. gzip-9 and brotli-11 ran on the same bytes as opponents - they are not what we ship. Requests are capped at 4 MiB. Silesia rows are the first N bytes of those files, not the official 12-file total. Not a #1 claim.</p>
+    <p class="spl-note" id="meta">Loading <a href="/bench.json">bench.json</a>...</p>
     <div style="overflow-x:auto">
       <table class="spl-table" id="tbl">
         <thead>
@@ -91,12 +91,12 @@
       <a class="spl-btn spl-btn-line" href="/bench.json">bench.json</a>
       <a class="spl-btn spl-btn-line" href="/docs">API</a>
     </p>
-  <p class="spl-note"><span>© 2026 Slid Phi Labs, Inc. All rights reserved.</span></p>
+  <p class="spl-note"><span>(c) 2026 Slid Phi Labs, Inc. All rights reserved.</span></p>
 </main>
   <script src="/assets/chrome.js?v=50" defer></script>
   <script>
     function fmt(n) {
-      if (n == null) return "—";
+      if (n == null) return "-";
       return Number(n).toLocaleString("en-US");
     }
     function ratio(p, r) {
@@ -107,7 +107,7 @@
       .then((r) => r.json())
       .then((j) => {
         const meta = document.getElementById("meta");
-        meta.textContent = (j.at || "") + " · " + (j.origin || "") + " · cap " + fmt(j.cap_bytes) + " bytes · DECODE_OK " + j.decode_ok + "/" + j.n;
+        meta.textContent = (j.at || "") + " | " + (j.origin || "") + " | cap " + fmt(j.cap_bytes) + " bytes | DECODE_OK " + j.decode_ok + "/" + j.n;
         const tb = document.querySelector("#tbl tbody");
         tb.innerHTML = "";
         for (const row of j.rows || []) {
@@ -121,8 +121,8 @@
             h.ok ? fmt(h.packed_bytes) + " (" + ratio(h.packed_bytes, row.raw_bytes) + ")" : (h.error || "fail"),
             fmt(g.packed_bytes) + " (" + ratio(g.packed_bytes, row.raw_bytes) + ")",
             fmt(b.packed_bytes) + " (" + ratio(b.packed_bytes, row.raw_bytes) + ")",
-            h.method || "—",
-            h.encode_ms != null ? h.encode_ms + " ms" : "—",
+            h.method || "-",
+            h.encode_ms != null ? h.encode_ms + " ms" : "-",
             h.decode_ok ? "DECODE_OK" : "no",
           ];
           cells.forEach((c, i) => {

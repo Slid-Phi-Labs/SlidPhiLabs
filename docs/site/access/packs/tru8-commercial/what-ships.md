@@ -1,11 +1,11 @@
-# Retired SKU — use TRU8 Year
+# Retired SKU - use TRU8 Year
 
 **`tru8-commercial` is retired** as a public product name.
 
 | Was | Now |
 |-----|-----|
-| $990 / project / year second product | **`tru8-year` $990** — both products for one year |
+| $990 / project / year second product | **`tru8-year` $990** - both products for one year |
 
-→ **What ships:** [/access/packs/tru8/what-ships.md](../tru8/what-ships.md)  
-→ **Claim:** https://www.slidphilabs.com/access?product=tru8-year  
-→ **Email only:** corey@slidphilabs.com · subject `PACKAGE ACCESS tru8-year`
+-> **What ships:** [/access/packs/tru8/what-ships.md](../tru8/what-ships.md)  
+-> **Claim:** https://www.slidphilabs.com/access?product=tru8-year  
+-> **Email only:** corey@slidphilabs.com | subject `PACKAGE ACCESS tru8-year`

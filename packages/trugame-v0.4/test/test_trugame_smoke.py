@@ -1,7 +1,7 @@
 """In-package smoke test: scene manifest and a physics tick.
 
 Lives in test/ (no __init__.py) because the folder name (trugame-v0.4) is
-not an importable package name — pytest must not treat the parent dir as
+not an importable package name - pytest must not treat the parent dir as
 a package. Modules load directly under a synthetic package name, the same
 trick as the sibling trugame_scene_test suite. No live hosts needed.
 

@@ -9,27 +9,27 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-<title>Your lab account — Slid Phi Labs</title>
+<title>Your lab account - Slid Phi Labs</title>
 <meta name="description" content="Your Slid Phi Labs account. Open CuNi Studio, Agent-Rider, Chamber, L33tSaaS, Overlord Eye, and TEACHAiD."/>
 <link rel="canonical" href="https://www.slidphilabs.com/account"/>
 <meta name="robots" content="noindex,follow"/>
 <meta name="agentic" content="true"/>
 <meta property="og:site_name" content="Slid Phi Labs"/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="Your lab account — Slid Phi Labs"/>
+<meta property="og:title" content="Your lab account - Slid Phi Labs"/>
 <meta property="og:description" content="One account. Every product door."/>
 <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta property="og:url" content="https://www.slidphilabs.com/account"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Your lab account — Slid Phi Labs"/>
+<meta name="twitter:title" content="Your lab account - Slid Phi Labs"/>
 <meta name="twitter:description" content="One account. Every product door."/>
 <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Your lab account — Slid Phi Labs","description":"Your Slid Phi Labs account. Open CuNi Studio, Agent-Rider, Chamber, L33tSaaS, Overlord Eye, and TEACHAiD.","url":"https://www.slidphilabs.com/account","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Your lab account - Slid Phi Labs","description":"Your Slid Phi Labs account. Open CuNi Studio, Agent-Rider, Chamber, L33tSaaS, Overlord Eye, and TEACHAiD.","url":"https://www.slidphilabs.com/account","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
 </head>
 <body>
 <main id="main" style="max-width:36rem;margin:2rem auto;padding:0 1.1rem 3rem">
-  <h1 style="font-size:1.8rem">You’re in</h1>
+  <h1 style="font-size:1.8rem">You're in</h1>
   <p id="who" style="color:#5c5c57"></p>
   <p>Same login on every door (opens already signed in):</p>
   <ul id="doors" style="line-height:1.9"></ul>
@@ -49,7 +49,7 @@
 (async () => {
   const u = await SPLAuth.me();
   if (!u) { location.href = "/login?next=/account"; return; }
-  document.getElementById("who").textContent = u.name + " · " + u.email;
+  document.getElementById("who").textContent = u.name + " | " + u.email;
   const labels = { studio: "CuNi Studio", rider: "Agent-Rider", chamber: "Chamber", box: "24-hour try", l33tsaas: "L33tSaaS", overlord: "Overlord Eye", teachaid: "TEACHAiD" };
   const tok = SPLAuth.token();
   document.getElementById("doors").innerHTML = Object.entries(u.doors).map(([k, href]) =>

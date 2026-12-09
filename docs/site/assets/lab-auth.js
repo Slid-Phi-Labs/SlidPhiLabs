@@ -132,7 +132,7 @@
         acc +
         '">' +
         String(user.name || user.email).replace(/[<>]/g, "") +
-        '</a> · <button type="button" data-spl-logout style="background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0">Log out</button>';
+        '</a> | <button type="button" data-spl-logout style="background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0">Log out</button>';
       el.querySelector("[data-spl-logout]")?.addEventListener("click", () => {
         localStorage.removeItem(KEY);
         localStorage.removeItem(AR);
@@ -144,7 +144,7 @@
         HOME +
         "/signup?next=" +
         next +
-        '">Sign up</a> · <a href="' +
+        '">Sign up</a> | <a href="' +
         HOME +
         "/login?next=" +
         next +

@@ -1,5 +1,5 @@
 /**
- * Stake ledger 0.1.0 — rider stake posting + slashing on a file ledger.
+ * Stake ledger 0.1.0 - rider stake posting + slashing on a file ledger.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free: one JSON object per line, no

@@ -1,4 +1,4 @@
-# Rest betterment loop x47 — seal (2026-12-08)
+# Rest betterment loop x47 - seal (2026-12-08)
 
 Scope: Rest surfaces only (packages, repos, SDKs, npm, Fly/IDE/IP/Funding rows).
 Harness: `betterment_loop.py` in SlidPhiLabs, branch `betterment/rest-x47`,
@@ -21,13 +21,13 @@ homepage + pricing page (`check-prices` PASS 59), deployed, live-verified.
 | 14 | shard-tsdb integer semantics documented + integer example | `fc534d3` (bug fix itself landed in Rest sprint) |
 | 15 | warrant-crossmint receipt-chain pytest + untrack pyc | 4 passed (admit/replay/tamper/skip), `82324bd` |
 | 16 | PCC C tests rebuild doc | zig cc commands in tests/README, `a14815e` |
-| 17 | hardening-loop suite | 4 passed — verified |
+| 17 | hardening-loop suite | 4 passed - verified |
 | 18 | SLIDphiAGENT COMMS validator + correction post 29 | duplicate post 13 documented as 13a/13b; gate green, `a26db99` |
 | 19 | AgentBibleCodec docs validator | 53 files OK (license/templates exempt), `2f2b24e` |
 | 20 | QQC/CDDG desk index | IP-MATH-INDEX.md: no desk folder exists; artifacts located, provisionals not granted |
 | 21 | NSF redacted packet checklist | 8 sections present; identifiers never printed |
 | 22 | lab-form-router refusal asserts | lookalike-host + unknown-field refusals pinned (local-only dir) |
-| 23 | .agents skills frontmatter validation | 96/96 valid — no fix needed |
+| 23 | .agents skills frontmatter validation | 96/96 valid - no fix needed |
 | 24 | spl-l33tsaas surface identified | "tool supermarket for builders and agents", 200 |
 | 25 | rozgar surface identified | Rozgar title live, 200 (noted in Fleet-3 addendum below) |
 | 26 | retired Fly refs sweep | only intentional status-page retired section remains |
@@ -50,7 +50,7 @@ homepage + pricing page (`check-prices` PASS 59), deployed, live-verified.
 
 ## Score movement
 
-Rest 683.2 → (see final bench line in LOOP_REPORT / harness seal).
+Rest 683.2 -> (see final bench line in LOOP_REPORT / harness seal).
 Gains are deliberately modest: metadata, tests, and honesty fixes move
 Depth/Clarity on individual rows, not the weighted lab total by much.
 Still gated and untouched: npm OTP publishes/deprecations (SDK 0.2.0,
@@ -59,6 +59,6 @@ NSF submission, product-or-archive decisions, Fly org CLI access.
 
 ## Fleet addendum (passes 24-25)
 
-spl-l33tsaas serves "L33tSaaS — a tool supermarket for builders and
+spl-l33tsaas serves "L33tSaaS - a tool supermarket for builders and
 agents"; rozgar-ceedot serves "Rozgar". Both 200 today, both stay
 non-core in the Fly rollup.

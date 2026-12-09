@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lab advisor runner — Corey's personal lab assistant.
+"""Lab advisor runner - Corey's personal lab assistant.
 
 Triage sweeps every repo in scope.json, advise points at doors,
 deploy runs allow-listed commands only, ledger receipts everything.
@@ -79,23 +79,23 @@ def triage(run=sh):
 
 
 def advise(topic):
-    """Point at the right door for TOPIC. Advice only — never acts."""
+    """Point at the right door for TOPIC. Advice only - never acts."""
     doors = scope()["doors"]
     low = (topic or "").lower()
     if any(w in low for w in ("money", "stripe", "spend", "budget", "invoice", "billing")):
         return ("Money door: %s. Incoming stays $0 until Stripe last-30-days fills. "
-                "Spend needs your per-item go (which card, how much) — I cannot spend." % doors["money"])
+                "Spend needs your per-item go (which card, how much) - I cannot spend." % doors["money"])
     if any(w in low for w in ("deploy", "ship", "publish", "release", "fly")):
         return ("Deploy door: %s. I run allow-listed deploys only "
                 "(currently: %s), each needing --by and --confirm." %
                 (doors["deploys"], ", ".join(sorted(scope()["deploys"]))))
     if any(w in low for w in ("product", "price", "pricing", "pcc", "rider", "cuni")):
-        return "Product doors: %s · %s." % (doors["products"], doors["docs"])
+        return "Product doors: %s | %s." % (doors["products"], doors["docs"])
     if any(w in low for w in ("agent", "hire", "employee", "swarm", "worker")):
-        return ("Agents live in %s — adswarm (ads), slidphi-agent (greeter), "
+        return ("Agents live in %s - adswarm (ads), slidphi-agent (greeter), "
                 "compression, teachaid, advisor, github-*. Each has a CHARTER, "
                 "a warrant, and a ledger." % doors["agents"])
-    return ("Doors — money: %s · products: %s · docs: %s · agents: %s. "
+    return ("Doors - money: %s | products: %s | docs: %s | agents: %s. "
             "Ask me about money, deploys, products, or agents." %
             (doors["money"], doors["products"], doors["docs"], doors["agents"]))
 
@@ -106,7 +106,7 @@ def deploy(target, by, confirm, run=sh):
     if target not in allowed:
         ledger("advisor", "deploy-refused", "%s: outside allow-list" % target)
         return False, ("warrant denies deploy target %r (allow-list: %s). "
-                       "Advise-only for this one — here is the plan instead: "
+                       "Advise-only for this one - here is the plan instead: "
                        "pin the command in scope.json, then re-run." %
                        (target, ", ".join(sorted(allowed)) or "(empty)"))
     if not by:

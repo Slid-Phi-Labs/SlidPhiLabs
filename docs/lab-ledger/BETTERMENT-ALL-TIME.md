@@ -1,4 +1,4 @@
-# Betterment loop — all-time inventory (compiled 2026-12-07)
+# Betterment loop - all-time inventory (compiled 2026-12-07)
 
 Every betterment-loop run found on this machine: seals on disk, loop branches,
 and the Nov 2026 programme workup. Pass lines below are extracted verbatim from
@@ -57,9 +57,9 @@ their xN in the title (the authoritative intended pass count for that loop).
 
 ## python-semver + mem0 programme workup (2026-11-30)
 
-Seal: `betterment-loop/WORKUP-2026-11-30.md` — summary doc; per-pass detail in fork branches/PRs
+Seal: `betterment-loop/WORKUP-2026-11-30.md` - summary doc; per-pass detail in fork branches/PRs
 
-| 1 | python-semver rounds 1–2 (20 passes) | `ceedot-rock/python-semver`, `10x-loop` | 23 | Pushed (reference) |
+| 1 | python-semver rounds 1-2 (20 passes) | `ceedot-rock/python-semver`, `10x-loop` | 23 | Pushed (reference) |
 | 2 | python-semver trimmed submission | same fork, `upstream-perf` | 19 | PR #528 OPEN (no CI checks reported yet) |
 | 3 | betterment-loop toolkit | `ceedot-rock/betterment-loop`, `main` | 1 | Public, pushed |
 | 4 | mem0 scoped loop (10 passes) | `ceedot-rock/mem0`, `betterment-loop` | 12 | PR #8095 (gate-closed), issue #8096 OPEN (`sdk-python` label auto-applied) |
@@ -67,40 +67,40 @@ Seal: `betterment-loop/WORKUP-2026-11-30.md` — summary doc; per-pass detail in
 1. **Sign the mem0 CLA** via the CLA-assistant link on
 2. Optionally comment on
 3. Watch [#528](https://github.com/python-semver/python-semver/pull/528)
-4. Go.ai follow-up email still blocked on the Porkbun→Cloudflare
+4. Go.ai follow-up email still blocked on the Porkbun->Cloudflare
 5. Decide whether Kiro should be admitted to the PSI ring
 
 ## betterment-loop toolkit meta x33
 
-Seal: `betterment-loop/BETTERMENT-33.md` — landed
+Seal: `betterment-loop/BETTERMENT-33.md` - landed
 
 0. Audit (Pass 0)
-## Pass 0 — Audit (complete)
+## Pass 0 - Audit (complete)
 01. [DONE] [P0] `__version__ = "0.2.0"` + `--version`
 02. [DONE] [P0] Atomic `save_journal` (tempfile + `Path.replace`)
 03. [DONE] [P0] Config validation: required `test_cmd`, typed lists
 04. [DONE] [P0] Clear errors on bad/missing JSON config + corrupt journal
 05. [DONE] [P1] `timeout_sec` honored in `run()`
-06. [DONE] [P1] Missing command → exit 127 + message
-07. [DONE] [P1] Timeout → exit 124 + `[timeout]` marker
-08. [DONE] [P1] `git` missing → clear `SystemExit`
+06. [DONE] [P1] Missing command -> exit 127 + message
+07. [DONE] [P1] Timeout -> exit 124 + `[timeout]` marker
+08. [DONE] [P1] `git` missing -> clear `SystemExit`
 09. [DONE] [P1] `higher_is_better` + `ratio()` helper
 10. [DONE] [P1] Track `bench_exit`; baseline/pass require healthy bench
 11. [DONE] [P1] Gate `tail` in journal; print gate FAIL lines on pass
 12. [DONE] [P1] `status` command (journal summary + unhealthy labels)
-13. [DONE] [P1] `seal` command → `BETTERMENT-N.md`
+13. [DONE] [P1] `seal` command -> `BETTERMENT-N.md`
 14. [DONE] [P1] `pass --allow-dirty`; default dirty-tree WARN
 15. [DONE] [P1] `init` seeds `higher_is_better` + `timeout_sec`
 16. [DONE] [P1] `init` appends `.betterment/` / `LOOP_REPORT.md` to target `.gitignore`
-17. [DONE] [P1] `pyproject.toml` → 0.2.0, keywords, classifiers, homepage URL
-18. [DONE] [P1] `README.md` — commands table, seal/status, higher_is_better, doc surfaces
-19. [DONE] [P1] `PLAYBOOK.md` — doc-first-class rule, seal/status, owner gates, updated kickoff
-20. [DONE] [P1] `SECURITY.md` — local CLI honesty; no HTTP auth theater
-21. [DONE] [P1] `NOTICE` — MIT + lab working-copy attribution
-22. [DONE] [P1] `CHANGELOG.md` — 0.2.0 / 0.1.0
+17. [DONE] [P1] `pyproject.toml` -> 0.2.0, keywords, classifiers, homepage URL
+18. [DONE] [P1] `README.md` - commands table, seal/status, higher_is_better, doc surfaces
+19. [DONE] [P1] `PLAYBOOK.md` - doc-first-class rule, seal/status, owner gates, updated kickoff
+20. [DONE] [P1] `SECURITY.md` - local CLI honesty; no HTTP auth theater
+21. [DONE] [P1] `NOTICE` - MIT + lab working-copy attribution
+22. [DONE] [P1] `CHANGELOG.md` - 0.2.0 / 0.1.0
 23. [DONE] [P1] Package `.gitignore` (caches, `.betterment/`, reports)
-24. [DONE] [P2] `templates/bench_template.py` — higher_is_better note
-25. [DONE] [P2] `examples/document-surface.md` — doc-loop shape
+24. [DONE] [P2] `templates/bench_template.py` - higher_is_better note
+25. [DONE] [P2] `examples/document-surface.md` - doc-loop shape
 26. [DONE] [P2] Memory topic `betterment-loop.md` refreshed
 27. [DONE] [P2] This seal file + WORKUP pointer note
 28. [DONE] [P1] E2E covers `status` + `seal`
@@ -112,72 +112,72 @@ Seal: `betterment-loop/BETTERMENT-33.md` — landed
 
 ## betterment-loop toolkit meta x3 (seal x36)
 
-Seal: `betterment-loop/BETTERMENT-36.md` — landed
+Seal: `betterment-loop/BETTERMENT-36.md` - landed
 
 ## Pass 0
-## Passes (×3)
+## Passes (x3)
 1. Add dogfood `.betterment.json` + `scripts/smoke_pricing.py` (bench `pricing_ok`).
 2. Seal output includes `Harness: betterment-loop \`{version}\``.
 3. Meta tests (`MetaDogfood`) + bump **0.3.1** + CHANGELOG + PLAYBOOK dogfood note.
 
 ## ArN x14
 
-Seal: `Agent-Rider-Network/BETTERMENT-14.md` — landed
+Seal: `Agent-Rider-Network/BETTERMENT-14.md` - landed
 
-0. Audit (fresh Pass 0 after ×22)
-## Pass 0 — Audit (complete)
-01. [DONE] [P0] `README.md` — Dual CuNi SKU table (arms 10¢ vs lab `/v1` $0.05); live doors (agentrider.fly.dev, rider-x402.fly.dev); drop “Everything is ArN now” overclaim
-02. [DONE] [P0] `arms/README.md` — Dual price section + offline example resolve tip
-03. [DONE] [P0] `arn_instance.py` — Document ARN_PROTOCOL as 9-action hire/x402 spine vs 37 full protocol
-04. [DONE] [P1] `evidence/control_map.md` + `risk_register.md` — Relative links; `ensure_keypair` → full receipts.py path
-05. [DONE] [P1] `SECURITY.md` — Offline wiring folder; no HTTP auth theater
-06. [DONE] [P1] `PERF.md` — Measured build_action + boot ms/call
-07. [DONE] [P1] seats 144 qualifier — README/JSON/seats README (plan ~144; live `seat_count` authoritative)
+0. Audit (fresh Pass 0 after x22)
+## Pass 0 - Audit (complete)
+01. [DONE] [P0] `README.md` - Dual CuNi SKU table (arms 10¢ vs lab `/v1` $0.05); live doors (agentrider.fly.dev, rider-x402.fly.dev); drop "Everything is ArN now" overclaim
+02. [DONE] [P0] `arms/README.md` - Dual price section + offline example resolve tip
+03. [DONE] [P0] `arn_instance.py` - Document ARN_PROTOCOL as 9-action hire/x402 spine vs 37 full protocol
+04. [DONE] [P1] `evidence/control_map.md` + `risk_register.md` - Relative links; `ensure_keypair` -> full receipts.py path
+05. [DONE] [P1] `SECURITY.md` - Offline wiring folder; no HTTP auth theater
+06. [DONE] [P1] `PERF.md` - Measured build_action + boot ms/call
+07. [DONE] [P1] seats 144 qualifier - README/JSON/seats README (plan ~144; live `seat_count` authoritative)
 08. [DONE] [P1] `arms/shared.py` `resolve_offline_example()` + `cuni_check.py` refuse empty `--file` body/path
-09. [DONE] [P1] `betterment-hq/README.md` + `hq-surface-map.md` — Fence honesty; PSI Meter **$79** (stale $25 called out)
-10. [DONE] [P1] `dropins_resolve.py` + `dropins.md` — Expand `~/` via `Path.home()`; runtime does not auto-load registry
-11. [DONE] [P1] `NOTICE` — AGPL-or-commercial pointer; peers keep own LICENSE
-12. [DONE] [P1] `tests/test_arn_boot.py` — Chamber paths + `chamber_booted` when receipts importable
-13. [DONE] [P1] `requirements.txt` — pytest pin; peers: receipts/PyNaCl, warrant-crossmint, rider-x402
-14. [DONE] [P1] `.gitignore` + remove tracked empty `chamber/arn-20261128…/trail.jsonl`; `verify_pack.py` sibling receipts walk
+09. [DONE] [P1] `betterment-hq/README.md` + `hq-surface-map.md` - Fence honesty; PSI Meter **$79** (stale $25 called out)
+10. [DONE] [P1] `dropins_resolve.py` + `dropins.md` - Expand `~/` via `Path.home()`; runtime does not auto-load registry
+11. [DONE] [P1] `NOTICE` - AGPL-or-commercial pointer; peers keep own LICENSE
+12. [DONE] [P1] `tests/test_arn_boot.py` - Chamber paths + `chamber_booted` when receipts importable
+13. [DONE] [P1] `requirements.txt` - pytest pin; peers: receipts/PyNaCl, warrant-crossmint, rider-x402
+14. [DONE] [P1] `.gitignore` + remove tracked empty `chamber/arn-20261128.../trail.jsonl`; `verify_pack.py` sibling receipts walk
 
 ## ArN x22
 
-Seal: `Agent-Rider-Network/BETTERMENT-22.md` — landed
+Seal: `Agent-Rider-Network/BETTERMENT-22.md` - landed
 
-0. **Audit / checkup** (complete — protocol, arms, evidence, HQ fence)
-## Pass 0 — Audit (complete)
-01. [DONE] [P0] `arn_instance.py` — Align ARN_PROTOCOL with cuni_protocol.ALL_ACTIONS (warrant.offer/accept)
-02. [DONE] [P0] `arn_instance.py` — Shrink boot docstring to chamber mkdir + protocol list OR wire real offline hooks
-03. [DONE] [P0] `cuni_protocol.py` — Reject non-integer floats in _canon_safe/build_action (cents stay int)
-04. [DONE] [P0] `dropins.json` — Add referenced registry or stop claiming dropins.json/dropins/ in docs
-05. [DONE] [P0] `arms/cuni_*.py` — Portable receipts path: ARN.parent / Path.home() walk (no hardcoded Users path)
-06. [DONE] [P0] `arms/*` — Commit fence or .gitignore+README: porcelain must match product surface story
-07. [DONE] [P1] `arms/cuni_*.py` — Honor --show-request (require flag or error if neither show nor offline-verify)
-08. [DONE] [P1] `arms price` — Single-source price_cents from JSON; py loads it
-09. [DONE] [P1] `arms/shared` — Extract shared offline_verify + path bootstrap; drop unused ARMS
-10. [DONE] [P1] `tests/test_arms_cli.py` — Offline tests: show-request shape, bad args, missing file; no network
-11. [DONE] [P1] `tests/test_cuni_protocol.py` — Assert ARN_PROTOCOL subset SCHEMAS; non-integer float raises
-12. [DONE] [P1] `evidence/control_map.json` — Fix drift tokens to full paths (receipts.ensure_keypair, evidence/export_pack.py)
-13. [DONE] [P1] `.gitignore` — Ignore .pytest_cache/ and chamber/arn-*/ run dirs
-14. [DONE] [P1] `requirements.txt` — Declare py>=3.10, pytest, peer accountable-crew/PyNaCl note
-15. [DONE] [P2] `README.md` — Fix dropins bullet; document arms; Windows test commands
-16. [DONE] [P2] `cuni_protocol.py` — Optional hex-length guards for sha256 fields
-17. [DONE] [P2] `evidence/verify_pack.py` — Distinguish receipts-unavailable vs verify-raised modes
-18. [DONE] [P2] `arn_instance.py` — Emit chamber.booted to trail when crew receipts importable offline
-19. [DONE] [P2] `betterment-hq/README.md` — Label fence as AgentHQ audit not ArN runtime
-20. [DONE] [P2] `betterment-hq/probe-hq-extra.mjs` — Resolve hq.js via HOME/SlidPhiLabs or env
-21. [DONE] [P2] `arms emit/ingest` — Refuse empty --file bodies on show-request; document NUL pitfall
-22. [DONE] [P2] `verify` — Re-run pytest 14 + verify_cycles + arm smoke; stamp journal DONE
+0. **Audit / checkup** (complete - protocol, arms, evidence, HQ fence)
+## Pass 0 - Audit (complete)
+01. [DONE] [P0] `arn_instance.py` - Align ARN_PROTOCOL with cuni_protocol.ALL_ACTIONS (warrant.offer/accept)
+02. [DONE] [P0] `arn_instance.py` - Shrink boot docstring to chamber mkdir + protocol list OR wire real offline hooks
+03. [DONE] [P0] `cuni_protocol.py` - Reject non-integer floats in _canon_safe/build_action (cents stay int)
+04. [DONE] [P0] `dropins.json` - Add referenced registry or stop claiming dropins.json/dropins/ in docs
+05. [DONE] [P0] `arms/cuni_*.py` - Portable receipts path: ARN.parent / Path.home() walk (no hardcoded Users path)
+06. [DONE] [P0] `arms/*` - Commit fence or .gitignore+README: porcelain must match product surface story
+07. [DONE] [P1] `arms/cuni_*.py` - Honor --show-request (require flag or error if neither show nor offline-verify)
+08. [DONE] [P1] `arms price` - Single-source price_cents from JSON; py loads it
+09. [DONE] [P1] `arms/shared` - Extract shared offline_verify + path bootstrap; drop unused ARMS
+10. [DONE] [P1] `tests/test_arms_cli.py` - Offline tests: show-request shape, bad args, missing file; no network
+11. [DONE] [P1] `tests/test_cuni_protocol.py` - Assert ARN_PROTOCOL subset SCHEMAS; non-integer float raises
+12. [DONE] [P1] `evidence/control_map.json` - Fix drift tokens to full paths (receipts.ensure_keypair, evidence/export_pack.py)
+13. [DONE] [P1] `.gitignore` - Ignore .pytest_cache/ and chamber/arn-*/ run dirs
+14. [DONE] [P1] `requirements.txt` - Declare py>=3.10, pytest, peer accountable-crew/PyNaCl note
+15. [DONE] [P2] `README.md` - Fix dropins bullet; document arms; Windows test commands
+16. [DONE] [P2] `cuni_protocol.py` - Optional hex-length guards for sha256 fields
+17. [DONE] [P2] `evidence/verify_pack.py` - Distinguish receipts-unavailable vs verify-raised modes
+18. [DONE] [P2] `arn_instance.py` - Emit chamber.booted to trail when crew receipts importable offline
+19. [DONE] [P2] `betterment-hq/README.md` - Label fence as AgentHQ audit not ArN runtime
+20. [DONE] [P2] `betterment-hq/probe-hq-extra.mjs` - Resolve hq.js via HOME/SlidPhiLabs or env
+21. [DONE] [P2] `arms emit/ingest` - Refuse empty --file bodies on show-request; document NUL pitfall
+22. [DONE] [P2] `verify` - Re-run pytest 14 + verify_cycles + arm smoke; stamp journal DONE
 
 ## ArN+site x27
 
-Seal: `Agent-Rider-Network/BETTERMENT-27.md` — landed (490 copies are duplicates)
+Seal: `Agent-Rider-Network/BETTERMENT-27.md` - landed (490 copies are duplicates)
 
 ## Pass 0 scores
-## Passes 1–16 (ArN) — DONE
-1. Discovery version headers → `0.9.6-os` (AGENTS.md, agents.txt, ai.txt, humans.txt, llms.txt Protocol surface)
-2. PRODUCT.md hero live OS → `0.9.6-os`
+## Passes 1-16 (ArN) - DONE
+1. Discovery version headers -> `0.9.6-os` (AGENTS.md, agents.txt, ai.txt, humans.txt, llms.txt Protocol surface)
+2. PRODUCT.md hero live OS -> `0.9.6-os`
 3. agents.txt MCP + `arn_meter_scoreboard` / `arn_meter_avoid`
 4. Auth autocomplete split (register `new-password` / login `current-password`)
 5. Post-step coach sentence + toast
@@ -192,14 +192,14 @@ Seal: `Agent-Rider-Network/BETTERMENT-27.md` — landed (490 copies are duplicat
 14. Skip-to-main link
 15. `prefers-reduced-motion`
 16. Auth starter-token hint + Pay SKU dual tokens for Team seats
-## Passes 17–27 (site) — DONE
-17. lab-pass.html → 89,900 tokens ($899) / parts $1,190
+## Passes 17-27 (site) - DONE
+17. lab-pass.html -> 89,900 tokens ($899) / parts $1,190
 18. persist.html PSI Org 19,900 ($199); Meter year 79,000 ($790)
 19. pricing.html PSI Org dual
 20. llms.txt strip BOM junk
 21. agents.txt psi-meter 79/790 + PERsiST on sale
 22. api/agent.js updated 2026-12-02 + suite $0.25/GB + token_note
-23. wiki/lab-pass.html → $899 / $1,190
+23. wiki/lab-pass.html -> $899 / $1,190
 24. agents.json lab-pass 899 + tokens 89900
 25. rider.html + index.html dual-display seats
 26. Sweep $495 Lab Pass leftovers across access/box/license/drverified/pricing-data/metadata/llms-full/licensing/COMMERCIAL-LICENSE
@@ -207,27 +207,27 @@ Seal: `Agent-Rider-Network/BETTERMENT-27.md` — landed (490 copies are duplicat
 
 ## ArN x40
 
-Seal: `Agent-Rider-Network/BETTERMENT-40.md` — landed
+Seal: `Agent-Rider-Network/BETTERMENT-40.md` - landed
 
 0. Pass 0 audit (4 parallel read-only agents: app/, docs, tests/deploy, stranger UX)
-## Pass 0 — Audit
+## Pass 0 - Audit
 01. [DONE] [P0] Snapshot requires `ARN_ADMIN_TOKEN` + redacts passwords/sessions
 02. [DONE] [P0] HITL outbox requires `workspace_id` + membership
 03. [DONE] [P0] Gateway refunds meter tokens on upstream/local GatewayError
 04. [DONE] [P1] Artifact publish rejects sha256/content mismatch
 05. [DONE] [P1] HTTP `Server` header uses `app.__version__`
 06. [DONE] [P0] Register auto-creates workspace (CTA truth)
-07. [DONE] [P0] Bootstrap closed → human copy (UI)
+07. [DONE] [P0] Bootstrap closed -> human copy (UI)
 08. [DONE] [P0] Session actions disabled until `state.sess`
 09. [DONE] [P0] `ONE_STOP_SHOP.md` opening verdict current for 0.9
 10. [DONE] [P0] `SECURITY.md` retargeted to product OS front door
-11. [DONE] [P0] `llms.txt` protocol surface → 0.9 gateway/HITL/ops/durable
-12. [DONE] [P0] `fly.toml` — do not claim STORE_MIRROR without volume
+11. [DONE] [P0] `llms.txt` protocol surface -> 0.9 gateway/HITL/ops/durable
+12. [DONE] [P0] `fly.toml` - do not claim STORE_MIRROR without volume
 13. [DONE] [P0] `docs/ONE_STOP_SHOP_RESEARCH.md` supersession banner
 14. [DONE] [P1] `README.md` Live doors + what 0.9 ships
 15. [DONE] [P1] `agents.txt` quickstart + MCP tools
 16. [DONE] [P1] ONE_STOP_SHOP control-plane rows gateway/HITL
-17. [DONE] [P1] ONE_STOP_SHOP inventory baseline → 0.9
+17. [DONE] [P1] ONE_STOP_SHOP inventory baseline -> 0.9
 18. [DONE] [P1] `ai.txt` capability one-liner
 19. [DONE] [P1] `NOTICE` product-OS framing 0.9.0-os
 20. [DONE] [P2] `PRODUCT.md` numbered surface list
@@ -245,7 +245,7 @@ Seal: `Agent-Rider-Network/BETTERMENT-40.md` — landed
 32. [DONE] [P1] Register as primary stranger CTA
 33. [DONE] [P1] Session list selects `state.sess`
 34. [DONE] [P1] Password min-8 hint + display_name from email
-35. [DONE] [P1] InsufficientTokens → Pay nudge
+35. [DONE] [P1] InsufficientTokens -> Pay nudge
 36. [DONE] [P2] Auth form submit on Enter
 37. [DONE] [P1] Tests: snapshot redact, outbox, sha mismatch, upstream refund
 38. [DONE] [P1] Tests: `ARN_MODEL_ALLOW` + `messages_required`
@@ -254,86 +254,86 @@ Seal: `Agent-Rider-Network/BETTERMENT-40.md` — landed
 
 ## ArN discovery x12
 
-Seal: `Agent-Rider-Network/BETTERMENT-DISCOVERY-12-ARN.md` — landed
+Seal: `Agent-Rider-Network/BETTERMENT-DISCOVERY-12-ARN.md` - landed
 
-## Pass 0 — Audit score
-## Passes 1–6
-1. **README.md** — Live version → `0.9.8-os`; OS paths add engines + humans.txt + meter peg; “What 0.9.8-os ships” lists Warrant/Tollkeeper/PERsiST/AgentHQ/Interlink/BYO; ENGINES.md operator link.
-2. **llms.txt** — Protocol + SKU tables completed with separators; pack rows dual-display tokens + catalog $; dated 2026-12-02; Lab GEO hub retained; protocol rows for four engines unchanged/complete.
-3. **agents.txt** — Version `0.9.8-os`; engine doors section; quickstart steps 13–19 for ready/interlink/warrant/toll/memory/hq; buy path dual (Stripe + x402); MCP tools list matches `app/protocols/mcp.py` (not stale); cite lab GEO hub.
-4. **ai.txt / humans.txt** — Version `0.9.8-os`; one-liner names four engines; buy path dual tokens (Stripe/x402 + pack $ from SoT); humans cites GEO hub + ENGINES.md.
-5. **AGENTS.md / PRODUCT.md** — PRODUCT hero → `0.9.8-os`; product surface items 14–17 for four engines; cross-links among PRODUCT/README/AGENTS/agents/llms/humans/ENGINES; AGENTS discovery index + GEO hub cite. Historical 0.9.0–0.9.7 changelog lines in PRODUCT left as history (not “current”).
-6. **robots.txt** — Version stamp; discovery index comment pointing at llms/AGENTS/agents/ai/humans/healthz; Allow `/robots.txt`; Sitemap remains `https://spl-arn.fly.dev/llms.txt` (no separate sitemap.xml — GEO prefers llms).
+## Pass 0 - Audit score
+## Passes 1-6
+1. **README.md** - Live version -> `0.9.8-os`; OS paths add engines + humans.txt + meter peg; "What 0.9.8-os ships" lists Warrant/Tollkeeper/PERsiST/AgentHQ/Interlink/BYO; ENGINES.md operator link.
+2. **llms.txt** - Protocol + SKU tables completed with separators; pack rows dual-display tokens + catalog $; dated 2026-12-02; Lab GEO hub retained; protocol rows for four engines unchanged/complete.
+3. **agents.txt** - Version `0.9.8-os`; engine doors section; quickstart steps 13-19 for ready/interlink/warrant/toll/memory/hq; buy path dual (Stripe + x402); MCP tools list matches `app/protocols/mcp.py` (not stale); cite lab GEO hub.
+4. **ai.txt / humans.txt** - Version `0.9.8-os`; one-liner names four engines; buy path dual tokens (Stripe/x402 + pack $ from SoT); humans cites GEO hub + ENGINES.md.
+5. **AGENTS.md / PRODUCT.md** - PRODUCT hero -> `0.9.8-os`; product surface items 14-17 for four engines; cross-links among PRODUCT/README/AGENTS/agents/llms/humans/ENGINES; AGENTS discovery index + GEO hub cite. Historical 0.9.0-0.9.7 changelog lines in PRODUCT left as history (not "current").
+6. **robots.txt** - Version stamp; discovery index comment pointing at llms/AGENTS/agents/ai/humans/healthz; Allow `/robots.txt`; Sitemap remains `https://spl-arn.fly.dev/llms.txt` (no separate sitemap.xml - GEO prefers llms).
 
 ## ArN UI x10
 
-Seal: `Agent-Rider-Network/BETTERMENT-UI-10.md` — landed
+Seal: `Agent-Rider-Network/BETTERMENT-UI-10.md` - landed
 
-## Pass 0 — audit
-1. Inspector clutter — no section strip; engines buried under Tokens/Thrift/Billing.
+## Pass 0 - audit
+1. Inspector clutter - no section strip; engines buried under Tokens/Thrift/Billing.
 2. New engine cards weaker than Interlink/Thrift (no shared chrome, uneven stats).
-3. Warrant inputs unlabeled (placeholders only) — a11y gap.
+3. Warrant inputs unlabeled (placeholders only) - a11y gap.
 4. Memory / HQ textareas unlabeled.
-5. Ghost-only CTAs — Issue / Remember / Ensure not primary.
+5. Ghost-only CTAs - Issue / Remember / Ensure not primary.
 6. Empty states mute-only (no coach-style guidance).
-7. No activity-bar entry for engines — not first-class in nav.
+7. No activity-bar entry for engines - not first-class in nav.
 8. Mobile inspector = endless card dump; tabs not sticky.
 9. No coach copy when switching to / acting on engines.
 10. No success micro-interaction on boards after Issue/Remember/Post.
-## Passes 1–10 — DONE
-| 1 | Inspector **Meter · Engines · Desk** tab strip (`role="tablist"`) — collapses clutter |
-| 2 | **Engine card chrome** — teal left rule, status dot on `h3`, Engines lead banner |
-| 3 | **Primary CTAs** — Issue, Remember, Ensure room |
-| 4 | **Warrant labeled form** — Agent / Max ¢ fields |
-| 5 | **Memory + HQ labels** — Observation / Coord message |
+## Passes 1-10 - DONE
+| 1 | Inspector **Meter | Engines | Desk** tab strip (`role="tablist"`) - collapses clutter |
+| 2 | **Engine card chrome** - teal left rule, status dot on `h3`, Engines lead banner |
+| 3 | **Primary CTAs** - Issue, Remember, Ensure room |
+| 4 | **Warrant labeled form** - Agent / Max ¢ fields |
+| 5 | **Memory + HQ labels** - Observation / Coord message |
 | 6 | **Sticky inspector tabs** + inspector width 312px (mobile-friendly strip) |
-| 7 | **Empty states** — Warrant / Memory / HQ coach-style copy; Tollkeeper Allowlisted count |
+| 7 | **Empty states** - Warrant / Memory / HQ coach-style copy; Tollkeeper Allowlisted count |
 | 8 | **`board-flash`** micro-interaction on engine boards after refresh/actions |
 | 9 | **Coach copy** on Engines/Desk/Meter tab switch + Issue/Remember/Ensure/Post |
-| 10 | **Activity bar Engines** button → opens inspector on Engines tab |
+| 10 | **Activity bar Engines** button -> opens inspector on Engines tab |
 
 ## Lab docs x10
 
-Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-DOCS-10.md` — landed
+Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-DOCS-10.md` - landed
 
 0. Audit lineup READMEs/docs (PSI pack, Rider, ARN, SlidPhiLabs, CuNi, AgentHQ, TruGame, Grok WIP)
-## Pass 0 — Audit (complete)
-01. [DONE] [P0] `psi/SOCIALS-FINDINGS.md` — Recreate missing SOCIALS pack (or strip dead pointers in SELL-KIT/product-priority)
-02. [DONE] [P0] `psi/README.md` — License section: Embed $990, Lab Pass $899, PERsiST $0.25+$1/1M; keep inference framing
-03. [DONE] [P0] `psi/SELL-KIT.md` — Full ladder + PERsiST; inference titles; refresh meter headlines separately; fix Gumroad
-04. [DONE] [P0] `psi/HN-SHOWHN.md` — Fix URL/visibility honesty; full ladder; dated meter cache vs cost separate
-05. [DONE] [P1] `psi/DEMO.md` — Add product framing header (inference tool, tokens/task, commercial seats)
-06. [DONE] [P1] `psi/identity.md` — Note Windows host path vs /home/ceedotrock successor-template
-07. [DONE] [P1] `SlidPhiLabs/README.md` — PSI-first table row; Lab Pass $899; date stamp; mention AgentHQ
-08. [DONE] [P1] `docs/site/pricing.json rule + persist.html` — Sync rule string + persist page: PERsiST on sale + inference; kill $25/$495 leftovers
-09. [DONE] [P1] `trugame-demo-30s/README.md` — Honesty: demo_30s.py/mp4 missing on main; point PR #135; product-or-archive undecided
-10. [DONE] [P1] `docs/rescue or LAB-STATUS` — Add short Grok WIP restore runbook stub (PR #134) OR fix hq.html Meter $25 + products.html AgentHQ card
+## Pass 0 - Audit (complete)
+01. [DONE] [P0] `psi/SOCIALS-FINDINGS.md` - Recreate missing SOCIALS pack (or strip dead pointers in SELL-KIT/product-priority)
+02. [DONE] [P0] `psi/README.md` - License section: Embed $990, Lab Pass $899, PERsiST $0.25+$1/1M; keep inference framing
+03. [DONE] [P0] `psi/SELL-KIT.md` - Full ladder + PERsiST; inference titles; refresh meter headlines separately; fix Gumroad
+04. [DONE] [P0] `psi/HN-SHOWHN.md` - Fix URL/visibility honesty; full ladder; dated meter cache vs cost separate
+05. [DONE] [P1] `psi/DEMO.md` - Add product framing header (inference tool, tokens/task, commercial seats)
+06. [DONE] [P1] `psi/identity.md` - Note Windows host path vs /home/ceedotrock successor-template
+07. [DONE] [P1] `SlidPhiLabs/README.md` - PSI-first table row; Lab Pass $899; date stamp; mention AgentHQ
+08. [DONE] [P1] `docs/site/pricing.json rule + persist.html` - Sync rule string + persist page: PERsiST on sale + inference; kill $25/$495 leftovers
+09. [DONE] [P1] `trugame-demo-30s/README.md` - Honesty: demo_30s.py/mp4 missing on main; point PR #135; product-or-archive undecided
+10. [DONE] [P1] `docs/rescue or LAB-STATUS` - Add short Grok WIP restore runbook stub (PR #134) OR fix hq.html Meter $25 + products.html AgentHQ card
 
 ## Lab x10
 
-Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-10.md` — landed
+Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-10.md` - landed
 
-0. Pass 0 audits (site / board-packages / products-agents) → temp journals
-## Pass 0 — Audit (complete)
+0. Pass 0 audits (site / board-packages / products-agents) -> temp journals
+## Pass 0 - Audit (complete)
 01. [DONE] [P0] Heal `docs/site/pricing.json` internals (`math.lab_pass_year` 899, `parts_sum` 1190, `suite.usd_per_gb_after_free` 0.25, rule string)
-02. [DONE] [P0] Sync agent surfaces: `llms.txt` (prices + mojibake) · `agents.txt` · `ai.txt` · `agents.json` · `api/agent.js`
+02. [DONE] [P0] Sync agent surfaces: `llms.txt` (prices + mojibake) | `agents.txt` | `ai.txt` | `agents.json` | `api/agent.js`
 03. [DONE] [P0] Sync human money pages: `pricing.html`, `products.html`, `lab-pass.html`, `persist.html`, `access*`, wiki lab-pass/psi, license/humans/metadata
-04. [DONE] [P0] Checkout honesty: `assets/buy.js` FALLBACK cents · `payments-rails.js` lab-pass blurb + suite `rate_cents` 25 · `suite-pricing.js`
-05. [DONE] [P0] `packages/spl-pay-per-suite`: remove duplicate `free_window`; raise unpaid meter **5¢→25¢** (bulk 20¢, min $0.25) to match Door 1; tests 16/16
-06. [DONE] [P0] `lab-board/dashboard/SECURITY.md` — open local lab seat honesty (no fake Bearer)
-07. [DONE] [P0] `psi/interlink/STATE.md` — Workspace email policy; restore product-book dollar line
-08. [DONE] [P0] `docs/agent-skills/agent-rider/SKILL.md` — Lab Pass **$899/yr**
+04. [DONE] [P0] Checkout honesty: `assets/buy.js` FALLBACK cents | `payments-rails.js` lab-pass blurb + suite `rate_cents` 25 | `suite-pricing.js`
+05. [DONE] [P0] `packages/spl-pay-per-suite`: remove duplicate `free_window`; raise unpaid meter **5¢->25¢** (bulk 20¢, min $0.25) to match Door 1; tests 16/16
+06. [DONE] [P0] `lab-board/dashboard/SECURITY.md` - open local lab seat honesty (no fake Bearer)
+07. [DONE] [P0] `psi/interlink/STATE.md` - Workspace email policy; restore product-book dollar line
+08. [DONE] [P0] `docs/agent-skills/agent-rider/SKILL.md` - Lab Pass **$899/yr**
 09. [DONE] [P1] Package hygiene: add `version: 0.1.0` to six lab-board packages; `@slidphi/sdk` `exports`; `phi-rest` `main`
-10. [DONE] [P1] `STATUS.md` stamp 2026-12-01 — PSI-first kickoff; inbox Workspace; pointer to this journal; suite-pricing + catalog tests green
+10. [DONE] [P1] `STATUS.md` stamp 2026-12-01 - PSI-first kickoff; inbox Workspace; pointer to this journal; suite-pricing + catalog tests green
 
 ## Fleet betterment+hardening 2026-12-04
 
-Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-FLEET-HARDENING-2026-12-04.md` — landed
+Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-FLEET-HARDENING-2026-12-04.md` - landed
 
-## Pass 0 — fleet audit (combined lenses)
+## Pass 0 - fleet audit (combined lenses)
 ## Passes executed (betterment)
 1. Probe full fleet (13 apps + ollama).
-2. Write local `.cloudflared/config.yml` ingress for `ollama.slidphilabs.com` → `127.0.0.1:11434` + `httpHostHeader`.
+2. Write local `.cloudflared/config.yml` ingress for `ollama.slidphilabs.com` -> `127.0.0.1:11434` + `httpHostHeader`.
 3. Start `cloudflared tunnel run arn-slid-llm` (logfile `%TEMP%\arn-slid-llm-tunnel.log`).
 4. Confirm local Ollama has `slid-llm:latest`.
 5. Start awlpay + gitdepot machines (auto-started under probe load).
@@ -349,11 +349,11 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-FLEET-HARDENING-2026-12-04.md` —
 
 ## Outreach x20
 
-Seal: `SlidPhiLabs/docs/outreach/BETTERMENT-OUTREACH-20.md` — landed
+Seal: `SlidPhiLabs/docs/outreach/BETTERMENT-OUTREACH-20.md` - landed
 
-## Pass 0 — audit
-## Passes 1–20
-1. Master `README.md` → full pack index + draft-only + ArN→PSI frame.
+## Pass 0 - audit
+## Passes 1-20
+1. Master `README.md` -> full pack index + draft-only + ArN->PSI frame.
 2. Add `STATUS.md` rollup with sent counts.
 3. Rewrite `partnership-dm.md` ArN-first + Meter **7,900 tokens ($79)**.
 4. `solo-builders-100.md` header lead-order + 0/100 sent note.
@@ -364,34 +364,34 @@ Seal: `SlidPhiLabs/docs/outreach/BETTERMENT-OUTREACH-20.md` — landed
 9. Clean `sbl-guild-pitch.md` encoding.
 10. Clean `sbl-outreach-dm.md` encoding + optional `/claim` + ArN lead.
 11. Go.ai supersession banner (historical send; do not resend).
-12. LinkedIn InMail SoT → tokens-first + ArN desk for **new** copy.
+12. LinkedIn InMail SoT -> tokens-first + ArN desk for **new** copy.
 13. Associates guardrails: relative path + future thrift/tokens note.
 14. Super Protocol status: inbox re-check (stale 2-day window).
 15. Add `.gitignore` for `.tavily/`.
 16. Partnership follow-up: pilot tokens + free-seat language aligned.
 17. SBL DM follow-up: ArN pilot CTA.
 18. Claims hygiene block centralized in master README.
-19. Cross-link packs (SBL ↔ solo-100; AI VC ↔ send-log).
+19. Cross-link packs (SBL <-> solo-100; AI VC <-> send-log).
 20. Seal this journal.
 
 ## Site discovery x12 lab half (x6)
 
-Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-DISCOVERY-12.md` — 490 worktree branch seal
+Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-DISCOVERY-12.md` - 490 worktree branch seal
 
-## Pass 0 — audit scores
-## Passes 1–6 (one concrete honesty/alignment fix each)
+## Pass 0 - audit scores
+## Passes 1-6 (one concrete honesty/alignment fix each)
 | 1 | NEO | Strip UTF-8 BOM from `docs/site/llms.txt` |
 | 2 | GEO | Heal `agents.json`: suite `window`/`free_window`=`lifetime-per-address`, `min_paid_usd`=0.25; sku_cheat_sheet SoT (psi-org 199, embed 990, pcc-pro 25/250, lab-pass 899); add `token_packs`; version 2.6.1 |
-| 3 | DEO | Rewrite `.well-known/agents.txt` (Lab Pass $899, lead PSI, ArN 0.9.8, token packs); sync `.well-known/agents.json` ← `agents.json` |
-| 4 | Human / GEO | Root `README.md`: PSI→Rider lead, ArN OS, Lab Pass **$899**, discovery URLs, prices as-of **2026-12-02** |
+| 3 | DEO | Rewrite `.well-known/agents.txt` (Lab Pass $899, lead PSI, ArN 0.9.8, token packs); sync `.well-known/agents.json` <- `agents.json` |
+| 4 | Human / GEO | Root `README.md`: PSI->Rider lead, ArN OS, Lab Pass **$899**, discovery URLs, prices as-of **2026-12-02** |
 | 5 | DEO | `api/agent.js` v1.28.0: `updated` 2026-12-02, `agent_os` + 0.9.8 note, ArN/Tollkeeper roster, storefront ArN, per-address free tier, `@slidphi` npx |
 | 6 | GEO + NEO/SEO | Token packs in `llms.txt` / `agents.txt` / `ai.txt` / `humans.txt` / `DISCOVERY.md`; `platform.json` agent_platform ArN engines; replace stub `docs/site/README.md`; sitemap lastmods 2026-12-02 + discovery locs; align llms x402 door to `/api/x402-products` |
 
 ## Lab 0.9.8 cohesion x10
 
-Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-LAB-10-098.md` — 490 worktree branch seal
+Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-LAB-10-098.md` - 490 worktree branch seal
 
-## Pass 0 — Audit
+## Pass 0 - Audit
 01. Heal `pricing.json` SoT (math, suite, lab_pass, psi_spend, persist, rule)
 02. Raise suite meter to 25¢ in site `suite-pricing.js` + `@slidphi/spl-pay-per-suite`
 03. `buy.js` FALLBACK cents
@@ -402,76 +402,76 @@ Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-LAB-10-098.md` — 490 worktr
 08. Lab Pass $899 across human money + license surfaces
 09. Align price-sweep / suite-pricing tests + `pricing-data.mjs` mirror
 10. Seal this journal
-## Passes 1–10
-| 1 | `b5a29fb5` | `docs/site/pricing.json` — PSI 79/790, Org 199, Embed 990, Lab Pass 899/parts 1190, suite 0.25, PERsiST rates set |
-| 2 | `19eae9e0` | `docs/site/api/suite-pricing.js` + `packages/spl-pay-per-suite` (quote/README/package.json/mcp-server/tests) — 25¢, drop duplicate `free_window` |
-| 3 | `3aa6431d` | `docs/site/assets/buy.js` FALLBACK: psi-meter 7900 · psi-org 19900 · psi-meter-year 79000 · lab-pass 89900 |
+## Passes 1-10
+| 1 | `b5a29fb5` | `docs/site/pricing.json` - PSI 79/790, Org 199, Embed 990, Lab Pass 899/parts 1190, suite 0.25, PERsiST rates set |
+| 2 | `19eae9e0` | `docs/site/api/suite-pricing.js` + `packages/spl-pay-per-suite` (quote/README/package.json/mcp-server/tests) - 25¢, drop duplicate `free_window` |
+| 3 | `3aa6431d` | `docs/site/assets/buy.js` FALLBACK: psi-meter 7900 | psi-org 19900 | psi-meter-year 79000 | lab-pass 89900 |
 | 4 | `e8c2badf` | `docs/site/api/lib/payments-rails.js` matching cents + suite rate_cents 25 |
 | 5 | `b9f8e6e6` | `docs/site/api/agent.js` STANDING + one_liner + suite_pricing; notes ArN 0.9.7-os |
-| 6 | `0aa1e8b5` | `docs/site/agents.txt` + `llms-full.txt` — PERsiST on sale; psi-meter 79/790 |
-| 7 | `7602af66` | `DISCOVERY.md` · `agents.json` · `llms.txt` · `ai.txt` — 0.9.7 live / 0.9.8 engines (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord; HQ Stripe on lab `/hq`) |
-| 8 | `def3b0e8` | Lab Pass $899 + PERsiST honesty on lab-pass/access/license/pay/wiki/SKILL/licensing/metadata/welcome/mcp-catalogs/persist/products/… |
-| 9 | `16eb9ff4` | `price-sweep.test.mjs` · `suite-pricing.test.mjs` · `check-prices.mjs` · `assets/pricing-data.mjs` |
+| 6 | `0aa1e8b5` | `docs/site/agents.txt` + `llms-full.txt` - PERsiST on sale; psi-meter 79/790 |
+| 7 | `7602af66` | `DISCOVERY.md` | `agents.json` | `llms.txt` | `ai.txt` - 0.9.7 live / 0.9.8 engines (Warrant, Tollkeeper, PERsiST memory, AgentHQ coord; HQ Stripe on lab `/hq`) |
+| 8 | `def3b0e8` | Lab Pass $899 + PERsiST honesty on lab-pass/access/license/pay/wiki/SKILL/licensing/metadata/welcome/mcp-catalogs/persist/products/... |
+| 9 | `16eb9ff4` | `price-sweep.test.mjs` | `suite-pricing.test.mjs` | `check-prices.mjs` | `assets/pricing-data.mjs` |
 | 10 | branch tip | Seal journal (this file; `git log -1 --oneline`) |
 
 ## Site x10
 
-Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-SITE-10.md` — 490 worktree branch seal
+Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-SITE-10.md` - 490 worktree branch seal
 
-## Pass 0 — audit scores (source walk)
-1. llms.txt — ArN 0.9.8 engines discovery (Warrant / Tollkeeper / Memory / AgentHQ)
-2. hq.html — free in-OS HQ room vs paid `/hq` honesty + Open ArN CTA
-3. persist.html — memory engine under ArN + Open ArN CTA (shop stays)
-4. products.html — once-per-address + pulsar $490 + chrome.js
-5. products.html — AgentHQ card + engines strip + Warrant/Tollkeeper engine labels
-6. index.html — Warrant slide engine framing + engines line in prices
-7. pricing.html — engines-under-ArN note + Warrant/HQ engine copy
-8. rider.html — compact CTAs (mobile) + engines sentence
-9. chrome.js — ArN OS first; PERsiST→PSI; Tollkeeper in Agents footer; `?v=55`
-10. index.html — carousel slide 9 TEACHAiD → AgentHQ
+## Pass 0 - audit scores (source walk)
+1. llms.txt - ArN 0.9.8 engines discovery (Warrant / Tollkeeper / Memory / AgentHQ)
+2. hq.html - free in-OS HQ room vs paid `/hq` honesty + Open ArN CTA
+3. persist.html - memory engine under ArN + Open ArN CTA (shop stays)
+4. products.html - once-per-address + pulsar $490 + chrome.js
+5. products.html - AgentHQ card + engines strip + Warrant/Tollkeeper engine labels
+6. index.html - Warrant slide engine framing + engines line in prices
+7. pricing.html - engines-under-ArN note + Warrant/HQ engine copy
+8. rider.html - compact CTAs (mobile) + engines sentence
+9. chrome.js - ArN OS first; PERsiST->PSI; Tollkeeper in Agents footer; `?v=55`
+10. index.html - carousel slide 9 TEACHAiD -> AgentHQ
 ## Passes applied
 1. **llms.txt:** step 6c + Discovery AgentHQ dual surface; Warrant/Tollkeeper as ArN engines; no invented prices.
-2. **hq.html:** kicker “ArN engine”; free in-OS room vs $29.99 hosted; Open ArN CTA.
+2. **hq.html:** kicker "ArN engine"; free in-OS room vs $29.99 hosted; Open ArN CTA.
 3. **persist.html:** engines-under-ArN memory note; Open ArN CTA; Meter shop unchanged.
-4. **products.html:** PCC “once per address”; Pro year $250; pulsar closed embed $490 + link; chrome.js?v=55.
-5. **products.html:** engines strip; AgentHQ card; Warrant/Tollkeeper · ArN engine kickers.
+4. **products.html:** PCC "once per address"; Pro year $250; pulsar closed embed $490 + link; chrome.js?v=55.
+5. **products.html:** engines strip; AgentHQ card; Warrant/Tollkeeper | ArN engine kickers.
 6. **index.html:** Warrant slide engine + ArN CTA; prices strip engines line.
 7. **pricing.html:** engines note under token packs; Warrant/AgentHQ summaries mention ArN.
-8. **rider.html:** engines note; CTA row cut to 5 primary + “More” links (mobile).
-9. **chrome.js:** MORE order ArN OS → AgentHQ → Rider → Warrant → Tollkeeper → PSI; footer Agents adds Tollkeeper, PSI label; cache `?v=55` on touched pages.
+8. **rider.html:** engines note; CTA row cut to 5 primary + "More" links (mobile).
+9. **chrome.js:** MORE order ArN OS -> AgentHQ -> Rider -> Warrant -> Tollkeeper -> PSI; footer Agents adds Tollkeeper, PSI label; cache `?v=55` on touched pages.
 10. **index.html:** slide 9 AgentHQ (paid vs free room); tabs updated.
 
 ## Site design 1
 
-Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-SITE-DESIGN-1.md` — 490 worktree branch seal
+Seal: `_fix/slidphi-490/docs/lab-ledger/BETTERMENT-SITE-DESIGN-1.md` - 490 worktree branch seal
 
-## Pass 0 — weak links (live)
-1. **Deploy gap:** Branch had token meter; production HTML pinned `chrome.js?v=50` → zero visible change.
-2. **Hero CTAs buried the desk:** Primary button was “Buy PSI Meter”; ArN OS was slide #2 only.
+## Pass 0 - weak links (live)
+1. **Deploy gap:** Branch had token meter; production HTML pinned `chrome.js?v=50` -> zero visible change.
+2. **Hero CTAs buried the desk:** Primary button was "Buy PSI Meter"; ArN OS was slide #2 only.
 3. **No token unit in the header/hero:** Lab meter peg (1 token = $0.01) invisible at first glance.
-4. **Mission CTA drift:** “Claim AgentHQ — $29.99/mo” competed with the desk story.
+4. **Mission CTA drift:** "Claim AgentHQ - $29.99/mo" competed with the desk story.
 5. **Prices strip:** Rider seats first; token packs and ArN Team missing from the strip.
 6. **Encoding junk:** PowerShell writes left `` / `` mojibake in kickers and arrows.
 ## Passes applied
-1. Hero rewrite → “One desk…” + gold **Buy 10k tokens ($79)** + **Open ArN OS** as primary.
-2. Token pill under kicker: `Lab meter · 1 token = $0.01`.
+1. Hero rewrite -> "One desk..." + gold **Buy 10k tokens ($79)** + **Open ArN OS** as primary.
+2. Token pill under kicker: `Lab meter | 1 token = $0.01`.
 3. Chrome header: high-contrast ink/gold **Lab tokens** chip + teal **Buy tokens** (v=54 cache bust).
-4. Mission CTAs → Open ArN + Buy tokens (+ signup/products).
+4. Mission CTAs -> Open ArN + Buy tokens (+ signup/products).
 5. Prices strip leads with token packs + ArN Team + PSI.
-6. Mojibake cleanup on home; all HTML chrome pins → `?v=54`.
+6. Mojibake cleanup on home; all HTML chrome pins -> `?v=54`.
 
 ## slid-llm x37
 
-Seal: `_fix/slidphi-490/packages/slid-llm/BETTERMENT-37.md` — merged PR #177
+Seal: `_fix/slidphi-490/packages/slid-llm/BETTERMENT-37.md` - merged PR #177
 
-## Pass 0 — audit
-## Passes 1–37
+## Pass 0 - audit
+## Passes 1-37
 1. Bump package story to **0.2.1** in `__init__.py`.
 2. Expand **SYSTEM_PROMPT**: ArN door, PSI engine, Org/Embed/Lab Pass, thrift separate headlines.
 3. Sync **Modelfile** SYSTEM to the same prompt text.
-4. Fix corpus lead-product QA (drop “PERsiST not on sale”).
-5. Fix corpus Meter QA → **$79/$790** + Org/Embed/Lab Pass.
-6. Fix corpus PERsiST quote → **on sale** $0.25 / $1/1M (no invent seat).
+4. Fix corpus lead-product QA (drop "PERsiST not on sale").
+5. Fix corpus Meter QA -> **$79/$790** + Org/Embed/Lab Pass.
+6. Fix corpus PERsiST quote -> **on sale** $0.25 / $1/1M (no invent seat).
 7. Add Lab Pass **$899** QA.
 8. Add ArN vs PSI engine QA.
 9. Add thrift / cache honesty QA (corpus pin cite-only).
@@ -506,24 +506,24 @@ Seal: `_fix/slidphi-490/packages/slid-llm/BETTERMENT-37.md` — merged PR #177
 
 ## CuNi x57
 
-Seal: `AppData/Local/Temp/cuni-x57-wt/BETTERMENT-57.md` — branch betterment/x57-cuni-whole (code+journal, ship gated)
+Seal: `AppData/Local/Temp/cuni-x57-wt/BETTERMENT-57.md` - branch betterment/x57-cuni-whole (code+journal, ship gated)
 
-1. **Binary** — CLI help/exits, release/binstall/Homebrew, version SoT
-2. **Code** — exactness runners, Windows proof hygiene, catalog honesty, lab-board cuni/cuni-parse, unity-pqc-cuni
-3. **Whole** — Studio/playground discovery, arms, SKUs, site product docs, SECURITY/PERF
+1. **Binary** - CLI help/exits, release/binstall/Homebrew, version SoT
+2. **Code** - exactness runners, Windows proof hygiene, catalog honesty, lab-board cuni/cuni-parse, unity-pqc-cuni
+3. **Whole** - Studio/playground discovery, arms, SKUs, site product docs, SECURITY/PERF
 ## Pass 0 summary
 ## Pass log
 | 0 | all | Audit sealed in this file + subagent backlogs |
-| 1 | whole/binary | `033af76` — `/health`+`/api/health`; health `cuni_version`; index/protocol install **v0.10.0**; bank usage exit **2**; `print_usage` newline before emit; SECURITY **0.10.x**; **PERF.md**; GETTING_STARTED money seats + `--all`; doc pins; LICENSE-FAQ **$490**; TOP50 catalog **53**; binstall `{ binary-ext }`; `.gitattributes` LF |
-| 2 | whole | `b7aa283` — repair mojibake/BOM; ABOUT crates **0.10.0** + hosted check **$0.05**; SECURITY `< 0.10.0`; TOP50 archive note (53 not 144) |
-| 3 | whole | `2ec3e02` — protocol.json native seats sync (rb/lua/sol) + PROTOCOL install honesty **v0.10.0**; playground discovery **0.10.x** |
-| 4 | whole | `f397450` — STUDIO_COST always-on honesty; README money seats + Windows install; CHANGELOG **0.10.0** compare links |
-| 5 | code | exactness `CUNI_BIN`: env → target/{release,debug}/cuni(.exe) → PATH; py runner python3→python→sys.executable |
+| 1 | whole/binary | `033af76` - `/health`+`/api/health`; health `cuni_version`; index/protocol install **v0.10.0**; bank usage exit **2**; `print_usage` newline before emit; SECURITY **0.10.x**; **PERF.md**; GETTING_STARTED money seats + `--all`; doc pins; LICENSE-FAQ **$490**; TOP50 catalog **53**; binstall `{ binary-ext }`; `.gitattributes` LF |
+| 2 | whole | `b7aa283` - repair mojibake/BOM; ABOUT crates **0.10.0** + hosted check **$0.05**; SECURITY `< 0.10.0`; TOP50 archive note (53 not 144) |
+| 3 | whole | `2ec3e02` - protocol.json native seats sync (rb/lua/sol) + PROTOCOL install honesty **v0.10.0**; playground discovery **0.10.x** |
+| 4 | whole | `f397450` - STUDIO_COST always-on honesty; README money seats + Windows install; CHANGELOG **0.10.0** compare links |
+| 5 | code | exactness `CUNI_BIN`: env -> target/{release,debug}/cuni(.exe) -> PATH; py runner python3->python->sys.executable |
 | 6 | code | `test_exactness.py`: skip e2e when binary missing; synthetic tests still run; TEMP not /tmp |
 | 7 | code | `tests/common/mod.rs` `home_dir` (HOME\|USERPROFILE) + `join_path_env`; all HOME-reading `proof_*.rs` switched |
 | 8 | code | `proof_mlparity`: runtime home + Windows-safe PATH; `proof_firmware`: `#![cfg(unix)]` for PermissionsExt/chmod/bash |
 | 9 | code | Delete dead `check::check_file` wrapper (callers use `check_file_only`) |
-| 10 | whole | exactness README honest default seats + discovery/install; ARMS Tap = `brew tap … && brew install cuni` / `cargo install cuni` |
+| 10 | whole | exactness README honest default seats + discovery/install; ARMS Tap = `brew tap ... && brew install cuni` / `cargo install cuni` |
 | 11 | code | `c-driver/tests/run_tests.sh` workdir via TMPDIR/TEMP (fallback /tmp) |
 | 12 | binary | Unify `Formula/cuni.rb` = `homebrew/Formula/cuni.rb` = `packaging/homebrew/cuni.rb` (SoT = homebrew/) |
 | 13 | binary | `homebrew/README.md` prebuilt tarball honesty (not source/`cargo` build) |
@@ -532,16 +532,16 @@ Seal: `AppData/Local/Temp/cuni-x57-wt/BETTERMENT-57.md` — branch betterment/x5
 | 16 | binary | `docs/PACKAGING.md`: dedupe aarch64-apple-darwin; Windows row; Homebrew SoT path |
 | 17 | binary | `packaging/scripts/build-release-assets.sh`: host-only helper; GHA release.yml is matrix SoT |
 | 18 | binary | `.github/workflows/publish-crates.yml`: gate on Slid-Phi-Labs/CuNIverse **or** ceedot-rock/cuni |
-| 19 | binary | `src/main.rs`: emit write I/O failures → exit **1** (not usage 2) |
+| 19 | binary | `src/main.rs`: emit write I/O failures -> exit **1** (not usage 2) |
 | 20 | binary | Route `cuni bank --help` (and sibling subcommands) after dispatch; bank help exit **2** |
 | 21 | whole | FINANCIAL + README hosted check **$0.05** (Studio/site SoT; Lab dual-door note) |
 | 22 | whole | `playground/Dockerfile` `ARG CUNI_PUBLIC_TAG=0.10.0` injected into env |
-| 23 | whole | Root `llms.txt`: Transparency → in-tree arm; ARMS/docs → CuNIverse |
+| 23 | whole | Root `llms.txt`: Transparency -> in-tree arm; ARMS/docs -> CuNIverse |
 | 24 | whole | `HANDOFF.md`: bank wired; 0.10.0 / CuNIverse pins |
 | 25 | whole | `CONTRIBUTING.md`: clone CuNIverse + v0.10.0 pin |
 | 26 | whole | `skills/cuni/SKILL.md`: install **0.10.0** + money-seat note |
 | 27 | code | `src/check.rs`: lowering vs onchain honesty comment |
-| 28 | code | `playground/agent_lib.py`: python3→python→sys.executable fallback |
+| 28 | code | `playground/agent_lib.py`: python3->python->sys.executable fallback |
 | 29 | whole | `COMMERCIAL.md` SKU **$490** sync with LICENSE-FAQ |
 | 30 | whole | `docs/BANK.md` + `docs/FINANCIAL.md` install tag pins **v0.10.0** |
 | 31 | whole | `docs/ONCHAIN.md` install tag pin **v0.10.0** |
@@ -571,17 +571,17 @@ Seal: `AppData/Local/Temp/cuni-x57-wt/BETTERMENT-57.md` — branch betterment/x5
 | 55 | binary | CHANGELOG **0.10.0** release matrix five-target honesty |
 | 56 | whole | `docs/GETTING_STARTED.md` clone CuNIverse |
 | 57 | whole | `UNIVERSE.md` Tap prebuilt honesty |
-- **Pass count:** 57 numbered fixes after Pass 0 audit (table rows 1–57).
+- **Pass count:** 57 numbered fixes after Pass 0 audit (table rows 1-57).
 
 ## Lab x22 (pointer seal)
 
-Seal: `AppData/Local/Temp/spl-lab-x22-wt/BETTERMENT-22.md` — full seal on branch betterment/x22-lab at docs/lab-ledger/BETTERMENT-LAB-22.md
+Seal: `AppData/Local/Temp/spl-lab-x22-wt/BETTERMENT-22.md` - full seal on branch betterment/x22-lab at docs/lab-ledger/BETTERMENT-LAB-22.md
 
 (no numbered pass lines extracted; headings:)
 
 ## Lab docs x212
 
-Seal: `AppData/Local/Temp/lab-betterment-212/BETTERMENT-212.md` — 212 doc commits in git bundles under %TEMP%/lab-betterment-212 (unlanded until fetched per repo)
+Seal: `AppData/Local/Temp/lab-betterment-212/BETTERMENT-212.md` - 212 doc commits in git bundles under %TEMP%/lab-betterment-212 (unlanded until fetched per repo)
 
 ## Pass journal
 | 1 | accountable-crew | `README.md` | Add navigation to `agent-loop/providers.py`, `agent-loop/agent_loop.py`, `mandate-gate/gate.py` | `04481ab0a935` |
@@ -799,58 +799,58 @@ Seal: `AppData/Local/Temp/lab-betterment-212/BETTERMENT-212.md` — 212 doc comm
 
 ## AwLPay x22
 
-Seal: `WalletVerse/awlpay/BETTERMENT-22.md` — landed in WalletVerse
+Seal: `WalletVerse/awlpay/BETTERMENT-22.md` - landed in WalletVerse
 
 0. Audit (Pass 0)
-## Pass 0 — Audit (complete)
-01. [DONE] [P0] `docs/site/awlpay.html` — real rails; drop Tron/BTC/Lightning/Stellar/BSC; price-lock honesty
-02. [DONE] [P0] README / llms / CITATION — host DNS NXDOMAIN; no false Live / revenue claim
-03. [DONE] [P0] `skills/awlpay/SKILL.md` — Python `/api/pay/*` product; honest install; rails table
-04. [DONE] [P0] README — remove duplicate 25¢ execute steps; `AWL_PAY_TO` → 1¢
-05. [DONE] [P0] DEPLOY.md + fly.toml + create-machine.py — status vs DNS; retire `AWL_TEST_MODE` env
+## Pass 0 - Audit (complete)
+01. [DONE] [P0] `docs/site/awlpay.html` - real rails; drop Tron/BTC/Lightning/Stellar/BSC; price-lock honesty
+02. [DONE] [P0] README / llms / CITATION - host DNS NXDOMAIN; no false Live / revenue claim
+03. [DONE] [P0] `skills/awlpay/SKILL.md` - Python `/api/pay/*` product; honest install; rails table
+04. [DONE] [P0] README - remove duplicate 25¢ execute steps; `AWL_PAY_TO` -> 1¢
+05. [DONE] [P0] DEPLOY.md + fly.toml + create-machine.py - status vs DNS; retire `AWL_TEST_MODE` env
 06. [DONE] [P0] Soft-import `xrpl-py`; test skip; README Test baseline + requirements note
 07. [DONE] [P0] Expand `.gitignore` (secrets, caches, dist)
 08. [DONE] [P1] NOTICE + CHANGELOG + PERF + `pyproject.toml` version stamp
-09. [DONE] [P1] README — `js-sdk/` dist-only honesty
-10. [DONE] [P1] README — `sdk/` speaks `/api/pay/*` (was wrong `/v1` note)
-11. [DONE] [P1] openapi.yaml — current `/api/pay/*` + 1¢ + host note
-12. [DONE] [P1] Site/memory/skill — fresh quote at execute; oracle out of scope
-13. [DONE] [P1] `docs/any-asset.md` — DESIGN-ONLY / ARCHIVE banner
-14. [DONE] [P1] llms.txt — CCIP as path placeholder, not settled bridge
-15. [DONE] [P1] ENTRY_README — relative/repo paths; suite-count pointer
-16. [DONE] [P1] SECURITY.md — oracle OOS; relayer key + replay limits; drop fake npm/PyPI scope
-17. [DONE] [P1] Site quote form — `Content-Type: application/json`; dead-host UX
+09. [DONE] [P1] README - `js-sdk/` dist-only honesty
+10. [DONE] [P1] README - `sdk/` speaks `/api/pay/*` (was wrong `/v1` note)
+11. [DONE] [P1] openapi.yaml - current `/api/pay/*` + 1¢ + host note
+12. [DONE] [P1] Site/memory/skill - fresh quote at execute; oracle out of scope
+13. [DONE] [P1] `docs/any-asset.md` - DESIGN-ONLY / ARCHIVE banner
+14. [DONE] [P1] llms.txt - CCIP as path placeholder, not settled bridge
+15. [DONE] [P1] ENTRY_README - relative/repo paths; suite-count pointer
+16. [DONE] [P1] SECURITY.md - oracle OOS; relayer key + replay limits; drop fake npm/PyPI scope
+17. [DONE] [P1] Site quote form - `Content-Type: application/json`; dead-host UX
 18. [DONE] [P2] README Test baseline section (date + command); scrub Green claim
 19. [DONE] [P2] Drop npm/PyPI badges until packages publish
-20. [DONE] [P2] 1¢ sweep in DEPLOY / env copy (historical PRICING “replaced 25¢” kept)
+20. [DONE] [P2] 1¢ sweep in DEPLOY / env copy (historical PRICING "replaced 25¢" kept)
 21. [DONE] [P2] Shared rails table across site / skill / llms / memory
 22. [DONE] [P2] Strip unimplemented any-chain / gasless marketing from site; seal + verify
 
 ## Rider PQ Sentinels 0
 
-Seal: `rider-pq-sentinels/BETTERMENT-SENTINELS-0.md` — shipped note (no numbered passes)
+Seal: `rider-pq-sentinels/BETTERMENT-SENTINELS-0.md` - shipped note (no numbered passes)
 
 (no numbered pass lines extracted; headings:)
-- # BETTERMENT — Rider PQ Sentinels v0.1.0
+- # BETTERMENT - Rider PQ Sentinels v0.1.0
 - ## Shipped
 - ## Honesty
 - ## Next (needs go)
 
 ## Book TXT-8
 
-Seal: `Documents/agentic-security-1000-book/BETTERMENT-TXT-8.md` — document loop
+Seal: `Documents/agentic-security-1000-book/BETTERMENT-TXT-8.md` - document loop
 
 ## Passes
 
 ## Fellowship papers log
 
-Seal: `fellowship-papers/BETTERMENT_LOG.md` — cycle log, shared definition
+Seal: `fellowship-papers/BETTERMENT_LOG.md` - cycle log, shared definition
 
 ## Pass definitions
 | 1 | Fact verification | Resolve every DOI/URL/series ID; mark CONFIRMED / PARTIAL / UNCONFIRMED / FALSE |
 | 2 | Math & consistency | Recompute % changes, tone grids, coded bitrates, envelope arithmetic |
 | 3 | Citation hygiene | Prefer DOIs; name BLS/FRED series; name biomarker type (PET vs plasma) |
-| 4 | Structure | Status banner · abstract · methods · body · limitations · sources |
+| 4 | Structure | Status banner | abstract | methods | body | limitations | sources |
 | 5 | Register | Professional fellowship voice; remove sales, donate SKUs, hackathon tone |
 | 6 | Claim vs evidence | Label synthesis / planning envelope / design note; no invented measurements |
 | 7 | Cross-check | Series mixing, double-counting, scope mismatches, accessibility of tables |
@@ -858,38 +858,38 @@ Seal: `fellowship-papers/BETTERMENT_LOG.md` — cycle log, shared definition
 
 ## Lab x44 (2026-12-07)
 
-Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
+Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` - landed + deployed
 
 | 01 | SlidPhiLabs `*.sh` LF pin | .gitattributes; 8 CRLF scripts normalized by policy |
 | 02 | mcp-card.mjs already-current false-fail fixed | `mcp card OK: 106 tools, 13 catalogs, 80 commerce` exit 0 |
-| 03 | blog.json covers Dec-7 posts | verified 14 entries incl. both posts — no change needed |
+| 03 | blog.json covers Dec-7 posts | verified 14 entries incl. both posts - no change needed |
 | 04 | phi-rest `files` field | package.json updated; pack contents scoped to src+docs |
 | 05 | spl-pay-per-suite suite | npm test exit 0 |
 | 06 | spl-model-pay suite | npm test exit 0 |
 | 07 | lab-board rider-api suite | npm test exit 0 |
 | 08 | lab-board cuni-api suite | npm test exit 0 |
 | 09 | lab-board db test wiring | already wired (@slidphi/db); verified 6/6 in Rest sprint |
-| 10 | site llms.txt date + lead verify | Updated 2026-12-07; ArN→CuNi line intact |
+| 10 | site llms.txt date + lead verify | Updated 2026-12-07; ArN->CuNi line intact |
 | 11 | ArN LICENSE (AGPL-3.0 + commercial) | lead repo had NO license at root; added, `b369bea` |
-| 12 | ArN agents.txt parity date | 2026-12-02 → 2026-12-07 |
-| 13 | ArN ONE_STOP_SHOP SDK row truth | "no public SDK" → @slidphi/sdk 0.2.0, publish pending OTP |
+| 12 | ArN agents.txt parity date | 2026-12-02 -> 2026-12-07 |
+| 13 | ArN ONE_STOP_SHOP SDK row truth | "no public SDK" -> @slidphi/sdk 0.2.0, publish pending OTP |
 | 14 | ArN PERF suite count | appended "175 passed (2026-12-07)" measured line |
-| 15 | ArN llms.txt date | 2026-12-06 → 2026-12-07, version 0.9.8-os = live healthz |
+| 15 | ArN llms.txt date | 2026-12-06 -> 2026-12-07, version 0.9.8-os = live healthz |
 | 16 | CuNIverse `*.sh` LF pin | 15 scripts; .gitattributes `81e8331` |
 | 17 | CuNi exactness README compiler resolution | documents CUNI_BIN order from the Dec-7 fix |
 | 18 | CuNIverse npm test wires pytest | 16 passed, 3 skipped via `npm test` |
 | 19 | gitdepot `*.sh` LF pin | .gitattributes `72b7f40` |
-| 20 | gitdepot members_new.json UTF-16→UTF-8 | local data file; JSON loads; untracked by design (GAP-DEP-001) |
+| 20 | gitdepot members_new.json UTF-16->UTF-8 | local data file; JSON loads; untracked by design (GAP-DEP-001) |
 | 21 | gitdepot gap score | `gap_scan.py score`: 0 blocking at threshold 15, exit 0 |
-| 22 | slidphi-mcp-services audit fix | 1 critical → 0 vulnerabilities, `7675d67` |
-| 23 | Agent-Rider zod 3→4.6.7 | audit 1 high → 0 total; root+pkg tests green, `094fed0`. Full Next build not re-run — flagged |
+| 22 | slidphi-mcp-services audit fix | 1 critical -> 0 vulnerabilities, `7675d67` |
+| 23 | Agent-Rider zod 3->4.6.7 | audit 1 high -> 0 total; root+pkg tests green, `094fed0`. Full Next build not re-run - flagged |
 | 24 | shard-tsdb epoch-ms bug + round-trip test | range returned 0/64 on epoch-ms; block-relative timestamps fix; test green; example 64/64, `a02af52` |
 | 25 | slidphi-mcp-services stdio smoke test | live handshake + tools/list pass; skips honestly when x402 door down |
 | 26 | PCC strand public-API tests | +3 integration tests (13 total green incl. 10 pre-existing unit), `d1820fc` |
 | 27 | warrant-crossmint demo verify | demo.py exit 0: over-budget DENIED, widening REJECTED |
 | 28 | rider-x402 pytest-collectible | script checks tally-asserted; 1 passed under pytest, script mode kept, `3d2d313` |
 | 29 | Agent-Rider root npm test | wires packages/agent-rider (40) + quickstart; exit 0 |
-| 30 | spl-acn suite | 42 pass / 0 fail — no fix needed |
+| 30 | spl-acn suite | 42 pass / 0 fail - no fix needed |
 | 31 | unity-pqc-cuni LICENSE set | dual-license files, identifiers corrected (local-only dir, no git) |
 | 32 | rider-pq-sentinels LICENSE set | matches LicenseRef-SlidPhi-Commercial pyproject (local-only dir) |
 | 33 | psi SECURITY.md | private-report + vault rules, `6eb4129` |
@@ -900,36 +900,36 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 | 38 | lab-depot INVENTORY.md | 17 folders indexed (local-only dir) |
 | 39 | SLIDphiAGENT COMMS receipt | post 28 per repo convention, `074f7e1` |
 | 40 | PSI interlink standing order | announce `a793af8f`, peers live, recv own inbox, send to grok `06f61c43` |
-| 41 | Quikgater worker contract | root 400 ✓, unpaid `/?url=` 402 ✓ — matches api/quikgater.js contract, no fix |
-| 42 | Uptime workflow health | latest runs success (15:00Z today) — no fix |
+| 41 | Quikgater worker contract | root 400 , unpaid `/?url=` 402  - matches api/quikgater.js contract, no fix |
+| 42 | Uptime workflow health | latest runs success (15:00Z today) - no fix |
 | 43 | BlokVerse `*.sh` LF pin | `c00ec0d` |
 | 44 | PCCVerse `*.sh` LF pin | `8a87efd` |
 
 ## Lab x22 full seal (extracted from branch)
 
-## Pass 0 — Audit
-## Passes 1–22
-| 1 | `eddafade` | `/products` PSI card → 500 sessions + 50M tokens saved · PERsiST on sale |
-| 2 | `a7df7603` | `/products` TeachAid → suspended / not on sale |
-| 3 | `c8c2845f` | Dead `psi.slidphilabs.com` → `/persist` |
-| 4 | `6591762e` | `buy.js` PERsiST unset → on sale $0.25/session + $1/1M |
-| 5 | `ef1add2e` | Warrant year CTA → `warrant-addon-year` |
+## Pass 0 - Audit
+## Passes 1-22
+| 1 | `eddafade` | `/products` PSI card -> 500 sessions + 50M tokens saved | PERsiST on sale |
+| 2 | `a7df7603` | `/products` TeachAid -> suspended / not on sale |
+| 3 | `c8c2845f` | Dead `psi.slidphilabs.com` -> `/persist` |
+| 4 | `6591762e` | `buy.js` PERsiST unset -> on sale $0.25/session + $1/1M |
+| 5 | `ef1add2e` | Warrant year CTA -> `warrant-addon-year` |
 | 6 | `1508565a` | `pps/index.html` once per address (match `pps.html`) |
 | 7 | `bd9b5751` | Lab Pass $899 in agent-rider skill + root `package.json` |
-| 8 | `12ab59fa` | TeachAid agent / AdSwarm / skill → suspended residual |
+| 8 | `12ab59fa` | TeachAid agent / AdSwarm / skill -> suspended residual |
 | 9 | `7454ae15` | `slid-llm` corpus raised book + PERsiST on sale |
-| 10 | `1383e582` | Ledger financial/b2b PSI/Chamber → Meter $79/$790 · Org $199 · Embed $990 · Lab Pass $899 |
+| 10 | `1383e582` | Ledger financial/b2b PSI/Chamber -> Meter $79/$790 | Org $199 | Embed $990 | Lab Pass $899 |
 | 11 | `9c7e64d8` | `robots.txt` allow `/pay` (sitemap + meta agree) |
 | 12 | `30f2e683` | `agents.txt` 4a SPL-ArN-pilot2026 `/claim` |
 | 13 | `b3614a46` | `chrome.js` on `/persist` + `/hq` (?v=58) |
-| 14 | `8dc2875e` | `llms.txt` mojibake → ASCII placeholders |
+| 14 | `8dc2875e` | `llms.txt` mojibake -> ASCII placeholders |
 | 15 | `0b96960f` | `wiki/pcc` once per address lifetime |
 | 16 | `799d3203` | `wiki/psi` PERsiST on sale (drop unset) |
 | 17 | `c8843a7c` | compare/demos/press free-window once per address + press PERsiST on sale |
 | 18 | `7461701e` | GitDepot buy CTAs + `gitdepot` / `gitdepot-year` SKUs in pricing.json |
 | 19 | `ad4672b8` | slidphi-labs skill PSI-first + new `docs/agent-skills/psi/SKILL.md` |
-| 20 | `2111422c` | Ledger suite $0.25/GB · Warrant $8/$80 · STATUS.md PSI-first |
-| 21 | `c0731c04` | `licensing.json` Embed $990 · hand-sync `assets/pricing-data.mjs` |
+| 20 | `2111422c` | Ledger suite $0.25/GB | Warrant $8/$80 | STATUS.md PSI-first |
+| 21 | `c0731c04` | `licensing.json` Embed $990 | hand-sync `assets/pricing-data.mjs` |
 | 22 | `9cea287b` | `SECURITY.md` supported-versions + PERF/abuse stamp |
 
 ## Branch-only loops (commit subjects)
@@ -937,84 +937,84 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 
 ## CuNi x57 per-pass commits (branch betterment/x57-cuni-whole)
 
-- d8b97b9 betterment(cuni): x57 pass 57 — UNIVERSE Tap prebuilt honesty
-- 03b1d0e betterment(cuni): x57 pass 56 — GETTING_STARTED clone CuNIverse
-- 7352c08 betterment(cuni): x57 pass 55 — CHANGELOG 0.10.0 release matrix five-target honesty
-- 8649085 betterment(cuni): x57 pass 54 — anchoring README v0.10.0/transparency companion
-- 8e84161 betterment(cuni): x57 pass 53 — transparency README in-tree arm + CuNIverse
-- 3e6d7ce betterment(cuni): x57 pass 52 — homebrew SECURITY upstream CuNIverse
-- 733da7e betterment(cuni): x57 pass 51 — homebrew CONTRIBUTING tag example v0.10.0
-- 28cf102 betterment(cuni): x57 pass 50 — playground PROTOCOL+llms CuNIverse links
-- e1bf7f0 betterment(cuni): x57 pass 49 — protocol.json GitHub links CuNIverse
-- bdf49f9 betterment(cuni): x57 pass 48 — PROTOCOL.md source GitHub CuNIverse
-- 383fae4 betterment(cuni): x57 pass 47 — ARMS Tap prebuilt + CuNIverse pin
-- 8b71265 betterment(cuni): x57 pass 46 — agents.json github CuNIverse
-- e77b9e5 betterment(cuni): x57 pass 45 — robots.txt CuNIverse + v0.10.0/catalog
-- 96aa658 betterment(cuni): x57 pass 44 — skill.py money-seat vs DEFAULT_SEATS note
-- 91c02c7 betterment(cuni): x57 pass 43 — examples/onchain README pin 0.10.0
-- 8a9443f betterment(cuni): x57 pass 42 — CITATION.cff repository CuNIverse (keep 0.10.0)
-- b5efbd3 betterment(cuni): x57 pass 41 — Cargo.toml repository/docs CuNIverse
-- 5cd578a betterment(cuni): x57 pass 40 — PERF.md App Control 4551 notice
-- 55eeb30 betterment(cuni): x57 pass 39 — examples/agent README 0.10.0 + python note
-- 7b3206a betterment(cuni): x57 pass 38 — package.json repository CuNIverse (0.10.0 AGPL)
-- 2b65220 betterment(cuni): x57 pass 37 — agents.txt PassDocs CuNIverse + tag/catalog
-- 5d967ac betterment(cuni): x57 pass 36 — playground llms.txt CuNIverse + install tag
-- d9758d8 betterment(cuni): x57 pass 35 — REMOVED_FAT archive banner live catalog 53
-- ec03a07 betterment(cuni): x57 pass 34 — M2 milestone archive note (53 not 144)
-- 90d5f59 betterment(cuni): x57 pass 33 — M1 milestone archive note (53 not 144)
-- a28c4e5 betterment(cuni): x57 pass 32 — AGENTS.md UTF-8 + CuNIverse pins
-- 70e6696 betterment(cuni): x57 pass 31 — ONCHAIN install tag pin v0.10.0
-- b27ad4f betterment(cuni): x57 pass 30 — BANK+FINANCIAL install tag pins v0.10.0
-- f7214c3 betterment(cuni): x57 pass 29 — COMMERCIAL SKU $490 sync with LICENSE-FAQ
-- 3141d35 betterment(cuni): x57 pass 28 — agent_lib python3→python fallback
-- cb3dbd0 betterment(cuni): x57 pass 27 — check.rs lowering vs onchain honesty comment
-- fb645d6 betterment(cuni): x57 pass 26 — skills install pin 0.10.0 + money-seat note
-- 4bd2454 betterment(cuni): x57 pass 25 — CONTRIBUTING clone CuNIverse + v0.10.0 pin
-- 3b17a75 betterment(cuni): x57 pass 24 — HANDOFF bank wired + 0.10.0 CuNIverse pins
-- b38f595 betterment(cuni): x57 pass 23 — llms.txt transparency points to in-tree arm
-- d91467b betterment(cuni): x57 pass 22 — playground Dockerfile ARG CUNI_PUBLIC_TAG=0.10.0
-- 69c4bee betterment(cuni): x57 pass 21 — hosted check price $0.05 SoT in FINANCIAL+README
-- ac30330 betterment(cuni): x57 pass 20 — route cuni bank --help after dispatch (exit 2)
-- 5d88848 betterment(cuni): x57 pass 19 — emit write I/O failures exit 1 not 2
-- 83905ce betterment(cuni): x57 pass 18 — publish-crates gate CuNIverse or ceedot-rock
-- a57c89a betterment(cuni): x57 pass 17 — build-release-assets.sh host-only / GHA SoT note
-- d665285 betterment(cuni): x57 pass 16 — PACKAGING dedupe aarch64 row + Windows matrix
-- 6cf60a7 betterment(cuni): x57 pass 15 — CHANGELOG Unreleased Windows release matrix honesty
-- 7a07708 betterment(cuni): x57 pass 14 — README brew/binstall prefer CuNIverse + Windows asset honesty
-- 371b8f7 betterment(cuni): x57 pass 13 — homebrew README prebuilt tarball honesty
-- 8c8d6b9 betterment(cuni): x57 pass 12 — unify Formula copies to homebrew/ SoT
-- f52dbd0 betterment(cuni): x57 pass — update BETTERMENT-57 WHOLE pass table
-- f397450 betterment(cuni): x57 pass — STUDIO_COST always-on honesty; README money seats + Windows install
-- 2ec3e02 betterment(cuni): x57 pass — protocol seats sync + install tag honesty v0.10.0
-- b7aa283 betterment(cuni): x57 pass — repair mojibake; ABOUT 0.10.0 + 0.05/check
-- 033af76 betterment(cuni): x57 passes — help/exits, Studio health+version, install tags, SECURITY/PERF
+- d8b97b9 betterment(cuni): x57 pass 57 - UNIVERSE Tap prebuilt honesty
+- 03b1d0e betterment(cuni): x57 pass 56 - GETTING_STARTED clone CuNIverse
+- 7352c08 betterment(cuni): x57 pass 55 - CHANGELOG 0.10.0 release matrix five-target honesty
+- 8649085 betterment(cuni): x57 pass 54 - anchoring README v0.10.0/transparency companion
+- 8e84161 betterment(cuni): x57 pass 53 - transparency README in-tree arm + CuNIverse
+- 3e6d7ce betterment(cuni): x57 pass 52 - homebrew SECURITY upstream CuNIverse
+- 733da7e betterment(cuni): x57 pass 51 - homebrew CONTRIBUTING tag example v0.10.0
+- 28cf102 betterment(cuni): x57 pass 50 - playground PROTOCOL+llms CuNIverse links
+- e1bf7f0 betterment(cuni): x57 pass 49 - protocol.json GitHub links CuNIverse
+- bdf49f9 betterment(cuni): x57 pass 48 - PROTOCOL.md source GitHub CuNIverse
+- 383fae4 betterment(cuni): x57 pass 47 - ARMS Tap prebuilt + CuNIverse pin
+- 8b71265 betterment(cuni): x57 pass 46 - agents.json github CuNIverse
+- e77b9e5 betterment(cuni): x57 pass 45 - robots.txt CuNIverse + v0.10.0/catalog
+- 96aa658 betterment(cuni): x57 pass 44 - skill.py money-seat vs DEFAULT_SEATS note
+- 91c02c7 betterment(cuni): x57 pass 43 - examples/onchain README pin 0.10.0
+- 8a9443f betterment(cuni): x57 pass 42 - CITATION.cff repository CuNIverse (keep 0.10.0)
+- b5efbd3 betterment(cuni): x57 pass 41 - Cargo.toml repository/docs CuNIverse
+- 5cd578a betterment(cuni): x57 pass 40 - PERF.md App Control 4551 notice
+- 55eeb30 betterment(cuni): x57 pass 39 - examples/agent README 0.10.0 + python note
+- 7b3206a betterment(cuni): x57 pass 38 - package.json repository CuNIverse (0.10.0 AGPL)
+- 2b65220 betterment(cuni): x57 pass 37 - agents.txt PassDocs CuNIverse + tag/catalog
+- 5d967ac betterment(cuni): x57 pass 36 - playground llms.txt CuNIverse + install tag
+- d9758d8 betterment(cuni): x57 pass 35 - REMOVED_FAT archive banner live catalog 53
+- ec03a07 betterment(cuni): x57 pass 34 - M2 milestone archive note (53 not 144)
+- 90d5f59 betterment(cuni): x57 pass 33 - M1 milestone archive note (53 not 144)
+- a28c4e5 betterment(cuni): x57 pass 32 - AGENTS.md UTF-8 + CuNIverse pins
+- 70e6696 betterment(cuni): x57 pass 31 - ONCHAIN install tag pin v0.10.0
+- b27ad4f betterment(cuni): x57 pass 30 - BANK+FINANCIAL install tag pins v0.10.0
+- f7214c3 betterment(cuni): x57 pass 29 - COMMERCIAL SKU $490 sync with LICENSE-FAQ
+- 3141d35 betterment(cuni): x57 pass 28 - agent_lib python3->python fallback
+- cb3dbd0 betterment(cuni): x57 pass 27 - check.rs lowering vs onchain honesty comment
+- fb645d6 betterment(cuni): x57 pass 26 - skills install pin 0.10.0 + money-seat note
+- 4bd2454 betterment(cuni): x57 pass 25 - CONTRIBUTING clone CuNIverse + v0.10.0 pin
+- 3b17a75 betterment(cuni): x57 pass 24 - HANDOFF bank wired + 0.10.0 CuNIverse pins
+- b38f595 betterment(cuni): x57 pass 23 - llms.txt transparency points to in-tree arm
+- d91467b betterment(cuni): x57 pass 22 - playground Dockerfile ARG CUNI_PUBLIC_TAG=0.10.0
+- 69c4bee betterment(cuni): x57 pass 21 - hosted check price $0.05 SoT in FINANCIAL+README
+- ac30330 betterment(cuni): x57 pass 20 - route cuni bank --help after dispatch (exit 2)
+- 5d88848 betterment(cuni): x57 pass 19 - emit write I/O failures exit 1 not 2
+- 83905ce betterment(cuni): x57 pass 18 - publish-crates gate CuNIverse or ceedot-rock
+- a57c89a betterment(cuni): x57 pass 17 - build-release-assets.sh host-only / GHA SoT note
+- d665285 betterment(cuni): x57 pass 16 - PACKAGING dedupe aarch64 row + Windows matrix
+- 6cf60a7 betterment(cuni): x57 pass 15 - CHANGELOG Unreleased Windows release matrix honesty
+- 7a07708 betterment(cuni): x57 pass 14 - README brew/binstall prefer CuNIverse + Windows asset honesty
+- 371b8f7 betterment(cuni): x57 pass 13 - homebrew README prebuilt tarball honesty
+- 8c8d6b9 betterment(cuni): x57 pass 12 - unify Formula copies to homebrew/ SoT
+- f52dbd0 betterment(cuni): x57 pass - update BETTERMENT-57 WHOLE pass table
+- f397450 betterment(cuni): x57 pass - STUDIO_COST always-on honesty; README money seats + Windows install
+- 2ec3e02 betterment(cuni): x57 pass - protocol seats sync + install tag honesty v0.10.0
+- b7aa283 betterment(cuni): x57 pass - repair mojibake; ABOUT 0.10.0 + 0.05/check
+- 033af76 betterment(cuni): x57 passes - help/exits, Studio health+version, install tags, SECURITY/PERF
 
 ## Lab x22 per-pass commits (branch betterment/x22-lab)
 
 - 1fd664e7 betterment(x22): seal pointer BETTERMENT-22.md -> lab-ledger
-- 226076c2 betterment(x22): seal — BETTERMENT-LAB-22.md
-- 9cea287b betterment(x22): pass 22 — SECURITY supported-versions + PERF stamp
-- c0731c04 betterment(x22): pass 21 — licensing Embed $990 + pricing-data sync
-- 2111422c betterment(x22): pass 20 — ledger suite/warrant + STATUS PSI-first
-- 7461701e betterment(x22): pass 18 — GitDepot CTAs + catalog SKUs
-- c8843a7c betterment(x22): pass 17 — free-window once per address
-- ad4672b8 betterment(x22): pass 19 — PSI-first skills + psi SKILL
-- 799d3203 betterment(x22): pass 16 — wiki/psi PERsiST on sale
-- 0b96960f betterment(x22): pass 15 — wiki/pcc once per address lifetime
-- 8dc2875e betterment(x22): pass 14 — llms.txt mojibake ASCII placeholders
-- b3614a46 betterment(x22): pass 13 — chrome.js on persist and hq
-- 30f2e683 betterment(x22): pass 12 — agents.txt pilot claim step
-- 9c7e64d8 betterment(x22): pass 11 — allow /pay in robots.txt
-- 12ab59fa betterment(x22): pass 8 — TeachAid agent/skill suspended residual
-- 1383e582 betterment(x22): pass 10 — ledger PSI/Lab Pass raised book
-- 7454ae15 betterment(x22): pass 9 — slid-llm corpus raised book
-- bd9b5751 betterment(x22): pass 7 — Lab Pass $899 in skill + package.json
-- 1508565a betterment(x22): pass 6 — pps/index once per address
-- ef1add2e betterment(x22): pass 5 — warrant year SKU warrant-addon-year
-- 6591762e betterment(x22): pass 4 — buy.js PERsiST on sale
-- c8c2845f betterment(x22): pass 3 — products PSI host /persist
-- a7df7603 betterment(x22): pass 2 — products TeachAid suspended
-- eddafade betterment(x22): pass 1 — products PSI card allotment
+- 226076c2 betterment(x22): seal - BETTERMENT-LAB-22.md
+- 9cea287b betterment(x22): pass 22 - SECURITY supported-versions + PERF stamp
+- c0731c04 betterment(x22): pass 21 - licensing Embed $990 + pricing-data sync
+- 2111422c betterment(x22): pass 20 - ledger suite/warrant + STATUS PSI-first
+- 7461701e betterment(x22): pass 18 - GitDepot CTAs + catalog SKUs
+- c8843a7c betterment(x22): pass 17 - free-window once per address
+- ad4672b8 betterment(x22): pass 19 - PSI-first skills + psi SKILL
+- 799d3203 betterment(x22): pass 16 - wiki/psi PERsiST on sale
+- 0b96960f betterment(x22): pass 15 - wiki/pcc once per address lifetime
+- 8dc2875e betterment(x22): pass 14 - llms.txt mojibake ASCII placeholders
+- b3614a46 betterment(x22): pass 13 - chrome.js on persist and hq
+- 30f2e683 betterment(x22): pass 12 - agents.txt pilot claim step
+- 9c7e64d8 betterment(x22): pass 11 - allow /pay in robots.txt
+- 12ab59fa betterment(x22): pass 8 - TeachAid agent/skill suspended residual
+- 1383e582 betterment(x22): pass 10 - ledger PSI/Lab Pass raised book
+- 7454ae15 betterment(x22): pass 9 - slid-llm corpus raised book
+- bd9b5751 betterment(x22): pass 7 - Lab Pass $899 in skill + package.json
+- 1508565a betterment(x22): pass 6 - pps/index once per address
+- ef1add2e betterment(x22): pass 5 - warrant year SKU warrant-addon-year
+- 6591762e betterment(x22): pass 4 - buy.js PERsiST on sale
+- c8c2845f betterment(x22): pass 3 - products PSI host /persist
+- a7df7603 betterment(x22): pass 2 - products TeachAid suspended
+- eddafade betterment(x22): pass 1 - products PSI card allotment
 - 3a7fc91f feat(site): meter-token chrome + ArN token packs (#173)
 - b9c42cfe Merge pull request #170 from Slid-Phi-Labs/betterment/x12-discovery-lab
 - 485c5e20 betterment(discovery): x6 GEO/SEO/DEO/NEO lab half (BETTERMENT-DISCOVERY-12)
@@ -1043,8 +1043,8 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 
 ## slid-llm x34 commits (branch betterment/x34-slid-llm)
 
-- 0e4c314f betterment(slid-llm): x34 seal to 0.2.3 — packs/Rider/Warrant/CuNi/claim
-- 0440b5d8 ﻿betterment(slid-llm): x37 price honesty + ArN/PSI engine framing (0.2.1) (#177)
+- 0e4c314f betterment(slid-llm): x34 seal to 0.2.3 - packs/Rider/Warrant/CuNi/claim
+- 0440b5d8 betterment(slid-llm): x37 price honesty + ArN/PSI engine framing (0.2.1) (#177)
 - 3a7fc91f feat(site): meter-token chrome + ArN token packs (#173)
 - b9c42cfe Merge pull request #170 from Slid-Phi-Labs/betterment/x12-discovery-lab
 - 485c5e20 betterment(discovery): x6 GEO/SEO/DEO/NEO lab half (BETTERMENT-DISCOVERY-12)
@@ -1073,10 +1073,10 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 
 ## slid-llm tokens-first branch (branch betterment/slid-llm-tokens-first)
 
-- d4575c70 ﻿fix(slid-llm): 0.2.2 tokens-first — peg ASCII, tests green
-- fddf395d ﻿fix(slid-llm): 0.2.2 tokens-first pricing (1 ARN ≡ .01)
-- 0440b5d8 ﻿betterment(slid-llm): x37 price honesty + ArN/PSI engine framing (0.2.1) (#177)
-- 43778eaa fix(site): last-pass price honesty — all surfaces match locked book (#175)
+- d4575c70 fix(slid-llm): 0.2.2 tokens-first - peg ASCII, tests green
+- fddf395d fix(slid-llm): 0.2.2 tokens-first pricing (1 ARN  .01)
+- 0440b5d8 betterment(slid-llm): x37 price honesty + ArN/PSI engine framing (0.2.1) (#177)
+- 43778eaa fix(site): last-pass price honesty - all surfaces match locked book (#175)
 - 79e99e6d feat(site): claim SPL-ArN-pilot2026 $20 tokens on /claim and /pay (#174)
 - 3a7fc91f feat(site): meter-token chrome + ArN token packs (#173)
 - 00d8634b Merge pull request #172 from Slid-Phi-Labs/fix/hq-tower-push
@@ -1101,7 +1101,7 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 - 3aa6431d betterment(lab-098): Pass 3 buy.js FALLBACK cents to raised sheet
 - 19eae9e0 betterment(lab-098): Pass 2 suite meter 25c (suite-pricing + spl-pay-per-suite)
 - b5a29fb5 betterment(lab-098): Pass 1 heal pricing.json SoT (PSI/Lab Pass/suite/PERsiST)
-- 9bcfd7e8 ﻿Point ArN/ArP human CTAs at the live OS UI (spl-arn.fly.dev). (#165)
+- 9bcfd7e8 Point ArN/ArP human CTAs at the live OS UI (spl-arn.fly.dev). (#165)
 - 4bec0386 docs(site): elevate ArN OS in SEO/GEO/LLM discovery and Rider page (#164)
 - f50d972c Merge pull request #163 from Slid-Phi-Labs/fix/cuni-plans-state-truth
 - d56d8146 fix(pricing): replace retired CuNi plan prices with live catalog truth
@@ -1125,30 +1125,30 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 - 0fcfd5be discovery: align agents/platform/api lead with PSI, then Rider (#147)
 - ea689781 discovery: lead homepage and llms.txt with PSI, then Rider (#146)
 - 12109cf1 Merge pull request #145 from Slid-Phi-Labs/muse/cuni-100
-- 02512a61 gid: STANDINGS mean 100.0 — all 49 products at 100
+- 02512a61 gid: STANDINGS mean 100.0 - all 49 products at 100
 - 700f1916 gid: CuNi arms to 100 via WSL cargo EXEC fallback.
 - 86b1b2cc Merge pull request #144 from Slid-Phi-Labs/muse/arp-arn-brand
 - 9de80b60 brand: ArP + ArN (protocol + network; drop AcP/ACN labels)
 - d0d59845 Merge pull request #143 from Slid-Phi-Labs/muse/gid-96-tonight
 - cc80937a gid: register all programs; ArN/AcP branding; every score >=96.
 - a2aa992e Merge pull request #142 from Slid-Phi-Labs/muse/lanes-board
-- 09cb05a2 lab-dashboard: co-op lanes board for Muse↔Grok tandem.
+- 09cb05a2 lab-dashboard: co-op lanes board for Muse<->Grok tandem.
 - d959bf07 Merge pull request #141 from Slid-Phi-Labs/muse/mcp-all-products
 - 4c3c2dab mcp: add callable doors for every lab product (v1.23).
 - 3897ad33 Merge pull request #140 from Slid-Phi-Labs/muse/top100-attack
 - 9d8c51db Muse: fix live /pps path  serve pps/index.html at 1GB lifetime then $0.05/GB.
 - a8c52b97 Merge pull request #136 from Slid-Phi-Labs/muse/top100-attack
 - 2dbb6b80 Muse: seo.test pps Offer prices match suite ($0.05 + Pro $25).
-- 1caccd13 ﻿Muse: suite free edge → 1 GB lifetime (match PCC); TOP100 leftovers live-ready.
+- 1caccd13 Muse: suite free edge -> 1 GB lifetime (match PCC); TOP100 leftovers live-ready.
 - fc848c3c docs: pricing hygiene (0.025 overage), MCP listings hand-edits, version-claim bumps; add Nov 20 Slidphiclepedia notes
-- 89c396dc muse(top100): close #58 #59 #30 #17 #29 — Quikgater keep, Tollkeeper one-liner, PSI/PERsiST glossary, SLIDPHILABS_ROOT fail-closed, AGPL-offer truth
-- 8e690314 muse(top100): close #3 #36 #48 #50 #51 — doctor transcript, Warrant/Chamber/TNSSRC/pulsar price honesty
-- bc307a45 muse(top100): close #26 #39 #57 — surprise log, Rider prices, TeachAid suspended
+- 89c396dc muse(top100): close #58 #59 #30 #17 #29 - Quikgater keep, Tollkeeper one-liner, PSI/PERsiST glossary, SLIDPHILABS_ROOT fail-closed, AGPL-offer truth
+- 8e690314 muse(top100): close #3 #36 #48 #50 #51 - doctor transcript, Warrant/Chamber/TNSSRC/pulsar price honesty
+- bc307a45 muse(top100): close #26 #39 #57 - surprise log, Rider prices, TeachAid suspended
 - 3960aab3 Muse TOP100 #44+#45+#65: x402 Base smoke green, no_key 503 evidenced, contact corey@ consistent
 - 340f1910 Muse TOP100 #8: suite free-edge canonical 6.9GB/3h
 - 9970e613 Muse TOP100 #16+#18: Win interlink doctor 9/9 transcript; SELL-KIT scars>RAG example mirrored in ledger (psi local patch unpushed).
 - a6fdc66e GID integrity follow-through: regex-literal corpus stripping, self-file exclusion (tandem), seo corpus via RegExp + issue refs, demo gitignore, ledger eve notes
-- d76310c7 Muse: GID marker-scan honesty — site+slid-phi hold 100.
+- d76310c7 Muse: GID marker-scan honesty - site+slid-phi hold 100.
 - 9cea3ecf Muse TOP100 #73+#12: slid-phi GID 100 (G-TODO token-split); psi-meter cs_live Checkout verified.
 - 072d2067 Muse TOP100 #6: PCC year conflict resolved to pcc-pro-year $250 (ledger).
 - a849a648 GID depths run: 8 new products to shippable, board 31/31 green
@@ -1166,10 +1166,10 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 
 ## ArN keys-x14 branch tip (branch betterment/keys-x14)
 
-- fab930a ﻿feat(keys): betterment x14 key mgmt + hybrid-required PQ issue
+- fab930a feat(keys): betterment x14 key mgmt + hybrid-required PQ issue
 - 96b7400 feat(pq): lab hybrid Ed25519+ML-DSA-65 (classical still accepted)
 - 79b5a43 Merge pull request #2 from Slid-Phi-Labs/betterment/arn-bench-thrift-10
-- 3b0e932 ﻿feat(arn): thrift hygiene 10 levers + honesty/peak bench
+- 3b0e932 feat(arn): thrift hygiene 10 levers + honesty/peak bench
 - 3a4904c feat(os): SPL-ArN-pilot2026 $20 trial tokens on signup + Pay
 - 6b6d81c chore: ignore local images/ screenshot dumps
 - 2ce19f3 betterment x12: seal SHA + push URL in discovery journal
@@ -1181,26 +1181,26 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 - 6a5d77a feat(arn): desk-ready path + sticky thrift loop (0.9.6-os)
 - 6e2a83c feat(arn): PSI cost-basis thrift meter (0.9.5-os)
 - b1b1d61 feat(arn): slid-llm gateway + Ledger IDE theme (0.9.4-os)
-- 8d1ed74 ﻿fix(arn): workspace tokens expose meter_unlimited; empty-state copy in IDE shell
-- 433f1d1 ﻿ui(arn): Kiro-inspired IDE shell redesign (0.9.3-os)
-- f00cd62 ﻿feat(arn): admin meter grant + meter_unlimited (0.9.2-os)
-- b7bc248 ﻿fix(arn): expose token balance on GET /api/me and GET /api/tokens/balance
-- a242e2a ﻿fix(arn): token economics durable + idempotent credits (0.9.1-os)
+- 8d1ed74 fix(arn): workspace tokens expose meter_unlimited; empty-state copy in IDE shell
+- 433f1d1 ui(arn): Kiro-inspired IDE shell redesign (0.9.3-os)
+- f00cd62 feat(arn): admin meter grant + meter_unlimited (0.9.2-os)
+- b7bc248 fix(arn): expose token balance on GET /api/me and GET /api/tokens/balance
+- a242e2a fix(arn): token economics durable + idempotent credits (0.9.1-os)
 - aea7cbc docs(arn): restore full BETTERMENT-40 pass journal
-- 54187b9 docs(arn): seal BETTERMENT-40.md — x40 security/UX/docs/tests
+- 54187b9 docs(arn): seal BETTERMENT-40.md - x40 security/UX/docs/tests
 - bda1f42 test(arn): betterment x40 control-plane regressions + token register workspace
-- 7d32e94 fix(arn): betterment x40 deploy honesty — Dockerfile os default, dockerignore, fly mirror gated
-- b9594f3 fix(arn): betterment x40 P0 security — snapshot ACL, outbox tenancy, gateway refund, sha match, register workspace
+- 7d32e94 fix(arn): betterment x40 deploy honesty - Dockerfile os default, dockerignore, fly mirror gated
+- b9594f3 fix(arn): betterment x40 P0 security - snapshot ACL, outbox tenancy, gateway refund, sha match, register workspace
 - 1cfe6ef fix(arn): betterment x40 stranger UX UI passes
 - d6a048a docs(arn): betterment x40 passes 09-21 discovery honesty
 - 55b254f chore(arn): betterment/x40 harness init + OS bench
-- f01516d feat(arn): 0.9.0-os control plane — gateway, HITL, durable store, hub proxy
-- 8b8b2a1 ﻿feat(arn): 0.8.0-os Ops — absorb Conductor + GitDepot into the OS
-- 6268de6 ﻿fix(arn): 0.7.1-os stranger UX — ensure ops without bootstrap
+- f01516d feat(arn): 0.9.0-os control plane - gateway, HITL, durable store, hub proxy
+- 8b8b2a1 feat(arn): 0.8.0-os Ops - absorb Conductor + GitDepot into the OS
+- 6268de6 fix(arn): 0.7.1-os stranger UX - ensure ops without bootstrap
 - 2209a67 fix(arn): allowlist discovery markdown in Docker context
-- 925143a docs(arn): finest agent discovery — AGENTS.md, llms, README, Fly serve
+- 925143a docs(arn): finest agent discovery - AGENTS.md, llms, README, Fly serve
 - df27c73 fix(arn): advertise AG-UI live as opt-in (live_default false)
-- 1b61c0a feat(arn): 0.7.0-os close open — OAuth, live AG-UI, SSO, USDC bond
+- 1b61c0a feat(arn): 0.7.0-os close open - OAuth, live AG-UI, SSO, USDC bond
 - 1e66829 feat(arn): ship 0.6.0-os protocols, hardening, and Outcome Bond
 - 8e116ba feat(arn): ship governed agent platform and product OS
 - cbccb58 ArN wired instance: Cuni protocol (37 actions) + offline evidence pack
@@ -1209,7 +1209,7 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 
 - 350f0ad harden: SSRF/path guards, webhook remote fail-closed, auth rate limit, firewall deny-unknown
 - 79b5a43 Merge pull request #2 from Slid-Phi-Labs/betterment/arn-bench-thrift-10
-- 3b0e932 ﻿feat(arn): thrift hygiene 10 levers + honesty/peak bench
+- 3b0e932 feat(arn): thrift hygiene 10 levers + honesty/peak bench
 - 3a4904c feat(os): SPL-ArN-pilot2026 $20 trial tokens on signup + Pay
 - 6b6d81c chore: ignore local images/ screenshot dumps
 - 2ce19f3 betterment x12: seal SHA + push URL in discovery journal
@@ -1221,26 +1221,26 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 - 6a5d77a feat(arn): desk-ready path + sticky thrift loop (0.9.6-os)
 - 6e2a83c feat(arn): PSI cost-basis thrift meter (0.9.5-os)
 - b1b1d61 feat(arn): slid-llm gateway + Ledger IDE theme (0.9.4-os)
-- 8d1ed74 ﻿fix(arn): workspace tokens expose meter_unlimited; empty-state copy in IDE shell
-- 433f1d1 ﻿ui(arn): Kiro-inspired IDE shell redesign (0.9.3-os)
-- f00cd62 ﻿feat(arn): admin meter grant + meter_unlimited (0.9.2-os)
-- b7bc248 ﻿fix(arn): expose token balance on GET /api/me and GET /api/tokens/balance
-- a242e2a ﻿fix(arn): token economics durable + idempotent credits (0.9.1-os)
+- 8d1ed74 fix(arn): workspace tokens expose meter_unlimited; empty-state copy in IDE shell
+- 433f1d1 ui(arn): Kiro-inspired IDE shell redesign (0.9.3-os)
+- f00cd62 feat(arn): admin meter grant + meter_unlimited (0.9.2-os)
+- b7bc248 fix(arn): expose token balance on GET /api/me and GET /api/tokens/balance
+- a242e2a fix(arn): token economics durable + idempotent credits (0.9.1-os)
 - aea7cbc docs(arn): restore full BETTERMENT-40 pass journal
-- 54187b9 docs(arn): seal BETTERMENT-40.md — x40 security/UX/docs/tests
+- 54187b9 docs(arn): seal BETTERMENT-40.md - x40 security/UX/docs/tests
 - bda1f42 test(arn): betterment x40 control-plane regressions + token register workspace
-- 7d32e94 fix(arn): betterment x40 deploy honesty — Dockerfile os default, dockerignore, fly mirror gated
-- b9594f3 fix(arn): betterment x40 P0 security — snapshot ACL, outbox tenancy, gateway refund, sha match, register workspace
+- 7d32e94 fix(arn): betterment x40 deploy honesty - Dockerfile os default, dockerignore, fly mirror gated
+- b9594f3 fix(arn): betterment x40 P0 security - snapshot ACL, outbox tenancy, gateway refund, sha match, register workspace
 - 1cfe6ef fix(arn): betterment x40 stranger UX UI passes
 - d6a048a docs(arn): betterment x40 passes 09-21 discovery honesty
 - 55b254f chore(arn): betterment/x40 harness init + OS bench
-- f01516d feat(arn): 0.9.0-os control plane — gateway, HITL, durable store, hub proxy
-- 8b8b2a1 ﻿feat(arn): 0.8.0-os Ops — absorb Conductor + GitDepot into the OS
-- 6268de6 ﻿fix(arn): 0.7.1-os stranger UX — ensure ops without bootstrap
+- f01516d feat(arn): 0.9.0-os control plane - gateway, HITL, durable store, hub proxy
+- 8b8b2a1 feat(arn): 0.8.0-os Ops - absorb Conductor + GitDepot into the OS
+- 6268de6 fix(arn): 0.7.1-os stranger UX - ensure ops without bootstrap
 - 2209a67 fix(arn): allowlist discovery markdown in Docker context
-- 925143a docs(arn): finest agent discovery — AGENTS.md, llms, README, Fly serve
+- 925143a docs(arn): finest agent discovery - AGENTS.md, llms, README, Fly serve
 - df27c73 fix(arn): advertise AG-UI live as opt-in (live_default false)
-- 1b61c0a feat(arn): 0.7.0-os close open — OAuth, live AG-UI, SSO, USDC bond
+- 1b61c0a feat(arn): 0.7.0-os close open - OAuth, live AG-UI, SSO, USDC bond
 - 1e66829 feat(arn): ship 0.6.0-os protocols, hardening, and Outcome Bond
 - 8e116ba feat(arn): ship governed agent platform and product OS
 - cbccb58 ArN wired instance: Cuni protocol (37 actions) + offline evidence pack
@@ -1249,7 +1249,7 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 
 - 96b7400 feat(pq): lab hybrid Ed25519+ML-DSA-65 (classical still accepted)
 - 79b5a43 Merge pull request #2 from Slid-Phi-Labs/betterment/arn-bench-thrift-10
-- 3b0e932 ﻿feat(arn): thrift hygiene 10 levers + honesty/peak bench
+- 3b0e932 feat(arn): thrift hygiene 10 levers + honesty/peak bench
 - 3a4904c feat(os): SPL-ArN-pilot2026 $20 trial tokens on signup + Pay
 - 6b6d81c chore: ignore local images/ screenshot dumps
 - 2ce19f3 betterment x12: seal SHA + push URL in discovery journal
@@ -1261,38 +1261,38 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 - 6a5d77a feat(arn): desk-ready path + sticky thrift loop (0.9.6-os)
 - 6e2a83c feat(arn): PSI cost-basis thrift meter (0.9.5-os)
 - b1b1d61 feat(arn): slid-llm gateway + Ledger IDE theme (0.9.4-os)
-- 8d1ed74 ﻿fix(arn): workspace tokens expose meter_unlimited; empty-state copy in IDE shell
-- 433f1d1 ﻿ui(arn): Kiro-inspired IDE shell redesign (0.9.3-os)
-- f00cd62 ﻿feat(arn): admin meter grant + meter_unlimited (0.9.2-os)
-- b7bc248 ﻿fix(arn): expose token balance on GET /api/me and GET /api/tokens/balance
-- a242e2a ﻿fix(arn): token economics durable + idempotent credits (0.9.1-os)
+- 8d1ed74 fix(arn): workspace tokens expose meter_unlimited; empty-state copy in IDE shell
+- 433f1d1 ui(arn): Kiro-inspired IDE shell redesign (0.9.3-os)
+- f00cd62 feat(arn): admin meter grant + meter_unlimited (0.9.2-os)
+- b7bc248 fix(arn): expose token balance on GET /api/me and GET /api/tokens/balance
+- a242e2a fix(arn): token economics durable + idempotent credits (0.9.1-os)
 - aea7cbc docs(arn): restore full BETTERMENT-40 pass journal
-- 54187b9 docs(arn): seal BETTERMENT-40.md — x40 security/UX/docs/tests
+- 54187b9 docs(arn): seal BETTERMENT-40.md - x40 security/UX/docs/tests
 - bda1f42 test(arn): betterment x40 control-plane regressions + token register workspace
-- 7d32e94 fix(arn): betterment x40 deploy honesty — Dockerfile os default, dockerignore, fly mirror gated
-- b9594f3 fix(arn): betterment x40 P0 security — snapshot ACL, outbox tenancy, gateway refund, sha match, register workspace
+- 7d32e94 fix(arn): betterment x40 deploy honesty - Dockerfile os default, dockerignore, fly mirror gated
+- b9594f3 fix(arn): betterment x40 P0 security - snapshot ACL, outbox tenancy, gateway refund, sha match, register workspace
 - 1cfe6ef fix(arn): betterment x40 stranger UX UI passes
 - d6a048a docs(arn): betterment x40 passes 09-21 discovery honesty
 - 55b254f chore(arn): betterment/x40 harness init + OS bench
-- f01516d feat(arn): 0.9.0-os control plane — gateway, HITL, durable store, hub proxy
-- 8b8b2a1 ﻿feat(arn): 0.8.0-os Ops — absorb Conductor + GitDepot into the OS
-- 6268de6 ﻿fix(arn): 0.7.1-os stranger UX — ensure ops without bootstrap
+- f01516d feat(arn): 0.9.0-os control plane - gateway, HITL, durable store, hub proxy
+- 8b8b2a1 feat(arn): 0.8.0-os Ops - absorb Conductor + GitDepot into the OS
+- 6268de6 fix(arn): 0.7.1-os stranger UX - ensure ops without bootstrap
 - 2209a67 fix(arn): allowlist discovery markdown in Docker context
-- 925143a docs(arn): finest agent discovery — AGENTS.md, llms, README, Fly serve
+- 925143a docs(arn): finest agent discovery - AGENTS.md, llms, README, Fly serve
 - df27c73 fix(arn): advertise AG-UI live as opt-in (live_default false)
-- 1b61c0a feat(arn): 0.7.0-os close open — OAuth, live AG-UI, SSO, USDC bond
+- 1b61c0a feat(arn): 0.7.0-os close open - OAuth, live AG-UI, SSO, USDC bond
 - 1e66829 feat(arn): ship 0.6.0-os protocols, hardening, and Outcome Bond
 - 8e116ba feat(arn): ship governed agent platform and product OS
 - cbccb58 ArN wired instance: Cuni protocol (37 actions) + offline evidence pack
 
 ## ArN control-catalog branch tip (branch betterment/control-catalog)
 
-- d56ee0a ﻿feat(one-key): Ring capability tree — graft before act
-- 0cf54b3 ﻿feat(controls): incorporate catalog gaps into ArN OS
-- fab930a ﻿feat(keys): betterment x14 key mgmt + hybrid-required PQ issue
+- d56ee0a feat(one-key): Ring capability tree - graft before act
+- 0cf54b3 feat(controls): incorporate catalog gaps into ArN OS
+- fab930a feat(keys): betterment x14 key mgmt + hybrid-required PQ issue
 - 96b7400 feat(pq): lab hybrid Ed25519+ML-DSA-65 (classical still accepted)
 - 79b5a43 Merge pull request #2 from Slid-Phi-Labs/betterment/arn-bench-thrift-10
-- 3b0e932 ﻿feat(arn): thrift hygiene 10 levers + honesty/peak bench
+- 3b0e932 feat(arn): thrift hygiene 10 levers + honesty/peak bench
 - 3a4904c feat(os): SPL-ArN-pilot2026 $20 trial tokens on signup + Pay
 - 6b6d81c chore: ignore local images/ screenshot dumps
 - 2ce19f3 betterment x12: seal SHA + push URL in discovery journal
@@ -1304,26 +1304,26 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` — landed + deployed
 - 6a5d77a feat(arn): desk-ready path + sticky thrift loop (0.9.6-os)
 - 6e2a83c feat(arn): PSI cost-basis thrift meter (0.9.5-os)
 - b1b1d61 feat(arn): slid-llm gateway + Ledger IDE theme (0.9.4-os)
-- 8d1ed74 ﻿fix(arn): workspace tokens expose meter_unlimited; empty-state copy in IDE shell
-- 433f1d1 ﻿ui(arn): Kiro-inspired IDE shell redesign (0.9.3-os)
-- f00cd62 ﻿feat(arn): admin meter grant + meter_unlimited (0.9.2-os)
-- b7bc248 ﻿fix(arn): expose token balance on GET /api/me and GET /api/tokens/balance
-- a242e2a ﻿fix(arn): token economics durable + idempotent credits (0.9.1-os)
+- 8d1ed74 fix(arn): workspace tokens expose meter_unlimited; empty-state copy in IDE shell
+- 433f1d1 ui(arn): Kiro-inspired IDE shell redesign (0.9.3-os)
+- f00cd62 feat(arn): admin meter grant + meter_unlimited (0.9.2-os)
+- b7bc248 fix(arn): expose token balance on GET /api/me and GET /api/tokens/balance
+- a242e2a fix(arn): token economics durable + idempotent credits (0.9.1-os)
 - aea7cbc docs(arn): restore full BETTERMENT-40 pass journal
-- 54187b9 docs(arn): seal BETTERMENT-40.md — x40 security/UX/docs/tests
+- 54187b9 docs(arn): seal BETTERMENT-40.md - x40 security/UX/docs/tests
 - bda1f42 test(arn): betterment x40 control-plane regressions + token register workspace
-- 7d32e94 fix(arn): betterment x40 deploy honesty — Dockerfile os default, dockerignore, fly mirror gated
-- b9594f3 fix(arn): betterment x40 P0 security — snapshot ACL, outbox tenancy, gateway refund, sha match, register workspace
+- 7d32e94 fix(arn): betterment x40 deploy honesty - Dockerfile os default, dockerignore, fly mirror gated
+- b9594f3 fix(arn): betterment x40 P0 security - snapshot ACL, outbox tenancy, gateway refund, sha match, register workspace
 - 1cfe6ef fix(arn): betterment x40 stranger UX UI passes
 - d6a048a docs(arn): betterment x40 passes 09-21 discovery honesty
 - 55b254f chore(arn): betterment/x40 harness init + OS bench
-- f01516d feat(arn): 0.9.0-os control plane — gateway, HITL, durable store, hub proxy
-- 8b8b2a1 ﻿feat(arn): 0.8.0-os Ops — absorb Conductor + GitDepot into the OS
-- 6268de6 ﻿fix(arn): 0.7.1-os stranger UX — ensure ops without bootstrap
+- f01516d feat(arn): 0.9.0-os control plane - gateway, HITL, durable store, hub proxy
+- 8b8b2a1 feat(arn): 0.8.0-os Ops - absorb Conductor + GitDepot into the OS
+- 6268de6 fix(arn): 0.7.1-os stranger UX - ensure ops without bootstrap
 - 2209a67 fix(arn): allowlist discovery markdown in Docker context
-- 925143a docs(arn): finest agent discovery — AGENTS.md, llms, README, Fly serve
+- 925143a docs(arn): finest agent discovery - AGENTS.md, llms, README, Fly serve
 - df27c73 fix(arn): advertise AG-UI live as opt-in (live_default false)
-- 1b61c0a feat(arn): 0.7.0-os close open — OAuth, live AG-UI, SSO, USDC bond
+- 1b61c0a feat(arn): 0.7.0-os close open - OAuth, live AG-UI, SSO, USDC bond
 - 1e66829 feat(arn): ship 0.6.0-os protocols, hardening, and Outcome Bond
 - 8e116ba feat(arn): ship governed agent platform and product OS
 - cbccb58 ArN wired instance: Cuni protocol (37 actions) + offline evidence pack

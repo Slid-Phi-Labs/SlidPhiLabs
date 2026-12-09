@@ -1,8 +1,8 @@
-"""Floor actions — run in-scope runner commands from chat (stdlib only).
+"""Floor actions - run in-scope runner commands from chat (stdlib only).
 
 Every seat's palette mirrors its charter: read commands run at once,
 writes (approve/merge/deploy/publish/draft/sweep) need an inline YES
-first — enforced here AND by the runners' own gates (--by/--confirm,
+first - enforced here AND by the runners' own gates (--by/--confirm,
 approval receipts), so chat cannot bypass them.
 """
 import json
@@ -63,11 +63,11 @@ def needs_confirm(cmd):
 
 def trim(text, n=60):
     lines = text.splitlines()
-    return text if len(lines) <= n else "\n".join(lines[:n]) + "\n… (%d more)" % (len(lines) - n)
+    return text if len(lines) <= n else "\n".join(lines[:n]) + "\n... (%d more)" % (len(lines) - n)
 
 
 def run(seat, cmd, args, agents_dir=AGENTS, timeout=600):
-    """Run an in-scope command. Returns (ok, output). No confirm here —
+    """Run an in-scope command. Returns (ok, output). No confirm here -
     the caller prompts; this enforces scope only."""
     if seat not in PALETTES or cmd not in PALETTES[seat]:
         return False, "%s cannot %r (in scope: %s)" % (seat, cmd, ", ".join(palette(seat)))

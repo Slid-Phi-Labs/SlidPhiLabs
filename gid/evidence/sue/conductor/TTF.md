@@ -1,4 +1,4 @@
-# Time to first success — conductor
+# Time to first success - conductor
 
 Dated: 2026-11-29.
 

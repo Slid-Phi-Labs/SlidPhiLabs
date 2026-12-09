@@ -1,4 +1,4 @@
-# Time to first success — spl-pay-per-suite
+# Time to first success - spl-pay-per-suite
 
 Dated: 2026-11-29.
 

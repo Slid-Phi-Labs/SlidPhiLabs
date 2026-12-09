@@ -1,6 +1,6 @@
-# Slid Phi Labs — Press kit
+# Slid Phi Labs - Press kit
 
-Updated 2026-12-07. Media contact: Corey Ptaszenski · corey@slidphilabs.com · [@slidphilabs](https://x.com/slidphilabs)
+Updated 2026-12-07. Media contact: Corey Ptaszenski | corey@slidphilabs.com | [@slidphilabs](https://x.com/slidphilabs)
 
 ## Blurb (short)
 
@@ -38,4 +38,4 @@ Do not recolor the mark without asking. Ledger paper `#f7f6f2`, ink `#141413`, s
 
 ## Honesty
 
-No invented ARR, customer counts, or blended “% saved.” Cite dated meters and `/llms.txt` for product facts.
+No invented ARR, customer counts, or blended "% saved." Cite dated meters and `/llms.txt` for product facts.

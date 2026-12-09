@@ -1,5 +1,5 @@
 /**
- * Tool versions 0.1.0 — version lifecycle + pinned resolution.
+ * Tool versions 0.1.0 - version lifecycle + pinned resolution.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, pure: no disk, no network. Each entry carries

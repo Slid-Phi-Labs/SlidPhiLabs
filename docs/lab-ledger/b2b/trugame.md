@@ -1,4 +1,4 @@
-# TruGame — B2B
+# TruGame - B2B
 
 Updated 2026-11-02. Source: packages/trugame-v0.4.
 
@@ -8,5 +8,5 @@ Updated 2026-11-02. Source: packages/trugame-v0.4.
 
 ## History
 
-- 2026-08-20: engine-seats idea (rent retired) — never became a SKU.
+- 2026-08-20: engine-seats idea (rent retired) - never became a SKU.
 - Funnel role never wired to any surface.

@@ -1,4 +1,4 @@
-# NSF pitch packet — redacted completeness checklist (2026-12-08)
+# NSF pitch packet - redacted completeness checklist (2026-12-08)
 
 Generated from the working packet in %TEMP%\nsf-pitch-sections.json.
 **No identifier values are printed here, ever** (EIN/UEI live in the vault).

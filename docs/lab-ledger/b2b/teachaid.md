@@ -1,4 +1,4 @@
-# TEACHAiD — B2B
+# TEACHAiD - B2B
 
 Updated 2026-11-02. Source: residual ledger.
 

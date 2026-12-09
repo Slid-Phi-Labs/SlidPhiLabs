@@ -33,7 +33,7 @@ export function parseStripeSignatureHeader(header) {
 
 /**
  * Verify a Stripe webhook delivery. rawBody: Buffer|string of exact request bytes.
- * Returns { ok:true, t } or { ok:false, reason } — never throws on bad input.
+ * Returns { ok:true, t } or { ok:false, reason } - never throws on bad input.
  */
 export function verifyStripeSignature(rawBody, header, secret, opts = {}) {
   const toleranceSec = Number(opts.toleranceSec ?? DEFAULT_TOLERANCE_SEC);

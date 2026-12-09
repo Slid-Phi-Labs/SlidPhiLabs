@@ -1,11 +1,11 @@
 /**
  * Gun-fire fingerprint store
- * ─────────────────────────────────────────────────────────
- * When a barrel chamber fires, leave a PRINT — never the data.
+ * 
+ * When a barrel chamber fires, leave a PRINT - never the data.
  * dataset_print_id references that print set for later encode
  * (route / method / residual signature), not a data blob.
  *
- * Residual only · public shape · cadence 33·66·999
+ * Residual only | public shape | cadence 33|66|999
  */
 import crypto from "crypto";
 import fs from "fs";
@@ -17,7 +17,7 @@ const STORE_DIR = path.join(__dirname, "../../../lab/fire_prints");
 const STORE_FILE = path.join(STORE_DIR, "print_set.json");
 const MAX_PRINTS = 500;
 
-/** In-memory print set: id → print record (no payload) */
+/** In-memory print set: id -> print record (no payload) */
 const prints = new Map();
 let loaded = false;
 
@@ -48,7 +48,7 @@ function persist() {
       JSON.stringify(
         {
           schema: "spl.fire_print_set.v1",
-          law: "store the print set not the data · encode via dataset_print_id",
+          law: "store the print set not the data | encode via dataset_print_id",
           n: list.length,
           prints: list,
         },
@@ -73,7 +73,7 @@ function fnv1a(str) {
 }
 
 /**
- * Structural fingerprint of data — residual shape, not content.
+ * Structural fingerprint of data - residual shape, not content.
  * Uses profile feats + length + sparse sample of int32 histogram buckets.
  */
 export function structuralPrint(buf, feats = {}) {
@@ -97,7 +97,7 @@ export function structuralPrint(buf, feats = {}) {
       if (buf[i] !== 0) nz++;
     }
     parts.push("nz_frac=" + (samples ? (nz / samples).toFixed(3) : "0"));
-    // int32 magnitude class histogram (0 / small / large) — residual class only
+    // int32 magnitude class histogram (0 / small / large) - residual class only
     if (n >= 8 && n % 4 === 0) {
       let c0 = 0,
         cS = 0,
@@ -125,7 +125,7 @@ export function structuralPrint(buf, feats = {}) {
 }
 
 /**
- * Record a gun fire — print only (path, method, barrel, structural fp).
+ * Record a gun fire - print only (path, method, barrel, structural fp).
  * @returns print record with dataset_print_id
  */
 export function recordFirePrint({
@@ -159,7 +159,7 @@ export function recordFirePrint({
     schema: "spl.fire_print.v1",
     at: new Date().toISOString(),
     op,
-    // THE PRINT SET — no payload
+    // THE PRINT SET - no payload
     print_set: {
       path: routePath || null,
       method: method || null,
@@ -189,7 +189,7 @@ export function recordFirePrint({
       prefer_method: method || null,
       use_print_id: dataset_print_id,
     },
-    law: "fingerprint only · never store the data · encode via dataset_print_id",
+    law: "fingerprint only | never store the data | encode via dataset_print_id",
   };
 
   prints.set(dataset_print_id, print);

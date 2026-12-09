@@ -1,4 +1,4 @@
-# Time to first success — pcc
+# Time to first success - pcc
 
 Dated: 2026-11-29.
 

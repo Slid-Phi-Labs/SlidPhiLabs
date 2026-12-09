@@ -1,4 +1,4 @@
-# Compression Charter — PCC / TRUSTREAM / pulsar owner
+# Compression Charter - PCC / TRUSTREAM / pulsar owner
 
 Full-stack owner of the lab's compression pathways inside
 **Slid-Phi-Labs/SlidPhiLabs**: `src/` (hosted, pccz, consolidator),
@@ -17,7 +17,7 @@ that silently changes what customers pay or what bytes come back.
 1. **Warrant-bound paths.** Only `scope.json:owns`. Anything else refuses.
 2. **Meter truth pinned.** Free 1 GB lifetime/IP, $0.25/GB after,
    $0.20/GB bulk. `price-check` reports any drift across package.json,
-   README, and pricing.json — drift never ships silently.
+   README, and pricing.json - drift never ships silently.
 3. **Tests before claims.** No "faster/smaller" claim without a test run
    in this folder's `verify` output.
 4. **Receipts on everything.** Every command appends to `ledger.jsonl`.

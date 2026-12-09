@@ -1,4 +1,4 @@
-"""Lab Genius — autonomous marketing cycle for Slid Phi Labs.
+"""Lab Genius - autonomous marketing cycle for Slid Phi Labs.
 
 Draft-default. Never publishes, spends, or posts to HN/Fly/Stripe.
 Home override: LAB_GENIUS_HOME. Lab root override: SLIDPHI_LAB_ROOT.
@@ -97,7 +97,7 @@ def cmd_scout(argv):
     ok = False
     text = ""
     if tavily is None:
-        lines.append("Tavily module missing — local priority book only.")
+        lines.append("Tavily module missing - local priority book only.")
         ok = False
     else:
         ok, text = tavily.search(query, note="lab-genius", max_results=5)
@@ -139,7 +139,7 @@ def _products_by_id(book):
 
 
 def cmd_cycle(argv):
-    """Autonomous batch: rank → draft top N → critic → queue."""
+    """Autonomous batch: rank -> draft top N -> critic -> queue."""
     n = 4
     if len(argv) >= 3 and argv[2].isdigit():
         n = max(1, min(12, int(argv[2])))
@@ -254,7 +254,7 @@ def main(argv=None):
     argv = list(argv or sys.argv)
     if len(argv) < 2:
         print(
-            "lab-genius — autonomous lab marketing (draft-default)\n"
+            "lab-genius - autonomous lab marketing (draft-default)\n"
             "  status\n"
             "  scout [query]\n"
             "  rank\n"

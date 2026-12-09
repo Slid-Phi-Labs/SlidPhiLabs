@@ -1,10 +1,10 @@
-# Pricing decisions — 2026-11-22
+# Pricing decisions - 2026-11-22
 
 Branch: `muse/diligence-2026-11` (from `consistency-polish-2026-11-19`).
 Decider: agent, under Corey's delegation to resolve every pricing conflict
 grounded in realistic, comparable-industry pricing. No pricing question was
 put to the owner. Anything that is a missing product fact rather than a
-price is marked `[OWNER TO CONFIRM: …]`, not decided.
+price is marked `[OWNER TO CONFIRM: ...]`, not decided.
 
 ## Sources read (full text, 2026-11-22)
 
@@ -17,16 +17,16 @@ price is marked `[OWNER TO CONFIRM: …]`, not decided.
 - `docs/site/pricing.html`, `docs/site/products.html`, `docs/site/index.html`
   in this checkout (every price extracted).
 - Live Merchant Gate offer: https://agentrider.fly.dev/ (homepage, read in
-  full; the "MERCHANT GATE — BASE" block is on the homepage itself).
+  full; the "MERCHANT GATE - BASE" block is on the homepage itself).
 - Comparable vendor pricing pages, read in full on 2026-11-22 (see
   § Comparables). Used ONLY as a band check. No vendor price was copied.
 
-## Decision 1 — Merchant Gate $11.99/mo vs Rider $12/$49/$199: DISTINCT products
+## Decision 1 - Merchant Gate $11.99/mo vs Rider $12/$49/$199: DISTINCT products
 
 Conflicting values:
 
-- agentrider.fly.dev homepage: "MERCHANT GATE — BASE. Free for 7 days, then
-  $11.99/month" — rider issuance API, L0–L4 clearance levels, unlimited free
+- agentrider.fly.dev homepage: "MERCHANT GATE - BASE. Free for 7 days, then
+  $11.99/month" - rider issuance API, L0-L4 clearance levels, unlimited free
   verification, self-describing 401s, 69 merchant-key status checks/month
   included, then $0.15 each. Stripe-billed.
 - Main site / pricing.json / live catalog: Rider Solo $12/mo, Team $49/mo,
@@ -57,7 +57,7 @@ Open item (not fixable from this branch): agentrider.fly.dev still brands
 itself "Agent^Rider" and shows no Agent Rider Network name. Renaming that
 surface is for whoever owns that deploy; nothing here deploys.
 
-## Decision 2 — Rider annual prices on /pricing: YES, show them
+## Decision 2 - Rider annual prices on /pricing: YES, show them
 
 Conflicting values: the annual SKUs ($120/$490/$1,990) exist in pricing.json
 and are sold by the live catalog (rider-solo-year, rider-team-year,
@@ -65,40 +65,40 @@ rider-fleet-year), but /pricing showed monthly prices only, while rider.html
 already showed both.
 
 Decided: /pricing now shows the annuals in the Rider summary and price line
-("Annual: Solo $120/yr · Team $490/yr · Fleet $1,990/yr (two months free)"
-and "$12 – $199 / mo · $120 – $1,990 / yr").
+("Annual: Solo $120/yr | Team $490/yr | Fleet $1,990/yr (two months free)"
+and "$12 - $199 / mo | $120 - $1,990 / yr").
 
-Arithmetic (verified from pricing.json `math`): 12×$12=$144→$120;
-12×$49=$588→$490; 12×$199=$2,388→$1,990. Uniform rule: annual = 10×
+Arithmetic (verified from pricing.json `math`): 12x$12=$144->$120;
+12x$49=$588->$490; 12x$199=$2,388->$1,990. Uniform rule: annual = 10x
 monthly, i.e. two months free, a 16.7% discount. The check script now
 asserts this rule. The band check supports it: Clerk's annual billing is a
-20% discount ($25→$20/mo) and Auth0's annual billing is ~8% off; 16.7% sits
-inside the standard 10–20% SaaS annual-discount band. The Warrant add-on
+20% discount ($25->$20/mo) and Auth0's annual billing is ~8% off; 16.7% sits
+inside the standard 10-20% SaaS annual-discount band. The Warrant add-on
 annual ($80/yr) was also added to the /pricing Warrant line; the homepage
 already stated it.
 
-## Decision 3 — Rider plan periods on the homepage: every price states its period
+## Decision 3 - Rider plan periods on the homepage: every price states its period
 
-Found: the homepage carousel slide already stated periods ("Solo $12/mo ·
-Team $49/mo · Fleet $199/mo"), but the product card below it showed bare
-numbers ("Solo $12 · Team $49 · Fleet $199").
+Found: the homepage carousel slide already stated periods ("Solo $12/mo |
+Team $49/mo | Fleet $199/mo"), but the product card below it showed bare
+numbers ("Solo $12 | Team $49 | Fleet $199").
 
-Decided: the card now reads "Solo $12/mo · Team $49/mo · Fleet $199/mo".
+Decided: the card now reads "Solo $12/mo | Team $49/mo | Fleet $199/mo".
 No bare Rider price remains on the homepage. The check script asserts the
 period-bearing string.
 
-## Decision 4 — Lab Pass parts total: VERIFIED CORRECT, no page fix needed
+## Decision 4 - Lab Pass parts total: VERIFIED CORRECT, no page fix needed
 
 Claim checked: "parts sum $650; the bundle is $495 (24% off)."
 
 Recomputed from pricing.json: Chamber year $200 + Rider Solo year $120 +
 PSI Meter 1 seat year $250 + Warrant add-on year $80 = $650. Bundle $495.
-Discount = (650−495)/650 = 23.85%, stated as 24% off — correct rounding.
+Discount = (650-495)/650 = 23.85%, stated as 24% off - correct rounding.
 The live catalog blurb ("Parts $650; bundle $495"), /pricing, /products and
 the homepage all state it identically. The check script now asserts the
 parts-sum arithmetic from `math` keys so it cannot drift silently.
 
-## Decision 5 — Rider Ops standalone price: the live catalog wins
+## Decision 5 - Rider Ops standalone price: the live catalog wins
 
 Conflicting values:
 
@@ -106,18 +106,18 @@ Conflicting values:
   included in Rider Fleet. No standalone price." with empty `plans`.
 - Live catalog: `rider-ops-month` $37.00 and `rider-ops-year` $369.00,
   both with Stripe links, blurbs ("Heartbeat + alert when a signed Rider
-  agent goes quiet… Needs a Rider seat").
+  agent goes quiet... Needs a Rider seat").
 
 Decided: Rider Ops IS sold standalone at $37/mo / $369/yr. The catalog is
 what actually charges, so it is the billing truth; the pricing.json note was
 stale. pricing.json (and its hand-synced mirror pricing-data.mjs) now record
 the standalone plans and prices, and the check script asserts them. No
-catalog code was touched (Claude-owned path). Note the $369 annual is 10×
-monthly minus $75 (37×12=$444→$369, a 16.9% discount) — consistent with
-the annual-discount band, not the uniform 10× Rider rule; recorded as
+catalog code was touched (Claude-owned path). Note the $369 annual is 10x
+monthly minus $75 (37x12=$444->$369, a 16.9% discount) - consistent with
+the annual-discount band, not the uniform 10x Rider rule; recorded as
 observed, not harmonized.
 
-## Decision 6 — TeachAid $9/mo "Pro": NOT canonical
+## Decision 6 - TeachAid $9/mo "Pro": NOT canonical
 
 Conflicting values: pricing.json's `disputed` block records a $9/mo Pro
 figure in older holding files vs the $6/mo student price in pricing.json
@@ -128,7 +128,7 @@ $9 price appears anywhere in the three pages checked in this checkout (the
 disputed block's holding-file line numbers are stale).
 
 Decided: the canonical TeachAid prices are student $6/mo, $60/yr, and the
-institutional pilot $2,500 per campus per semester — the values pricing.json
+institutional pilot $2,500 per campus per semester - the values pricing.json
 and the live catalog agree on. The $9 figure is not presented as a price
 anywhere by this change, and the `disputed` block in pricing.json is left
 untouched (its governance reserves the tier question to the owner).
@@ -137,7 +137,7 @@ untouched (its governance reserves the tier question to the owner).
 does it include beyond the student plan?] The check script continues to
 exclude teachaid.html from price assertions.
 
-## Decision 7 — PCC free window: lifetime-once-per-IP is canonical
+## Decision 7 - PCC free window: lifetime-once-per-IP is canonical
 
 Conflicting values: pricing.json `rule`, `suite`, and `products.pcc`
 ("first 1 GB free once per IP address (lifetime, no monthly reset)"),
@@ -145,13 +145,13 @@ Conflicting values: pricing.json `rule`, `suite`, and `products.pcc`
 per IP") say lifetime; the `disputed` block lists pcc.html / wiki wording
 saying monthly.
 
-Decided: lifetime-once-per-IP is canonical — pricing.json and the live
+Decided: lifetime-once-per-IP is canonical - pricing.json and the live
 catalog agree, and pricing.json is the stated source of truth. The
 monthly-wording pages (pcc.html, wiki/pcc.html, .well-known files) are
 outside this task's three pages and were NOT edited; correcting them is a
 follow-up. The `disputed` block is left untouched.
 
-## Decision 8 — Tollkeeper Toll 5 (exactness): NO canonical value
+## Decision 8 - Tollkeeper Toll 5 (exactness): NO canonical value
 
 Conflicting values: products.html states "exactness $0.10" while other pages
 state $0.05 (see pricing.json `disputed`). pricing.json deliberately
@@ -165,7 +165,7 @@ it.
 products.html's $0.10 line was left as-is; harmonizing it before the owner
 rules would present a disputed figure as fact.
 
-### Resolution (Nov 28, 2026 — owner ruled $0.05)
+### Resolution (Nov 28, 2026 - owner ruled $0.05)
 
 Corey ruled $0.05 per check ("`.05 plz`", Nov 28, 2026). Applied the same
 day, all local/unpushed: Toll 5 added to pricing.json
@@ -183,7 +183,7 @@ free-window) are untouched by this ruling.
 ## Other findings (recorded, not all decided)
 
 1. PERsiST Solo annual is a deeper discount than the Rider rule:
-   $13.31/mo vs $99/yr (12×$13.31=$159.72 → $99, a 38% discount). Both
+   $13.31/mo vs $99/yr (12x$13.31=$159.72 -> $99, a 38% discount). Both
    figures are explicit in pricing.json and no page contradicts them, so
    both stand as stated. Observation only.
 2. PERsiST plans (psi-solo / psi-crew / psi-team SKUs in pricing.json)
@@ -191,7 +191,7 @@ free-window) are untouched by this ruling.
    2026-11-22. Open item for Claude: catalog gap or retired plans.
 3. Catalog-only SKUs with no pricing.json entry: sponsor $29, donate
    $29.99, Great Agentic Olympiad entry $1, shard-zip / shard-tsdb support
-   $199. Not conflicts — the catalog sells more than pricing.json
+   $199. Not conflicts - the catalog sells more than pricing.json
    enumerates. The check script covers only prices stated on pages.
 4. Catalog quirks for Claude (read-only findings, catalog code untouched):
    `psi-org`'s `human_stripe` points at `pay?sku=psi-team`, not psi-org;
@@ -200,13 +200,13 @@ free-window) are untouched by this ruling.
    resolves to `chamber-year`.
 5. No legal footer exists on pricing.html in this checkout, and the
    homepage footer links Price list / Pricing / Checkout / MCP / Silesia /
-   Wiki / About / Refunds only — no Terms or Privacy links. The brief's
+   Wiki / About / Refunds only - no Terms or Privacy links. The brief's
    statement that a legal footer was already added could not be verified
    here; nothing was added or redone (legal drafts are a separate task).
 6. Two garbled-character remnants were fixed on /pricing in the same edit:
-   eight `Â·` mojibake kickers → `·`, and "default 2– plan price" → "default
-   2× plan price" (pricing.json states "2x plan price").
-7. Rename scope: "Agent Rider" → "Agent Rider Network" was applied to the
+   eight `|` mojibake kickers -> `|`, and "default 2- plan price" -> "default
+   2x plan price" (pricing.json states "2x plan price").
+7. Rename scope: "Agent Rider" -> "Agent Rider Network" was applied to the
    three pages touched here (pricing.html, products.html, index.html) and
    to `products.rider.name` in pricing.json + pricing-data.mjs. Header
    names (X-Agent-Rider, X-Agent-Warrant), SKUs, aliases, routes, and
@@ -223,10 +223,10 @@ the pages to render prices from pricing.json at load time would touch the
 verified carousel page and the established pattern for no reviewer-visible
 gain. So this change extends the existing guard instead of rewiring: the
 check now asserts the Rider annuals, the Merchant Gate pointer, the
-homepage periods, the Lab Pass arithmetic, the 10× annual rule, the Rider
+homepage periods, the Lab Pass arithmetic, the 10x annual rule, the Rider
 Ops SKUs, and the ARN name on the three touched pages. It passes:
 
-`node docs/site/scripts/check-prices.mjs` → `check-prices: PASS
+`node docs/site/scripts/check-prices.mjs` -> `check-prices: PASS
 (58 canonical assertions, 68 math values, stale scan clean)`
 
 ## Comparables (band check only, full-text reads 2026-11-22)
@@ -244,14 +244,14 @@ What the band check concluded:
   overage rate: realistic for a metered check.
 - ARN Solo $12/mo for 1 identity + 500 verifications is below Clerk Pro
   ($25) and Auth0 Essentials ($35), but those bill human MAU with hosted
-  login UI; ARN bills one agent identity with local signature checks — a
+  login UI; ARN bills one agent identity with local signature checks - a
   different unit with a lower cost basis. The ladder's per-identity price
-  falls with volume ($12 → $4.90 → $1.99 per identity), which is the normal
+  falls with volume ($12 -> $4.90 -> $1.99 per identity), which is the normal
   shape.
 - Stripe's $1.50 human KYC check is a different product (document + selfie
   + third-party data), not a comparable for ARN's cryptographic
-  verification; the 60× gap reflects cost basis, not mispricing.
-- Annual = 10× monthly (16.7% off) sits inside the observed 8–20% band.
+  verification; the 60x gap reflects cost basis, not mispricing.
+- Annual = 10x monthly (16.7% off) sits inside the observed 8-20% band.
 - The $495 bundle at ~24% off parts is a standard bundle discount.
 
 ## Open items for the owner (no price decision needed from Corey)

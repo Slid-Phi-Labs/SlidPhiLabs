@@ -1,4 +1,4 @@
-# Scout / Sniper — smaller and faster
+# Scout / Sniper - smaller and faster
 
 Locked: first DECODE_OK wins. Never claim Fast for Sniper.
 PCCX Op 13/14 do **not** beat current Sniper on Silesia (sao 4.21M vs E 3.66M).
@@ -25,7 +25,7 @@ Scout official line is still **pcc-0.12.1 = 51,498,645**. Do not retag from a mi
 ## Faster Scout (Dial A)
 
 `lb pcc` already:
-- crush-early (`autonoma::crushed`, ~0.12–0.22)
+- crush-early (`autonoma::crushed`, ~0.12-0.22)
 - held-return at 0.65 after non-BWT seat
 - OPEN 0.31 then LZ/LZM/STR/ZMIX/NNC
 
@@ -35,8 +35,8 @@ What still burns wall clock:
 3. `scout-dial-a` exported LBR1_* knobs that `lb pcc` mostly ignores.
 
 Dial:
-- `SCOUT_PROFILE=fast` → `PCC_OPEN_RATIO=0.99` (skip mixer tail)
-- `SCOUT_PROFILE=quality` → `PCC_OPEN_RATIO=0.31` (smaller)
+- `SCOUT_PROFILE=fast` -> `PCC_OPEN_RATIO=0.99` (skip mixer tail)
+- `SCOUT_PROFILE=quality` -> `PCC_OPEN_RATIO=0.31` (smaller)
 
 `splb` must read `PCC_OPEN_RATIO` (patch in GATE_031 / pcc.rs). Until that ships, the env is a no-op and profile is documentation.
 
@@ -50,7 +50,7 @@ Cost is: every `fe_*_apply` that succeeds then a 32 MiB BWT inner.
 Race law to land in `tnssrc.c` / codec picker:
 1. Structural sniff only (record size, ELF/PE magic, even length, text frac). Decline before allocating transform buffers.
 2. At most **one** typed front-end per file + raw modes 0/1/3/5/6/7.
-3. Cap `BWT_BLK` to `min(32MiB, file+64k)` — webster needs 32; dickens/xml do not.
+3. Cap `BWT_BLK` to `min(32MiB, file+64k)` - webster needs 32; dickens/xml do not.
 4. Skip LZM2 when `ascii_frac > 0.92` and `n > 256KiB` (BWT wins those).
 5. Skip WEB3 unless `ascii_frac > 0.85` or HTML/XML magic.
 6. Skip MIPS2 unless EXE/ELF/PE or mozilla-class entropy bands.
@@ -67,9 +67,9 @@ Do not import PCCX try-all, NCA bank, or host xz.
 
 Worth it only on files Scout currently leaves fat (sao / x-ray / ooffice class) **without** running Sniper genes. Cheap detect in `detect.rs`:
 - `arithmetic_u32_le` already flips delta MATCH and kills BWT.
-- Add sao 28-byte record sniff → STR/delta MATCH only, no BWT.
+- Add sao 28-byte record sniff -> STR/delta MATCH only, no BWT.
 
-If Scout needs E numbers, that file should lose first-OK to Sniper at the router — do not make Dial A into E.
+If Scout needs E numbers, that file should lose first-OK to Sniper at the router - do not make Dial A into E.
 
 ## Router
 
@@ -88,4 +88,4 @@ SCOUT_PROFILE=quality ./bin/scout-dial-a c testdata/hello.txt /tmp/h2.pcc
 ```
 
 Silesia: do not publish a new official PCC line from Fast profile.
-Sniper: any race prune must keep VERIFY.json 12/12 and packed ≤ 43,724,575.
+Sniper: any race prune must keep VERIFY.json 12/12 and packed <= 43,724,575.

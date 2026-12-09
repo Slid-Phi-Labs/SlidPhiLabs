@@ -1,5 +1,5 @@
 /**
- * spl-model-pay — model-based dynamic pricing engine.
+ * spl-model-pay - model-based dynamic pricing engine.
  *
  * op cost = model rates x measured tokens; customer price = op x 1.19,
  * rounded DOWN to the cent so the margin can never exceed 19%.
@@ -24,7 +24,7 @@ export function computeOp({ model, input = 0, cached = 0, output = 0 },
                           card = PINNED_CARD) {
   const row = rateFor(card, model);
   const inp = toks(input, 'input');
-  const cac = Math.min(toks(cached, 'cached'), inp); // cached ⊆ input
+  const cac = Math.min(toks(cached, 'cached'), inp); // cached  input
   const out = toks(output, 'output');
   const fresh = inp - cac;
   const parts = {

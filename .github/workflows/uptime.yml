@@ -1,7 +1,7 @@
 name: uptime
 
 # LAB50 step 10. Hourly reachability sweep (a */5 schedule would burn
-# ~8,600 Actions minutes a month — past the free quota — so the <5min
+# ~8,600 Actions minutes a month - past the free quota - so the <5min
 # alert leg belongs to a free external monitor, see UPTIME.md).
 on:
   schedule:

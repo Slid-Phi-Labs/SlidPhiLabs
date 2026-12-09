@@ -1,5 +1,5 @@
 /**
- * residual-governance — PUBLIC STUB ONLY
+ * residual-governance - PUBLIC STUB ONLY
  * Slid Phi Labs commercial product
  * Real engine is not included in this package.
  */

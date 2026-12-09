@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_wrapper_edges.py — offline edge tests for the cuni arm wrappers.
+"""test_wrapper_edges.py - offline edge tests for the cuni arm wrappers.
 
 Cycles 041-060 (Track Cuni Products). No network, no spend.
 Pins: wrapper price/endpoint constants vs manifests; manifest proof
