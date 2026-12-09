@@ -322,3 +322,23 @@ test("a counterparty sees only valid, invalid, expired, or revoked", async () =>
   assert.equal(classifyCounterparty({ valid: false, reason: "revoked_kid" }).verdict, "revoked");
   assert.equal(classifyCounterparty(null).verdict, "invalid");
 });
+
+test("production refuses to sign without WARRANT_SECRET", async () => {
+  const { spawn } = await import("node:child_process");
+  const mod = new URL("./warrant.mjs", import.meta.url).href;
+  const code = `
+    import { issueWarrant } from ${JSON.stringify(mod)};
+    try { issueWarrant({ demo: true }); process.stdout.write("NO_THROW"); }
+    catch (e) { process.stdout.write(String(e.message || e)); }
+  `;
+  const out = await new Promise((resolve, reject) => {
+    const env = { ...process.env, NODE_ENV: "production", WARRANT_DIR: dir };
+    delete env.WARRANT_SECRET;
+    const child = spawn(process.execPath, ["--input-type=module", "-e", code], { env });
+    let buf = "";
+    child.stdout.on("data", (d) => { buf += d; });
+    child.on("close", () => resolve(buf));
+    child.on("error", reject);
+  });
+  assert.match(out, /WARRANT_SECRET is not configured/);
+});

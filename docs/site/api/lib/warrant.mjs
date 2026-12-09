@@ -29,6 +29,9 @@ function dataDir() {
 function secret() {
   const env = (process.env.WARRANT_SECRET || "").trim();
   if (env.length >= 16) return env;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("WARRANT_SECRET is not configured (production refuses the file fallback)");
+  }
   const p = path.join(dataDir(), "secret.txt");
   if (fs.existsSync(p)) return fs.readFileSync(p, "utf8").trim();
   const s = randomBytes(32).toString("hex");
