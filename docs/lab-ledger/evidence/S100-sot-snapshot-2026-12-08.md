@@ -12,10 +12,14 @@ Supersedes S099 (2026-12-07). **No EIN digits here.**
 | EIN / UEI | DPAPI vault (`slidphi-ein`, `slidphi-uei`, `slidphi-delaware-file`) - never in git/chat |
 | Contact | corey@slidphilabs.com |
 
-Open entity gaps: LLC→Inc IP assignment packet still UNSIGNED on disk;
-filed certificate copy should replace the stale draft in
-`SlidPhiLabsInc/certificate-of-incorporation.md` (agent + file number now
-recorded there).
+Entity update: founder and LLC→Inc IP assignments e-signed 2026-12-08
+by Corey Ptaszenski in all capacities; executed packet held locally at
+`SlidPhiLabsInc/signed-2026-12-08/` (not in this public repo), with
+SHA-256 manifest. Open items preserved in the packet: attorney/CPA
+§351 review not asserted, Exhibit 2 consent checks and cash amount
+remain blank. Filed certificate copy should still replace the stale
+draft in `SlidPhiLabsInc/certificate-of-incorporation.md` (agent + file
+number now recorded there).
 
 ## Product priority
 
