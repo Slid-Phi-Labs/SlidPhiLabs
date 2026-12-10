@@ -12,6 +12,8 @@
     ["/hq", "AgentHQ"],
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
+    ["/atlas", "ATLAS"],
+    ["/loops", "Measured Loops"],
     ["/tollkeeper", "Tollkeeper"],
     ["/persist", "PSI"],
     ["/chamber", "Chamber"],
