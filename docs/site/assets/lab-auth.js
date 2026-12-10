@@ -16,14 +16,28 @@
     history.replaceState({}, "", clean);
   }
 
-  // P0-3 fix: the JWT rides in #spl= same-origin ONLY. A cross-origin href
-  // is returned without any token — appending the token there leaked the
-  // session to arbitrary third-party origins.
+  // P0-3 fix: the session token rides in #spl= only to our own sites.
+  // Any other origin gets the link back with no token, so the session can
+  // no longer leak to a third-party site.
+  const LAB_ORIGINS = [
+    "https://www.slidphilabs.com",
+    "https://slidphilabs.com",
+    "https://agentrider.fly.dev",
+    "https://teachaid.fly.dev",
+    "https://spl-cuni-studio.fly.dev",
+    "https://spl-arn.fly.dev",
+    "https://l33tsaas.fly.dev",
+  ];
+  function isLabOrigin(u) {
+    return u.origin === location.origin || LAB_ORIGINS.indexOf(u.origin) !== -1;
+  }
+
   function withToken(href, token) {
     if (!href || !token) return href;
     try {
       const u = new URL(href, location.href);
-      if (u.origin !== location.origin) return u.href;
+      if (u.protocol !== "https:" && u.origin !== location.origin) return u.href;
+      if (!isLabOrigin(u)) return u.href;
       u.hash = "spl=" + encodeURIComponent(token);
       return u.toString();
     } catch {
@@ -119,19 +133,17 @@
     });
   }
 
-  // P0-3 fix (meld decision: relative-path-only + same-origin): a ?next=
-  // value is honored only if it resolves, against the page URL, to this
-  // page's own origin over http/https. Anything else — absolute
-  // cross-origin URLs, protocol-relative URLs, javascript:/data: URLs,
-  // unparseable values — falls back to HOME + "/account". No allowlist to
-  // maintain; legitimate same-origin redirects keep working unchanged.
+  // P0-3 fix: a ?next= value is honored only if it resolves to this page's
+  // own origin or one of our own sites (LAB_ORIGINS) over http/https.
+  // Anything else (other sites, protocol-relative URLs, javascript: or data:
+  // URLs, unparseable values) falls back to HOME + "/account".
   function safeNext(raw) {
     const fallback = HOME + "/account";
     if (!raw) return fallback;
     try {
       const u = new URL(raw, location.href);
-      if (u.origin !== location.origin) return fallback;
       if (u.protocol !== "http:" && u.protocol !== "https:") return fallback;
+      if (!isLabOrigin(u)) return fallback;
       return u.href;
     } catch {
       return fallback;
