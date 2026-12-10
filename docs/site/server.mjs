@@ -167,8 +167,6 @@ const REWRITES = {
   "/warrant/": "/warrant.html",
   "/atlas": "/atlas/index.html",
   "/atlas/": "/atlas/index.html",
-  "/nature-27": "/nature-27/index.html",
-  "/nature-27/": "/nature-27/index.html",
   "/loops": "/loops/index.html",
   "/loops/": "/loops/index.html",
   "/agent-warrant": "/warrant.html",
