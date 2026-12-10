@@ -13,7 +13,6 @@
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
     ["/atlas", "ATLAS"],
-    ["/nature-27", "Nature-27"],
     ["/loops", "Measured Loops"],
     ["/tollkeeper", "Tollkeeper"],
     ["/persist", "PSI"],

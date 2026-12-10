@@ -20,14 +20,11 @@ test("new flagship destinations are routed and discoverable", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const server = readFileSync(join(site, "server.mjs"), "utf8");
   const sitemap = readFileSync(join(site, "sitemap.xml"), "utf8");
-  for (const slug of ["atlas", "nature-27", "loops"]) {
+  for (const slug of ["atlas", "loops"]) {
     assert.equal(existsSync(join(site, slug, "index.html")), true, slug);
     assert.match(server, new RegExp(`"/${slug}": "/${slug}/index.html"`));
     assert.match(sitemap, new RegExp(`https://www\\.slidphilabs\\.com/${slug}</loc>`));
   }
-  const benchmark = JSON.parse(readFileSync(join(site, "nature-27", "benchmark.json"), "utf8"));
-  assert.equal(benchmark.length, 12);
-  assert.equal(benchmark[0].name, "diamond_hub_c");
 });
 
 test("homepage puts proof before payment and links the new destinations", () => {
@@ -37,7 +34,7 @@ test("homepage puts proof before payment and links the new destinations", () => 
   const start = home.indexOf('id="start"');
   const prices = home.indexOf('class="spl-prices"');
   assert.ok(proof >= 0 && start > proof && prices > start);
-  for (const slug of ["atlas", "nature-27", "loops"]) {
+  for (const slug of ["atlas", "loops"]) {
     assert.match(home, new RegExp(`href="/${slug}/"`));
   }
 });
