@@ -163,7 +163,7 @@
         <p class="lede" style="margin:0 0 .85rem">Working code <code>${DEFAULT_CODE}</code> credits <strong>2,000 tokens ($20)</strong> once per ArN account. 1 token = $0.01. Same ledger as <a href="${ARN}/">ArN OS</a>.</p>
         <form class="pay-form spl-pilot-form" id="pilotClaimForm">
           <label for="pilotCode">Trial code</label>
-          <input id="pilotCode" name="code" type="text" value="${prefill}" autocomplete="off" spellcheck="false" required/>
+          <input id="pilotCode" name="code" type="text" value="" autocomplete="off" spellcheck="false" required/>
           <label for="pilotEmail">Email <span class="mute">(ArN account)</span></label>
           <input id="pilotEmail" name="email" type="email" placeholder="you@company.com" autocomplete="username" required/>
           <label for="pilotPassword">Password</label>
@@ -176,6 +176,13 @@
         </form>
         <div class="pay-msg" id="pilotClaimMsg" hidden></div>
       </div>`;
+
+    // P0-2 fix: never interpolate the untrusted ?code=/?promo= value into
+    // innerHTML (attribute breakout -> script execution). The template above
+    // now contains only constants; the prefill is assigned as an input
+    // .value property, which cannot break out of markup.
+    const prefillInput = host.querySelector("#pilotCode");
+    if (prefillInput) prefillInput.value = prefill;
 
     const form = $("#pilotClaimForm", host);
     const msg = $("#pilotClaimMsg", host);
