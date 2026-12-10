@@ -148,7 +148,7 @@
     const meter = document.createElement("a");
     meter.className = "spl-token-meter btn";
     meter.href = "/pay?sku=arn-tokens-10k";
-    meter.title = "Lab meter tokens — 1 token = $0.01";
+    meter.title = "Lab meter tokens - 1 token = $0.01";
     meter.innerHTML = '<span data-spl-token-count>Tokens</span>';
     const buy = document.createElement("a");
     buy.className = "btn btn-primary";
@@ -157,7 +157,7 @@
     const claim = document.createElement("a");
     claim.className = "btn";
     claim.href = "/claim";
-    claim.title = "Pilot trial SPL-ArN-pilot2026 — $20 tokens once";
+    claim.title = "Pilot trial SPL-ArN-pilot2026 - $20 tokens once";
     claim.textContent = "Claim $20";
     cta.insertBefore(meter, cta.firstChild);
     if (!cta.querySelector('a[href="/claim"]')) {
@@ -182,7 +182,7 @@
           const j = await r.json();
           if (j && (j.meter_unlimited || j.unlimited)) {
             const el = meter.querySelector("[data-spl-token-count]");
-            if (el) el.textContent = "∞ tokens";
+            if (el) el.textContent = "inf tokens";
             return;
           }
           if (typeof j.balance === "number") bal = j.balance;

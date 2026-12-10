@@ -1,4 +1,4 @@
-# Pre-release comment request (template — customize per subject, log every send)
+# Pre-release comment request (template - customize per subject, log every send)
 
 Send to: subject or counsel of record + relevant institution press office.
 Method: email + certified mail for principals; email for institutions.
@@ -6,7 +6,7 @@ Window: 14 days. Publish responses verbatim; note non-responses.
 
 ---
 
-Subject: Request for comment — forthcoming report on [CASE-ID topic]
+Subject: Request for comment - forthcoming report on [CASE-ID topic]
 
 Dear [name/counsel],
 

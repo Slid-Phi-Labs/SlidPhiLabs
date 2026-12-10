@@ -1,6 +1,6 @@
 /**
  * POST { action: "signup"|"login", email, password, name? }
- * GET  Authorization: Bearer  → { user }
+ * GET  Authorization: Bearer  -> { user }
  */
 import { cors, signup, login, meFromAuth, issueAgentKey, changePassword, loadUsers, saveUsers, signToken, publicUser } from "./lib/lab-auth.mjs";
 import {

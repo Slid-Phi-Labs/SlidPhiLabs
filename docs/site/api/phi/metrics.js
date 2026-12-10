@@ -1,5 +1,5 @@
 /**
- * GET /api/phi/metrics — marketing "alive" pulse
+ * GET /api/phi/metrics - marketing "alive" pulse
  * Public outcomes only. Cycles/tunes increment in-process (serverless cold resets OK).
  * NCA coat ticks on every process-alive report.
  */
@@ -8,7 +8,7 @@ import { join } from "path";
 import { attachNca, ncaHeaders } from "../lib/nca_infra.mjs";
 
 const FLAGSHIP =
-  "ZRW zeros×10k → 8 B (gzip-9 73 B, brotli-11 13 B) · zeros_1M → 10 B";
+  "ZRW zerosx10k -> 8 B (gzip-9 73 B, brotli-11 13 B) | zeros_1M -> 10 B";
 const TAGLINE = "Compression that knows it is alive.";
 
 // Module-scope counters (warm instance). Cold starts reseed from standings-ish defaults.
@@ -29,7 +29,7 @@ function seedFromStandings() {
       (r) => r.lab === "ZRW" && /zeros_10k/i.test(r.metric || "")
     );
     if (z) {
-      // 40KB raw → lab_value ~8 B  => ratio ~5000
+      // 40KB raw -> lab_value ~8 B  => ratio ~5000
       bytesIn = 40_000;
       bytesOut = 8;
       lastPath = "zrw";
@@ -83,7 +83,7 @@ export default async function handler(req, res) {
 
   const body = {
     brand: "Slid Phi Labs",
-    engine: "SPL Codec / OmniWave · ZRW",
+    engine: "SPL Codec / OmniWave | ZRW",
     alive: true,
     ratio: +ratio.toFixed(4),
     cycles,
@@ -104,7 +104,7 @@ export default async function handler(req, res) {
     host_primary: "https://www.slidphilabs.com",
     tagline: TAGLINE,
     position:
-      "Slid Phi Labs — Exact codecs. Agentic infrastructure. Compression that knows it is alive.",
+      "Slid Phi Labs - Exact codecs. Agentic infrastructure. Compression that knows it is alive.",
     standings: "https://www.slidphilabs.com/standings",
     standings_json: "https://www.slidphilabs.com/standings.json",
     web: "https://www.slidphilabs.com/web",

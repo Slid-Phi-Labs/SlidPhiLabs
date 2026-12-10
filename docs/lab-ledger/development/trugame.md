@@ -1,4 +1,4 @@
-# TruGame — development
+# TruGame - development
 
 Updated 2026-11-02. Source: `packages/trugame-v0.4`, `trugame-demo-30s`.
 

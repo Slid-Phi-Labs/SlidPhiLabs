@@ -1,5 +1,5 @@
 /**
- * GitDepot monthly team invoicing — receipt log in, invoice out.
+ * GitDepot monthly team invoicing - receipt log in, invoice out.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Pure: no disk, no network. The receipt log arrives either as an inline

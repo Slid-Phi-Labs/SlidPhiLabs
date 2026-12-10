@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Software-business scholar runner — status, lookup, brief, review, ledger.
+"""Software-business scholar runner - status, lookup, brief, review, ledger.
 
 Researches pricing/market/competitors, drafts cited memos into briefs/.
 Writes nothing outside scope owns. Home override: BIZ_HOME env var.
@@ -55,7 +55,7 @@ def status(run=sh):
     except OSError:
         names = []
     return "\n".join([
-        "SEAT: software-business — pricing, market, competitors. Proposes only.",
+        "SEAT: software-business - pricing, market, competitors. Proposes only.",
         "BRIEFS: %s" % ", ".join(names),
         "GIT:\n" + (git if ok else "(git unreadable: %s)" % git)])
 
@@ -79,7 +79,7 @@ def brief(topic, post=None):
     os.makedirs(_p("briefs"), exist_ok=True)
     path = _p("briefs", "%s-%s.md" % (time.strftime("%Y-%m-%d", time.gmtime()), slug))
     with open(path, "w", encoding="utf-8") as f:
-        f.write("# Memo (DRAFT — human approves before use): %s\n\n" % topic)
+        f.write("# Memo (DRAFT - human approves before use): %s\n\n" % topic)
         f.write("_Pulled %s. Every figure below needs source + URL + date before use._\n\n" %
                 time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         f.write("```\n%s\n```\n" % out[:4000])

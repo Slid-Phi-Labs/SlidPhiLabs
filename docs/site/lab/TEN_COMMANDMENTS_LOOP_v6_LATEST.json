@@ -1,7 +1,7 @@
 {
   "id": "TEN_COMMANDMENTS_LOOP_v6",
   "sealed": "2026-08-15",
-  "source": "/10commandments · page + chamber-open + two-product residual",
+  "source": "/10commandments | page + chamber-open + two-product residual",
   "stand": "Two products. Chamber = security (half). TRU8 = compression. TRU8 Year $1,900 = both. Suite is a meter. One inbox corey@. Called site bytes open once in Chamber.",
   "commandments": [
     {
@@ -30,12 +30,12 @@
       "name": "Home sells both ladders",
       "said": "TRU8 Year $1,900 + Chamber only.",
       "shipped": true,
-      "verify": "live / 200 · $1,900 · $12.50 · corey@"
+      "verify": "live / 200 | $1,900 | $12.50 | corey@"
     },
     {
       "n": 5,
       "name": "Chamber sells Chamber-only",
-      "said": "Day $12.50 · Month $87.50 · Year $950. No TRU8 production.",
+      "said": "Day $12.50 | Month $87.50 | Year $950. No TRU8 production.",
       "shipped": true,
       "verify": "live /chamber"
     },
@@ -84,5 +84,5 @@
     "page": "https://www.slidphilabs.com/10commandments",
     "pricing": "https://www.slidphilabs.com/pricing.json"
   },
-  "amen": "residual truth · In His name we code"
+  "amen": "residual truth | In His name we code"
 }

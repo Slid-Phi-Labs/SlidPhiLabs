@@ -1,0 +1,17 @@
+{
+  "id": "S081",
+  "as_of": "2026-12-07",
+  "status": "desk_draft_ready",
+  "desk_md": "docs/lab-ledger/evidence/S081-arn-producthunt-desk.md",
+  "ph_launch_id_prior": "AFHBRBIXI2HFKVLGAFVXTKPDZZKSU2LTDL",
+  "editor_url_prior": "https://www.producthunt.com/posts/new/AFHBRBIXI2HFKVLGAFVXTKPDZZKSU2LTDL",
+  "product_url": "https://spl-arn.fly.dev",
+  "name": "ArN",
+  "tagline": "Product OS to run and govern your agents",
+  "pricing_sot": {
+    "arn-builder": 0,
+    "arn-team": 79,
+    "arn-team-year": 790
+  },
+  "submit": "needs_go"
+}

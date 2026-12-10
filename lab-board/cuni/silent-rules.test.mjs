@@ -32,6 +32,7 @@ test("bare Date and a float token amount are silent errors", () => {
 });
 
 test("hot path timed prove: 1000 mixed scans inside a generous budget", (t) => {
+  // Representative ~4 KB corpus: one finding of each rule plus clean code.
   const unit =
     "const price = 19.99;\nconst at = new Date();\n" +
     "const lamports = 1.5;\nconst priceCents = 1999;\n";

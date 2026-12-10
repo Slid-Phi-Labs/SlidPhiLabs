@@ -34,3 +34,5 @@ data/warrant/secret.txt
 
 lab-board/cuni-parse/target/
 
+.betterment/
+LOOP_REPORT.md

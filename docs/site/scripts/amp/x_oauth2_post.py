@@ -108,7 +108,7 @@ def main() -> int:
     tokens = refresh_if_needed(tokens)
     access = tokens.get("access_token")
     if not access:
-        print("No access_token — run x_oauth2_login.py")
+        print("No access_token - run x_oauth2_login.py")
         return 1
     resp = post_tweet(text, access)
     tid = (resp.get("data") or {}).get("id")

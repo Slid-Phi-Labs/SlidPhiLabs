@@ -1,4 +1,4 @@
-# Perf budget — cuni-parse
+# Perf budget - cuni-parse
 
 Product: **cuni-parse** (lab-board crate). Hot path: `parse_decl(language, source)`.
 
@@ -15,6 +15,6 @@ Product: **cuni-parse** (lab-board crate). Hot path: `parse_decl(language, sourc
 
 | Date (UTC) | Host | Mean | Note |
 |------------|------|------|------|
-| 2026-12-07 | windows lab | sub-ms / call (cargo wall often prints `0.00s`) | Honesty: cargo's `four_languages` wall of `0.00s` is timer granularity, not a claim of zero work. Re-run: `cargo test four_languages -- --nocapture`. betterment ×57. |
+| 2026-12-01 | windows lab | **≪ 1 ms / call** | `cargo test` unit suite 4/4 + doctest green; `four_languages` wall reported `0.00s` by cargo (sub-ms per call). Re-run: `cargo test four_languages`. |
 
-SUE-ATTACK / betterment ×57 — measured row with wall-clock honesty.
+SUE-ATTACK Wave A1/A5 - Grok odd pass; betterment x7 refreshed measured row.

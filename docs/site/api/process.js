@@ -1,5 +1,5 @@
 /**
- * POST /api/process — compress then decompress in one call.
+ * POST /api/process - compress then decompress in one call.
  */
 import { decodeFrame, inputToRaw, MAX_RAW } from "./lib/specialist.mjs";
 import { runHostedEncode } from "./lib/hosted-job.mjs";
@@ -47,7 +47,7 @@ export default async function handler(req, res) {
   if (req.method === "GET") {
     return json(res, 200, {
       ok: true,
-      how: "POST same body as /api/compress — encode then decode, report round-trip",
+      how: "POST same body as /api/compress - encode then decode, report round-trip",
       ...codexStamp(),
     });
   }

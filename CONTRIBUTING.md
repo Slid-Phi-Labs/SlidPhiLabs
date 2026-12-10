@@ -9,7 +9,7 @@ Thanks for helping make compression, sealing, and agent identity auditable.
   new prices.
 - No secrets, keys, or tokens in commits, fixtures, or logs. See SECURITY.md.
 - The hosted encoder stays private. The public npm clients are stubs and quote
-  rails — do not ship engine code here.
+  rails - do not ship engine code here.
 
 ## Quick checks
 

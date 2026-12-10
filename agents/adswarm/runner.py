@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AdSwarm runner — draft, critic, approve, schedule, publish.
+"""AdSwarm runner - draft, critic, approve, schedule, publish.
 
 Every action appends a receipt to ledger.jsonl. Publishing refuses
 anything without a human approval receipt or outside the warrant.

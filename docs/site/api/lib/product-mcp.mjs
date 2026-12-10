@@ -4,7 +4,7 @@
  *
  * Every named lab product gets a `spl_<product>` tool with an `op` argument.
  * Engines reuse existing libs; live adapters fail closed when unset.
- * Do not invent prices here — cards point at /pay and pricing.json SKUs.
+ * Do not invent prices here - cards point at /pay and pricing.json SKUs.
  */
 import { createHash } from "node:crypto";
 import { buildDepotReceipt, defaultDepotPrice, DEPOT_FREE_BYTES, DEPOT_OPS } from "./depot-receipts.mjs";
@@ -20,7 +20,7 @@ import { pulsarEncode, pulsarDecode, pulsarBin } from "./pulsar-host.mjs";
 import { dispatchFetch, riderOrigin } from "./call-doors.mjs";
 import { computeQuote } from "../suite-pricing.js";
 
-export const PRODUCT_MCP_VERSION = "1.0.0";
+export const PRODUCT_MCP_VERSION = "1.1.0";
 const SITE = "https://www.slidphilabs.com";
 
 function text(v) {
@@ -64,30 +64,30 @@ export const LAB_PRODUCTS = Object.freeze([
   {
     id: "arn",
     tool: "spl_arn",
-    ops: ["card"],
+    ops: ["card", "discover"],
     page: SITE + "/mcp-service",
-    note: "ArN — Agent Commerce Network — hosted MCP at /mcp (branding ArN, not ACN)",
+    note: "ArN - Agent Commerce Network - hosted MCP at /mcp (branding ArN, not ACN)",
   },
   {
     id: "arp",
     tool: "spl_arp",
     ops: ["layers", "card"],
     page: SITE + "/acp",
-    note: "ArP — Agent Commerce Protocol layers (branding ArP, not ACP/AcP)",
+    note: "ArP - Agent Commerce Protocol layers (branding ArP, not ACP/AcP)",
   },
   {
     id: "rider",
     tool: "spl_rider",
-    ops: ["card"],
+    ops: ["card", "seats"],
     page: SITE + "/rider",
     note: "ES256 agent identity; live host Agent-Rider",
   },
   {
     id: "warrant",
     tool: "spl_warrant",
-    ops: ["card"],
+    ops: ["card", "tools", "seats"],
     page: SITE + "/warrant",
-    note: "Spend mandate — use spl_warrant_* family for issue/verify/reserve/receipt",
+    note: "Spend mandate - use spl_warrant_* family for issue/verify/reserve/receipt",
   },
   {
     id: "chamber",
@@ -101,7 +101,7 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_pcc",
     ops: ["compress", "decompress", "quote", "card"],
     page: SITE + "/pcc",
-    note: "Hosted lossless compression — also spl_compress / spl_quote",
+    note: "Hosted lossless compression - also spl_compress / spl_quote",
   },
   {
     id: "trustream",
@@ -113,9 +113,9 @@ export const LAB_PRODUCTS = Object.freeze([
   {
     id: "cuni",
     tool: "spl_cuni",
-    ops: ["card"],
+    ops: ["card", "tools", "studio"],
     page: SITE + "/cuni",
-    note: "Exactness — use translate/check/audit CuNi tools and cuni_bank",
+    note: "Exactness - use translate/check/audit CuNi tools and cuni_bank",
   },
   {
     id: "psi",
@@ -127,7 +127,7 @@ export const LAB_PRODUCTS = Object.freeze([
   {
     id: "persist",
     tool: "spl_persist",
-    ops: ["card"],
+    ops: ["card", "seats"],
     page: SITE + "/persist",
     note: "Alias surface for PSI persist host docs",
   },
@@ -185,12 +185,12 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_teachaid",
     ops: ["card"],
     page: SITE + "/teachaid",
-    note: "TeachAid product card",
+    note: "Suspended residual campus app - not on sale; host stopped",
   },
   {
     id: "labpass",
     tool: "spl_labpass",
-    ops: ["card"],
+    ops: ["card", "seats"],
     page: SITE + "/lab-pass",
     note: "Seat bundle SKU card",
   },
@@ -206,7 +206,7 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_tollkeeper",
     ops: ["list", "card"],
     page: SITE + "/rider",
-    note: "Rider toll tools — call pcc-compress, exactodds-draw, chamber-seal, …",
+    note: "Rider toll tools - call pcc-compress, exactodds-draw, chamber-seal, ...",
   },
   {
     id: "arn_mcp",
@@ -441,7 +441,7 @@ async function callPcc(op, args, req, deps) {
   if (op === "card") {
     return cardFor("pcc", {
       free: "first 1 GB once per address (lifetime)",
-      after: "$0.25/GB suite after-rate on pps; compress door may differ — use spl_quote",
+      after: "$0.25/GB suite after-rate on pps; compress door may differ - use spl_quote",
     });
   }
   if (op === "quote") {
@@ -481,12 +481,12 @@ export const PRODUCT_TOOLS = Object.freeze([
     },
     ["product", "op"],
   ),
-  tool("spl_arn", "ArN product door (Agent Commerce Network). op=card. Alias: spl_acn.", { op: opProp(["card"]) }, ["op"]),
-  tool("spl_acn", "Alias for spl_arn (ArN). Prefer spl_arn.", { op: opProp(["card"]) }, ["op"]),
+  tool("spl_arn", "ArN product door (Agent Commerce Network). op=card|discover. Alias: spl_acn.", { op: opProp(["card", "discover"]) }, ["op"]),
+  tool("spl_acn", "Alias for spl_arn (ArN). Prefer spl_arn.", { op: opProp(["card", "discover"]) }, ["op"]),
   tool("spl_arp", "ArP product door (Agent Commerce Protocol). op=layers|card. Alias: spl_acp.", { op: opProp(["layers", "card"]) }, ["op"]),
   tool("spl_acp", "Alias for spl_arp (ArP). Prefer spl_arp.", { op: opProp(["layers", "card"]) }, ["op"]),
-  tool("spl_rider", "Rider product door. op=card. Issue/verify live on Agent-Rider; warrants use spl_warrant_*.", { op: opProp(["card"]) }, ["op"]),
-  tool("spl_warrant", "Warrant product door. op=card. Runtime: spl_warrant_issue/verify/reserve/release/receipt.", { op: opProp(["card"]) }, ["op"]),
+  tool("spl_rider", "Rider product door. op=card|seats. Issue/verify live on Agent-Rider; warrants use spl_warrant_*.", { op: opProp(["card", "seats"]) }, ["op"]),
+  tool("spl_warrant", "Warrant product door. op=card|tools|seats. Runtime: spl_warrant_issue/verify/reserve/release/receipt.", { op: opProp(["card", "tools", "seats"]) }, ["op"]),
   tool(
     "spl_chamber",
     "Chamber product door. op=seal|open|card. seal needs obj + key_hex; open needs envelope + key_hex.",
@@ -520,14 +520,14 @@ export const PRODUCT_TOOLS = Object.freeze([
     },
     ["op"],
   ),
-  tool("spl_cuni", "CuNi product door. op=card. Runtime verbs: translate, check, audit, cuni_bank, …", { op: opProp(["card"]) }, ["op"]),
+  tool("spl_cuni", "CuNi product door. op=card|tools|studio. Runtime verbs: translate, check, audit, cuni_bank, ...", { op: opProp(["card", "tools", "studio"]) }, ["op"]),
   tool(
     "spl_psi",
     "PSI / Meter product door. op=card|seats. Source is commercial/private; seats via psi-meter SKUs.",
     { op: opProp(["card", "seats"]) },
     ["op"],
   ),
-  tool("spl_persist", "PERsiST page door. op=card. Same seat story as spl_psi.", { op: opProp(["card"]) }, ["op"]),
+  tool("spl_persist", "PERsiST page door. op=card|seats. Same seat story as spl_psi.", { op: opProp(["card", "seats"]) }, ["op"]),
   tool(
     "spl_gitdepot",
     "GitDepot product door. op=card|quote|receipt|publish|retrieve|list. Live publish/retrieve need GITDEPOT_URL + GITDEPOT_KEY (or endpoint/key args).",
@@ -596,8 +596,8 @@ export const PRODUCT_TOOLS = Object.freeze([
     { op: opProp(["validate_slug", "card"]), slug: { type: "string" }, name: { type: "string" } },
     ["op"],
   ),
-  tool("spl_teachaid", "TeachAid product door. op=card.", { op: opProp(["card"]) }, ["op"]),
-  tool("spl_labpass", "Lab Pass product door. op=card.", { op: opProp(["card"]) }, ["op"]),
+  tool("spl_teachaid", "TeachAid product door. op=card. Suspended residual - not on sale.", { op: opProp(["card"]) }, ["op"]),
+  tool("spl_labpass", "Lab Pass product door. op=card|seats.", { op: opProp(["card", "seats"]) }, ["op"]),
   tool("spl_trugame", "TRUgame product door. op=card.", { op: opProp(["card"]) }, ["op"]),
   tool(
     "spl_tollkeeper",
@@ -654,12 +654,15 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
     case "products":
       return dispatchProductTool("spl_products", {}, req, deps);
     case "arn":
-      if (op === "card") {
+      if (op === "card" || op === "discover") {
         return cardFor("arn", {
           brand: "ArN",
           endpoint: SITE + "/mcp",
+          card: SITE + "/.well-known/mcp/server-card.json",
+          page: SITE + "/mcp-service",
           version: "streamable-http",
           note: "ArN (not ACN)",
+          discover: op === "discover",
         });
       }
       break;
@@ -682,15 +685,20 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
       }
       break;
     case "rider":
-      if (op === "card") {
+      if (op === "card" || op === "seats") {
         return cardFor("rider", {
           host: riderOrigin(),
           related_tools: ["spl_warrant_issue", "spl_agentic_plan", "spl_agentic_run"],
+          seats: {
+            "rider-solo": { usd: 12, period: "month", pay: SITE + "/pay?sku=rider-solo" },
+            "rider-team": { usd: 49, period: "month", pay: SITE + "/pay?sku=rider-team" },
+            "rider-fleet": { usd: 199, period: "month", pay: SITE + "/pay?sku=rider-fleet" },
+          },
         });
       }
       break;
     case "warrant":
-      if (op === "card") {
+      if (op === "card" || op === "tools" || op === "seats") {
         return cardFor("warrant", {
           tools: [
             "spl_warrant_issue",
@@ -699,6 +707,10 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
             "spl_warrant_release",
             "spl_warrant_receipt",
           ],
+          seats: {
+            "warrant-addon": { usd: 8, period: "month", pay: SITE + "/pay?sku=warrant-addon" },
+            "warrant-addon-year": { usd: 80, period: "year", pay: SITE + "/pay?sku=warrant-addon-year" },
+          },
         });
       }
       break;
@@ -709,10 +721,13 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
     case "trustream":
       return callTrustream(op, args);
     case "cuni":
-      if (op === "card") {
+      if (op === "card" || op === "tools" || op === "studio") {
         return cardFor("cuni", {
           tools: ["cuni_bank", "translate", "check", "audit", "ingest", "money", "time", "chain", "ship", "parity"],
           studio: "https://spl-cuni-studio.fly.dev/",
+          seats: {
+            "cuni-exception": { usd: 490, period: "year", pay: SITE + "/pay?sku=cuni-exception" },
+          },
         });
       }
       break;
@@ -725,13 +740,24 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
             "psi-org": { usd: 199, period: "month", pay: SITE + "/pay?sku=psi-org" },
             "psi-embed-grant": { usd: 990, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
           },
-          source: "private commercial — https://github.com/Slid-Phi-Labs/psi (private)",
-          interlink: "local mesh under ~/.psi/a2a — not exposed on this MCP host",
+          source: "private commercial - https://github.com/Slid-Phi-Labs/psi (private)",
+          interlink: "local mesh under ~/.psi/a2a - not exposed on this MCP host",
         });
       }
       break;
     case "persist":
-      if (op === "card") return cardFor("persist", { alias_of: "psi", tool: "spl_psi" });
+      if (op === "card" || op === "seats") {
+        return cardFor("persist", {
+          alias_of: "psi",
+          tool: "spl_psi",
+          seats: {
+            "psi-meter": { usd: 25, period: "month", pay: SITE + "/pay?sku=psi-meter" },
+            "psi-meter-year": { usd: 250, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
+            "psi-org": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-org" },
+            "psi-embed-grant": { usd: 490, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
+          },
+        });
+      }
       break;
     case "gitdepot":
       return callGitdepot(op, args);
@@ -752,17 +778,27 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
       if (op === "validate_slug") return validateSlug(args.slug || args.name);
       break;
     case "teachaid":
-      if (op === "card") return cardFor("teachaid", { fly: "teachaid (historical)" });
+      if (op === "card") {
+        return cardFor("teachaid", {
+          fly: "teachaid (historical)",
+          status: "suspended",
+          on_sale: false,
+          note: "Residual campus app - host stopped; not on sale",
+        });
+      }
       break;
     case "labpass":
-      if (op === "card") {
+      if (op === "card" || op === "seats") {
         return cardFor("labpass", {
-          note: "Bundle seat — buy via /pay and catalog; includes product doors per grant",
+          note: "Bundle seat - buy via /pay and catalog; includes product doors per grant",
+          seats: {
+            "lab-pass": { usd: 899, period: "year", pay: SITE + "/pay?sku=lab-pass", tokens: 89900 },
+          },
         });
       }
       break;
     case "trugame":
-      if (op === "card") return cardFor("trugame", { sku: "undecided — see catalog" });
+      if (op === "card") return cardFor("trugame", { sku: "undecided - see catalog" });
       break;
     case "tollkeeper":
       if (op === "card" || op === "list") {

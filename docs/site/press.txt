@@ -17,8 +17,8 @@ never comes back larger. Restore is the same host.
 DUAL LICENSE (compression family)
 PCC, pulsar, CuNi, and related public trees are available two ways: open
 terms, or a paid commercial grant to ship inside a closed product. A PCC
-seat is the grant for hosted use. pulsar’s closed-product grant is $490/year.
-CuNi’s is $490/year. Chamber, Rider, and Warrant seats cover theirs. PSI is
+seat is the grant for hosted use. pulsar's closed-product grant is $490/year.
+CuNi's is $490/year. Chamber, Rider, and Warrant seats cover theirs. PSI is
 commercial-only (not an AGPL offer). PERsiST rates are unset and not collected.
 
 NPM CLIENTS (not the encoder)
@@ -33,14 +33,14 @@ NPM CLIENTS (not the encoder)
 
 .PCC ARCHIVE
 A .pcc file is our zip: many files, one container, our compression inside.
-POST /api/archive  → archive.pcc
-POST /api/unarchive → the files
-npm zip() / unzip() · lb zip out.pcc folder/
+POST /api/archive  -> archive.pcc
+POST /api/unarchive -> the files
+npm zip() / unzip() | lb zip out.pcc folder/
 
 PRICE
   First 1 GB free once per IP
   Then: $0.25 per GB, $1 card minimum
-  PCC metered $0.25/GB · Pro $25/mo (100 GB) · Pro year $250
+  PCC metered $0.25/GB | Pro $25/mo (100 GB) | Pro year $250
   TRUSTREAM live logs sit on the same plan
 
 PULSAR
@@ -48,10 +48,10 @@ Free lossless compressor you run on your own machine (Linux binary and
 source). Closed-product embed: $490/year.
 
 ALSO ON THE CATALOG
-  Chamber     two-key JSON seal                 $20/month · $200/year
-  Agent-Rider signed agent identity             Solo $12/mo · Team $49/mo · Fleet $199/mo
-  Warrant     mandate + receipts on a Rider     $8/month · $80/year on Solo; included in Team and Fleet
-  CuNi        write once; Python/Go/JS match    studio $0 · hosted calls $0.05 to $1.00 · exception $490/year
+  Chamber     two-key JSON seal                 $20/month | $200/year
+  Agent-Rider signed agent identity             Solo $12/mo | Team $49/mo | Fleet $199/mo
+  Warrant     mandate + receipts on a Rider     $8/month | $80/year on Solo; included in Team and Fleet
+  CuNi        write once; Python/Go/JS match    studio $0 | hosted calls $0.05 to $1.00 | exception $490/year
 
 LINKS
   Product  https://www.slidphilabs.com/pcc

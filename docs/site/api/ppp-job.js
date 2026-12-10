@@ -1,6 +1,6 @@
 /**
- * PPP job intake — POST /api/ppp-job
- * SPL Pay Per Suite job intake — after payment, customer submits project metadata (+ optional small sample).
+ * PPP job intake - POST /api/ppp-job
+ * SPL Pay Per Suite job intake - after payment, customer submits project metadata (+ optional small sample).
  * Logs to Notion Notes when NOTION_TOKEN is set. Does not run private engines.
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
@@ -109,7 +109,7 @@ async function handler(req, res) {
   const note = clean(body.note, 800);
   const sampleHint = clean(body.sampleHint || body.sample_hint || "", 400);
 
-  const title = `SPL-PPS ${id} · ${op} · ${tool}`;
+  const title = `SPL-PPS ${id} | ${op} | ${tool}`;
   const detail = [
     `Service: SPL Pay Per Suite
 Job: ${id}`,

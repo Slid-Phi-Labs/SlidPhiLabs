@@ -1,6 +1,6 @@
 /**
- * POST /api/compress — hosted compression. Same engine as /api/specialist.
- * Zeros → 8 B. Else min() of every own pathway on this host (or store).
+ * POST /api/compress - hosted compression. Same engine as /api/specialist.
+ * Zeros -> 8 B. Else min() of every own pathway on this host (or store).
  */
 import { inputToRaw, machineCard, MAX_RAW } from "./lib/specialist.mjs";
 import { paidCors } from "./lib/cors.mjs";
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
       ok: true,
       path: "hosted-compression",
       ...machineCard(),
-      pair: "POST /api/decompress · full loop POST /api/process",
+      pair: "POST /api/decompress | full loop POST /api/process",
       usage: meterSnapshot(req),
       ...codexStamp({ half: "compress" }),
     });
@@ -59,7 +59,7 @@ export default async function handler(req, res) {
     return json(res, 405, { ok: false, error: "POST only" });
   }
 
-  // Agent license bridge: a valid x402 claim (Bearer spl1.…) counts as the
+  // Agent license bridge: a valid x402 claim (Bearer spl1....) counts as the
   // seat for metering. Bad/expired claim -> honest 401, never silent free-tier.
   const seat = applyClaimSeat(req);
   if (!seat.ok && seat.tokenPresent) {

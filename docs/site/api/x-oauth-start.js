@@ -1,6 +1,6 @@
 /**
  * GET /api/x-oauth-start
- * PKCE verifier embedded in signed `state` (no cookie — survives X redirect).
+ * PKCE verifier embedded in signed `state` (no cookie - survives X redirect).
  */
 import crypto from "crypto";
 import { logInternal } from "./lib/http-fail.mjs";

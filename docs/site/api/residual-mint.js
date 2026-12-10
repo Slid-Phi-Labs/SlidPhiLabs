@@ -32,7 +32,7 @@ async function handler(req, res) {
         suite: { free_gb: FREE_GB, then: "$0.25/GB after first 1 GB free once per address (lifetime)", path: SUITE },
         chamber: { trial_h: 24, plans: CHAMBER, path: LICENSE },
       },
-      post: { door: "suite|chamber", gb_used: 120.5, user_id: "…", plan: "year" },
+      post: { door: "suite|chamber", gb_used: 120.5, user_id: "...", plan: "year" },
     });
   }
   if (req.method !== "POST") return json(res, 405, { ok: false, error: "POST" });

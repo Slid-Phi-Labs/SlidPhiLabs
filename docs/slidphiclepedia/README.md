@@ -1,13 +1,13 @@
-# Slidphiclepedia — standing Tavily ingest
+# Slidphiclepedia - standing Tavily ingest
 
 Standing rule (operator-set, 2026-10-28): everything ever pulled out of the
 Tavily API lands here. No pull evaporates in chat.
 
 ## Layout
 
-- `pulls.jsonl` — one JSON record per retrieved result. Append-only.
-- `index.md` — human-browsable grouped index of pulls.
-- `README.md` — this file: the rule and the record schema.
+- `pulls.jsonl` - one JSON record per retrieved result. Append-only.
+- `index.md` - human-browsable grouped index of pulls.
+- `README.md` - this file: the rule and the record schema.
 
 ## Record schema
 

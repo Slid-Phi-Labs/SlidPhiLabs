@@ -1,0 +1,27 @@
+{
+  "id": "S027",
+  "as_of": "2026-12-07T00:14:02Z",
+  "path": "C:\\Users\\ptasz\\psi\\HN-SHOWHN.md",
+  "refreshed": true,
+  "meters_source": "python persist/scoreboard.py --json @ 2026-12-07T00:10Z",
+  "meters": {
+    "cache_hit_pct": 95.93,
+    "cost_basis_pct": 85.0,
+    "plan22_avoid_pct": 0.0274,
+    "sessions": 42,
+    "diet": "-31.4%",
+    "weights": {
+      "CACHED_X": 0.1,
+      "OUTPUT_X": 3.0,
+      "AVOIDED_X": 1.0
+    }
+  },
+  "seats_in_paste": {
+    "meter": "79/790",
+    "org": 199,
+    "embed": 990,
+    "persist": "0.25 + 1.00/1M"
+  },
+  "posted": false,
+  "note": "Paste refreshed locally. HN post remains Corey/ship_go gated."
+}

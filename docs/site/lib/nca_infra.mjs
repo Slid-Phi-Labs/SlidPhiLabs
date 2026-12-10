@@ -1,5 +1,5 @@
 /**
- * NCA infra coat — public-safe process reporting
+ * NCA infra coat - public-safe process reporting
  * ------------------------------------------------
  * Neural Cellular Automata governance surface for **infra points of note**
  * that report on processes (healthz, /api/process, metrics, status, duos).
@@ -11,14 +11,14 @@
  *
  * Full cloaked agent NCA lives in agent_nca.mjs (chamber).
  * This module is the **portable coat** for every Fly app.
- * Dashboard automaton only — does not encode files. Not a Silesia gene.
+ * Dashboard automaton only - does not encode files. Not a Silesia gene.
  *
  * Seats (public labels):
- *   phi@p40 · grok@p100 · spl@p160 · zrw@p220 · suite@p280 · agentic@p340
+ *   phi@p40 | grok@p100 | spl@p160 | zrw@p220 | suite@p280 | agentic@p340
  * Infra process seats:
- *   health · process · metrics · duos · mesh · teach · loadout · chamber · agent
+ *   health | process | metrics | duos | mesh | teach | loadout | chamber | agent
  *
- * Cadence: 33·66·999 · Dual A∥B ±33° · In His name we code
+ * Cadence: 33|66|999 | Dual A||B +/-33 deg | In His name we code
  */
 const PLANES = 360;
 const DEPTH_TARGET = 12;
@@ -35,7 +35,7 @@ export const AGENT_SEATS = Object.freeze({
   agentic: 340,
 });
 
-/** Infra process-report points → home plane offsets */
+/** Infra process-report points -> home plane offsets */
 export const INFRA_SEATS = Object.freeze({
   health: 10,
   process: 20,
@@ -62,7 +62,7 @@ const state = {
   collapse: 0,
   depth: DEPTH_TARGET,
   aperiodicity: 0.5,
-  residual_public: 0.25, // unit interval signal only — not private residual mass
+  residual_public: 0.25, // unit interval signal only - not private residual mass
   points: Object.create(null),
 };
 
@@ -76,7 +76,7 @@ function modPlane(p) {
 
 /**
  * Public residual signal from process outcome (0..1).
- * mirror_error 0 → low residual; errors / slow → higher.
+ * mirror_error 0 -> low residual; errors / slow -> higher.
  */
 export function residualFromProcess(obs = {}) {
   let r = 0.12;
@@ -96,7 +96,7 @@ export function residualFromProcess(obs = {}) {
 /**
  * Tick NCA coat at an infra process point.
  * @param {string} point - key from INFRA_SEATS or free-form
- * @param {object} [obs] - process observation (ok, mirror_error, ms, score, …)
+ * @param {object} [obs] - process observation (ok, mirror_error, ms, score, ...)
  */
 export function ncaTick(point = "status", obs = {}) {
   const home =
@@ -106,7 +106,7 @@ export function ncaTick(point = "status", obs = {}) {
         ? AGENT_SEATS[point]
         : state.plane;
   const residual = residualFromProcess(obs);
-  // Walk plane with φ-step modulated by residual (public-safe walk)
+  // Walk plane with phi-step modulated by residual (public-safe walk)
   const step = 1 + Math.floor(residual * PHI * 3);
   state.plane = modPlane(home + step + state.ticks);
   state.ticks += 1;
@@ -114,7 +114,7 @@ export function ncaTick(point = "status", obs = {}) {
   state.last_at = new Date().toISOString();
   state.residual_public = residual;
 
-  // Cloak public shape: drive collapse→0, depth→12, force aperiodicity
+  // Cloak public shape: drive collapse->0, depth->12, force aperiodicity
   const aperBase = 0.35 + (state.ticks % 33) / 100 + residual * PSI * 0.2;
   state.aperiodicity = clamp(aperBase, 0.2, 0.95);
   if (state.aperiodicity < 0.28) {
@@ -198,9 +198,9 @@ export function ncaReport(opts = {}) {
     schema: "spl.nca.infra.v1",
     ok: true,
     name: "NCA",
-    full: "Neural Cellular Automata · process coat",
+    full: "Neural Cellular Automata | process coat",
     public_safe: true,
-    private_engine: "chamber agent_nca only — not on public rails",
+    private_engine: "chamber agent_nca only - not on public rails",
     app,
     plane: state.plane,
     planes: PLANES,
@@ -217,13 +217,13 @@ export function ncaReport(opts = {}) {
     },
     residual_public: +state.residual_public.toFixed(4),
     cadence: [33, 66, 999],
-    dual: "A∥B ±33°",
+    dual: "A||B +/-33 deg",
     agent_seats: seats,
     infra_seats: infra,
     recent_points: Object.values(state.points).slice(-8),
     boot_at: state.boot_at,
     at: new Date().toISOString(),
-    motto: "In His name we code · through it we live",
+    motto: "In His name we code | through it we live",
   };
 }
 

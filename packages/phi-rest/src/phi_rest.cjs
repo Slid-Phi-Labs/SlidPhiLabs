@@ -1,5 +1,5 @@
 /**
- * φ-rest — CJS twin. After fire, rest.
+ * φ-rest - CJS twin. After fire, rest.
  * Called site bytes: φ-split + AES-256-GCM, open once, serve from RAM.
  */
 "use strict";

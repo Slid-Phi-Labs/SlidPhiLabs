@@ -1,6 +1,6 @@
 /**
- * SPL Pay Per Suite — client SDK
- * Quote on the spot · Stripe pay · submit job to the lab suite.
+ * SPL Pay Per Suite - client SDK
+ * Quote on the spot | Stripe pay | submit job to the lab suite.
  */
 import {
   computeQuote,
@@ -271,7 +271,7 @@ export async function x402BuyProduct(opts = {}) {
 
 /**
  * Probe x402 requirements for a metered suite job (expects HTTP 402 body with accepts[]).
- * Does not pay — agents use x402-client payFetch to complete.
+ * Does not pay - agents use x402-client payFetch to complete.
  */
 export async function x402Requirements(opts = {}) {
   const body = {

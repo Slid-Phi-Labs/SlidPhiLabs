@@ -10,7 +10,7 @@
   "cash_product": "pcc-pro",
   "agent_os": "https://spl-arn.fly.dev",
   "pricing_sot": "https://www.slidphilabs.com/pricing.json",
-  "one_liner": "Tools that check. ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo · Org $199 · Embed $990/product/yr). CuNi co-lead (Studio $0; check $0.05). Rider Solo $12–Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $20/$200. PCC $0.25/GB after 1 GB once per address. AwLPay 0.5% free tier.",
+  "one_liner": "Tools that check. ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr). CuNi co-lead (Studio $0; check $0.05). Rider Solo $12-Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $20/$200. PCC $0.25/GB after 1 GB once per address. AwLPay 0.5% free tier.",
   "auth": {
     "signup": "https://www.slidphilabs.com/signup",
     "login": "https://www.slidphilabs.com/login",
@@ -59,7 +59,7 @@
       },
       "pricing": {
         "trial": "24-hour try, then a cloak license",
-        "open_policy": "keys_only — already-sealed blobs do not expire",
+        "open_policy": "keys_only - already-sealed blobs do not expire",
         "chamber-month": "$20 / month cloak license",
         "chamber-year": "$200 / year cloak license"
       }
@@ -74,7 +74,7 @@
         "specialist": "https://www.slidphilabs.com/specialist",
         "npm": "https://www.npmjs.com/package/@cptasz13/tru8"
       },
-      "claim": "1 000 000 zeros → 8 B, round-trip",
+      "claim": "1 000 000 zeros -> 8 B, round-trip",
       "note": "TRU8 packs all-zero data to 8 bytes and restores it. Public zeros specialist."
     },
     "olympiad": {

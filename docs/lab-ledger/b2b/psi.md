@@ -1,4 +1,4 @@
-# psi — B2B
+# psi - B2B
 
 Updated 2026-11-02. Source: SELL-KIT.md, licensing.json.
 

@@ -6,7 +6,7 @@ async function main() {
   pres.layout = "WIDE";
   pres.author = "Slid Phi Labs";
   pres.title = "Slid Phi Labs";
-  pres.subject = "Papermark pitch — the lab";
+  pres.subject = "Papermark pitch - the lab";
 
   const C = {
     bg: "07111A",
@@ -128,9 +128,9 @@ async function main() {
       });
     });
     const plans = [
-      ["$25", "a seat a month", "250,000 logged calls included, then $2 per 100,000. Free: 1 seat, 10,000 calls a month, 7-day retention."],
-      ["$250", "a seat a year", "Same allowance, paid once. SKU psi-meter-year."],
-      ["$79", "PSI Org a month", "A crew on one bill. Quarterly audits, enforced caps, cache discipline."],
+      ["$79", "a seat a month", "500 sessions + 50M tokens saved/mo included; then PERsiST rates. Free: 1 seat, 10,000 calls a month, 7-day retention."],
+      ["$790", "a seat a year", "Same allowance, paid once. SKU psi-meter-year."],
+      ["$199", "PSI Org a month", "2500 sessions + 250M tokens saved. A crew on one bill. Caps + cache discipline."],
     ];
     plans.forEach((p, i) => {
       const y = 2.25 + i * 1.45;
@@ -388,11 +388,11 @@ async function main() {
       ["Rider", "Solo $12    Team $49    Fleet $199 a month"],
       ["Warrant", "$8 a month on Solo, $80 a year. Included in Team and Fleet."],
       ["CuNi", "$0.05 to $1.00 a call. Studio $0. Closed app $490 a year."],
-      ["PSI", "$25 a seat a month. $250 a year. Org $79 a month."],
+      ["PSI", "$79 a seat a month. $790 a year. Org $199 a month. Embed $990 a year."],
       ["Chamber", "$20 a month. $200 a year."],
       ["Quikgater", "$0.02 a fetch after the first 100 in a month. Cap defaults to $10."],
       ["ACP", "$0 open standard. Conformant certification $990 once."],
-      ["Lab Pass", "$495 a year. Chamber, Rider Solo, one PSI seat, Warrant. Parts sum $650."],
+      ["Lab Pass", "$899 a year. Chamber, Rider Solo, one PSI seat, Warrant. Parts sum $1,190."],
     ];
     rows.forEach((r, i) => {
       const y = 1.22 + i * 0.68;
@@ -435,7 +435,7 @@ async function main() {
       x: 0.95, y: 4.0, w: 11.2, h: 0.85,
       fontFace: "Calibri", fontSize: 18, color: C.ink, margin: 0,
     });
-    s.addText("Slid Phi Labs LLC    New Jersey    formed 16 Oct 2026    entity 0451545324\nCorey Ptaszenski    corey@slidphilabs.com    slidphilabs.com    TeachAid is live", {
+    s.addText("Slid Phi Labs, Inc.    Delaware    formed 2 Nov 2026    file 10826980\nCorey Ptaszenski    corey@slidphilabs.com    slidphilabs.com", {
       x: 0.7, y: 5.45, w: 11.5, h: 0.7,
       fontFace: "Calibri", fontSize: 15, color: C.mute, margin: 0,
     });

@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/discovery — grouped discovery route (registry, directory,
+ * GET|POST /api/discovery - grouped discovery route (registry, directory,
  * templates, messaging, transport, compose).
  *
  * Dispatches by `action` (query for GET, body or query for POST):

@@ -1,5 +1,5 @@
 /**
- * Private bench 0.1.0 — held-out suite runner (same 4-suite SHAPE as benchhaus).
+ * Private bench 0.1.0 - held-out suite runner (same 4-suite SHAPE as benchhaus).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Held-out by construction: NO fixtures are bundled here. Fixtures arrive
@@ -13,11 +13,11 @@
  * weights renormalized (NO imputation). Result provenance is always
  * "held-out:" + source.
  *
- * Attestation: `verified` is true ONLY when the adapter attests the run —
+ * Attestation: `verified` is true ONLY when the adapter attests the run -
  * pass `attest: true`, or an `attest(digest)` function returning truthy
  * (it receives the result digest for countersigning). Without attestation
  * the run still scores, but reports `verified: false` plus
- * `attest_reason: "no_adapter_attestation"` — an unattested held-out run
+ * `attest_reason: "no_adapter_attestation"` - an unattested held-out run
  * must never look verified.
  */
 import { createHash } from "node:crypto";

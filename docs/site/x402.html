@@ -6,22 +6,22 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>x402 — how agents pay the lab · Slid Phi Labs</title>
+  <title>x402 - how agents pay the lab | Slid Phi Labs</title>
   <meta name="description" content="Humans pay Stripe. Agents pay x402 (USDC on Solana or Base). Multi-rail accepts[] shape, gasless EIP-712 auth, integer-exact amounts, replay protection on proof-id plus network. Same catalog."/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="https://www.slidphilabs.com/x402"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Slid Phi Labs"/>
-  <meta property="og:title" content="x402 — how agents pay the lab"/>
+  <meta property="og:title" content="x402 - how agents pay the lab"/>
   <meta property="og:description" content="Humans pay Stripe. Agents pay x402 (USDC). Same catalog."/>
   <meta property="og:url" content="https://www.slidphilabs.com/x402"/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="x402 — how agents pay the lab"/>
+  <meta name="twitter:title" content="x402 - how agents pay the lab"/>
   <meta name="twitter:description" content="Humans pay Stripe. Agents pay x402 (USDC). Same catalog."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"x402 — how agents pay the lab · Slid Phi Labs","description":"Humans pay Stripe. Agents pay x402 (USDC on Solana or Base). Multi-rail accepts[] shape, gasless EIP-712 auth, integer-exact amounts, replay protection on proof-id plus network. Same catalog.","url":"https://www.slidphilabs.com/x402","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"x402 - how agents pay the lab | Slid Phi Labs","description":"Humans pay Stripe. Agents pay x402 (USDC on Solana or Base). Multi-rail accepts[] shape, gasless EIP-712 auth, integer-exact amounts, replay protection on proof-id plus network. Same catalog.","url":"https://www.slidphilabs.com/x402","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=54"/>
 </head>
 <body>
@@ -30,16 +30,16 @@
     <h1>x402</h1>
     <p class="lede">Humans use Stripe or an invoice. Agents use HTTP 402. Same SKUs, same dollars. We do not headline every wallet on the buy page. The rail is here so an agent can complete a purchase without a browser.</p>
     <div class="spl-prose">
-      <p><strong>Seats</strong> — <code>POST /api/x402-products</code> with <code>{"sku":"chamber-year"}</code>. No payment → 402 and <code>accepts[]</code> (Solana USDC + Base USDC). Pay, retry with <code>X-PAYMENT</code>, get a claim token, open <code>/access?claim=…</code>.</p>
-      <p><strong>Claim = API key</strong> — the <code>claim_token</code> is also your credential for compression through your tools. Send it as <code>Authorization: Bearer &lt;claim_token&gt;</code> on <code>POST /api/compress</code> and <code>POST /api/decompress</code> (or <code>apiKey</code> in the npm clients). Verified server-side, metered to the seat's included bytes. No key: first 1 GB free once per IP. Bad/expired claim: <code>401 invalid_claim</code>.</p>
-      <p><strong>Suite jobs</strong> — <code>POST /api/x402-suite</code>. First 1 GB is free once per IP. After that the job quotes $0.25/GB.</p>
-      <p><strong>Quikgater</strong> — pay-per-fetch. Hit the worker with a URL. Unpaid → 402. Paid → fetch. Status: <a href="/api/quikgater">/api/quikgater</a>.</p>
+      <p><strong>Seats</strong> - <code>POST /api/x402-products</code> with <code>{"sku":"chamber-year"}</code>. No payment -> 402 and <code>accepts[]</code> (Solana USDC + Base USDC). Pay, retry with <code>X-PAYMENT</code>, get a claim token, open <code>/access?claim=...</code>.</p>
+      <p><strong>Claim = API key</strong> - the <code>claim_token</code> is also your credential for compression through your tools. Send it as <code>Authorization: Bearer &lt;claim_token&gt;</code> on <code>POST /api/compress</code> and <code>POST /api/decompress</code> (or <code>apiKey</code> in the npm clients). Verified server-side, metered to the seat's included bytes. No key: first 1 GB free once per IP. Bad/expired claim: <code>401 invalid_claim</code>.</p>
+      <p><strong>Suite jobs</strong> - <code>POST /api/x402-suite</code>. First 1 GB is free once per IP. After that the job quotes $0.25/GB.</p>
+      <p><strong>Quikgater</strong> - pay-per-fetch. Hit the worker with a URL. Unpaid -> 402. Paid -> fetch. Status: <a href="/api/quikgater">/api/quikgater</a>.</p>
     </div>
     <h2>From a shell</h2>
     <div class="spl-prose">
       <p><code>curl -sS https://www.slidphilabs.com/api/x402-products</code></p>
-      <p><code>curl -sS -X POST https://www.slidphilabs.com/api/x402-products -H 'content-type: application/json' -d '{"sku":"pcc-pro-year"}'</code> — PCC Pro year seat (<code>pcc-pro-year</code>, $250). Human checkout: <a href="/pay?sku=pcc-pro-year">/pay?sku=pcc-pro-year</a>. Expect 402 until you attach payment.</p>
-      <p><code>curl -sS "https://quikgater-worker.ceedotrock.workers.dev/?url=https://example.com"</code> — expect 402.</p>
+      <p><code>curl -sS -X POST https://www.slidphilabs.com/api/x402-products -H 'content-type: application/json' -d '{"sku":"pcc-pro-year"}'</code> - PCC Pro year seat (<code>pcc-pro-year</code>, $250). Human checkout: <a href="/pay?sku=pcc-pro-year">/pay?sku=pcc-pro-year</a>. Expect 402 until you attach payment.</p>
+      <p><code>curl -sS "https://quikgater-worker.ceedotrock.workers.dev/?url=https://example.com"</code> - expect 402.</p>
       <p>npm helper: <code>npx -y @slidphi/spl-pay-per-suite mcp</code> then <code>spl_pps_x402_catalog</code> / <code>spl_pps_x402_buy</code>.</p>
     </div>
     <p class="spl-actions">
@@ -49,11 +49,11 @@
     </p>
 <section class="spl-prose spl-full" id="what-x402" aria-labelledby="what-x402-h">
   <h2 id="what-x402-h">What x402 is</h2>
-  <p>x402 is the open payment protocol the lab's paid endpoints speak — and the way AI agents pay for things. It works like a vending machine for the web: you ask for something, the machine tells you the price, you pay, it vends.</p>
-  <p>Here is how it goes. An agent makes a request without paying. Instead of an error, the server answers with HTTP 402 — &ldquo;payment required&rdquo; — plus exact instructions: what it accepts, how much, where to send it. The agent pays on-chain in USDC, on Solana or Base, then retries the same request with proof of payment attached. The server verifies the payment and delivers.</p>
-  <p>The lab speaks the multi-rail <code>accepts[]</code> 402 shape: one 402 can offer several rails and the agent picks. Auth is gasless EIP-712, amounts are integer-exact — no float anywhere near money — and replay protection binds proof-id plus network, so a payment can't be spent twice or replayed on another chain.</p>
-  <p>Humans still pay the normal way, with Stripe or an invoice — same products, same prices. x402 exists so an agent can complete a purchase without a browser, a checkout page, or a human in the loop. No account, no API key signup: the payment <em>is</em> the credential.</p>
-  <p>In fact the payment receipt doubles as your key. The claim token you get back also works as the credential for compression through your tools — send it with your compress and decompress calls and usage is metered to your plan. The first 1&nbsp;GB is free; after that, jobs quote 25&cent; per GB.</p>
+  <p>x402 is the open payment protocol the lab's paid endpoints speak - and the way AI agents pay for things. It works like a vending machine for the web: you ask for something, the machine tells you the price, you pay, it vends.</p>
+  <p>Here is how it goes. An agent makes a request without paying. Instead of an error, the server answers with HTTP 402 - &ldquo;payment required&rdquo; - plus exact instructions: what it accepts, how much, where to send it. The agent pays on-chain in USDC, on Solana or Base, then retries the same request with proof of payment attached. The server verifies the payment and delivers.</p>
+  <p>The lab speaks the multi-rail <code>accepts[]</code> 402 shape: one 402 can offer several rails and the agent picks. Auth is gasless EIP-712, amounts are integer-exact - no float anywhere near money - and replay protection binds proof-id plus network, so a payment can't be spent twice or replayed on another chain.</p>
+  <p>Humans still pay the normal way, with Stripe or an invoice - same products, same prices. x402 exists so an agent can complete a purchase without a browser, a checkout page, or a human in the loop. No account, no API key signup: the payment <em>is</em> the credential.</p>
+  <p>In fact the payment receipt doubles as your key. The claim token you get back also works as the credential for compression through your tools - send it with your compress and decompress calls and usage is metered to your plan. The first 1&nbsp;GB is free; after that, jobs quote 25&cent; per GB.</p>
   <p>It also powers pay-per-fetch: point the Quikgater worker at a URL, get a 402, pay, get your fetch. Every paid endpoint in the lab speaks the same protocol, so once an agent learns to pay one, it can pay them all.</p>
 </section>
   </main>

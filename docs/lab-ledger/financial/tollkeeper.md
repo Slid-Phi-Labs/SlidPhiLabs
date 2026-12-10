@@ -1,4 +1,4 @@
-# Tollkeeper — financial
+# Tollkeeper - financial
 
 Updated 2026-11-26. Source: `/tollkeeper` lede + tool cards, TOP100 #59.
 
@@ -9,6 +9,6 @@ Updated 2026-11-26. Source: `/tollkeeper` lede + tool cards, TOP100 #59.
 
 ## History
 
-- 2026-11-26: #59 — honesty: quote tool prices / schema, not a fake seat.
+- 2026-11-26: #59 - honesty: quote tool prices / schema, not a fake seat.
 - 2026-10-08: ten live metered tools.
 - 2026-09-28: open-highway reframe.

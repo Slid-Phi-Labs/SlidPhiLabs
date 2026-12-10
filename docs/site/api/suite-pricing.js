@@ -1,7 +1,7 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Suite free edge (canonical, 2026-12-02): first 1 GB free once per
- * address (lifetime, no monthly reset) — same story as the PCC meter —
+ * address (lifetime, no monthly reset) - same story as the PCC meter -
  * then $0.25/GB, bulk $0.20/GB after 100 paid GB, min $0.25.
  * Pro plan $25/month includes 100 GB, then $0.20/GB.
  * Customer-set monthly spend cap (default $25 pay-as-you-go), alert at
@@ -142,7 +142,7 @@ export function computeQuote({
     amount_display: (cents / 100).toFixed(2),
     free: false,
     tier: "usage",
-    message: `Over first ${FREE_GB} GB free (lifetime per address) — $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB), min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`,
+    message: `Over first ${FREE_GB} GB free (lifetime per address) - $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB), min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`,
     breakdown: {
       product,
       op: operation,
@@ -160,7 +160,7 @@ export function computeQuote({
 
 export const PRICING_EXAMPLES = [
   { gb: 1, label: "1 GB", approx: "$0 (under first 1 GB free, lifetime)" },
-  { gb: 10, label: "10 GB", approx: "$0.45 (9 GB over × 5¢)" },
+  { gb: 10, label: "10 GB", approx: "$0.45 (9 GB over x 5c)" },
   { gb: 20, label: "20 GB on Pro", approx: "$0 (under 100 GB included)" },
-  { gb: 120, label: "120 GB on Pro", approx: "$4.00 (20 GB over at 20¢)" },
+  { gb: 120, label: "120 GB on Pro", approx: "$4.00 (20 GB over at 20c)" },
 ];

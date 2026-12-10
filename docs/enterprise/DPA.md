@@ -1,4 +1,4 @@
-# Data Processing Addendum — Slid Phi Labs (template v1)
+# Data Processing Addendum - Slid Phi Labs (template v1)
 
 > Draft for procurement review. Have counsel review before countersigning.
 > Contact: corey@slidphilabs.com.

@@ -1,5 +1,5 @@
 """
-TRU8 voice guide — LiveKit Agents worker.
+TRU8 voice guide - LiveKit Agents worker.
 
 Voice in/out runs on LiveKit Cloud (STT + TTS via LiveKit Inference,
 covered by the Startup Program credits). The brain is a Nebius-hosted

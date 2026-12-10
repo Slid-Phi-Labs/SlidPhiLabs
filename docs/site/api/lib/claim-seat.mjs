@@ -3,8 +3,8 @@
  * Agent license bridge: an x402 claim token doubles as the API credential.
  *
  * Agents buy a seat machine-to-machine via POST /api/x402-products and receive
- * a claim_token (spl1.…). The npm clients send it as `apiKey`, which arrives
- * here as `Authorization: Bearer spl1.…`. This helper verifies the claim
+ * a claim_token (spl1....). The npm clients send it as `apiKey`, which arrives
+ * here as `Authorization: Bearer spl1....`. This helper verifies the claim
  * (same HMAC + expiry check /api/access-verify uses) and stamps the paid-seat
  * headers the usage meter already understands, so the request meters against
  * the seat's included bytes instead of the anonymous free tier.

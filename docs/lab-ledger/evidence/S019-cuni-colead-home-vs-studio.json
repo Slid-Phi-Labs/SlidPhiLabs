@@ -1,0 +1,12 @@
+{
+  "id": "S019",
+  "at": "2026-12-07T00:06:31Z",
+  "live_home_co_lead": true,
+  "live_home_tagline": true,
+  "live_home_cuni_slide_has_studio_free": true,
+  "studio_tagline": true,
+  "studio_gate": true,
+  "local_index_synced_from": "origin/site/arn-cuni-leads docs/site/index.html",
+  "match": "homepage CuNi lead slide tagline+gate+Studio free aligns with Studio 'same stdout or refuse' / py\u00b7go\u00b7js",
+  "live_home_co_lead_note": "HTML: <a href=\"/cuni\">CuNi</a> is the exactness co-lead"
+}

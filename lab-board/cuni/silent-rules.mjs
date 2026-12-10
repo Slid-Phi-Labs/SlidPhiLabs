@@ -1,4 +1,17 @@
-/** Silent-error rules for money, time, and crypto amounts. */
+/**
+ * Silent-error rules for money, time, and crypto amounts.
+ *
+ * Contract: `silentErrors(source)` coerces nullish input to empty text
+ * and always returns an array of `{ rule, detail }` findings (possibly
+ * empty). Rules are regex heuristics, not parsing: a finding prompts a
+ * human/agent review, and a clean scan proves nothing beyond "no pattern
+ * matched". The function is pure (no I/O, no state), so re-running the
+ * same input always returns identical findings.
+ *
+ * Rules: `money-float` (money word + decimal literal without an exact
+ * money type), `time-local` (`new Date()` with no timezone/UTC handling),
+ * `crypto-float` (crypto unit written as a float).
+ */
 export function silentErrors(source) {
   const text = String(source || "");
   const findings = [];

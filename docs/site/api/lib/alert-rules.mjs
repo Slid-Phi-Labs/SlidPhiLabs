@@ -1,5 +1,5 @@
 /**
- * Alert rules 0.1.0 — threshold table + cooldown-gated evaluator.
+ * Alert rules 0.1.0 - threshold table + cooldown-gated evaluator.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * RULES ({ cap_velocity, fail_rate, queue_stall, spend_velocity }) declares
@@ -174,7 +174,7 @@ function storeSet(store, key, value) {
 /**
  * Evaluate the rule table against a dashboard snapshot.
  * @param {object} snapshot dashboard snapshot (spend_24h, runs_by_status, ...).
- * @param {object} [opts] { nowMs, store, rules, thresholds } — rules: array
+ * @param {object} [opts] { nowMs, store, rules, thresholds } - rules: array
  *   of rule ids to run (default: all). store: Map or plain object for
  *   cooldown state. thresholds: per-call { ruleId: number } overrides
  *   (same fail-safe parsing as resolveThresholds).

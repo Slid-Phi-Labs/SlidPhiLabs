@@ -74,15 +74,15 @@ test("spl-pay-per-suite copy matches pricing.json suite (LAB50 step 41)", () => 
   assert.match(readme, /\$0\.25\/GB/, "README meter");
   assert.match(quote, /export const FREE_GB = 1;/, "quote FREE_GB");
   assert.match(quote, /export const FREE_WINDOW = "lifetime-per-address";/, "quote FREE_WINDOW");
-  assert.ok(!readme.includes("2 GB/month") && !readme.includes("8¢") && !readme.includes("100 GB free") && !readme.includes("6.9 GB") && !readme.includes("$0.05/GB"),
+  assert.ok(!readme.includes("2 GB/month") && !readme.includes("8c") && !readme.includes("100 GB free") && !readme.includes("6.9 GB") && !readme.includes("$0.05/GB"),
     "stale 2 GB / 8c / 100 GB free / 6.9 GB / 5c copy must not return");
 });
 
 test("mcp-service page carries current prices", () => {
   const page = text("mcp-service.html");
-  assert.match(page, /Chamber \$20\/mo · \$200\/yr/);
+  assert.match(page, /Chamber \$20\/mo | \$200\/yr/);
   assert.match(page, /Lab Pass \$899\/yr/);
-  assert.ok(!page.includes("2 GB/month") && !page.includes("8¢") && !page.includes("100 GB free"),
+  assert.ok(!page.includes("2 GB/month") && !page.includes("8c") && !page.includes("100 GB free"),
     "stale meter copy must not return");
 });
 

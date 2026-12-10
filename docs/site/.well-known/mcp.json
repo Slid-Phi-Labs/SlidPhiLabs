@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "json-chamber": {
-      "description": "Chamber — two-key JSON seal/open. Cloak needs a live license. Open is keys-only.",
+      "description": "Chamber - two-key JSON seal/open. Cloak needs a live license. Open is keys-only.",
       "websiteUrl": "https://www.slidphilabs.com/chamber",
       "registry": "io.github.ceedot-rock/json-chamber-mcp",
       "command": "npx",

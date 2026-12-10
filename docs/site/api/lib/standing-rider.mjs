@@ -1,11 +1,11 @@
 /**
- * Standing rider 0.1.0 — standing safeguards + waiver-gated rider issuance.
+ * Standing rider 0.1.0 - standing safeguards + waiver-gated rider issuance.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free: issuance is a pure function of
  * the safeguards + pinned waiver version (SHA-256 ids, no network, no clock
  * unless an adapter injects one). Storage is an injectable Map-like store
- * ({ get, set, has }); the default is a process-memory Map — NOTHING
+ * ({ get, set, has }); the default is a process-memory Map - NOTHING
  * persists across restarts unless the caller injects a store, so production
  * routes must pass { store } explicitly (file-backed default via
  * createFileMapStore; tests inject `new Map()`). Fail-closed envelopes:
@@ -48,7 +48,7 @@ function defaultFileFs() {
  * and sub-riders (sub-riders.mjs imports this factory). The book is one
  * JSON object file; every set() persists atomically (tmp + rename).
  * Boot reads the file once: a missing file starts empty, a corrupt file
- * THROWS Error("ledger_corrupt") — fail loud at wiring time, never boot
+ * THROWS Error("ledger_corrupt") - fail loud at wiring time, never boot
  * on a silently blanked book. The fs surface is injectable for hermetic
  * tests; the default uses node:fs sync calls, no network.
  */

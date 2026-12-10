@@ -1,5 +1,5 @@
 /**
- * OFA tissue cell — same leftover contract as TruGame cell tissue
+ * OFA tissue cell - same leftover contract as TruGame cell tissue
  * (sense/speak residual energy). Kept local so Front/Runner/Colony skins stay untouched.
  */
 export const SENSE = 29;
@@ -18,7 +18,7 @@ function mean(arr) {
   return s / (arr.length || 1);
 }
 
-/** Plain arrays only — JSON-stable for TG8 bit-exact. */
+/** Plain arrays only - JSON-stable for TG8 bit-exact. */
 export function makeTissue(seed = 33) {
   const sense = new Array(SENSE);
   const speak = new Array(SPEAK).fill(0);

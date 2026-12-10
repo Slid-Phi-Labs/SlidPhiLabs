@@ -1,5 +1,5 @@
 /**
- * GA4 Measurement Protocol purchase reporting — server-side, ad-blocker-proof.
+ * GA4 Measurement Protocol purchase reporting - server-side, ad-blocker-proof.
  * Fires on verified-paid only (Stripe payment_status paid, x402 claim accepted).
  * Skips silently when GA4_API_SECRET is unset. Never throws into the request.
  * Identity is SHA-256 of the order/session id (no PII, never email).

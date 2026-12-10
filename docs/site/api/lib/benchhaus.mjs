@@ -1,5 +1,5 @@
 /**
- * BenchHaus 0.2.0 — offline self-graded agent eval (FIRST suites).
+ * BenchHaus 0.2.0 - offline self-graded agent eval (FIRST suites).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free: no network, no models, no
@@ -20,11 +20,11 @@
  *
  * Route note (platform-only by design): full runs stay inside the metered
  * ACN stage (opt-in benchhaus block on planAgenticRun / runAgenticRun) and
- * the held-out benchx private-run — never a direct public run route. The
+ * the held-out benchx private-run - never a direct public run route. The
  * fixtures above are PUBLIC-STATIC, so an open run endpoint would mint
  * capability claims from memorizable bytes. benchx exposes only the
  * read-only benchhaus-info action (version, weights, provenance, suite
- * list — no fixtures, no scores); anything that grades runs server-side
+ * list - no fixtures, no scores); anything that grades runs server-side
  * adapters only.
  */
 import { createHash } from "node:crypto";

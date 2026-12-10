@@ -1,6 +1,6 @@
 ---
 name: cuni
-description: Use the nine CuNi calls — check, translate, ingest, audit, money, time, chain, ship, parity. Same name on the CLI, POST /v1, MCP, and the Python SDK. Hosted calls bill the lab. Use when proving identical output, translating a program, or shipping a money, time, chain, firmware, or parity proof.
+description: Use the nine CuNi calls - check, translate, ingest, audit, money, time, chain, ship, parity. Same name on the CLI, POST /v1, MCP, and the Python SDK. Hosted calls bill the lab. Use when proving identical output, translating a program, or shipping a money, time, chain, firmware, or parity proof.
 version: 1.0.0
 ---
 
@@ -25,7 +25,7 @@ Nine calls: `check` `translate` `ingest` `audit` `money` `time` `chain` `ship` `
 Keeper: https://github.com/ceedot-rock/CuNIverse  
 Studio (free playground): https://spl-cuni-studio.fly.dev/  
 Lab (the meter): https://www.slidphilabs.com/v1/check  
-Python: `from cuni_exactness import check, translate, money` — HTTP 402 raises `PaymentRequired`.
+Python: `from cuni_exactness import check, translate, money` - HTTP 402 raises `PaymentRequired`.
 
 Pass an x402 `X-PAYMENT` header or the lab answers 402. The local binary is unmetered.
 

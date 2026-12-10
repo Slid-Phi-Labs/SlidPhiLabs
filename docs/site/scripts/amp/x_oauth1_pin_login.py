@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-OAuth 1.0a PIN (out-of-band) login — no callback URL needed.
+OAuth 1.0a PIN (out-of-band) login - no callback URL needed.
 
 Flow:
-  1) python3 x_oauth1_pin_login.py          → prints authorize URL
+  1) python3 x_oauth1_pin_login.py          -> prints authorize URL
   2) You open URL as @slidphilabs, allow app, copy PIN
   3) python3 x_oauth1_pin_login.py --pin 1234567
   4) Access tokens saved; can post with x_oauth1_post_thread.py
@@ -73,7 +73,7 @@ def main():
     cs = os.getenv("X_API_SECRET") or os.getenv("X_CONSUMER_SECRET")
     if not ck or not cs:
         print("Need X_API_KEY and X_API_SECRET (Consumer Key/Secret) in .env")
-        print("From portal: Keys and tokens → API Key + API Key Secret")
+        print("From portal: Keys and tokens -> API Key + API Key Secret")
         return 1
 
     try:

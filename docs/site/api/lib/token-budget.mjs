@@ -1,5 +1,5 @@
 /**
- * Token budget 0.1.0 — ACN-native token thrift: per-agent budgets plus
+ * Token budget 0.1.0 - ACN-native token thrift: per-agent budgets plus
  * memoized compression receipts so a run never pays twice for the same input.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *

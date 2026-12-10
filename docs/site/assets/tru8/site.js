@@ -1,5 +1,5 @@
 /**
- * TRU8 site — interactions + public demo math (token paths only)
+ * TRU8 site - interactions + public demo math (token paths only)
  */
 (() => {
   "use strict";
@@ -199,9 +199,9 @@
     const n = Number(zerosRange.value) || 1_000_000;
     const packed = packZeroRun(n);
     const ratio = n / packed.length;
-    zerosOut.innerHTML = `<span class="arrow">→</span>${packed.length}&nbsp;B`;
+    zerosOut.innerHTML = `<span class="arrow">-></span>${packed.length}&nbsp;B`;
     if (zerosMeta) {
-      zerosMeta.innerHTML = `raw ${fmtBytes(n)} · ratio <strong style="color:var(--teal)">${fmt(Math.round(ratio))}×</strong> · token T_ZERO`;
+      zerosMeta.innerHTML = `raw ${fmtBytes(n)} | ratio <strong style="color:var(--teal)">${fmt(Math.round(ratio))}x</strong> | token T_ZERO`;
     }
     if (zerosHex) zerosHex.textContent = toHex(packed);
     if (zerosBar) {
@@ -229,9 +229,9 @@
     const s = triToSum(word);
     const tru8 = 2 + count;
     const save = (1 - tru8 / raw) * 100;
-    triOut.innerHTML = `<span class="arrow">→</span>${tru8}&nbsp;B`;
+    triOut.innerHTML = `<span class="arrow">-></span>${tru8}&nbsp;B`;
     if (triMeta) {
-      triMeta.innerHTML = `"${word}" × ${fmt(count)} · raw ${fmt(raw)} B · sum <strong style="color:var(--teal)">0x${s.toString(16).padStart(4, "0")}</strong> · save <strong style="color:var(--teal)">${save.toFixed(1)}%</strong>`;
+      triMeta.innerHTML = `"${word}" x ${fmt(count)} | raw ${fmt(raw)} B | sum <strong style="color:var(--teal)">0x${s.toString(16).padStart(4, "0")}</strong> | save <strong style="color:var(--teal)">${save.toFixed(1)}%</strong>`;
     }
   }
   if (triWord) triWord.addEventListener("input", updateTri);
@@ -250,9 +250,9 @@
     const one = packDictPtr(0, 0);
     const tru8 = one.length * hits;
     const ratio = raw / tru8;
-    dictOut.innerHTML = `<span class="arrow">→</span>${fmt(tru8)}&nbsp;B`;
+    dictOut.innerHTML = `<span class="arrow">-></span>${fmt(tru8)}&nbsp;B`;
     if (dictMeta) {
-      dictMeta.innerHTML = `${fmt(hits)} × 1 KB · raw ${fmtBytes(raw)} · ratio <strong style="color:var(--teal)">${ratio.toFixed(0)}×</strong> · T_DICT`;
+      dictMeta.innerHTML = `${fmt(hits)} x 1 KB | raw ${fmtBytes(raw)} | ratio <strong style="color:var(--teal)">${ratio.toFixed(0)}x</strong> | T_DICT`;
     }
     if (dictBar) dictBar.style.width = `${Math.max(0.5, (tru8 / raw) * 100 * 50)}%`;
   }

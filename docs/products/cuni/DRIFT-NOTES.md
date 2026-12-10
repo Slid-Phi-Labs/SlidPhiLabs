@@ -1,4 +1,4 @@
-# Cuni products — drift notes (read-only findings outside this fence)
+# Cuni products - drift notes (read-only findings outside this fence)
 
 Recorded in cycles 041-060. These name files this track may not edit;
 each is an exact ask for the owning track/operator, not a silent fix.
@@ -16,7 +16,7 @@ Verified by opening every cited file on 2026-11-28.
    dollars) while the hosted x402 run is 10c everywhere in this
    fence (`PRODUCTS` in `rider-x402/server.py:242`, catalog.csv
    `cuni,check,10`, `arms/cuni-check.json`). Honesty: the $0.05 site
-   door and the 10¢ x402 check door are different check products, not
+   door and the 10c x402 check door are different check products, not
    one SKU at two prices; keep them labeled as separate doors.
 3. The lab catalog names a different cuni-check. `docs/PRODUCT-CATALOG.md`
    §B (:93) lists nine Rust focus arms over `../CuNIverse`

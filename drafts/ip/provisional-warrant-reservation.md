@@ -1,4 +1,4 @@
-# DRAFT — NOT FILED. Needs an attorney before any filing.
+# DRAFT - NOT FILED. Needs an attorney before any filing.
 
 Title: Holding a spend amount before an agent job and returning it if the job does not run.
 

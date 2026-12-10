@@ -1,5 +1,5 @@
 /**
- * Front — war. Warriors on a field.
+ * Front - war. Warriors on a field.
  * Cells train on the thirteen chapters. The glass never says the cell name.
  */
 const SENSE = 29;
@@ -195,7 +195,7 @@ export function drill(g, warriorIndex, maximId) {
   drillWarrior(w, maximId);
   const m = BOOK.find((b) => b.id === maximId);
   g.supply = Math.max(40, g.supply - 4);
-  g.log.unshift(`${w.name} drills ${m.name}. “${m.line}”`);
+  g.log.unshift(`${w.name} drills ${m.name}. "${m.line}"`);
   g.selected = warriorIndex;
   return g;
 }

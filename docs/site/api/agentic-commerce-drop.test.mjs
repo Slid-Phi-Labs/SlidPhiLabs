@@ -26,7 +26,7 @@ after(() => {
   process.env = { ...savedEnv };
 });
 
-describe("drop — readiness + config", () => {
+describe("drop - readiness + config", () => {
   it("reports missing env names, never values", () => {
     const r = railReadiness(process.env);
     assert.equal(r.x402.configured, true);
@@ -50,7 +50,7 @@ describe("drop — readiness + config", () => {
   });
 });
 
-describe("drop — routed payment flow", () => {
+describe("drop - routed payment flow", () => {
   it("challenges, then settles x402 at the exact price with a receipt", async () => {
     const ch = await executeDropPayment({ req: fakeReq, body: { sku: "chamber-month" } });
     assert.equal(ch.status, 402);

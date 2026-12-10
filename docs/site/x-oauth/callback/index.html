@@ -5,16 +5,16 @@
 <link rel="alternate" type="application/json" href="https://www.slidphilabs.com/api/agent"/>
 <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt"/>
 
-<meta name="description" content="X OAuth callback · Slid Phi Labs · Slid Phi Labs. Residual exactness. Dual doors."/>
-<meta property="og:title" content="X OAuth callback · Slid Phi Labs"/>
-<meta property="og:description" content="X OAuth callback · Slid Phi Labs · Slid Phi Labs. Residual exactness. Dual doors."/>
+<meta name="description" content="X OAuth callback | Slid Phi Labs | Slid Phi Labs. Residual exactness. Dual doors."/>
+<meta property="og:title" content="X OAuth callback | Slid Phi Labs"/>
+<meta property="og:description" content="X OAuth callback | Slid Phi Labs | Slid Phi Labs. Residual exactness. Dual doors."/>
 <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta property="og:url" content="https://www.slidphilabs.com/x-oauth/callback/"/>
 <meta property="og:site_name" content="Slid Phi Labs"/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="X OAuth callback · Slid Phi Labs"/>
-<meta name="twitter:description" content="X OAuth callback · Slid Phi Labs · Slid Phi Labs. Residual exactness. Dual doors."/>
+<meta name="twitter:title" content="X OAuth callback | Slid Phi Labs"/>
+<meta name="twitter:description" content="X OAuth callback | Slid Phi Labs | Slid Phi Labs. Residual exactness. Dual doors."/>
 <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <link rel="canonical" href="https://www.slidphilabs.com/x-oauth/callback/"/>
 <meta charset="UTF-8"/>
@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-<title>X OAuth callback · Slid Phi Labs</title>
+<title>X OAuth callback | Slid Phi Labs</title>
 <meta name="robots" content="noindex"/>
 <style>
 body{font-family:system-ui,sans-serif;background:#ffffff;color:#141413;padding:40px 20px;max-width:42rem;margin:0 auto;line-height:1.5}
@@ -32,16 +32,16 @@ h1{color:#7a5a12;font-size:1.35rem}
 .ok{color:#166534}.err{color:#ff8a7a}
 button{background:#141413;color:#ffffff;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"X OAuth callback · Slid Phi Labs","description":"X OAuth callback · Slid Phi Labs · Slid Phi Labs. Residual exactness. Dual doors.","url":"https://www.slidphilabs.com/x-oauth/callback/","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"X OAuth callback | Slid Phi Labs","description":"X OAuth callback | Slid Phi Labs | Slid Phi Labs. Residual exactness. Dual doors.","url":"https://www.slidphilabs.com/x-oauth/callback/","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
 </head>
 <body>
   <h1 id="title">X connect</h1>
-  <p class="muted" id="msg">Reading callback…</p>
+  <p class="muted" id="msg">Reading callback...</p>
   <div class="box" id="urlbox" style="display:none"></div>
   <p><button type="button" id="copy" style="display:none">Copy full URL</button></p>
-  <p class="muted">Paste that URL back in the lab chat (or to the engineer). Do not post it publicly — it is a one-time login code.</p>
-  <p><a href="/" style="color:#0f766e">← Home</a></p>
+  <p class="muted">Paste that URL back in the lab chat (or to the engineer). Do not post it publicly - it is a one-time login code.</p>
+  <p><a href="/" style="color:#0f766e"><- Home</a></p>
 <script>
 (function () {
   var u = location.href;
@@ -55,7 +55,7 @@ button{background:#141413;color:#ffffff;border:0;padding:10px 16px;border-radius
   if (err) {
     title.textContent = "Auth failed";
     title.className = "err";
-    msg.textContent = "Error: " + err + (q.get("error_description") ? " — " + q.get("error_description") : "");
+    msg.textContent = "Error: " + err + (q.get("error_description") ? " - " + q.get("error_description") : "");
     return;
   }
   if (!code) {
@@ -63,7 +63,7 @@ button{background:#141413;color:#ffffff;border:0;padding:10px 16px;border-radius
     msg.innerHTML = "This page is the OAuth callback. Open the authorize link first. After you approve, X will send you back here with a code.";
     return;
   }
-  title.textContent = "Connected — send this URL back";
+  title.textContent = "Connected - send this URL back";
   title.className = "ok";
   msg.textContent = "Copy the box below and paste it in chat so we can finish login.";
   box.style.display = "block";

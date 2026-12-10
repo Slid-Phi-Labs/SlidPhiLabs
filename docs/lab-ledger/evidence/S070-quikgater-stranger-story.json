@@ -1,0 +1,11 @@
+{
+  "id": "S070",
+  "updated_at": "2026-12-07",
+  "stranger_one_liner": "Pay for the page. Receive the page.",
+  "surfaces": [
+    "docs/site/quikgater.html H1 + meta agent-one-liner + og/twitter",
+    "docs/site/wiki/quikgater.html (already matched)",
+    "docs/site/HOME-COPY.md Quikgater row"
+  ],
+  "live_until_deploy": "www /quikgater still old H1=Quikgater until Fly deploy (ship_go empty)"
+}

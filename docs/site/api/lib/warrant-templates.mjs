@@ -1,5 +1,5 @@
 /**
- * Warrant templates 0.1.0 — prebuilt per-vertical bundles.
+ * Warrant templates 0.1.0 - prebuilt per-vertical bundles.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, pure: no disk, no network. Each template expands
@@ -61,7 +61,7 @@ export function listTemplates() {
 
 /**
  * Expand a template id into issueWarrant params. Optional overrides may
- * only narrow (lower max_usd/max_calls/ttl, subset actions) — widening
+ * only narrow (lower max_usd/max_calls/ttl, subset actions) - widening
  * fails closed. Unknown ids fail closed.
  */
 export function expandTemplate(id, overrides = {}) {

@@ -1,5 +1,5 @@
 """
-TruGameEngine v0.4 — gated by json-chamber Black Box control plane.
+TruGameEngine v0.4 - gated by json-chamber Black Box control plane.
 
 Every construction and tick calls require_alive("trugame").
 After 24h trial the engine stays OFF until an entitlement is applied.

@@ -1,11 +1,11 @@
-# Rails — which products ride CLI / SDK / API / MCP, and why
+# Rails - which products ride CLI / SDK / API / MCP, and why
 
 Rule zero, everywhere: **no private keys in our code.** CLI, SDK, and
 the MCP server pass a buyer-signed `paymentHeader` through to
 `/api/x402-products`. They never hold wallets, never sign, never see
 seed phrases. Stripe is the human rail, x402 the agent rail, invoice
 the enterprise rail. Anything new sells through the catalog
-(`PRODUCT_CATALOG` in `api/lib/payments-rails.js`) — all four rails
+(`PRODUCT_CATALOG` in `api/lib/payments-rails.js`) - all four rails
 proxy it, so one entry lights up every rail at once.
 
 ## The calls
@@ -16,7 +16,7 @@ proxy it, so one entry lights up every rail at once.
 | Seats: Rider, Rider Ops, Warrant, Lab Pass, Foundry+, psi-month/psi-year | buy | catalog + pay-URL only | x402 + Stripe + invoice | catalog + buy | SDKs use seats; they don't sell them. Payment execution stays out of libraries. |
 | Metered tools: suite, quikgater, tollkeeper | submit + quote | full client | x402 jobs | full tools | Usage rails by nature. |
 | Human services: support, consulting, oss-support, integration | quote | catalog only | Stripe + invoice | quote only | Buying consulting is a human intent decision. Agents may price it, never purchase it. |
-| Gifts: donate, sponsor | — | catalog only | Stripe | — | Same reason: human intent. |
+| Gifts: donate, sponsor | - | catalog only | Stripe | - | Same reason: human intent. |
 | Retired / parked / internal | none | none | none | none | Dead SKUs stay unbuyable on purpose. |
 
 ## Adding a product to every rail
@@ -38,6 +38,6 @@ proxy it, so one entry lights up every rail at once.
 
 - The SDK never executes payment: no `pay()` that signs, no key
   storage, no dev-bypass outside local testing.
-- The MCP server never invents SKUs: unknown sku → 400 with the
+- The MCP server never invents SKUs: unknown sku -> 400 with the
   catalog, never a guess.
 - Support/consulting/gifts never ride MCP purchase: quote only.

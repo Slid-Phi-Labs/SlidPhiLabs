@@ -1,5 +1,5 @@
 /**
- * POST /api/archive — pack many files into a .pcc (our zip).
+ * POST /api/archive - pack many files into a .pcc (our zip).
  * Body JSON: { files: [{ path, data_b64 }] }
  * GET describes the format.
  */

@@ -1,5 +1,5 @@
 /**
- * GitDepot receipts — per-op storage receipts with deterministic offline quotes.
+ * GitDepot receipts - per-op storage receipts with deterministic offline quotes.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Pure: no disk, no network. All I/O (pricing) goes through an injectable
@@ -76,7 +76,7 @@ export function buildDepotReceipt(input, opts = {}) {
 /**
  * Recompute a receipt. With opts.team, also rebinds team_sha; always
  * revalidates shape and recomputes quoted_cents via priceFn (default offline).
- * Returns { ok:true } or { ok:false, reason } — never throws on data.
+ * Returns { ok:true } or { ok:false, reason } - never throws on data.
  */
 export function verifyDepotReceipt(receipt, opts = {}) {
   if (!receipt || typeof receipt !== "object")

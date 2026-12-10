@@ -1,0 +1,38 @@
+{
+  "audit_id": "cuni-arms/golden",
+  "envelope_signature": "def303a3eb4a0e92a9708577d83cd0eae202329274df93079c089ac8737e15038a636bea0598ffe8b06ed361a6ae058ed23e5f77530d4dff2cc49fd29983ea09",
+  "envelope_version": "cuni-audit-envelope/1",
+  "issued_at": "2026-11-29T00:00:00Z",
+  "issuer": {
+    "auditor_did": "did:agent-rider:golden",
+    "display_name": "Cuni arms golden issuer",
+    "key_ref": "golden:issuer"
+  },
+  "property": "Accountability: every cross-agent action in this trail was performed by a named Agent-Rider seat, checked against a Warrant spend mandate before any spend, and is tamper-evident after the fact.",
+  "property_ref": {
+    "impl_file": "fabric-phase1/builds/receipts/cuni_envelope.py",
+    "law_file": "open-agent-hackathon-build-plan.md \u2014 five Day-1 answers, answer 4"
+  },
+  "receipt_kind": "check",
+  "target": {
+    "commit": "none \u2014 local working tree, 2026-10-22",
+    "impl_extraction": "crew action records emitted at runtime by receipts.py",
+    "out_of_scope": [
+      "Agent-Rider server (live; accessed via MCP only)"
+    ],
+    "repo": "slid-phi-labs/accountable-crew (local build, unpublished)",
+    "scope_files": [
+      "agent-loop/",
+      "mandate-gate/",
+      "receipts/"
+    ]
+  },
+  "tool_receipt": {
+    "action": "run.started",
+    "job": "golden-demo",
+    "signature": "19e5780d57a9e3cd5555399facbf89cfc3b0965dd1a6b4d58d7b2f73019fd544bc669470fdc18cdcd322a6483a8b6681adbdb623d7fb0d64991a4c1cbf568c05",
+    "signer_pubkey": "1a8d781439e90c7637ae80323c8dd4354dd069bf61ddfd8ea41b7f471b2d16fb",
+    "verdict": "RECORDED"
+  },
+  "tool_receipt_sha256": "140c99cbd775ec7d70f7067f16eb2d2f9e1f33da775b0906edc6de6276e6228a"
+}

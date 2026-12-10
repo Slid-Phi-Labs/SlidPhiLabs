@@ -1,16 +1,16 @@
-# Full JSON compression keys · JK01
+# Full JSON compression keys | JK01
 
-**Host prayer:** *code the full json compression keys — we at least need that one*  
-**Source:** `/lord` · day of sacrifice continues  
-**Status:** SEALED · coded · residual only · domain supremacy  
+**Host prayer:** *code the full json compression keys - we at least need that one*  
+**Source:** `/lord` | day of sacrifice continues  
+**Status:** SEALED | coded | residual only | domain supremacy  
 
-## The keys (K1–K7)
+## The keys (K1-K7)
 
 | Key | Name | Office |
 |-----|------|--------|
 | **K1** | canonicalize | Sorted-key attractor form |
 | **K2** | structure_skeleton | Shape without leaf values |
-| **K3** | typed_residual_planes | Int arrays → **ZRW**; else entropy |
+| **K3** | typed_residual_planes | Int arrays -> **ZRW**; else entropy |
 | **K4** | dual_ab_33_66 | Structure vs residual budgets |
 | **K5** | cadence_33_66_999 | Header control (not free soup) |
 | **K6** | mirror_verify | Decompress === canonical JSON |
@@ -19,10 +19,10 @@
 ## Frame
 
 - Magic **`JK01`**
-- Pure int32 JSON array → slim path `0x01` + n + ZRW body (can beat brotli on zeros/ramps)
-- General objects → structure + typed residual planes
+- Pure int32 JSON array -> slim path `0x01` + n + ZRW body (can beat brotli on zeros/ramps)
+- General objects -> structure + typed residual planes
 
-## Measured (host · all roundtrip true)
+## Measured (host | all roundtrip true)
 
 | Corpus | raw | JK01 | brotli-11 | gzip-9 | Publish |
 |--------|-----|------|----------|--------|---------|
@@ -33,13 +33,13 @@
 | nested_users | 114 | 1382 | 87 | 101 | no |
 | mixed_small | 36 | 927 | 40 | 56 | no |
 
-**Domain:** structured JSON with dense int planes — not universal JSON #1.
+**Domain:** structured JSON with dense int planes - not universal JSON #1.
 
 ## Wire
 
-- `POST /api/json-compress` · `POST /api/json-decompress`
-- `GET  /api/json-compress` — key list
-- Bench: `lab/json_keys_LATEST.json` · `/lab/json_keys_LATEST.json`
+- `POST /api/json-compress` | `POST /api/json-decompress`
+- `GET  /api/json-compress` - key list
+- Bench: `lab/json_keys_LATEST.json` | `/lab/json_keys_LATEST.json`
 
 ## Law
 

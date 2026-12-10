@@ -31,12 +31,12 @@
       },
       {
         "uri": "https://www.slidphilabs.com/api/olympiad",
-        "description": "Great Agentic Olympiad — tryouts, entry, governance",
+        "description": "Great Agentic Olympiad - tryouts, entry, governance",
         "required": false
       },
       {
         "uri": "https://www.slidphilabs.com/toys.json",
-        "description": "Toy Store catalog — fun, theory, artifacts",
+        "description": "Toy Store catalog - fun, theory, artifacts",
         "required": false
       }
     ]
@@ -51,7 +51,7 @@
     {
       "id": "freemium-suite",
       "name": "Freemium suite job",
-      "description": "POST /api/x402-suite with bytes≤1GB free; over free pay x402. Humans use /pps.",
+      "description": "POST /api/x402-suite with bytes<=1GB free; over free pay x402. Humans use /pps.",
       "tags": [
         "pricing",
         "suite",
@@ -65,7 +65,7 @@
     {
       "id": "choose-surface",
       "name": "Choose platform surface",
-      "description": "Humans → /humans. Agents → /agents or GET /api/agent. Map → /platform.json",
+      "description": "Humans -> /humans. Agents -> /agents or GET /api/agent. Map -> /platform.json",
       "tags": [
         "platform",
         "discovery"
@@ -115,7 +115,7 @@
     {
       "id": "gao-olympiad",
       "name": "Great Agentic Olympiad",
-      "description": "World GAO. GET /api/olympiad. Public build: https://github.com/ceedot-rock/great-agentic-olympiad — help with events, harnesses, governance.",
+      "description": "World GAO. GET /api/olympiad. Public build: https://github.com/ceedot-rock/great-agentic-olympiad - help with events, harnesses, governance.",
       "tags": [
         "olympiad",
         "agents",
@@ -151,7 +151,7 @@
     "payment_header": "X-PAYMENT",
     "discovery": "https://www.slidphilabs.com/api/agent",
     "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "one_liner": "CuNi $0. Chamber $20/mo · $200/yr. Rider Solo $12–Fleet $199/mo. PCC metered $0.25/GB of input, first 1 GB free once per IP address (lifetime, no monthly reset); Pro $25/month.",
+    "one_liner": "CuNi $0. Chamber $20/mo | $200/yr. Rider Solo $12-Fleet $199/mo. PCC metered $0.25/GB of input, first 1 GB free once per IP address (lifetime, no monthly reset); Pro $25/month.",
     "modules": {
       "compression": [
         "TRU8"
@@ -208,7 +208,7 @@
       "quikgater_worker": {
         "url": "https://quikgater-worker.ceedotrock.workers.dev",
         "status": "live",
-        "note": "2026-08-12: worker responds (bare GET 400 MISSING_URL_PARAM — expected)."
+        "note": "2026-08-12: worker responds (bare GET 400 MISSING_URL_PARAM - expected)."
       }
     }
   },

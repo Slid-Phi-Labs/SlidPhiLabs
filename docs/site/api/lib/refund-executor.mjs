@@ -1,5 +1,5 @@
 /**
- * Refund executor 0.1.0 — settles refund instructions from refund-disputes.
+ * Refund executor 0.1.0 - settles refund instructions from refund-disputes.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * executeRefund({ dispute_id, instruction }) runs the refund through the
@@ -8,7 +8,7 @@
  * refund is recorded { status:"queued" } and becomes claimable through
  * claimRefund({ dispute_id }) (queued -> claimed), then finalizable with
  * recordSettled({ dispute_id, receipt }). This module never holds keys,
- * never signs, and never broadcasts — settlement is always out of band
+ * never signs, and never broadcasts - settlement is always out of band
  * (operator signature), same model as operator-payouts.mjs and the
  * UNSIGNED instructions refund-disputes.mjs produces.
  *
@@ -56,7 +56,7 @@ function blank() {
 /**
  * Shared fail-closed loader (lib/failclosed-store.mjs): a missing file is
  * an empty book, but a corrupt file THROWS CorruptStoreError instead of
- * returning a blank book — a blank book would silently forget queued
+ * returning a blank book - a blank book would silently forget queued
  * refunds and allow double settlement. Every public entry maps the throw
  * to a fail-closed { ok:false, error:"corrupt_store" } envelope via
  * loadOrCorrupt() and returns before any save, so a corrupt file is never

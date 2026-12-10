@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * GET /api/health — the authoritative health surface (LAB50 step 8).
+ * GET /api/health - the authoritative health surface (LAB50 step 8).
  *
  * Contract: 200 { ok:true, at, stages:[...] } when every stage passes,
  * 503 { ok:false, at, stages:[...] } otherwise. Stages come from the shared

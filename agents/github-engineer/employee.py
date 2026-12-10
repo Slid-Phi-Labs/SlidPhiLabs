@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub Engineer employee — full-stack owner of Slid-Phi-Labs/gitdepot-hub.
+"""GitHub Engineer employee - full-stack owner of Slid-Phi-Labs/gitdepot-hub.
 
 Commands (run from this folder):
   triage                    open issues + PRs

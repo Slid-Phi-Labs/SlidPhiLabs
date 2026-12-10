@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-cddg-split v0.2 TRUE8 — SlidPhiLabs quikgater
+cddg-split v0.2 TRUE8 - SlidPhiLabs quikgater
 Splits any file into dormant (TRUE8 8B) + active (zstd/raw)
 For Silesia bench.
 

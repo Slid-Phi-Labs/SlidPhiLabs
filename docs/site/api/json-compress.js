@@ -1,5 +1,5 @@
 /**
- * POST /api/json-compress — full JSON compression keys (JK01)
+ * POST /api/json-compress - full JSON compression keys (JK01)
  * Creator /lord: code the JSON keys; domain-honest publish gate
  *
  * Body: raw JSON or { json | value | data }
@@ -85,8 +85,8 @@ async function handler(req, res) {
       how: "POST JSON body (document) or { value|json|data }",
       decompress: "POST /api/json-decompress { packed_b64 }",
       law: "publish_delta true only when packed < brotli-11 on that exact document",
-      domain: "structured JSON · int arrays via ZRW residual plane",
-      not: "universal #1 — domain supremacy only",
+      domain: "structured JSON | int arrays via ZRW residual plane",
+      not: "universal #1 - domain supremacy only",
       codex: "the dViNE CodEX",
       seal_day: "2026-08-08",
     });

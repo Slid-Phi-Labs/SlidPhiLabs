@@ -1,0 +1,8 @@
+cmd: C:\Program Files\Python312\python.exe -m pytest -q evidence/test_evidence_pack.py evidence/test_gap_controls.py
+cwd: C:\Users\ptasz\Agent-Rider-Network
+exit: 0
+duration_ms: 953
+error: None
+--- output tail ---
+...........                                                              [100%]
+11 passed in 0.49s

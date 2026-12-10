@@ -1,4 +1,4 @@
-"""TruGame ECS — license-gated world storage."""
+"""TruGame ECS - license-gated world storage."""
 
 from __future__ import annotations
 

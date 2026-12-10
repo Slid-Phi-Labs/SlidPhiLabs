@@ -13,4 +13,4 @@ const dests = [
   join(lab, "docs/site/.well-known/cuni-protocol.json"),
 ];
 for (const d of dests) { mkdirSync(dirname(d), { recursive: true }); copyFileSync(src, d); }
-console.log("protocol →", dests.length, "mirrors");
+console.log("protocol ->", dests.length, "mirrors");

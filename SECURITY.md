@@ -1,34 +1,28 @@
-# Security
+# Security notes - slid-phi
 
-Report vulnerabilities to **corey@slidphilabs.com**, or use GitHub's private
-vulnerability reporting on this repository (Security tab, "Report a
-vulnerability"). Do not file public issues with exploit details.
+Product: **slid-phi** (.). SUE-ATTACK Wave A (lab stamp 2026-11-29).
 
-Include what is affected, steps or inputs to reproduce, and what you expected
-versus what happened. You can expect an acknowledgement within 3 business days.
-We will keep you updated while we investigate and credit you unless you prefer
-to stay anonymous.
+## Threats and mitigations
 
-## In scope
+1. **Secret leakage** - API keys or tokens committed or logged.  
+   *Mitigation:* load secrets from env/vault only; tests use dummies; fail closed if key missing (no charge / no open mutate).
 
-- The npm clients (`slid-phi`, `spl-pay-per-suite`) and `mcp-shim.js`
-- The pccz archive path (`src/pccz.mjs`)
-- `phi-rest` static hosting and the sealed-boot path
-- The hosted API contract documented in this repo (not the private encoder)
+2. **Unauthorized mutate** - stranger calls write/admin surfaces.  
+   *Mitigation:* Bearer / rider / warrant / session checks; missing creds -> 401/403 or documented local-anon seat with explicit flag.
 
-## Out of scope
+3. **Supply-chain / dependency abuse** - compromised lockfile or http:// deps.  
+   *Mitigation:* lockfile present where applicable; prefer HTTPS registries; review upgrades.
 
-- The hosted encoder and lab machine internals
-- Social engineering, spam, or denial-of-service against hosted demos
+4. **Data exfil via agents** - agent memory or HQ settings leak customer context.  
+   *Mitigation:* least privilege; no secrets in chat; PSI/HQ tokens never pasted into public channels.
 
-## Incident response
+5. **Prove theater** - claiming green EXEC without a real run.  
+   *Mitigation:* record honest prove in \gid/evidence/sue/slid-phi/secure.md\; blocked toolchains stay blocked in writing.
 
-One-page card: [docs/INCIDENT-RESPONSE.md](docs/INCIDENT-RESPONSE.md) — triage,
-revoke/rotate table, billing stops, restore limits, drill log.
+## Auth path
 
-## Standing rules
+Mutating surfaces for **slid-phi** must fail closed without credentials, or document the anonymous local seat and how to require auth in production.
 
-- Do not commit `sk_`, `rk_`, `whsec_`, or service-role keys.
-- Public npm packages in this org are stubs or quote rails. They are not the engine.
-- Rider JWTs are short-lived ES256. Verify against JWKS; do not send secrets to agents.
-- Combined GC engine is private. Measurement pages contain no coefficients.
+## Owner
+
+SUE-ATTACK tandem (muse even / grok odd). Support: corey@slidphilabs.com / lab board.

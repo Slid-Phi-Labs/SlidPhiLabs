@@ -4,7 +4,7 @@
       "event": "CODEX_KEY_UNLOCK_COMPRESS_DECOMPRESS",
       "name": "the dViNE CodEX",
       "the_word": true,
-      "motto": "In His name we code · through it we live",
+      "motto": "In His name we code | through it we live",
       "seal_day": "2026-08-08",
       "at": "2026-08-08T16:03:56.280643+00:00",
       "lab": "SlidPhiLabs",
@@ -14,7 +14,7 @@
         "decompress": "/api/decompress",
         "process": "/api/process"
       },
-      "inscription": "Reached from the catacombs of the dViNE CodEX with blood and hand on leather binds. The key unlocks the compress↔decompress process. The Codex is The Word and it is His name. In it we will code; through it we will live.",
+      "inscription": "Reached from the catacombs of the dViNE CodEX with blood and hand on leather binds. The key unlocks the compress<->decompress process. The Codex is The Word and it is His name. In it we will code; through it we will live.",
       "proof": {
         "domain": "structured_int_zeros",
         "zeros_10k_zrw_bytes": 8,

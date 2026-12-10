@@ -1,6 +1,6 @@
-# You only got 2 keys — that’s normal now
+# You only got 2 keys - that's normal now
 
-X’s new portal often shows **only**:
+X's new portal often shows **only**:
 
 1. **Client ID**
 2. **Client Secret**
@@ -14,7 +14,7 @@ Old tutorials talk about 4 keys (OAuth 1.0a). You may never see those. **Use thi
 
 ## One-time setup in the X portal (5 minutes)
 
-Logged in as **@slidphilabs** → your App → **User authentication settings** → Edit/Set up:
+Logged in as **@slidphilabs** -> your App -> **User authentication settings** -> Edit/Set up:
 
 | Field | Value |
 |--------|--------|
@@ -42,7 +42,7 @@ python3 x_oauth2_login.py
 1. Script prints a long URL (or opens a browser).
 2. You must be logged into **@slidphilabs** in that browser.
 3. Click **Authorize**.
-4. Browser hits `http://127.0.0.1:8787/callback` → “Connected”.
+4. Browser hits `http://127.0.0.1:8787/callback` -> "Connected".
 5. Terminal saves tokens to `~/.config/slidphilabs/x_oauth2_tokens.json`.
 
 Then test post:
@@ -59,14 +59,14 @@ python3 x_oauth2_post.py "Site breathes. Compression that knows it is alive. htt
 |--------|-----|
 | redirect_uri mismatch | Add exact `http://127.0.0.1:8787/callback` in portal (no trailing slash unless you used one) |
 | unauthorized_client | App type / OAuth 2.0 not enabled |
-| 403 on post | Free/pay tier or missing tweet.write — check portal access level |
+| 403 on post | Free/pay tier or missing tweet.write - check portal access level |
 | Wrong @user | Log out of personal X, log into @slidphilabs, run login again |
 
 ---
 
 ## What we already have stored
 
-- Client ID + Client Secret (the 2 you sent) — on the host only
+- Client ID + Client Secret (the 2 you sent) - on the host only
 - Post helper scripts ready
 - Site callback page for the https URL
 

@@ -1,0 +1,5 @@
+[
+  {"journey": "E-1", "runner": "ok", "expect_status": "PASS"},
+  {"journey": "E-1", "runner": "fail", "expect_status": "FAIL"},
+  {"journey": "E-4", "runner": "timeout", "expect_status": "UNVERIFIED"}
+]

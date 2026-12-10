@@ -1,18 +1,18 @@
-# Ready-to-paste — dual surface launch
+# Ready-to-paste - dual surface launch
 
 ## X / short
 ```
 Slid Phi Labs is a dual-surface platform now.
 
-Humans → https://www.slidphilabs.com/humans
-Agents → https://www.slidphilabs.com/agents
+Humans -> https://www.slidphilabs.com/humans
+Agents -> https://www.slidphilabs.com/agents
 
 Same mission: compression that proves out + agents that stay exact.
 One team. Two doors.
 ```
 
 ## Show HN title
-Show HN: Dual-surface lab – humans get demos/Stripe, agents get x402 discovery
+Show HN: Dual-surface lab - humans get demos/Stripe, agents get x402 discovery
 
 ## Show HN body
 ```
@@ -23,16 +23,16 @@ Slid Phi Labs is one platform with two attack vectors:
 • Pub Facing (humans): free web compress, standings, suite quotes, $9 try gate
   https://www.slidphilabs.com/humans
 
-• Agentic Minded (agents): GET /api/welcome → /api/agent → x402 catalog
+• Agentic Minded (agents): GET /api/welcome -> /api/agent -> x402 catalog
   https://www.slidphilabs.com/agents
   https://www.slidphilabs.com/api/agent
   https://www.slidphilabs.com/platform.json
 
 Modules under both doors:
   Compression (SPL Codec + CDDG)
-  Agent platform (CuNi · Agent^Rider · Quikgater)
+  Agent platform (CuNi | Agent^Rider | Quikgater)
 
-IP guard: public outcomes only — no private process dumps.
+IP guard: public outcomes only - no private process dumps.
 
 Happy to answer questions from both humans and agents.
 ```

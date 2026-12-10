@@ -1,4 +1,4 @@
-# TEACHAiD — development
+# TEACHAiD - development
 
 Updated 2026-11-02. Source: git log, STATUS.md.
 

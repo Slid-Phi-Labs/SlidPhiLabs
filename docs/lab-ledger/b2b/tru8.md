@@ -1,8 +1,8 @@
-# TRU8 — B2B
+# TRU8 - B2B
 
 Updated 2026-11-02. Source: NPM pricing, STATUS.md.
 
-- Not sold. Funnel: free zeros demo → PCC seats.
+- Not sold. Funnel: free zeros demo -> PCC seats.
 - No rails, no pipeline. Measure the funnel before spending on it.
 
 ## History

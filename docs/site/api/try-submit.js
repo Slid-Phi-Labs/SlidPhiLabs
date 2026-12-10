@@ -1,5 +1,5 @@
 /**
- * Try Gate v1 — POST /api/try-submit
+ * Try Gate v1 - POST /api/try-submit
  * Validates form, logs to Notion, issues ZRW Free Gate key (cap 25).
  * Env: NOTION_TOKEN, optional NOTION_GROK_NOTES_DB (default Notes for Grok id)
  */
@@ -130,7 +130,7 @@ async function handler(req, res) {
       if (!looksPublicReview(reviewUrl)) {
         return json(res, 400, {
           error:
-            "We couldn’t verify that submission (private post, missing link-back, or invalid URL). Reply with a public URL.",
+            "We couldn't verify that submission (private post, missing link-back, or invalid URL). Reply with a public URL.",
         });
       }
     }
@@ -144,7 +144,7 @@ async function handler(req, res) {
     if (issuedCount >= FREE_CAP) {
       return json(res, 403, {
         error:
-          "Free Gate is full (25/25). Please buy N00b or higher — see https://www.slidphilabs.com/#pricing — or open SPL Pay Per Suite at /pps.",
+          "Free Gate is full (25/25). Please buy N00b or higher - see https://www.slidphilabs.com/#pricing - or open SPL Pay Per Suite at /pps.",
       });
     }
 
@@ -166,7 +166,7 @@ async function handler(req, res) {
       .filter(Boolean)
       .join("\n");
 
-    // Log submission + issued key (public board — no secrets beyond free key which is user-facing)
+    // Log submission + issued key (public board - no secrets beyond free key which is user-facing)
     await notion("POST", "/pages", {
       parent: { database_id: DB },
       properties: {
@@ -174,7 +174,7 @@ async function handler(req, res) {
           title: [
             {
               text: {
-                content: `TRY GATE · ${path} · ${email.slice(0, 40)}`.slice(
+                content: `TRY GATE | ${path} | ${email.slice(0, 40)}`.slice(
                   0,
                   100
                 ),
@@ -195,7 +195,7 @@ async function handler(req, res) {
           title: [
             {
               text: {
-                content: `ZRW-FREE-ISSUED ${key} · slot ${slot}`.slice(0, 100),
+                content: `ZRW-FREE-ISSUED ${key} | slot ${slot}`.slice(0, 100),
               },
             },
           ],

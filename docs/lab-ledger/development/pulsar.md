@@ -1,4 +1,4 @@
-# pulsar — development
+# pulsar - development
 
 Updated 2026-11-02. Source: golden.md, licensing.json, NPM pricing.
 
@@ -10,5 +10,5 @@ Updated 2026-11-02. Source: golden.md, licensing.json, NPM pricing.
 ## History
 
 - 2026-09-05: named in lab spec; /pulsar page with v2.5.0 cites.
-- Measured on H100 (box ledger) and Silesia. No in-repo build history —
+- Measured on H100 (box ledger) and Silesia. No in-repo build history -
   engine lives outside this tree.

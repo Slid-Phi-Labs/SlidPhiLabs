@@ -1,4 +1,4 @@
-# Slid Phi Labs — llms.txt
+# Slid Phi Labs - llms.txt
 # Primary host: https://www.slidphilabs.com
 
 > Tools that check. Signed agent names, byte-identical programs across 53 targets,
@@ -17,10 +17,10 @@
 - Gating: Rider JWT (ES256, 15-minute TTL) sent as X-Agent-Rider. Refusals carry {error, issue_url, docs_url}.
 
 ## Doors
-- [Docs](https://www.slidphilabs.com/docs) · [Humans](https://www.slidphilabs.com/humans) · [Agents](https://www.slidphilabs.com/agents)
-- [Sign up](https://www.slidphilabs.com/signup) · [Log in](https://www.slidphilabs.com/login)
+- [Docs](https://www.slidphilabs.com/docs) | [Humans](https://www.slidphilabs.com/humans) | [Agents](https://www.slidphilabs.com/agents)
+- [Sign up](https://www.slidphilabs.com/signup) | [Log in](https://www.slidphilabs.com/login)
 
 ## Machine
 - Full digest: /llms-full.txt
-- Agent door: /agents.json · /agents.txt · /.well-known/agent-card.json · /.well-known/mcp.json
-- Discovery: /platform.json · /sitemap.xml
+- Agent door: /agents.json | /agents.txt | /.well-known/agent-card.json | /.well-known/mcp.json
+- Discovery: /platform.json | /sitemap.xml

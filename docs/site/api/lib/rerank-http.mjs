@@ -1,5 +1,5 @@
 /**
- * Production HTTP rerank adapter — compressor 0.2 default second stage.
+ * Production HTTP rerank adapter - compressor 0.2 default second stage.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Endpoint (Modal app `rerank-svc`, weights /hf-cache/minilm-ft):
@@ -15,13 +15,13 @@
  *                     RERANK_TOKEN). Missing token degrades to BM25 fallback.
  *   RERANK_TIMEOUT_MS Per-request timeout, default 8000. Any timeout, network
  *                     error, non-2xx status, or malformed body falls back to
- *                     the stage-1 BM25 scores — the adapter never throws and
+ *                     the stage-1 BM25 scores - the adapter never throws and
  *                     never returns malformed scores.
  *
  * Wiring: agentic-platform run/dispatch use defaultProductionRerankFn() as
  * the lowest-priority rerankFn (explicit spec/adapters injection still wins;
  * plan previews stay offline). Tests inject mock adapters or a mock
- * fetchImpl here — never the network.
+ * fetchImpl here - never the network.
  */
 
 /** Deployed production endpoint. Set RERANK_ENDPOINT to this URL to enable. */
@@ -133,7 +133,7 @@ export function createHttpRerankFn({
 
 /**
  * Default production adapter: an HTTP rerankFn when RERANK_ENDPOINT is set,
- * else null (offline BM25-only default — plan/tests stay network-free).
+ * else null (offline BM25-only default - plan/tests stay network-free).
  * fetchImpl override exists for tests; production omits it (global fetch).
  */
 export function defaultProductionRerankFn({ env = process.env, fetchImpl } = {}) {

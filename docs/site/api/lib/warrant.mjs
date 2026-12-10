@@ -1,5 +1,5 @@
 /**
- * Warrant — signed mandate + receipts for a Rider identity.
+ * Warrant - signed mandate + receipts for a Rider identity.
  * Rider says who acted. Warrant says what they may do. A receipt is the paper trail.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  */
@@ -7,6 +7,7 @@ import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypt
 import fs from "node:fs";
 import path from "node:path";
 import { isOwnerAgent } from "./owner-gratis.mjs";
+import { issueCapException, verifyCapException, effectiveCaps } from "./cap-exception.mjs";
 
 export const RIDER_VERIFY_URL =
   process.env.RIDER_VERIFY_URL || "https://agentrider.fly.dev/api/rider/verify";
@@ -352,10 +353,27 @@ export function readWarrant(token) {
   return { ok: true, warrant: rec, payload: parsed.payload };
 }
 
-export function verifyWarrant(token, { host, action, actor, delegation_mode, usd } = {}) {
+/** Issue a signed expiring cap exception for a warrant, under the warrant secret. */
+export function issueWarrantCapException(input = {}) {
+  return issueCapException(input, { secret: secret() });
+}
+
+/** Verify a cap-exception token against a warrant id, under the warrant secret. */
+export function verifyWarrantCapException(token, warrant_id, opts = {}) {
+  return verifyCapException(token, { warrant_id, now: opts.now }, { secret: secret() });
+}
+
+export function verifyWarrant(token, { host, action, actor, delegation_mode, usd, cap_exception } = {}) {
   const got = readWarrant(token);
   if (!got.ok) return got;
   const w = got.warrant;
+  // Signed expiring cap exception: check-time headroom only, never stored.
+  let caps = { remaining_usd: w.remaining_usd, remaining_calls: w.remaining_calls, cap_exception_applied: false };
+  if (cap_exception) {
+    const ex = verifyWarrantCapException(cap_exception, w.id);
+    if (!ex.ok) return { ok: false, reason: ex.reason || "bad_cap_exception", warrant: w };
+    caps = effectiveCaps(w, ex);
+  }
   if (action && !w.actions.includes(String(action).toLowerCase())) {
     return { ok: false, reason: "action_not_allowed", warrant: w };
   }
@@ -369,17 +387,17 @@ export function verifyWarrant(token, { host, action, actor, delegation_mode, usd
       return { ok: false, reason: "mode_mismatch", warrant: w };
     }
   }
-  if (w.remaining_calls <= 0) return { ok: false, reason: "calls_exhausted", warrant: w };
+  if (caps.remaining_calls <= 0) return { ok: false, reason: "calls_exhausted", warrant: w };
   // Pre-spend dollar gate: when the caller states the expected cost, reject
   // BEFORE the job runs instead of only at receipt time (after the spend).
   // remaining_usd is already net of outstanding reservations.
   if (usd !== undefined && usd !== null) {
     const cost = Math.max(0, Number(usd) || 0);
-    if (cost > (w.remaining_usd || 0) + 1e-9) {
+    if (cost > (caps.remaining_usd || 0) + 1e-9) {
       return { ok: false, reason: "usd_exhausted", warrant: w };
     }
   }
-  return { ok: true, warrant: w };
+  return { ok: true, warrant: w, cap_exception_applied: caps.cap_exception_applied };
 }
 
 // Reserve the expected cost BEFORE the job runs, so two concurrent checks
@@ -388,7 +406,7 @@ export function verifyWarrant(token, { host, action, actor, delegation_mode, usd
 // settles it without deducting twice, and releaseReservation refunds it if
 // the job never runs. remaining_calls is only consumed at receipt time, so
 // a failed or cancelled job does not burn a call.
-export function reserveWarrant({ token, host, action, usd = 0, idempotency_key } = {}) {
+export function reserveWarrant({ token, host, action, usd = 0, idempotency_key, cap_exception } = {}) {
   const parsed = parseToken(token);
   if (!parsed.ok) return parsed;
   const warrantId = parsed.payload && parsed.payload.id;
@@ -399,7 +417,7 @@ export function reserveWarrant({ token, host, action, usd = 0, idempotency_key }
     if (!got.ok) return got;
     const prior = findIdempotent(got.warrant, key);
     if (prior) return { ok: true, idempotent: true, reservation: prior, warrant: publicWarrant(got.warrant) };
-    const check = verifyWarrant(token, { host, action, usd });
+    const check = verifyWarrant(token, { host, action, usd, cap_exception });
     if (!check.ok) return check;
     const w = check.warrant;
     const cost = Math.max(0, Number(usd) || 0);

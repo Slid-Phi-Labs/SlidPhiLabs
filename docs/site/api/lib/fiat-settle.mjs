@@ -1,5 +1,5 @@
 /**
- * Fiat settle 0.1.0 — USD fiat quote adapter bridging to Stripe Checkout.
+ * Fiat settle 0.1.0 - USD fiat quote adapter bridging to Stripe Checkout.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * quoteFiat({ amount_cents, rail, sku, success_url, cancel_url, ... })
@@ -7,8 +7,8 @@
  * ({ mode:"payment", line_items:[{ price_data:{ currency:"usd",
  * unit_amount, product_data:{ name } }, quantity:1 }], client_reference_id,
  * metadata }) and either passes it to the injectable createSession adapter
- * (production wires this to stripe.checkout.sessions.create) or — the
- * offline deterministic default — returns the params as an UNSIGNED
+ * (production wires this to stripe.checkout.sessions.create) or - the
+ * offline deterministic default - returns the params as an UNSIGNED
  * instruction ({ requires:"stripe_session" }) with no network call.
  * This module never calls Stripe itself and never holds API keys.
  *
@@ -47,7 +47,7 @@ function cleanMeta(meta) {
  * Build Stripe Checkout Session create-params for a USD amount.
  * Adapters: { createSession: async (params) => session, id }.
  * Without createSession the offline default returns the params as an
- * instruction only ({ requires:"stripe_session" }) — no network.
+ * instruction only ({ requires:"stripe_session" }) - no network.
  */
 export function quoteFiat(
   {

@@ -1,5 +1,5 @@
 /**
- * CI pipelines 0.1.0 — pipeline/job/run ledger with runner claiming and merge-gate checks.
+ * CI pipelines 0.1.0 - pipeline/job/run ledger with runner claiming and merge-gate checks.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic offline default: in-memory Map stores, counter-based ids
@@ -100,7 +100,7 @@ function normalizeArtifactStore(s) {
  * save()/load(), persisted as one JSON file (atomic tmp + rename).
  * Deterministic offline: the fs surface ({ readFile, writeFile, rename,
  * mkdir }) is injectable so tests never touch disk. load() tolerates a
- * missing file (fresh store); save() never throws — persistence faults
+ * missing file (fresh store); save() never throws - persistence faults
  * return { ok:false } envelopes.
  */
 export function createFileStore({ path, fs = null } = {}) {
