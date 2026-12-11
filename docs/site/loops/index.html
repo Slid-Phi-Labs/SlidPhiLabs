@@ -97,14 +97,8 @@
       </div>
     </section>
 
-    <h2>Evidence from the lab</h2>
-    <p>The latest internal fleet run audited 210 findings across the lab and landed 25 hardening and 25 betterment passes on verified-clean repositories. Dirty core trees were named as blocked instead of being silently swept into the count.</p>
-    <section class="loop-evidence" aria-label="Fleet evidence">
-      <div><strong>210</strong><span>grounded fleet findings</span></div>
-      <div><strong>25 + 25</strong><span>hardening and betterment passes</span></div>
-      <div><strong>0</strong><span>secret-pattern hits in landed diffs</span></div>
-      <div><strong>2</strong><span>harnesses now refusing fake seal counts</span></div>
-    </section>
+    <h2>How counts are earned</h2>
+    <p>Counts are derived from accepted passes only. A pass counts only when its baseline, clean tree, tests, and bench are recorded; anything else is journalled as an attempt, not a pass. No fleet totals are published here until a run record exists to recount them from.</p>
 
     <h2>Local by construction</h2>
     <div class="spl-pair">
