@@ -9,6 +9,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { attachNca, ncaBindApp, ncaHeaders, ncaReport } from "./lib/nca_infra.mjs";
+import { readSiteFile } from "./lib/lab-header.mjs";
 import { bootRest, fromRest, fromRestGzip } from "./lib/phi_rest.mjs";
 import { sweep, realFs } from "./api/lib/log-rotate.mjs";
 import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
@@ -253,7 +254,7 @@ function sendFile(res, filePath, req) {
   const rested = fromRest(filePath);
   const wantsGz = /\bgzip\b/.test(String(req?.headers?.["accept-encoding"] || ""));
   const gz = wantsGz && !String(req?.headers?.range || "") ? fromRestGzip(filePath) : null;
-  const data = gz || rested || fs.readFileSync(filePath);
+  const data = gz || rested || readSiteFile(filePath);
   const total = data.length;
   const cache =
     base === "mcp-registry-auth"
@@ -743,7 +744,7 @@ function sweepLogs() {
     console.error(`[slidphilabs] log-rotate failed: ${String((e && e.message) || e)}`);
   }
 }
-const rest = bootRest(ROOT);
+const rest = bootRest(ROOT, undefined, readSiteFile);
 server.listen(PORT, HOST, () => {
   console.log(`[slidphilabs] fly host http://${HOST}:${PORT} root=${ROOT} phi-rest=${rest.n}/${rest.bytes}`);
   sweepLogs();

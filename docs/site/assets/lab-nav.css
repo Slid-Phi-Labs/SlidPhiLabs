@@ -1,0 +1,20 @@
+#lab-mast { box-sizing: border-box; position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; max-width: 100rem; margin: .75rem auto; padding: .75rem clamp(1rem,3vw,3rem); background: #fffdf8; color: #161411; border-bottom: 2px solid #f5c85a; }
+#lab-mast .lab-home { display: inline-flex; flex: none; padding: 0; }
+#lab-mast .lab-home img { display: block; width: auto; height: clamp(3.25rem,6vw,4.75rem); }
+#lab-mast nav { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: .2rem clamp(.65rem,2vw,1.65rem); min-width: 0; margin: 0; padding: 0; }
+#lab-mast nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; font: 700 .82rem/1.25 Arial, Helvetica, sans-serif; letter-spacing: .035em; color: #161411; text-decoration: none; text-transform: none; }
+#lab-mast nav a:hover, #lab-mast nav a:focus-visible { text-decoration: underline; text-underline-offset: .25em; color: #75510d; }
+#lab-mast a:focus-visible, #lab-faq :focus-visible { outline: 3px solid #75510d; outline-offset: 3px; }
+#lab-faq { box-sizing: border-box; width: min(32rem, calc(100% - 2rem)); max-height: 85vh; padding: 1.3rem; margin: auto; background: #fffdf8; color: #161411; border: 1px solid #7a5610; border-top: 4px solid #f5c85a; font: 1rem/1.5 Arial, Helvetica, sans-serif; }
+#lab-faq:not([open]) { display: none; }
+#lab-faq::backdrop { background: rgb(22 20 17 / 58%); }
+#lab-faq h2 { margin: 0 0 .75rem; color: #161411; font: 500 2rem/1.1 Georgia, serif; }
+#lab-faq .faq-close { float: right; }
+#lab-faq p, #lab-faq details { margin: .75rem 0; }
+#lab-faq summary { cursor: pointer; }
+#lab-faq a { display: inline-block; padding: .55rem .9rem; background: #f5c85a; color: #161411; font-weight: 700; }
+#lab-faq button { cursor: pointer; color: #161411; background: #fff; border: 1px solid #c9bda9; padding: .45rem .7rem; }
+body.spl-chrome .spl-footer .lab-account { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem var(--pad); }
+@media (max-width: 46rem) { #lab-mast { margin: 0 auto .65rem; } #lab-mast nav { flex: 1 1 20rem; } }
+
+#lab-mast ~ .pf-top .pf-brand { display: none; }
