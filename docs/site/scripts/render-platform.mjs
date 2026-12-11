@@ -129,7 +129,7 @@ function head({ title, desc, path }) {
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}"/>
-  <meta name="theme-color" content="#f7f6f2"/>
+  <meta name="theme-color" content="#12110f"/>
   <link rel="canonical" href="${url}"/>
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
@@ -147,7 +147,7 @@ function head({ title, desc, path }) {
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
   <link rel="stylesheet" href="/assets/platform.css?v=50"/>
-<link rel="stylesheet" href="/assets/chrome.css?v=50"/>
+<link rel="stylesheet" href="/assets/chrome.css?v=60"/>
 </head>
 <body class="pf">`;
 }
