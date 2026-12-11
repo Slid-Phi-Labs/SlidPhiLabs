@@ -31,3 +31,8 @@ button.act:hover{border-color:var(--lantern)}button.act:disabled{opacity:.45;cur
 .events{margin:6px 0 0;padding-left:20px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;color:#b9c4d6}
 .err{color:var(--bad)}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}.rail,.inspector{border:0}.cols{grid-template-columns:1fr}}
+
+:root { --bg: #faf7f1; --panel: #fffdf8; --panel2: #f3ecdf; --line: #d9d0c2; --ink: #161411; --mut: #625749; --lantern: #7a5610; }
+body .topbar { background: #fffdf8; color: #161411; border-bottom: 3px solid #f5c85a; }
+body .notes, body .sub { color: #584e43; }
+h1, h2, h3 { font-family: Georgia, serif; }

@@ -27,14 +27,14 @@ test("new flagship destinations are routed and discoverable", () => {
   }
 });
 
-test("homepage puts proof before payment and links the new destinations", () => {
+test("homepage introduces ArN, includes the sample receipt and links the catalog", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const home = readFileSync(join(site, "index.html"), "utf8");
-  const proof = home.indexOf('href="#start">Try a free proof</a>');
-  const start = home.indexOf('id="start"');
-  const prices = home.indexOf('class="spl-prices"');
-  assert.ok(proof >= 0 && start > proof && prices > start);
-  for (const slug of ["atlas", "loops"]) {
-    assert.match(home, new RegExp(`href="/${slug}/"`));
+  assert.match(home, /We are <span>Agentic Ops<\/span>/);
+  assert.match(home, /<details class="receipt">/);
+  assert.match(home, /id="pricing"/);
+  for (const slug of ["atlas", "loops", "explore/arn", "explore/cuni", "explore/slid-llm"]) {
+    assert.ok(home.includes('href="/' + slug + '/"'), slug);
+    assert.ok(existsSync(join(site, slug, "index.html")), slug);
   }
 });

@@ -1,13 +1,17 @@
 /** One header, footer, one logo - every page. */
 (function () {
   const NAV = [
-    ["/products", "Products"],
+    ["/explore/arn/", "ArN"],
+    ["/explore/cuni/", "CuNi"],
+    ["/#compress-title", "Impressive Compression"],
     ["/pricing", "Pricing"],
+    ["/explore/slid-llm/", "Slid-LLM FAQ / Help"],
+  ];
+  const MORE = [
+    ["/products", "All products"],
     ["/docs", "Docs"],
     ["/wiki", "Wiki"],
     ["/agents", "Agents"],
-  ];
-  const MORE = [
     ["https://spl-arn.fly.dev/", "ArN OS"],
     ["/hq", "AgentHQ"],
     ["/rider", "Agent-Rider"],
@@ -109,7 +113,7 @@
     <div class="inner">
       <div class="spl-foot-brand">
         <img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO_2X} 2x" width="74" height="64" alt="Slid Phi Labs"/>
-        <p>Tools that check. Proof before praise.</p>
+        <p>We are Agentic Ops.</p>
       </div>
       <div>
         <h4>Agents</h4>
@@ -165,7 +169,7 @@
   }
 
   function inject() {
-    if (document.body.classList.contains("spl-chrome")) return;
+    if (document.body.hasAttribute("data-agentic-landing") || document.body.classList.contains("spl-chrome")) return;
     const top = header();
     document.body.insertAdjacentHTML("afterbegin", top);
     if (!document.querySelector("footer.spl-footer")) {
