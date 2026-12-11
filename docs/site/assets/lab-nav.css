@@ -5,9 +5,10 @@
 #lab-mast nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; font: 700 .82rem/1.25 Arial, Helvetica, sans-serif; letter-spacing: .035em; color: #161411; text-decoration: none; text-transform: none; }
 #lab-mast nav a:hover, #lab-mast nav a:focus-visible { text-decoration: underline; text-underline-offset: .25em; color: #75510d; }
 #lab-mast a:focus-visible, #lab-faq :focus-visible { outline: 3px solid #75510d; outline-offset: 3px; }
-#lab-faq { box-sizing: border-box; width: min(32rem, calc(100% - 2rem)); max-height: 85vh; padding: 1.3rem; margin: auto; background: #fffdf8; color: #161411; border: 1px solid #7a5610; border-top: 4px solid #f5c85a; font: 1rem/1.5 Arial, Helvetica, sans-serif; }
+#lab-faq { box-sizing: border-box; width: min(56rem, calc(100% - 2rem)); max-height: 85vh; padding: 1.3rem; margin: auto; background: #fffdf8; color: #161411; border: 1px solid #7a5610; border-top: 4px solid #f5c85a; font: 1rem/1.5 Arial, Helvetica, sans-serif; }
 #lab-faq:not([open]) { display: none; }
 #lab-faq::backdrop { background: rgb(22 20 17 / 58%); }
+#lab-faq iframe { display: block; width: 100%; height: clamp(14rem, 48vh, 32rem); border: 1px solid #d9d0c2; background: #faf7f1; }
 #lab-faq h2 { margin: 0 0 .75rem; color: #161411; font: 500 2rem/1.1 Georgia, serif; }
 #lab-faq .faq-close { float: right; }
 #lab-faq p, #lab-faq details { margin: .75rem 0; }

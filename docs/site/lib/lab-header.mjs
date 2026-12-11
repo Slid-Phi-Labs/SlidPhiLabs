@@ -1,4 +1,4 @@
-﻿import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 
 const destinations = [
@@ -16,7 +16,8 @@ export const header = `<header id="lab-mast">
 const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <form method="dialog" class="faq-close"><button type="submit" aria-label="Close FAQ">Close</button></form>
   <h2 id="lab-faq-title">Slid-LLM / FAQ</h2>
-  <p><a href="https://spl-slid-llm-well.fly.dev/#prompt">Open the Slid-LLM chatbox</a></p>
+  <iframe title="Slid-LLM chatbox" data-chat-src="https://spl-slid-llm-well.fly.dev/#prompt" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p><a href="https://spl-slid-llm-well.fly.dev/#prompt" target="_blank" rel="noopener">Open chat in its own window</a></p>
   <details><summary>Which account do I use?</summary><p>Use your Agent Rider Network account to access the private chat.</p></details>
   <details><summary>What does a token cost?</summary><p>One lab token is worth $0.01.</p></details>
   <p><a href="/explore/slid-llm/#help-title">All Slid-LLM FAQs</a></p>

@@ -56,6 +56,21 @@ function check(name, cond, detail = "") {
   }
 }
 
+async function checkLabNavigation(origin) {
+  const label = new URL(origin).hostname;
+  const response = await fetch(new URL("/", origin), { signal: AbortSignal.timeout(20000), cache: "no-cache" });
+  const html = await response.text();
+  const mast = html.match(/<header id="lab-mast">([\s\S]*?)<\/header>/)?.[1] || "";
+  const labels = [...mast.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+  check(label + " homepage", response.ok && html.includes("We are <span>Agentic Ops</span>"), String(response.status));
+  check(label + " lab navigation", labels.join("|") === "PqueC|PCC: Mosaic|Agent Rider Network|PSi|Slid-llm/FAQ chatbox", labels.join(", "));
+  check(label + " chatbox", html.includes('title="Slid-LLM chatbox"') && html.includes('id="lab-faq"'));
+}
+await checkLabNavigation(base);
+if (new URL(base).hostname === "spl-slidphilabs.fly.dev") {
+  await checkLabNavigation("https://www.slidphilabs.com");
+}
+
 const health = await get("/api/health");
 check("health 200", health.status === 200, `got ${health.status}`);
 check("health ready", health.json?.ok === true, health.text);
