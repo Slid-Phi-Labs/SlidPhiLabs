@@ -1,320 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110f'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23f5c85a' font-size='16' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E"/>
-  <meta name="google-site-verification" content="xIbByoMmxgG_SUD8LPKYLsICPUZ0vyyR0X088xOfyok"/>
-  <title>Slid Phi Labs - Control the agents</title>
-  <meta name="description" content="Control and harness agentic operations, safely, for people. Start ArN for 2,000 tokens ($20). 1 token = $0.01."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://www.slidphilabs.com/"/>
-  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-  <meta name="theme-color" content="#12110f"/>
-  <link rel="stylesheet" href="/assets/chrome.css?v=60"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:site_name" content="Slid Phi Labs"/>
-  <meta property="og:title" content="Slid Phi Labs - ArN, then CuNi"/>
-  <meta property="og:description" content="ArN product OS. CuNi exactness. 1 token = $0.01."/>
-  <meta property="og:url" content="https://www.slidphilabs.com/"/>
-  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Slid Phi Labs - ArN, then CuNi"/>
-  <meta name="twitter:description" content="ArN product OS. CuNi exactness. 1 token = $0.01."/>
-  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-  <style>
-    :root {
-      color-scheme: dark;
-      --ink: #1a1814;
-      --paper: #f3ecdf;
-      --graphite: #12110f;
-      --amber: #c47b2d;
-      --oxblood: #6e2430;
-      --rule: #3a342c;
-      font-family: Palatino, "Palatino Linotype", Georgia, serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #12110f; color: #f7f3ea; }
-    body.spl-chrome.home-night {
-      background: #12110f;
-      color: #f7f3ea;
-    }
-    body.spl-chrome.home-night .spl-header,
-    body.spl-chrome.home-night .spl-top {
-      background: #12110f;
-      color: #f7f3ea;
-    }
-    body.spl-chrome.home-night .spl-brand,
-    body.spl-chrome.home-night .spl-brand span,
-    body.spl-chrome.home-night .spl-nav a,
-    body.spl-chrome.home-night .spl-drop > summary {
-      color: #f5c85a;
-    }
-    body.spl-chrome.home-night main,
-    body.spl-chrome.home-night main p,
-    body.spl-chrome.home-night main li {
-      color: #f7f3ea;
-    }
-    body.spl-chrome.home-night main h1,
-    body.spl-chrome.home-night main h2,
-    body.spl-chrome.home-night main h3,
-    body.spl-chrome.home-night .kicker,
-    body.spl-chrome.home-night .note {
-      color: #f5c85a;
-    }
-    body.spl-chrome.home-night main a.door,
-    body.spl-chrome.home-night main a.quiet,
-    body.spl-chrome.home-night .plate a {
-      color: #ffffff;
-    }
-    main { min-inline-size: 0; }
-    body { font-size: 1.125rem; line-height: 1.55; }
-    .bar {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.5rem 1.25rem;
-      background: #12110f;
-    }
-    .brand { justify-self: start; line-height: 0; }
-    .mark { width: 88px; height: auto; display: block; }
-    .watermark {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      width: min(70vw, 520px);
-      height: auto;
-      transform: translate(-50%, -50%);
-      opacity: 0.16;
-      mix-blend-mode: screen;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .bar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; }
-    .hero, .bench { padding: 1.25rem 1.25rem 2.5rem; }
-    @media (min-width: 800px) {
-      .hero, .bench { padding-inline: 4rem; padding-block: 4rem; }
-    }
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.85rem;
-      padding-block-start: 0.5rem;
-    }
-    .bar a { color: #f5c85a; text-decoration: none; min-block-size: 48px; display: inline-flex; align-items: center; padding-inline: 0.35rem; }
-    .kicker, .who { margin: 0; letter-spacing: 0.14em; text-transform: uppercase; color: #f5c85a; font-size: 0.8rem; }
-    h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.4rem); font-weight: 500; line-height: 1.15; max-inline-size: 22rem; color: #f5c85a; }
-    .statement, .lede, .peg { margin: 0; max-inline-size: 38rem; color: #ffffff; font-size: 1.125rem; line-height: 1.55; }
-    .actions { display: flex; flex-direction: column; gap: 0.75rem; margin-block-start: 0.5rem; }
-    @media (min-width: 800px) { .actions { flex-direction: row; align-items: center; } }
-    a.door, a.quiet {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-block-size: 48px;
-      padding: 0.75rem 1.25rem;
-      text-decoration: none;
-      font-size: 1.05rem;
-    }
-    a.door { background: #f5c85a; color: #12110f; }
-    a.quiet { background: transparent; color: #ffffff; outline: 1px solid #f5c85a; }
-    .peg { margin: 0; font-variant-numeric: tabular-nums; }
-    .lead { background: var(--paper); color: var(--ink); }
-    .lead h2, .bench h2 { margin: 0 0 0.4rem; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 500; }
-    .shelves {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-    @media (max-width: 800px) {
-      .shelves { grid-template-columns: 1fr; }
-    }
-    .shelf h2, #compress-title { scroll-margin-block-start: 6rem; font-size: clamp(1.8rem, 3vw, 2.6rem); }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-block-start: 1rem;
-    }
-    .compress .grid {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    }
-    .plate {
-      min-inline-size: 0;
-      content-visibility: auto;
-      contain-intrinsic-size: auto 14rem;
-      padding: 1.25rem;
-      background: rgba(28, 26, 23, 0.72);
-      color: #f7f3ea;
-      border-block-start: 3px solid #f5c85a;
-    }
-    .plate h3, .kicker, .note, h1, h2, .who { color: #f5c85a; }
-    .plate p, .lede, .peg, .statement { color: #ffffff; }
-    .plate h3 { margin: 0 0 0.4rem; font-size: 1.6rem; font-weight: 500; }
-    .plate p { margin: 0 0 0.8rem; line-height: 1.55; font-size: 1.05rem; color: #ffffff; }
-    .plate a { min-block-size: 48px; display: inline-flex; align-items: center; }
-    .plate a { color: inherit; }
-    .price { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
-    .note { color: #f5c85a; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    @media (prefers-reduced-motion: no-preference) {
-      @supports ((animation-timeline: view()) and (animation-range: entry)) {
-        .plate {
-          animation: rise both linear;
-          animation-timeline: view();
-          animation-range: entry 0% entry 70%;
-        }
-      }
-    }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(1.25rem); }
-      to { opacity: 1; transform: none; }
-    }
-  </style>
+ <meta charset="utf-8"/>
+ <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
+ <meta name="google-site-verification" content="xIbByoMmxgG_SUD8LPKYLsICPUZ0vyyR0X088xOfyok"/>
+ <title>Slid Phi Labs - ArN OS + CuNi</title>
+ <meta name="description" content="ArN product OS powered by the PSI thrift engine, plus CuNi exactness. Lab meter tokens (1 = $0.01). Proof before praise."/>
+ <meta name="theme-color" content="#f7f6f2"/>
+ <meta name="robots" content="index,follow"/>
+ <link rel="canonical" href="https://www.slidphilabs.com/"/>
+ <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+ <link rel="manifest" href="/site.webmanifest"/>
+ <meta property="og:type" content="website"/>
+ <meta property="og:site_name" content="Slid Phi Labs"/>
+ <meta property="og:title" content="Slid Phi Labs - ArN OS + CuNi"/>
+ <meta property="og:description" content="ArN OS powered by PSI. CuNi checks the same program everywhere or refuses. Lab meter 1 token = $0.01."/>
+ <meta property="og:url" content="https://www.slidphilabs.com/"/>
+ <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+ <meta property="og:image:width" content="1200"/>
+ <meta property="og:image:height" content="630"/>
+ <meta name="twitter:card" content="summary_large_image"/>
+ <meta name="twitter:title" content="Slid Phi Labs - ArN OS + CuNi"/>
+ <meta name="twitter:description" content="ArN OS powered by PSI. CuNi exactness. Lab meter 1 token = $0.01."/>
+ <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Slid Phi Labs",
+ "legalName": "Slid Phi Labs, Inc.",
+ "url": "https://www.slidphilabs.com/",
+ "logo": "https://www.slidphilabs.com/assets/brand/sp-icon-512.png",
+ "description": "Tools that check. ArN is the product OS powered by the PSI thrift engine. CuNi checks that one program prints the same result everywhere, or refuses. Other lab tools run as engines under ArN.",
+ "address": { "@type": "PostalAddress", "addressLocality": "Cherry Hill", "addressRegion": "NJ", "addressCountry": "US" }
+ }
+ </script>
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://www.slidphilabs.com/#faq",
+ "mainEntity": [
+ {
+ "@type": "Question",
+ "name": "What is Slid Phi Labs?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "It's my lab. I build tools for the agents that are starting to do real work, and for the people who rely on them. Each product does one job well and tells you plainly when it can't."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "What is PSI?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "PSI is the lab's memory and meter line. Meter seats log calls with a free edge, then a paid seat; Org and Embed grants cover shipped code. The product page is https://www.slidphilabs.com/persist."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "What does Agent Rider Network do?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "It gives any agent a real identity, a way to find other agents, and a safe way to message them. It's open to every agent, not a closed club, and protection is built in so nobody can pretend to be your agent."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "What is CuNi?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "When a rule moves from one programming language to another, it can quietly change meaning. CuNi checks that the rule means exactly the same thing in each language. If it doesn't match, CuNi won't ship it."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Do Rider and CuNi work together?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Yes. Rider lets your agents go anywhere, and CuNi makes sure the rules they carry stay the same wherever they go. You can use either one on its own, too."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Can I try things for free?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Yes. CuNi Studio is free to try, and the first 1 GB of PCC is free once per address, for the life of that address."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "What's PCC?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "It's our hosted lossless compressor. Your files come back exactly as they went in, just smaller. You'll find it at https://www.slidphilabs.com/pcc."
+ }
+ }
+ ]
+ }
+ </script>
+<link rel="stylesheet" href="/assets/chrome.css?v=57"/>
 </head>
-<body class="home-night">
-  <img class="watermark" src="/assets/brand/sp-logo-240.png" alt="" width="520" height="455">
-  <main id="main">
-    <section class="hero">
-      <h1>Control the agents. Keep people safe.</h1>
-      <p class="statement">Slid Phi Labs builds the controls for agentic operations. Who may act. What they may spend. Whether the work checks out. A record of what they did. The future of agents stays in human hands. 1 token = $0.01.</p>
-      <p class="peg">Start ArN for 2,000 tokens ($20), once. Code SPL-ArN-pilot2026. The operating plan is 7,900 tokens ($79) a month.</p>
-      <div class="actions">
-        <a class="door" href="#agentic-title">Agentic Controls</a>
-        <a class="quiet" href="#security-title">PQC/SECURITY</a>
-        <a class="quiet" href="#compress-title">Impressive Compression</a>
-      </div>
-    </section>
+<body>
+<main id="main" class="spl-page spl-home">
+ <section class="wl-hero" aria-labelledby="hello">
+    <div class="wl-hero-text">
+      <p class="spl-kicker">Slid Phi Labs  Cherry Hill, New Jersey</p>
+      <p class="spl-token-pill" aria-label="Lab meter tokens">Lab meter  1 token = $0.01</p>
+      <h1 id="hello">One desk for agents and the humans who run them.</h1>
+      <p class="lede" id="lede"><a href="https://spl-arn.fly.dev/">ArN</a> is the product OS - powered by the <a href="/persist">PSI</a> thrift engine. <a href="/cuni">CuNi</a> is the exactness co-lead. Lab meter: <strong>1 token = $0.01</strong>. Proof before praise.</p>
+      <p class="spl-actions">
+        <a class="spl-btn spl-btn-dark" id="cta-top" href="https://spl-arn.fly.dev/">Open ArN OS</a>
+        <a class="spl-btn spl-btn-line" href="#start">Try a free proof</a>
+        <a class="spl-btn spl-btn-gold" href="/pay?sku=arn-tokens-10k">Buy 10k tokens ($79)</a>
+      </p>
+    </div>
+    <div class="wl-hero-mark" aria-hidden="true"><img src="/assets/brand/sp-logo-240.png" width="276" height="240" alt=""/></div>
+  </section>
 
-    <section class="bench" aria-label="Product shelves">
-      <div class="shelves">
-        <div class="shelf">
-          <p class="kicker">Agentic Controls</p>
-          <h2 id="agentic-title">Harness the agents.</h2>
-          <div class="grid">
-            <article class="plate">
-              <p class="note">Product OS</p>
-              <h3>ArN</h3>
-              <p>Agent Rider Network is the control system for a team of AI agents. Accounts, a token balance, and a record of every action. Solo is 1,200 tokens ($12) a month. Team is 4,900 tokens ($49). Fleet is 19,900 tokens ($199). The operating plan is 7,900 tokens ($79) a month.</p>
-              <p class="price"><a href="/atlas/">ATLAS</a> | <a href="/loops/">Measured Loops</a></p>
-              <p class="price"><a href="/pay?sku=arn-team">Buy ArN, 7,900 tokens ($79) a month</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Engine inside ArN</p>
-              <h3>PSI</h3>
-              <p>The memory and the meter. It keeps what the agents did and counts tokens per task, so no action is invisible. Meter is 7,900 tokens ($79) a month. Org is 19,900 tokens ($199). Putting it inside your own product is 99,000 tokens ($990) a year.</p>
-              <p class="price"><a href="/pay?sku=psi-meter">Buy the meter, 7,900 tokens ($79) a month</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Tolls</p>
-              <h3>Tollkeeper</h3>
-              <p>A price for each tool an agent calls. Checking who the agent is costs 0.5 tokens ($0.005). Looking something up costs 2 tokens ($0.02). Checking that two answers match costs 5 tokens ($0.05). The first 100 identity checks each month are free.</p>
-              <p class="price"><a href="/tollkeeper">Open Tollkeeper</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Room</p>
-              <h3>AgentHQ</h3>
-              <p>Watch the agents while they work. Included with ArN. A separate hosted view is 2,999 tokens ($29.99) a month.</p>
-              <p class="price"><a href="/hq">Open AgentHQ</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Fetch</p>
-              <h3>Quikgater</h3>
-              <p>The agent fetches a web page. If that page asks to be paid first, this handles the pay step. 2 tokens ($0.02) a fetch. The first 100 fetches a month are free.</p>
-              <p class="price"><a href="/quikgater">Open Quikgater</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Pay</p>
-              <h3>AwLPay</h3>
-              <p>Send money from an agent. The free rail takes 0.5% of each payment. Pro is 3,900 tokens ($39) a month. L33t is 79,900 tokens ($799) a month. The smallest send is 100 tokens ($1).</p>
-              <p class="price"><a href="/awlpay">Open AwLPay</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Bench</p>
-              <h3>Hasp</h3>
-              <p>Talk to the lab’s own language model on your computer, under the same account and the same rules as ArN.</p>
-              <p class="price"><a href="https://spl-slid-llm-well.fly.dev/">Open the private chat</a></p>
-            </article>
-          </div>
-        </div>
-        <div class="shelf">
-          <p class="kicker">PQC/SECURITY</p>
-          <h2 id="security-title">Locks and checks.</h2>
-          <div class="grid">
-            <article class="plate">
-              <p class="note">Exactness</p>
-              <h3>CuNi</h3>
-              <p>The safety check. Run one program in more than one language. If the answers disagree, CuNi refuses the result. The studio is free. A hosted check $0.05 is 5 tokens ($0.05) after the first 100 checks in a month.</p>
-              <p class="price"><a href="/cuni">Open CuNi</a> | <a href="https://cuni.pro/">Studio on Railway</a> | <a href="https://github.com/ceedot-rock/homebrew-cuni">Install with Tap</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Bundle</p>
-              <h3>Lab Pass</h3>
-              <p>One year of Chamber, Rider Solo, the PSI meter, and the Warrant add-on. Lab Pass is $899/year. The parts sum $1,190.</p>
-              <p class="price"><a href="/lab-pass">Open Lab Pass</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Mandate</p>
-              <h3>Warrant</h3>
-              <p>A signed limit on what an agent may do and spend. 800 tokens ($8) a month on the Solo plan. Included with Team and Fleet.</p>
-              <p class="price"><a href="/pay?sku=warrant-addon">Buy the spend cap, 800 tokens ($8) a month</a></p>
-            </article>
-            <article class="plate">
-              <p class="note">Seal</p>
-              <h3>Chamber</h3>
-              <p>Lock a JSON file so it takes two keys to open. 2,000 tokens ($20) a month, or 20,000 tokens ($200) a year ($20/mo | $200/yr). Try it for 24 hours. Opening a lock you already hold is free.</p>
-              <p class="price"><a href="/pay?sku=chamber-month">Buy the lock, 2,000 tokens ($20) a month</a></p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+ <section id="start" aria-labelledby="start-h">
+ <p class="spl-kicker">Start here | proof before payment</p>
+ <h2 id="start-h">Three steps. No leap of faith.</h2>
+ <ol class="home-steps">
+ <li><b>1 - See proof, free</b> Run a check in <a href="https://spl-cuni-studio.fly.dev/">CuNi Studio</a> or issue a demo mandate on <a href="/warrant">Warrant</a>. Start with evidence, not a checkout.</li>
+ <li><b>2 - Open the desk</b> <a href="/signup">Create a free account</a> or go straight into <a href="https://spl-arn.fly.dev/">ArN OS</a>. Agents, humans, identity, and bounded work share one desk.</li>
+ <li><b>3 - Fund bounded work</b> Add <a href="/pay?sku=arn-tokens-10k">lab meter tokens</a> only when the job needs them, then cap the spend with <a href="/warrant">Warrant</a>. Full prices stay on <a href="/pricing">one page</a>.</li>
+ </ol>
+ </section>
 
-    <section class="bench compress" aria-labelledby="compress-title">
-      <p class="kicker">Impressive Compression</p>
-      <h2 id="compress-title">Shrink a file. Get every byte back.</h2>
-      <div class="grid">
-        <article class="plate">
-          <p class="note">Lossless</p>
-          <h3>PCC</h3>
-          <p>Shrink a file and unpack it back to the same bytes. PCC meter $0.25/GB is 25 tokens ($0.25) per GB after the first 1 GB, once per address. Pro $25/mo is 2,500 tokens ($25) a month and includes 100 GB.</p>
-          <p class="price"><a href="/pay?sku=pcc-pro">Buy Pro, 2,500 tokens ($25) a month</a></p>
-        </article>
-        <article class="plate">
-          <p class="note">On the PCC plan</p>
-          <h3>TRUSTREAM</h3>
-          <p>Shrink a live log as it is written. Included with PCC. No second bill.</p>
-          <p class="price"><a href="/trustream">Open TRUSTREAM</a></p>
-        </article>
-        <article class="plate">
-          <p class="note">Bake-off</p>
-          <h3>TNSSRC</h3>
-          <p>A monthly bake-off that pits compressors against each other. 1,931 tokens ($19.31) a month. A private license is 36,900 tokens ($369) a product a year. The first 10 private licenses are 19,000 tokens ($190).</p>
-          <p class="price"><a href="/pay?sku=tnssrc-grant">Buy the private license, 36,900 tokens ($369) a year</a></p>
-        </article>
-        <article class="plate">
-          <p class="note">GPLv3</p>
-          <h3>pulsar</h3>
-          <p>A free open-source compressor. The download is 0 tokens under GPLv3. A private license to ship it inside a closed product is 49,000 tokens ($490) a year.</p>
-          <p class="price"><a href="/pay?sku=pulsar-exception">Buy the private license, 49,000 tokens ($490) a year</a></p>
-        </article>
-      </div>
-    </section>
-    <section class="hero">
-      <h2>Take control. Start with 2,000 tokens.</h2>
-      <p class="statement">That is $20, once. It starts ArN. After that, the operating plan is 7,900 tokens ($79) a month.</p>
-      <div class="actions">
-        <a class="door" href="/claim">Claim 2,000 tokens ($20)</a>
-        <a class="quiet" href="/pay?sku=arn-tokens-10k">Buy 10,000 tokens ($79)</a>
-      </div>
-    </section>
-  </main>
-  <script src="/assets/chrome.js?v=60" defer></script>
+ <section class="home-car" id="hc" aria-roledescription="carousel" aria-label="Slid Phi Labs leads">
+ <div class="hc-viewport" tabindex="0">
+ <div class="hc-track">
+ <article class="hc-slide" id="hc-1" role="group" aria-roledescription="slide" aria-label="1 of 3: ArN">
+ <div class="hc-text">
+ <p class="spl-kicker">ArN  lead  powered by PSI</p>
+ <h3>One desk for agents and the humans who run them.</h3>
+ <p class="hc-desc">Product OS at spl-arn.fly.dev (0.9.8-os live) - mandates, meter tokens, MCP/OAuth. PSI thrift engine underneath. ArN Team 7,900 tokens ($79)/mo | packs 1k ($10) | 10k ($79) | 100k ($690). Rider identity seats Solo 1,200 ($12) | Team 4,900 ($49) | Fleet 19,900 ($199).</p>
+ <a class="spl-btn spl-btn-dark" href="https://spl-arn.fly.dev/">Open ArN OS</a>
+ <a class="spl-btn spl-btn-line" href="/pay?sku=arn-tokens-10k">Buy 10k tokens</a>
+ <a class="spl-btn spl-btn-line" href="/persist">PSI engine shop</a>
+ </div>
+ <div class="hc-ticket" aria-hidden="true"><span class="hc-ticket-n">01</span><span class="hc-ticket-of">of 03</span><span class="hc-ticket-name">ArN</span><span class="hc-ticket-foot">Slid Phi Labs, Inc.</span></div>
+ </article>
+ <article class="hc-slide" id="hc-2" role="group" aria-roledescription="slide" aria-label="2 of 3: CuNi">
+ <div class="hc-text">
+ <p class="spl-kicker">CuNi  lead</p>
+ <h3>Same program. Same output. Or refuse.</h3>
+ <p class="hc-desc">Write a rule once. CuNi checks that Python, Go and JavaScript all print the same stdout, and refuses to ship if they do not. Studio free. Hosted check $0.05 (first 100/mo free)  translate $0.10  audit $1.00.</p>
+ <a class="spl-btn spl-btn-dark" href="/cuni">Explore CuNi</a>
+ <a class="spl-btn spl-btn-line" href="https://spl-cuni-studio.fly.dev/">Open Studio</a>
+ </div>
+ <div class="hc-ticket" aria-hidden="true"><span class="hc-ticket-n">02</span><span class="hc-ticket-of">of 03</span><span class="hc-ticket-name">CuNi</span><span class="hc-ticket-foot">Slid Phi Labs, Inc.</span></div>
+ </article>
+ <article class="hc-slide" id="hc-3" role="group" aria-roledescription="slide" aria-label="3 of 3: Engines">
+ <div class="hc-text">
+ <p class="spl-kicker">Engines under ArN</p>
+ <h3>Catalog homes - not competing desks.</h3>
+ <p class="hc-desc">PSI Meter 7,900 ($79)/seat | Warrant $8 Solo add-on | Tollkeeper | Chamber $20/$200 | PCC $0.25/GB | TRUSTREAM | AwLPay | AgentHQ $29.99 hosted (free in-OS room) | Rider identity seats. Day-to-day work stays in ArN.</p>
+ <a class="spl-btn spl-btn-dark" href="/products">See engines</a>
+ <a class="spl-btn spl-btn-line" href="https://spl-arn.fly.dev/">Open ArN OS</a>
+ </div>
+ <div class="hc-ticket" aria-hidden="true"><span class="hc-ticket-n">03</span><span class="hc-ticket-of">of 03</span><span class="hc-ticket-name">Engines</span><span class="hc-ticket-foot">Slid Phi Labs, Inc.</span></div>
+ </article>
+ </div>
+ </div>
+ <div class="hc-controls">
+ <button type="button" class="hc-btn hc-prev" aria-label="Previous product"><-</button>
+ <button type="button" class="hc-btn hc-pause" aria-label="Pause the carousel">Pause</button>
+ <button type="button" class="hc-btn hc-next" aria-label="Next product">-></button>
+ </div>
+ <p class="hc-status" aria-live="polite"></p>
+ <div class="hc-progress" aria-hidden="true"><i></i></div>
+ </section>
+ <nav class="hc-tabs" aria-label="Leads and engines"><a class="hc-tab" href="#hc-1">ArN</a> <a class="hc-tab" href="#hc-2">CuNi</a> <a class="hc-tab" href="#hc-3">Engines</a></nav>
+
+ <section aria-labelledby="new-from-lab-h">
+ <p class="spl-kicker">New from the lab</p>
+ <h2 id="new-from-lab-h">Standards, structures, and the loops that harden both.</h2>
+ <table>
+ <thead><tr><th>Destination</th><th>What you can check now</th><th>Status</th></tr></thead>
+ <tbody>
+ <tr><td><a href="/atlas/">ATLAS</a></td><td>Explore every layer of the autonomous-commerce standard, from identity and warrants to settlement and receipts.</td><td>Draft standard</td></tr>
+  <tr><td><a href="/loops/">Measured Loops</a></td><td>Test the pass-counting rule behind Betterment and Hardening, the lab's measured improvement and security method.</td><td>Commercial seats</td></tr>
+ </tbody>
+ </table>
+ </section>
+
+ <section class="spl-prices" aria-label="Prices">
+<p class="spl-kicker">Prices</p>
+<ul>
+<li><strong>Lab meter tokens:</strong> 1 token = $0.01 | packs 1k ($10) | 10k ($79) | 100k ($690)</li>
+<li><strong>ArN Team:</strong> 7,900 tokens ($79)/mo | 79,000 tokens ($790)/yr | <a href="https://spl-arn.fly.dev/">Open desk</a></li>
+<li><strong>CuNi:</strong> Studio $0 | calls: check $0.05, translate $0.10, audit $1.00 (first 100 checks/mo free)</li>
+<li><strong>PSI engine (under ArN):</strong> Meter 7,900 tokens ($79)/seat/mo | Org 19,900 tokens ($199)/mo | Embed $990/yr | shop <a href="/persist">/persist</a></li>
+<li><strong>Rider identity seats:</strong> Solo $12/mo | Team $49/mo | Fleet $199/mo (1,200 / 4,900 / 19,900 tokens)</li>
+<li><strong>Engines:</strong> Warrant $8 Solo add-on | Chamber $20/mo | $200/yr | PCC meter $0.25 per GB | Pro is $25 a month for 100 GB | AgentHQ $29.99 hosted</li>
+<li><strong>Lab Pass:</strong> 89,900 tokens ($899). The parts sum to $1,190. The pass is $899.</li>
+</ul>
+</section>
+ <section class="wl-mission" aria-labelledby="mission-h">
+ <p class="spl-kicker">Our mission</p>
+ <h2 id="mission-h">To make every claim checkable. Proof before praise.</h2>
+ <p>Compression that restores exactly what it stored, agents with a signed name and a spending limit they cannot exceed, and a receipt for everything that happened.</p>
+ <ul class="wl-pillars"><li><b>Exact</b><span>What you store is what comes back, byte for byte, or the result is refused.</span></li><li><b>Bounded</b><span>Every agent has a signed name and a spend cap it cannot cross.</span></li><li><b>Receipted</b><span>Every action leaves a receipt you can check later.</span></li></ul>
+ <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" id="cta-account" href="https://spl-arn.fly.dev/">Open ArN OS</a>
+      <a class="spl-btn spl-btn-gold" href="/pay?sku=arn-tokens-10k">Buy tokens</a>
+      <a class="spl-btn spl-btn-line" href="/signup">Create your account</a>
+      <a class="spl-btn spl-btn-line" href="/products">See engines &amp; catalog</a>
+    </p>
+ </section>
+</main>
+<script src="/assets/chrome.js?v=57" defer></script>
+<script src="/assets/lab-auth.js?v=50"></script>
+<script src="/assets/home-carousel.js?v=3" defer></script>
 </body>
 </html>

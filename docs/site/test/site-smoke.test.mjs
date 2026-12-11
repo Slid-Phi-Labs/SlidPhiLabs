@@ -27,15 +27,13 @@ test("new flagship destinations are routed and discoverable", () => {
   }
 });
 
-test("homepage uses the night-lab format and links the flagship pages", () => {
+test("homepage puts proof before payment and links the new destinations", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const home = readFileSync(join(site, "index.html"), "utf8");
-  assert.match(home, /<h1>Control the agents\. Keep people safe\.<\/h1>/);
-  assert.match(home, /class="home-night"/);
-  assert.match(home, /chrome\.js\?v=60/);
-  const doors = home.indexOf('href="#agentic-title"');
-  const claim = home.indexOf('href="/claim"');
-  assert.ok(doors >= 0 && claim > doors);
+  const proof = home.indexOf('href="#start">Try a free proof</a>');
+  const start = home.indexOf('id="start"');
+  const prices = home.indexOf('class="spl-prices"');
+  assert.ok(proof >= 0 && start > proof && prices > start);
   for (const slug of ["atlas", "loops"]) {
     assert.match(home, new RegExp(`href="/${slug}/"`));
   }

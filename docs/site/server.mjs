@@ -169,8 +169,6 @@ const REWRITES = {
   "/atlas/": "/atlas/index.html",
   "/loops": "/loops/index.html",
   "/loops/": "/loops/index.html",
-  "/pquec": "/pquec/index.html",
-  "/pquec/": "/pquec/index.html",
   "/agent-warrant": "/warrant.html",
   "/agent-warrant/": "/warrant.html",
   "/agentrider": "/rider.html",
