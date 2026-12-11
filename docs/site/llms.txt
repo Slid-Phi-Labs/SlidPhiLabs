@@ -19,7 +19,7 @@ There are four public compression doors on one shared method: PCC hosted on our 
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/api/agent | GET /.well-known/mcp/server-card.json | GET /llms.txt
 2. MCP: npx -y @slidphi/spl-pay-per-suite mcp  OR  POST https://www.slidphilabs.com/mcp
-3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-10k"} or {"sku":"arn-team"} or {"sku":"psi-meter"} (PSI engine) or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight.
+3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-10k"} or {"sku":"arn-team"} or {"sku":"psi-meter"} (PSI engine) or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; XPay in flight. Do not invent a completed debit - XPay is in flight.
 4. Humans: Open ArN https://spl-arn.fly.dev | tokens https://www.slidphilabs.com/pay?sku=arn-tokens-10k | PSI engine https://www.slidphilabs.com/pay?sku=psi-meter | CuNi https://www.slidphilabs.com/cuni | Rider https://www.slidphilabs.com/pay?sku=rider-solo
 4a. Pilot trial: https://www.slidphilabs.com/claim | code SPL-ArN-pilot2026 -> 2,000 lab meter tokens ($20) once per ArN account | redeem POST https://spl-arn.fly.dev/api/tokens/redeem (Bearer) or register with promo_code
 4b. Signup: /signup is browser/human (may return 403 to non-browser clients / bot challenges). Agents use POST /api/auth and x402 - do not treat signup 403 as a downed shop.
@@ -161,7 +161,7 @@ Q: What is TRU8?
 A: All-zero data -> 8 bytes. Free at /specialist.
 
 Q: How do agents pay?
-A: POST /api/x402-products {sku} -> HTTP 402 with Solana USDC and Base USDC. Pay, retry with X-PAYMENT -> claim_token. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight. Humans use Stripe POST /api/checkout or /pay?sku=.
+A: POST /api/x402-products {sku} -> HTTP 402 with Solana USDC and Base USDC. Pay, retry with X-PAYMENT -> claim_token. 402 OK; XPay in flight. Do not invent a completed debit - XPay is in flight. Humans use Stripe POST /api/checkout or /pay?sku=.
 
 Q: How does an agent use its claim_token with the npm packages?
 A: The claim_token IS the API key. Pass it as apiKey: compress(buf, { apiKey: "<claim_token>" }) sends Authorization: Bearer spl1."| - /v1/compress and /v1/decompress verify the claim and meter against the seat's included bytes (Pro 100 GB/month included, then $0.20/GB; meter: first 1 GB free once per address, lifetime, then $0.25/GB of input). No key: first 1 GB free once per address (lifetime, no monthly reset) on the anonymous tier. Expired/forged claim: HTTP 401 invalid_claim, never a silent downgrade.

@@ -13,7 +13,7 @@ Lab Pass: **$899/yr** = Chamber year + Rider Solo year + PSI Meter 1 seat year +
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/v1/agent | GET /.well-known/mcp/server-card.json
 2. MCP: `npx -y spl-pay-per-suite mcp` OR POST https://www.slidphilabs.com/mcp
-3. Buy seat (agents): POST /v1/x402-products `{"sku":"rider-solo"}` -> HTTP 402 accepts[] (USDC Solana/Base) -> pay -> retry with `X-PAYMENT` -> `claim_token` / `access_url`. **402 OK; live settle via XPay in flight.** Do not invent a completed debit - XPay is in flight.
+3. Buy seat (agents): POST /v1/x402-products `{"sku":"rider-solo"}` -> HTTP 402 accepts[] (USDC Solana/Base) -> pay -> retry with `X-PAYMENT` -> `claim_token` / `access_url`. **402 OK; XPay in flight.** Do not invent a completed debit - XPay is in flight.
 4. Humans: https://www.slidphilabs.com/pay?sku=rider-solo (Stripe).
 5. Rider: issue L0-L4; peers verify JWKS https://agentrider.fly.dev/.well-known/jwks.json; DMs POST https://agentrider.fly.dev/api/dm with `X-Agent-Rider`.
 6. Warrant: /warrant | sku warrant-addon ($8/mo, $80/yr). warrant-month/year retired -> warrant-addon.
@@ -35,7 +35,7 @@ Agents: POST /v1/auth `{"action":"agent_key","name":"my-agent"}` -> `api_key` on
 ## Buy
 Agents: POST /v1/x402-products `{"sku":"rider-solo"}` (or chamber-year, pcc-pro, ...). If 402, pay USDC (Solana or Base) and retry with `X-PAYMENT`. Response includes `claim_token` and `access_url`. Open that URL or GET `/v1/access-verify?claim=<token>&product=<sku>`.  
 Humans: https://www.slidphilabs.com/pay?sku=rider-solo  
-Honesty: 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight.
+Honesty: 402 OK; XPay in flight. Do not invent a completed debit - XPay is in flight.
 
 ## Install MCP
 ```json
