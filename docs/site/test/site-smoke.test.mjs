@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderLabPage } from "../lib/lab-header.mjs";
 import { aliasTool, siteRewrite } from "../api/lib/call-doors.mjs";
 
 test("v1 warrant paths rewrite to api handlers", () => {
@@ -27,14 +28,25 @@ test("new flagship destinations are routed and discoverable", () => {
   }
 });
 
-test("homepage puts proof before payment and links the new destinations", () => {
+test("homepage introduces ArN, includes the sample receipt and links the catalog", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const home = readFileSync(join(site, "index.html"), "utf8");
-  const proof = home.indexOf('href="#start">Try a free proof</a>');
-  const start = home.indexOf('id="start"');
-  const prices = home.indexOf('class="spl-prices"');
-  assert.ok(proof >= 0 && start > proof && prices > start);
-  for (const slug of ["atlas", "loops"]) {
-    assert.match(home, new RegExp(`href="/${slug}/"`));
+  assert.match(home, /We are <span>Agentic Ops<\/span>/);
+  assert.match(home, /<details class="receipt">/);
+  assert.match(home, /id="pricing"/);
+  for (const slug of ["atlas", "loops", "explore/arn", "explore/cuni", "explore/slid-llm"]) {
+    assert.ok(home.includes('href="/' + slug + '/"'), slug);
+    assert.ok(existsSync(join(site, slug, "index.html")), slug);
+  }
+});
+
+test("lab navigation and FAQ are present before JavaScript runs", () => {
+  const site = join(dirname(fileURLToPath(import.meta.url)), "..");
+  for (const route of ["index.html", "explore/cuni/index.html", "pquec/index.html", "pay.html", "wiki/index.html", "subs/psi/index.html"]) {
+    const page = renderLabPage(readFileSync(join(site, route), "utf8"));
+    const mast = page.match(/<header id="lab-mast">([\s\S]*?)<\/header>/)[1];
+    const labels = [...mast.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+    assert.deepEqual(labels, ["PqueC", "PCC: Mosaic", "Agent Rider Network", "PSi", "Slid-llm/FAQ chatbox"]);
+    assert.match(page, /<dialog id="lab-faq"/);
   }
 });
