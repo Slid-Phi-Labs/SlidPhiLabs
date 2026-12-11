@@ -1,11 +1,11 @@
 /** One header, footer, one logo - every page. */
 (function () {
   const NAV = [
-    ["/pquec", "PqueC"],
-    ["/pcc", "PCC: Mosaic"],
-    ["https://spl-arn.fly.dev/", "Agent Rider Network"],
-    ["/persist", "PSI"],
-    ["https://spl-slid-llm-well.fly.dev/", "Slid-llm/FAQ chatbox"],
+    ["/products", "Products"],
+    ["/pricing", "Pricing"],
+    ["/docs", "Docs"],
+    ["/wiki", "Wiki"],
+    ["/agents", "Agents"],
   ];
   const MORE = [
     ["https://spl-arn.fly.dev/", "ArN OS"],
@@ -27,9 +27,6 @@
     ["/mcp-service", "MCP"],
     ["/about", "About"],
     ["/press", "Press"],
-    ["/docs", "Docs"],
-    ["/wiki", "Wiki"],
-    ["/npm", "Packages"],
   ];
   const LOGO = "/assets/brand/sp-logo-120.png";
   const LOGO_2X = "/assets/brand/sp-logo-240.png";
@@ -56,11 +53,11 @@
     <header class="spl-header" role="banner">
       <div class="bar">
         <a class="spl-brand" href="/" aria-label="Slid Phi Labs home">
-          <img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO_2X} 2x" width="96" height="84" alt="Slid Phi Labs"/>
+          <img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO_2X} 2x" width="62" height="54" alt="Slid Phi Labs"/>
           <span>Slid Phi Labs</span>
         </a>
         <button class="spl-nav-toggle" type="button" aria-expanded="false" aria-controls="spl-nav" aria-label="Menu"></button>
-        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Catalog</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens - 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a></nav>
+        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A-Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens - 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-claim-cta" href="/claim" title="Pilot trial SPL-ArN-pilot2026 - $20 tokens once">Claim $20</a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens</a></nav>
       </div>
     </header>`;
   }
@@ -112,7 +109,7 @@
     <div class="inner">
       <div class="spl-foot-brand">
         <img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO_2X} 2x" width="74" height="64" alt="Slid Phi Labs"/>
-        <p>Slid Phi Labs builds the controls for agentic operations.</p>
+        <p>Tools that check. Proof before praise.</p>
       </div>
       <div>
         <h4>Agents</h4>
@@ -160,11 +157,6 @@
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
         <a href="/dpa">DPA</a>
-        <a href="/docs">Docs</a>
-        <a href="/wiki">Wiki</a>
-        <a href="/npm">Packages</a>
-        <a href="/atlas/">ATLAS</a>
-        <a href="/loops/">Measured Loops</a>
         <a href="/refund-policy">Refunds</a>
       </div>
     </div>
@@ -243,25 +235,6 @@
   }
   loadGa4();
 
-  function night() {
-    if (document.getElementById("spl-night")) return;
-    const s = document.createElement("style");
-    s.id = "spl-night";
-    s.textContent = [
-      "html, body.spl-chrome { background:#12110f !important; color:#ffffff !important; }",
-      "body.spl-chrome h1, body.spl-chrome h2, body.spl-chrome h3, body.spl-chrome h4 { color:#f5c85a !important; }",
-      "body.spl-chrome a { color:#f5c85a !important; }",
-      "body.spl-chrome > nav { display:none !important; }",
-      "body.spl-chrome article, body.spl-chrome .card, body.spl-chrome .spl-card, body.spl-chrome .panel, body.spl-chrome .post-card, body.spl-chrome .hq-panel, body.spl-chrome .quote, body.spl-chrome .plate { background:rgba(28,26,23,0.72) !important; color:#ffffff !important; }",
-      "body.spl-chrome a.door, body.spl-chrome a.spl-btn-dark, body.spl-chrome button.spl-btn-dark { background:#f5c85a !important; color:#12110f !important; }",
-      "body.spl-chrome a.quiet, body.spl-chrome a.spl-btn-line { background:transparent !important; color:#ffffff !important; }",
-      "body.spl-chrome .spl-nav a, body.spl-chrome .spl-token-meter, body.spl-chrome .spl-drop > summary { color:#f5c85a !important; background:transparent !important; }",
-      "body.spl-chrome input, body.spl-chrome textarea, body.spl-chrome select { background:#1c1a17 !important; color:#ffffff !important; border-color:#f5c85a !important; }",
-    ].join("");
-    document.head.appendChild(s);
-  }
-
-  night();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inject);
   else inject();
 })();
