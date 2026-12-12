@@ -23,6 +23,7 @@ import solana from "./solana.js";
 // every other route is sampled exactly as before (no credential).
 // H4: /api/rider write actions require the same token (or a verified
 // Rider JWT); the harness supplies it for rider samples too.
+// H6: /api/money gated actions require it as well.
 process.env.OPS_ADMIN_TOKEN = "test-ops-token-1";
 const OPS_AUTH = "Bearer test-ops-token-1";
 
@@ -51,7 +52,7 @@ function mockRes() {
 }
 async function call(handler, opts) {
   const req = mockReq(opts);
-  if (handler === runs || handler === ops || handler === rider) req.headers.authorization = OPS_AUTH;
+  if (handler === runs || handler === ops || handler === rider || handler === money) req.headers.authorization = OPS_AUTH;
   const res = mockRes();
   await handler(req, res);
   let json = null;

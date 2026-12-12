@@ -49,6 +49,18 @@ import {
 import { splitSchedule, splitScheduleMany } from "./lib/fee-split.mjs";
 import { quoteFiat } from "./lib/fiat-settle.mjs";
 import { buildMonthlyInvoice } from "./lib/depot-billing.mjs";
+import { requireAdminToken } from "./lib/admin-auth.mjs";
+import { paidCors } from "./lib/cors.mjs";
+
+// H6: every action except the three pure calculators requires the admin
+// token (OPS_ADMIN_TOKEN, same token as /api/ops and /api/runs). The
+// calculators take numbers in and return numbers out — no state, no
+// ledger, no addresses — so they stay public. Everything else (writes,
+// single reads, and lists, which expose payout/refund addresses and
+// dispute/subscription records) fails closed when the token is unset
+// (503) or mismatched (401). No in-repo caller exists for any gated
+// action (grep, Dec 12, 2026), so fail-closed locks out no live view.
+const PUBLIC_CALCULATORS = new Set(["fee-split", "fiat-quote", "prorate"]);
 
 const READ = new Set([
   "payout-intent",
@@ -79,10 +91,10 @@ const WRITE = new Set([
   "invoice",
 ]);
 
-function cors(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+function cors(req, res) {
+  // H6: no wildcard origin — operator route, allowlisted origins only,
+  // and the admin-token headers must be CORS-permitted for browser use.
+  paidCors(req, res, "GET, POST, OPTIONS", "Content-Type, Authorization, X-Ops-Admin-Token");
 }
 
 function send(res, status, body) {
@@ -143,7 +155,7 @@ function readInput(req) {
 }
 
 export default async function handler(req, res) {
-  cors(res);
+  cors(req, res);
   if (req.method === "OPTIONS") {
     res.statusCode = 204;
     return res.end();
@@ -164,6 +176,12 @@ export default async function handler(req, res) {
       READ.has(action) ? "method_not_allowed" : "unknown_action");
   }
   if (!isGet && !isPost) return fail(res, 405, "method_not_allowed");
+
+  // H6: admin token on every non-calculator action.
+  if (!PUBLIC_CALCULATORS.has(action)) {
+    const auth = requireAdminToken(req);
+    if (!auth.ok) return fail(res, auth.status, auth.error);
+  }
 
   try {
     switch (action) {
