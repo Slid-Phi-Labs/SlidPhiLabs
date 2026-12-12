@@ -47,7 +47,11 @@ async function createCheckoutSession({ amountCents, quote, email, origin }) {
       email,
       origin,
       metadata: {
-        product: quote.breakdown.product,
+        // M1: the metered product is server-side, never client-chosen.
+        // The client-supplied `product` only labels the quote; writing it
+        // into Stripe metadata let access-verify grant that SKU for a
+        // metered (50-cent) payment. Metadata always says "ppp".
+        product: "ppp",
         op: quote.breakdown.op,
         data_class: quote.breakdown.data_class,
         bytes: String(quote.breakdown.bytes),
@@ -89,7 +93,7 @@ async function createCheckoutSession({ amountCents, quote, email, origin }) {
     "afterpay_clearpay",
   ].forEach((m, i) => params.set(`payment_method_types[${i}]`, m));
   params.set("metadata[sku]", "ppp");
-  params.set("metadata[product]", quote.breakdown.product);
+  params.set("metadata[product]", "ppp"); // M1: server-side meter product, never client-chosen
   params.set("metadata[op]", quote.breakdown.op);
   params.set("metadata[data_class]", quote.breakdown.data_class);
   params.set("metadata[bytes]", String(quote.breakdown.bytes));

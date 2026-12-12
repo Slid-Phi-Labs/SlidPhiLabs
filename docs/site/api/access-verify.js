@@ -18,7 +18,10 @@
  */
 
 import { verifyClaim } from "./lib/x402-claim.mjs";
-import { PRODUCT_CATALOG } from "./lib/payments-rails.js";
+import {
+  PRODUCT_CATALOG,
+  resolveSku,
+} from "./lib/payments-rails.js";
 import { reportPurchase } from "./lib/ga4.mjs";
 import { recordSale, hasOrderId } from "./lib/sales-ledger.mjs";
 import { paidCors } from "./lib/cors.mjs";
@@ -580,13 +583,22 @@ function packageMailto(product, sessionId, email) {
  * 2026-11-22). Compares Stripe's amount_subtotal (pre-discount, so promo
  * codes still work) when given, else amount_total. A $0 subscription is
  * allowed only when the SKU came from server-set session metadata (trials).
- * Pure; exported for tests.
+ * M1 (security review Dec 12, 2026): a SKU with NO catalog price — no
+ * catalog entry, a retired entry (amount_cents 0), or a not-for-sale
+ * entry — NEVER passes. Before M1, `!p || need <= 0` returned ok:true,
+ * so a client-chosen retired SKU (e.g. gc-year, amount_cents 0 in the
+ * catalog) granted a year seat for a 50-cent metered payment: the
+ * ppp-checkout metadata carried the client-chosen product, and
+ * access-verify granted it from SEATS without any price. Pure; exported
+ * for tests.
  */
 export function skuPriceCheck({ sku, amountTotal, amountSubtotal, mode, fromMetadata } = {}) {
   if (!sku) return { ok: true };
   const p = PRODUCT_CATALOG[sku];
   const need = p && Number(p.amount_cents);
-  if (!p || !Number.isFinite(need) || need <= 0) return { ok: true };
+  if (!p || p.retired || p.sell === false || !Number.isFinite(need) || need <= 0) {
+    return { ok: false, reason: "sku_not_priced", sku };
+  }
   const got = Number(amountSubtotal ?? amountTotal);
   if (mode === "subscription" && fromMetadata && got === 0) return { ok: true, trial: true };
   if (!Number.isFinite(got) || got < need) {
@@ -1216,6 +1228,24 @@ export default async function handler(req, res) {
       fromMetadata: !!metaSku,
     });
     if (!priceGate.ok) sku = "";
+    // M1: retired SKUs carry amount_cents 0 in the catalog and can never
+    // pass the price check above — but the catalog names a live successor
+    // for them (gc-year -> pcc-pro-year, chamber-day -> chamber-month).
+    // A legacy buyer who paid the successor's price keeps the successor
+    // seat; a 50-cent payment still grants nothing.
+    if (!sku && productHint) {
+      const alias = resolveSku(productHint);
+      if (alias && alias !== productHint) {
+        const aliasGate = skuPriceCheck({
+          sku: alias,
+          amountTotal,
+          amountSubtotal: body.amount_subtotal,
+          mode: body.mode,
+          fromMetadata: !!metaSku,
+        });
+        if (aliasGate.ok) sku = alias;
+      }
+    }
     if (!sku && paid && amountTotal === 900) sku = "try-gate";
     if (!sku && paid && amountTotal === 2900) sku = "sponsor";
     if (!sku && paid && amountTotal === 1250) sku = "chamber-day";
