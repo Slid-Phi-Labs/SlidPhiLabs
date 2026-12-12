@@ -19,4 +19,6 @@ test("the sentinel process record matches the measured flow", () => {
   assert.match(page, /\/sentinel\/process\.json/);
   assert.match(page, /does not verify a signature/);
   assert.match(page, /49019657881/);
+  assert.match(page, /49022026453/);
+  assert.ok(record.worked.some((row) => row.name.includes("49022026453") && row.result === "success"));
 });

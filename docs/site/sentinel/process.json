@@ -23,7 +23,9 @@
     {"name": "GET /api/sentinel-demo", "result": "11 of 11 held", "when": "2026-12-12"},
     {"name": "Fly deploy 49020766705", "result": "success", "sha": "460cb2669acc8337cd81155e9dce952c3d7b98c3"},
     {"name": "Audited checks, test, CodeQL, navigation on 216", "result": "success"},
-    {"name": "rider-pq-sentinels pytest", "result": "45 passed", "version": "0.2.0"}
+    {"name": "rider-pq-sentinels pytest", "result": "45 passed", "version": "0.2.0"},
+    {"name": "ci docker run 49022026453", "result": "success", "why": "The GitHub runner builder pushed the site image and the MCP image."},
+    {"name": "Fly deploy 49022026432", "result": "success", "sha": "e0875334a36bfeefba02e84016caecc31acb354f", "why": "Pre-deploy tests passed and the post-deploy smoke gate passed."}
   ],
   "did_not": [
     {"name": "Fly deploy 49019657881 post-deploy smoke", "result": "fail", "why": "POST /api/compress returned 403 rider_credential_required. The public meter had been placed on the credential door. Twelve attempts failed."},
@@ -35,6 +37,6 @@
     "Leave /api/compress and /mcp off the credential prefixes so the meter can return 402.",
     "Keep the credential doors, including /api/pcc and /v1/warrant, closed without a header.",
     "Record the presence-only credential check on the product page so a duplicate run does not treat probe as a verified token.",
-    "Build the site image on the GitHub runner instead of the Docker Cloud builder whose limit is 0. That change is not re-measured until the next push to main."
+    "Build the site image on the GitHub runner. Run 49022026453 pushed the site image and the MCP image after the Docker Cloud builder hit limit 0."
   ]
 }
