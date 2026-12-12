@@ -58,19 +58,10 @@ html body #lab-mast .lab-toggle:hover,
 html body #lab-mast .lab-toggle[aria-expanded=true]{background:rgb(255 255 255 / 6%); border-color:transparent; color:#fff; text-decoration:none}
 html body #lab-mast .lab-destination[aria-current=page]{color:var(--phi-ink); background:var(--phi-gold)}
 html body #lab-mast .lab-chat-item .lab-destination{
-  gap:.6rem; min-width:13.5rem; padding:.55rem .75rem; margin-left:.4rem;
-  border:1px solid var(--phi-line-2); border-radius:10px; background:rgb(255 255 255 / 3%);
-  color:var(--phi-muted); font-weight:400;
+  margin-left:.4rem; padding:.6rem 1.1rem; border:1px solid rgb(233 196 106 / 45%); border-radius:999px;
+  background:rgb(233 196 106 / 8%); color:var(--phi-gold-hi); font-weight:500;
 }
-html body #lab-mast .lab-chat-item .lab-destination::before{
-  content:""; width:8px; height:8px; border-radius:99px; background:var(--phi-gold);
-  box-shadow:0 0 0 3px rgb(233 196 106 / 18%);
-}
-html body #lab-mast .lab-chat-item .lab-destination::after{
-  content:"Ask"; margin-left:auto; padding:.05rem .45rem; border:1px solid var(--phi-line-2); border-radius:5px;
-  font:500 .72rem/1.4 var(--phi-mono); color:var(--phi-dim);
-}
-html body #lab-mast .lab-chat-item .lab-destination:hover{background:rgb(255 255 255 / 6%); color:#fff; border-color:var(--phi-gold-line)}
+html body #lab-mast .lab-chat-item .lab-destination:hover{background:var(--phi-gold); border-color:var(--phi-gold); color:var(--phi-ink)}
 html body #lab-mast .lab-panel{
   top:calc(100% + .5rem); width:19rem; padding:.4rem; border:1px solid var(--phi-line-2); border-radius:14px;
   background:rgb(11 19 32 / 96%); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
@@ -84,7 +75,7 @@ html body #lab-mast #lab-mobile-toggle{min-height:42px; border:1px solid var(--p
 html body #lab-mast a:focus-visible,html body #lab-mast button:focus-visible{outline:2px solid var(--phi-gold); outline-offset:2px}
 @media(max-width:58rem){
   html body #lab-mast #lab-primary{padding:.4rem 0 .6rem}
-  html body #lab-mast .lab-chat-item .lab-destination{margin-left:0; min-width:0}
+  html body #lab-mast .lab-chat-item .lab-destination{margin-left:0}
   html body #lab-mast .lab-panel{position:static; width:100%; border-radius:12px; margin-top:.3rem}
 }
 
