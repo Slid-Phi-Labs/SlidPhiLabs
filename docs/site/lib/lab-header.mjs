@@ -46,7 +46,7 @@ const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <details><summary>What does a token cost?</summary><p>One lab token is worth $0.01.</p></details>
   <p><a href="/explore/slid-llm/#help-title">All Slid-LLM FAQs</a></p>
 </dialog>`;
-const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=editorial-3"><script defer src="/assets/lab-nav.js?v=editorial-3"></script>';
+const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=phi-1"><link rel="stylesheet" href="/assets/phi-site.css?v=phi-1"><script defer src="/assets/lab-nav.js?v=phi-1"></script>';
 
 export function renderLabPage(html) {
   if (!/<body\b/i.test(html) || !/<\/head>/i.test(html) || /<meta\b[^>]*http-equiv=["']refresh/i.test(html)) return html;

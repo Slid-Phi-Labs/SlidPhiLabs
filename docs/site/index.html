@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://www.slidphilabs.com/"/>
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt"/>
   <meta name="theme-color" content="#faf7f1"/>
-  <link rel="stylesheet" href="/assets/agentic-home.css"/>
+  <link rel="stylesheet" href="/assets/phi-home.css?v=phi-1"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Slid Phi Labs"/>
   <meta property="og:title" content="Slid Phi Labs — We are Agentic Ops"/>
@@ -101,134 +101,198 @@
  ]
  }
  </script>
-  <script defer src="/assets/chrome.js?v=agentic-ops"></script>
-  <link rel="stylesheet" href="/assets/lab-editorial.css?v=1">
+  <script defer src="/assets/chrome.js?v=phi-1"></script>
+  <script defer src="/assets/phi-home.js?v=phi-1"></script>
 </head>
-<body class="lab-edition" data-agentic-landing>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <a class="brand" href="/"><img src="/assets/brand/sp-logo-240.png" alt="Slid Phi Labs" width="276" height="240"></a>
-    <nav aria-label="Primary"><ul><li><a href="/pquec">PqueC</a></li><li><a href="/pcc">PCC: Mosaic</a></li><li><a href="https://spl-arn.fly.dev/">Agent Rider Network</a></li><li><a href="/persist">PSi</a></li><li><a href="/explore/slid-llm/">Slid-llm/FAQ chatbox</a></li></ul></nav>
-  </header>
-  <main id="main">
-    <section class="frontispiece" aria-labelledby="headline">
-      <img class="front-art" src="/assets/intro/shot2-finger.jpg" width="1280" height="720" alt="" fetchpriority="high">
-      <div class="front-copy">
-        <p class="section-signature">Slid Phi Labs <span aria-hidden="true">/</span> Cherry Hill, NJ</p>
-        <h1 id="headline">We are <span>Agentic Ops</span></h1>
-        <p class="front-lede">Give an agent a job, set what it can spend, and see exactly what it did. Agent Rider Network puts those decisions in your hands.</p>
-        <div class="front-actions"><a class="ed-button" href="/explore/arn/">Explore Agent Rider Network</a><a class="ed-link" href="#field-note">Inspect a receipt</a></div>
-      </div>
-    </section>
-    <section class="field-note ed-width" id="field-note" aria-labelledby="field-title">
-      <div class="field-copy">
-        <p class="section-signature">Inside an agent run</p>
-        <h2 id="field-title">What happened to my ten tokens?</h2>
-        <p>You authorize a record lookup with a ten-token limit. The lookup costs two. Its receipt records the action and the eight tokens left in the budget.</p>
-        <a class="ink-link" href="/warrant">How spending limits work</a>
-      </div>
-      <details class="receipt">
-        <summary><img src="/assets/brand/agent-action-receipt.webp" alt="" width="1152" height="864" loading="lazy"><span>Inspect the sample receipt</span></summary>
-        <div class="slip"><h3>Record lookup</h3><dl><div><dt>Authorized</dt><dd>10 tokens</dd></div><div><dt>Spent</dt><dd>2 tokens · $0.02</dd></div><div><dt>Remaining</dt><dd>8 tokens</dd></div></dl><p>Illustrative transaction. One lab token is worth $0.01.</p></div>
-      </details>
-    </section>
-    <section class="exactness" id="cuni" aria-labelledby="cuni-title"><div class="ed-width exact-inner">
-      <div><p class="section-signature">CuNi Studio</p><h2 id="cuni-title">One program.<br>Three matching results.</h2><p>Run the same program in Python, Go and JavaScript. CuNi compares their output and flags a mismatch.</p><a class="ed-link" href="/explore/cuni/">Explore CuNi Studio</a></div>
-      <figure class="run-output"><figcaption>Sample output</figcaption><dl><div><dt>Python</dt><dd>42</dd></div><div><dt>Go</dt><dd>42</dd></div><div><dt>JavaScript</dt><dd>42</dd></div></dl></figure>
-    </div></section>
-    <section class="catalog ed-width" id="engines" aria-labelledby="catalog-title">
-      <div class="catalog-heading"><div><p class="section-signature">Products and pricing</p><h2 id="catalog-title">Explore the lab.</h2></div><a class="ink-link" href="/products">Full product catalog</a></div>
-      <details class="collection"><summary><span><strong>Agentic products</strong><small>Run agents, pay for tools, and track their work.</small></span></summary><div class="collection-grid"><article class="plate">
-              <p class="note">Product OS</p>
-              <h3>ArN</h3>
-              <p>The control system for a team of AI agents. Accounts, a token balance, and a record of every action. Solo is 1,200 tokens ($12) a month. Team is 4,900 tokens ($49). Fleet is 19,900 tokens ($199). The operating plan is 7,900 tokens ($79) a month.</p>
-              <p class="price"><a href="/pay?sku=arn-team">Buy ArN, 7,900 tokens ($79) a month</a></p>
-            </article>
-<article class="plate">
-              <p class="note">Engine inside ArN</p>
-              <h3>PSI</h3>
-              <p>The memory and the meter. It keeps what the agents did and counts tokens per task, so no action is invisible. Meter is 7,900 tokens ($79) a month. Org is 19,900 tokens ($199). Putting it inside your own product is 99,000 tokens ($990) a year.</p>
-              <p class="price"><a href="/pay?sku=psi-meter">Buy the meter, 7,900 tokens ($79) a month</a></p>
-            </article>
-<article class="plate">
-              <p class="note">Tolls</p>
-              <h3>Tollkeeper</h3>
-              <p>A price for each tool an agent calls. Checking who the agent is costs 0.5 tokens ($0.005). Looking something up costs 2 tokens ($0.02). Checking that two answers match costs 5 tokens ($0.05). The first 100 identity checks each month are free.</p>
-              <p class="price"><a href="/explore/tollkeeper/">Open Tollkeeper</a></p>
-            </article>
-<article class="plate">
-              <p class="note">Room</p>
-              <h3>AgentHQ</h3>
-              <p>Watch the agents while they work. Included with ArN. A separate hosted view is 2,999 tokens ($29.99) a month.</p>
-              <p class="price"><a href="/explore/hq/">Open AgentHQ</a></p>
-            </article>
-<article class="plate">
-              <p class="note">Fetch</p>
-              <h3>Quikgater</h3>
-              <p>The agent fetches a web page. If that page asks to be paid first, this handles the pay step. 2 tokens ($0.02) a fetch. The first 100 fetches a month are free.</p>
-              <p class="price"><a href="/explore/quikgater/">Open Quikgater</a></p>
-            </article>
-<article class="plate">
-              <p class="note">Pay</p>
-              <h3>AwLPay</h3>
-              <p>Send money from an agent. The free rail takes 0.5% of each payment. Pro is 3,900 tokens ($39) a month. L33t is 79,900 tokens ($799) a month. The smallest send is 100 tokens ($1).</p>
-              <p class="price"><a href="/explore/awlpay/">Open AwLPay</a></p>
-            </article>
-<article class="plate">
-              <p class="note">Bench</p>
-              <h3>Hasp</h3>
-              <p>Talk to the lab’s own language model on your computer, under the same account and the same rules as ArN.</p>
-              <p class="price"><a href="/explore/slid-llm/">Open the private chat</a></p>
-            </article></div></details>
-<details class="collection"><summary><span><strong>Security and verification</strong><small>Set boundaries and check the results.</small></span></summary><div class="collection-grid"><article class="plate"><h3>PqueC</h3><p>Explore the lab’s post-quantum suite and its open call for validation and integration partners.</p><p class="price"><a href="/pquec">Read the partnership brief</a></p></article><article class="plate">
-              <p class="note">Exactness</p>
-              <h3>CuNi</h3>
-              <p>The safety check. Run one program in more than one language. If the answers disagree, CuNi refuses the result. The studio is free. A hosted check is 5 tokens ($0.05) after the first 100 checks in a month.</p>
-              <p class="price"><a href="/explore/cuni/">Open CuNi</a> · <a href="https://cuni.pro/">Studio on Railway</a> · <a href="https://github.com/ceedot-rock/homebrew-cuni">Install with Tap</a></p>
-            </article>
-<article class="plate">
-              <p class="note">Mandate</p>
-              <h3>Warrant</h3>
-              <p>A signed limit on what an agent may do and spend. 800 tokens ($8) a month on the Solo plan. Included with Team and Fleet.</p>
-              <p class="price"><a href="/pay?sku=warrant-addon">Buy the spend cap, 800 tokens ($8) a month</a></p>
-            </article>
-<article class="plate">
-              <p class="note">Seal</p>
-              <h3>Chamber</h3>
-              <p>Lock a JSON file so it takes two keys to open. 2,000 tokens ($20) a month, or 20,000 tokens ($200) a year. Try it for 24 hours. Opening a lock you already hold is free.</p>
-              <p class="price"><a href="/pay?sku=chamber-month">Buy the lock, 2,000 tokens ($20) a month</a></p>
-            </article></div></details>
-<details class="collection" id="compress-title"><summary><span><strong>Impressive Compression</strong><small>Shrink files and streams while preserving the original data.</small></span></summary><div class="collection-grid"><article class="plate">
-          <p class="note">Lossless</p>
-          <h3>PCC</h3>
-          <p>Shrink a file and unpack it back to the same bytes. 25 tokens ($0.25) per GB after the first 1 GB, once per address. Pro is 2,500 tokens ($25) a month and includes 100 GB.</p>
-          <p class="price"><a href="/pay?sku=pcc-pro">Buy Pro, 2,500 tokens ($25) a month</a></p>
-        </article>
-<article class="plate">
-          <p class="note">On the PCC plan</p>
-          <h3>TRUSTREAM</h3>
-          <p>Shrink a live log as it is written. Included with PCC. No second bill.</p>
-          <p class="price"><a href="/explore/trustream/">Open TRUSTREAM</a></p>
-        </article>
-<article class="plate">
-          <p class="note">Bake-off</p>
-          <h3>TNSSRC</h3>
-          <p>A monthly bake-off that pits compressors against each other. 1,931 tokens ($19.31) a month. A private license is 36,900 tokens ($369) a product a year. The first 10 private licenses are 19,000 tokens ($190).</p>
-          <p class="price"><a href="/pay?sku=tnssrc-grant">Buy the private license, 36,900 tokens ($369) a year</a></p>
-        </article>
-<article class="plate">
-          <p class="note">GPLv3</p>
-          <h3>pulsar</h3>
-          <p>A free open-source compressor. The download is 0 tokens under GPLv3. A private license to ship it inside a closed product is 49,000 tokens ($490) a year.</p>
-          <p class="price"><a href="/pay?sku=pulsar-exception">Buy the private license, 49,000 tokens ($490) a year</a></p>
-        </article></div></details>
-    </section>
-    <section class="pilot-band" id="pricing"><div class="ed-width pilot-inner"><div><p class="section-signature">ArN pilot</p><h2>Run your first job.</h2><p>Claim 2,000 lab tokens ($20) once with code <code>SPL-ArN-pilot2026</code>. The ArN operating plan is $79 a month.</p></div><div class="pilot-actions"><a class="ed-button" href="/claim">Claim pilot tokens</a><a class="ink-link" href="/pricing">See plans and pricing</a></div></div></section>
-  </main>
+<body class="phi-home">
+<main id="main" class="phi">
 
-  <footer>
-    <a class="foot-mark" href="/"><img src="/assets/brand/sp-logo-120.png" width="60" height="52" alt="Slid Phi Labs home"></a>
-    <nav aria-label="Footer"><a href="/products">Products</a><a href="/atlas/">ATLAS</a><a href="/loops/">Measured Loops</a><a href="/docs">Docs</a><a href="/account">Account</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
-  </footer>
+<section class="phi-hero" aria-labelledby="hero-title">
+  <svg class="spiral" viewBox="0 0 987 610" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="phiGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc97"/><stop offset="1" stop-color="#a87a26"/></linearGradient></defs>
+    <g fill="none" stroke="rgba(233,196,106,.13)" stroke-width="1"><rect x="0" y="0" width="610" height="610"/><rect x="610" y="0" width="377" height="377"/><rect x="754" y="377" width="233" height="233"/><rect x="610" y="466" width="144" height="144"/><rect x="610" y="377" width="89" height="89"/><rect x="699" y="377" width="55" height="55"/><rect x="720" y="432" width="34" height="34"/></g>
+    <path fill="none" stroke="url(#phiGold)" stroke-width="1.6" d="M0 610 A610 610 0 0 1 610 0 A377 377 0 0 1 987 377 A233 233 0 0 1 754 610 A144 144 0 0 1 610 466 A89 89 0 0 1 699 377 A55 55 0 0 1 754 432 A34 34 0 0 1 720 466 A21 21 0 0 1 699 445 A13 13 0 0 1 712 432 A8 8 0 0 1 720 440"/>
+  </svg>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow"><span class="live" aria-hidden="true"></span>Agent Rider Network is live · Cherry Hill, NJ</p>
+      <h1 class="phi-h1" id="hero-title">We are <span>Agentic Ops</span></h1>
+      <p class="lede">Give an agent a job, set what it can spend, and see exactly what it did. Every action is signed, metered and sealed with post-quantum cryptography.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="/explore/arn/">Explore Agent Rider Network</a>
+        <a class="btn btn-ghost" href="/claim">Claim pilot tokens</a>
+      </div>
+    </div>
+
+    <section class="console" aria-labelledby="run-title" data-run>
+      <div class="console-head"><span class="dot" data-run-dot aria-hidden="true"></span><span id="run-title">ArN · live run</span><span class="status" data-run-status role="status">complete · sealed</span></div>
+      <div class="console-body">
+        <fieldset class="jobs" data-run-jobs hidden>
+          <legend class="tag" style="padding:0 0 .4rem">Pick a job</legend>
+          <button type="button" data-job="0" aria-pressed="true">Look up a record</button>
+          <button type="button" data-job="1" aria-pressed="false">Check two answers</button>
+          <button type="button" data-job="2" aria-pressed="false">Audit a payout rule</button>
+        </fieldset>
+        <div class="limit" data-run-limit hidden>
+          <label for="run-limit"><span>Spend limit (Warrant)</span><output for="run-limit" data-run-limit-out>10 tokens</output></label>
+          <input id="run-limit" type="range" min="0" max="40" value="10">
+        </div>
+        <ol class="steps" data-run-steps>
+          <li data-state="done"><span class="d" aria-hidden="true"></span><span class="p">ArN</span><span class="t">Signs the agent's name</span><span class="c">0</span></li>
+          <li data-state="done"><span class="d" aria-hidden="true"></span><span class="p">Warrant</span><span class="t">Sets the spend limit to 10 tokens</span><span class="c">0</span></li>
+          <li data-state="done"><span class="d" aria-hidden="true"></span><span class="p">PSi</span><span class="t">Loads only the memory this job needs</span><span class="c">0</span></li>
+          <li data-state="done"><span class="d" aria-hidden="true"></span><span class="p">Tollkeeper</span><span class="t">Calls a record lookup</span><span class="c">−2</span></li>
+          <li data-state="done"><span class="d" aria-hidden="true"></span><span class="p">CuNi</span><span class="t">Checks Python = Go = JavaScript</span><span class="c">−5</span></li>
+          <li data-state="done"><span class="d" aria-hidden="true"></span><span class="p">PqueC</span><span class="t">Seals the receipt post-quantum</span><span class="c">0</span></li>
+        </ol>
+        <div class="tally"><span>spent <b data-run-spent>7</b></span><span>left <b data-run-left>3</b></span><button type="button" class="btn btn-gold" data-run-go hidden>Run again</button></div>
+        <details class="receipt">
+          <summary><img src="/assets/brand/agent-action-receipt.webp" alt="Sample ArN receipt for an authorized record lookup" width="1152" height="864" loading="lazy"><span>Inspect the sample receipt</span></summary>
+          <p>Every run files a receipt like this one: who acted, what it was allowed to spend, what it spent and what is left. <a href="/explore/arn/">How spending limits work</a>.</p>
+        </details>
+        <p class="fine">Illustrative run. One lab token is worth $0.01.</p>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="proof" aria-label="Lab results">
+  <div class="wrap">
+    <span><b>18.6 MB</b> · PCC: Mosaic on enwik8</span>
+    <span><b>2,115 / 2,115</b> · post-quantum test vectors</span>
+    <span><b>53</b> · CuNi language targets</span>
+    <span><b>0 / 74,150</b> · fuzz mutants broke through</span>
+  </div>
+</section>
+
+<section class="doors wrap" aria-labelledby="doors-title">
+  <div class="head">
+    <h2 id="doors-title">Five ways into <span class="serif" style="color:var(--phi-gold)">the lab.</span></h2>
+    <p>Control, security, compression, memory and a chat that knows every product. Start with one. They work together.</p>
+  </div>
+  <div class="row">
+    <a class="door lead" href="/explore/arn/">
+      <span class="tag gold">01 · Control system · Live</span>
+      <h3>Agent Rider Network</h3>
+      <p>The control system for a team of AI agents: signed names, a token balance, hard spend limits and a record of every action. CuNi checks the answers.</p>
+      <svg class="art" viewBox="0 0 420 150" aria-hidden="true" focusable="false">
+        <g stroke="rgba(233,196,106,.5)" stroke-width="1.2" fill="none"><path d="M210 75 L60 30"/><path d="M210 75 L60 120"/><path d="M210 75 L360 30"/><path d="M210 75 L360 120"/><path d="M210 75 L210 10" stroke-dasharray="3 4"/></g>
+        <circle cx="210" cy="75" r="22" fill="#e9c46a"/><text x="210" y="80" text-anchor="middle" font-family="Geist Mono, monospace" font-size="13" fill="#05090f">ArN</text>
+        <g fill="#121b29" stroke="rgba(233,196,106,.6)"><circle cx="60" cy="30" r="13"/><circle cx="60" cy="120" r="13"/><circle cx="360" cy="30" r="13"/><circle cx="360" cy="120" r="13"/></g>
+        <g font-family="Geist Mono, monospace" font-size="10" fill="#9aa4b2"><text x="82" y="34">agent · signed</text><text x="82" y="124">cap 10 tokens</text><text x="338" y="34" text-anchor="end">receipt #a91</text><text x="338" y="124" text-anchor="end">py = go = js</text></g>
+      </svg>
+      <span class="go">Explore ArN →</span>
+    </a>
+    <a class="door second" href="/pquec">
+      <span class="tag">02 · Post-quantum security</span>
+      <h3>PqueC</h3>
+      <p>29 in-house programs in 8 lines: Core, Scan, Verify, Agent, Fair, Vault, Chain and Shield. ML-KEM, ML-DSA, SLH-DSA and hybrid key exchange. Partner program open.</p>
+      <svg class="art" viewBox="0 0 240 96" aria-hidden="true" focusable="false" style="max-width:18rem"><g fill="rgba(255,255,255,.18)"><circle cx="12" cy="12" r="3"/><circle cx="42" cy="12" r="3"/><circle cx="72" cy="12" r="3"/><circle cx="102" cy="12" r="3"/><circle cx="132" cy="12" r="3"/><circle cx="162" cy="12" r="3"/><circle cx="192" cy="12" r="3"/><circle cx="222" cy="12" r="3"/><circle cx="27" cy="48" r="3"/><circle cx="57" cy="48" r="3"/><circle cx="117" cy="48" r="3"/><circle cx="147" cy="48" r="3"/><circle cx="207" cy="48" r="3"/><circle cx="12" cy="84" r="3"/><circle cx="42" cy="84" r="3"/><circle cx="72" cy="84" r="3"/><circle cx="132" cy="84" r="3"/><circle cx="162" cy="84" r="3"/><circle cx="192" cy="84" r="3"/><circle cx="222" cy="84" r="3"/></g><g fill="#e9c46a"><circle cx="87" cy="48" r="4"/><circle cx="177" cy="48" r="4"/><circle cx="102" cy="84" r="4"/></g><path d="M87 48 L177 48 L102 84 Z" fill="none" stroke="#e9c46a" stroke-width="1"/></svg>
+      <span class="go">Read the partner brief →</span>
+    </a>
+  </div>
+  <div class="row">
+    <a class="door" href="/pcc">
+      <span class="tag">03 · Lossless compression</span>
+      <h3>PCC: Mosaic</h3>
+      <p>Shrink a file and get back the same bytes, checked by decode plus SHA-256. enwik8 down to 18.6 MB.</p>
+      <div class="mosaic-art" aria-hidden="true"><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span style="color:var(--phi-gold)">→</span><div class="g s"><i></i><i></i></div><span class="tag">sha-256 ✓</span></div>
+      <span class="go">Try PCC: Mosaic →</span>
+    </a>
+    <a class="door" href="/persist">
+      <span class="tag">04 · Memory and meter</span>
+      <h3>PSi</h3>
+      <p>PERsiST loads only the memory a task needs, verifies every read and counts every token.</p>
+      <div class="mem-art" aria-hidden="true"><i style="width:92%"></i><i class="on" style="width:38%"></i><i style="width:74%"></i><i style="width:58%"></i></div>
+      <span class="go">See PSi →</span>
+    </a>
+    <a class="door" href="/explore/slid-llm/">
+      <span class="tag">05 · The lab's own model</span>
+      <h3>Slid-llm</h3>
+      <p>Ask anything about the lab and its products. Answers come from the lab's own language model.</p>
+      <div class="ask-art" aria-hidden="true">Which product stops overspending?<b>↑</b></div>
+      <span class="go">Open the chat →</span>
+    </a>
+  </div>
+</section>
+
+<section class="bench wrap" id="mosaic-bench" aria-labelledby="bench-title">
+  <div class="card">
+    <div class="left">
+      <p class="tag gold">PCC: Mosaic · enwik8 · lower is better</p>
+      <p class="big gold-text">18.6 MB</p>
+      <p class="sub">From 100 MB of Wikipedia text in. Every byte decoded and checked.</p>
+      <h2 id="bench-title">25% smaller than xz. <span class="serif" style="color:var(--phi-gold)">In paq territory.</span></h2>
+      <p class="body">enwik8 is the first 100 MB of Wikipedia from Matt Mahoney's Large Text Compression Benchmark, the standard test for serious compressors. Mosaic lands ahead of lpaq1 and within reach of zpaq at its maximum setting.</p>
+      <a class="more" href="/pcc#enwik8">See the Mosaic benchmark →</a>
+    </div>
+    <ol class="bars" aria-label="enwik8 compressed size, smallest first">
+      <li><span>cmix v21<b>14,623,723</b></span><div class="track"><div class="fill" style="width:59.2%"></div></div></li>
+      <li><span>paq8px v206 -12L<b>15,849,084</b></span><div class="track"><div class="fill" style="width:64.2%"></div></div></li>
+      <li><span>zpaq -max<b>17,855,729</b></span><div class="track"><div class="fill" style="width:72.3%"></div></div></li>
+      <li class="me"><span>PCC: Mosaic<b>18.6 MB</b></span><div class="track"><div class="fill" style="width:75.3%"></div></div></li>
+      <li><span>lpaq1<b>19,755,948</b></span><div class="track"><div class="fill" style="width:80%"></div></div></li>
+      <li><span>CM2<b>20,739,735</b></span><div class="track"><div class="fill" style="width:84%"></div></div></li>
+      <li><span>xz -9e<b>24,703,772</b></span><div class="track"><div class="fill" style="width:100%"></div></div></li>
+      <li class="note">enwik8, 100,000,000 bytes in, compressed bytes out. Other results as listed on Matt Mahoney's Large Text Compression Benchmark.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="catalog wrap" aria-labelledby="catalog-title">
+  <div class="box">
+    <div class="bar">
+      <h2 id="catalog-title">Everything in the lab</h2>
+      <div class="tabs" role="tablist" aria-label="Product families" data-tabs hidden>
+        <button type="button" role="tab" id="tab-agentic" aria-controls="fam-agentic" aria-selected="true">Agentic</button>
+        <button type="button" role="tab" id="tab-security" aria-controls="fam-security" aria-selected="false" tabindex="-1">Security</button>
+        <button type="button" role="tab" id="tab-compression" aria-controls="fam-compression" aria-selected="false" tabindex="-1">Compression</button>
+      </div>
+    </div>
+    <div class="family" id="fam-agentic" role="tabpanel" aria-labelledby="tab-agentic">
+      <h3>Agentic</h3>
+      <a href="/explore/arn/"><b>ArN</b><span>The control system for a team of AI agents.</span></a>
+      <a href="/persist"><b>PSi</b><span>The memory and the meter for every agent task.</span></a>
+      <a href="/tollkeeper"><b>Tollkeeper</b><span>A price for each tool an agent calls.</span></a>
+      <a href="/hq"><b>AgentHQ</b><span>Watch the agents while they work.</span></a>
+      <a href="/quikgater"><b>Quikgater</b><span>Handles pay-to-fetch web pages for agents.</span></a>
+      <a href="/awlpay"><b>AwLPay</b><span>Send money from an agent.</span></a>
+      <a href="/explore/slid-llm/"><b>Hasp</b><span>Private chat with the lab's own model, under ArN rules.</span></a>
+    </div>
+    <div class="family" id="fam-security" role="tabpanel" aria-labelledby="tab-security">
+      <h3>Security</h3>
+      <a href="/pquec"><b>PqueC</b><span>The post-quantum suite, open to partners.</span></a>
+      <a href="/explore/cuni/"><b>CuNi</b><span>One program, many languages. Mismatches are refused.</span></a>
+      <a href="/warrant"><b>Warrant</b><span>A signed limit on what an agent may do and spend.</span></a>
+      <a href="/chamber"><b>Chamber</b><span>Lock a JSON file so it takes two keys to open.</span></a>
+    </div>
+    <div class="family" id="fam-compression" role="tabpanel" aria-labelledby="tab-compression">
+      <h3>Compression</h3>
+      <a href="/pcc"><b>PCC: Mosaic</b><span>Shrink a file, restore the same bytes.</span></a>
+      <a href="/trustream"><b>TRUSTREAM</b><span>Shrink a live log as it is written.</span></a>
+      <a href="/tnssrc"><b>TNSSRC</b><span>A monthly bake-off between compressors.</span></a>
+      <a href="/pulsar"><b>pulsar</b><span>A free open-source compressor.</span></a>
+    </div>
+    <div class="foot">
+      <a class="more" href="/products">All products →</a>
+      <a class="more" href="/atlas/">ATLAS →</a>
+      <a class="more" href="/loops/">Measured Loops →</a>
+    </div>
+  </div>
+</section>
+
+<section class="pilot" id="pricing" aria-labelledby="pilot-title">
+  <div class="wrap">
+    <h2 id="pilot-title">Run your <span class="serif" style="color:var(--phi-gold)">first job.</span></h2>
+    <p>Claim free pilot tokens for Agent Rider Network and watch your first receipt print.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="/claim">Claim pilot tokens</a>
+      <a class="btn btn-ghost" href="/pricing">See plans and pricing</a>
+    </div>
+  </div>
+</section>
+
+</main>
 </body>
 </html>

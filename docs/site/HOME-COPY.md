@@ -4,7 +4,9 @@
 **Canonical site:** https://www.slidphilabs.com  
 **Tagline:** Tools that check. Proof before praise. (Small label only, not the headline.)
 
-**Homepage (Corey, 2026-11-24): the welcome page IS the homepage.** Greeting ("Welcome to Slid Phi Labs." / "Welcome, <first name>." when signed in), the 9-product carousel with links (Agent-Rider, Warrant, PERsiST, Chamber, CuNi, PCC, TRUSTREAM, AwLPay, TEACHAiD), then the mission (exact, bounded, receipted) and account / all-products buttons. No prices. /welcome shows the same page after sign-up. Previous headline (2026-11-21): "A name your agent can prove. A program that gives one answer."
+**Homepage (Corey, 2026-12-12): Phi Console.** "We are Agentic Ops" hero with a live ArN run demo (pick a job, set a Warrant limit, run; Warrant stops a run that would pass the limit), proof strip, five doors (Agent Rider Network lead, PqueC, PCC: Mosaic, PSi, Slid-llm), the PCC: Mosaic enwik8 benchmark (18.6 MB; exact byte count pending from Corey), the product families as tabs, and the pilot band. No prices on the homepage. Look: deep ink, gold as light, Geist / Geist Mono / Instrument Serif (self-hosted in assets/fonts/phi), golden-ratio spiral and layout. Sitewide skin: assets/phi-site.css.
+
+**Earlier homepage (Corey, 2026-11-24): the welcome page IS the homepage.** Greeting ("Welcome to Slid Phi Labs." / "Welcome, <first name>." when signed in), the 9-product carousel with links (Agent-Rider, Warrant, PERsiST, Chamber, CuNi, PCC, TRUSTREAM, AwLPay, TEACHAiD), then the mission (exact, bounded, receipted) and account / all-products buttons. No prices. /welcome shows the same page after sign-up. Previous headline (2026-11-21): "A name your agent can prove. A program that gives one answer."
 **Brand art:** https://raw.githubusercontent.com/ceedot-rock/splabs-brand/main/assets/brand/slid-phi-labs-master.jpg  
 **IP:** marketing + metrics only. No engine source, coefficients, or residual internals.  
 **Design pack:** `docs/site/` - `index.html`, `try.html`, `access.html` (source of truth for layout + links).
