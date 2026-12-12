@@ -45,7 +45,7 @@ test("lab navigation and FAQ are present before JavaScript runs", () => {
   for (const route of ["index.html", "explore/cuni/index.html", "pquec/index.html", "pay.html", "wiki/index.html", "subs/psi/index.html"]) {
     const page = renderLabPage(readFileSync(join(site, route), "utf8"));
     const mast = page.match(/<header id="lab-mast">([\s\S]*?)<\/header>/)[1];
-    const labels = [...mast.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+    const labels = [...mast.matchAll(/<a class="lab-destination" [^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
     assert.deepEqual(labels, ["PqueC", "PCC: Mosaic", "Agent Rider Network", "PSi", "Slid-llm/FAQ chatbox"]);
     assert.match(page, /<dialog id="lab-faq"/);
   }

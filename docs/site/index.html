@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <link rel="icon" href="/assets/brand/sp-logo-120.png"/>
   <meta name="google-site-verification" content="xIbByoMmxgG_SUD8LPKYLsICPUZ0vyyR0X088xOfyok"/>
-  <title>Slid Phi Labs â€” We are Agentic Ops</title>
+  <title>Slid Phi Labs — We are Agentic Ops</title>
   <meta name="description" content="Set a spending limit, run an agent, and inspect its receipts in ArN. Check cross-language output in CuNi Studio."/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="https://www.slidphilabs.com/"/>
@@ -14,14 +14,14 @@
   <link rel="stylesheet" href="/assets/agentic-home.css"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Slid Phi Labs"/>
-  <meta property="og:title" content="Slid Phi Labs â€” We are Agentic Ops"/>
+  <meta property="og:title" content="Slid Phi Labs — We are Agentic Ops"/>
   <meta property="og:description" content="Run agents in ArN and check cross-language output in CuNi Studio."/>
   <meta property="og:url" content="https://www.slidphilabs.com/"/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Slid Phi Labs â€” We are Agentic Ops"/>
+  <meta name="twitter:title" content="Slid Phi Labs — We are Agentic Ops"/>
   <meta name="twitter:description" content="Run agents in ArN and check cross-language output in CuNi Studio."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <script type="application/ld+json">
@@ -102,174 +102,132 @@
  }
  </script>
   <script defer src="/assets/chrome.js?v=agentic-ops"></script>
+  <link rel="stylesheet" href="/assets/lab-editorial.css?v=1">
 </head>
-<body data-agentic-landing>
+<body class="lab-edition" data-agentic-landing>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <a class="brand" href="/"><img src="/assets/brand/sp-logo-240.png" alt="Slid Phi Labs" width="276" height="240"></a>
     <nav aria-label="Primary"><ul><li><a href="/pquec">PqueC</a></li><li><a href="/pcc">PCC: Mosaic</a></li><li><a href="https://spl-arn.fly.dev/">Agent Rider Network</a></li><li><a href="/persist">PSi</a></li><li><a href="/explore/slid-llm/">Slid-llm/FAQ chatbox</a></li></ul></nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="headline">
-      <div class="intro">
-        <p class="label">Agent Rider Network</p>
+    <section class="frontispiece" aria-labelledby="headline">
+      <img class="front-art" src="/assets/intro/shot2-finger.jpg" width="1280" height="720" alt="" fetchpriority="high">
+      <div class="front-copy">
+        <p class="section-signature">Slid Phi Labs <span aria-hidden="true">/</span> Cherry Hill, NJ</p>
         <h1 id="headline">We are <span>Agentic Ops</span></h1>
-        <p class="deck">Set a spending limit, run an agent, and inspect its receipts in ArN.</p>
-        <a class="door" href="/explore/arn/">Explore ArN <span aria-hidden="true">â†—</span></a>
+        <p class="front-lede">Give an agent a job, set what it can spend, and see exactly what it did. Agent Rider Network puts those decisions in your hands.</p>
+        <div class="front-actions"><a class="ed-button" href="/explore/arn/">Explore Agent Rider Network</a><a class="ed-link" href="#field-note">Inspect a receipt</a></div>
+      </div>
+    </section>
+    <section class="field-note ed-width" id="field-note" aria-labelledby="field-title">
+      <div class="field-copy">
+        <p class="section-signature">Inside an agent run</p>
+        <h2 id="field-title">What happened to my ten tokens?</h2>
+        <p>You authorize a record lookup with a ten-token limit. The lookup costs two. Its receipt records the action and the eight tokens left in the budget.</p>
+        <a class="ink-link" href="/warrant">How spending limits work</a>
       </div>
       <details class="receipt">
-        <summary>
-          <img src="/assets/brand/agent-action-receipt.webp" alt="" width="1152" height="864" fetchpriority="high">
-          <span class="receipt-tab">Sample action receipt</span>
-        </summary>
-        <div class="slip">
-          <h2>Tool call receipt</h2>
-          <dl>
-            <div><dt>Action</dt><dd>Look up a record</dd></div>
-            <div><dt>Spending limit</dt><dd>10 tokens</dd></div>
-            <div><dt>Cost</dt><dd>2 tokens ($0.02)</dd></div>
-            <div><dt>Remaining</dt><dd>8 tokens</dd></div>
-          </dl>
-          <p>Illustrative transaction Â· 1 token = $0.01</p>
-        </div>
+        <summary><img src="/assets/brand/agent-action-receipt.webp" alt="" width="1152" height="864" loading="lazy"><span>Inspect the sample receipt</span></summary>
+        <div class="slip"><h3>Record lookup</h3><dl><div><dt>Authorized</dt><dd>10 tokens</dd></div><div><dt>Spent</dt><dd>2 tokens · $0.02</dd></div><div><dt>Remaining</dt><dd>8 tokens</dd></div></dl><p>Illustrative transaction. One lab token is worth $0.01.</p></div>
       </details>
     </section>
-    <section class="feature" id="cuni" aria-labelledby="cuni-title">
-      <div>
-        <h2 id="cuni-title">CuNi</h2>
-        <p class="deck">Verify that Python, Go, and JavaScript produce the same output.</p>
-        <a class="studio" href="/explore/cuni/">Explore CuNi <span aria-hidden="true">â†—</span></a>
-      </div>
-      <figure class="output">
-        <figcaption>Sample output</figcaption>
-        <dl>
-          <div><dt>Python</dt><dd>42</dd></div>
-          <div><dt>Go</dt><dd>42</dd></div>
-          <div><dt>JavaScript</dt><dd>42</dd></div>
-        </dl>
-        <span class="check" aria-hidden="true">âœ“</span>
-      </figure>
-    </section>
-
-    <section class="bench" id="engines" aria-label="Product shelves">
-      <div class="shelves">
-        <div class="shelf">
-          <p class="kicker">Agentic Controls</p>
-          <h2 id="agentic-title">Harness the agents.</h2>
-          <div class="grid">
-            <article class="plate">
+    <section class="exactness" id="cuni" aria-labelledby="cuni-title"><div class="ed-width exact-inner">
+      <div><p class="section-signature">CuNi Studio</p><h2 id="cuni-title">One program.<br>Three matching results.</h2><p>Run the same program in Python, Go and JavaScript. CuNi compares their output and flags a mismatch.</p><a class="ed-link" href="/explore/cuni/">Explore CuNi Studio</a></div>
+      <figure class="run-output"><figcaption>Sample output</figcaption><dl><div><dt>Python</dt><dd>42</dd></div><div><dt>Go</dt><dd>42</dd></div><div><dt>JavaScript</dt><dd>42</dd></div></dl></figure>
+    </div></section>
+    <section class="catalog ed-width" id="engines" aria-labelledby="catalog-title">
+      <div class="catalog-heading"><div><p class="section-signature">Products and pricing</p><h2 id="catalog-title">Explore the lab.</h2></div><a class="ink-link" href="/products">Full product catalog</a></div>
+      <details class="collection"><summary><span><strong>Agentic products</strong><small>Run agents, pay for tools, and track their work.</small></span></summary><div class="collection-grid"><article class="plate">
               <p class="note">Product OS</p>
               <h3>ArN</h3>
               <p>The control system for a team of AI agents. Accounts, a token balance, and a record of every action. Solo is 1,200 tokens ($12) a month. Team is 4,900 tokens ($49). Fleet is 19,900 tokens ($199). The operating plan is 7,900 tokens ($79) a month.</p>
               <p class="price"><a href="/pay?sku=arn-team">Buy ArN, 7,900 tokens ($79) a month</a></p>
             </article>
-            <article class="plate">
+<article class="plate">
               <p class="note">Engine inside ArN</p>
               <h3>PSI</h3>
               <p>The memory and the meter. It keeps what the agents did and counts tokens per task, so no action is invisible. Meter is 7,900 tokens ($79) a month. Org is 19,900 tokens ($199). Putting it inside your own product is 99,000 tokens ($990) a year.</p>
               <p class="price"><a href="/pay?sku=psi-meter">Buy the meter, 7,900 tokens ($79) a month</a></p>
             </article>
-            <article class="plate">
+<article class="plate">
               <p class="note">Tolls</p>
               <h3>Tollkeeper</h3>
               <p>A price for each tool an agent calls. Checking who the agent is costs 0.5 tokens ($0.005). Looking something up costs 2 tokens ($0.02). Checking that two answers match costs 5 tokens ($0.05). The first 100 identity checks each month are free.</p>
               <p class="price"><a href="/explore/tollkeeper/">Open Tollkeeper</a></p>
             </article>
-            <article class="plate">
+<article class="plate">
               <p class="note">Room</p>
               <h3>AgentHQ</h3>
               <p>Watch the agents while they work. Included with ArN. A separate hosted view is 2,999 tokens ($29.99) a month.</p>
               <p class="price"><a href="/explore/hq/">Open AgentHQ</a></p>
             </article>
-            <article class="plate">
+<article class="plate">
               <p class="note">Fetch</p>
               <h3>Quikgater</h3>
               <p>The agent fetches a web page. If that page asks to be paid first, this handles the pay step. 2 tokens ($0.02) a fetch. The first 100 fetches a month are free.</p>
               <p class="price"><a href="/explore/quikgater/">Open Quikgater</a></p>
             </article>
-            <article class="plate">
+<article class="plate">
               <p class="note">Pay</p>
               <h3>AwLPay</h3>
               <p>Send money from an agent. The free rail takes 0.5% of each payment. Pro is 3,900 tokens ($39) a month. L33t is 79,900 tokens ($799) a month. The smallest send is 100 tokens ($1).</p>
               <p class="price"><a href="/explore/awlpay/">Open AwLPay</a></p>
             </article>
-            <article class="plate">
+<article class="plate">
               <p class="note">Bench</p>
               <h3>Hasp</h3>
-              <p>Talk to the labâ€™s own language model on your computer, under the same account and the same rules as ArN.</p>
+              <p>Talk to the lab’s own language model on your computer, under the same account and the same rules as ArN.</p>
               <p class="price"><a href="/explore/slid-llm/">Open the private chat</a></p>
-            </article>
-          </div>
-        </div>
-        <div class="shelf">
-          <p class="kicker">PQC/SECURITY</p>
-          <h2 id="security-title">Locks and checks.</h2>
-          <div class="grid">
-            <article class="plate">
+            </article></div></details>
+<details class="collection"><summary><span><strong>Security and verification</strong><small>Set boundaries and check the results.</small></span></summary><div class="collection-grid"><article class="plate"><h3>PqueC</h3><p>Explore the lab’s post-quantum suite and its open call for validation and integration partners.</p><p class="price"><a href="/pquec">Read the partnership brief</a></p></article><article class="plate">
               <p class="note">Exactness</p>
               <h3>CuNi</h3>
               <p>The safety check. Run one program in more than one language. If the answers disagree, CuNi refuses the result. The studio is free. A hosted check is 5 tokens ($0.05) after the first 100 checks in a month.</p>
-              <p class="price"><a href="/explore/cuni/">Open CuNi</a> Â· <a href="https://cuni.pro/">Studio on Railway</a> Â· <a href="https://github.com/ceedot-rock/homebrew-cuni">Install with Tap</a></p>
+              <p class="price"><a href="/explore/cuni/">Open CuNi</a> · <a href="https://cuni.pro/">Studio on Railway</a> · <a href="https://github.com/ceedot-rock/homebrew-cuni">Install with Tap</a></p>
             </article>
-            <article class="plate">
+<article class="plate">
               <p class="note">Mandate</p>
               <h3>Warrant</h3>
               <p>A signed limit on what an agent may do and spend. 800 tokens ($8) a month on the Solo plan. Included with Team and Fleet.</p>
               <p class="price"><a href="/pay?sku=warrant-addon">Buy the spend cap, 800 tokens ($8) a month</a></p>
             </article>
-            <article class="plate">
+<article class="plate">
               <p class="note">Seal</p>
               <h3>Chamber</h3>
               <p>Lock a JSON file so it takes two keys to open. 2,000 tokens ($20) a month, or 20,000 tokens ($200) a year. Try it for 24 hours. Opening a lock you already hold is free.</p>
               <p class="price"><a href="/pay?sku=chamber-month">Buy the lock, 2,000 tokens ($20) a month</a></p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bench compress" aria-labelledby="compress-title">
-      <p class="kicker">Impressive Compression</p>
-      <h2 id="compress-title">Shrink a file. Get every byte back.</h2>
-      <div class="grid">
-        <article class="plate">
+            </article></div></details>
+<details class="collection" id="compress-title"><summary><span><strong>Impressive Compression</strong><small>Shrink files and streams while preserving the original data.</small></span></summary><div class="collection-grid"><article class="plate">
           <p class="note">Lossless</p>
           <h3>PCC</h3>
           <p>Shrink a file and unpack it back to the same bytes. 25 tokens ($0.25) per GB after the first 1 GB, once per address. Pro is 2,500 tokens ($25) a month and includes 100 GB.</p>
           <p class="price"><a href="/pay?sku=pcc-pro">Buy Pro, 2,500 tokens ($25) a month</a></p>
         </article>
-        <article class="plate">
+<article class="plate">
           <p class="note">On the PCC plan</p>
           <h3>TRUSTREAM</h3>
           <p>Shrink a live log as it is written. Included with PCC. No second bill.</p>
           <p class="price"><a href="/explore/trustream/">Open TRUSTREAM</a></p>
         </article>
-        <article class="plate">
+<article class="plate">
           <p class="note">Bake-off</p>
           <h3>TNSSRC</h3>
           <p>A monthly bake-off that pits compressors against each other. 1,931 tokens ($19.31) a month. A private license is 36,900 tokens ($369) a product a year. The first 10 private licenses are 19,000 tokens ($190).</p>
           <p class="price"><a href="/pay?sku=tnssrc-grant">Buy the private license, 36,900 tokens ($369) a year</a></p>
         </article>
-        <article class="plate">
+<article class="plate">
           <p class="note">GPLv3</p>
           <h3>pulsar</h3>
           <p>A free open-source compressor. The download is 0 tokens under GPLv3. A private license to ship it inside a closed product is 49,000 tokens ($490) a year.</p>
           <p class="price"><a href="/pay?sku=pulsar-exception">Buy the private license, 49,000 tokens ($490) a year</a></p>
-        </article>
-      </div>
+        </article></div></details>
     </section>
-    <section class="pilot" id="pricing">
-      <h2>Take control. Start with 2,000 tokens.</h2>
-      <p class="statement">Use code SPL-ArN-pilot2026. That is $20, once. It starts ArN. After that, the operating plan is 7,900 tokens ($79) a month.</p>
-      <div class="actions">
-        <a class="door" href="/claim">Claim 2,000 tokens ($20)</a>
-        <a class="quiet" href="/pay?sku=arn-tokens-10k">Buy 10,000 tokens ($79)</a>
-      </div>
-    </section>
+    <section class="pilot-band" id="pricing"><div class="ed-width pilot-inner"><div><p class="section-signature">ArN pilot</p><h2>Run your first job.</h2><p>Claim 2,000 lab tokens ($20) once with code <code>SPL-ArN-pilot2026</code>. The ArN operating plan is $79 a month.</p></div><div class="pilot-actions"><a class="ed-button" href="/claim">Claim pilot tokens</a><a class="ink-link" href="/pricing">See plans and pricing</a></div></div></section>
   </main>
 
   <footer>
-    <strong>Slid Phi Labs</strong>
+    <a class="foot-mark" href="/"><img src="/assets/brand/sp-logo-120.png" width="60" height="52" alt="Slid Phi Labs home"></a>
     <nav aria-label="Footer"><a href="/products">Products</a><a href="/atlas/">ATLAS</a><a href="/loops/">Measured Loops</a><a href="/docs">Docs</a><a href="/account">Account</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
   </footer>
 </body>
