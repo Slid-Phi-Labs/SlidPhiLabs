@@ -9,10 +9,10 @@
 export const MODULE_CERTIFICATE = null;
 export const ENFORCED = ["TRAFFIC", "EDGE"];
 
+// /api/compress and /mcp stay off this list. This host sells them, and a missing payment is a 402.
 export const PROTECTED_PREFIXES = [
   "/api/rider",
   "/api/dm",
-  "/mcp",
   "/api/grants",
   "/api/toll",
   "/api/warrant",
@@ -27,7 +27,6 @@ export const PROTECTED_PREFIXES = [
   "/api/hq",
   "/api/gitdepot",
   "/api/awlpay",
-  "/api/compress",
 ];
 
 export const ANONYMOUS_PATHS = new Set([

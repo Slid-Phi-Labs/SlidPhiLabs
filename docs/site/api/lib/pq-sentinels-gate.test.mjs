@@ -80,6 +80,9 @@ function rows() {
   for (const path of rejectedPaths) {
     out.push({ path, headers: {}, destination: "", ok: false, reason: "path_rejected" });
   }
+  for (const path of ["/api/compress", "/api/compress/child", "/mcp", "/mcp/child", "/api/pccmore", "/v1/compress"]) {
+    out.push({ path, headers: {}, destination: "", ok: true, reason: "public" });
+  }
   return out;
 }
 
@@ -89,7 +92,7 @@ test("hardening x100 locks one hundred site sentinel decisions", () => {
   try {
     const locked = rows();
     assert.equal(locked.length, 100);
-    assert.equal(PROTECTED_PREFIXES.length, 18);
+    assert.equal(PROTECTED_PREFIXES.length, 16);
     assert.equal(ANONYMOUS_PATHS.size, 6);
     for (const row of locked) {
       const decision = sitePqDecision(row);

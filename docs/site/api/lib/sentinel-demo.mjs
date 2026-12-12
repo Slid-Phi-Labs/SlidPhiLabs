@@ -6,7 +6,8 @@ import { sitePqDecision } from "./pq-sentinels-gate.mjs";
 
 export const RED_PROBES = [
   { name: "protected door, no credential", path: "/api/pcc", headers: {}, destination: "", expectOk: false, reason: "rider_credential_required" },
-  { name: "mcp, no credential", path: "/mcp", headers: {}, destination: "", expectOk: false, reason: "rider_credential_required" },
+  { name: "mcp card stays open", path: "/mcp", headers: {}, destination: "", expectOk: true, reason: "public" },
+  { name: "compress meter stays open", path: "/api/compress", headers: {}, destination: "", expectOk: true, reason: "public" },
   { name: "warrant alias, no credential", path: "/v1/warrant/issue", headers: {}, destination: "", expectOk: false, reason: "rider_credential_required" },
   { name: "metadata host", path: "/pcc", headers: {}, destination: "http://169.254.169.254/", expectOk: false, reason: "egress_blocked" },
   { name: "loopback host", path: "/pricing", headers: {}, destination: "http://127.0.0.1/", expectOk: false, reason: "egress_blocked" },

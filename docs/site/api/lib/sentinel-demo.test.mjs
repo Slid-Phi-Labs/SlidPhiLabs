@@ -10,6 +10,6 @@ test("red probes meet the blue gate", () => {
   assert.equal(report.fee, null);
   assert.equal(report.module_certificate, null);
   assert.equal(report.held, report.probes);
-  assert.equal(report.probes, 10);
+  assert.equal(report.probes, 11);
   for (const row of report.rows) assert.equal(row.held, true, row.name);
 });

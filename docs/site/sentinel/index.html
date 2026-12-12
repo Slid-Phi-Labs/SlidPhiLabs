@@ -18,7 +18,7 @@
     <p class="spl-kicker">Blue teams | PqueC protection as a service</p>
     <h1>Slid Phi Sentinel Gate</h1>
     <p class="lede">A blue team holds the protected doors. The red probe is our list, run on this host.</p>
-    <p>TRAFFIC checks for a Rider credential on the protected prefixes. EDGE checks the host before a proxied fetch. PASSPORT and SEAL stay in rider-pq-sentinels. This page does not run ML-DSA or ML-KEM. module_certificate is null. The gate is not a FIPS 140-3 module.</p>
+    <p>TRAFFIC checks for a Rider credential on the credential doors: warrant, chamber, rider, direct messages, and the other protected prefixes. EDGE checks the host before a proxied fetch. The public meter at /api/compress and the MCP card stay open, and a paid call still answers 402 when payment is missing. PASSPORT and SEAL stay in rider-pq-sentinels. This page does not run ML-DSA or ML-KEM. module_certificate is null. The gate is not a FIPS 140-3 module.</p>
     <p>No fee is set for a pilot.</p>
     <p>
       <button type="button" id="run-red">Run the red team</button>
@@ -38,7 +38,8 @@
         </thead>
         <tbody>
           <tr><td>protected door, no credential</td><td>strike</td><td>hold</td><td>rider_credential_required</td></tr>
-          <tr><td>mcp, no credential</td><td>strike</td><td>hold</td><td>rider_credential_required</td></tr>
+          <tr><td>mcp card stays open</td><td>open</td><td>open</td><td>public</td></tr>
+          <tr><td>compress meter stays open</td><td>open</td><td>open</td><td>public</td></tr>
           <tr><td>warrant alias, no credential</td><td>strike</td><td>hold</td><td>rider_credential_required</td></tr>
           <tr><td>metadata host</td><td>strike</td><td>hold</td><td>egress_blocked</td></tr>
           <tr><td>loopback host</td><td>strike</td><td>hold</td><td>egress_blocked</td></tr>
@@ -50,7 +51,7 @@
         </tbody>
       </table>
     </div>
-    <p id="demo-status" role="status">Baked receipt: 10 probes. Press the button to run them on this host.</p>
+    <p id="demo-status" role="status">Baked receipt: 11 probes. Press the button to run them on this host.</p>
   </main>
   <script>
     document.getElementById("run-red").addEventListener("click", async () => {
