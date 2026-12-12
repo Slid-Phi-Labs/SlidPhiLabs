@@ -51,7 +51,9 @@ try {
     return out.result.value;
   }
   async function key(key, code) {
-    for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code:key, windowsVirtualKeyCode:code });
+    const text = key === "Enter" ? "\r" : undefined;
+    await send("Input.dispatchKeyEvent", { type:text ? "keyDown" : "rawKeyDown", key, code:key, text, windowsVirtualKeyCode:code });
+    await send("Input.dispatchKeyEvent", { type:"keyUp", key, code:key, windowsVirtualKeyCode:code });
   }
   await send("Network.enable");
   await send("Network.setBlockedURLs", { urls:["https://*"] });
@@ -74,7 +76,7 @@ try {
     }
     await evaluate("document.querySelector('.lab-toggle').focus()");
     await key("Enter", 13);
-    assert.ok(await evaluate("!document.querySelector('.lab-panel').hidden"));
+    assert.ok(await evaluate("!document.querySelector('.lab-panel').hidden"), "Enter opens the dropdown at " + width + "px; " + await evaluate("JSON.stringify({focus:document.activeElement.outerHTML.slice(0,220),button:document.querySelector('.lab-toggle').outerHTML})"));
     await key("Tab", 9);
     assert.ok(await evaluate("!!document.activeElement.closest('.lab-panel')"));
     await key("Escape", 27);

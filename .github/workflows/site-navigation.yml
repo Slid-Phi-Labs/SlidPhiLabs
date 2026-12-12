@@ -19,6 +19,7 @@ jobs:
       - name: Check desktop and mobile interactions
         run: node docs/site/scripts/check-navigation.mjs
       - name: Save viewport previews
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lab-homepage-previews
