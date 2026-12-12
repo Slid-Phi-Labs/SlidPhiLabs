@@ -4,6 +4,7 @@ import { extname } from "node:path";
 const destinations = [
   { url: "/pquec", label: "PqueC", links: [
     ["/pquec", "The PqueC project", "Read the post-quantum partnership brief."],
+    ["/sentinel", "Sentinel Gate", "PqueC protection for a blue team."],
     ["/contact", "Talk to the lab", "Discuss a validation or integration pilot."],
   ] },
   { url: "/pcc", label: "PCC: Mosaic", links: [
