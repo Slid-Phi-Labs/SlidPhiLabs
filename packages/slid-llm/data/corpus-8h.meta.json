@@ -1,0 +1,35 @@
+{
+  "records": 477,
+  "counts": {
+    "subjects_v2": 167,
+    "lab_business": 8,
+    "marketing": 8,
+    "sales_extra": 2,
+    "cs_extra": 2,
+    "acumen_extra": 2,
+    "tavily_knowledge": 288
+  },
+  "tavily_files": [
+    "ai-agents-mcp.json",
+    "ai-si-concepts.json",
+    "aws-sagemaker-gpu.json",
+    "b2b-marketing.json",
+    "biz-acumen.json",
+    "computer-networks.json",
+    "cs-saas.json",
+    "databases.json",
+    "gpu-gguf-ollama.json",
+    "inference-serving.json",
+    "llm-transformers.json",
+    "os-systems.json",
+    "prompt-safety.json",
+    "python-ml-stack.json",
+    "qlora-peft.json",
+    "rag-embeddings.json",
+    "saas-sales.json",
+    "security-basics.json"
+  ],
+  "out": "C:\\Users\\ptasz\\AppData\\Local\\Temp\\spl-slid-llm-x100-wt\\packages\\slid-llm\\data\\corpus-8h.jsonl",
+  "system_tokens_first": true,
+  "purpose": "8h train: lab business + sales + marketing + acumen + CS + AI/tech dumps"
+}
