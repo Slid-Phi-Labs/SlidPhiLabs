@@ -81,10 +81,12 @@
           <tr><td>Fly deploy 49020766705</td><td>pass</td></tr>
           <tr><td>Fly deploy 49019657881 smoke</td><td>fail, compress returned 403</td></tr>
           <tr><td>Docker Cloud image build 49020766708</td><td>fail, concurrent build limit 0</td></tr>
+          <tr><td>ci runner image build 49022026453</td><td>pass, site and MCP images pushed</td></tr>
+          <tr><td>Fly deploy 49022026432</td><td>pass, smoke gate passed</td></tr>
         </tbody>
       </table>
     </div>
-    <p>The failed compress close is why /api/compress and /mcp stay off the credential list. The Docker Cloud builder is no longer the image step. That image change is not re-measured until the next push to main.</p>
+    <p>The failed compress close is why /api/compress and /mcp stay off the credential list. The image step builds on the GitHub runner. Run 49022026453 pushed the site image and the MCP image. Fly deploy 49022026432 passed its smoke gate.</p>
   </main>
   <script>
     document.getElementById("run-red").addEventListener("click", async () => {

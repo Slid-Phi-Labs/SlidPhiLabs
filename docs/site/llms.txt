@@ -249,3 +249,4 @@ Health: pq_sentinels true, enforced TRAFFIC and EDGE, module_certificate null.
 POST /api/compress with no key returns 402 tool_called_only. A 403 rider_credential_required on that path means the public meter was closed. That failed Fly run 49019657881. Deploy 49020766705 passed after /api/compress and /mcp were left open.
 POST /api/pcc with no credential returns 403. A non-empty x-agent-rider or Authorization header opens that door and does not prove a signature.
 PqueC is unaudited and not FIPS 140-3. No fee is set. rider-pq-sentinels 0.2.0 package tests: 45 passed on 2026-12-12. The site process does not run ML-DSA or ML-KEM.
+Docker Cloud run 49020766708 failed with concurrent build limit 0. The image step now uses the GitHub runner. Run 49022026453 pushed the site image and the MCP image. Fly deploy 49022026432 passed its smoke gate.
