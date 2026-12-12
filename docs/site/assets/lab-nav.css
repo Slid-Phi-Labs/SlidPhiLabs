@@ -153,3 +153,63 @@ body:has(> #lab-watermark) :is(input,select,textarea):not([type=checkbox]):not([
   #lab-mast .lab-chat-item { grid-column:1/-1; }
 }
 @media(prefers-reduced-motion:reduce){#lab-mast .lab-destination{transition:none}}
+
+/* Deep navy, gold detail and a fixed SP mark across every lab page. */
+body:has(> #lab-watermark) {
+  --lab-blue-edge:rgb(22 47 78 / 82%);
+  --lab-cell-edge:rgb(189 158 94 / 48%);
+  color:#f5f3ee;
+  background:#071525;
+}
+#lab-watermark {
+  background:url("/assets/brand/sp-logo-original.png") no-repeat center 56% / clamp(27rem,62vw,70rem) auto;
+  opacity:.48;
+}
+body:has(> #lab-watermark) :is(main.spl-page,main.pf-wrap) {
+  background:rgb(9 25 43 / 79%);
+  color:#f5f3ee;
+  border-color:rgb(193 162 98 / 56%);
+  box-shadow:0 1rem 3rem rgb(2 8 16 / 20%);
+}
+body:has(> #lab-watermark) :is(.spl-card,.pf-card,.plate,.slip,.card-grid > article) {
+  background:rgb(15 37 60 / 70%);
+  color:#f7f4ec;
+  border-color:rgb(194 165 102 / 57%);
+}
+body:has(> #lab-watermark) :is(h1,h2,h3,h4,strong,dt) { color:#f8f5ed; }
+body:has(> #lab-watermark) :is(p,li,dd,small,.muted,.note,.spl-muted) { color:#d7e0e9; }
+body:has(> #lab-watermark) a { color:#e3c67f; }
+body:has(> #lab-watermark) a:hover { color:#fff0bf; }
+body:has(> #lab-watermark) #lab-mast {
+  background:rgb(5 17 31 / 94%);
+  border-color:rgb(202 170 103 / 67%);
+  color:#fffdf8;
+}
+#lab-mast .lab-destination,#lab-mast .lab-toggle {
+  border-color:rgb(168 190 213 / 43%);
+  background:rgb(17 39 63 / 84%);
+  color:#f5f2eb;
+}
+#lab-mast .lab-destination:hover,#lab-mast .lab-toggle:hover,#lab-mast .lab-toggle[aria-expanded=true] {
+  background:#f1cf80;
+  border-color:#f1cf80;
+  color:#0c2035;
+}
+#lab-mast .lab-chat-item .lab-destination {
+  background:#e2c174;
+  color:#091a2c;
+  border-color:#f1d893;
+}
+#lab-mast .lab-panel { background:#0b1c30;border-color:#c6a55d; }
+#lab-mast .lab-panel strong { color:#fffaf0; }
+#lab-mast .lab-panel small { color:#cdd8e3; }
+#lab-mast .lab-panel a:hover,#lab-mast .lab-panel a:focus-visible { background:#183451; }
+#lab-faq { background:#0b1c30;color:#f7f3e9;border-color:#c6a55d; }
+#lab-faq h2,#lab-faq summary { color:#fff8e8; }
+#lab-faq iframe { border-color:#b99a58;background:#10243a; }
+#lab-faq button { background:#183451;color:#fff;border-color:#c6a55d; }
+body:has(> #lab-watermark) footer,body:has(> #lab-watermark) .spl-footer {
+  background:rgb(5 17 31 / 88%);color:#f5f2eb;border-color:rgb(194 165 102 / 50%);
+}
+@media(max-width:45rem) { #lab-watermark {background-position:center 55%;background-size:clamp(25rem,115vw,42rem);opacity:.39;} }
+
