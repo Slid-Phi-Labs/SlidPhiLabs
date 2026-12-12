@@ -155,6 +155,19 @@ function hasRider(headers) {
   return Boolean(read("x-agent-rider") || read("authorization"));
 }
 
+/**
+ * Presence only — a non-empty header. Presence is NOT verification: it
+ * does not prove a signature (see llms.txt). Enforcement must use
+ * sitePqDecisionAsync with a verifier, or pass credentialVerified: true
+ * only after a verified check (claim / owner token / Rider JWT). The sync
+ * decision keeps its legacy presence semantics for callers that only
+ * need path/egress classification; when credentialVerified is explicitly
+ * false, a protected path is denied as unverified.
+ */
+export function credentialPresent(headers) {
+  return hasRider(headers);
+}
+
 export function assessDestination(destination) {
   if (destination == null || destination === "") {
     return { ok: true, reason: "no_destination", host: null };
@@ -198,7 +211,7 @@ function allow(reason) {
   return { ok: true, reason, fail_closed: true, enforced: ENFORCED, module_certificate: MODULE_CERTIFICATE };
 }
 
-export function sitePqDecision({ path, headers, destination } = {}) {
+export function sitePqDecision({ path, headers, destination, credentialVerified } = {}) {
   if (!sitePqEnabled()) return null;
   const norm = normalizeRequestPath(path);
   if (!norm) return deny("path_rejected");
@@ -210,7 +223,44 @@ export function sitePqDecision({ path, headers, destination } = {}) {
   const alias = norm.startsWith("/v1/") ? `/api/${norm.slice(4)}` : null;
   const protectedPath = isProtected(norm) || Boolean(alias && isProtected(alias));
   if (protectedPath && !hasRider(headers)) return deny("rider_credential_required");
+  // H4: when the caller has already run a verified check, an explicit
+  // false means "present but unverified" — deny. Undefined keeps the
+  // legacy presence-only classification (NOT enforcement).
+  if (protectedPath && credentialVerified === false) return deny("rider_credential_unverified");
   const edge = assessDestination(destination);
   if (!edge.ok) return deny("egress_blocked", { host: edge.host });
   return allow(protectedPath ? "traffic_credential_present" : "public");
+}
+
+/**
+ * Enforcing decision (H4). Runs the sync path/egress checks, then, for a
+ * protected path, awaits verifyCredential(headers) — a function returning
+ * { ok:true } only for a cryptographically verified credential (owner
+ * token, valid x402 claim, or verified Rider JWT). Without a verifier the
+ * decision fails closed on any protected path that presents a header.
+ */
+export async function sitePqDecisionAsync({ path, headers, destination, verifyCredential, credentialVerified } = {}) {
+  if (!sitePqEnabled()) return null;
+  const norm = normalizeRequestPath(path);
+  if (!norm) return deny("path_rejected");
+  if (isAnonymous(norm)) {
+    const edge = assessDestination(destination);
+    if (!edge.ok) return deny("egress_blocked", { host: edge.host });
+    return allow("anonymous");
+  }
+  const alias = norm.startsWith("/v1/") ? `/api/${norm.slice(4)}` : null;
+  const protectedPath = isProtected(norm) || Boolean(alias && isProtected(alias));
+  if (protectedPath && !hasRider(headers)) return deny("rider_credential_required");
+  if (protectedPath) {
+    let verified = credentialVerified;
+    if (verified === undefined) {
+      if (typeof verifyCredential !== "function") return deny("rider_credential_unverified");
+      const v = await verifyCredential(headers);
+      verified = !!(v && v.ok);
+    }
+    if (!verified) return deny("rider_credential_unverified");
+  }
+  const edge = assessDestination(destination);
+  if (!edge.ok) return deny("egress_blocked", { host: edge.host });
+  return allow(protectedPath ? "traffic_credential_verified" : "public");
 }

@@ -13,7 +13,8 @@ import { readSiteFile } from "./lib/lab-header.mjs";
 import { bootRest, fromRest, fromRestGzip } from "./lib/phi_rest.mjs";
 import { sweep, realFs } from "./api/lib/log-rotate.mjs";
 import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
-import { assessDestination, sitePqDecision, sitePqEnabled } from "./api/lib/pq-sentinels-gate.mjs";
+import { assessDestination, sitePqDecisionAsync, sitePqEnabled } from "./api/lib/pq-sentinels-gate.mjs";
+import { verifyProtectedCredential } from "./api/lib/rider-credential.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -526,9 +527,13 @@ const server = http.createServer(async (req, res) => {
       });
       return res.end();
     }
-    const pq = sitePqDecision({
+    // H4: protected paths require a VERIFIED credential (owner token,
+    // valid x402 claim, or verified Rider JWT) — a non-empty header
+    // alone no longer opens them.
+    const pq = await sitePqDecisionAsync({
       path: url.pathname,
       headers: req.headers,
+      verifyCredential: (headers) => verifyProtectedCredential(headers),
     });
     if (pq && pq.ok === false) {
       res.writeHead(403, {
