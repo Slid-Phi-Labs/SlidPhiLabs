@@ -83,7 +83,7 @@ for (const [raw, recovered] of [
   assert.equal(prog.seed, recovered.seed);
 }
 
-// SKU pricing from raw - 9 B crown price; step/seed match search twin ( published)
+// SKU pricing from raw - 9 B crown price; step/seed match search twin (= published)
 const sku1 = priceWalkProgram(s1);
 assert.equal(sku1.model, "walk_lcg");
 assert.equal(sku1.aware_bytes, 9);

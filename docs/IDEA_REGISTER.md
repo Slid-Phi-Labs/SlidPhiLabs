@@ -23,7 +23,7 @@
 |---|------|--------------|---------|---------|----------|
 | 1 | **ZRQC** | Umbrella substrate: quasi-computing stance that unifies residual + wave family under "code structure, not soup." | public name | secret engine | patent | book | brand | partial |
 | 2 | **CDDG** | Continuous Dark-Degree Geometry - lead residual geometry (replaces pure discrete-360 lead story). | public as CDDG:Split | process secret | patent | product | book | solid (framing) / partial (engine on this host) |
-| 3 | **Mirrored Cost** | Cost identity framing (ΔE+ΔC~=0 class; mirror error near zero) as quality/efficiency story. | public outcomes | math detail careful | patent | book | solid (story) / partial (full proofs here) |
+| 3 | **Mirrored Cost** | Cost identity framing (ΔE+ΔC≈0 class; mirror error near zero) as quality/efficiency story. | public outcomes | math detail careful | patent | book | solid (story) / partial (full proofs here) |
 | 4 | **Residual coding** | Encode only what remains after structure is accounted for. | public slogan | secret coefficients | patent | product | solid |
 | 5 | **Cloak** | Collapse control / aperiodicity forcing so hierarchy doesn't die into trivial attractors. | mostly secret | outcomes public | patent | research | partial |
 | 6 | **OS-RNS / residual colonies** | Multi-colony residual paces; ablation still compensated in reported benches. | secret process | public % bands | patent | research | partial |

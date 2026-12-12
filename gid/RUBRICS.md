@@ -20,7 +20,7 @@ implemented post-saturation scoreboards and do not replace those charters.
 
 | Rubric | What it measures (only this) | Runner | Standings | Definition |
 |--------|------------------------------|--------|-----------|------------|
-| **GID** (hygiene) | Shippability hygiene in the checkout: manifest, entry source, tests wired, license, no plaintext-secret literals, README/NOTICE/CHANGELOG, versioned, no scaffold placeholders; `known-gaps.jsonl` overlay (-5 each, cap 15) | `python gid/gid.py` (also `--score-only`, `--product NAME`, `--no-fix`) | `gid/STANDINGS.md` + `gid/standings.jsonl` | `gid/rubric.md`, `gid/README.md` |
+| **GID** (hygiene) | Shippability hygiene in the checkout: manifest, entry source, tests wired, license, no plaintext-secret literals, README/NOTICE/CHANGELOG, versioned, no scaffold placeholders; `known-gaps.jsonl` overlay (−5 each, cap 15) | `python gid/gid.py` (also `--score-only`, `--product NAME`, `--no-fix`) | `gid/STANDINGS.md` + `gid/standings.jsonl` | `gid/rubric.md`, `gid/README.md` |
 | **SUE** (excellence) | Excellence beyond hygiene: Secure / Usable / Efficient / Superior, 4x25, evidence-citing checks (threat notes, auth path, task path, perf budget, correctness contract, live parity, ...). A product can be GID 100 and SUE 40 | `python gid/sue.py` (score-only; does not change GID) | `gid/SUE-STANDINGS.md` + `gid/sue-standings.jsonl` | `gid/SUE.md` |
 | **SLO** (live availability/latency) | Whether public lab surfaces are reachable *right now*, answer with the documented status, and their slow-tail latency (p95). 12 documented GET endpoints x 3 timed probes. All targets **PROPOSED** until Corey ratifies; single-run spot check, not a windowed error budget | `python gid/slo/slo.py` (`--dry-run` validates config; exit 0 PASS / 1 WARN|FAIL / 2 usage) | `gid/slo/SLO-STANDINGS.md` + `gid/slo/slo-standings.jsonl` (+ `gid/slo/evidence/`) | `gid/slo/SLO.md`, `gid/slo/endpoints.json` |
 | **E2E** (journeys) | Whether a whole public journey, run through its real entry surface, produces its expected observable outcome this run. Six runnable journeys E-1...E-6 (=100 pts; critical E-1/E-2/E-6). Live-paid/deploy/Stripe/external-send journeys E-B1...E-B5 are catalogued **BLOCKED-BY-GATE**, never run or scored | `python gid/e2e/e2e.py` (exit 0 ran / 2 usage) | `gid/e2e/E2E-STANDINGS.md` + `gid/e2e/e2e-standings.jsonl` (+ `gid/e2e/evidence/`) | `gid/e2e/E2E.md` |
@@ -60,7 +60,7 @@ E2E scores 6 lab journeys.
   UNVERIFIED.
 
 General gate reading (per `gid/rubric-contract.md` §4 where a rubric
-adopts it): `PASS` >=80 with no critical FAIL/UNVERIFIED; `WARN`
+adopts it): `PASS` ≥80 with no critical FAIL/UNVERIFIED; `WARN`
 50-79 or non-critical UNVERIFIED; `FAIL` <50 or any critical
 FAIL/UNVERIFIED. `UNVERIFIED` earns 0 and is never reported as a
 measured failure - it means "not judged", and it blocks any claim
@@ -70,9 +70,9 @@ that depends on that check.
 
 | Rubric | Headline | Top blocker |
 |--------|----------|-------------|
-| GID | Mean 99.8, 50/50 >=90, 2 open gaps (`gid/STANDINGS.md`, run 2026-11-29 00:36 UTC); lowest: teachaid 90 | Saturated - no longer discriminates; teachaid G-EXEC-01/02 open |
+| GID | Mean 99.8, 50/50 ≥90, 2 open gaps (`gid/STANDINGS.md`, run 2026-11-29 00:36 UTC); lowest: teachaid 90 | Saturated - no longer discriminates; teachaid G-EXEC-01/02 open |
 | SUE | 50/50 at 100, mean 100.0 (`gid/SUE-STANDINGS.md`, run 2026-11-29 06:28 UTC) | Saturated - excellence claims now need SLO/E2E/SCA evidence beside it |
-| SLO | Gate **PASS**, 12/12 endpoints PASS, all 3/3 availability (run 2026-11-29T08:40:03Z); worst p95 site-home 254 ms vs <=1500 ms proposed | Targets PROPOSED/unratified; HQ 200 status shape UNVERIFIED by design (only 404 arm probed); TeachAid doc-vs-live conflict (docs say suspended, probe measured 200x3) - owner must fix one doc |
+| SLO | Gate **PASS**, 12/12 endpoints PASS, all 3/3 availability (run 2026-11-29T08:40:03Z); worst p95 site-home 254 ms vs ≤1500 ms proposed | Targets PROPOSED/unratified; HQ 200 status shape UNVERIFIED by design (only 404 arm probed); TeachAid doc-vs-live conflict (docs say suspended, probe measured 200x3) - owner must fix one doc |
 | E2E | **100 PASS**, verified 6/6 journeys (run 2026-11-29T08:40:04Z) | E-B1...E-B5 live journeys BLOCKED-BY-GATE (deploy/spend/Stripe/send) - offline score must not be sold as live proof; known defect: `E2E-STANDINGS.md` is cp1252, not valid UTF-8 (JSONL row is clean) |
 | SCA | Mean 80.8 over 50; PASS 0 | WARN 48 | FAIL 2 (`gitdepot-hub`, `slid-llm` at 45 - Python deps with no lock/pin) | S-6 known-vuln coverage UNVERIFIED for all 50 (no offline advisory DB on this box), so PASS is impossible by design until one exists; `gitdepot-hub` FAIL rests on a dev-only `requirements.txt` counting as unlocked deps - owner may amend |
 

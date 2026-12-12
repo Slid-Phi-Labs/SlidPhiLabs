@@ -22,11 +22,18 @@ function resolves(slug) {
     || existsSync(join(site, slug));
 }
 
-test("sitemap covers every page", () => {
+test("sitemap covers public pages and omits the hidden lab pages", () => {
+  // These pages have source files, but the public server returns 404.
+  const hiddenPages = new Set(["drverified.html", "ideas.html"]);
   const missing = pages
+    .filter((file) => !hiddenPages.has(file))
     .map((f) => (f === "index.html" ? `${BASE}/` : `${BASE}/${f.slice(0, -5)}`))
     .filter((u) => !locs.includes(u));
   assert.deepEqual(missing, []);
+  for (const file of hiddenPages) {
+    assert.ok(!locs.includes(`${BASE}/${file.slice(0, -5)}`));
+  }
+  assert.equal(new Set(locs).size, locs.length);
 });
 
 test("every sitemap page URL resolves to a file", () => {
@@ -45,7 +52,7 @@ test("same-site links resolve", () => {
   const rewriteSrc = new Set(
     (vercel.rewrites || []).map((r) => String(r.source || "").replace(/\/$/, "")));
   const serverSrc = readFileSync(join(site, "server.mjs"), "utf8");
-  const ROUTES = ["/stand", "/codex/history", "/the-word"];
+  const ROUTES = ["/stand", "/codex/history", "/the-word", "/acn", "/gitdepot"];
   for (const r of ROUTES) {
     assert.ok(rewriteSrc.has(r) || rewriteSrc.has(r + "/") || serverSrc.includes(`"${r}"`),
       `${r} allowlisted but missing from routing config`);

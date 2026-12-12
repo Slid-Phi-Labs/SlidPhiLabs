@@ -17,7 +17,7 @@ import { reviewChanges, diffStat } from "./conductor-review.mjs";
 import { validateSlug } from "./hq-slug.mjs";
 import { ACP_LAYERS, missingAcpLayers } from "./acp-layers.mjs";
 import { pulsarEncode, pulsarDecode, pulsarBin } from "./pulsar-host.mjs";
-import { dispatchFetch } from "./call-doors.mjs";
+import { dispatchFetch, riderOrigin } from "./call-doors.mjs";
 import { computeQuote } from "../suite-pricing.js";
 
 export const PRODUCT_MCP_VERSION = "1.1.0";
@@ -441,7 +441,7 @@ async function callPcc(op, args, req, deps) {
   if (op === "card") {
     return cardFor("pcc", {
       free: "first 1 GB once per address (lifetime)",
-      after: "$0.05/GB suite after-rate on pps; compress door may differ - use spl_quote",
+      after: "$0.25/GB suite after-rate on pps; compress door may differ - use spl_quote",
     });
   }
   if (op === "quote") {
@@ -687,7 +687,7 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
     case "rider":
       if (op === "card" || op === "seats") {
         return cardFor("rider", {
-          host: process.env.RIDER_URL || "https://spl-agentrider.fly.dev",
+          host: riderOrigin(),
           related_tools: ["spl_warrant_issue", "spl_agentic_plan", "spl_agentic_run"],
           seats: {
             "rider-solo": { usd: 12, period: "month", pay: SITE + "/pay?sku=rider-solo" },
@@ -735,10 +735,10 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
       if (op === "card" || op === "seats") {
         return cardFor("psi", {
           seats: {
-            "psi-meter": { usd: 25, period: "month", pay: SITE + "/pay?sku=psi-meter" },
-            "psi-meter-year": { usd: 250, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
-            "psi-org": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-org" },
-            "psi-embed-grant": { usd: 490, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
+            "psi-meter": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-meter" },
+            "psi-meter-year": { usd: 790, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
+            "psi-org": { usd: 199, period: "month", pay: SITE + "/pay?sku=psi-org" },
+            "psi-embed-grant": { usd: 990, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
           },
           source: "private commercial - https://github.com/Slid-Phi-Labs/psi (private)",
           interlink: "local mesh under ~/.psi/a2a - not exposed on this MCP host",

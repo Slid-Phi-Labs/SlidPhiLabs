@@ -20,7 +20,7 @@ CREATE TABLE accounts (
 );
 ```
 
-This declares the contract: an `accounts` table where every row has an integer `id` that uniquely identifies it (the **primary key**), a text `owner` that must be present, and an integer `balance_cents` defaulting to zero. Note the money is stored in *cents* as an integer - a professional habit you'll meet everywhere, because floating-point arithmetic and money are a famously bad marriage (0.1 + 0.2 != 0.3 in binary floating point; Chapter 3's algebra of certainty has limits, and this is one of them).
+This declares the contract: an `accounts` table where every row has an integer `id` that uniquely identifies it (the **primary key**), a text `owner` that must be present, and an integer `balance_cents` defaulting to zero. Note the money is stored in *cents* as an integer - a professional habit you'll meet everywhere, because floating-point arithmetic and money are a famously bad marriage (0.1 + 0.2 ≠ 0.3 in binary floating point; Chapter 3's algebra of certainty has limits, and this is one of them).
 
 ```sql
 INSERT INTO accounts (owner, balance_cents) VALUES ('Maya', 10000);
@@ -41,7 +41,7 @@ Here's the performance question SQL's declarativism raises: *how* does the datab
 
 An **index** is a data structure - usually a **B-tree** - maintained alongside the table that makes lookups fast. Think of the card catalog in an old library: instead of walking every shelf (full scan), you consult the alphabetized drawers (index) and go straight to the right shelf. A B-tree is a balanced tree where each node branches many ways; finding a key means walking from the root to a leaf, one decision per level.
 
-Quantify it. A binary search over a million sorted entries needs about **20 comparisons** (2^20 ~= 1,048,576) instead of 1,000,000 - a fifty-thousand-fold reduction. Real B-trees do better still: each node holds hundreds of keys, so a million-row index is typically only 3-4 levels deep, meaning a lookup costs a handful of disk reads instead of a million. The price: every write must update the index too, and indexes consume space. So you index the columns you query by, and you don't index everything - engineering is the art of paying for only what you use.
+Quantify it. A binary search over a million sorted entries needs about **20 comparisons** (2^20 ≈ 1,048,576) instead of 1,000,000 - a fifty-thousand-fold reduction. Real B-trees do better still: each node holds hundreds of keys, so a million-row index is typically only 3-4 levels deep, meaning a lookup costs a handful of disk reads instead of a million. The price: every write must update the index too, and indexes consume space. So you index the columns you query by, and you don't index everything - engineering is the art of paying for only what you use.
 
 ```sql
 CREATE INDEX idx_balance ON accounts(balance_cents);

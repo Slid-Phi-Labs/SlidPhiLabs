@@ -43,7 +43,7 @@ FIX - Auto-publish winning regional forecasts as plain-language civic alerts.
 TRYOUT_READY - yes  
 
 6. **Agentic Language Translation**  
-PLAY - IndexMind pulls parallel corpora, ChainPipe aligns dual AB tilts, CrewHive resolves edge idioms.  
+PLAY - IndexMind pulls parallel corpora, ChainPipe aligns dual A∥B tilts, CrewHive resolves edge idioms.  
 SCORE_HOOK - 7  
 SCORE_FAIR - 9  
 FIX - Add a "community veto" lane where native speakers can flag and override machine choices.  
@@ -320,7 +320,7 @@ ChainPipe (brow) maps the five into a single permanent record spine; IndexMind (
 36. Record Breakers  
 PLAY: live global leaderboards, any domain, immutable once sealed.  
 SCORE_HOOK: fastest verified time, highest verified score, or longest unbroken streak.  
-SCORE_FAIR: dual AB judges-one human panel, one open-source verifier-must agree within 0.1 %.  
+SCORE_FAIR: dual A∥B judges-one human panel, one open-source verifier-must agree within 0.1 %.  
 FIX: on-chain timestamp + cryptographic hash prevents retro edits.  
 TRYOUT_READY: yes-already running on /stand... with 10 k ZRW zeros as first record.
 

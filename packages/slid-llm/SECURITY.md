@@ -1,28 +1,9 @@
-# Security notes - slid-llm
+# Security - slid-llm
 
-Product: **slid-llm** (packages/slid-llm). SUE-ATTACK Wave A (lab stamp 2026-11-29).
-
-## Threats and mitigations
-
-1. **Secret leakage** - API keys or tokens committed or logged.  
-   *Mitigation:* load secrets from env/vault only; tests use dummies; fail closed if key missing (no charge / no open mutate).
-
-2. **Unauthorized mutate** - stranger calls write/admin surfaces.  
-   *Mitigation:* Bearer / rider / warrant / session checks; missing creds -> 401/403 or documented local-anon seat with explicit flag.
-
-3. **Supply-chain / dependency abuse** - compromised lockfile or http:// deps.  
-   *Mitigation:* lockfile present where applicable; prefer HTTPS registries; review upgrades.
-
-4. **Data exfil via agents** - agent memory or HQ settings leak customer context.  
-   *Mitigation:* least privilege; no secrets in chat; PSI/HQ tokens never pasted into public channels.
-
-5. **Prove theater** - claiming green EXEC without a real run.  
-   *Mitigation:* record honest prove in \gid/evidence/sue/slid-llm/secure.md\; blocked toolchains stay blocked in writing.
-
-## Auth path
-
-Mutating surfaces for **slid-llm** must fail closed without credentials, or document the anonymous local seat and how to require auth in production.
-
-## Owner
-
-SUE-ATTACK tandem (muse even / grok odd). Support: corey@slidphilabs.com / lab board.
+- **No secrets in corpus.** Discovery text and priced Q&A only; refuse invented live debits.
+- **Refuse paths** in `host.chat`: empty prompts; invent PERsiST seat / x402 debit / cache hit / thrift %; invent Rider JWT; invent Warrant receipt.
+- **Local by default.** `SLID_LLM_URL` defaults to loopback. Do not expose Ollama `11434` to `0.0.0.0/0`.
+- **Tunnel headers.** Optional `SLID_LLM_HEADERS` / `ARN_SLID_LLM_HEADERS` for Cloudflare/named tunnels - treat as credentials; never commit.
+- **Weights.** Adapter / safetensors under `adapters/` are gitignored; do not publish customer data inside adapters.
+- **Price honesty.** Corpus filters stale "PERsiST not on sale" / Meter `$25` / Org `$79` / Embed `$490` / Lab Pass `$495` chunks so fine-tunes do not relearn wrong rates.
+- **Contact.** `corey@slidphilabs.com` | Cherry Hill lab.

@@ -1,7 +1,7 @@
 # Residual Economy | first integer plane
 
 **Status:** ANCHORED (Host doctrine) | 2026-08-09  
-**Law:** Residual Axiom - dE + dC ~= 0 | dual AB +/-33 deg | cadence 33|66|999  
+**Law:** Residual Axiom - dE + dC ~= 0 | dual A||B +/-33 deg | cadence 33|66|999  
 **Scope:** Exact ledger before any move. Public residual shape only; no secret values.
 
 ---
@@ -11,9 +11,9 @@
 | # | Step | Status |
 |---|------|--------|
 | 1 | Anchor integer plane - fixed costs + incoming $ exact | **THIS DOC** |
-| 2 | Dual AB spend columns - min vs -33% | **THIS DOC §2** |
+| 2 | Dual A||B spend columns - min vs -33% | **THIS DOC sec2** |
 | 3 | Time as structured-int - 90d | 66h sprint / 33h rest / 9h gate | Host calendar |
-| 4 | Public micro-product freemium edge - 1 GB free once per address (lifetime) | 5¢/GB | **LIVE** `/pps` `/bench` |
+| 4 | Public micro-product freemium edge - 1 GB free once per address (lifetime) | 5c/GB | **LIVE** `/pps` `/bench` |
 | 5 | Surplus via owned Stripe + x402 only | **PIPES LIVE** |
 | 6 | Compress personal burn like data | Host action |
 | 7 | Visible scoreboard | **LIVE** `/standings` `/bench` |
@@ -54,7 +54,7 @@
 
 | Product | Free edge | Paid edge | Source |
 |---------|-----------|-----------|--------|
-| **SPL Pay Per Suite** | **1 GB free once per address (lifetime)** | **$0.05/GB** first 100 billable GiB | **$0.04/GB** after | min **$0.05** | `api/suite-pricing.js` |
+| **SPL Pay Per Suite** | **1 GB free once per address (lifetime)** | **$0.25/GB** first 100 billable GiB | **$0.20/GB** after | min **$0.25** | `api/suite-pricing.js` |
 | CDDG-split add | - | +$0.25 when billable | same |
 | ZRW Starting Gate / Pro / L33t | Stripe Payment Links | fixed SKUs | `ZRW_STRIPE_*` |
 | TEACHAiD Pro / tuition | pricing page | Stripe | teachaid |
@@ -83,7 +83,7 @@ dE + dC ~= 0     when next spend is paid by prior surplus or equal cut
 
 ---
 
-## 2 | Dual AB spend columns (step 2)
+## 2 | Dual A||B spend columns (step 2)
 
 | Line | Column A | absolute min | Column B | A with **33% shaved** | Gap = first compression target |
 |------|-------------------------|----------------------------------|--------------------------------|
@@ -115,7 +115,7 @@ Mirror law: cutting 33% on spend without cutting the **proof surface** (`/standi
 
 | Artifact | URL / pipe | Role |
 |----------|------------|------|
-| Freemium micro-product | `/pps` + `/api/*` suite | 1 GB free once per address (lifetime) | 5¢/GB |
+| Freemium micro-product | `/pps` + `/api/*` suite | 1 GB free once per address (lifetime) | 5c/GB |
 | Open proof | `/bench` | `/standings` | self-serve before pay |
 | Stripe | live restricted key on Fly | human $ |
 | x402 | pay addresses + suite x402 routes | agent $ |
@@ -128,7 +128,7 @@ Mirror law: cutting 33% on spend without cutting the **proof surface** (`/standi
 
 - [ ] List every subscription (password manager export or bank)
 - [ ] Tag: keeps proof live / vanity / idle
-- [ ] Cancel vanity if marginal value &lt; cost of 1 billable GB at 5¢
+- [ ] Cancel vanity if marginal value &lt; cost of 1 billable GB at 5c
 - [ ] Suspend Fly apps with no 7-day traffic (except Chamber if daily Host use)
 
 ---

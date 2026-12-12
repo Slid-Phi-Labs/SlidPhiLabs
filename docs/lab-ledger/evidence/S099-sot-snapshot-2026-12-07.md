@@ -13,8 +13,8 @@ Companion topic: `topics/lab-sot-now.md` (updated same day). **No EIN digits her
 
 ## Product priority
 
-1. ArN OS - https://spl-arn.fly.dev
-2. CuNi co-lead
+1. ArN OS - https://spl-arn.fly.dev  
+2. CuNi co-lead  
 Else engines.
 
 ## Live probe (this pulse)

@@ -54,7 +54,7 @@ latency is LIVE/TASK evidence only when measured; PROVE never credits it.
   `L-` / `P-` / `T-`, points summing to exactly 100. Score-only: no autofix.
 - Per-check status is exactly one of `PASS`, `FAIL`, `UNVERIFIED`.
 - Gate per product per rubric:
-  - `PASS`: score >=80, zero critical-check `FAIL`, zero critical `UNVERIFIED`.
+  - `PASS`: score ≥80, zero critical-check `FAIL`, zero critical `UNVERIFIED`.
   - `WARN`: score 50-79, or any non-critical `UNVERIFIED`.
   - `FAIL`: score <50, or any critical check `FAIL`/`UNVERIFIED`.
   Critical checks are marked `critical` in `RUBRIC.md` (>=1 per rubric).

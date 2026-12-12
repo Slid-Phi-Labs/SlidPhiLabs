@@ -200,7 +200,7 @@ export function createView(canvas) {
     octx.fillText(String(g.dist | 0) + " m", 16, 28);
     octx.fillStyle = "#8a806c";
     octx.font = "13px sans-serif";
-    octx.fillText("SPACE jump |  slide | SHIFT burst | 3D field", 16, 48);
+    octx.fillText("SPACE jump | v slide | SHIFT burst | 3D field", 16, 48);
     if (!g.alive) {
       octx.fillStyle = `rgba(8,6,4,${Math.min(0.65, 0.25 + g.deadAt)})`;
       octx.fillRect(0, 0, w, h);

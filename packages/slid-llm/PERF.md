@@ -1,20 +1,20 @@
-# Perf budget - slid-llm
+# Performance - slid-llm
 
-Product: **slid-llm**. SUE-ATTACK Wave A (lab stamp 2026-11-29).
+## Train (local RTX-class 12 GB)
 
-## Budget
+- Base: `Qwen/Qwen2.5-7B-Instruct` | QLoRA 4-bit | r=16 α=32.
+- Early receipt (2026-11-27): 60 steps / ~41 rows | ~12.5 min | train_loss ~1.19 | mean_token_accuracy ~0.93 | ~10 GB VRAM.
+- Later receipts (operator GPU): 8h corpus QLoRA then AgentBibleCodec continue-train -> merged q8_0 GGUF served as Ollama `slid-llm` (~8.1 GB). Prompt SYSTEM remains the live price authority until Modelfile/tag refresh.
+- Rebuild corpus before retrain after price/ArN/Rider Q&A edits: `python -m slid_llm.train_qlora --rebuild-corpus --max-steps 60`.
 
-| Metric | Budget | Notes |
-|--------|--------|-------|
-| Hot-path p50 | <= 50 ms (lib/API) or <= 2 s (page TTFB) | Adjust per surface class |
-| Hot-path p95 | <= 200 ms / <= 5 s | Investigate regressions |
-| Cost / primary action | Documented in price book or \ local | No surprise spend in default tests |
-| Idle | Default tests need no live Stripe/CUNI_BIN | Live prove behind env flags |
+## Serve
 
-## Measured
+- Ollama tag `slid-llm` from Modelfile (prompt SYSTEM) or from merged GGUF via `Modelfile.merged` when present.
+- Host door prefers `/v1/chat/completions`, falls back to `/api/chat`.
+- Optional `--max-tokens` / `num_predict`, `--temperature`, `--timeout` for short outs (ArN thrift hygiene kinship).
+- `--health` probes once and exits.
 
-| Date (UTC) | Host | Result | Note |
-|------------|------|--------|------|
-| 2026-11-29 | windows lab | *pending first timed run* | Budget stands; add ms row when suite times a hot path |
+## ArN path
 
-Owner seat: grok (odd) / muse review.
+- Cold start dominates when origin is wake-only GPU (see ArN `docs/SLID_LLM_AWS.md`).
+- Echo / honesty benches do not need this host; thrift-peak / live `slid-llm` do.

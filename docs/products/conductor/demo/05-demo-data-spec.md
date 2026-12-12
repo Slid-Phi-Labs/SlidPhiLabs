@@ -85,7 +85,7 @@ Presenter line: checklist F8 verbatim. Never describe the 501 as a successful em
 | Surface | Route / click | Expected content after T1 approve + T2 reject |
 |---|---|---|
 | Platform tab -> Platform receipts | `GET /api/receipts` | Newest-first cards: `task:reject`, `task:approve`, `task:intent` (x3), status EXACT, actor `local-operator`, sourceHash + timestamp. Panel shows first 30 |
-| Platform tab -> Surface registry | `GET /api/platform/surfaces` | >=6 surfaces incl. `tasks, lab-store, evidence, cuni-arms, hire-rail, cuni-emit`, each with ownerSeat/backingStore/proofBinding |
+| Platform tab -> Surface registry | `GET /api/platform/surfaces` | ≥6 surfaces incl. `tasks, lab-store, evidence, cuni-arms, hire-rail, cuni-emit`, each with ownerSeat/backingStore/proofBinding |
 | Evidence tab | `GET /api/evidence/packs` | Surface card + **only** `evidence:`-action verify receipts (empty/`No verify receipts yet` until a record is posted - do not promise T1/T2 receipts appear here) |
 | Record a verify receipt (optional, terminal) | `POST /api/evidence/record {pack:"demo-pack", ok:true, detail:"verify ok"}` | 201 receipt `evidence:verify`; then Evidence tab lists it. Missing `pack` -> 400 |
 | Harness / rail (optional props) | `POST /api/labstore/harness {suite, ok, detail}`; `POST /api/rail/annotate {kind:"dm", note, checkReceipt, dmSignature}` | 201 + receipts `labstore:harness` / `rail:annotate`; feeds are read-only GETs. Missing suite/note -> 400 |

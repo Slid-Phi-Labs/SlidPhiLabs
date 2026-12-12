@@ -2,7 +2,8 @@
  * LoopBreaker 0.1.0 - pure repeated-call / no-progress detector over a trace.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Deterministic/offline; consumes OutcomeReceipt-shaped steps only. Live
- * run-executor abort wiring is unresolved (WS6 owns executor states).
+ * abort wiring: lib/governed-dispatch.mjs (per-task pre-check) and the
+ * run-executor isKilled adapters in api/runs.js + api/hq.js.
  */
 import { sha256hex } from "./context-compress.mjs";
 

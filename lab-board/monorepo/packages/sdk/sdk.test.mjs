@@ -18,7 +18,9 @@ test("sdk re-exports a working identity roundtrip", () => {
 
 test("sdk refuses tampered and expired identities", () => {
   const good = issueIdentity({ agent_id: "lab-sdk" });
-  const tampered = { ...good, sig: good.sig.slice(0, -2) + "AA" };
+  const signature = Buffer.from(good.sig, "base64url");
+  signature[0] ^= 1;
+  const tampered = { ...good, sig: signature.toString("base64url") };
   assert.equal(verifyIdentity(tampered).reason, "bad_signature");
   const stale = issueIdentity({ agent_id: "lab-sdk", ttl_seconds: -10 });
   assert.equal(verifyIdentity(stale).reason, "expired");

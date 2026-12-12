@@ -2,9 +2,9 @@
 
 Persistent memory: psi + spl-heart engine (LZMA-9 + PCC-CAE) + Warrant gate
 + CuNi receipts. Free: first 5,000 tokens/day folded, no plan. PERsiST
-plans are not on sale yet; checkout does not take them. For metering LLM
-spend today: PSI Meter $79/seat/month ($250/year, sku `psi-meter`) or PSI
-Org $199/month (sku `psi-org`).
+usage is on sale: $0.25/session + $1.00 per 1M tokens saved. For metering LLM
+spend today: PSI Meter $79/seat/month ($790/year, sku `psi-meter`) or PSI
+Org $199/month (sku `psi-org`). Embed $990/product/year (sku `psi-embed-grant`).
 Buy: https://www.slidphilabs.com/pay?sku=psi-meter
 
 An LLM with PERsiST: fold at day end, load BASE at session start, gate

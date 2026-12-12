@@ -170,7 +170,7 @@ function scoreWeb(f, text, res) {
     }
     // freemium residual
     if (f.path === "/" || f.path === "/pps" || f.path === "/humans") {
-      if (!/100\s*GB|freemium|5\s*¢|5¢|suite/i.test(text)) {
+      if (!/100\s*GB|freemium|5\s*c|5c|suite/i.test(text)) {
         f.notes.push("freemium/suite language not obvious");
       }
     }

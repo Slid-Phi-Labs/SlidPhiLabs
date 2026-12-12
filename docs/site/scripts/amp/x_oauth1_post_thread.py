@@ -20,11 +20,11 @@ Live proof bar | standings | metrics
 https://www.slidphilabs.com""",
     """What just went live:
 
-- Hero leads with the 8 B claim
-- Proof bar: ratio | cycles | self-tunes | last path
-- Standings first-paint (no Loading...)
-- GET /api/phi/metrics -> alive:true
-- Headers: X-Slid-Engine: alive
+• Hero leads with the 8 B claim
+• Proof bar: ratio | cycles | self-tunes | last path
+• Standings first-paint (no Loading...)
+• GET /api/phi/metrics -> alive:true
+• Headers: X-Slid-Engine: alive
 
 Pulse: https://www.slidphilabs.com/api/phi/metrics
 Standings: https://www.slidphilabs.com/standings""",

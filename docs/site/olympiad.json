@@ -36,7 +36,7 @@
   "tryouts": {
     "active": true,
     "rule": "From now until one week before open registration: tryouts and competitions.",
-    "charter": "§5.2",
+    "charter": "sec5.2",
     "includes": [
       "tryouts",
       "competitions",
@@ -53,7 +53,7 @@
   "steady_state": {
     "model": "quarterly",
     "every_year": true,
-    "charter": "§5.3",
+    "charter": "sec5.3",
     "rule": "Every year going forward, competition is quarterly - Q1-Q3 ranking (40 events each), Q4 archive / governance / prizes.",
     "ranking_quarters": [
       "Q1",

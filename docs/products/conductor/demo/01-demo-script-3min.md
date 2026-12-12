@@ -30,7 +30,7 @@ approve/reject gating, merge, receipts, and the CuNi artifact are real code path
   with badge `in review`. (2) Scroll detail: Review (heuristic) -> Diff vs main
   (`src/orders.py`). (3) Click **Approve & merge -> main**.
 - **Expected on screen:** Before click: summary "1 file(s) changed...", diff shows
-  `FEE_RATE = 0.0050`. After click (<=3 s poll): badge flips to `merged`;
+  `FEE_RATE = 0.0050`. After click (≤3 s poll): badge flips to `merged`;
   detail shows "Merged as `<commit>`."
 - > SAY: "This agent already pushed. Before I ever saw it, an automatic review ran: what changed, how large, any warnings. This one is clean: one file, the fee constant and the total. My whole job is one decision. Approve and merge. Done. Merged to main, with a commit reference. That is the entire human interface: intent in, decision out, everything in between is supervised machinery."
 

@@ -42,7 +42,7 @@ if (key) {
     }
     const p = await r.json();
     if (!p.active || p.unit_amount !== want[1].amount_cents || (p.currency || "").toLowerCase() !== "usd") {
-      mismatched.push(`${sku}: want ${want[1].amount_cents}¢ usd active, got ${p.unit_amount}¢ ${p.currency} active=${p.active}`);
+      mismatched.push(`${sku}: want ${want[1].amount_cents}c usd active, got ${p.unit_amount}c ${p.currency} active=${p.active}`);
     }
   }
 }

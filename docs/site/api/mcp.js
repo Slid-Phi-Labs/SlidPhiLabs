@@ -19,10 +19,13 @@ import {
   CALL_TOOLS,
   aliasTool,
   TOLL_TOOLS,
+  TOLL_USD,
+  tollUrl,
   dispatchToll,
   dispatchFetch,
   dispatchSqueeze,
 } from "./lib/call-doors.mjs";
+import { governedDispatch } from "./lib/governed-dispatch.mjs";
 import { PRODUCT_TOOLS, isProductTool, dispatchProductTool } from "./lib/product-mcp.mjs";
 
 const SITE = "https://www.slidphilabs.com";
@@ -286,7 +289,37 @@ async function callTool(name, args = {}, req) {
   const cat = dispatchCatalog(name, args);
   if (cat) return cat;
   if (name === "squeeze" || name === "pccx_encode") return dispatchSqueeze(args);
-  if (TOLL_TOOLS.includes(name)) return dispatchToll(name, args);
+  if (TOLL_TOOLS.includes(name)) {
+    // Governed toll dispatch: Tollkeeper (warrant) authorization, loop
+    // pre-check, and reserve all run BEFORE dispatchToll; trajectory +
+    // outcome are filed on every terminal. A run is governed when it
+    // carries a task_id or a warrant - governed toll calls REQUIRE a
+    // warrant (fail-closed). Ungoverned legacy calls keep prior behavior.
+    const governed = !!(args.task_id || args.taskId || args.warrant || args.warrant_token);
+    if (!governed) return dispatchToll(name, args);
+    let host = null;
+    try { host = new URL(tollUrl(name)).host; } catch { host = null; }
+    const usdRaw = TOLL_USD[name];
+    const gov = await governedDispatch({
+      tool: name, args, host, usd: usdRaw == null ? null : Number(usdRaw),
+      requireWarrant: true,
+      dispatch: () => dispatchToll(name, args),
+    });
+    if (!gov.dispatched) {
+      return { ok: false, error: gov.error, decision: gov.decision, outcome: gov.outcome, trajectory: gov.trajectory };
+    }
+    const base = (gov.result && typeof gov.result === "object") ? gov.result : { result: gov.result ?? null };
+    return {
+      ...base,
+      _governed: {
+        decision: gov.decision && gov.decision.decision,
+        reservation_id: gov.reservation_id || null,
+        trajectory: gov.trajectory,
+        outcome_saved: !!(gov.outcome && gov.outcome.saved),
+        outcome: gov.outcome,
+      },
+    };
+  }
   if (name === "fetch") return dispatchFetch(args);
   if (name === "seal") {
     let obj = args.obj != null ? args.obj : args.payload;

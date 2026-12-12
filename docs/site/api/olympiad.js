@@ -101,7 +101,7 @@ const SNAPSHOT = {
   tryouts: {
     active: true,
     rule: "From now until one week before open registration: tryouts and competitions.",
-    charter: "§5.2",
+    charter: "sec5.2",
     ends: "week_before_open_registration",
     counts_as_official_points: false,
     may_inform_seedings: true,
@@ -110,7 +110,7 @@ const SNAPSHOT = {
   steady_state: {
     model: "quarterly",
     every_year: true,
-    charter: "§5.3",
+    charter: "sec5.3",
     rule: "Every year going forward, competition is quarterly - Q1-Q3 ranking, Q4 archive.",
     ranking_quarters: ["Q1", "Q2", "Q3"],
     archive_quarter: "Q4",

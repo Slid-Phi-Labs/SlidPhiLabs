@@ -105,7 +105,7 @@ const TOOLS = [
     description:
       "SPL Pay Per Suite overview: " +
       SUITE_LINE +
-      " Stripe (humans) + x402 (agents). Seats: Chamber $20/$200 | PCC Pro $25/$250 | Rider Solo $12 Team $49 Fleet $199 | Lab Pass $495 | consulting $350.",
+      " Stripe (humans) + x402 (agents). Seats: Chamber $20/$200 | PCC Pro $25/$250 | Rider Solo $12 Team $49 Fleet $199 | Lab Pass $899 | consulting $350.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -130,7 +130,7 @@ const TOOLS = [
         sku: {
           type: "string",
           description:
-            "any catalog SKU: PCC Pro $25/mo $250/yr, Rider Solo $12 Team $49 Fleet $199, Lab Pass $495, TNSSRC grant $369, unified grant $490, consulting $350 (see spl_pps_x402_catalog)",
+            "any catalog SKU: PCC Pro $25/mo $250/yr, Rider Solo $12 Team $49 Fleet $199, Lab Pass $899, TNSSRC grant $369, unified grant $490, consulting $350 (see spl_pps_x402_catalog)",
         },
         email: { type: "string" },
         note: { type: "string" },
@@ -351,7 +351,7 @@ async function callTool(name, args = {}) {
           "rider-fleet-year": 1990,
           "rider-ops-month": 37,
           "rider-ops-year": 369,
-          "lab-pass": 495,
+          "lab-pass": 899,
           "trugame-month": 0, // parked - not sold
           "trugame-year": 0, // parked - not sold
           consulting: 350,

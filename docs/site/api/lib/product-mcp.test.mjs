@@ -104,7 +104,7 @@ test("ArP layers and psi seats cards", async () => {
   assert.equal(alias.brand, "ArP");
   const psi = await dispatchProductTool("spl_psi", { op: "seats" });
   assert.equal(psi.ok, true);
-  assert.equal(psi.seats["psi-meter"].usd, 25);
+  assert.equal(psi.seats["psi-meter"].usd, 79);
 });
 
 test("catalog page depth: rider/warrant/cuni/arn/labpass/persist ops", async () => {

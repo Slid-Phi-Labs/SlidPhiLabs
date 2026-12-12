@@ -19,10 +19,10 @@ plausible number.
 - Per-journey status is exactly one of `PASS`, `FAIL`, `UNVERIFIED`.
 - Evidence kinds (contract §5): `measured` = suite/harness executed this
   run with a receipt in `evidence/` (full points on PASS); `documented`
-  (<=50%, rounded down) is not used by E2E - a journey is either run or
+  (≤50%, rounded down) is not used by E2E - a journey is either run or
   `UNVERIFIED`; `unavailable` = tool/path/timeout absent, 0 points,
   reason recorded.
-- Gate: `PASS` = score >=80, zero critical `FAIL`, zero critical
+- Gate: `PASS` = score ≥80, zero critical `FAIL`, zero critical
   `UNVERIFIED`; `WARN` = 50-79 or any non-critical `UNVERIFIED`;
   `FAIL` = <50 or any critical `FAIL`/`UNVERIFIED`.
 - Standings show `score (verified n/N journeys)`. Blocked journeys are

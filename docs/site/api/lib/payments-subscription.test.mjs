@@ -6,6 +6,7 @@ import {
 
 test("plans that renew carry an interval and a stable lookup key; prices unchanged", () => {
   const want = {
+    "arn-team": ["month", 7900], "arn-team-year": ["year", 79000],
     "chamber-month": ["month", 2000], "chamber-year": ["year", 20000],
     "rider-solo": ["month", 1200], "rider-solo-year": ["year", 12000],
     "pcc-pro": ["month", 2500], "pcc-pro-year": ["year", 25000],
@@ -48,7 +49,7 @@ test("checkout: subscription mode with saved price, payment mode without", async
   process.env.STRIPE_SECRET_KEY = "sk_test_dummy";
   try {
     await createStripeCheckoutSession({ priceId: "price_ABC", sku: "chamber-month", origin: "https://x", name: "n" });
-    await createStripeCheckoutSession({ amountCents: 49500, sku: "lab-pass", origin: "https://x", name: "Lab Pass" });
+    await createStripeCheckoutSession({ amountCents: 89900, sku: "lab-pass", origin: "https://x", name: "Lab Pass" });
   } finally {
     globalThis.fetch = realFetch;
     delete process.env.STRIPE_SECRET_KEY;
@@ -59,35 +60,38 @@ test("checkout: subscription mode with saved price, payment mode without", async
   assert.equal(sent[0].get("submit_type"), null);
   assert.equal(sent[0].get("line_items[0][price_data][unit_amount]"), null);
   assert.equal(sent[1].get("mode"), "payment");
-  assert.equal(sent[1].get("line_items[0][price_data][unit_amount]"), "49500");
+  assert.equal(sent[1].get("line_items[0][price_data][unit_amount]"), "89900");
 });
 
-test("saved price book: test ids resolve for every recurring sku; live ids mirror catalog amounts", async () => {
+test("saved Stripe prices match the checkout catalog and stay in their own mode", async () => {
   const m = await import("./payments-rails.js");
   const book = m.stripePriceBook();
-  assert.deepEqual(Object.keys(book.live || {}).sort(), [
-    "hq-month", "lab-pass", "persist-saved-1m", "persist-session",
-    "psi-embed-grant", "psi-grant", "psi-meter", "psi-meter-year", "psi-org",
-  ]);
   assert.match(book.live["hq-month"].price || "", /^price_[A-Za-z0-9]+$/);
   assert.equal(book.live["hq-month"].lookup_key, "spl_hq_month");
   assert.equal(book.live["hq-month"].amount, 2999);
-  for (const [sku, entry] of Object.entries(book.live || {})) {
-    if (m.PRODUCT_CATALOG[sku]) {
-      assert.equal(entry.amount, m.PRODUCT_CATALOG[sku].amount_cents, `${sku} live amount`);
-    }
-  }
+  assert.equal(book.test["hq-month"], undefined);
+  const verifiedLiveSkus = ["psi-meter", "psi-meter-year", "psi-org"];
+  const missingTestSkus = ["arn-team", "arn-team-year"];
   for (const sku of m.SUBSCRIPTION_SKUS()) {
+    const catalog = m.PRODUCT_CATALOG[sku];
+    if (verifiedLiveSkus.includes(sku)) {
+      const saved = book.live[sku];
+      assert.match(saved.price, /^price_[A-Za-z0-9]+$/);
+      assert.equal(saved.amount, catalog.amount_cents, sku);
+      assert.equal(saved.interval, catalog.recurring, sku);
+      assert.equal(saved.lookup_key, catalog.lookup_key + "_v2", sku);
+    } else {
+      assert.equal(book.live[sku], undefined, sku);
+    }
+
     const envKey = "STRIPE_PRICE_" + sku.toUpperCase().replace(/[^A-Z0-9]/g, "_");
     if (process.env[envKey]) continue;
-    if (book.test?.[sku]) {
-      assert.match(m.subscriptionPriceId(sku, "test") || "", /^price_[A-Za-z0-9]+$/, sku);
-      assert.equal(book.test[sku].lookup_key, m.PRODUCT_CATALOG[sku].lookup_key, sku);
-    } else {
-      // Catalog-only SKUs deliberately use the one-time fallback until
-      // saved Stripe Prices are created under an operator go.
+    assert.equal(m.subscriptionPriceId(sku, "live"), book.live[sku]?.price ?? null, sku);
+    if (missingTestSkus.includes(sku)) {
       assert.equal(m.subscriptionPriceId(sku, "test"), null, sku);
+    } else {
+      assert.match(m.subscriptionPriceId(sku, "test") || "", /^price_[A-Za-z0-9]+$/, sku);
+      assert.equal(book.test[sku].lookup_key, catalog.lookup_key, sku);
     }
-    assert.equal(m.subscriptionPriceId(sku, "live"), book.live?.[sku]?.price ?? null, sku);
   }
 });

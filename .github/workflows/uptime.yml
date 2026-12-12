@@ -16,14 +16,34 @@ jobs:
         id: probe
         run: |
           fail=0
+          body=$(mktemp)
+          trap 'rm -f "$body"' EXIT
           check() {
-            code=$(curl -s -o /tmp/body -w "%{http_code}" --max-time 25 "$1") || code="000"
-            echo "$2 -> HTTP $code"
-            if [ "$code" != "200" ]; then fail=1; fi
+            local url="$1" name="$2" contract="$3" response code seconds
+            if ! response=$(curl -sS -o "$body" -w "%{http_code} %{time_total}" --max-time 10 "$url"); then
+              echo "::error::$name did not answer within the request timeout"
+              fail=1
+              return
+            fi
+            read -r code seconds <<< "$response"
+            echo "$name -> HTTP $code in ${seconds}s"
+            if [ "$code" != "200" ]; then
+              echo "::error::$name returned HTTP $code"
+              fail=1
+            elif [ -n "$contract" ] && ! jq -e "$contract" "$body" >/dev/null; then
+              echo "::error::$name returned an unhealthy response"
+              fail=1
+            fi
+            if awk -v seconds="$seconds" 'BEGIN { exit !(seconds > 2) }'; then
+              echo "::warning::$name exceeded the 2-second latency target"
+            fi
           }
-          check "https://www.slidphilabs.com/api/health" "health"
-          check "https://www.slidphilabs.com/api/ops?action=health" "ops-health"
-          if grep -q '"ok":false' /tmp/body; then echo "health reports ok:false"; fail=1; fi
+          check "https://www.slidphilabs.com/api/health" "site-readiness" '.ok == true'
+          check "https://www.slidphilabs.com/api/ops?action=health" "site-ops" '.ok == true'
+          check "https://spl-arn.fly.dev/healthz" "arn" '.ok == true'
+          check "https://spl-cuni-studio.fly.dev/health" "cuni-studio" '.ok == true'
+          check "https://agentrider.fly.dev/.well-known/jwks.json" "rider-identity" '.keys | type == "array" and length > 0'
+          check "https://www.slidphilabs.com/pay?sku=psi-meter" "checkout-page" ""
           echo "fail=$fail" >> "$GITHUB_OUTPUT"
           exit $fail
       - name: File incident issue on failure

@@ -5,7 +5,7 @@ top-level declaration name in a source snippet for the four languages the
 silent-error pass needs (`python`, `typescript`, `solidity`, `go`). It is a
 discovery hint, not a real parser - see `SECURITY.md` before trusting output.
 
-## Quick start - time-to-first-success <= 15 min (cold start)
+## Quick start - time-to-first-success ≤ 15 min (cold start)
 
 1. **Step 1 - toolchain.** Install Rust (rustup) so the pinned toolchain in
    `rust-toolchain.toml` resolves (needs a working linker such as MSVC `link.exe` or the GNU toolchain pin).

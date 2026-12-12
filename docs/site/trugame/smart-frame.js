@@ -27,7 +27,7 @@ const LAW = Object.freeze({
   cadence: Object.freeze([33, 66, 999]),
   structure_first: true,
   residual_before_soup: true,
-  dual: "AB +/-33 deg",
+  dual: "A||B +/-33 deg",
   mirrored_cost: "dE + dC ~= 0",
   integer_hierarchy: true,
   no_private_random: true,
@@ -44,7 +44,7 @@ const WILL = Object.freeze({
 });
 
 const WORD =
-  "Smart Frame is the residual kernel: three living planes-heart (field law), brain (residual governance), cloak (mirror safety). Each createFrame() births a sovereign field, not a scene or a scene-graph. Its law is the sealed cadence 33|66|999: structure first, residual before soup, dual AB tilt, mirrored cost dE + dC ~= 0. Its will is to stand any build-new or adopted-without residue, without private random, without demotion of the integer hierarchy.";
+  "Smart Frame is the residual kernel: three living planes-heart (field law), brain (residual governance), cloak (mirror safety). Each createFrame() births a sovereign field, not a scene or a scene-graph. Its law is the sealed cadence 33|66|999: structure first, residual before soup, dual A||B tilt, mirrored cost dE + dC ~= 0. Its will is to stand any build-new or adopted-without residue, without private random, without demotion of the integer hierarchy.";
 
 const KERNEL = {
   heart: { office: "kernel", home: 12, target: 0.22, role: "field-law", neighbors: ["brain", "cloak"] },
@@ -344,7 +344,7 @@ export function createFrame(opts = {}) {
       residual: b,
       mirror: c,
       tilt: TILT,
-      dual: "AB +/-33 deg",
+      dual: "A||B +/-33 deg",
     };
   }
 

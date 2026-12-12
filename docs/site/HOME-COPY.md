@@ -65,7 +65,7 @@ To make every claim checkable: compression that restores exactly what it stored,
 
 ## Product catalog reference
 
-The homepage no longer carries the full shipped ledger (it carries the four lines in §02 above); the full catalog lives on /products. This table remains the reference for product lines and where their prices appear (product pages and /pricing only - never the homepage).
+The homepage no longer carries the full shipped ledger (it carries the four lines in sec02 above); the full catalog lives on /products. This table remains the reference for product lines and where their prices appear (product pages and /pricing only - never the homepage).
 
 | Product | Line |
 |---------|------|
@@ -93,7 +93,7 @@ Dated, in progress, no vapor. Private R&D is labeled as such. Current items (Oct
 
 ## 03 Proof
 
-Public benches with numbers (Silesia scores, decode rates, test counts) now lead the homepage via the §01 costs table. Every claim links to its run. No claim without a receipt.
+Public benches with numbers (Silesia scores, decode rates, test counts) now lead the homepage via the sec01 costs table. Every claim links to its run. No claim without a receipt.
 
 ---
 

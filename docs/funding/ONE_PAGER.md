@@ -12,7 +12,7 @@ Four paid surfaces, one free playground:
 |---------|------------|-------|
 | **PSI Meter** | PERsiST seat: fold + meter for coding-agent teams | $79/seat/mo | $790/yr (500 sessions + 50M tokens saved/mo). Org $199/mo. Embed $990/yr |
 | **PERsiST usage** | Session + saved-token PAYG | $0.25/session + $1.00 per 1M tokens saved; free 5k folded tokens/day |
-| **ArN Team** | Lab meter tokens (1  $0.01) | $79/mo | $790/yr (7,900 tokens/mo) |
+| **ArN Team** | Lab meter tokens (1 ≡ $0.01) | $79/mo | $790/yr (7,900 tokens/mo) |
 | **CuNi** | One source -> Python, Go, JS match or refuse. Hosted calls. | Studio $0. check $0.05 (first 100/month free), translate and ingest $0.10, money, time, and parity $0.25, chain and ship $0.50, audit $1. Closed-app grant $490/yr |
 | **Chamber** | Two-key JSON seal. Open is free once both keys meet. | $20/mo | $200/yr |
 | **PCC** | Hosted lossless compressor. Engine stays in the lab. | First 1 GB free once per address, then $0.25/GB. Pro $25/mo (100 GB, then $0.20/GB) | $250/yr |

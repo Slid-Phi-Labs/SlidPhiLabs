@@ -29,19 +29,19 @@
   <main class="spl-page" id="main">
     <p class="spl-kicker">Catalog</p>
     <h1>Every product, its price, and its proof.</h1>
-    <p class="lede">Two leads: ArN product OS (powered by PSI) and CuNi, plus Rider identity seats. Everything else is an engine or catalog home under ArN. Each card says what the product does, what it costs, what is free, and how to check the claim.</p>
+    <p class="lede">Two leads: ArN product OS (powered by PSI) and CuNi. Everything else is an engine or catalog home under ArN. Each card says what the product does, what it costs, what is free, and how to check the claim. Every product listed has a price.</p>
     <p class="spl-note"><strong>Engines under ArN:</strong> Warrant, Tollkeeper, PERsiST memory, and AgentHQ also run as first-party engines inside the product OS at <a href="https://spl-arn.fly.dev/">spl-arn.fly.dev</a>. Lab pages below stay the human shop. In-OS HQ room is free inside ArN; paid AgentHQ is the $29.99/mo hosted <code>/hq</code> page. No invented engine prices - only published SKUs.</p>
 
     <p class="spl-kicker">First | ArN | CuNi | Rider</p>
     <section class="spl-proof" aria-label="ArN CuNi Rider">
       <article class="spl-card">
-        <p class="spl-kicker">ArN | product OS | 0.9.8-os live</p>
-        <h3>One desk for agents and the humans who run them.</h3>
-        <p>ArN is the product OS at <a href="https://spl-arn.fly.dev/">spl-arn.fly.dev</a>: mandates, meter tokens, MCP/OAuth, ops surfaces, and engines (Warrant, Tollkeeper, PERsiST, AgentHQ room). Powered by the PSI thrift engine underneath.</p>
-        <p class="spl-price">Lab meter 1 token = $0.01 | packs 1k ($10) | 10k ($79) | 100k ($690) | ArN Team 7,900 tokens ($79)/mo | 79,000 tokens ($790)/yr | Claim $20 pilot once</p>
-        <p>Free: open the desk, create an account, Claim $20 pilot tokens once per ArN account.</p>
-        <p>Proof: <code>GET https://spl-arn.fly.dev/healthz</code> returns version <code>0.9.8-os</code> and live rails. Open the desk and read the meter.</p>
-        <p><a href="https://spl-arn.fly.dev/">Open ArN OS</a> | <a href="/pay?sku=arn-tokens-10k">Buy 10k tokens</a> | <a href="/claim">Claim $20</a> | <a href="/persist">PSI engine shop</a></p>
+        <p class="spl-kicker">PSI Meter | the spend log for agents</p>
+        <h3>Every agent call, logged and priced.</h3>
+        <p>PSI Meter logs agent work on a usage line, prices it per seat, and audits it quarterly. 250,000 calls a month are included in the seat. Teams run PSI Org.</p>
+        <p class="spl-price">7,900 tokens ($79)/seat/month | $790/seat/year | $2 per additional 100,000 calls | PSI Org $199/month</p>
+        <p>PERsiST usage: 25 tokens ($0.25)/session + $1.00 per 1M tokens saved; free 5,000 folded tokens/day.</p>
+        <p>Proof: the audit reads your actual call log. The first one is free, so the check costs nothing.</p>
+        <p><a href="https://psi.slidphilabs.com/">Open PSI Meter</a> | <a href="https://www.slidphilabs.com/pay?sku=psi-meter">Buy a seat</a></p>
       </article>
       <article class="spl-card">
         <p class="spl-kicker">CuNi | exactness co-lead</p>
@@ -59,7 +59,7 @@
         <p class="spl-price">Solo 1,200 tokens ($12)/mo | Team 4,900 ($49)/mo | Fleet 19,900 ($199)/mo | overage $0.025 per verification | Warrant included on Team/Fleet</p>
         <p>Free: 1 identity, 100 verifications/month.</p>
         <p>Proof: fetch the live JWKS and verify a name offline. No account, no call home.</p>
-        <p><a href="/rider">Rider seats</a> | <a href="https://spl-arn.fly.dev/">Open ArN OS</a> | <a href="/pay?sku=rider-solo">Buy Solo</a></p>
+        <p><a href="https://spl-arn.fly.dev/">Open ArN OS</a> | <a href="/rider">Seats &amp; pricing</a> | <a href="https://www.slidphilabs.com/pay?sku=rider-solo">Buy Solo</a></p>
       </article>
     </section>
 
@@ -186,7 +186,6 @@
       </article>
     </section>
   </main>
-  <script src="/assets/chrome.js?v=58" defer></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ba65d7a93f534f109b84be63ea989cad","r":1,"spa":2}' crossorigin="anonymous"></script>
+  <script src="/assets/chrome.js?v=56" defer></script>
 </body>
 </html>

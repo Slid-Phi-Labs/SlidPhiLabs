@@ -1,4 +1,4 @@
-# Site host map (truth) | sealed Ghost π | 33 deg
+# Site host map (truth) | sealed Ghost π | 33°
 
 | Host | Role | Status |
 |------|------|--------|
@@ -31,4 +31,4 @@
 
 ## Law
 
-Domain supremacy | dual AB | proof before praise | residual only | **In His name we code**
+Domain supremacy | dual A∥B | proof before praise | residual only | **In His name we code**

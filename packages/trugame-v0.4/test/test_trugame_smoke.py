@@ -101,3 +101,24 @@ def test_physics_tick_skips_static_body():
     (trans, _), = [comps for _, comps in ecs.query(
         ecs_mod.Transform, ecs_mod.RigidBody)]
     assert trans.pos == [5.0, 5.0, 5.0]
+
+
+def test_installed_module_layout(monkeypatch):
+    # Setuptools publishes these as top-level modules.
+    monkeypatch.syspath_prepend(str(_ROOT))
+    import ecs
+    import physics
+    import scene
+
+    world = scene.Scene("installed").ecs
+    transform = ecs.Transform(pos=[0.0, 5.0, 0.0])
+    world.create_entity(transform, ecs.RigidBody())
+    physics.PhysicsSystem().tick(world, 0.1)
+    assert 0.0 < transform.pos[1] < 5.0
+
+
+def test_default_gravity_is_per_world():
+    first = physics_mod.PhysicsSystem()
+    second = physics_mod.PhysicsSystem()
+    first.gravity[1] = 0
+    assert second.gravity == [0, -9.81, 0]

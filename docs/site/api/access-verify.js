@@ -594,6 +594,17 @@ export function skuPriceCheck({ sku, amountTotal, amountSubtotal, mode, fromMeta
   return { ok: true };
 }
 
+/** Retrieve a Checkout Session from Stripe. fetchImpl is injectable for
+ * local mocked tests (mirrors billing-portal openPortal); creates nothing. */
+export async function fetchStripeSession(sessionId, key, fetchImpl = fetch) {
+  const r = await fetchImpl(
+    `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+    { headers: { Authorization: `Bearer ${key}` } }
+  );
+  const body = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, body };
+}
+
 export function normalizeSku(raw) {
   const s = String(raw || "")
     .trim()
@@ -1122,11 +1133,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const r = await fetch(
-      `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
-      { headers: { Authorization: `Bearer ${key}` } }
-    );
-    const body = await r.json();
+    const r = await fetchStripeSession(sessionId, key);
+    const body = r.body;
     if (!r.ok) {
       return res.status(r.status === 404 ? 404 : 502).json({
         ok: false,

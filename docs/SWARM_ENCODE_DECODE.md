@@ -2,7 +2,7 @@
 
 **Agents:** 200 encode tracks | 200 decode tracks (family-batched)  
 **Date:** 2026-07-29  
-**Baseline:** classic Fib ~17.23 bits @ uniform M=10k | Shannon ~=13.29
+**Baseline:** classic Fib ~17.23 bits @ uniform M=10k | Shannon ≈13.29
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Workload | Winner | Avg bits | vs classic |
 |----------|--------|----------|------------|
-| Uniform 1..5k codebook | **hybrid (<=1x `11`)** | 13.43 | **-15.1%** |
-| Uniform + terminator | hybrid+`111` | 16.43 | vs classic+`11` 17.81 (**-7.8%**) |
-| Hybrid + low-bits k=4 | **15.35** | vs classic 15.81 (**-2.9%**) |
+| Uniform 1..5k codebook | **hybrid (≤1x `11`)** | 13.43 | **−15.1%** |
+| Uniform + terminator | hybrid+`111` | 16.43 | vs classic+`11` 17.81 (**−7.8%**) |
+| Hybrid + low-bits k=4 | **15.35** | vs classic 15.81 (**−2.9%**) |
 | Geometric p=0.2 (postings) | classic Fib | 3.13 | beats Rice-k (3.70+) |
 | Geometric p=0.5 | classic Fib | 1.82 | beats all Rice/Elias tested |
 

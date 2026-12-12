@@ -18,7 +18,7 @@ same compressor - domain removed, nothing else.
   domain restriction.
 - **Default question:** grid-scale battery chemistries beyond
   lithium-ion - the Mesh energy loop's first mission. Benchmark frozen
-  before pass 1: 3 candidates, each mechanism + >=2 independent sources +
+  before pass 1: 3 candidates, each mechanism + ≥2 independent sources +
   stated falsifier; breakthrough = convergent evidence + novel
   mechanistic link.
 

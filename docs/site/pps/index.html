@@ -25,7 +25,7 @@
 <meta name="agent-catalog" content="https://www.slidphilabs.com/api/x402-products"/>
 <meta name="agent-one-liner" content="CuNi Studio $0 | Chamber $20/$200 | PCC meter $0.25/GB after 1 GB once per IP address, Pro $25/$250 | Rider Solo $12-Fleet $199 | GET /api/agent"/>
 <meta property="og:title" content="Pay Per Suite - metered encode/decode"/>
-<meta property="og:description" content="Suite meters encode/decode jobs. First 1 GB free once per IP address (lifetime), then $0.05/GB (bulk $0.04/GB), min $0.05."/>
+<meta property="og:description" content="Suite meters encode/decode jobs. First 1 GB free once per IP address (lifetime), then $0.25/GB (bulk $0.20/GB), min $0.25."/>
 <meta property="og:url" content="https://www.slidphilabs.com/pps"/>
 <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta property="og:type" content="website"/>
@@ -34,7 +34,7 @@
 <meta name="twitter:site" content="@slidphilabs"/>
 <meta name="twitter:creator" content="@slidphilabs"/>
 <meta name="twitter:title" content="Pay Per Suite - metered encode/decode"/>
-<meta name="twitter:description" content="Suite meters encode/decode jobs. First 1 GB free once per IP address (lifetime), then $0.05/GB (bulk $0.04/GB), min $0.05."/>
+<meta name="twitter:description" content="Suite meters encode/decode jobs. First 1 GB free once per IP address (lifetime), then $0.25/GB (bulk $0.20/GB), min $0.25."/>
 <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
 <meta name="theme-color" content="#f7f6f2"/>
 <meta name="robots" content="index,follow"/>
@@ -294,8 +294,8 @@ details.adv summary{
   list-style:none;display:flex;align-items:center;justify-content:space-between;
 }
 details.adv summary::-webkit-details-marker{display:none}
-details.adv summary::after{content:"";color:var(--gold);font-size:.9rem}
-details.adv[open] summary::after{content:""}
+details.adv summary::after{content:"+";color:var(--gold);font-size:.9rem}
+details.adv[open] summary::after{content:"-"}
 details.adv .adv-body{padding-bottom:14px}
 
 /* quote rail */
@@ -404,8 +404,8 @@ footer.suite-foot a{color:var(--teal-bright);font-weight:600}
   }
 }
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"PCC Suite","description":"Hosted pay-per-suite compression. First 1 GB free once per IP address (lifetime), then $0.05/GB.","url":"https://www.slidphilabs.com/pps","brand":{"@type":"Brand","name":"Slid Phi Labs"},"offers":[{"@type":"Offer","name":"Suite usage","price":"0.05","priceCurrency":"USD","description":"Per GB of input after first 1 GB free once per IP address (lifetime)"},{"@type":"Offer","name":"PCC Pro monthly","price":"25","priceCurrency":"USD"}]}</script>
-<link rel="stylesheet" href="/assets/site-header.css?v=50"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"PCC Suite","description":"Hosted pay-per-suite compression. First 1 GB free once per IP address (lifetime), then $0.25/GB.","url":"https://www.slidphilabs.com/pps","brand":{"@type":"Brand","name":"Slid Phi Labs"},"offers":[{"@type":"Offer","name":"Suite usage","price":"0.25","priceCurrency":"USD","description":"Per GB of input after first 1 GB free once per IP address (lifetime)"},{"@type":"Offer","name":"PCC Pro monthly","price":"25","priceCurrency":"USD"}]}</script>
+<link rel="stylesheet" href="/assets/site-header.css?v=56"/>
 <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
 </head>
 <body>
@@ -462,7 +462,7 @@ footer.suite-foot a{color:var(--teal-bright);font-weight:600}
       <p class="hint">Upload optional - size alone is enough for a quote.</p>
 
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload project file">
-        <div class="ico" aria-hidden="true"></div>
+        <div class="ico" aria-hidden="true">^</div>
         <strong>Drop data here</strong>
         <span>or click to browse | any format</span>
         <div class="meta" id="fileMeta">No file yet</div>
@@ -1038,7 +1038,7 @@ npx spl-pps x402-req --bytes 1e6 --class zeros</pre>
     showBanner('warn', 'Checkout canceled - tweak the quote and try again when ready.');
   }
 
-  //  Suite data folder + session drive (stays on site) 
+  // - Suite data folder + session drive (stays on site) -
   const SESSION_KEY = 'spl_pps_session_drive_v1';
   /** @type {{id:string,name:string,mime:string,b64:string,bytes:number,kind:string,from:string,at:string}[]} */
   let sessionDrive = [];
@@ -1365,7 +1365,7 @@ npx spl-pps x402-req --bytes 1e6 --class zeros</pre>
 })();
 </script>
 <script src="/assets/platform-home.js?v=50" defer></script>
-<script src="/assets/site-header.js?v=1" defer></script>
-<script src="/assets/chrome.js?v=50" defer></script>
+<script src="/assets/site-header.js?v=56" defer></script>
+<script src="/assets/chrome.js?v=51" defer></script>
 </body>
 </html>

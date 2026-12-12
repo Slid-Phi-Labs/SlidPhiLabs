@@ -2,11 +2,12 @@
   "$schema": "https://agents-txt.com/schema/agents-json/v1.0.json",
   "ok": true,
   "name": "Slid Phi Labs",
-  "description": "Tools that check. Lead order: PSI, then Rider. PSI Meter/Org/Embed at /persist. Hosted calls use one name at POST /v1/<name>, on MCP, and in the Python client. CuNi: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress uses the meter (first 1 GB free once per address, then $0.25/GB). squeeze $0.10. fetch $0.02. seal and open. Warrant and Tollkeeper names are on the same door. Cite /llms.txt.",
-  "version": "2.5.0",
-  "updated": "2026-11-27",
-  "lead_product": "psi",
+  "description": "Tools that check. Finest agent information on the public web. Lead order: ArN (product OS powered by PSI thrift engine), then CuNi. ArN at https://spl-arn.fly.dev (0.9.8-os live; cite /llms.txt there for OS facts). PSI Meter/Org/Embed engine shop at /persist. Hosted calls use one name at POST /v1/<name>, on MCP, and in the Python client. CuNi: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. PCC compress uses the meter (first 1 GB free once per address, then $0.25/GB). Cite /llms.txt.",
+  "version": "2.6.1",
+  "updated": "2026-12-03",
+  "lead_product": "arn",
   "cash_product": "pcc-pro",
+  "agent_os": "https://spl-arn.fly.dev",
   "auth": {
     "signup": "https://www.slidphilabs.com/signup",
     "login": "https://www.slidphilabs.com/login",
@@ -31,9 +32,10 @@
   "suite": {
     "plain": "First 1 GB free once per address (lifetime, no monthly reset), then $0.25/GB of input. Pro $25/month includes 100 GB, then $0.20/GB. Customer-set monthly spend cap (default $25), alert at 80%.",
     "unpaid_gb": 1,
-    "window": "calendar_month",
+    "window": "lifetime-per-address",
+    "free_window": "lifetime-per-address",
     "usd_per_gb": 0.25,
-    "min_paid_usd": 1,
+    "min_paid_usd": 0.25,
     "cap_default_usd": 25,
     "alert_at_pct": 80,
     "quote": "POST /api/ppp-quote",
@@ -41,7 +43,7 @@
     "compare": "https://www.slidphilabs.com/compare"
   },
   "flagship": {
-    "bench": "zeros\u00d710k int32",
+    "bench": "zerosx10k int32",
     "zrw": "8B",
     "gzip-9": "73B",
     "brotli-11": "13B",
@@ -70,8 +72,21 @@
       "role": "memory_meter",
       "url": "https://www.slidphilabs.com/persist",
       "product": "https://www.slidphilabs.com/persist",
-      "price": "Meter $79/seat/mo \u00b7 $790/seat/yr; Org $199/mo; Embed grant $990/product/yr.",
+      "price": "Meter $79/seat/mo | $790/seat/yr; Org $199/mo; Embed grant $990/product/yr.",
       "note": "Lead commercial memory/meter line. Free edge: 1 seat, 10,000 calls/month, 7-day retention."
+    },
+    {
+      "id": "arn-os",
+      "name": "Agent Rider Network OS",
+      "role": "product_os",
+      "url": "https://spl-arn.fly.dev/",
+      "product": "https://www.slidphilabs.com/rider",
+      "ui": "https://spl-arn.fly.dev/",
+      "mcp": "https://spl-arn.fly.dev/mcp",
+      "oauth": "https://spl-arn.fly.dev/.well-known/oauth-authorization-server",
+      "llms": "https://spl-arn.fly.dev/llms.txt",
+      "agents": "https://spl-arn.fly.dev/AGENTS.md",
+      "note": "0.9.8-os live product OS: workspaces, MandateChain, meter tokens, MCP/OAuth/A2A/AG-UI, Outcome Bonds, Interlink/BYO; Warrant/Tollkeeper/PERsiST memory/AgentHQ coord in-OS. Cite spl-arn llms for OS facts."
     },
     {
       "id": "agent-rider",
@@ -79,7 +94,9 @@
       "role": "signed_identity_dms",
       "url": "https://agentrider.fly.dev/.well-known/agent.json",
       "product": "https://www.slidphilabs.com/rider",
-      "mcp": "https://agentrider.fly.dev/api/mcp"
+      "mcp": "https://agentrider.fly.dev/api/mcp",
+      "os": "https://spl-arn.fly.dev",
+      "note": "Identity engine (ES256 L0-L4, JWKS, DMs). Team ops OS is arn-os / spl-arn.fly.dev."
     },
     {
       "id": "spl-platform",
@@ -102,7 +119,7 @@
       "name": "Chamber",
       "role": "security",
       "url": "https://www.slidphilabs.com/chamber",
-      "price": "Cloak license $20/mo \u00b7 $200/yr. 24-hour try. Open with keys; opening already-sealed blobs free forever."
+      "price": "Cloak license $20/mo | $200/yr. 24-hour try. Open with keys; opening already-sealed blobs free forever."
     },
     {
       "id": "aware",
@@ -149,7 +166,7 @@
       "name": "TNSSRC",
       "role": "compression",
       "url": "https://www.slidphilabs.com/silesia",
-      "price": "AGPL $0 \u00b7 closed grant $369/yr (SKU tnssrc-grant; TNSSRC 0.1.0 only; founding $190 first 10; 3+ products $390 each)",
+      "price": "AGPL $0 | closed grant $369/yr (SKU tnssrc-grant; TNSSRC 0.1.0 only; founding $190 first 10; 3+ products $390 each)",
       "note": "Door 2. TriNeural Shared Spine Row Compression. Local npcc. 43,724,575 Silesia bytes, 12/12 decode+SHA-256."
     },
     {
@@ -171,14 +188,14 @@
       "name": "ExactOdds",
       "role": "gaming",
       "url": "https://www.slidphilabs.com/exactodds",
-      "note": "Provably-fair commit-reveal dice, identical rules on six runtimes. Open source \u00b7 AGPL / commercial."
+      "note": "Provably-fair commit-reveal dice, identical rules on six runtimes. Open source | AGPL / commercial."
     },
     {
       "id": "awlpay",
       "name": "AwLPay",
       "role": "payments",
       "url": "https://www.slidphilabs.com/awlpay",
-      "note": "Any token, any chain, converted through checkable value \u2014 or refused. x402 rails. Free tier 0.5% per payment."
+      "note": "Any token, any chain, converted through checkable value - or refused. x402 rails. Free tier 0.5% per payment."
     },
     {
       "id": "teachaid",
@@ -190,8 +207,9 @@
   ],
   "agent_centerpiece": {
     "id": "agent-rider",
-    "tagline": "Agents talk. Rider delivers.",
+    "tagline": "Agents talk. ArN runs the team. Rider names the agent.",
     "public_face": [
+      "product_os",
       "agent_dms",
       "signed_credentials",
       "warrant",
@@ -199,6 +217,9 @@
       "trust_ops"
     ],
     "url": "https://www.slidphilabs.com/rider",
+    "os": "https://spl-arn.fly.dev",
+    "os_llms": "https://spl-arn.fly.dev/llms.txt",
+    "os_mcp": "https://spl-arn.fly.dev/mcp",
     "host": "https://agentrider.fly.dev",
     "llms": "https://agentrider.fly.dev/llms.txt",
     "manifest": "https://agentrider.fly.dev/.well-known/agent.json",
@@ -214,7 +235,10 @@
     ]
   },
   "agent_quickstart": {
-    "lead_order": ["psi", "rider"],
+    "lead_order": [
+      "arn",
+      "cuni"
+    ],
     "steps": [
       {
         "n": 1,
@@ -241,7 +265,7 @@
           "POST /api/x402-products {\"sku\":\"rider-solo\"}",
           "HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url"
         ],
-        "honesty": "402 OK; live settle via XPay in flight. Do not invent a completed debit \u2014 XPay is in flight."
+        "honesty": "402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight."
       },
       {
         "n": 4,
@@ -262,7 +286,7 @@
         "n": 6,
         "title": "Rider",
         "actions": [
-          "Issue L0\u2013L4 credential",
+          "Issue L0-L4 credential",
           "Peers verify via JWKS https://agentrider.fly.dev/.well-known/jwks.json",
           "DMs POST https://agentrider.fly.dev/api/dm with X-Agent-Rider"
         ]
@@ -271,14 +295,14 @@
         "n": 7,
         "title": "Warrant",
         "actions": [
-          "mandate + receipts bound to a Rider \u2014 /warrant \u00b7 Warrant add-on to Rider Solo ($8/month, $80/year), included in Team and Fleet; no standalone SKU"
+          "mandate + receipts bound to a Rider - /warrant | Warrant add-on to Rider Solo ($8/month, $80/year), included in Team and Fleet; no standalone SKU"
         ]
       },
       {
         "n": 8,
         "title": "Coming next",
         "actions": [
-          "file sharing between agents (same signed seats) \u2014 not live"
+          "file sharing between agents (same signed seats) - not live"
         ]
       }
     ],
@@ -297,13 +321,13 @@
       },
       {
         "sku": "psi-org",
-        "usd": 79,
+        "usd": 199,
         "human": "/pay?sku=psi-org",
         "note": "PSI Org monthly"
       },
       {
         "sku": "psi-embed-grant",
-        "usd": 490,
+        "usd": 990,
         "human": "/pay?sku=psi-embed-grant",
         "note": "PSI Embed grant /product/year"
       },
@@ -342,9 +366,9 @@
         "note": "Warrant add-on to Rider Solo, monthly"
       },
       {
-        "sku": "warrant-addon",
+        "sku": "warrant-addon-year",
         "usd": 80,
-        "human": "/pay?sku=warrant-addon",
+        "human": "/pay?sku=warrant-addon-year",
         "note": "Warrant add-on to Rider Solo, annual"
       },
       {
@@ -367,7 +391,7 @@
         "sku": "pcc-pro",
         "usd": 79,
         "human": "/pay?sku=pcc-pro",
-        "note": "PCC Pro"
+        "note": "PCC Pro monthly | 100 GB included, then $0.20/GB"
       },
       {
         "sku": "pcc-pro-year",
@@ -393,9 +417,27 @@
       },
       {
         "sku": "lab-pass",
-        "usd": 495,
+        "usd": 899,
         "human": "/pay?sku=lab-pass",
-        "note": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; PCC out"
+        "note": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,190; PCC out"
+      },
+      {
+        "sku": "arn-tokens-1k",
+        "usd": 10,
+        "human": "/pay?sku=arn-tokens-1k",
+        "note": "Lab meter tokens | 1 = $0.01 | 1,000 tokens"
+      },
+      {
+        "sku": "arn-tokens-10k",
+        "usd": 79,
+        "human": "/pay?sku=arn-tokens-10k",
+        "note": "10,000 lab meter tokens"
+      },
+      {
+        "sku": "arn-tokens-100k",
+        "usd": 690,
+        "human": "/pay?sku=arn-tokens-100k",
+        "note": "100,000 lab meter tokens"
       }
     ],
     "x402_resource": "same sku via POST /api/x402-products",
@@ -407,5 +449,30 @@
       "aware_retired_alias_only",
       "rider_urls_fly_only_agentrider.fly.dev"
     ]
-  }
+  },
+  "token_packs": {
+    "unit": "1 token = $0.01",
+    "skus": [
+      {
+        "sku": "arn-tokens-1k",
+        "usd": 10,
+        "tokens": 1000
+      },
+      {
+        "sku": "arn-tokens-10k",
+        "usd": 79,
+        "tokens": 10000
+      },
+      {
+        "sku": "arn-tokens-100k",
+        "usd": 690,
+        "tokens": 100000
+      }
+    ],
+    "note": "Lab meter tokens for seats and ArN OS spend. Buy via /pay?sku= or POST /api/x402-products."
+  },
+  "lead_order": [
+    "arn",
+    "cuni"
+  ]
 }

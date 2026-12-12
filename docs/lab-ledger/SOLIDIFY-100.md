@@ -1,4 +1,4 @@
-# SOLIDIFY-100 — products + public image
+# SOLIDIFY-100 - products + public image
 
 Updated 2026-12-09T14:17:09Z. done=94 open=0 doing=1 blocked=5
 

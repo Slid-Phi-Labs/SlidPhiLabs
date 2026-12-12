@@ -108,9 +108,9 @@ test("settings validation accepts known keys and rejects the rest", () => {
   assert.equal(validateSettings("nope").ok, false);
 });
 
-test("lookupHqPriceId returns the wired AgentHQ Price id", () => {
-  const id = lookupHqPriceId();
-  assert.equal(id, "price_1UfxcLLehTFD59CGBhLOr1Cl");
+test("AgentHQ selects its saved live Price and uses inline pricing in test mode", () => {
+  assert.equal(lookupHqPriceId("live"), "price_1UfxcLLehTFD59CGBhLOr1Cl");
+  assert.equal(lookupHqPriceId("test"), null);
 });
 
 test("handler rejects bad names, unknown HQs, and unauthenticated writes", async () => {
@@ -176,6 +176,56 @@ test("activate rejects bad session ids without Stripe; reused sessions 409", asy
   assert.equal(res.json && res.json.reason, "session_used");
   assert.equal(sessionAlreadyUsed("cs_test_already"), true);
   assert.equal(sessionAlreadyUsed("cs_test_fresh"), false);
+});
+
+test("AgentHQ creates a test checkout and activates its paid Checkout Session once", async (t) => {
+  const store = fs.mkdtempSync(path.join(os.tmpdir(), "hq-checkout-"));
+  const previousStore = process.env.HQ_STORE_DIR;
+  const previousKey = process.env.STRIPE_SECRET_KEY;
+  process.env.HQ_STORE_DIR = store;
+  process.env.STRIPE_SECRET_KEY = "sk_test_fixture";
+  t.after(() => {
+    if (previousStore === undefined) delete process.env.HQ_STORE_DIR;
+    else process.env.HQ_STORE_DIR = previousStore;
+    if (previousKey === undefined) delete process.env.STRIPE_SECRET_KEY;
+    else process.env.STRIPE_SECRET_KEY = previousKey;
+  });
+
+  const sessionId = "cs_test_newseat123";
+  let metadata;
+  const stripe = t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(options.headers.Authorization, "Bearer sk_test_fixture");
+    if (options.method === "POST") {
+      const params = new URLSearchParams(options.body);
+      assert.equal(params.get("mode"), "subscription");
+      assert.equal(params.get("line_items[0][price]"), null);
+      assert.equal(params.get("line_items[0][price_data][unit_amount]"), "2999");
+      metadata = { sku: params.get("metadata[sku]"), slug: params.get("metadata[slug]") };
+      return { ok: true, json: async () => ({ id: sessionId, url: "https://checkout.stripe.com/fixture" }) };
+    }
+    assert.equal(new URL(url).pathname, "/v1/checkout/sessions/" + sessionId);
+    return { ok: true, json: async () => ({ payment_status: "paid", metadata }) };
+  });
+
+  const checkout = mockRes();
+  await hqHandler(mockReq({
+    method: "POST",
+    body: { action: "create", name: "sample-hq", email: "operator@example.com" },
+  }), checkout);
+  assert.equal(checkout.statusCode, 200);
+  assert.equal(checkout.json.sessionId, sessionId);
+
+  const request = () => mockReq({ method: "POST", body: { action: "activate", session_id: sessionId } });
+  const activated = mockRes();
+  await hqHandler(request(), activated);
+  assert.equal(activated.statusCode, 200);
+  assert.equal(activated.json.slug, "sample-hq");
+  assert.match(activated.json.managementToken, /^[a-f0-9]{64}$/);
+
+  const retry = mockRes();
+  await hqHandler(request(), retry);
+  assert.equal(retry.statusCode, 409);
+  assert.equal(stripe.mock.callCount(), 2);
 });
 
 test("status + settings owner path on seeded HQ", async () => {

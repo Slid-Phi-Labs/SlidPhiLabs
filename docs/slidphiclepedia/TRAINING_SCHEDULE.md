@@ -88,7 +88,7 @@ Gate: positive bits saved on two corpora or documented negative.
 
 Data: pedia pulls topic-routing (38+ records, labeled by note field).
 Task: route queries to topics/slices with the query frozen; refine weights
-only. Gate: accuracy >= static 0.75 with margin growth like matching.
+only. Gate: accuracy ≥ static 0.75 with margin growth like matching.
 Banned: naive in-context query iteration (measured 0.75->0.23).
 
 ### Phase 6 - Rider swarm eval

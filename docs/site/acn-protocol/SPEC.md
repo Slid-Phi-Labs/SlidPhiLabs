@@ -39,6 +39,15 @@ warrant token (`warrant` arg, `warrant.json`).
 | `quote-args.json` | suite quote args | agent/CLI -> `spl_quote` |
 | `research-args.json` | web-search args | agent -> `spl_research` (Tavily) |
 | `error.json` | refusal envelope (`ok:false` + `error` or `reason`) | everything -> caller |
+| `agent-card.json` | psi signed card v1, pk-bound `agent_id` = `sha256(pk)[:16]` | psi `cards.py` -> TS/ARN verifiers |
+| `cap-exception.json` | signed cap-exception payload | cap issuer -> gate |
+| `delegation.json` | task credential + delegation mapping | psi `credentials.py` / `warrant.mjs` |
+| `outcome-receipt.json` | outcome receipt (fixture: `schemas/fixtures/outcome-receipt.valid.json`) | dispatch -> outcome ledger |
+| `policy-decision.json` | policy decision (fixture: `schemas/fixtures/policy-decision.valid.json`) | policy preflight -> dispatch |
+| `task-spec.json` | task spec | agent -> runner |
+| `trajectory.json` | signed trajectory evidence | dispatch -> audit |
+| `deployment-evidence.json` | psi `evidence.py` (`platform=none`, `measurement=null` fail-closed; fixtures in `schemas/fixtures/`) | psi issuer -> TS/ARN verifiers |
+| `memory-record.json` | psi `persist/memory_store.py` v1 `{d,c,o}` + v2 `{v,id,s,t,x,f,sup}` | memory writers -> readers |
 
 ## Refusal codes (machine reasons, never bare text)
 

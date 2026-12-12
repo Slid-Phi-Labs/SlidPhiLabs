@@ -69,7 +69,7 @@ NCA is **one** Autonoma (local-rule grower / sentinel). Swarm is **one** Autonom
 |---|---|---|
 | **Lossless** | File comes back **byte-identical**. SHA-256 matches. | Unpack the suitcase; every sock is there. |
 | **Lossy** | File comes back *close enough* (JPEG, MP3). Fine for pictures. Illegal for Silesia / OSCB. | Throw out the socks that "look similar." |
-| **Entropy** | How surprised you are by the next symbol. Random bytes ~= 8 bits each. A million zeros ~= almost 0. | How many yes/no questions to guess the next letter. |
+| **Entropy** | How surprised you are by the next symbol. Random bytes ≈ 8 bits each. A million zeros ≈ almost 0. | How many yes/no questions to guess the next letter. |
 | **Entropy coder** (Huffman, arithmetic, **rANS**, tANS) | Turns a *probability* into bits. Does not guess. | The cashier. Not the cook. |
 | **Model / predictor** | Guesses the next bit/byte. | The cook. |
 | **LZ77** | "I saw this phrase 80 bytes ago; copy it." gzip, zstd, xz start here. | "See page 12, lines 3-8." |

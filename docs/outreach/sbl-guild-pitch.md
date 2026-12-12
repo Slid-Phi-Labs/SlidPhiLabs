@@ -29,8 +29,8 @@ First circle: ~20-50 people. Not a newsletter blast. Not a Discord with 10k lurk
 
 Before any group chat, calendar, or tooling:
 
-> Reply **GUILD** if you'd want in on a small solo-builders guild.
-> Reply **LATER** if not now.
+> Reply **GUILD** if you'd want in on a small solo-builders guild.  
+> Reply **LATER** if not now.  
 > No commitment beyond "interested."
 
 If enough people say GUILD, next step is a short async charter (norms + one shared channel). If not, it dies quietly - fine.

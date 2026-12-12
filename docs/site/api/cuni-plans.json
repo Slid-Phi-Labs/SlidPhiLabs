@@ -1,5 +1,5 @@
 {
-  "law": "cuni/examples/laws/catalog-plans.cuni",
+  "law": "examples/laws/catalog-plans.cuni",
   "currency": "usd",
   "unit": "cents",
   "skus": {

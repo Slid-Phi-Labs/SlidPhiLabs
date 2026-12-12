@@ -38,7 +38,7 @@ Same lab. Same 8 B proof. Different rails.
 ## 4/4
 IP Guard: outcomes only.
 
-Free first 100 GB suite, then ~5¢/GB under ~9¢ egress.
+Free first 100 GB suite, then ~5c/GB under ~9c egress.
 Try free web: https://www.slidphilabs.com/web
 
 Exact codecs. Agentic infrastructure.

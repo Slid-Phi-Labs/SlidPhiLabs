@@ -27,7 +27,7 @@ spl-model-quote --model frontier --input 1000000 --cached 950000 --output 8000
 ## Rules
 
 - Unknown models throw (fail closed). Cached clamps to input.
-- Rounding is always down. Tests prove margin <= 0.19 on all models/shapes.
+- Rounding is always down. Tests prove margin ≤ 0.19 on all models/shapes.
 - Seed rates are placeholders with effective dates - replace with contracted
   numbers or publish the remote card; never hand-edit a quote.
 

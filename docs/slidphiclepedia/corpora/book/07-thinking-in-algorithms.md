@@ -24,7 +24,7 @@ Call the input size **n** - the number of items. We count operations as a functi
 
 Here is the definition, intuition first, formal second. Intuitively: **f(n) is O(g(n)) if, for large n, f(n) is bounded by some constant multiple of g(n).** The algorithm's work grows *no faster than* g(n), up to a constant we agree not to care about.
 
-Slightly more formally - not drowning you, I promise: f(n) is O(g(n)) if there exist constants C and N such that f(n) <= C | g(n) for every n >= N. That's all. We're saying: past some size N, the curve f never escapes C times the curve g. The constants C and N are where machine-specific details go to be politely ignored.
+Slightly more formally - not drowning you, I promise: f(n) is O(g(n)) if there exist constants C and N such that f(n) ≤ C | g(n) for every n ≥ N. That's all. We're saying: past some size N, the curve f never escapes C times the curve g. The constants C and N are where machine-specific details go to be politely ignored.
 
 Two consequences that beginners always find slightly scandalous:
 
@@ -80,7 +80,7 @@ The escape is **divide and conquer**: split the problem into halves, solve each 
 
 The recurrence is T(n) = 2T(n/2) + n: two half-sized sorts plus a linear merge. Proof sketch via the recursion tree: there are log₂n levels of halving (level 0 is one problem of size n, level 1 is two of size n/2, and so on down to n problems of size 1), and each level does n total work across all its subproblems. Levels x work per level = **O(n log n)**.
 
-For our million items: n log₂n ~= 20,000,000 operations - about 7 milliseconds against insertion sort's three minutes. Not 10% faster. Not twice as fast. Roughly *twenty-five thousand times* faster. That is what a better growth rate buys, and no amount of hardware tuning will ever close that gap: a faster machine multiplies both times by the same constant, and the n² still wins the race to unusable.
+For our million items: n log₂n ≈ 20,000,000 operations - about 7 milliseconds against insertion sort's three minutes. Not 10% faster. Not twice as fast. Roughly *twenty-five thousand times* faster. That is what a better growth rate buys, and no amount of hardware tuning will ever close that gap: a faster machine multiplies both times by the same constant, and the n² still wins the race to unusable.
 
 ```python
 def merge(left, right):

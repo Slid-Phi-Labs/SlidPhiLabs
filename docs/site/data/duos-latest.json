@@ -153,9 +153,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n<title>Convert | freemium 100 GB -> Stripe | ~5¢/GB | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Freemium -> paid conversion: free first 100 GB per job, then ~5¢/GB (4¢ bulk) under ~9¢ egress. Stripe checkout for humans | x402 for agents. ZRW 8 B sealed P",
-            "title": "Convert | freemium 100 GB -> Stripe | ~5¢/GB | Slid Phi Labs",
-            "description": "Freemium -> paid conversion: free first 100 GB per job, then ~5¢/GB (4¢ bulk) under ~9¢ egress. Stripe checkout for humans | x402 for agents. ZRW 8 B sealed PASS",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n<title>Convert | freemium 100 GB -> Stripe | ~5c/GB | Slid Phi Labs</title>\n<meta name=\"description\" content=\"Freemium -> paid conversion: free first 100 GB per job, then ~5c/GB (4c bulk) under ~9c egress. Stripe checkout for humans | x402 for agents. ZRW 8 B sealed P",
+            "title": "Convert | freemium 100 GB -> Stripe | ~5c/GB | Slid Phi Labs",
+            "description": "Freemium -> paid conversion: free first 100 GB per job, then ~5c/GB (4c bulk) under ~9c egress. Stripe checkout for humans | x402 for agents. ZRW 8 B sealed PASS",
             "dual_door": {
               "human": true,
               "agent": true
@@ -175,8 +175,8 @@
           "notes": [],
           "samples": {
             "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Data Centers | free 100 G",
-            "title": "Data Centers | free 100 GB then 5¢/GB | Slid Phi Labs",
-            "description": "Compression economics for bulk/ops. Free first 100 GB suite job, then ~5¢/GB under ~9¢ egress - far under typical egress class.",
+            "title": "Data Centers | free 100 GB then 5c/GB | Slid Phi Labs",
+            "description": "Compression economics for bulk/ops. Free first 100 GB suite job, then ~5c/GB under ~9c egress - far under typical egress class.",
             "dual_door": {
               "human": false,
               "agent": true
@@ -323,7 +323,7 @@
           "samples": {
             "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>SPL Pay Per Suite - encode | decode | folder | free 100 GB | Slid Phi Labs</title>\n<meta name=\"description\" content=\"On-site ",
             "title": "SPL Pay Per Suite - encode | decode | folder | free 100 GB | Slid Phi Labs",
-            "description": "On-site suite: browse data folder, encode/decode, download to your machine, recompress. Free first 100 GB then ~5¢/GB.",
+            "description": "On-site suite: browse data folder, encode/decode, download to your machine, recompress. Free first 100 GB then ~5c/GB.",
             "dual_door": {
               "human": false,
               "agent": true
@@ -426,9 +426,9 @@
           "issues": [],
           "notes": [],
           "samples": {
-            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:description\" content=\"Free HTML/CSS/JS/JSON compress demo. For bulk jobs: free first 100 GB on /pps, then ~5¢/GB under ~9¢ egress.\"/>\n<meta property=\"og:site_name\" content=\"Slid Phi Labs\"/>\n<meta property=\"og:type\" content=\"website\"/>\n<meta name=\"twitter:title\" content=\"Web compress free demo | Slid Phi Labs\"/>\n<meta name=\"twitter:descript",
+            "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta property=\"og:description\" content=\"Free HTML/CSS/JS/JSON compress demo. For bulk jobs: free first 100 GB on /pps, then ~5c/GB under ~9c egress.\"/>\n<meta property=\"og:site_name\" content=\"Slid Phi Labs\"/>\n<meta property=\"og:type\" content=\"website\"/>\n<meta name=\"twitter:title\" content=\"Web compress free demo | Slid Phi Labs\"/>\n<meta name=\"twitter:descript",
             "title": "Web compress free demo | Slid Phi Labs",
-            "description": "Free HTML/CSS/JS/JSON compress demo. For bulk jobs: free first 100 GB on /pps, then ~5¢/GB under ~9¢ egress.",
+            "description": "Free HTML/CSS/JS/JSON compress demo. For bulk jobs: free first 100 GB on /pps, then ~5c/GB under ~9c egress.",
             "dual_door": {
               "human": false,
               "agent": true

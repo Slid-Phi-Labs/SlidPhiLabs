@@ -6,7 +6,7 @@
 - Open PR: https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/134
 - Branch name (remote):
 escue/grok-wip (commit family around 51f36d1e per product-priority)
-- Local
+- Local 
 escue/ tree may be absent - work from the PR diff.
 
 ## Operator choices (Corey)

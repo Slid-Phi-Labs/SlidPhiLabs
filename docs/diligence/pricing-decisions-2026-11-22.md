@@ -93,7 +93,7 @@ Claim checked: "parts sum $650; the bundle is $495 (24% off)."
 
 Recomputed from pricing.json: Chamber year $200 + Rider Solo year $120 +
 PSI Meter 1 seat year $250 + Warrant add-on year $80 = $650. Bundle $495.
-Discount = (650-495)/650 = 23.85%, stated as 24% off - correct rounding.
+Discount = (650−495)/650 = 23.85%, stated as 24% off - correct rounding.
 The live catalog blurb ("Parts $650; bundle $495"), /pricing, /products and
 the homepage all state it identically. The check script now asserts the
 parts-sum arithmetic from `math` keys so it cannot drift silently.

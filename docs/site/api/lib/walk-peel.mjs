@@ -254,7 +254,7 @@ export function priceWalkProgram(raw) {
   }
   const d1 = fitWalkConstMag(vals);
   if (d1) {
-    // Exact same-sign Δ is affine_i32 territory (Rust MDL); do not steal ramps.
+    // Exact same-sign delta is affine_i32 territory (Rust MDL); do not steal ramps.
     let mixed = false;
     for (let i = 1; i < d1.signs.length; i++) {
       if (d1.signs[i] !== d1.signs[0]) {

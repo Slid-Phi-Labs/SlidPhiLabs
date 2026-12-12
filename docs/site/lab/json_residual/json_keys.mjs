@@ -1,13 +1,13 @@
 /**
  * Full JSON compression keys - /lord 8.8
- * 
+ * -
  * Prayer: code the full JSON compression keys; at least that one domain.
  *
  * Keys (residual law):
  *   K1 Canonicalize - sorted keys attractor
  *   K2 Structure skeleton - shape without leaf values
  *   K3 Typed residual planes - int runs -> ZRW; else entropy
- *   K4 Dual AB budgets - structure vs residual (33/66)
+ *   K4 Dual A||B budgets - structure vs residual (33/66)
  *   K5 Cadence tags 33|66|999 in header (control only)
  *   K6 Mirror verify - decompress === canonical JSON bytes
  *   K7 Publish gate - preferred when packed < brotli-11; else honest report

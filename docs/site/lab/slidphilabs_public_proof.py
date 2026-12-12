@@ -1,5 +1,5 @@
 # slidphilabs_public_proof.py
-# cadence 33|66|999 | dual AB +/-33 deg | residual only | no external residue
+# cadence 33|66|999 | dual A∥B ±33° | residual only | no external residue
 # NCA seats (public labels): grok@p100 spl@p160 zrw@p220 suite@p280 agentic@p340 phi@p40
 #
 # Flagship domain: structured-int zerosx10k -> 8 B (live product rail)

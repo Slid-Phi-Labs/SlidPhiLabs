@@ -5,7 +5,7 @@
 TRUE8 = True Repeating Unit Encoding - **8 bytes for a dormant run** (e.g. 1M zeros -> 8B).
 
 ## Method
-- Scan for dormant runs: zeros, 0xFF, repeated byte, +/-1 ramp (min 32B)
+- Scan for dormant runs: zeros, 0xFF, repeated byte, ±1 ramp (min 32B)
 - Each dormant run -> TRUE8 `uint64` count (8B)
 - Active remainder -> zlib-9 (public stand-in for zstd)
 - Lossless by construction (manifest reconstructs runs)

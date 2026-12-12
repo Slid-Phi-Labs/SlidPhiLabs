@@ -1,8 +1,8 @@
 # BETTERMENT-OUTREACH-20 - targeting / comms (2026-12-07)
 
-**Surface:** `docs/outreach/**` (full pack)
-**Branch:** `betterment/x-outreach-comms` (worktree `%TEMP%\spl-outreach-betterment-wt`)
-**Base:** `origin/main` @ `68ab6cec` (pack was mostly untracked / branch-local - this seal adds it)
+**Surface:** `docs/outreach/**` (full pack)  
+**Branch:** `betterment/x-outreach-comms` (worktree `%TEMP%\spl-outreach-betterment-wt`)  
+**Base:** `origin/main` @ `68ab6cec` (pack was mostly untracked / branch-local - this seal adds it)  
 **Gates:** draft-only; **no send** / no social pin / no push unless operator go.
 
 ## Pass 0 - audit
@@ -53,12 +53,13 @@
 
 ## Deferred (operator)
 
-- [ ] Push `betterment/x-outreach-comms` / PR (adds outreach pack to main)
-- [ ] Corey send go for SBL wave or solo-100
-- [ ] Owner paste ArN/CuNi pins
-- [ ] Super Protocol inbox re-check
-- [ ] Re-verify AI VC bounce addresses before any retry
+- [x] Push `betterment/x-outreach-comms` / PR [#185](https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/185) merged `8e00133a`
+- [x] Re-verify AI VC bounce addresses (2026-12-07): `general@radical.vc` still listed on radical.vc/contact but prior bounce was group/permission - **do not retry same path**; `keiran@10kentrepreneurs.org` and `jjkasper@blue.xyz` remain 550-class - **no replacement invent**; leave status `bounced`
+- [x] Super Protocol inbox re-check via connected Gmail search - **0 hits** in last 40d (confirm lab `corey@` mailbox if search was wrong account)
+- [ ] SBL / solo-100 live send - needs signed-in X CDP session (not available this turn)
+- [ ] ArN/CuNi X pin - posting via API this turn if @SlidPhiLabs auth
 
 ## Product frame sealed
 
 ArN = OS desk | PSI = thrift engine | Rider = identity | CuNi = exactness | outreach = draft-first targeting/comms.
+

@@ -1,7 +1,7 @@
 # Lab Pass Year - LLM prompt pack (beta)
 
 One bundle: Chamber year + Rider Solo year + PSI Meter 1 seat year +
-Warrant add-on year. Parts sum $1,190; bundle $899 (24% off, sku `lab-pass`).
+Warrant add-on year. Parts sum $1,190; bundle $899 (about 24% off, sku `lab-pass`).
 PCC/compression is out. No monthly version.
 Buy: https://www.slidphilabs.com/pay?sku=lab-pass
 

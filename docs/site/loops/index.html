@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+  <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
+  <title>Measured Loops - Betterment and Hardening | Slid Phi Labs</title>
+  <meta name="description" content="Two measured loops for agent-built software: Betterment improves against a baseline; Hardening closes security holes with negative tests. Seals are derived from accepted passes, never typed in."/>
+  <link rel="canonical" href="https://www.slidphilabs.com/loops/"/>
+  <meta property="og:title" content="Measured Loops - Betterment and Hardening"/>
+  <meta property="og:description" content="Improvement and hardening loops whose pass counts are derived from clean, tested, journalled work."/>
+  <meta property="og:url" content="https://www.slidphilabs.com/loops/"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
+  <style>
+    .loop-split { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--l-rule); margin-top:1.5rem; background:var(--l-card); }
+    .loop-split section { padding:24px; }
+    .loop-split section + section { border-left:1px solid var(--l-rule); }
+    .loop-split h2 { margin-top:0; }
+    .loop-sequence { display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--l-rule); background:var(--l-ink); color:#fff; margin:1.25rem 0; }
+    .loop-sequence span { padding:14px 10px; font-family:var(--l-mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; }
+    .loop-sequence span + span { border-left:1px solid #45443f; }
+    .loop-check { border:1px solid var(--l-rule); background:var(--l-card); padding:20px; margin-top:1rem; }
+    .loop-toggles { display:grid; grid-template-columns:repeat(2,1fr); gap:10px 18px; margin:16px 0; }
+    .loop-toggles label { display:flex; gap:10px; align-items:flex-start; padding:11px; border:1px solid var(--l-hair); cursor:pointer; }
+    .loop-toggles input { margin-top:3px; accent-color:var(--l-signal); }
+    .loop-verdict { border-top:3px solid var(--l-signal); background:var(--l-paper-2); padding:16px; }
+    .loop-verdict.bad { border-top-color:var(--l-bad); }
+    .loop-verdict strong { display:block; font-size:1.35rem; margin-bottom:4px; }
+    .loop-evidence { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--l-rule); background:var(--l-card); margin-top:1rem; }
+    .loop-evidence div { padding:16px; }
+    .loop-evidence div + div { border-left:1px solid var(--l-rule); }
+    .loop-evidence strong { display:block; font-size:1.45rem; }
+    .loop-evidence span { color:var(--l-mut); font-size:.88rem; }
+    @media (max-width:780px) {
+      .loop-split, .loop-sequence, .loop-toggles, .loop-evidence { grid-template-columns:1fr; }
+      .loop-split section + section, .loop-evidence div + div { border-left:0; border-top:1px solid var(--l-rule); }
+      .loop-sequence span + span { border-left:0; border-top:1px solid #45443f; }
+    }
+  </style>
+</head>
+<body>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">Measured Loops | Betterment + Hardening</p>
+    <h1>Improvement you can recount.</h1>
+    <p class="lede">Betterment makes software measurably better. Hardening makes it measurably harder to break. Both use the same discipline: baseline first, one change at a time, tests before claims, and a seal derived from accepted passes.</p>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="#checker">Test the counting rule</a>
+      <a class="spl-btn spl-btn-line" href="mailto:corey@slidphilabs.com?subject=Measured%20Loops%20seat">Request a seat</a>
+      <a class="spl-btn spl-btn-line" href="/licensing">Licensing</a>
+    </p>
+
+    <div class="loop-split">
+      <section>
+        <p class="spl-kicker">Betterment Loop</p>
+        <h2>Better, against the same baseline</h2>
+        <p>Speed, cost, correctness, or scope - choose the metric before touching the code. Each pass changes one thing, reruns the tests and bench, and is kept only when the target metric improves without breaking the gates.</p>
+        <ul>
+          <li>Pass 0 audit before editing</li>
+          <li>Reproducible before/after ratios</li>
+          <li>Revert is a valid result</li>
+        </ul>
+      </section>
+      <section>
+        <p class="spl-kicker">Hardening Loop</p>
+        <h2>Closed, with a negative test</h2>
+        <p>Find the live surface, write the smallest probe that should be refused, close one hole, and prove the refusal. Positive tests alone do not count as security evidence.</p>
+        <ul>
+          <li>Auth, egress, secrets, runaway cost</li>
+          <li>One hole and one probe per pass</li>
+          <li>Residue named, never buried</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="loop-sequence" aria-label="Loop sequence">
+      <span>1 Audit</span><span>2 Baseline</span><span>3 One pass</span><span>4 Measure</span><span>5 Seal</span>
+    </div>
+
+    <h2 id="checker">Can this pass count?</h2>
+    <p>This is the same acceptance rule now enforced by both harnesses. Toggle the facts and watch the seal refuse to inflate itself.</p>
+    <section class="loop-check" aria-label="Accepted pass checker">
+      <div class="loop-toggles">
+        <label><input type="checkbox" id="hasBaseline" checked/> A baseline was recorded first</label>
+        <label><input type="checkbox" id="cleanTree" checked/> The working tree was clean when measured</label>
+        <label><input type="checkbox" id="headChanged" checked/> HEAD changed since the last accepted pass</label>
+        <label><input type="checkbox" id="testsPass" checked/> Tests and configured gates pass</label>
+        <label><input type="checkbox" id="benchPass" checked/> Benchmark exited successfully</label>
+        <label><input type="checkbox" id="oneChange" checked/> The pass changed one named thing</label>
+      </div>
+      <div class="loop-verdict" id="verdict" aria-live="polite">
+        <strong>Accepted pass</strong>
+        <span>It may increment the seal count.</span>
+      </div>
+    </section>
+
+    <h2>Evidence from the lab</h2>
+    <p>The latest internal fleet run audited 210 findings across the lab and landed 25 hardening and 25 betterment passes on verified-clean repositories. Dirty core trees were named as blocked instead of being silently swept into the count.</p>
+    <section class="loop-evidence" aria-label="Fleet evidence">
+      <div><strong>210</strong><span>grounded fleet findings</span></div>
+      <div><strong>25 + 25</strong><span>hardening and betterment passes</span></div>
+      <div><strong>0</strong><span>secret-pattern hits in landed diffs</span></div>
+      <div><strong>2</strong><span>harnesses now refusing fake seal counts</span></div>
+    </section>
+
+    <h2>Local by construction</h2>
+    <div class="spl-pair">
+      <section>
+        <h3>Your code stays yours</h3>
+        <p>Customer installations are independent: code, measurements, journals, and evidence stay in the customer's environment. No Slid Phi Labs account, hosted API, or telemetry dependency is required to run a loop.</p>
+      </section>
+      <section>
+        <h3>Closed commercial license</h3>
+        <p>The loop kernels and lens bundles are commercial software, not an open-core teaser. Historical published snapshots keep only the terms under which they were originally released.</p>
+      </section>
+    </div>
+
+    <h2>What a seal means</h2>
+    <div class="spl-prose spl-full">
+      <p>A seal is not a trophy and its number is not typed into a template. It is a derived count of accepted passes in a hash-chained journal, plus the before/after bench, test state, residue, and the exact reason any candidate pass was rejected.</p>
+      <p>If the tree is dirty, the head did not change, the suite is red, or the baseline is missing, the work may still be useful - but it does not count.</p>
+    </div>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="mailto:corey@slidphilabs.com?subject=Measured%20Loops%20pilot">Start with one repo</a>
+      <a class="spl-btn spl-btn-line" href="/atlas/">See ATLAS</a>
+    </p>
+  </main>
+  <script src="/assets/chrome.js?v=59" defer></script>
+  <script>
+    const verdict = document.getElementById("verdict");
+    const checks = [
+      ["hasBaseline", "No baseline: run baseline before any pass can count."],
+      ["cleanTree", "Dirty tree: this can be journalled as an attempt, but it never increments the seal."],
+      ["headChanged", "Duplicate HEAD: measuring the same commit again is not another pass."],
+      ["testsPass", "Red tests or gates: diagnose it, but do not count it."],
+      ["benchPass", "Bench failed: a missing measurement is not an improvement."],
+      ["oneChange", "Mixed change: split it until cause and effect can be named."]
+    ];
+    function paint() {
+      const failed = checks.find(([id]) => !document.getElementById(id).checked);
+      verdict.classList.toggle("bad", Boolean(failed));
+      verdict.querySelector("strong").textContent = failed ? "Does not count" : "Accepted pass";
+      verdict.querySelector("span").textContent = failed ? failed[1] : "It may increment the seal count.";
+    }
+    checks.forEach(([id]) => document.getElementById(id).addEventListener("change", paint));
+    paint();
+  </script>
+</body>
+</html>

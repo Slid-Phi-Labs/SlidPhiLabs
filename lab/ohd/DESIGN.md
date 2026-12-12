@@ -26,7 +26,7 @@
 ```
 Input bytes
   -> cheap peek (features only; no encode)
-  -> ordered seat try-list (registry  available binaries  caps)
+  -> ordered seat try-list (registry ∩ available binaries ∩ caps)
   -> for each seat: encode -> decode -> cmp(raw)
        keep DECODE_OK + shrinks-vs-raw
   -> pick smallest packed; tie -> scout

@@ -1,15 +1,20 @@
-# Pin drafts - ArN then CuNi (owner paste; not posted)
+# Pin drafts - ArN then CuNi
 
-Tokens first. Peg: 1 token = $0.01. Draft only until Corey says pin.
+Tokens first. Peg: 1 token = .01.
 
-## X pin (@SlidPhiLabs)
+## X pin (@SlidPhiLabs) - POSTED 2026-12-07
 
-ArN first: lab meter OS for agent spend. Team **7,900 tokens ($79)/mo**. Pilot `SPL-ArN-pilot2026` -> 2,000 tokens ($20) via slidphilabs.com/claim.
-Then CuNi: one source -> Python/Go/JS match or refuse. Studio $0 | check from ~5 tokens ($0.05); 100 free checks/mo.
+Post id: 2129832091680424125
+URL: https://x.com/SlidPhiLabs/status/2129832091680424125
+
+Posted text (ASCII arrows):
+
+ArN first: lab meter OS for agent spend. Team 7,900 tokens ()/mo. Pilot SPL-ArN-pilot2026 -> 2,000 tokens () via slidphilabs.com/claim.
+Then CuNi: one source -> Python/Go/JS match or refuse. Studio free.
 https://www.slidphilabs.com | https://spl-arn.fly.dev
 
-## LinkedIn featured / about lead
+## LinkedIn featured / about lead - still owner paste
 
 Product line: **ArN** (product OS + meter tokens) | **CuNi** (cross-language exactness).
-ArN Team **7,900 tokens ($79)/mo** or **79,000 ($790)/yr**. CuNi Studio free; closed-app grant separate (cite pricing.json - do not invent).
+ArN Team **7,900 tokens ()/mo** or **79,000 ()/yr**. CuNi Studio free; closed-app grant separate (cite pricing.json - do not invent).
 Book: https://www.slidphilabs.com/pricing.json | llms.txt when unsure.

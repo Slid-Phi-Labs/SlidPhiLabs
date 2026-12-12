@@ -61,3 +61,16 @@ def test_402_raises():
             assert pay.body["sku"] == "quikgater"
     finally:
         server.shutdown()
+
+
+def test_payment_required_preserves_non_utf8_error_body():
+    from io import BytesIO
+    from urllib.error import HTTPError
+    from unittest.mock import patch
+    import pytest
+
+    failure = HTTPError("http://localhost/", 402, "Payment Required", {}, BytesIO(b"price: " + bytes([255])))
+    with patch("urllib.request.urlopen", side_effect=failure), pytest.raises(lab.PaymentRequired) as error:
+        lab.call("check", {})
+    assert error.value.status == 402
+    assert error.value.body["raw"] == "price: \ufffd"

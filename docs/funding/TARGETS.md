@@ -20,7 +20,7 @@ Send `ONE_PAGER.md` only to people who asked or who Corey names. No spray. No "w
 
 | Program | Money | Why skip |
 |---------|-------|----------|
-| **NJ Innovation Fellows Cohort III** | $200k-$400k | **>=3 full-time founders.** We are one. Faking a team is fraud. Opens 9 Sep, due 4 Dec. $250 fee. Q&A inbox: NJInnovationFellows@njeda.gov - we may ask *eligibility* questions, we do not submit a 3-person fiction. |
+| **NJ Innovation Fellows Cohort III** | $200k-$400k | **≥3 full-time founders.** We are one. Faking a team is fraud. Opens 9 Sep, due 4 Dec. $250 fee. Q&A inbox: NJInnovationFellows@njeda.gov - we may ask *eligibility* questions, we do not submit a 3-person fiction. |
 | **CSIT Clean Tech Seed** | $75k | Wrong industry (clean tech / GHG). |
 | **CSIT SBIR Direct** | $25k | Needs an active federal Phase I. We do not have one. |
 

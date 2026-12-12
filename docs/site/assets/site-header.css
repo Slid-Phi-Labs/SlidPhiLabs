@@ -95,6 +95,26 @@ header.site-nav .nav-cta {
   align-items: center;
   flex-shrink: 0;
 }
+header.site-nav .spl-token-meter {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--sh-line-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--sh-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header.site-nav .spl-token-meter:hover {
+  border-color: var(--sh-teal);
+  color: var(--sh-white);
+}
 header.site-nav .btn {
   display: inline-flex;
   align-items: center;

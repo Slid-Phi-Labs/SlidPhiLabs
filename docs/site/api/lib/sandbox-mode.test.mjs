@@ -46,7 +46,7 @@ test("would-be cents run the real quote math, not byte length", () => {
   const half = dryRun({ task: "x", items: [{ name: "mid", bytes: 0.5 * GB }] });
   assert.equal(half.quotes[0].would_be_cents, computeQuote({ bytes: 0.5 * GB }).amount_cents);
   assert.equal(half.quotes[0].would_be_cents, 0);
-  // 2 GB in: over first 1 GB at 5¢/GB - matches production quote.
+  // 2 GB in: over first 1 GB at 5c/GB - matches production quote.
   const two = dryRun({ task: "x", items: [{ name: "big", bytes: 2 * GB }] });
   const expect2 = computeQuote({ bytes: 2 * GB }).amount_cents;
   assert.equal(two.quotes[0].would_be_cents, expect2);

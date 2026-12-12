@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.slidphilabs.com/acn-protocol/schemas/memory-record.json",
+  "title": "Governed memory record (psi persist/memory_store.py validate_record)",
+  "type": "object",
+  "required": ["d", "c", "o"],
+  "properties": {
+    "d": { "type": "string", "minLength": 1 },
+    "c": { "type": "string", "minLength": 1 },
+    "o": { "type": "string", "minLength": 1 },
+    "v": { "type": "integer", "enum": [1, 2] },
+    "id": { "type": "string" },
+    "s": { "type": "string" },
+    "t": { "type": "string" },
+    "x": { "type": "string" },
+    "f": { "type": "number", "minimum": 0, "maximum": 1 },
+    "sup": { "type": "string" }
+  },
+  "additionalProperties": false
+}

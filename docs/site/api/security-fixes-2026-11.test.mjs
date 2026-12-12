@@ -74,7 +74,7 @@ test("C1: email inside a signed claim no longer grants owner gratis", () => {
 });
 
 test("C1: claims minted by the retired email lane are revoked", () => {
-  const old = signClaim({ order_id: "o3", sku: "lab-pass", email: "owner@example.com", tx: "owner-gratis", network: "owner", amount_cents: 49500 });
+  const old = signClaim({ order_id: "o3", sku: "lab-pass", email: "owner@example.com", tx: "owner-gratis", network: "owner", amount_cents: 89900 });
   assert.deepEqual(verifyClaim(old.token), { ok: false, error: "claim_revoked" });
 });
 

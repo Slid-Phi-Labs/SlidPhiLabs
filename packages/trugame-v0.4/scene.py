@@ -1,7 +1,10 @@
 from dataclasses import dataclass, field
 from typing import Dict
 from pathlib import Path
-from .ecs import WorldECS, Transform, Mesh
+if __package__:
+    from .ecs import WorldECS, Transform, Mesh
+else:
+    from ecs import WorldECS, Transform, Mesh
 
 @dataclass
 class Scene:

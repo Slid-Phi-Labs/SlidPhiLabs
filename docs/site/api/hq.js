@@ -22,7 +22,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { validateSlug } from "./lib/hq-slug.mjs";
 import {
   appendCoord,
@@ -34,11 +33,12 @@ import { createAgentRegistry, RISK_TIERS } from "./lib/hq-agents.mjs";
 import { createApprovalQueue } from "./lib/hq-approvals.mjs";
 import { checkKill } from "./lib/hq-kill.mjs";
 import { createRunManager, createFileStore } from "./lib/async-runs.mjs";
+import { createRunExecutor } from "./lib/run-executor.mjs";
+import { detectLoops } from "./lib/loop-breaker.mjs";
+import { stripeKeyMode, stripePriceBook, stripeSecret } from "./lib/payments-rails.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HQ_PRICE_CENTS = 2999;
 const HQ_INTERVAL = "month";
-const HQ_LOOKUP_KEY = "spl_hq_month";
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const TOKEN_RE = /^[0-9a-f]{64}$/;
@@ -90,21 +90,10 @@ export function sessionAlreadyUsed(sessionId) {
   return false;
 }
 
-/** Stripe price id for AgentHQ from stripe-prices.json (test/live by env). */
-export function lookupHqPriceId() {
-  try {
-    const raw = JSON.parse(
-      fs.readFileSync(path.join(__dirname, "lib", "stripe-prices.json"), "utf-8")
-    );
-    const section = process.env.STRIPE_MODE === "live" ? raw.live : raw.test;
-    const entry = section && section["hq-month"];
-    const id = entry && entry.price;
-    if (typeof id === "string" && id.startsWith("price_")) return id;
-    if (entry && entry.lookup_key === HQ_LOOKUP_KEY && id) return id;
-    return null;
-  } catch {
-    return null;
-  }
+/** Stripe Price for AgentHQ in the same mode as the checkout credential. */
+export function lookupHqPriceId(mode = stripeKeyMode()) {
+  const id = stripePriceBook()?.[mode]?.["hq-month"]?.price;
+  return typeof id === "string" && /^price_[A-Za-z0-9]+$/.test(id) ? id : null;
 }
 
 /** Pure builder: subscription checkout params for an HQ claim. Tested. */
@@ -137,12 +126,8 @@ export function buildHqCheckoutParams({ origin, slug, email, priceId }) {
   return params;
 }
 
-function stripeKey() {
-  return process.env.STRIPE_SECRET_KEY || process.env.STRIPE_RESTRICTED_KEY || "";
-}
-
 async function stripeFetch(pathname, params, method = "POST") {
-  const key = stripeKey();
+  const key = stripeSecret();
   if (!key) return { ok: false, reason: "no_key" };
   const url = `https://api.stripe.com/v1${pathname}${
     method === "GET" ? `?${params.toString()}` : ""
@@ -169,7 +154,7 @@ export async function createCheckoutSession({ origin, slug, email }) {
 }
 
 export async function retrieveCheckoutSession(sessionId) {
-  if (!/^cs_[A-Za-z0-9]+$/.test(String(sessionId || ""))) {
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(String(sessionId || ""))) {
     return { ok: false, reason: "bad_session_id" };
   }
   const r = await stripeFetch(`/checkout/sessions/${sessionId}`, new URLSearchParams(), "GET");
@@ -279,9 +264,26 @@ function approvalsFor(slug) {
   q.load();
   return q;
 }
+function hqLoopTripped(spec) {
+  const trace = Array.isArray(spec && spec.trace) ? spec.trace
+    : Array.isArray(spec && spec.steps) ? spec.steps : null;
+  if (!trace || !trace.length) return false;
+  const r = detectLoops({ trace });
+  return !!(r && r.ok && r.tripped);
+}
+// Registry fns receive spec.args (run-executor contract), not the spec.
+async function hqEcho(args) {
+  return { receipts: [{ ok: true, echoed: args !== undefined ? args : {} }] };
+}
 function runsFor(slug) {
   return createRunManager({
     store: createFileStore({ path: path.join(dataDir(), `${slug}.runs.json`) }),
+    // Offline echo-only executor (fail-closed unknown_fn) with the
+    // LoopBreaker wired as the per-attempt kill check.
+    executor: createRunExecutor({
+      registry: { echo: hqEcho },
+      isKilled: (spec) => hqLoopTripped(spec),
+    }),
   });
 }
 /** Shared owner gate for control-tower actions; sends and returns rec/null. */
@@ -441,7 +443,7 @@ export default async function hqHandler(req, res) {
   const TOWER = new Set([
     "agents_list", "agents_register", "agents_set_tier", "agents_kill",
     "agents_revoke", "agents_revive", "runs_list", "run_submit",
-    "run_approve", "run_reject", "run_kill", "approvals_list",
+    "run_approve", "run_reject", "run_kill", "run_execute", "run_complete", "approvals_list",
     "incidents_list", "incident_open", "incident_resolve", "kill_status",
   ]);
   if (TOWER.has(action)) {
@@ -515,6 +517,25 @@ export default async function hqHandler(req, res) {
       return libOut(moved, { approval: decided.approval });
     }
     if (action === "run_kill") return libOut(runsFor(slug).killRun(body.run_id));
+    if (action === "run_execute") {
+      // Fail-closed HQ gates preserved: ownerGate above already ran, and
+      // the global/agent kill verdict still blocks execution.
+      const verdict = checkKill({ settings: rec.settings || {} });
+      if (verdict.killed) return send(res, 403, { ok: false, reason: verdict.reason });
+      const mgr = runsFor(slug);
+      const before = mgr.pollRun(body.run_id);
+      const spec = before && before.ok ? before.run.spec : null;
+      if (spec && hqLoopTripped(spec)) {
+        const killed = mgr.killRun(body.run_id);
+        return killed && killed.ok
+          ? send(res, 400, { ok: false, reason: "loop_detected", slug, run: killed.run })
+          : libOut(killed);
+      }
+      return libOut(await mgr.executeRun(body.run_id));
+    }
+    if (action === "run_complete") {
+      return libOut(runsFor(slug).completeRun(body.run_id, body.result || {}));
+    }
     if (action === "approvals_list") {
       return send(res, 200, { ok: true, slug, approvals: approvalsFor(slug).listApprovals() });
     }

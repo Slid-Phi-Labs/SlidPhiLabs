@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
+  <title>Conductor - task receipts and the review gate | Slid Phi Labs</title>
+  <meta name="description" content="Conductor is the task lifecycle and diff review gate inside an Agent Commerce Network run: intent to approved or rejected, every transition sealed with a SHA-256 digest."/>
+  <link rel="canonical" href="https://www.slidphilabs.com/conductor"/>
+  <meta property="og:title" content="Conductor - task receipts and the review gate"/>
+  <meta property="og:url" content="https://www.slidphilabs.com/conductor"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <meta property="og:description" content="Conductor is the task lifecycle and diff review gate inside an Agent Commerce Network run: intent to approved or rejected, every transition sealed with a SHA-256 digest."/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Conductor - task receipts and the review gate"/>
+  <meta name="twitter:description" content="Conductor is the task lifecycle and diff review gate inside an Agent Commerce Network run: intent to approved or rejected, every transition sealed with a SHA-256 digest."/>
+  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Conductor - task receipts and the review gate | Slid Phi Labs","description":"Conductor is the task lifecycle and diff review gate inside an Agent Commerce Network run: intent to approved or rejected, every transition sealed with a SHA-256 digest.","url":"https://www.slidphilabs.com/conductor","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=54"/>
+</head>
+<body>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">Conductor | task lifecycle + review gate | an Agent Commerce Network stage</p>
+    <h1>Every task leaves a receipt. Conductor seals the whole run.</h1>
+    <p class="lede">Conductor is the stage of an Agent Commerce Network run that carries a piece of work from intent to a verdict - and seals a reproducible receipt for the whole run. Rider says who acts. Warrant caps what they may do. Conductor records that the work moved, and that the diff was checked before anything shipped.</p>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="/acn">Read the ACN spec -></a>
+      <a class="spl-btn spl-btn-line" href="/products">See all products</a>
+    </p>
+<section class="spl-prose spl-full" id="what-conductor" aria-labelledby="what-conductor-h">
+<h2 id="what-conductor-h">What Conductor is</h2>
+  <p>Conductor is a deterministic state machine for worker tasks: intent -> pushed -> in review -> approved or rejected. Every transition appends a receipt carrying a SHA-256 digest, so the full lifecycle is auditable offline. A task that never reaches approved never ships, and the record shows exactly where it stopped.</p>
+  <p>The default store is offline and in memory, with counter-based task ids and slug branches per task. Real executors and branches plug in through adapters. Every entry returns a fail-closed envelope - ok or an error - and never throws on bad input.</p>
+</section>
+    <div class="spl-prose spl-full">
+      <h2>The review gate</h2>
+      <p>Before a task is approved, the review gate reads the worker diff. The default gate is pure heuristics over the diff text and optional file stats - no models, no network - and returns one of three verdicts: approve, review, or block. Its default limits are 10 files, 500 additions, 500 deletions. A real judge plugs in through an injectable hook; the null default skips it. A diff the gate blocks stays blocked, with the findings on the record.</p>
+      <h2>The MCP door</h2>
+      <p>Agents reach Conductor through the <code>spl_conductor</code> door: intent, list, get, push, review, approve, reject, diff_stat, card. Offline in memory by default. In an ACN run, Conductor joins when the run spec carries a <code>conductorTask</code> or a <code>conductorReview</code>, and seals the run receipt at the end.</p>
+      <h2>What it is / what it isn't</h2>
+      <p><strong>What it is:</strong> A receipt-sealed task lifecycle and a diff review gate, running as a stage inside an Agent Commerce Network run. The receipt proves the transitions happened, in order, with digests.</p>
+      <p><strong>What it isn't:</strong> Not a standalone priced product - no standalone price is published. Not a project manager, and not proof the work was correct: the gate checks the diff against its limits and heuristics, it does not certify the result.</p>
+      <p>Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial.</p>
+    </div>
+  </main>
+  <script src="/assets/chrome.js?v=54" defer></script>
+</body>
+</html>

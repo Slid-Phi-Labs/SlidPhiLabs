@@ -57,7 +57,7 @@ One concrete gap per micro-cycle. No drive-by refactors.
 
 ## 3. Product attack queue (one at a time)
 
-**Rule:** finish current product's Wave A (+ Wave B until SUE >=70 or blocked) before starting the next.  
+**Rule:** finish current product's Wave A (+ Wave B until SUE ≥70 or blocked) before starting the next.  
 **Priority:** weakest first, then revenue/lead surfaces, then the CuNi arm cluster as a batch pattern.
 
 ### Tier 0 - Weak / bottom (raise floor)
@@ -131,7 +131,7 @@ Peek-only watchers; interactive drain only for owning peer.
 4. **Prove locally** (tests / doctor) - no spend.  
 5. **Re-score P.**  
 6. **Receipt -> peer** with before/after.  
-7. If P >=70 (M1 product bar) **or** blocked -> next product.  
+7. If P ≥70 (M1 product bar) **or** blocked -> next product.  
 8. Every 5 products: full `python gid/sue.py` + update this plan's scoreboard stub.
 
 **Gates (never violate):** no spend | no external spam sends | no deploy | no commit/push unless Corey says | no `stash -u` / shared reset.

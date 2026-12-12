@@ -93,7 +93,7 @@ Each commercial package should expose:
 
 **Canonical suite (must match API + MCP + npm):** unpaid **1 GB free once per address (lifetime)** | then **$0.05/GB** | bulk **$0.04/GB** | min **$0.05**.
 
-## Handoff | This Grok <-> Other Grok
+## Handoff | This Grok ↔ Other Grok
 
 ### This Grok (session) **did / owns**
 - Stripe Payment Links split per SKU (no shared $199 link)

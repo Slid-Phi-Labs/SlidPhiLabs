@@ -65,5 +65,5 @@ Update the CSV after each attempt. Do not invent reply history.
 
 ## Owner
 
-Corey / Slid Phi Labs | corey@slidphilabs.com | @SlidPhiLabs
+Corey / Slid Phi Labs | corey@slidphilabs.com | @SlidPhiLabs  
 Pack drafted 2026-12-03. **0 sent.** Betterment hygiene 2026-12-07.

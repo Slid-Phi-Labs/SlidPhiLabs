@@ -1,8 +1,8 @@
 # Slid Phi Labs - YC-safe coverage rewrite (tied to live facts)
 
-Derived from the LettsCore-style narrative. Soft "years" claims removed.
-Every architecture claim below maps to a **live URL, healthz flag, meter, or entity fact**.
-Checked against `https://spl-arn.fly.dev/healthz` -> `ok: true`, `version: "0.9.8-os"` (2026-12-04).
+Derived from the LettsCore-style narrative. Soft "years" claims removed.  
+Every architecture claim below maps to a **live URL, healthz flag, meter, or entity fact**.  
+Checked against `https://spl-arn.fly.dev/healthz` -> `ok: true`, `version: "0.9.8-os"` (2026-12-04).  
 **Not submitted anywhere by default.**
 
 ---
@@ -38,12 +38,12 @@ Protocols on the wire (not slideware): **MCP** `POST /mcp` with OAuth 2.1 + PKCE
 
 Training-time alignment shapes tendencies. This stack encodes **rules and receipts at run time**, independent of whichever model sits underneath:
 
-1. **ArN** - the chassis / product OS desk. Passport identity. **MandateChain** (`arn.mandate_chain.v1`, `/api/grants`). Outcome Bonds. Human-in-the-loop.
-2. **PSI** - thrift & memory engine under the OS. Pinned corpus `psi_corpus_2026-11-30` (39 real sessions): cache hit **~95.81%** and cost-basis **~84.82%** as **separate** headlines (weights disclosed: cached=0.1x, output=3x). Never blend into one vanity percent. Doctor / scoreboard culture on `/persist`.
-3. **Rider / Interlink** - signed agent identity (JWKS); not a `.env` pretending to be a principal.
-4. **Tollkeeper + Warrant** - tool/action policy and spend-limit / receipt path.
-5. **PERsiST + AgentHQ** - governed memory and control-tower surfaces inside the OS.
-6. **AwLPay + x402 + Stripe** - humans and agents pay on different rails; checkout via lab payments.
+1. **ArN** - the chassis / product OS desk. Passport identity. **MandateChain** (`arn.mandate_chain.v1`, `/api/grants`). Outcome Bonds. Human-in-the-loop.  
+2. **PSI** - thrift & memory engine under the OS. Pinned corpus `psi_corpus_2026-11-30` (39 real sessions): cache hit **~95.81%** and cost-basis **~84.82%** as **separate** headlines (weights disclosed: cached=0.1x, output=3x). Never blend into one vanity percent. Doctor / scoreboard culture on `/persist`.  
+3. **Rider / Interlink** - signed agent identity (JWKS); not a `.env` pretending to be a principal.  
+4. **Tollkeeper + Warrant** - tool/action policy and spend-limit / receipt path.  
+5. **PERsiST + AgentHQ** - governed memory and control-tower surfaces inside the OS.  
+6. **AwLPay + x402 + Stripe** - humans and agents pay on different rails; checkout via lab payments.  
 7. **CuNi** - exactness gate: one source, identical stdout across the catalog, or **refuse**. Seven arms (Studio, Bank, Audit, Onchain, Exactness, Transparency, Tap); trunk `cuni check`.
 
 Portable governance: update mandates and budgets without retraining weights. Audit the control layer without opening the model. That maps to how enterprises ask for accountability under emerging rules (including regimes like the EU AI Act) - as **architecture**, not as a self-issued compliance badge.
@@ -70,8 +70,8 @@ CIOs and risk owners are shifting from "what can AI do?" to "how do we ensure it
 
 ## What to watch
 
-- Strangers completing register -> workspace -> pilot redeem -> first mandated step on ArN
-- MandateChain + thrift receipts under real team budgets
+- Strangers completing register -> workspace -> pilot redeem -> first mandated step on ArN  
+- MandateChain + thrift receipts under real team budgets  
 - Distribution without splitting the product: **one desk, one ledger, one mandate trail** (`/persist` stays the PSI engine shop; day-to-day life is ArN)
 
 The control space will get crowded. Depth shows up in **healthz, llms.txt, and honest meters** - not in press adjectives.
@@ -94,6 +94,6 @@ Pilot: SPL-ArN-pilot2026 | 2000 tokens / $20
 Revenue 30d: $0
 ```
 
-**Strip for lab channels:** LettsCore / LettsGroup promotional closers.
-**YC answers:** `YC_W27_REAPPLY_ARN.md` | paste pack `%TEMP%\yc-reapply\PASTE-PACK.txt`
+**Strip for lab channels:** LettsCore / LettsGroup promotional closers.  
+**YC answers:** `YC_W27_REAPPLY_ARN.md` | paste pack `%TEMP%\yc-reapply\PASTE-PACK.txt`  
 **Fact-check:** `LETTSCORE-SLIDPHI-COVERAGE-FACTCHECK.md`

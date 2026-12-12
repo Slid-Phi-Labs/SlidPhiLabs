@@ -16,7 +16,7 @@ track; append-only, `rubric:"SCA"`, `vuln_coverage` added), `evidence/`.
 ## What counts as inventory
 
 Per product (registry `name`+`path`): manifests in the product dir; if
-none, the **first ancestor <=4 up** containing any manifest (shared
+none, the **first ancestor ≤4 up** containing any manifest (shared
 manifests are named in evidence - e.g. the many `docs/site/api/lib`
 products are scored on the shared `docs/site` manifest set, honestly
 identical). No recursive crawl: subdir manifests of a product are out of
@@ -69,7 +69,7 @@ advisory DB exists. SCA never saturates silently.
 
 ## Gates (contract §4, adapted prefixes only)
 
-`PASS` >=80 with zero critical FAIL/UNVERIFIED and zero UNVERIFIED at all;
+`PASS` ≥80 with zero critical FAIL/UNVERIFIED and zero UNVERIFIED at all;
 `WARN` 50-79 or any non-critical UNVERIFIED (S-6 makes WARN the current
 ceiling); `FAIL` <50 or any critical FAIL/UNVERIFIED. Standings show
 `score (verified n/6)`. Evidence kinds: `measured`=full, `documented`=

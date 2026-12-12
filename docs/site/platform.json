@@ -2,14 +2,15 @@
   "ok": true,
   "name": "Slid Phi Labs",
   "version": "2.2.0",
-  "updated": "2026-11-27",
+  "updated": "2026-12-02",
   "site": "https://www.slidphilabs.com",
-  "mission": "Build tools that check: same result or refuse, sealed or not open, signed or not trusted, measured or not claimed.",
+  "mission": "Build tools that check: same result or refuse, sealed or not open, signed or not trusted, measured or not claimed. Publish the finest agent-facing information on the public web.",
   "slogan": "Same result or refuse",
-  "lead_product": "psi",
+  "lead_product": "arn",
   "cash_product": "pcc-pro",
+  "agent_os": "https://spl-arn.fly.dev",
   "pricing_sot": "https://www.slidphilabs.com/pricing.json",
-  "one_liner": "Tools that check. PSI first (Meter $79/seat/mo | Org $199 | Embed $990/product/yr), then Rider Solo $12-Fleet $199. CuNi 0.10.2, 53 targets, Studio $0. Warrant $8/mo Solo add-on ($80/yr), included in Team and Fleet, no standalone SKU. Tollkeeper meters ten live tools. PCC metered $0.25/GB after 1 GB once per address, Pro $25/mo (board 51,498,645). TNSSRC 0.1.0 grant $369 (founding $190 / 3+ $390). Chamber $20/$200. pulsar closed embed $490. AwLPay 0.5% with no fixed fee. Stripe / x402.",
+  "one_liner": "Tools that check. ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr). CuNi co-lead (Studio $0; check $0.05). Rider Solo $12-Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $20/$200. PCC $0.25/GB after 1 GB once per address. AwLPay 0.5% free tier.",
   "auth": {
     "signup": "https://www.slidphilabs.com/signup",
     "login": "https://www.slidphilabs.com/login",
@@ -58,7 +59,7 @@
       },
       "pricing": {
         "trial": "24-hour try, then a cloak license",
-        "open_policy": "keys_only \u2014 already-sealed blobs do not expire",
+        "open_policy": "keys_only - already-sealed blobs do not expire",
         "chamber-month": "$20 / month cloak license",
         "chamber-year": "$200 / year cloak license"
       }
@@ -87,16 +88,20 @@
     "agent_platform": {
       "products": [
         "PSI",
+        "ArN",
         "Agent-Rider",
         "CuNi",
-        "Warrant"
+        "Warrant",
+        "Tollkeeper"
       ],
       "also": [
         "Quikgater",
-        "ArP"
+        "ArP",
+        "AgentHQ"
       ],
       "lead": "PSI",
-      "note": "Lead order: PSI, then Rider."
+      "agent_os": "https://spl-arn.fly.dev",
+      "note": "Lead order: PSI, then Rider. ArN is the product OS (0.9.8-os live: Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Lab meter tokens 1=$0.01; packs arn-tokens-1k/10k/100k."
     },
     "toy_store": {
       "name": "Toy Store",
@@ -134,5 +139,9 @@
   "contact": {
     "email": "corey@slidphilabs.com",
     "x": "https://x.com/slidphilabs"
-  }
+  },
+  "lead_order": [
+    "arn",
+    "cuni"
+  ]
 }

@@ -1074,7 +1074,7 @@ Seal: `SlidPhiLabs/docs/lab-ledger/BETTERMENT-LAB-44.md` - landed + deployed
 ## slid-llm tokens-first branch (branch betterment/slid-llm-tokens-first)
 
 - d4575c70 fix(slid-llm): 0.2.2 tokens-first - peg ASCII, tests green
-- fddf395d fix(slid-llm): 0.2.2 tokens-first pricing (1 ARN  .01)
+- fddf395d fix(slid-llm): 0.2.2 tokens-first pricing (1 ARN ≡ .01)
 - 0440b5d8 betterment(slid-llm): x37 price honesty + ArN/PSI engine framing (0.2.1) (#177)
 - 43778eaa fix(site): last-pass price honesty - all surfaces match locked book (#175)
 - 79e99e6d feat(site): claim SPL-ArN-pilot2026 $20 tokens on /claim and /pay (#174)
