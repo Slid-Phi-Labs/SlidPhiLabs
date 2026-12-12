@@ -18,7 +18,7 @@
     <p class="spl-kicker">Blue teams | PqueC protection as a service</p>
     <h1>Slid Phi Sentinel Gate</h1>
     <p class="lede">A blue team holds the protected doors. The red probe is our list, run on this host.</p>
-    <p>TRAFFIC checks for a Rider credential on the credential doors: warrant, chamber, rider, direct messages, and the other protected prefixes. EDGE checks the host before a proxied fetch. The public meter at /api/compress and the MCP card stay open, and a paid call still answers 402 when payment is missing. PASSPORT and SEAL stay in rider-pq-sentinels. This page does not run ML-DSA or ML-KEM. module_certificate is null. The gate is not a FIPS 140-3 module.</p>
+    <p>TRAFFIC checks for a Rider credential on the credential doors: warrant, chamber, rider, direct messages, and the other protected prefixes. A non-empty x-agent-rider or Authorization header opens that door. The value probe passes. The check does not verify a signature, an expiry, or a revocation list. EDGE checks the host before a proxied fetch and does not resolve DNS. The public meter at /api/compress and the MCP card stay open, and a paid call still answers 402 when payment is missing. PASSPORT and SEAL stay in rider-pq-sentinels. This page does not run ML-DSA or ML-KEM. module_certificate is null. The gate is not a FIPS 140-3 module.</p>
     <p>No fee is set for a pilot.</p>
     <p>
       <button type="button" id="run-red">Run the red team</button>
@@ -52,6 +52,39 @@
       </table>
     </div>
     <p id="demo-status" role="status">Baked receipt: 11 probes. Press the button to run them on this host.</p>
+    <h2 id="duplicate">Duplicate this flow</h2>
+    <p>The measured record is <a href="/sentinel/process.json">/sentinel/process.json</a>. Run the same checks on the host you are copying. A step that does not match is a failed process.</p>
+    <ol>
+      <li>GET /healthz. Require pq_sentinels true, TRAFFIC and EDGE, and module_certificate null.</li>
+      <li>POST /api/compress with a tiny body and no key. Require 402 tool_called_only. A 403 on this path means the meter was closed. That failed deploy 49019657881.</li>
+      <li>POST /api/pcc with no credential. Require 403 rider_credential_required.</li>
+      <li>GET /mcp and GET /pay. Require 200.</li>
+      <li>GET /api/sentinel-demo. Require ok true and held equal to probes.</li>
+      <li>Run node scripts/smoke.mjs against the host. Require the line smoke passed.</li>
+    </ol>
+    <div style="overflow-x:auto">
+      <table>
+        <caption>What worked and what did not, measured 2026-12-12</caption>
+        <thead>
+          <tr>
+            <th scope="col">Process</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Smoke on www and on spl-slidphilabs.fly.dev</td><td>pass</td></tr>
+          <tr><td>POST /api/compress</td><td>402 tool_called_only</td></tr>
+          <tr><td>POST /api/pcc with no credential</td><td>403</td></tr>
+          <tr><td>GET /mcp and GET /pay</td><td>200</td></tr>
+          <tr><td>Red probe, 11 of 11</td><td>pass</td></tr>
+          <tr><td>rider-pq-sentinels 0.2.0 pytest</td><td>45 passed</td></tr>
+          <tr><td>Fly deploy 49020766705</td><td>pass</td></tr>
+          <tr><td>Fly deploy 49019657881 smoke</td><td>fail, compress returned 403</td></tr>
+          <tr><td>Docker Cloud image build 49020766708</td><td>fail, concurrent build limit 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The failed compress close is why /api/compress and /mcp stay off the credential list. The Docker Cloud builder is no longer the image step. That image change is not re-measured until the next push to main.</p>
   </main>
   <script>
     document.getElementById("run-red").addEventListener("click", async () => {
