@@ -14,6 +14,11 @@ const DB = (
   "$1-$2-$3-$4-$5"
 );
 
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
+
+/** M9: Notion page creation — 10/hour per IP. No captcha exists in-repo (see fix log). */
+const formLimiter = createRateLimiter({ limit: 10, windowMs: 3_600_000 });
+
 function json(res, status, body) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json");
@@ -29,6 +34,8 @@ export default async function handler(req, res) {
     return res.end();
   }
   if (req.method !== "POST") return json(res, 405, { error: "POST only" });
+  const rl = formLimiter.check(clientIp(req));
+  if (!rl.ok) return json(res, 429, { ok: false, error: "rate_limited", retry_after_ms: rl.retryAfterMs });
 
   let body = req.body;
   if (typeof body === "string") {

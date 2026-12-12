@@ -9,6 +9,10 @@
  * - no Smart Box, no residual coeffs, no living shard names
  */
 import { createHash, randomUUID } from "node:crypto";
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
+
+/** M9: Notion logging on POST — 10/hour per IP. GET verification is unmetered. */
+const formLimiter = createRateLimiter({ limit: 10, windowMs: 3_600_000 });
 
 const SEED_BYTES = 33;
 const TOKEN_PREFIX = "SPL-JOIN-";
@@ -190,6 +194,8 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     return json(res, 405, { ok: false, error: "method_not_allowed", try: "POST /api/join-work" });
   }
+  const rl = formLimiter.check(clientIp(req));
+  if (!rl.ok) return json(res, 429, { ok: false, error: "rate_limited", retry_after_ms: rl.retryAfterMs });
 
   let body;
   try {

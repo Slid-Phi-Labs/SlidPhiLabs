@@ -3,6 +3,10 @@
  * No per-call SKU. Refuses when TAVILY_API_KEY is unset.
  */
 import { searchTavily } from "./lib/tavily.mjs";
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
+
+/** M9: Tavily calls cost money — 30/min per IP. */
+const researchLimiter = createRateLimiter({ limit: 30, windowMs: 60_000 });
 
 function cors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -24,6 +28,8 @@ export default async function handler(req, res) {
     return res.end();
   }
   if (req.method !== "POST") return json(res, 405, { ok: false, error: "POST only" });
+  const rl = researchLimiter.check(clientIp(req));
+  if (!rl.ok) return json(res, 429, { ok: false, error: "rate_limited", retry_after_ms: rl.retryAfterMs });
   let body = req.body;
   if (typeof body === "string") {
     try {
