@@ -1147,8 +1147,14 @@ export default async function handler(req, res) {
       });
     }
 
-    let paid =
-      body.payment_status === "paid" || body.status === "complete";
+    // H7: paid ONLY when Stripe says payment_status is "paid". A
+    // completed Checkout session is NOT paid by itself: ACH / bank-debit
+    // sessions complete as "unpaid" and can fail days later. The async
+    // payment outcome arrives via checkout.session.async_payment_succeeded
+    // / _failed webhook events (see stripe-webhook.js), never via this
+    // session lookup. The subscription branch below overrides `paid`
+    // from the webhook-fed access book when a record exists (C1).
+    let paid = body.payment_status === "paid";
     // Subscriptions: the webhook-fed access book is the source of truth once
     // it knows this subscription (renewals extend it, cancels revoke it).
     let subscription = null;
@@ -1162,7 +1168,11 @@ export default async function handler(req, res) {
       }
       if (rec) {
         subscription = publicView(rec);
-        if (!hasAccess(rec)) paid = false;
+        // The access book overrides the session lookup when it knows
+        // this subscription: it grants while access is live (including
+        // past_due within the paid period) and revokes on cancel/end,
+        // regardless of what this one session lookup says (C1/H7).
+        paid = hasAccess(rec);
       } else {
         subscription = { sub_id: subId || null, status: paid ? "active" : "incomplete", access: paid, access_until: null, pending_webhook: true };
       }

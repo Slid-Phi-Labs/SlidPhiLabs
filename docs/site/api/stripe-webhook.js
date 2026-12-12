@@ -7,7 +7,9 @@
  *
  * One-time sales: checkout.session.completed (mode=payment) records the sale
  * to the local ledger, deduped by order id (access-verify also records on
- * redirect-back).
+ * redirect-back). H7: checkout.session.async_payment_succeeded records
+ * the sale for ACH/bank-debit checkouts (their completed event is unpaid);
+ * checkout.session.async_payment_failed is acked and records nothing.
  *
  * Subscriptions (0.2.0): checkout.session.completed (mode=subscription),
  * invoice.paid, invoice.payment_failed, customer.subscription.updated and
@@ -88,9 +90,11 @@ export default async function handler(req, res) {
   }
 
   const obj = (event && event.data && event.data.object) || {};
+  const isSessionEvent =
+    event && (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded");
   const isSubEvent =
     event && SUB_EVENTS.includes(event.type) &&
-    !(event.type === "checkout.session.completed" && obj.mode !== "subscription");
+    !(isSessionEvent && obj.mode !== "subscription");
   if (isSubEvent) {
     try {
       const out = await handleSubscriptionEvent(event);

@@ -63,11 +63,20 @@ export function verifyStripeSignature(rawBody, header, secret, opts = {}) {
 
 /**
  * Extract a ledger sale from a verified event. Returns { sale } for
- * checkout.session.completed, { ignored:true } otherwise. Never throws.
+ * checkout.session.completed and for checkout.session.async_payment_succeeded
+ * (the event that actually confirms an ACH/bank-debit payment — H7), and
+ * { ignored:true } otherwise. A session whose payment_status is not
+ * "paid" never yields a sale: a completed-but-unpaid ACH session must
+ * not be recorded as paid. Never throws.
  */
 export function extractStripeSale(event) {
   if (!event || typeof event !== "object") return { ignored: true, reason: "bad_event" };
-  if (event.type !== "checkout.session.completed") return { ignored: true, reason: "unhandled_type" };
+  if (event.type === "checkout.session.async_payment_failed") {
+    return { ignored: true, reason: "async_payment_failed" };
+  }
+  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
+    return { ignored: true, reason: "unhandled_type" };
+  }
   const s = event.data && event.data.object ? event.data.object : {};
   if (s.payment_status && s.payment_status !== "paid") return { ignored: true, reason: "unpaid" };
   const meta = s.metadata && typeof s.metadata === "object" ? s.metadata : {};
