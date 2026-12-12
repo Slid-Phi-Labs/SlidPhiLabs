@@ -251,7 +251,7 @@ export async function checkPolicy({ req, amount_cents, env = process.env, fetchI
 
 export function releasePolicy(reservation) {
   if (reservation && reservation.id) {
-    try { releaseReservation(reservation.id); } catch { /* best effort */ }
+    try { releaseReservation(reservation.id, { internal: true }); } catch { /* best effort */ }
   }
 }
 

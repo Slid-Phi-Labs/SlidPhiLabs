@@ -211,6 +211,7 @@ export const COMMERCE = [
       type: "object",
       properties: {
         reservation_id: { type: "string", description: "Reservation id returned by spl_warrant_reserve. Required." },
+        warrant: { type: "string", description: "Warrant token the reservation was made against. Required — the reservation id alone cannot release a hold." },
       },
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
@@ -461,7 +462,7 @@ async function callTool(name, args = {}, req) {
     return reserveWarrant({ token: args.warrant, host: args.host, action: args.action, usd: args.usd, idempotency_key: args.idempotency_key });
   }
   if (name === "spl_warrant_release") {
-    return releaseReservation(args.reservation_id || args.reservation);
+    return releaseReservation(args.reservation_id || args.reservation, { token: args.warrant });
   }
   if (name === "spl_warrant_receipt") {
     return fileReceipt({

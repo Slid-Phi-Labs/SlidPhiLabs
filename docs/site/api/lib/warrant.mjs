@@ -94,22 +94,43 @@ function saveJson(p, obj) {
   fs.writeFileSync(p, JSON.stringify(obj, null, 2));
 }
 
+/** M6: mutual exclusion over the warrant files on the shared volume.
+ * A lock file is owned by the random id written into it. A waiter
+ * spins up to LOCK_WAIT_MS, then refuses (lock_timeout) instead of
+ * stealing the lock — the old code unlinked any lock after 3s and
+ * the previous holder's finally could unlink a new holder's lock,
+ * letting two holders enter the reserve/settle critical section
+ * concurrently. A lock is reclaimed only when its mtime is older
+ * than LOCK_STALE_MS (crashed holder). On exit, only the owner's
+ * own lock file is removed, never another holder's. */
+const LOCK_WAIT_MS = 5000;
+const LOCK_STALE_MS = 30000;
+
 function withLock(name, fn) {
   const safe = String(name || "x").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80) || "x";
   const dir = path.join(dataDir(), "locks");
   fs.mkdirSync(dir, { recursive: true });
   const lock = path.join(dir, safe + ".lock");
+  const owner = randomBytes(8).toString("hex");
   const start = Date.now();
+  let held = false;
   for (;;) {
     try {
       const fd = fs.openSync(lock, "wx");
-      fs.closeSync(fd);
+      try { fs.writeFileSync(fd, owner); } finally { fs.closeSync(fd); }
+      held = true;
       break;
     } catch (e) {
       if (e.code !== "EEXIST") throw e;
-      if (Date.now() - start > 3000) {
-        try { fs.unlinkSync(lock); } catch { /* stale lock replaced on the next try */ }
+      // Lock held: reclaim only if stale (crashed holder).
+      let stale = false;
+      try { stale = Date.now() - fs.statSync(lock).mtimeMs > LOCK_STALE_MS; } catch { stale = false; }
+      if (stale) {
+        try { fs.unlinkSync(lock); } catch { /* lost the race; retry */ }
         continue;
+      }
+      if (Date.now() - start > LOCK_WAIT_MS) {
+        return { ok: false, reason: "lock_timeout" };
       }
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
     }
@@ -117,7 +138,11 @@ function withLock(name, fn) {
   try {
     return fn();
   } finally {
-    try { fs.unlinkSync(lock); } catch { /* the next waiter treats a missing lock as free */ }
+    if (held) {
+      try {
+        if (fs.readFileSync(lock, "utf8") === owner) fs.unlinkSync(lock);
+      } catch { /* lock already gone or replaced; never unlink another holder's */ }
+    }
   }
 }
 
@@ -447,7 +472,15 @@ export function reserveWarrant({ token, host, action, usd = 0, idempotency_key, 
   });
 }
 
-export function releaseReservation(reservationId) {
+/** Release (refund) an unsettled reservation. M6: externally
+ * reachable callers must present the warrant token the reservation
+ * was made against; the token is verified UNDER the lock and must
+ * match the reservation's warrant_id, so knowing/guessing an rsv_
+ * id alone cannot defeat the double-spend hold. `internal: true`
+ * is only for the server releasing its own hold in the same
+ * request flow (payment-gateway releasePolicy, governed-dispatch)
+ * — grep for `internal: true` to audit every bypass. */
+export function releaseReservation(reservationId, { token, internal = false } = {}) {
   const peek = loadJson(reservationPath(String(reservationId || "")), null);
   if (!peek) return { ok: false, reason: "unknown_reservation" };
   return withLock("w-" + peek.warrant_id, () => {
@@ -455,6 +488,12 @@ export function releaseReservation(reservationId) {
     if (!r) return { ok: false, reason: "unknown_reservation" };
     if (r.settled) return { ok: false, reason: "reservation_settled" };
     if (r.released) return { ok: false, reason: "reservation_released" };
+    if (!internal) {
+      if (!token || typeof token !== "string") return { ok: false, reason: "warrant_required" };
+      const got = readWarrant(token);
+      if (!got.ok) return { ok: false, reason: got.reason || "warrant_invalid" };
+      if (got.warrant.id !== r.warrant_id) return { ok: false, reason: "warrant_mismatch" };
+    }
     const w = loadJson(warrantPath(r.warrant_id), null);
     if (!w) return { ok: false, reason: "unknown_warrant" };
     r.released = true;
