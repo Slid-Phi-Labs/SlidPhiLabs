@@ -22,6 +22,8 @@ import { policyFor, getPolicy, listPolicies } from "./lib/run-policies.mjs";
 import { createScheduleStore } from "./lib/scheduled-runs.mjs";
 import { specHash, createQuote, honorQuote } from "./lib/binding-quotes.mjs";
 import { dryRun } from "./lib/sandbox-mode.mjs";
+import { paidCors } from "./lib/cors.mjs";
+import { requireAdminToken } from "./lib/admin-auth.mjs";
 
 const READ = new Set([
   "poll",
@@ -71,10 +73,9 @@ const schedules = createScheduleStore(
   process.env.SCHEDULES_FILE ? { file: process.env.SCHEDULES_FILE } : {},
 );
 
-function cors(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+function cors(req, res) {
+  // C1: no wildcard origin — operator route, allowlisted origins only.
+  paidCors(req, res, "GET, POST, OPTIONS", "Content-Type, Authorization, X-Ops-Admin-Token");
 }
 
 function send(res, status, body) {
@@ -127,11 +128,17 @@ function readInput(req) {
 }
 
 export default async function handler(req, res) {
-  cors(res);
+  cors(req, res);
   if (req.method === "OPTIONS") {
     res.statusCode = 204;
     return res.end();
   }
+  // C1 (security review Dec 12, 2026): run specs/results, schedules and
+  // binding quotes are operator data; the executor is reachable only
+  // through this route. Admin token required; fail closed when
+  // OPS_ADMIN_TOKEN is unset. No in-repo browser caller exists.
+  const auth = requireAdminToken(req);
+  if (!auth.ok) return fail(res, auth.status, auth.error);
   const input = readInput(req);
   if (input.__badJson) return fail(res, 400, "invalid_json");
   const action = String(input.action || "").trim();

@@ -22,6 +22,7 @@ import { PRODUCT_CATALOG } from "./lib/payments-rails.js";
 import { reportPurchase } from "./lib/ga4.mjs";
 import { recordSale, hasOrderId } from "./lib/sales-ledger.mjs";
 import { paidCors } from "./lib/cors.mjs";
+import { signAccessLink, verifyAccessLink } from "./lib/access-link.mjs";
 import { lookupBySession, lookupBySub, hasAccess, publicView } from "./lib/stripe-subscriptions.mjs";
 
 const FULFILL_EMAIL = "corey@slidphilabs.com";
@@ -1042,6 +1043,9 @@ export default async function handler(req, res) {
 
   const sessionId = String(q(req, "session") || q(req, "session_id") || "").trim();
   const claimTok = String(q(req, "claim") || q(req, "x402_claim") || q(req, "token") || "").trim();
+  // C1: short-lived signed access link (see lib/access-link.mjs). A bare
+  // session id is not a secret, so it no longer unlocks the buyer's email.
+  const accessTok = String(q(req, "access") || "").trim();
   // ?product= / ?sku= are no longer read: the SKU must come from signed or
   // Stripe-side data (security fix 2026-11-22).
 
@@ -1166,8 +1170,26 @@ export default async function handler(req, res) {
     }
     const amountTotal = body.amount_total;
     const currency = body.currency;
-    const email =
-      body.customer_details?.email || body.customer_email || null;
+    // C1: a bare `cs_...` id proves only that the caller saw the id (it
+    // travels in success URLs, referrers and logs). The buyer's email is
+    // returned only to a holder of a server-minted signed access link
+    // bound to this session id; bare-session callers get the deliverable
+    // with the email redacted, plus a freshly minted short-lived link.
+    let signedLink = false;
+    if (accessTok) {
+      const v = verifyAccessLink(accessTok, body.id);
+      if (!v.ok) {
+        return res.status(401).json({
+          ok: false,
+          error: "access_link_invalid",
+          message: "Signed access link invalid or expired. Return via the checkout success page or email PACKAGE ACCESS.",
+        });
+      }
+      signedLink = true;
+    }
+    const email = signedLink
+      ? body.customer_details?.email || body.customer_email || null
+      : null;
     // Security fix 2026-11-22: never take the SKU from the query string, and
     // never grant a catalog SKU for less than its price. client_reference_id
     // can be set by the buyer on Stripe payment links, so it is only a hint.
@@ -1233,6 +1255,17 @@ export default async function handler(req, res) {
         });
       }
     }
+    // Mint a short-lived signed access link after Stripe verification, so
+    // the buyer can re-fetch the full (email-bearing) response without
+    // re-presenting the bare session id. Fails closed (omitted) when
+    // ACCESS_LINK_SECRET is unset — the redacted response still works.
+    let accessLink = null;
+    if (paid && !signedLink) {
+      const minted = signAccessLink(body.id);
+      if (minted.ok) {
+        accessLink = { token: minted.token, expires_at: minted.expires_at };
+      }
+    }
     return res.status(200).json({
       ok: true,
       paid,
@@ -1247,6 +1280,7 @@ export default async function handler(req, res) {
       mode: body.mode,
       subscription,
       deliverable,
+      ...(accessLink ? { access_token: accessLink.token, access_expires_at: accessLink.expires_at } : {}),
     });
   } catch (e) {
     console.error("access-verify", e.message || e);

@@ -18,6 +18,12 @@ import conductor from "./conductor.js";
 import catalog from "./catalog.js";
 import solana from "./solana.js";
 
+// C1 (security review Dec 12, 2026): /api/ops and /api/runs require the
+// operator token. The harness supplies it for those two routes only;
+// every other route is sampled exactly as before (no credential).
+process.env.OPS_ADMIN_TOKEN = "test-ops-token-1";
+const OPS_AUTH = "Bearer test-ops-token-1";
+
 function mockReq({ method = "GET", query = {}, body = undefined, url = "/api/smoke" } = {}) {
   return { method, query, body, url, headers: {} };
 }
@@ -43,6 +49,7 @@ function mockRes() {
 }
 async function call(handler, opts) {
   const req = mockReq(opts);
+  if (handler === runs || handler === ops) req.headers.authorization = OPS_AUTH;
   const res = mockRes();
   await handler(req, res);
   let json = null;
