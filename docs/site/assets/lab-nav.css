@@ -243,3 +243,32 @@ body:has(> #lab-watermark) .spl-buy .spl-buy-go {
   color:#fffdf8;
 }
 
+/* chrome.css sets product-page headings to near-black with !important.
+   That ink is unreadable on the navy page, so the fill has to win. */
+body:not(.lab-edition):has(> #lab-watermark) :is(h1,h2,h3,h4) {
+  color:#f8f5ed !important;
+  -webkit-text-fill-color:#f8f5ed !important;
+  -webkit-text-stroke:0 !important;
+  paint-order:normal !important;
+}
+body:not(.lab-edition):has(> #lab-watermark) .spl-buy :is(h1,h2,h3,h4,p,li,dd,small,b,strong,label,dt,span) {
+  color:#1c1915 !important;
+  -webkit-text-fill-color:#1c1915 !important;
+  -webkit-text-stroke:0 !important;
+}
+body:not(.lab-edition):has(> #lab-watermark) .spl-buy :is(small,.spl-buy-note,.spl-buy-tag,.spl-buy-fine,.spl-buy-agent,.mut) {
+  color:#4a4338 !important;
+  -webkit-text-fill-color:#4a4338 !important;
+}
+body:not(.lab-edition):has(> #lab-watermark) .spl-buy a {
+  color:#5a3e0b !important;
+  -webkit-text-fill-color:#5a3e0b !important;
+}
+body:not(.lab-edition):has(> #lab-watermark) .spl-buy :is(.spl-buy-plan,.spl-buy-rail)[aria-pressed="true"],
+body:not(.lab-edition):has(> #lab-watermark) .spl-buy :is(.spl-buy-plan,.spl-buy-rail)[aria-pressed="true"] :is(b,small,span),
+body:not(.lab-edition):has(> #lab-watermark) .spl-buy .spl-buy-go {
+  color:#fffdf8 !important;
+  -webkit-text-fill-color:#fffdf8 !important;
+}
+body:has(> #lab-watermark) { padding-bottom:5.5rem; }
+
