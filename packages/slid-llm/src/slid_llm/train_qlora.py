@@ -1,4 +1,10 @@
-"""QLoRA fine-tune for Qwen2.5-7B-Instruct on the lab corpus (RTX 12GB path)."""
+"""QLoRA fine-tune for Qwen2.5-7B-Instruct on the lab corpus (RTX 12GB path).
+
+Rebuild corpus before train after price / ArN / Rider / pack Q&A edits so the
+adapter does not relearn stale Meter $25 / Org $79 / PERsiST-not-on-sale rows,
+and so tokens-first pack/Rider/Warrant answers stay current:
+  python -m slid_llm.train_qlora --rebuild-corpus --max-steps 60
+"""
 
 from __future__ import annotations
 

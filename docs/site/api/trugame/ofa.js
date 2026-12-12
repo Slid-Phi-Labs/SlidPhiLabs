@@ -1,6 +1,6 @@
 /**
  * POST /api/trugame/ofa
- * Machine door. Seed → accept → camp → fight → next. TG8 out.
+ * Machine door. Seed -> accept -> camp -> fight -> next. TG8 out.
  */
 import { withProductBox } from "../lib/spl-box-gate.js";
 

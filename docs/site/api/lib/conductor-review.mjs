@@ -1,5 +1,5 @@
 /**
- * Conductor review 0.1.0 — heuristic review gate for Worker diffs.
+ * Conductor review 0.1.0 - heuristic review gate for Worker diffs.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic offline default: pure heuristics over the diff text and

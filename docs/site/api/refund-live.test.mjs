@@ -7,7 +7,7 @@ import { recordKnownOrder, openDispute, resolveDispute } from "./lib/refund-disp
 import { executeRefund, recordSettled } from "./lib/refund-executor.mjs";
 
 // Live only with a test-mode key. Without one this file is a documented
-// skip — the offline dispute/executor suites already run unconditionally.
+// skip - the offline dispute/executor suites already run unconditionally.
 // LAB50 step 20.
 const KEY = process.env.STRIPE_TEST_KEY || "";
 
@@ -27,7 +27,7 @@ async function stripe(path, params) {
 
 test("test-mode refund: dispute to receipt to settled ledger entry", async (t) => {
   if (!KEY) {
-    t.skip("no STRIPE_TEST_KEY — run with a test-mode key for the live leg");
+    t.skip("no STRIPE_TEST_KEY - run with a test-mode key for the live leg");
     return;
   }
   const dir = await mkdtemp(join(tmpdir(), "refundlive-"));

@@ -1,0 +1,28 @@
+{
+  "emitted": 8,
+  "clean_ok": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "tampered_line": 2,
+  "tampered_ok": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "tamper_caught": true,
+  "tampered_errors": [
+    "TAMPERED_OUTER"
+  ]
+}

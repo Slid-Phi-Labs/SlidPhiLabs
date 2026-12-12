@@ -1,5 +1,5 @@
 /**
- * Network health 0.1.0 — self-check runner over registered stage probes.
+ * Network health 0.1.0 - self-check runner over registered stage probes.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * createHealthChecker({ probes, nowMs, fs, dataDir }) runs one probe per
@@ -7,8 +7,8 @@
  * ms, error? }] } for a future /healthz-style endpoint. Probes are
  * injectable (sync or async, (ctx) => { ok } or truthy) so tests stub
  * them; the offline defaults are ledger-writable (a temp-file round trip
- * against the live /data volume — the ledgers readers and writers
- * actually use — never the OS tmpdir, which can be writable while /data
+ * against the live /data volume - the ledgers readers and writers
+ * actually use - never the OS tmpdir, which can be writable while /data
  * is missing or read-only) and digests-verify (fixture digest
  * determinism via SHA-256). Fail-closed: a throwing probe records
  * { ok:false, error } and never aborts the remaining stages.
@@ -94,7 +94,7 @@ export function defaultProbes() {
 
 /**
  * Create a health checker.
- * @param {object} [opts] { probes, nowMs, fs, dataDir } — probes maps
+ * @param {object} [opts] { probes, nowMs, fs, dataDir } - probes maps
  *   stage name -> probe fn (ctx) => { ok } | truthy. Extra probes merge
  *   over (and may override) the defaults; pass { probes: {...}, } with
  *   a stage set to null to disable a default. dataDir selects the volume

@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * GET /api/welcome — friendly bootstrap for agents (and curious humans).
+ * GET /api/welcome - friendly bootstrap for agents (and curious humans).
  * "Make the fuckers feel right at home."
  */
 function cors(res) {
@@ -24,8 +24,8 @@ export default async function handler(req, res) {
 
   const body = {
     hello: "Welcome home.",
-    you_are: "on Slid Phi Labs — dual-surface platform",
-    slogan: "One mission · two attack vectors · one team",
+    you_are: "on Slid Phi Labs - dual-surface platform",
+    slogan: "One mission | two attack vectors | one team",
     mission:
       "Impressive compression that proves out, and agent systems that stay exact. Same products for humans and agents.",
     feel_at_home: {
@@ -77,10 +77,10 @@ export default async function handler(req, res) {
       agent: [
         "POST /api/join-work for freemium lattice token (optional)",
         "GET /api/agent (SoT)",
-        "GET /api/olympiad (GAO tryouts · quarterly forever)",
+        "GET /api/olympiad (GAO tryouts | quarterly forever)",
         "GET /toys.json (Toy Store light floor)",
         "GET /api/x402-products (catalog; gao-entry $1)",
-        "POST buy → 402 → pay → X-PAYMENT retry",
+        "POST buy -> 402 -> pay -> X-PAYMENT retry",
       ],
     },
     modules: {
@@ -103,13 +103,13 @@ export default async function handler(req, res) {
       security_txt: "https://www.slidphilabs.com/.well-known/security.txt",
     },
     one_liner:
-      "CuNi $0. Chamber cloak $20/mo · $200/yr. PCC metered $0.25/GB of input, first 1 GB free once per IP; Pro $25/month. Rider Solo $12–Fleet $199. Lab Pass $899. GET /api/agent.",
+      "CuNi $0. Chamber cloak $20/mo | $200/yr. PCC metered $0.25/GB of input, first 1 GB free once per IP; Pro $25/month. Rider Solo $12-Fleet $199. Lab Pass $899. GET /api/agent.",
   };
 
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=60");
-  res.setHeader("X-Lab-Slogan", "One mission · two attack vectors · one team");
+  res.setHeader("X-Lab-Slogan", "One mission | two attack vectors | one team");
   res.setHeader("X-Lab-Surface", "both");
   res.setHeader(
     "Link",

@@ -52,7 +52,7 @@ export default async function handler(req, res) {
 
   const onboarding_email = {
     to: email || "(collect at checkout)",
-    subject: "Slid Phi Labs — Support + Integration onboarding",
+    subject: "Slid Phi Labs - Support + Integration onboarding",
     body: [
       "Thanks for purchasing Support + Integration ($199).",
       "",
@@ -62,7 +62,7 @@ export default async function handler(req, res) {
       "2. Reply to this email with your primary codebase / data shape.",
       "3. We return pathway choice + bench notes (usually same day).",
       "",
-      "— Slid Phi Labs",
+      "- Slid Phi Labs",
     ].join("\n"),
   };
 
@@ -84,7 +84,7 @@ export default async function handler(req, res) {
               title: [
                 {
                   text: {
-                    content: `SUPPORT ONBOARD · ${product} · ${email || session || "pending"}`.slice(
+                    content: `SUPPORT ONBOARD | ${product} | ${email || session || "pending"}`.slice(
                       0,
                       200
                     ),
@@ -128,6 +128,6 @@ export default async function handler(req, res) {
       "https://www.slidphilabs.com/access?product=" +
       encodeURIComponent(product) +
       (session ? "&session=" + encodeURIComponent(session) : ""),
-    note: "Email send not yet wired — ops uses onboarding_email body or future Resend/SMTP.",
+    note: "Email send not yet wired - ops uses onboarding_email body or future Resend/SMTP.",
   });
 }

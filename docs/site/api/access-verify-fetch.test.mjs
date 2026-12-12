@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fetchStripeSession } from "./access-verify.js";
 
-// Mocked Stripe retrieval only — no Stripe object is created or fetched.
+// Mocked Stripe retrieval only - no Stripe object is created or fetched.
 test("fetchStripeSession retrieves with bearer key via injected fetch", async () => {
   const seen = [];
   const fetchImpl = async (url, opts) => {

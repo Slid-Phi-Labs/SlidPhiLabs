@@ -1,4 +1,4 @@
-# Chamber — B2B
+# Chamber - B2B
 
 Updated 2026-11-30. Source: licensing.json, residual ledger, raised Lab Pass book.
 

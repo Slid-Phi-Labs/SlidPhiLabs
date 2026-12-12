@@ -1,7 +1,7 @@
 {
   "ok": true,
   "corpus": "silesia",
-  "note": "Re-bench: OUR engine OmniWave (SPL Codec) + ZRW force (honest) + industry baselines. Prior run was industry-only — incomplete for lab claim.",
+  "note": "Re-bench: OUR engine OmniWave (SPL Codec) + ZRW force (honest) + industry baselines. Prior run was industry-only - incomplete for lab claim.",
   "files": 12,
   "total_raw": 211938580,
   "engines": {

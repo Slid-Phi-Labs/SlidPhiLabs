@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/ops — grouped operations route (feed, dashboard, alerts,
+ * GET|POST /api/ops - grouped operations route (feed, dashboard, alerts,
  * audit export, ledger readers, usage analytics, network health).
  *
  * Dispatches by `action` (query for GET, body or query for POST):
@@ -153,7 +153,7 @@ export default async function handler(req, res) {
       case "feed-types":
         return send(res, 200, { ok: true, types: OPS_EVENTS });
       case "dashboard":
-        return out(res, await buildDashboard({}));
+        return out(res, await buildDashboard({ readers }));
       case "alert-rules":
         return send(res, 200, { ok: true, rules: RULES.map((r) => r.id || r) });
       case "alert-evaluate": {
@@ -162,7 +162,7 @@ export default async function handler(req, res) {
         return out(res, evaluate(input.snapshot || {}, opts));
       }
       case "audit-pack":
-        return out(res, await buildAuditPack(input.query || input, {}));
+        return out(res, await buildAuditPack(input.query || input, { readers }));
       case "ledger":
         return out(res, ledgerView(input));
       case "analytics-rollup":

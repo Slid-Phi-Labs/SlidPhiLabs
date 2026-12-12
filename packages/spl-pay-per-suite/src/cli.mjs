@@ -31,7 +31,7 @@ import {
 
 function usage() {
   console.log(`
-${SERVICE_NAME} — humans: Stripe · agents: x402
+${SERVICE_NAME} - humans: Stripe | agents: x402
 
 Usage:
   spl-pps quote [file] [--bytes N] [--class CLASS] [--product P] [--op compress|decompress|roundtrip]
@@ -131,7 +131,7 @@ async function main() {
       devBypass: !!args.devBypass,
     };
     try {
-      // no payment → show requirements
+      // no payment -> show requirements
       if (!opts.paymentHeader && !opts.devBypass) {
         console.log(JSON.stringify(await x402ProductRequirements(opts), null, 2));
         return;
@@ -139,7 +139,7 @@ async function main() {
       console.log(JSON.stringify(await x402BuyProduct(opts), null, 2));
     } catch (e) {
       if (e.status === 402) {
-        console.error("# Payment required — pay accepts[0] then: spl-pps buy --sku " + sku + " --payment <HDR>");
+        console.error("# Payment required - pay accepts[0] then: spl-pps buy --sku " + sku + " --payment <HDR>");
         console.log(JSON.stringify(e.requirements, null, 2));
         process.exit(402 % 256);
       }
@@ -195,7 +195,7 @@ async function main() {
       console.log(JSON.stringify(await x402SubmitJob(opts), null, 2));
     } catch (e) {
       if (e.status === 402) {
-        console.error("# Payment required — pay accepts[0] then retry with --payment");
+        console.error("# Payment required - pay accepts[0] then retry with --payment");
         console.log(JSON.stringify(e.requirements, null, 2));
         process.exit(402 % 256);
       }

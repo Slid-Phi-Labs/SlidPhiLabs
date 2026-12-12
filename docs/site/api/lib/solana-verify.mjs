@@ -1,5 +1,5 @@
 /**
- * Solana verify 0.1.0 — Solana USDC receipt verification via injectable RPC.
+ * Solana verify 0.1.0 - Solana USDC receipt verification via injectable RPC.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * verifyReceipt({ signature, expected: { amount_cents, mint, destination } },
@@ -12,7 +12,7 @@
  * via meta.postTokenBalances + transaction.message.accountKeys).
  *
  * FAIL-CLOSED DEFAULT: with no getTransaction adapter injected this
- * module refuses with { ok:false, error:"keystore_locked" } — on-chain
+ * module refuses with { ok:false, error:"keystore_locked" } - on-chain
  * verification needs RPC trust material and the operator keystore is
  * password-locked (needs keystore password), so there is no trusted
  * source to check against. Returning "unverified" or attempting a

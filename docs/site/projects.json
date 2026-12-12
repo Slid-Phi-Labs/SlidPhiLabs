@@ -7,7 +7,7 @@
       "name": "PCC",
       "status": "live",
       "role": "lossless compressor through your tools",
-      "price": "Meter $0.25/GB after 1 GB once per address · Pro $25/mo · $250/yr",
+      "price": "Meter $0.25/GB after 1 GB once per address | Pro $25/mo | $790/yr",
       "url": "https://www.slidphilabs.com/pcc"
     },
     {
@@ -23,7 +23,7 @@
       "name": "Chamber",
       "status": "live",
       "role": "two-key JSON seal. 24-hour try, then a Chamber seat. Not a compressor.",
-      "price": "Cloak license $20/mo · $200/yr. Open with keys.",
+      "price": "Cloak license $20/mo | $200/yr. Open with keys.",
       "url": "https://www.slidphilabs.com/chamber"
     },
     {
@@ -31,7 +31,7 @@
       "name": "Agent-Rider",
       "status": "live",
       "role": "signed agent identity. Not in Lab Pass.",
-      "price": "Solo $12/mo · Team $49/mo · Fleet $199/mo",
+      "price": "Solo $12/mo | Team $49/mo | Fleet $199/mo",
       "url": "https://www.slidphilabs.com/rider"
     },
     {
@@ -55,7 +55,7 @@
       "name": "pulsar",
       "status": "live",
       "role": "free GPLv3 compressor you run on your own machine. Not a product card.",
-      "price": "Free · closed embed $490/yr via unified grant (SKU pulsar-exception)",
+      "price": "Free | closed embed $490/yr via unified grant (SKU pulsar-exception)",
       "url": "https://www.slidphilabs.com/pulsar"
     },
     {
@@ -71,7 +71,7 @@
       "name": "Lab Pass",
       "status": "live",
       "role": "365 days \u2014 Chamber + PCC. Not Rider.",
-      "price": "$495/yr",
+      "price": "$899/yr",
       "url": "https://www.slidphilabs.com/lab-pass"
     }
   ]

@@ -1,5 +1,5 @@
 /**
- * Trajectory 0.1.0 — hash-linked signed trajectory evidence.
+ * Trajectory 0.1.0 - hash-linked signed trajectory evidence.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Steps are hash-chained (prev_digest -> step digest) so reorder, drop, or

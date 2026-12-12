@@ -1,8 +1,8 @@
-# SlidPhiLabs — command compiler
+# SlidPhiLabs - command compiler
 
 One place for every process we hit. Run from Termux/local shell.
 
-**You are usually already in the repo.** Prompt shows `~/SlidPhiLabs $` → do **not** `cd \~/SlidPhiLabs` (backslash breaks `~`).
+**You are usually already in the repo.** Prompt shows `~/SlidPhiLabs $` -> do **not** `cd \~/SlidPhiLabs` (backslash breaks `~`).
 
 ```bash
 # only if you are NOT in the repo:
@@ -36,7 +36,7 @@ npm whoami
 ### Token login (if password/OTP awkward)
 
 ```bash
-# create token on npmjs.com → Access Tokens
+# create token on npmjs.com -> Access Tokens
 npm config set //registry.npmjs.org/:_authToken=YOUR_TOKEN
 npm whoami
 ```
@@ -72,7 +72,7 @@ git pull
 git stash pop   # optional
 ```
 
-### After pull — automation files
+### After pull - automation files
 
 ```bash
 ls scripts/release.sh
@@ -81,7 +81,7 @@ npm run
 
 ---
 
-## 3. Check what’s live on npm
+## 3. Check what's live on npm
 
 ```bash
 npm view slid-phi version
@@ -106,8 +106,8 @@ npm view slid-phi version
 
 | Error | Meaning | Fix |
 |-------|---------|-----|
-| `cannot publish over … 2.1.0` | version already live | bump first |
-| `cannot publish over … 2.1.1` | already published | done, or bump to 2.1.2 |
+| `cannot publish over ... 2.1.0` | version already live | bump first |
+| `cannot publish over ... 2.1.1` | already published | done, or bump to 2.1.2 |
 | `ENEEDAUTH` | not logged in | `npm login` |
 | `EOTP` | 2FA required | `--otp=XXXXXX` from authenticator |
 
@@ -176,7 +176,7 @@ decode(frame)                     // frame has bytes + bitLen
 
 ---
 
-## 7. One-shot: “I’m clean and want latest tooling”
+## 7. One-shot: "I'm clean and want latest tooling"
 
 ```bash
 cd ~/SlidPhiLabs
@@ -210,17 +210,17 @@ npm view slid-phi version
 | Live | **2.1.1** (do not republish) |
 | Repo | https://github.com/ceedot-rock/SlidPhiLabs |
 | Registry | https://registry.npmjs.org/ |
-| Ideal min (1..10k) | 13.29 bits — never claim below |
+| Ideal min (1..10k) | 13.29 bits - never claim below |
 | universe | 14.00 |
 | dense auto | ~14.57 |
-| gaps | ~2–4 |
+| gaps | ~2-4 |
 
 ---
 
-## 10. Don’t
+## 10. Don't
 
 ```bash
-cd \~/SlidPhiLabs          # wrong — escapes ~
+cd \~/SlidPhiLabs          # wrong - escapes ~
 npm publish                # if version already on npm
 # paste recovery codes in chat
 # claim compression below ideal minimum on uniform 1..10k

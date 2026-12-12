@@ -1,5 +1,5 @@
 /**
- * spl-model-pay tests — deterministic: every expected value is computed
+ * spl-model-pay tests - deterministic: every expected value is computed
  * in-code below, never hand-figured. Run: npm test (node --test test/).
  */
 import { test } from 'node:test';

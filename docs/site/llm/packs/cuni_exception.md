@@ -1,4 +1,4 @@
-# CuNi closed-app exception — LLM prompt pack (beta)
+# CuNi closed-app exception - LLM prompt pack (beta)
 
 Written grant letting one closed-source app embed CuNi for one year.
 $490/app/year (sku `cuni-exception`). Human-fulfilled: purchase at

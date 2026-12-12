@@ -1,12 +1,12 @@
-# OHD — Omni Head Display (lab vertical)
+# OHD - Omni Head Display (lab vertical)
 
 Router only. **Smallest DECODE_OK wins.** **OHD = OmniWave** (rename only; not a second product). Public product face is **PCC**.
 
-Scout = Dial A / PCC via `lb pcc`, then Sniper = TNSSRC `npcc`. Honest labels — never claim Fast for Sniper.
+Scout = Dial A / PCC via `lb pcc`, then Sniper = TNSSRC `npcc`. Honest labels - never claim Fast for Sniper.
 
 ## Law
 
-- Peek → race seats → keep the smallest encode+decode byte-identical blob that shrinks vs raw
+- Peek -> race seats -> keep the smallest encode+decode byte-identical blob that shrinks vs raw
 - Ties go to scout
 - No soft-route; no Fast claim for Sniper
 - Host gzip/xz/brotli are not genes

@@ -1,0 +1,19 @@
+{
+    "at":  "2026-12-06T23:53:24Z",
+    "account_id":  "acct_6598d4d8b982",
+    "schema":  "arn.solidify.s006.deny_over_budget.v1",
+    "error":  "denied:grant_budget_exceeded",
+    "live_host":  "https://spl-arn.fly.dev",
+    "assert_ok_tokens":  30,
+    "demo":  "MandateChain deny-over-budget",
+    "budget_tokens":  30,
+    "workspace_id":  "ws_65af84f9fee2",
+    "assert_ok":  true,
+    "denied":  true,
+    "over_tokens":  999,
+    "mandate_id":  "man_4c3b393a226d",
+    "grant_id":  "grant_37bbd17169bb",
+    "method":  "POST /mcp tools/call arn_grant_assert",
+    "rider_id":  "rider_03e879622149",
+    "rpc_code":  -32003
+}

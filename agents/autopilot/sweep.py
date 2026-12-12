@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Autopilot sweep — the lab's agents acting on their own, inside bounds.
+"""Autopilot sweep - the lab's agents acting on their own, inside bounds.
 
 What a sweep does, every time, with no human in the loop:
   1. DETECT: collect all 7 board reports and detect motions (read-only).
   2. AUTOFIX (pre-authorized): PCC meter drift where 2-of-3 canonical
-     sources agree — patch the odd one out, with backup + ledger receipt.
+     sources agree - patch the odd one out, with backup + ledger receipt.
      Standing rule: price discrepancies autofix when the truth is sure.
   3. PROPOSE: every other motion becomes a proposal file for the next
      board meeting. Humans decide those.
@@ -67,7 +67,7 @@ def meter_votes(lab=LAB):
     """2-of-3 consensus on the PCC meter: pricing.json, package.json, README.
 
     Returns (canonical_dict_or_None, votes_dict). canonical is set only
-    when at least two sources agree exactly — that is the standing rule's
+    when at least two sources agree exactly - that is the standing rule's
     'sure'. Fields: free_gb (int), usd_per_gb (float).
     """
     votes = {}
@@ -101,7 +101,7 @@ def meter_votes(lab=LAB):
 def autofix_meter(canonical, lab=LAB):
     """Patch pricing.json meter numerics to canonical. Backup + receipt.
 
-    Numbers only — prose (suite.plain) is never rewritten by machine;
+    Numbers only - prose (suite.plain) is never rewritten by machine;
     prose drift becomes a proposal. Returns changed field names.
     """
     path = os.path.join(lab, "docs", "site", "pricing.json")
@@ -208,7 +208,7 @@ def main(argv):
         stop = _p("STOP")
         if os.path.exists(stop):
             os.remove(stop)
-        print("autopilot watch every %d min — create %s to stop" % (minutes, stop))
+        print("autopilot watch every %d min - create %s to stop" % (minutes, stop))
         while not os.path.exists(stop):
             out = sweep_once()
             print("[%s] motions=%d autofixed=%s" % (out["at"], len(out["motions"]),

@@ -162,7 +162,7 @@
         "gzip9",
         "brotli11"
       ],
-      "claim": "zeros×10k → 8 B",
+      "claim": "zerosx10k -> 8 B",
       "universal_encoder_exists": false
     },
     {
@@ -224,7 +224,7 @@
       "framed": 173,
       "tax": 165,
       "tax_ratio": 0.953757,
-      "note": "Framing can erase residual wins — measure both"
+      "note": "Framing can erase residual wins - measure both"
     },
     {
       "theory": 8,
@@ -497,6 +497,6 @@
     "mirror_error": 0
   },
   "ms": 43.932,
-  "law": "residual only · domain supremacy · no fantasy universal #1",
+  "law": "residual only | domain supremacy | no fantasy universal #1",
   "at": "2026-08-09T03:35:29.304Z"
 }

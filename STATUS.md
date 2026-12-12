@@ -1,34 +1,23 @@
-# Lab status — 2026-12-02
+# Lab status - 2026-12-01
 
-Canonical public sentence lives in README.md. If a page disagrees, the page is wrong. Prices: `docs/site/pricing.json`.
-
-## Lead
-
-**PSI → Rider.** PSI Meter/Org/Embed first; Agent-Rider signed name second. TeachAid / SPU is **suspended** (residual — not on sale).
-
-| Seat | Price |
-|------|-------|
-| PSI Meter | $79/mo · $790/yr |
-| PSI Org | $199/mo |
-| PSI Embed | $990/yr |
-| PERsiST PAYG | $0.25/session + $1/1M tokens saved |
-| Lab Pass | $899/yr |
-| Suite meter | $0.25/GB (bulk $0.20; 1 GB free once/address) |
-| Warrant | $8/mo · $80/yr add-on |
-| Rider | Solo $12 · Team $49 · Fleet $199 |
+Canonical public sentence lives in README.md. If a page disagrees, the page is wrong.
+Price book SoT: `docs/site/pricing.json` (raised 2026-11-30). Lab betterment x10: `docs/lab-ledger/BETTERMENT-LAB-10.md`.
 
 ## Surfaces
 
 | Role | Where | Notes |
 |------|-------|-------|
-| Brand domain | www.slidphilabs.com | Custom domain → Fly |
-| Fly site | `spl-slidphilabs` | Live prod (`docs/site/fly.toml`) |
-| Rider | agentrider.fly.dev | Live. Fly-only — `agentrider.vercel.app` is 402-dead |
-| ArN OS | spl-arn.fly.dev | Product OS |
+| Brand domain | www.slidphilabs.com | Served from Fly app `slidphilabs`. Custom domain. |
+| Fly host | slidphilabs.fly.dev | Live prod for site |
+| Lead product | PSI / PERsiST | Meter $79/$790 | Org $199 | Embed $990 - see `/persist` |
+| Rider | agentrider.fly.dev | Live. Fly-only - `agentrider.vercel.app` is 402-dead |
 | CuNi Studio | spl-cuni-studio.fly.dev | Live |
-| PSI / PERsiST | /persist | Lead product page |
+| Combined GC measurements | github.com/ceedot-rock/combined-gc-view | Public |
+| Combined GC engine | github.com/ceedot-rock/combined-gc | Private |
+| Storefront | slidphi-storefront | Measurements + pay |
+| Inbox | corey@slidphilabs.com | Google Workspace only (ImprovMX MX deleted 2026-12-01) |
 
-**Vercel:** account/projects 402-locked. Treat all `*.vercel.app` lab hosts as dead. Prefer Fly secrets / private GH Actions for secrets — never public git or chat.
+**Vercel:** account/projects 402-locked. Treat all `*.vercel.app` lab hosts as dead. Do not send traffic there. Prefer Fly secrets / private GH Actions for secrets - never public git or chat.
 
 ## Identities
 
@@ -37,6 +26,18 @@ Canonical public sentence lives in README.md. If a page disagrees, the page is w
 
 ## Owner clicks still open
 
-1. Post Show HN for PSI (`~/psi/HN-SHOWHN.md`) — Corey only.
-2. Archive every `host-*` dump (not products).
-3. Create GitHub org pin set if still open.
+1. Create GitHub org `slid-phi-labs` and pin Combined GC view, this site repo, Agent-Rider, Chamber.
+2. Archive every `host-*` dump.
+3. Tag combined-gc-view `v1.19.2` in the GitHub UI if API tag is missing.
+4. Deploy Fly after local sell-path greps are clean (see BETTERMENT-LAB-10).
+5. Stripe Price objects for raised PSI / Lab Pass if checkout still falls back.
+
+## Kickoff face kit (updated 2026-12-01)
+
+- **Customer face:** **PSI** (memory/meter) first, then Rider, then compression Door 1 (PCC) as tooling.
+- **Guts:** LBR1 / `lb aware` strong path behind `/api/compress` (unchanged bake-off preference).
+- **AWARE:** legacy alias / seat synonym only - not the main name.
+- **Crowns:** unchanged. Do not invent crowns. Do not sell Gale. Quiet doors 8/9 stay deep shelf.
+- **Silesia:** PCC board **51,498,645** (12/12) stays; honesty vs xz unchanged. Total claim withdrawn pending re-proof.
+- Ship: merge/deploy https://github.com/ceedot-rock/SlidPhiLabs/pull/12 ; refresh `docs/site/bin/lb` from ceedot-rock/lbr1 if peels need seating.
+

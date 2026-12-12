@@ -1,4 +1,4 @@
-# Slid Phi Labs — robots.txt
+# Slid Phi Labs - robots.txt
 User-agent: *
 Allow: /
 Allow: /api/agent

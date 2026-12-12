@@ -1,14 +1,14 @@
-# General Lab — template generalization from biolab (2026-11-20)
+# General Lab - template generalization from biolab (2026-11-20)
 
 The biolab frame (`~/workspace/biolab/`) is generalized into the ultimate
 general research lab (`~/workspace/general-lab/`). Same 3-agent loop
-(SCOUT → SKEPTIC → SYNTHESIZER), same report protocol, same stop rules,
-same compressor — domain removed, nothing else.
+(SCOUT -> SKEPTIC -> SYNTHESIZER), same report protocol, same stop rules,
+same compressor - domain removed, nothing else.
 
 ## What changed vs biolab
 - **Domain: none.** No biomedical wording anywhere. Candidates are
   technologies/approaches, not drugs.
-- **Kill criteria K1–K6: same structure, general wording.** K1 = falsifier
+- **Kill criteria K1-K6: same structure, general wording.** K1 = falsifier
   observed in primary evidence; K2 = fewer than 2 independent sources
   after source-checking; K3 = unfalsifiable falsifier; K4 = mechanism
   contradicts established science/engineering with no bridging evidence;
@@ -17,7 +17,7 @@ same compressor — domain removed, nothing else.
   work, no synthesis of hazardous material, no illicit instructions. No
   domain restriction.
 - **Default question:** grid-scale battery chemistries beyond
-  lithium-ion — the Mesh energy loop's first mission. Benchmark frozen
+  lithium-ion - the Mesh energy loop's first mission. Benchmark frozen
   before pass 1: 3 candidates, each mechanism + ≥2 independent sources +
   stated falsifier; breakthrough = convergent evidence + novel
   mechanistic link.

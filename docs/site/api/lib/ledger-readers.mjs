@@ -1,5 +1,5 @@
 /**
- * Ledger readers 0.1.0 — live JSONL file readers for ops observability.
+ * Ledger readers 0.1.0 - live JSONL file readers for ops observability.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * These are the injectable readers that audit-export and ops-dashboard
@@ -9,7 +9,7 @@
  * empty results, blank lines are skipped, malformed lines are skipped but
  * COUNTED (malformedCount() exposes { malformed_count, by_path } so ops
  * can see ledger rot instead of silently dropping it), and no reader
- * ever throws — every fault returns an empty list or zero, so a corrupt
+ * ever throws - every fault returns an empty list or zero, so a corrupt
  * line can never break a dashboard or audit pack. The raw file reader
  * is injectable ({ read }) so tests never touch prod paths.
  */
@@ -91,7 +91,7 @@ export function matchId(line, id) {
 
 /**
  * Create live ledger readers.
- * @param {object} [opts] { paths, read } — read(path) => utf8 string.
+ * @param {object} [opts] { paths, read } - read(path) => utf8 string.
  */
 export function createLedgerReaders(opts = {}) {
   const o = isPlainObject(opts) ? opts : {};

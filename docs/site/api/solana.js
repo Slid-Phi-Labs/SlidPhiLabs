@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/solana — Solana rail + receipt verification route.
+ * GET|POST /api/solana - Solana rail + receipt verification route.
  *
  * Dispatches by `action` (query for GET, body or query for POST):
  *   GET  config | receive | amounts | transfers | verify
@@ -9,7 +9,7 @@
  * { ok:true, ... } / { ok:false, error }. Fail-closed throughout:
  * without a configured payTo the rail reports rail_disabled; without
  * an RPC adapter, verification reports keystore_locked and never
- * touches the network. Config values come from env only — no key
+ * touches the network. Config values come from env only - no key
  * material in code, and secret env values are never echoed.
  */
 import {

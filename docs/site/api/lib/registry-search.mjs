@@ -1,12 +1,12 @@
 /**
- * Registry search 0.1.0 — substring + token-prefix + tag search over tools/agents.
+ * Registry search 0.1.0 - substring + token-prefix + tag search over tools/agents.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, pure: no disk, no network. Tools and agents
  * arrive via injectable readers (arrays or () => array thunks); the
  * default is the empty catalog. The query is tokenized on non-alphanumeric
  * runs; each token scores a word-prefix hit first (name 3 > tag 2 >
- * description 1, as before) with a whole-field substring fallback — so
+ * description 1, as before) with a whole-field substring fallback - so
  * "shrink, windows!" finds "shrink context windows" even though the raw
  * string never occurs. Raw-query substring scoring is kept as the
  * fallback, so single-token queries behave exactly as before. Ties break

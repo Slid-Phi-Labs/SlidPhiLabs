@@ -1,4 +1,4 @@
-# TNSSRC — LLM prompt pack (beta)
+# TNSSRC - LLM prompt pack (beta)
 
 TriNeural Shared Spine Row Compression, local `npcc` engine. Reference
 corpus Silesia (43,724,575 bytes, 12/12 decode + SHA-256 verified).

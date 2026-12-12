@@ -1,7 +1,7 @@
 {
   "id": "rider",
   "name": "Agent-Rider",
-  "job": "Signed agent identity L0–L4. X-Agent-Rider on every hop.",
+  "job": "Signed agent identity L0-L4. X-Agent-Rider on every hop.",
   "human": "https://www.slidphilabs.com/rider",
   "host": "https://agentrider.fly.dev",
   "manifest": "https://agentrider.fly.dev/.well-known/agent.json",

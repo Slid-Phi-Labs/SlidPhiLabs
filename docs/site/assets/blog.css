@@ -1,4 +1,4 @@
-/* Weekly blog — Ledger look. Tokens come from chrome.css (loaded last). */
+/* Weekly blog - Ledger look. Tokens come from chrome.css (loaded last). */
 *{box-sizing:border-box}
 body{font-family:var(--l-sans,'IBM Plex Sans',system-ui,sans-serif);background:var(--l-paper,#f7f6f2);color:var(--l-ink,#141413);line-height:1.65;min-height:100vh;margin:0}
 body::before{content:none}

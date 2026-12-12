@@ -1,5 +1,5 @@
 /**
- * ACN accounting export — receipts in, CSV out. Pure: no disk, no network.
+ * ACN accounting export - receipts in, CSV out. Pure: no disk, no network.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Warrant receipts (usd) + awlpay attestations (amount/fee, accepts[]) +
  * conductor digests (cmd, digest) -> CSV lines + monthly per-operator rollup.
@@ -10,7 +10,7 @@
  * amounts (amount_cents, platform_fee_cents, fee_cents, usd) fail-closed;
  * receiptToRow() maps rejected receipts to null (skipped, same as unknown
  * shapes). Missing amounts default to 0. Missing timestamps default to
- * now (ISO string) — receipts without at/ts/t are stamped at normalize
+ * now (ISO string) - receipts without at/ts/t are stamped at normalize
  * time, so rollup months always derive from a real instant.
  */
 
@@ -160,7 +160,7 @@ export function rollupToCsv(groups) {
 
 /**
  * Compute-and-mark: normalize, then flag each row collected in memory.
- * Returns copies — inputs are never mutated, no funds move, no I/O.
+ * Returns copies - inputs are never mutated, no funds move, no I/O.
  */
 export function markCollected(receipts, at) {
   const stamp = text(at) || new Date().toISOString();

@@ -1,15 +1,15 @@
 /**
- * MCP tool catalog 0.1.0 — version-pinned registry for MCP tool discovery.
+ * MCP tool catalog 0.1.0 - version-pinned registry for MCP tool discovery.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, in-memory: no disk, no network. Narrower than
  * tool-registry: every entry carries MCP transport fields
  * ({ protocol: "streamable-http" | "stdio", auth }) and every lookup is
- * version-pinned — a missing version, unknown name, or unknown version
+ * version-pinned - a missing version, unknown name, or unknown version
  * fails closed ({ ok:false }), never null/throw.
  *
  * Process-ephemeral by default: the index lives in a Map and dies with
- * the process — restarts, redeploys, and serverless cold starts lose
+ * the process - restarts, redeploys, and serverless cold starts lose
  * every registration, which is the safe offline default (no prod paths
  * touched, no stale tools resurrected). Pass { path } for the file-backed
  * option: entries persist as JSONL (atomic appends) and reload on create;

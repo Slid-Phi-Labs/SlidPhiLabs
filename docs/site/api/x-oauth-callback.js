@@ -1,6 +1,6 @@
 /**
  * GET /api/x-oauth-callback
- * Exchange code using signed state (no cookie required) → post amp thread.
+ * Exchange code using signed state (no cookie required) -> post amp thread.
  */
 import crypto from "crypto";
 
@@ -13,35 +13,35 @@ const THREAD = [
 
 Compression that knows it is alive.
 
-ZRW zeros×10k → 8 B
-gzip-9: 73 B · brotli-11: 13 B
-ramp ~141× vs brotli
+ZRW zerosx10k -> 8 B
+gzip-9: 73 B | brotli-11: 13 B
+ramp ~141x vs brotli
 
-Live proof bar · standings · metrics
+Live proof bar | standings | metrics
 https://www.slidphilabs.com`,
 
   `What just went live:
 
-• Hero leads with the 8 B claim
-• Proof bar: ratio · cycles · self-tunes · last path
-• Standings first-paint (no Loading…)
-• GET /api/phi/metrics → alive:true
-• Headers: X-Slid-Engine: alive
+- Hero leads with the 8 B claim
+- Proof bar: ratio | cycles | self-tunes | last path
+- Standings first-paint (no Loading...)
+- GET /api/phi/metrics -> alive:true
+- Headers: X-Slid-Engine: alive
 
 Pulse: https://www.slidphilabs.com/api/phi/metrics
 Standings: https://www.slidphilabs.com/standings`,
 
   `One product. Two doors.
 
-Humans → free web · standings · suite
+Humans -> free web | standings | suite
 https://www.slidphilabs.com/humans
 
-Agents → GET /api/agent · x402 · OmniWave
+Agents -> GET /api/agent | x402 | OmniWave
 https://www.slidphilabs.com/agents
 
 Same lab. Same 8 B proof. Different rails.`,
 
-  `CuNi · Chamber · Agent-Rider
+  `CuNi | Chamber | Agent-Rider
 https://www.slidphilabs.com
 @slidphilabs`,
 ];
@@ -90,7 +90,7 @@ a{color:#5ef0df}pre{font-family:ui-monospace,monospace;font-size:.78rem;color:#5
 </style></head><body>
 <h1>${title}</h1>
 ${body}
-<p class="muted"><a href="/api/x-oauth-start">Try again</a> · <a href="/">Home</a> · <a href="https://x.com/slidphilabs">@slidphilabs</a></p>
+<p class="muted"><a href="/api/x-oauth-start">Try again</a> | <a href="/">Home</a> | <a href="https://x.com/slidphilabs">@slidphilabs</a></p>
 </body></html>`;
 }
 
@@ -304,7 +304,7 @@ export default async function handler(req, res) {
   const links = ids
     .map(
       (id, i) =>
-        `<li><a target="_blank" rel="noopener" href="https://x.com/${user.username || "i"}/status/${id}">Post ${i + 1} →</a></li>`
+        `<li><a target="_blank" rel="noopener" href="https://x.com/${user.username || "i"}/status/${id}">Post ${i + 1} -></a></li>`
     )
     .join("");
 
@@ -331,7 +331,7 @@ export default async function handler(req, res) {
 
   return page(
     200,
-    `Connected @${user.username} — post failed`,
+    `Connected @${user.username} - post failed`,
     `<p>Auth worked. Auto-post did not finish.</p>
      ${postError ? `<pre class="box">${postError}</pre>` : ""}
      <p class="muted">Often: Free tier / pay-per-use not enabled for create tweet, or missing tweet.write.</p>

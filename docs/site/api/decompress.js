@@ -1,5 +1,5 @@
 /**
- * POST /api/decompress — inverse of /api/compress (SPLS / pulsar / zeros / legacy SPL1).
+ * POST /api/decompress - inverse of /api/compress (SPLS / pulsar / zeros / legacy SPL1).
  */
 import { decode as splDecode, MAGIC as SPL_MAGIC } from "./lib/spl-codec.mjs";
 import { paidCors } from "./lib/cors.mjs";
@@ -80,7 +80,7 @@ export default async function handler(req, res) {
     return json(res, 405, { ok: false, error: "POST only" });
   }
 
-  // Agent license bridge: a valid x402 claim (Bearer spl1.…) counts as the
+  // Agent license bridge: a valid x402 claim (Bearer spl1....) counts as the
   // seat for metering. Bad/expired claim -> honest 401, never silent free-tier.
   const seat = applyClaimSeat(req);
   if (!seat.ok && seat.tokenPresent) {

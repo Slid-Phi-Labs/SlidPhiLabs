@@ -11,15 +11,15 @@ Live money. Only run when Corey is ready to charge a real card (or refund after)
 ## Steps
 
 1. Open https://www.slidphilabs.com/hq (fallback https://spl-slidphilabs.fly.dev/hq).
-2. Claim an unused name + email → redirected to Stripe Checkout (`cs_live_…`).
-3. Pay $29.99 → return `?paid=1&session_id=cs_live_…` (URL query scrubbed after activate).
+2. Claim an unused name + email -> redirected to Stripe Checkout (`cs_live_...`).
+3. Pay $29.99 -> return `?paid=1&session_id=cs_live_...` (URL query scrubbed after activate).
 4. Page activates; **copy the one-time management token** (shown once); Open your HQ.
 5. Load settings with name + token; toggle PSI preference; Save.
-6. Confirm status: `GET /api/hq?action=status&name=<slug>` → `exists:true`, `active:true`.
+6. Confirm status: `GET /api/hq?action=status&name=<slug>` -> `exists:true`, `active:true`.
 
 ## Cancel path
 
-Abort Checkout → return `?cancel=1` → chip “Checkout cancelled · no charge”.
+Abort Checkout -> return `?cancel=1` -> chip "Checkout cancelled | no charge".
 
 ## Fail-closed
 

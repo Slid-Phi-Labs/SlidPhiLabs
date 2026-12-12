@@ -1,0 +1,1031 @@
+{
+  "as_of": "2026-12-07T04:22Z",
+  "open_count": 100,
+  "by_repo": {
+    "Slid-Phi-Labs/rider-x402": 4,
+    "Slid-Phi-Labs/conductor": 6,
+    "Slid-Phi-Labs/SlidPhiLabs": 7,
+    "Slid-Phi-Labs/L33tVerse": 14,
+    "Slid-Phi-Labs/Agent-Rider": 12,
+    "Slid-Phi-Labs/warrant-swarm": 6,
+    "Slid-Phi-Labs/psi": 3,
+    "Slid-Phi-Labs/RiderVerse": 6,
+    "Slid-Phi-Labs/lab-ops": 1,
+    "Slid-Phi-Labs/no-key-docker": 3,
+    "Slid-Phi-Labs/gitdepot-hub": 3,
+    "Slid-Phi-Labs/BlokVerse": 24,
+    "Slid-Phi-Labs/spl-acn": 2,
+    "Slid-Phi-Labs/MemoryVerse": 2,
+    "Slid-Phi-Labs/acp-specification": 1,
+    "Slid-Phi-Labs/PCCVerse": 6
+  },
+  "by_bucket": {
+    "actions_major": 36,
+    "runtime_major": 20,
+    "runtime_minor_patch": 30,
+    "actions_patch": 14
+  },
+  "policy": "Triage complete. Merges to main require ship_go (push). Weekly clear = inventoried + decided.",
+  "prs": [
+    {
+      "repo": "Slid-Phi-Labs/rider-x402",
+      "number": 7,
+      "bucket": "actions_major",
+      "title": "build(deps): bump gitleaks/gitleaks-action from 2.3.9 to 3.0.0",
+      "url": "https://github.com/Slid-Phi-Labs/rider-x402/pull/7",
+      "createdAt": "2026-12-01T02:49:32Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/conductor",
+      "number": 14,
+      "bucket": "runtime_major",
+      "title": "Bump @cloudflare/workers-types from 4.20260702.1 to 5.20261127.1",
+      "url": "https://github.com/Slid-Phi-Labs/conductor/pull/14",
+      "createdAt": "2026-11-30T22:47:59Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/conductor",
+      "number": 13,
+      "bucket": "runtime_major",
+      "title": "Bump wrangler from 3.114.17 to 4.169.0",
+      "url": "https://github.com/Slid-Phi-Labs/conductor/pull/13",
+      "createdAt": "2026-11-30T22:47:50Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/conductor",
+      "number": 12,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @amplitude/analytics-node from 1.5.82 to 1.5.87",
+      "url": "https://github.com/Slid-Phi-Labs/conductor/pull/12",
+      "createdAt": "2026-11-30T22:47:26Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/SlidPhiLabs",
+      "number": 161,
+      "bucket": "actions_patch",
+      "title": "build(deps): bump github/codeql-action/init from 4.39.3 to 4.39.5",
+      "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/161",
+      "createdAt": "2026-11-30T20:47:11Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/SlidPhiLabs",
+      "number": 160,
+      "bucket": "actions_patch",
+      "title": "build(deps): bump github/codeql-action/analyze from 4.39.3 to 4.39.5",
+      "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/160",
+      "createdAt": "2026-11-30T20:47:09Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/SlidPhiLabs",
+      "number": 159,
+      "bucket": "runtime_minor_patch",
+      "title": "build(deps-dev): bump @symfony/reprise from 1.4.0 to 1.5.0",
+      "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/159",
+      "createdAt": "2026-11-30T20:47:01Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/SlidPhiLabs",
+      "number": 158,
+      "bucket": "actions_major",
+      "title": "build(deps): bump docker/setup-buildx-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/158",
+      "createdAt": "2026-11-30T20:46:57Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/SlidPhiLabs",
+      "number": 157,
+      "bucket": "runtime_minor_patch",
+      "title": "build(deps): bump symfony/reprise from 1.4.0 to 1.5.0",
+      "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/157",
+      "createdAt": "2026-11-30T20:46:56Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/SlidPhiLabs",
+      "number": 156,
+      "bucket": "actions_major",
+      "title": "build(deps): bump docker/login-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/156",
+      "createdAt": "2026-11-30T20:46:53Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 31,
+      "bucket": "runtime_major",
+      "title": "Bump stripe from 16.12.0 to 23.2.0 in /l33tsaas-starter",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/31",
+      "createdAt": "2026-11-30T17:17:42Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 30,
+      "bucket": "runtime_major",
+      "title": "Bump @types/node from 20.19.43 to 26.6.11 in /l33tsaas-starter",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/30",
+      "createdAt": "2026-11-30T17:17:32Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 29,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump react and @types/react in /l33tsaas-starter",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/29",
+      "createdAt": "2026-11-30T17:17:25Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 28,
+      "bucket": "runtime_major",
+      "title": "Bump stripe from 16.12.0 to 23.2.0 in /chaseflow-invoices",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/28",
+      "createdAt": "2026-11-30T17:17:20Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 27,
+      "bucket": "runtime_major",
+      "title": "Bump @types/node from 20.19.43 to 26.6.11 in /agent-rider-operator",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/27",
+      "createdAt": "2026-11-30T17:17:08Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 26,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @types/node from 26.6.6 to 26.6.11 in /chaseflow-invoices",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/26",
+      "createdAt": "2026-11-30T17:17:00Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 25,
+      "bucket": "runtime_major",
+      "title": "Bump typescript from 5.9.3 to 7.0.2 in /l33tsaas-starter",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/25",
+      "createdAt": "2026-11-30T17:16:55Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 122,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @supabase/supabase-js from 2.118.0 to 2.119.2 in /src",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/122",
+      "createdAt": "2026-11-30T14:38:54Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 121,
+      "bucket": "runtime_major",
+      "title": "Bump stripe from 22.6.2 to 23.2.0 in /src",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/121",
+      "createdAt": "2026-11-30T14:38:38Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 120,
+      "bucket": "runtime_major",
+      "title": "Bump @anthropic-ai/sdk from 0.68.0 to 1.14.0 in /src",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/120",
+      "createdAt": "2026-11-30T14:38:32Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 119,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump react-dom and @types/react-dom in /src",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/119",
+      "createdAt": "2026-11-30T14:38:21Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/warrant-swarm",
+      "number": 12,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @types/node from 26.6.5 to 26.6.11",
+      "url": "https://github.com/Slid-Phi-Labs/warrant-swarm/pull/12",
+      "createdAt": "2026-11-30T08:47:52Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/warrant-swarm",
+      "number": 11,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @cloudflare/workers-types from 5.20261024.1 to 5.20261127.1",
+      "url": "https://github.com/Slid-Phi-Labs/warrant-swarm/pull/11",
+      "createdAt": "2026-11-30T08:47:44Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/warrant-swarm",
+      "number": 10,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump wrangler from 4.152.0 to 4.168.0",
+      "url": "https://github.com/Slid-Phi-Labs/warrant-swarm/pull/10",
+      "createdAt": "2026-11-30T08:47:37Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/warrant-swarm",
+      "number": 9,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump agents from 0.28.1 to 0.34.1",
+      "url": "https://github.com/Slid-Phi-Labs/warrant-swarm/pull/9",
+      "createdAt": "2026-11-30T08:47:22Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/psi",
+      "number": 8,
+      "bucket": "actions_major",
+      "title": "Bump github/codeql-action/init from 3.39.3 to 4.39.5",
+      "url": "https://github.com/Slid-Phi-Labs/psi/pull/8",
+      "createdAt": "2026-11-30T07:29:54Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/psi",
+      "number": 7,
+      "bucket": "actions_major",
+      "title": "Bump github/codeql-action/analyze from 3.39.3 to 4.39.5",
+      "url": "https://github.com/Slid-Phi-Labs/psi/pull/7",
+      "createdAt": "2026-11-30T07:29:51Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/RiderVerse",
+      "number": 17,
+      "bucket": "actions_patch",
+      "title": "Bump release-drafter/release-drafter from 67e173cadb2fbd3de94f4a861e0c48c913b462ae to 6a93d829887aa2e0748befe2e808c66c0ec6e4c7",
+      "url": "https://github.com/Slid-Phi-Labs/RiderVerse/pull/17",
+      "createdAt": "2026-11-30T02:20:51Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/RiderVerse",
+      "number": 16,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/init from b7b84b636b4f90c9b31da1bc5f72bfadd5b31410 to 74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6",
+      "url": "https://github.com/Slid-Phi-Labs/RiderVerse/pull/16",
+      "createdAt": "2026-11-30T02:20:06Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/RiderVerse",
+      "number": 15,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/autobuild from b7b84b636b4f90c9b31da1bc5f72bfadd5b31410 to 74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6",
+      "url": "https://github.com/Slid-Phi-Labs/RiderVerse/pull/15",
+      "createdAt": "2026-11-30T02:20:00Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/RiderVerse",
+      "number": 14,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/analyze from b7b84b636b4f90c9b31da1bc5f72bfadd5b31410 to 74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6",
+      "url": "https://github.com/Slid-Phi-Labs/RiderVerse/pull/14",
+      "createdAt": "2026-11-30T02:19:51Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 24,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump react and @types/react in /agent-rider-operator",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/24",
+      "createdAt": "2026-11-24T05:38:13Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/SlidPhiLabs",
+      "number": 113,
+      "bucket": "actions_patch",
+      "title": "Bump release-drafter/release-drafter from 7.10.0 to 7.11.0",
+      "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/pull/113",
+      "createdAt": "2026-11-23T20:47:15Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/lab-ops",
+      "number": 1,
+      "bucket": "actions_major",
+      "title": "Bump actions/github-script from 7.1.0 to 9.0.0",
+      "url": "https://github.com/Slid-Phi-Labs/lab-ops/pull/1",
+      "createdAt": "2026-11-23T01:27:08Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 104,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump react and @types/react in /src",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/104",
+      "createdAt": "2026-11-18T05:54:13Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 103,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/upload-sarif from b7b84b636b4f90c9b31da1bc5f72bfadd5b31410 to 9418214df1f2c4b8128c770156c409013b07d6b9",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/103",
+      "createdAt": "2026-11-18T05:54:09Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 102,
+      "bucket": "actions_major",
+      "title": "Bump docker/login-action from 3.7.0 to 4.8.0",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/102",
+      "createdAt": "2026-11-18T05:54:03Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 101,
+      "bucket": "actions_major",
+      "title": "Bump actions/setup-node from 4.4.0 to 7.1.0",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/101",
+      "createdAt": "2026-11-18T05:54:02Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 100,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/init from b7b84b636b4f90c9b31da1bc5f72bfadd5b31410 to 9418214df1f2c4b8128c770156c409013b07d6b9",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/100",
+      "createdAt": "2026-11-18T05:53:59Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 99,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/autobuild from b7b84b636b4f90c9b31da1bc5f72bfadd5b31410 to 9418214df1f2c4b8128c770156c409013b07d6b9",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/99",
+      "createdAt": "2026-11-18T05:53:57Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 98,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump node from 20-slim to 26-slim",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/98",
+      "createdAt": "2026-11-18T05:53:51Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/Agent-Rider",
+      "number": 97,
+      "bucket": "actions_patch",
+      "title": "Bump aquasecurity/trivy-action from 0.28.0 to 0.36.0",
+      "url": "https://github.com/Slid-Phi-Labs/Agent-Rider/pull/97",
+      "createdAt": "2026-11-18T05:53:50Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/rider-x402",
+      "number": 6,
+      "bucket": "actions_major",
+      "title": "build(deps): bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/rider-x402/pull/6",
+      "createdAt": "2026-11-17T02:28:50Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/rider-x402",
+      "number": 5,
+      "bucket": "actions_major",
+      "title": "build(deps): bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/rider-x402/pull/5",
+      "createdAt": "2026-11-17T02:28:47Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/rider-x402",
+      "number": 4,
+      "bucket": "actions_major",
+      "title": "build(deps): bump actions/setup-python from 5 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/rider-x402/pull/4",
+      "createdAt": "2026-11-17T02:28:41Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/no-key-docker",
+      "number": 4,
+      "bucket": "actions_major",
+      "title": "chore(deps): Bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/no-key-docker/pull/4",
+      "createdAt": "2026-11-17T02:24:17Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/no-key-docker",
+      "number": 3,
+      "bucket": "actions_major",
+      "title": "chore(deps): Bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/no-key-docker/pull/3",
+      "createdAt": "2026-11-17T02:24:16Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/gitdepot-hub",
+      "number": 5,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump python from 3.11-slim to 3.15-slim",
+      "url": "https://github.com/Slid-Phi-Labs/gitdepot-hub/pull/5",
+      "createdAt": "2026-11-17T02:24:04Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/gitdepot-hub",
+      "number": 4,
+      "bucket": "actions_major",
+      "title": "Bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/gitdepot-hub/pull/4",
+      "createdAt": "2026-11-17T02:24:00Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/gitdepot-hub",
+      "number": 3,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/gitdepot-hub/pull/3",
+      "createdAt": "2026-11-17T02:23:55Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/no-key-docker",
+      "number": 2,
+      "bucket": "runtime_minor_patch",
+      "title": "chore(deps): Bump python from 3.12-slim to 3.15-slim",
+      "url": "https://github.com/Slid-Phi-Labs/no-key-docker/pull/2",
+      "createdAt": "2026-11-17T02:23:17Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 26,
+      "bucket": "runtime_major",
+      "title": "Bump react-day-picker from 9.14.0 to 10.0.2 in /blokgame",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/26",
+      "createdAt": "2026-11-17T02:22:53Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 25,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @radix-ui/react-select from 2.3.5 to 2.4.1 in /blokgame",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/25",
+      "createdAt": "2026-11-17T02:22:52Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/conductor",
+      "number": 4,
+      "bucket": "runtime_major",
+      "title": "Bump typescript from 5.9.3 to 7.0.2",
+      "url": "https://github.com/Slid-Phi-Labs/conductor/pull/4",
+      "createdAt": "2026-11-17T02:22:50Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 24,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump sonner from 2.0.7 to 2.0.8 in /blokgame",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/24",
+      "createdAt": "2026-11-17T02:22:47Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 22,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @radix-ui/react-separator from 1.1.13 to 1.2.0 in /blok-chain",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/22",
+      "createdAt": "2026-11-17T02:22:46Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 23,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @radix-ui/react-switch from 1.3.5 to 1.4.1 in /blokz",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/23",
+      "createdAt": "2026-11-17T02:22:46Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 19,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @radix-ui/react-slider from 1.4.5 to 1.6.1 in /blok-chain",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/19",
+      "createdAt": "2026-11-17T02:22:43Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 20,
+      "bucket": "runtime_major",
+      "title": "Bump @vitejs/plugin-react from 5.2.0 to 6.3.0 in /blokz",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/20",
+      "createdAt": "2026-11-17T02:22:43Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 21,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump zod from 4.4.3 to 4.6.7 in /blokgame",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/21",
+      "createdAt": "2026-11-17T02:22:43Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 18,
+      "bucket": "runtime_major",
+      "title": "Bump @tanstack/react-table from 8.21.3 to 9.3.1 in /blokgame",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/18",
+      "createdAt": "2026-11-17T02:22:42Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 17,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump eslint-plugin-react-refresh from 0.4.26 to 0.5.7 in /blokz",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/17",
+      "createdAt": "2026-11-17T02:22:41Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 16,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @radix-ui/react-slot from 1.3.1 to 1.5.0 in /blok-chain",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/16",
+      "createdAt": "2026-11-17T02:22:40Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 15,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @radix-ui/react-label from 2.1.13 to 2.1.17 in /blok-chain",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/15",
+      "createdAt": "2026-11-17T02:22:38Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 14,
+      "bucket": "runtime_major",
+      "title": "Bump recharts from 2.15.4 to 3.10.1 in /blokgame",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/14",
+      "createdAt": "2026-11-17T02:22:37Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 13,
+      "bucket": "runtime_major",
+      "title": "Bump typescript from 5.8.3 to 7.0.2 in /blokz",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/13",
+      "createdAt": "2026-11-17T02:22:37Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 12,
+      "bucket": "runtime_major",
+      "title": "Bump anchor-spl from 0.31.3 to 1.2.2 in /blokz/programs/blokz-stake",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/12",
+      "createdAt": "2026-11-17T02:22:34Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 11,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump zod from 4.4.3 to 4.6.7 in /blok-chain",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/11",
+      "createdAt": "2026-11-17T02:22:33Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/conductor",
+      "number": 3,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/conductor/pull/3",
+      "createdAt": "2026-11-17T02:22:32Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 9,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4.4.0 to 7.0.1",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/9",
+      "createdAt": "2026-11-17T02:22:31Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 10,
+      "bucket": "runtime_major",
+      "title": "Bump globals from 15.15.0 to 17.14.0 in /blokz",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/10",
+      "createdAt": "2026-11-17T02:22:31Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 8,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump anchor-lang from 0.31.3 to 0.32.3 in /blokz/programs/blokz-stake",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/8",
+      "createdAt": "2026-11-17T02:22:30Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 6,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump @tanstack/react-router from 1.170.18 to 1.170.46 in /blok-chain",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/6",
+      "createdAt": "2026-11-17T02:22:28Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 7,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/init from 5895b2c9be147bc7f1c75ce72c5cb577febb1907 to 33d7b85da1a04171e211befe2c739303b9a4c066",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/7",
+      "createdAt": "2026-11-17T02:22:28Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/conductor",
+      "number": 2,
+      "bucket": "actions_major",
+      "title": "Bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/conductor/pull/2",
+      "createdAt": "2026-11-17T02:22:29Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 5,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/autobuild from 5895b2c9be147bc7f1c75ce72c5cb577febb1907 to 33d7b85da1a04171e211befe2c739303b9a4c066",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/5",
+      "createdAt": "2026-11-17T02:22:25Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 4,
+      "bucket": "actions_patch",
+      "title": "Bump github/codeql-action/analyze from 5895b2c9be147bc7f1c75ce72c5cb577febb1907 to 33d7b85da1a04171e211befe2c739303b9a4c066",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/4",
+      "createdAt": "2026-11-17T02:22:21Z",
+      "decision": "merge_when_ship_go",
+      "note": "GH Actions patch/minor \u2014 queue green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/BlokVerse",
+      "number": 3,
+      "bucket": "actions_major",
+      "title": "Bump actions/setup-node from 4.4.0 to 7.1.0",
+      "url": "https://github.com/Slid-Phi-Labs/BlokVerse/pull/3",
+      "createdAt": "2026-11-17T02:22:19Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/spl-acn",
+      "number": 5,
+      "bucket": "actions_major",
+      "title": "build(deps): bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/spl-acn/pull/5",
+      "createdAt": "2026-11-16T21:59:14Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/spl-acn",
+      "number": 4,
+      "bucket": "actions_major",
+      "title": "build(deps): bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/spl-acn/pull/4",
+      "createdAt": "2026-11-16T21:59:11Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/MemoryVerse",
+      "number": 4,
+      "bucket": "actions_major",
+      "title": "build(deps): bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/MemoryVerse/pull/4",
+      "createdAt": "2026-11-16T21:58:51Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/MemoryVerse",
+      "number": 3,
+      "bucket": "actions_major",
+      "title": "build(deps): bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/MemoryVerse/pull/3",
+      "createdAt": "2026-11-16T21:58:46Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/acp-specification",
+      "number": 4,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4.2.2 to 7.0.1",
+      "url": "https://github.com/Slid-Phi-Labs/acp-specification/pull/4",
+      "createdAt": "2026-11-16T21:58:40Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/psi",
+      "number": 5,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4.2.2 to 7.0.1",
+      "url": "https://github.com/Slid-Phi-Labs/psi/pull/5",
+      "createdAt": "2026-11-16T21:58:34Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/PCCVerse",
+      "number": 7,
+      "bucket": "actions_major",
+      "title": "Bump actions/setup-python from 5 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/PCCVerse/pull/7",
+      "createdAt": "2026-11-16T20:18:02Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/PCCVerse",
+      "number": 6,
+      "bucket": "actions_major",
+      "title": "Bump actions/setup-node from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/PCCVerse/pull/6",
+      "createdAt": "2026-11-16T20:18:00Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/PCCVerse",
+      "number": 5,
+      "bucket": "actions_major",
+      "title": "Bump actions/upload-artifact from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/PCCVerse/pull/5",
+      "createdAt": "2026-11-16T20:17:56Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/PCCVerse",
+      "number": 4,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/PCCVerse/pull/4",
+      "createdAt": "2026-11-16T20:17:53Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/PCCVerse",
+      "number": 3,
+      "bucket": "actions_major",
+      "title": "Bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/PCCVerse/pull/3",
+      "createdAt": "2026-11-16T20:17:50Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/RiderVerse",
+      "number": 7,
+      "bucket": "runtime_minor_patch",
+      "title": "Bump python from 3.12-slim to 3.15-slim in /riderxl",
+      "url": "https://github.com/Slid-Phi-Labs/RiderVerse/pull/7",
+      "createdAt": "2026-11-16T20:17:41Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 19,
+      "bucket": "runtime_major",
+      "title": "Bump react-dom from 18.3.1 to 19.3.1 in /l33tsaas-starter",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/19",
+      "createdAt": "2026-11-16T20:17:39Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/RiderVerse",
+      "number": 5,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4.4.0 to 7.0.1",
+      "url": "https://github.com/Slid-Phi-Labs/RiderVerse/pull/5",
+      "createdAt": "2026-11-16T20:17:16Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/PCCVerse",
+      "number": 2,
+      "bucket": "runtime_minor_patch",
+      "title": "Update rand requirement from 0.8 to 0.10 in /aware-frame-v4",
+      "url": "https://github.com/Slid-Phi-Labs/PCCVerse/pull/2",
+      "createdAt": "2026-11-16T20:16:34Z",
+      "decision": "merge_when_ship_go",
+      "note": "Runtime minor/patch \u2014 queue after CI green"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 15,
+      "bucket": "runtime_major",
+      "title": "Bump typescript from 5.9.3 to 7.0.2 in /agent-rider-operator",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/15",
+      "createdAt": "2026-11-16T20:16:15Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 11,
+      "bucket": "runtime_major",
+      "title": "Bump typescript from 5.9.3 to 7.0.2 in /chaseflow-invoices",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/11",
+      "createdAt": "2026-11-16T20:15:54Z",
+      "decision": "hold_review",
+      "note": "Runtime major \u2014 do not auto-merge"
+    },
+    {
+      "repo": "Slid-Phi-Labs/warrant-swarm",
+      "number": 2,
+      "bucket": "actions_major",
+      "title": "Bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/warrant-swarm/pull/2",
+      "createdAt": "2026-11-16T20:15:51Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 9,
+      "bucket": "actions_major",
+      "title": "Bump actions/setup-node from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/9",
+      "createdAt": "2026-11-16T20:15:48Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/warrant-swarm",
+      "number": 1,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/warrant-swarm/pull/1",
+      "createdAt": "2026-11-16T20:15:45Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 6,
+      "bucket": "actions_major",
+      "title": "Bump actions/checkout from 4 to 7",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/6",
+      "createdAt": "2026-11-16T20:15:45Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    },
+    {
+      "repo": "Slid-Phi-Labs/L33tVerse",
+      "number": 5,
+      "bucket": "actions_major",
+      "title": "Bump github/codeql-action from 3 to 4",
+      "url": "https://github.com/Slid-Phi-Labs/L33tVerse/pull/5",
+      "createdAt": "2026-11-16T20:15:42Z",
+      "decision": "review_then_ship_go",
+      "note": "Actions major \u2014 changelog skim"
+    }
+  ]
+}

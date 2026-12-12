@@ -1,11 +1,11 @@
 /**
- * consolidator.mjs — the slow loop PERsiST is missing (CLS organ).
+ * consolidator.mjs - the slow loop PERsiST is missing (CLS organ).
  *
  * Theory (pedia: memory + storage pulls 2026-10-28):
  * - Complementary Learning Systems: hippocampus = fast INDEX, neocortex =
  *   slow consolidation. EU MemoryIndex: the hippocampus indexes, not stores.
  * - Ebbinghaus: cold traces decay on a curve; spaced use strengthens.
- * - Reconsolidation: every recall rewrites — so every unfold versions.
+ * - Reconsolidation: every recall rewrites - so every unfold versions.
  * - Content addressing (sha256) + verify = the integrity half of CuNi
  *   receipts at memory scale.
  *

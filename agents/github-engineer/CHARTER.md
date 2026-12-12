@@ -1,4 +1,4 @@
-# GitHub Engineer Charter — full-stack employee for gitdepot-hub
+# GitHub Engineer Charter - full-stack employee for gitdepot-hub
 
 Full-stack owner of **Slid-Phi-Labs/gitdepot-hub** (team blob storage
 service: API, storage engine, tests, deploy). Ships issues to merged

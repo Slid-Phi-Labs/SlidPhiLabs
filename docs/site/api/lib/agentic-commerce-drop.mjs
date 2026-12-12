@@ -1,5 +1,5 @@
 /**
- * Agentic Commerce Drop — the sell-to-agents package over the unified
+ * Agentic Commerce Drop - the sell-to-agents package over the unified
  * payment gateway (lib/payment-gateway.mjs).
  *
  * What the drop does:
@@ -85,21 +85,21 @@ export function railReadiness(env = process.env) {
 export function configTemplate(env = process.env) {
   const readiness = railReadiness(env);
   const lines = [
-    "# Agentic Commerce Drop — rail configuration",
+    "# Agentic Commerce Drop - rail configuration",
     "# Values are secrets: set them in the Fly app, never commit them.",
     "",
     "# x402 (already live when X402_PAY_TO is set)",
     "X402_PAY_TO=",
     "SOLANA_RPC_URL=https://api.mainnet-beta.solana.com",
     "",
-    "# MPP — Stripe Shared Payment Tokens",
+    "# MPP - Stripe Shared Payment Tokens",
     "STRIPE_SECRET_KEY=",
     "GW_MPP_ENABLED=1",
     "",
-    "# ACP — delegated payment tokens (shares the Stripe key)",
+    "# ACP - delegated payment tokens (shares the Stripe key)",
     "GW_ACP_ENABLED=1",
     "",
-    "# AP2 — signed mandates (public key is not a secret)",
+    "# AP2 - signed mandates (public key is not a secret)",
     "AP2_ISSUER_PUBLIC_KEY=-----BEGIN PUBLIC KEY-----",
     "GW_AP2_MERCHANT_ID=",
     "",
@@ -147,7 +147,7 @@ export function routedChallenge({ sku, amount_cents, env = process.env }) {
 }
 
 /**
- * Full routed payment: price → policy → nonce → settle → receipt.
+ * Full routed payment: price -> policy -> nonce -> settle -> receipt.
  * adapters/fetchImpl are injectable for tests, same as the gateway.
  */
 export async function executeDropPayment({ req, body, env = process.env, fetchImpl = globalThis.fetch, adapters = {} } = {}) {
@@ -221,7 +221,7 @@ export function dropManifest(env = process.env) {
     endpoint: "/api/agentic-commerce-drop",
     rails: railReadiness(env),
     buy_flow: [
-      "POST /api/agentic-commerce-drop { sku } → routed 402 (accepts ordered for this amount)",
+      "POST /api/agentic-commerce-drop { sku } -> routed 402 (accepts ordered for this amount)",
       "Agent retries with the challenge nonce + one credential (x402 tx, spt_ token, delegated token, or AP2 mandate)",
       "Gateway checks Rider/Warrant policy, settles the exact catalog price, returns a signed receipt",
     ],

@@ -1,4 +1,4 @@
-"""Floor notes — session transcripts plus flagged notes (stdlib only)."""
+"""Floor notes - session transcripts plus flagged notes (stdlib only)."""
 import os
 import time
 

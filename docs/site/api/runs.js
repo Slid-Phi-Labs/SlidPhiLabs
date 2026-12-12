@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/runs — grouped async-runs / executor / policies /
+ * GET|POST /api/runs - grouped async-runs / executor / policies /
  * schedules / binding-quotes / sandbox dry-run route.
  *
  * Dispatches by `action` (query for GET, body or query for POST):

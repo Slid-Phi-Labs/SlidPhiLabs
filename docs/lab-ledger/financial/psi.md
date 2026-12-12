@@ -1,4 +1,4 @@
-# psi — financial
+# psi - financial
 
 Updated 2026-11-30. Source: `docs/site/pricing.json`, `psi/reports/psi-package-plan.md` (raised book).
 
@@ -7,15 +7,15 @@ Updated 2026-11-30. Source: `docs/site/pricing.json`, `psi/reports/psi-package-p
 - PSI Embed is **$990/product/yr** (fair-use 1B tokens saved/yr). SKU `psi-embed-grant`. Old $490 Embed retired.
 - Lab Pass is **$899/yr** (parts $1,190) and includes one PSI Meter seat. Foundry Plus is retired. Old $495 Lab Pass retired.
 - Revenue to date: $0. No seats sold. HN Show HN drafted, unposted.
-- Cost to carry: ~4k tokens/session load; prevents 0.1–1M-token dead ends.
+- Cost to carry: ~4k tokens/session load; prevents 0.1-1M-token dead ends.
 - Cost-basis savings metered 83.71% (assumptions on file); plan-22 0.05%.
-- Next money step: post HN, 5–10 design partners, first paid seat (M6 signal).
+- Next money step: post HN, 5-10 design partners, first paid seat (M6 signal).
 
 ## History
 
-- 2026-10-16: born — 116 tweaks wired, gate green (`73ef035`); dual
+- 2026-10-16: born - 116 tweaks wired, gate green (`73ef035`); dual
   license AGPL-3.0 OR Commercial (`1d4145a`); README + DEMO + CI (`f879187`).
-- 2026-10-17/18: tweak sets 118–175, doctor behavior checks, obs one-command.
+- 2026-10-17/18: tweak sets 118-175, doctor behavior checks, obs one-command.
 - 2026-10-26: PSI-by-default decree; token economy + price book settled.
 - 2026-10-28: winbox green + savings meter; AGPL lane closed,
   commercial-only (`d3a5dbe`); sell kit (`e43408e`); fifth market post.

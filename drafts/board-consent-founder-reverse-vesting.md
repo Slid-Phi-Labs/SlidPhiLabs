@@ -1,4 +1,4 @@
-# DRAFT — REQUIRES ATTORNEY REVIEW BEFORE SIGNING
+# DRAFT - REQUIRES ATTORNEY REVIEW BEFORE SIGNING
 
 ## Action by Unanimous Written Consent of the Board of Directors
 ### Slid Phi Labs, Inc.
@@ -18,7 +18,7 @@ WHEREAS, each founder has timely filed (or will timely file) an election under S
 1. **Vesting schedule imposed.** Each founder's Founder Shares shall henceforth vest as follows (the "Vesting Schedule"), with a vesting commencement date of November 3, 2026:
    - **Upfront tranche.** 20% of each founder's Founder Shares vest immediately upon execution of the Restricted Stock Agreements: 1,344,000 shares to Corey Ptaszenski and 256,000 shares to Robert Ptaszenski.
    - **Cliff.** No further shares vest before November 3, 2027 (the "Cliff"). On the Cliff date, an additional 20% of each founder's total Founder Shares vest (1,344,000 to Corey, 256,000 to Robert), for a cumulative 40% vested.
-   - **Monthly installments.** The remaining 60% vest in 36 substantially equal monthly installments beginning December 3, 2027, with full vesting on November 3, 2030: 112,000 shares per month to Corey Ptaszenski (36 × 112,000 = 4,032,000), and 21,333 shares per month to Robert Ptaszenski for 35 months with a final installment of 21,345 shares (35 × 21,333 + 21,345 = 768,000).
+   - **Monthly installments.** The remaining 60% vest in 36 substantially equal monthly installments beginning December 3, 2027, with full vesting on November 3, 2030: 112,000 shares per month to Corey Ptaszenski (36 x 112,000 = 4,032,000), and 21,333 shares per month to Robert Ptaszenski for 35 months with a final installment of 21,345 shares (35 x 21,333 + 21,345 = 768,000).
    - All vesting beyond the upfront tranche is subject to the founder's continuous service to the Company through each vesting date.
 
 2. **Repurchase right.** All unvested Founder Shares as of any service termination shall be subject to repurchase by the Company at the original purchase price per share ($0.00001), on terms set forth in the Restricted Stock Agreements below.
@@ -31,7 +31,7 @@ WHEREAS, each founder has timely filed (or will timely file) an election under S
 
 ### Summary table
 
-| Founder | Total shares | Upfront 20% | At cliff (Nov 3, 2027) | Monthly × 36 | Fully vested |
+| Founder | Total shares | Upfront 20% | At cliff (Nov 3, 2027) | Monthly x 36 | Fully vested |
 |---|---|---|---|---|---|
 | Corey Ptaszenski (CS-1) | 6,720,000 | 1,344,000 | +1,344,000 (40%) | 112,000/mo | Nov 3, 2030 |
 | Robert Ptaszenski (CS-2) | 1,280,000 | 256,000 | +256,000 (40%) | 21,333/mo, final 21,345 | Nov 3, 2030 |

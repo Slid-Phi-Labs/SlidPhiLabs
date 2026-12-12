@@ -25,7 +25,7 @@ async function api(path, body, timeoutMs) {
     });
   } catch (e) {
     throw new Error(e.name === "AbortError"
-      ? "taking too long — the floor may be waking up; wait a minute and resend"
+      ? "taking too long - the floor may be waking up; wait a minute and resend"
       : "network failed: " + e.message);
   } finally {
     if (timer) clearTimeout(timer);
@@ -54,8 +54,8 @@ async function send() {
   const text = input.value.trim();
   if (!text) return;
   input.value = "";
-  say("you→@" + seatSel.value, text, true);
-  setStatus("@" + seatSel.value + " thinking…");
+  say("you->@" + seatSel.value, text, true);
+  setStatus("@" + seatSel.value + " thinking...");
   try {
     const out = await api("/api/chat", { seat: seatSel.value, message: text }, 300000);
     setStatus("");
@@ -89,8 +89,8 @@ async function boot() {
     }
     const motions = await api("/api/motions");
     $("motions").textContent = motions.length
-      ? motions.length + " motion(s): " + motions.map((m) => m.title).join(" · ")
-      : "Quiet floor — no open motions.";
+      ? motions.length + " motion(s): " + motions.map((m) => m.title).join(" | ")
+      : "Quiet floor - no open motions.";
     buildActions();
   } catch (e) { setStatus("connect failed: " + e.message); }
 }
@@ -121,7 +121,7 @@ function buildActions() {
   }
 }
 seatSel.addEventListener("change", () => {
-  input.placeholder = "Talk to @" + seatSel.value + "…";
+  input.placeholder = "Talk to @" + seatSel.value + "...";
   buildActions();
 });
 
@@ -137,7 +137,7 @@ async function runAction(cmd, ticket) {
     });
     if (choice !== "yes") return;
   }
-  setStatus("@" + seat + " " + cmd + "…");
+  setStatus("@" + seat + " " + cmd + "...");
   try {
     let out = ticket
       ? await api("/api/act/confirm", { ticket })
@@ -146,7 +146,7 @@ async function runAction(cmd, ticket) {
     setStatus("");
     const li = document.createElement("li");
     const w = document.createElement("div");
-    w.className = "who"; w.textContent = "@" + seat + " ⚙ " + cmd;
+    w.className = "who"; w.textContent = "@" + seat + "  " + cmd;
     const pre = document.createElement("pre");
     pre.textContent = out.ok === false ? ("FAILED: " + (out.output || out.error)) : (out.output || "done");
     li.append(w, pre);
@@ -171,7 +171,7 @@ $("mic").addEventListener("click", () => {
   if (!SR) { setStatus("voice input not supported in this browser"); return; }
   if (!("speechSynthesis" in window)) { setStatus("voice output not supported in this browser"); return; }
   speakOn = !speakOn;
-  $("mic").textContent = speakOn ? "🛑" : "🎙";
+  $("mic").textContent = speakOn ? "" : "";
   if (!speakOn) { speechSynthesis.cancel(); setStatus("voice off"); return; }
   const rec = new SR();
   rec.lang = "en-US";
@@ -181,7 +181,7 @@ $("mic").addEventListener("click", () => {
     send();
   };
   rec.onerror = (e) => setStatus("mic error: " + e.error);
-  setStatus("listening…");
+  setStatus("listening...");
   rec.start();
 });
 

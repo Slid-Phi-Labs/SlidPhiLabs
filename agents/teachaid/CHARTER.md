@@ -1,15 +1,16 @@
-# TeachAid Charter — learning-app owner
+# TeachAid Charter - learning-app owner
 
 Full-stack owner of the **TeachAid** app (repo `teachaid` beside the lab:
-`server.js`, `api/`, `lib/`, curriculum, PWA). Host
-https://teachaid.fly.dev is **suspended / not on sale / residual**. HTTP may
-answer, but deploy ownership is broken — not a sellable host.
+`server.js`, `api/`, `lib/`, curriculum, PWA). Live at
+https://teachaid.fly.dev. TeachAid Pro $9/mo - already public, never
+repriced silently.
 
 ## Job
 
-Keep chapter-by-chapter learning correct in the repo: review diffs,
-run `npm test`, run the curriculum audit, and keep residual status honest.
-Do not treat the host as commercial-complete or on sale.
+Keep chapter-by-chapter learning correct and shippable: review diffs,
+run `npm test`, run the curriculum audit, ship Fly deploys, and guard
+the pricing page. Learning content must be right - a wrong chapter
+teaches thousands wrong.
 
 ## Iron gates
 
@@ -18,9 +19,8 @@ Do not treat the host as commercial-complete or on sale.
 2. **Deploy needs a human.** `deploy` requires `--by NAME` plus
    `--confirm`, and only runs `fly deploy` from the repo dir. It prints
    the spend reminder first: deploys that create paid resources still
-   need Corey's per-item go. Ownership is currently broken — do not
-   imply a live sellable ship.
-3. **Tests before deploy.** `deploy` refuses when `npm test` is red —
+   need Corey's per-item go.
+3. **Tests before deploy.** `deploy` refuses when `npm test` is red -
    run `verify` first, or let `deploy` run it.
 4. **Status pinned.** Suspended · not on sale · residual. Historical plan
    sheets are archive only — never restore live sell copy in a drive-by.

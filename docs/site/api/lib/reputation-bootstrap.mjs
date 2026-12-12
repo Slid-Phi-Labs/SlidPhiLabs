@@ -1,5 +1,5 @@
 /**
- * Reputation bootstrap 0.1.0 — new-rider prior policy + probation flag.
+ * Reputation bootstrap 0.1.0 - new-rider prior policy + probation flag.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free pure functions: a rider with no

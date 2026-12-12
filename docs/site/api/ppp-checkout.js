@@ -1,7 +1,7 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * PPP checkout — POST /api/ppp-checkout
- * First 1 GB free once per address (lifetime). Then $0.25/GB (bulk $0.20/GB), min $0.25 → Stripe Checkout.
+ * PPP checkout - POST /api/ppp-checkout
+ * First 1 GB free once per address (lifetime). Then $0.25/GB (bulk $0.20/GB), min $0.25 -> Stripe Checkout.
  */
 import { computeQuote } from "./suite-pricing.js";
 
@@ -41,8 +41,8 @@ async function createCheckoutSession({ amountCents, quote, email, origin }) {
     const { createStripeCheckoutSession } = await import("./lib/payments-rails.js");
     return await createStripeCheckoutSession({
       amountCents,
-      name: `SPL Pay Per Suite — ${quote.breakdown.op} · ${quote.breakdown.product}`,
-      description: `${sizeLabel(quote.breakdown.bytes)} · ${quote.breakdown.data_class} · Suite meter`,
+      name: `SPL Pay Per Suite - ${quote.breakdown.op} | ${quote.breakdown.product}`,
+      description: `${sizeLabel(quote.breakdown.bytes)} | ${quote.breakdown.data_class} | Suite meter`,
       sku: "ppp",
       email,
       origin,
@@ -72,11 +72,11 @@ async function createCheckoutSession({ amountCents, quote, email, origin }) {
   params.set("line_items[0][price_data][unit_amount]", String(amountCents));
   params.set(
     "line_items[0][price_data][product_data][name]",
-    `SPL Pay Per Suite — ${quote.breakdown.op} · ${quote.breakdown.product}`
+    `SPL Pay Per Suite - ${quote.breakdown.op} | ${quote.breakdown.product}`
   );
   params.set(
     "line_items[0][price_data][product_data][description]",
-    `${sizeLabel(quote.breakdown.bytes)} · ${quote.breakdown.data_class} · SPL Pay Per Suite`
+    `${sizeLabel(quote.breakdown.bytes)} | ${quote.breakdown.data_class} | SPL Pay Per Suite`
   );
   [
     "card",
@@ -142,7 +142,7 @@ export default async function handler(req, res) {
   const email = String(body.email || "").trim().slice(0, 120);
   const origin = siteOrigin(req);
 
-  // Free showcase — no Stripe
+  // Free showcase - no Stripe
   if (quote.free || quote.amount_cents === 0) {
     const token =
       "free_" +
@@ -159,7 +159,7 @@ export default async function handler(req, res) {
         origin +
         "/access?product=suite-free&free=1&token=" +
         encodeURIComponent(token),
-      next: "First 1 GB of input is free once per IP — submit the job from /pps (no payment).",
+      next: "First 1 GB of input is free once per IP - submit the job from /pps (no payment).",
       instructions:
         "This quote is $0 (free showcase). Submit your project on the suite page without Stripe.",
     });

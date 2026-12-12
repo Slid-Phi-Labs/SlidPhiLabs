@@ -1,5 +1,5 @@
 /**
- * Run policies 0.1.0 — timeout/retry policy table with per-tool overrides.
+ * Run policies 0.1.0 - timeout/retry policy table with per-tool overrides.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Pure, deterministic, offline: policyFor(spec) never throws and always

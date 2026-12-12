@@ -5,7 +5,7 @@
  * Until those exist the endpoint reports stub status (503 livekit_unconfigured)
  * instead of inventing credentials. Tokens are dependency-free HS256 JWTs in
  * the LiveKit AccessToken shape: join+publish+subscribe on one room, 6h TTL.
- * Public surface only — no keys, no guide internals.
+ * Public surface only - no keys, no guide internals.
  */
 
 import crypto from "node:crypto";
@@ -111,7 +111,7 @@ async function handler(req, res) {
       status: configured ? "live" : "unconfigured",
       note: configured
         ? "Mints voice-agent join tokens."
-        : "LiveKit not claimed yet — stub status until LIVEKIT_* env is set.",
+        : "LiveKit not claimed yet - stub status until LIVEKIT_* env is set.",
     });
   }
 

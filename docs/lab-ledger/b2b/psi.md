@@ -1,4 +1,4 @@
-# psi — B2B
+# psi - B2B
 
 Updated 2026-11-30. Source: SELL-KIT.md, `docs/site/pricing.json` (raised book).
 

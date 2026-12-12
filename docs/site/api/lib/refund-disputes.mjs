@@ -1,5 +1,5 @@
 /**
- * Refund disputes 0.1.0 — open/resolve purchase disputes with refund
+ * Refund disputes 0.1.0 - open/resolve purchase disputes with refund
  * instructions and a reputation hook payload.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
@@ -7,7 +7,7 @@
  * either through the injectable lookupOrder adapter (production wires this
  * to the sales ledger / x402 spent ledger) or through the local
  * known-orders book (recordKnownOrder). No adapter and no book entry means
- * { ok:false, error:"unknown_order" } — never a dispute against nothing.
+ * { ok:false, error:"unknown_order" } - never a dispute against nothing.
  *
  * resolveDispute() with decision "refund" produces an UNSIGNED refund
  * instruction (operator signs out of band, same as operator-payouts.mjs)
@@ -56,7 +56,7 @@ function blank() {
 /**
  * Shared fail-closed loader (lib/failclosed-store.mjs): a missing file is
  * an empty book, but a corrupt file THROWS CorruptStoreError instead of
- * returning a blank book — a blank book would silently forget paid orders
+ * returning a blank book - a blank book would silently forget paid orders
  * and open disputes. Every public entry maps the throw to a fail-closed
  * { ok:false, error:"corrupt_store" } envelope via loadOrCorrupt() and
  * returns before any save, so a corrupt file is never overwritten.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GID — Gap-ID Fix Betterment Loop.
+"""GID - Gap-ID Fix Betterment Loop.
 
 Scores every product in products.registry.json 1-100, finds gaps per
 rubric.md, applies safe smart fixes, keeps standing records.
@@ -99,7 +99,7 @@ EXEC_TIMEOUT_S = 120
 
 SAFE_FIXABLE = {"G-DOC-01", "G-DOC-02"}
 
-# Vendored / generated bundles — their upstream open-item markers are not
+# Vendored / generated bundles - their upstream open-item markers are not
 # lab product debt (e.g. livekit client ESM under docs/site/assets).
 _VENDOR_TODO_NAME = re.compile(
     r"(livekit-client|\.min\.js$|\.bundle\.js$|\.umd\.js$)", re.IGNORECASE
@@ -610,7 +610,7 @@ def check_product(
     tfiles = _product_tests(pdir, focus, focus_files)
     if not tfiles and rust_tests and any(
             str(s).endswith(".rs") for s in (focus or [])):
-        # Rust convention: #[test] fns live inside src files — the crate
+        # Rust convention: #[test] fns live inside src files - the crate
         # itself is the executable test carrier.
         tfiles = [f for f in focus_files if f.suffix == ".rs"]
     if not tfiles and mname == "Cargo.toml" \
@@ -751,7 +751,7 @@ def _linker_ok() -> bool:
 
 
 def _win_to_wsl_path(p: Path) -> str:
-    """Map C:\\foo\\bar → /mnt/c/foo/bar for WSL cargo runs."""
+    """Map C:\\foo\\bar -> /mnt/c/foo/bar for WSL cargo runs."""
     resolved = p.resolve()
     s = str(resolved)
     if len(s) >= 2 and s[1] == ":":
@@ -975,7 +975,7 @@ FIX_GUIDANCE = {
     "G-FUNC-01": "Add package.json/pyproject.toml with name, version, test script.",
     "G-FUNC-02": "Add src/ with the product entry point.",
     "G-REL-01": "Scaffold test/ with one smoke test for the happy path.",
-    "G-SEC-01": "Copy the owning project's license set (lab dual-license trio / psi commercial LICENSE) — never mix them.",
+    "G-SEC-01": "Copy the owning project's license set (lab dual-license trio / psi commercial LICENSE) - never mix them.",
     "G-SEC-02": "Move the literal into vault/env config; never commit live secrets.",
     "G-DOC-01": "Auto-fixable: stub README created from manifest name/version.",
     "G-DOC-02": "Auto-fixable: stub NOTICE / CHANGELOG.md created.",
@@ -1052,7 +1052,7 @@ def safe_fix(
                 made.append("NOTICE")
             if not (pdir / "CHANGELOG.md").is_file():
                 (pdir / "CHANGELOG.md").write_text(
-                    f"# Changelog — {name}\n\n## {version} — GID baseline\n\n"
+                    f"# Changelog - {name}\n\n## {version} - GID baseline\n\n"
                     "- Initial standing-record entry.\n",
                     encoding="utf-8",
                 )
@@ -1150,7 +1150,7 @@ def render_standings(
     lines = [
         "# GID Standings",
         "",
-        f"Last run: {ts} (run-start / record time). Scores 1–100 per `rubric.md`. Best first.",
+        f"Last run: {ts} (run-start / record time). Scores 1-100 per `rubric.md`. Best first.",
         "",
         f"Lab as a whole: {n} products, mean {mean:.1f}, median {median} (upper-median), "
         f"{ship}/{n} shippable (>=90), "
@@ -1162,9 +1162,9 @@ def render_standings(
     ]
     for i, r in enumerate(rows, 1):
         d = r.get("delta")
-        dstr = "—" if d is None else (f"+{d}" if d > 0 else str(d))
+        dstr = "-" if d is None else (f"+{d}" if d > 0 else str(d))
         gaps = ", ".join(r.get("open_gaps", [])) or "none"
-        fixes = "; ".join(r.get("fixes_applied", [])) or "—"
+        fixes = "; ".join(r.get("fixes_applied", [])) or "-"
         lines.append(
             f"| {i} | {r['name']} | {r['score']} | {band(r['score'])} "
             f"| {dstr} | {gaps} | {fixes} |"
@@ -1215,7 +1215,7 @@ def _run_once(
         # only, never write stubs into a shared dir.
         can_write = not focus
         # License stubs must match the owning tree: lab dual-license vs
-        # psi commercial — never mix them.
+        # psi commercial - never mix them.
         try:
             commercial = not pdir.resolve().is_relative_to(root.resolve())
         except OSError:
@@ -1233,7 +1233,7 @@ def _run_once(
                                              focus)  # re-score post-fix
         # Known small fixes (walk gaps, copy regressions): apply safe
         # patches even for focus products when the target file is named
-        # explicitly — these never stub shared dirs.
+        # explicitly - these never stub shared dirs.
         kg_open, kg_fixes = apply_known_gaps(
             root, name, apply_fixes=apply_fixes,
         )

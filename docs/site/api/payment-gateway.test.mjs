@@ -35,7 +35,7 @@ after(() => {
   process.env = { ...savedEnv };
 });
 
-describe("gateway — pricing + challenge + replay", () => {
+describe("gateway - pricing + challenge + replay", () => {
   it("prices from the canonical catalog", () => {
     assert.equal(priceForSku("chamber-month").amount_cents, 2000);
     assert.equal(priceForSku("no-such-sku"), null);
@@ -84,7 +84,7 @@ describe("gateway — pricing + challenge + replay", () => {
   });
 });
 
-describe("gateway — card rails (mpp/acp)", () => {
+describe("gateway - card rails (mpp/acp)", () => {
   const okFetch = async () => ({ ok: true, json: async () => ({ id: "pi_1", status: "succeeded", amount: 2000, amount_received: 2000 }) });
 
   it("fails closed when not configured", async () => {
@@ -110,7 +110,7 @@ describe("gateway — card rails (mpp/acp)", () => {
   });
 });
 
-describe("gateway — ap2 mandates", () => {
+describe("gateway - ap2 mandates", () => {
   function mandate(claims, keyPair) {
     const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
     const head = enc({ alg: "EdDSA", typ: "JWT" });
@@ -141,7 +141,7 @@ describe("gateway — ap2 mandates", () => {
   });
 });
 
-describe("gateway — x402 solana settle", () => {
+describe("gateway - x402 solana settle", () => {
   it("verifies exact price once, then replay is refused", async () => {
     const sig = "1".repeat(64);
     const adapters = {

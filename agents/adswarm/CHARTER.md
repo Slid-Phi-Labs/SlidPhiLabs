@@ -1,4 +1,4 @@
-# AdSwarm Charter — autonomous advertising, human-gated publishing
+# AdSwarm Charter - autonomous advertising, human-gated publishing
 
 Swarm of small agents that markets lab products on their own: research,
 draft, criticize, schedule, measure. Publishing is the one act that always

@@ -1,5 +1,5 @@
 /**
- * Tool registry 0.1.0 — version-pinned tool catalog for discovery.
+ * Tool registry 0.1.0 - version-pinned tool catalog for discovery.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, in-memory: no disk, no network. Unknown tool

@@ -1,11 +1,11 @@
 /**
- * Fail-closed JSON store loader — shared by every file-backed ledger.
+ * Fail-closed JSON store loader - shared by every file-backed ledger.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * loadJson(path, fallback) reads and parses one JSON store file.
  * Missing file -> fallback (used as-is, or called when it is a function,
- * so callers can pass a blank-store factory). Anything else wrong —
- * unreadable bytes or unparseable JSON — throws CorruptStoreError.
+ * so callers can pass a blank-store factory). Anything else wrong -
+ * unreadable bytes or unparseable JSON - throws CorruptStoreError.
  * Callers MUST fail closed on it: return { ok:false, error:"corrupt_store" }
  * and NEVER save over the file, so a corrupt ledger can never be silently
  * replaced by a blank one.
@@ -15,7 +15,7 @@
  * envelope { ok, cents } / { ok:false, error:"bad_amount" }.
  *
  * Deterministic offline defaults: no network, no models. The only I/O is
- * the single read — directories, adapters, and envelopes stay with the
+ * the single read - directories, adapters, and envelopes stay with the
  * callers.
  */
 import { existsSync, readFileSync } from "node:fs";

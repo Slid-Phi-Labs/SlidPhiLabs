@@ -1,5 +1,5 @@
 /**
- * ACN schema check — dependency-free JSON Schema subset validator.
+ * ACN schema check - dependency-free JSON Schema subset validator.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Checks the acn-protocol schemas against their canonical examples in

@@ -69,7 +69,7 @@ depot so the next login resumes anywhere. Rules: 64 KiB max, no secret
 keys at any depth, every save chains prev_sha so a stale writer gets
 `conflict` instead of forking two logins. Next login: load the pointer,
 merge, save with the fresh prev_sha, mirror locally. Depot down means
-work continues offline from the mirror — the depot is sync, not truth.
+work continues offline from the mirror - the depot is sync, not truth.
 
 ## Submission checklist
 

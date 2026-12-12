@@ -3,10 +3,10 @@
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Amounts are validated with the shared fail-closed checker: a bad amount
  * fails closed ({ ok:false, error:"bad_amount" }) instead of coercing to $0.
- * Needs no third party, no secret, no user action — the server already sees
+ * Needs no third party, no secret, no user action - the server already sees
  * every paid verification (Stripe + x402), so it writes its own receipt book.
  * Totals: fly ssh console --app slidphilabs -C "cat /data/sales.jsonl".
- * No PII: sku, amounts, order id, rail, timestamp only — never email.
+ * No PII: sku, amounts, order id, rail, timestamp only - never email.
  *
  * The ledger path resolves at call time from SALES_LEDGER_PATH so tests and
  * failure-injection can repoint it without re-importing. See LAB50 step 19.
@@ -45,7 +45,7 @@ export async function recordSale(entry) {
 
 /**
  * True when orderId already has a line. A missing ledger means "not yet"
- * (false). Any other read failure THROWS ledger_unreadable — callers must
+ * (false). Any other read failure THROWS ledger_unreadable - callers must
  * answer 5xx without writing, never assume "not recorded" (that path
  * double-records sales). See LAB50 step 19.
  */
@@ -62,7 +62,7 @@ export async function hasOrderId(orderId) {
 /**
  * Best-effort audit line for webhook events we ack without recording
  * (ignored types, missing order id). Lives next to the ledger, never in
- * it — money totals stay pure sales. Never throws; the ack is contractual.
+ * it - money totals stay pure sales. Never throws; the ack is contractual.
  */
 export async function auditWebhookIgnored(entry) {
   try {

@@ -20,15 +20,15 @@
       <div class="tru8-chat-head">
         <div>
           <h2>TRU<span>8</span> guide</h2>
-          <p>LiveKit voice + Nebius · public product facts only</p>
+          <p>LiveKit voice + Nebius | public product facts only</p>
         </div>
         <button type="button" class="tru8-chat-talk" id="tru8ChatTalk" aria-label="Talk to the voice guide">Talk</button>
-        <button type="button" class="tru8-chat-close" aria-label="Close">×</button>
+        <button type="button" class="tru8-chat-close" aria-label="Close">x</button>
       </div>
       <div class="tru8-chat-msgs" id="tru8ChatMsgs"></div>
       <div class="tru8-chat-chips" id="tru8ChatChips"></div>
       <form class="tru8-chat-form" id="tru8ChatForm">
-        <input id="tru8ChatInput" type="text" maxlength="1200" placeholder="Ask about TRU8…" autocomplete="off" />
+        <input id="tru8ChatInput" type="text" maxlength="1200" placeholder="Ask about TRU8..." autocomplete="off" />
         <button type="submit" id="tru8ChatSend">Send</button>
       </form>
     </div>
@@ -60,7 +60,7 @@
     if (msgs.children.length) return;
     addMsg(
       "bot",
-      "TRU8 · Less is more. Ask about tokens (T_ZERO, T_DICT, T_TRISUM_HOT), demos, credit, or commercial license."
+      "TRU8 | Less is more. Ask about tokens (T_ZERO, T_DICT, T_TRISUM_HOT), demos, credit, or commercial license."
     );
   }
 
@@ -112,7 +112,7 @@
     addMsg("user", message);
     history.push({ role: "user", content: message });
     history = history.slice(-8);
-    const typing = addMsg("bot", "…", "typing");
+    const typing = addMsg("bot", "...", "typing");
     sendBtn.disabled = true;
     try {
       const r = await fetch("/api/tru8-chat", {
@@ -128,7 +128,7 @@
       if (!r.ok || !data.ok) {
         const err =
           data.error === "rate_limited"
-            ? "Rate limit — try again in a minute."
+            ? "Rate limit - try again in a minute."
             : data.error === "llm_unconfigured"
               ? "AI guide offline (NEBIUS_API_KEY not configured)."
               : "Could not reach the guide. Try again.";

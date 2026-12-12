@@ -91,6 +91,31 @@ test("owner lane stays closed without an owner token", () => {
   assert.equal(ownerFromReq({ headers: {} }), false);
 });
 
+test("hot path timed prove: identity HMAC + usage writes stay in budget", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "usage-meter-hot-"));
+  const saved = process.env.AUTH_DIR;
+  process.env.AUTH_DIR = dir;
+  try {
+    const req = { headers: { "x-forwarded-for": "203.0.113.7" } };
+    const opts = { secret: "s3cr3t-test", day: "2026-01-15" };
+    const started = performance.now();
+    for (let i = 0; i < 1000; i++) {
+      assert.equal(identityFromReq(req, opts).via, "ip");
+    }
+    for (let i = 0; i < 100; i++) addUsage("hotkey", 1);
+    assert.equal(readUsage("hotkey").bytes, 100);
+    assert.equal(readUsage("hotkey").jobs, 100);
+    const duration_ms = Math.round((performance.now() - started) * 1000) / 1000;
+    t.diagnostic(
+      `hot-path duration_ms=${duration_ms} identity_ops=1000 usage_ops=100`,
+    );
+    assert.ok(duration_ms < 5000, `hot path too slow: ${duration_ms}ms`);
+  } finally {
+    if (saved === undefined) delete process.env.AUTH_DIR;
+    else process.env.AUTH_DIR = saved;
+  }
+});
+
 test("usage buckets accumulate in an isolated AUTH_DIR", () => {
   const dir = mkdtempSync(join(tmpdir(), "usage-meter-test-"));
   const saved = process.env.AUTH_DIR;

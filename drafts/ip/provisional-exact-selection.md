@@ -1,4 +1,4 @@
-# DRAFT — NOT FILED. Needs an attorney before any filing.
+# DRAFT - NOT FILED. Needs an attorney before any filing.
 
 Title: Keeping a result only when every compared output is the same and the
 decoded bytes match the input.

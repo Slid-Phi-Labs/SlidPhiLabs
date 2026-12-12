@@ -1,5 +1,5 @@
 /**
- * GitForge 0.1.0 — offline git-hosting depth: repos, branches, commits, PRs, forks, blame, webhooks.
+ * GitForge 0.1.0 - offline git-hosting depth: repos, branches, commits, PRs, forks, blame, webhooks.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Pure deterministic logic: in-memory Map store, counter-based PR/hook ids

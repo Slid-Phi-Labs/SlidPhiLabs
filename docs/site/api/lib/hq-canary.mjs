@@ -1,10 +1,10 @@
 /**
- * HQ canary 0.1.0 — canary split + rollback metadata (WS6).
+ * HQ canary 0.1.0 - canary split + rollback metadata (WS6).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic bucket: sha256(run_id) mod 10000 < fraction*10000 routes
  * to the candidate version (injectable hash for tests). Rollback is
- * metadata only: re-pin the previous version + kill the candidate —
+ * metadata only: re-pin the previous version + kill the candidate -
  * callers apply it through tool-versions resolution and hq-agents
  * setStatus. A regression-gate block verdict always rolls back; sunset
  * candidates never start. Pure; never throws.

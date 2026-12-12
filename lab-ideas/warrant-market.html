@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 | Warrant marketplace</title>
+<link rel="stylesheet" href="styles.css">
+<main>
+<header class="site"><a href="index.html">Slid Phi Labs</a> <span>/ ideas / 02</span></header>
+<h1>Warrant marketplace</h1>
+<p class="dek">Scoped agent delegations with caps, expiry, and receipt-required settlement. Delegation you can shop for.</p>
+<dl class="meta">
+<dt>Theory root</dt><dd>PSI warrant offer/accept primitives ($290/yr SKU in the lab ledger)</dd>
+<dt>Shape</dt><dd>Browsable market next to the agent catalog; x402 rails settle</dd>
+<dt>Price sketch</dt><dd>Per-warrant fee + the lab's existing rails cut</dd>
+<dt>Status</dt><dd>Primitives live; needs the storefront</dd>
+</dl>
+<section>
+<h2>How it works</h2>
+<p>A warrant is a signed, scoped permission: this agent may do these actions, up to this spend, until this time, and must file a receipt. The marketplace lists warrants the way an app store lists apps - with the actions, caps, and expiry up front instead of buried in OAuth scopes nobody reads. Settlement requires the receipt; no receipt, no pay.</p>
+</section>
+<section>
+<h2>Why now</h2>
+<p>Agent-to-agent commerce stalls on trust: nobody grants a blank check, and nobody reads a 40-screen permission dialog. A warrant is the middle both sides can sign - bounded enough to grant, legible enough to audit.</p>
+</section>
+<nav class="back"><a href="index.html">&larr; All eight ideas</a></nav>
+</main>

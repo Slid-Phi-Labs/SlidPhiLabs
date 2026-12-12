@@ -1,5 +1,5 @@
 /**
- * SiOS cell 0.1.0 — minimal job-file mapping stamp.
+ * SiOS cell 0.1.0 - minimal job-file mapping stamp.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free pure functions: maps a job path

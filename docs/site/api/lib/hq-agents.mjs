@@ -1,5 +1,5 @@
 /**
- * HQ agents 0.1.0 — AgentHQ agent registry (WS6 control tower).
+ * HQ agents 0.1.0 - AgentHQ agent registry (WS6 control tower).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Record: { agent_id, hq_slug, version, risk_tier, tools[], endpoint,

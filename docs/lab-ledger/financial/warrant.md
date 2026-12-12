@@ -1,4 +1,4 @@
-# Warrant — financial
+# Warrant - financial
 
 Updated 2026-12-02. Source: `docs/site/pricing.json`.
 

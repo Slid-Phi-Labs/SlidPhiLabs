@@ -1,5 +1,5 @@
 /**
- * POST /api/rider/claim — mint a Rider credential after Stripe payment.
+ * POST /api/rider/claim - mint a Rider credential after Stripe payment.
  *
  * Body: { session_id, sku }
  * 1. Rate-limits by IP (in-memory, per-instance).
@@ -10,7 +10,7 @@
  *    AND persisted to AUTH_DIR/rider-claims.json (the /data volume), so a
  *    restart or a second instance never re-mints for the same session.
  * 5. Uses X-Platform-Key (RIDER_PLATFORM_KEY env) to mint directly via
- *    POST https://agentrider.fly.dev/api/rider/issue — no dependency on
+ *    POST https://agentrider.fly.dev/api/rider/issue - no dependency on
  *    the Rider host's Stripe account.
  * Returns { ok, jwt, expires_in } or { ok:false, message, detail }.
  */
@@ -34,7 +34,7 @@ function loadMinted() {
     const obj = JSON.parse(raw);
     for (const [k, v] of Object.entries(obj)) MINTED.set(k, v);
   } catch {
-    // No prior claims file — start empty. A missing/unreadable file must
+    // No prior claims file - start empty. A missing/unreadable file must
     // never block the endpoint; worst case is a re-mint attempt that the
     // idempotency key on the mint call itself still guards.
   }
@@ -194,7 +194,7 @@ export default async function handler(req, res) {
     }
   }
 
-  // The SKU must come from verified Stripe metadata — set server-side when the
+  // The SKU must come from verified Stripe metadata - set server-side when the
   // checkout session was created, never from the caller's request body.
   // A paid non-Rider session must never mint a Rider credential.
   const RIDER_SKUS = new Set([
@@ -217,7 +217,7 @@ export default async function handler(req, res) {
   }
   const effectiveSku = sessionSku;
 
-  // Mint directly with the platform key — the payment is verified above.
+  // Mint directly with the platform key - the payment is verified above.
   // The agent_id ties the credential to this purchase.
   const agentId = `buyer-${sessionId.slice(-8)}`;
   let issued;

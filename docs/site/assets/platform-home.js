@@ -1,5 +1,5 @@
 /**
- * Slid Phi Labs — feel-at-home platform chrome
+ * Slid Phi Labs - feel-at-home platform chrome
  * Door memory, welcome chip, dual-surface switcher, UTM-safe prefs.
  * Safe on any page; no-ops if DOM hooks missing.
  */
@@ -101,10 +101,10 @@
     bar.setAttribute("role", "status");
     if (pref === "agent" || path === "agent") {
       bar.innerHTML =
-        'Welcome home, <strong>agent</strong> · SoT <a href="/api/agent">/api/agent</a> · map <a href="/platform.json">platform.json</a> · human door <a href="/humans" data-surface="human">/humans</a>';
+        'Welcome home, <strong>agent</strong> | SoT <a href="/api/agent">/api/agent</a> | map <a href="/platform.json">platform.json</a> | human door <a href="/humans" data-surface="human">/humans</a>';
     } else if (pref === "human" || path === "human") {
       bar.innerHTML =
-        'Welcome home · <strong>Pub Facing</strong> · free <a href="/web">web compress</a> · <a href="/standings">standings</a> · agents use <a href="/agents" data-surface="agent">/agents</a>';
+        'Welcome home | <strong>Pub Facing</strong> | free <a href="/web">web compress</a> | <a href="/standings">standings</a> | agents use <a href="/agents" data-surface="agent">/agents</a>';
     } else return;
     var nav = document.querySelector("nav");
     if (nav && nav.parentNode) nav.parentNode.insertBefore(bar, nav.nextSibling);
@@ -136,13 +136,13 @@
     msg.className = "spl-msg";
     if (pref === "human") {
       msg.innerHTML =
-        "You're on the <strong>human</strong> path. Try free compress, then suite when ready. <em>One team · same lab.</em>";
+        "You're on the <strong>human</strong> path. Try free compress, then suite when ready. <em>One team | same lab.</em>";
     } else if (pref === "agent") {
       msg.innerHTML =
-        "You're on the <strong>agent</strong> path. Start with discovery JSON, then x402. <em>Same products · machine rails.</em>";
+        "You're on the <strong>agent</strong> path. Start with discovery JSON, then x402. <em>Same products | machine rails.</em>";
     } else {
       msg.innerHTML =
-        "<strong>New here?</strong> Two doors, one mission — pick Pub Facing or Agentic Minded. We'll remember.";
+        "<strong>New here?</strong> Two doors, one mission - pick Pub Facing or Agentic Minded. We'll remember.";
     }
 
     var actions = document.createElement("div");
@@ -151,7 +151,7 @@
       '<a class="spl-btn spl-gold" href="/humans" data-surface="human">Pub Facing</a>' +
       '<a class="spl-btn spl-teal" href="/agents" data-surface="agent">Agentic Minded</a>' +
       '<a class="spl-btn spl-ghost" href="/api/agent">GET /api/agent</a>' +
-      '<button type="button" class="spl-x" aria-label="Dismiss">×</button>';
+      '<button type="button" class="spl-x" aria-label="Dismiss">x</button>';
 
     bar.appendChild(msg);
     bar.appendChild(actions);
@@ -165,7 +165,7 @@
     });
   }
 
-  // Optional: soft redirect home → preferred hub once per browser (never force APIs)
+  // Optional: soft redirect home -> preferred hub once per browser (never force APIs)
   function softHomeHint() {
     var p = (location.pathname || "/").replace(/\/$/, "") || "/";
     if (p !== "/") return;

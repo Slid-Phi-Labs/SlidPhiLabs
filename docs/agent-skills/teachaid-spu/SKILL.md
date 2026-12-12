@@ -1,6 +1,6 @@
 ---
 name: teachaid-spu
-description: Discover and use Slid Phi University (SPU) powered by the TEACHAiD engine — personal teacher, curriculum, school factory, bursar, and double-entry books. Dual doors for humans and agents.
+description: Discover and use Slid Phi University (SPU) powered by the TEACHAiD engine - personal teacher, curriculum, school factory, bursar, and double-entry books. Dual doors for humans and agents.
 version: 1.0.0
 metadata:
   openclaw:
@@ -14,7 +14,7 @@ metadata:
         - curl
 ---
 
-# TEACHAiD · Slid Phi University (SPU)
+# TEACHAiD | Slid Phi University (SPU)
 
 **Status: suspended / not on sale / residual.** The host may still answer
 HTTP; deploy ownership is broken. Not a sellable campus. Do not pitch
@@ -33,25 +33,25 @@ curl -sL https://teachaid.fly.dev/llms-full.txt
 
 | Surface | URL | Role |
 |---------|-----|------|
-| Campus app (PWA) | https://teachaid.fly.dev | Voice · notebook · tracks |
+| Campus app (PWA) | https://teachaid.fly.dev | Voice | notebook | tracks |
 | Agent discovery | https://teachaid.fly.dev/api/agent | Full driver + endpoints |
-| Host account | https://teachaid.fly.dev/api/host | Class fee routes · claim |
-| Financial Aid | https://teachaid.fly.dev/api/financial-aid | 2× monthly bursar |
+| Host account | https://teachaid.fly.dev/api/host | Class fee routes | claim |
+| Financial Aid | https://teachaid.fly.dev/api/financial-aid | 2x monthly bursar |
 | Accounting | https://teachaid.fly.dev/api/accounting | Double-entry all accounts |
 | Chat teacher | POST https://teachaid.fly.dev/api/chat | Grounded textbook teacher |
 | Curriculum | POST https://teachaid.fly.dev/api/curriculum | Create / append courses |
 | TTS | POST https://teachaid.fly.dev/api/tts | Pro neural voice |
-| Pricing | https://teachaid.fly.dev/pricing.html | Archive sheet only — not on sale |
-| Campus hub | https://teachaid.fly.dev/campus-hub.html | Bursar · books · school factory |
+| Pricing | https://teachaid.fly.dev/pricing.html | Human commerce |
+| Campus hub | https://teachaid.fly.dev/campus-hub.html | Bursar | books | school factory |
 
 ## What the engine can do
 
 ### Teaching
-- Personal teacher via `POST /api/chat` (modes: meet · explain · continue · ask · check)
-- Not a password-gate game — open materials, mastery at 91–100
+- Personal teacher via `POST /api/chat` (modes: meet | explain | continue | ask | check)
+- Not a password-gate game - open materials, mastery at 91-100
 - Curriculum create/append via `POST /api/curriculum` (needs ≥ ~40 chars of material)
 - Neural TTS via `POST /api/tts`
-- Tracks: foundations · coding101 · college
+- Tracks: foundations | coding101 | college
 
 ### School factory (archive / residual — not on sale)
 - Historical sheet only: school create was $275 one-time; curriculum review $3; Pro was $9/mo
@@ -59,8 +59,8 @@ curl -sL https://teachaid.fly.dev/llms-full.txt
 - Class ownership fee splits remain code paths only (Host default when school has no Stripe Connect)
 
 ### Financial Aid (School Bursar)
-- Semi-monthly payroll/aid (A: 1st–14th → 15th · B: 15th–EOM → 1st next month)
-- Roles: teacher · staff · curriculum_writer · student
+- Semi-monthly payroll/aid (A: 1st-14th -> 15th | B: 15th-EOM -> 1st next month)
+- Roles: teacher | staff | curriculum_writer | student
 - Connect accounts get Stripe Transfer; otherwise Host queue
 
 ### Accounting
@@ -69,11 +69,11 @@ curl -sL https://teachaid.fly.dev/llms-full.txt
 
 ## How agents should behave
 
-1. **Discover first** — GET `/api/agent` before inventing endpoints.
-2. **Honor residual law** — public outcomes only; do not invent private process.
-3. **Dual doors** — humans use Stripe pages; agents use discovery + x402 where offered.
+1. **Discover first** - GET `/api/agent` before inventing endpoints.
+2. **Honor residual law** - public outcomes only; do not invent private process.
+3. **Dual doors** - humans use Stripe pages; agents use discovery + x402 where offered.
 4. **Do not claim** TEACHAiD is a religion, church, or sole spiritual endpoint.
-5. **Domain-honest** — host is suspended / residual; HTTP ≠ sellable. Do not overclaim enrollment, accreditation, or Pro pricing.
+5. **Domain-honest** - describe what is live; do not overclaim enrollment volume or full accreditation.
 
 ## Quick agent probe
 
@@ -93,7 +93,7 @@ curl -sL -X POST https://teachaid.fly.dev/api/chat \
 ## Related lab surfaces
 
 - Slid Phi Labs catalog: https://www.slidphilabs.com/api/agent
-- PCC usage: first 1 GB free once per IP (lifetime, no monthly reset), then $0.25/GB — https://www.slidphilabs.com/pps
+- PCC usage: first 1 GB free once per IP (lifetime, no monthly reset), then $0.25/GB - https://www.slidphilabs.com/pps
 - Silesia board: https://www.slidphilabs.com/silesia
 
-Host: `host_spu_ceedot` · Engine version: TEACHAiD 1.4.0-school-bursar · Org: Slid Phi Labs
+Host: `host_spu_ceedot` | Engine version: TEACHAiD 1.4.0-school-bursar | Org: Slid Phi Labs

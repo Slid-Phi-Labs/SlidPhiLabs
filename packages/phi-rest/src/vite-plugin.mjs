@@ -1,5 +1,5 @@
 /**
- * Vite / preview plugin — rest public + index, stamp X-Phi-Rest.
+ * Vite / preview plugin - rest public + index, stamp X-Phi-Rest.
  */
 import fs from "fs";
 import path from "path";

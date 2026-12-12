@@ -1,11 +1,11 @@
 /**
- * Rider paid call — identity plus x402 proof in one envelope.
+ * Rider paid call - identity plus x402 proof in one envelope.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * The RiderVerse sample pattern as a stage: the caller presents a Rider
  * identity and an x402 "txHash" proof (txHash plus payerSig binding, the
  * scheme the rider-x402 service verifies on-chain). This module checks the
- * envelope shape pure, then defers truth to injectable adapters —
+ * envelope shape pure, then defers truth to injectable adapters -
  * verifyRider for identity, verifyChain for on-chain payment. No adapters
  * means no verification and a refusal: offline-safe, zero network by
  * default. Fail-closed throughout, never a half-paid call.
@@ -32,7 +32,7 @@ function validCents(v) {
 
 /**
  * Pure structural check of one x402 txHash proof. Returns { ok:true, norm }
- * with the normalized proof, or { ok:false, reason } — never throws.
+ * with the normalized proof, or { ok:false, reason } - never throws.
  */
 export function checkPaidProof(proof) {
   if (!proof || typeof proof !== "object" || Array.isArray(proof)) {
@@ -59,7 +59,7 @@ export function checkPaidProof(proof) {
 /**
  * Verify one paid call: rider identity first, then the chain proof.
  * adapters: { verifyRider(riderId) => {ok,rider_id}, verifyChain(norm) }.
- * Either adapter missing refuses with adapter_required — identity and
+ * Either adapter missing refuses with adapter_required - identity and
  * payment are never assumed.
  */
 export async function verifyPaidCall(input = {}, adapters = {}) {
