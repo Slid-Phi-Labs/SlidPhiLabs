@@ -1,5 +1,5 @@
 /**
- * Compose warrant 0.1.0 — compile a tool chain into staged warrant params.
+ * Compose warrant 0.1.0 - compile a tool chain into staged warrant params.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, pure: no disk, no network. A chain spec is an
@@ -10,7 +10,7 @@
  * must sum to <= the total cap; overspend fails closed (over_budget).
  * Unknown tools fail closed via an injectable existsTool adapter.
  * Deny-by-default: with no existsTool injected, every tool is unknown
- * (unknown_tool) — the caller must pass an allowlist adapter from
+ * (unknown_tool) - the caller must pass an allowlist adapter from
  * createAllowlistExistsTool() (or their own registry lookup). There is
  * no allow-all default; silently compiling chains for unregistered tools
  * would mint staged warrants against tools that do not exist.

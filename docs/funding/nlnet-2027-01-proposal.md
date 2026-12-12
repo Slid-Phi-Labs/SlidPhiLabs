@@ -1,4 +1,4 @@
-# NLnet proposal draft — do not submit before 3 January 2027
+# NLnet proposal draft - do not submit before 3 January 2027
 
 Status: draft only. The form at https://nlnet.nl/propose/ is closed until
 3 January 2027, 12:00 CET. NLnet says proposals should be in the applicant's
@@ -54,7 +54,7 @@ Corey Robert Ptaszenski. Slid Phi Labs, Inc. Cherry Hill, New Jersey.
 One person. Revenue zero. Formed in 2026. corey@slidphilabs.com.
 https://slidphilabs.com
 
-## Budget sketch (euros, inside the 5,000–50,000 first-grant band)
+## Budget sketch (euros, inside the 5,000-50,000 first-grant band)
 
 Ask 40,000 euro for about six months of one person's technical time:
 specification, front-ends for integers, repeats, and timestamps, the

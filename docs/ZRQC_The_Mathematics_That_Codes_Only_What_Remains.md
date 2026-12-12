@@ -6,9 +6,9 @@
 
 ---
 
-**Author / inventor line:** Corey Robert Ptaszenski · Slid Phi Labs  
+**Author / inventor line:** Corey Robert Ptaszenski | Slid Phi Labs  
 **Champion (locked):** Math-grounded **Continuous Dark-Degree Geometry + Mirrored Cost**  
-**Related dockets (provisional materials, not granted patents):** SLID-PHI-ZRQC-CDDG-001 · SLID-PHI-COMBINED-FULL-002  
+**Related dockets (provisional materials, not granted patents):** SLID-PHI-ZRQC-CDDG-001 | SLID-PHI-COMBINED-FULL-002  
 **Public tagline:** *Impressive Compression..... see for yourself*
 
 This is a **narrative technical book** grounded in board-locked champion mathematics, public ZRW benches, and provisional claim architecture. It is **not** a USPTO filing and **does not** disclose private residual coefficients or production harness details. Public product surfaces remain stubs + licensed access.
@@ -17,23 +17,23 @@ This is a **narrative technical book** grounded in board-locked champion mathema
 
 ## Contents
 
-1. Prologue — What if structure was free?  
+1. Prologue - What if structure was free?  
 2. The world that compresses the wrong thing  
-3. The axiom — hierarchy is the attractor  
+3. The axiom - hierarchy is the attractor  
 4. Continuous Dark-Degree Geometry  
 5. Mirrored Cost  
 6. Residual energy as a stack  
 7. Zero Range Wave  
 8. Swarms, shells, and inhibition  
-9. Use cases — what the tech can do *now*  
-10. Possible futures — if residual becomes infrastructure  
+9. Use cases - what the tech can do *now*  
+10. Possible futures - if residual becomes infrastructure  
 11. Risks and honesty  
 12. Epilogue  
 13. Glossary & appendix  
 
 ---
 
-# Chapter 1 — Prologue: What if structure was free?
+# Chapter 1 - Prologue: What if structure was free?
 
 Modern machines excel at *more*: more FLOPs, more bandwidth, more agents writing more state. They remain weak at a quieter problem:
 
@@ -49,7 +49,7 @@ A ramp of integers is not a random bag. A walk is not white noise. Telemetry wit
 4. **Only code the residual.**  
 5. When residual is high or dangerous, **inhibit** irreversible action *before* it lands.
 
-The champion form — the lead story for every status report — is:
+The champion form - the lead story for every status report - is:
 
 > **Math-grounded Continuous Dark-Degree Geometry + Mirrored Cost.**
 
@@ -57,7 +57,7 @@ This book is the story around that sentence: meaning, embodiments (compression, 
 
 ---
 
-# Chapter 2 — The world that compresses the wrong thing
+# Chapter 2 - The world that compresses the wrong thing
 
 ### General tools are general for a reason
 
@@ -83,11 +83,11 @@ Residual thinking applied to *intent*, not only *integers*.
 
 ### Lattices that lie
 
-Classical grids are easy to index and hard to tell the truth with. Nature likes forbidden symmetries, moire concentrations, continuous drift. Quasicrystal-inspired substrates — discrete 360, 1088 OS-RNS, then **continuous intervals on nominal planes** — give residual a place to live.
+Classical grids are easy to index and hard to tell the truth with. Nature likes forbidden symmetries, moire concentrations, continuous drift. Quasicrystal-inspired substrates - discrete 360, 1088 OS-RNS, then **continuous intervals on nominal planes** - give residual a place to live.
 
 ---
 
-# Chapter 3 — The axiom: hierarchy is the attractor
+# Chapter 3 - The axiom: hierarchy is the attractor
 
 Write it bare:
 
@@ -95,15 +95,15 @@ Write it bare:
 > Residual is what remains.  
 > Only code the residual.**
 
-**Attractor** — default shapes the system expects (zeros, ramps, walks, hierarchical compositions).  
-**Residual** — the bill after structure is accounted for.  
-**Only code the residual** — spend bits, risk, and energy on novelty, not on re-paying structure.
+**Attractor** - default shapes the system expects (zeros, ramps, walks, hierarchical compositions).  
+**Residual** - the bill after structure is accounted for.  
+**Only code the residual** - spend bits, risk, and energy on novelty, not on re-paying structure.
 
 If residual can be driven toward zero on attractor segments, storage, bandwidth, agent mistakes, and power all fall together.
 
 ---
 
-# Chapter 4 — Continuous Dark-Degree Geometry
+# Chapter 4 - Continuous Dark-Degree Geometry
 
 Older lab geometries (classic 360@1 deg, OS-RNS 1088@0.33 deg, empirical dark degrees) remain **comparative baselines**.
 
@@ -113,13 +113,13 @@ The locked champion upgrades them:
 
 Default rest at integer n. Residual drives continuous motion inside the interval. Smart swarms inject at exact real angles. Localization claims on champion runs: **under 0.02 deg**.
 
-"Dark" names degrees of freedom discrete planes leave unused — continuous interiors, forbidden-symmetry hotspots, residual homes when the grid is too coarse.
+"Dark" names degrees of freedom discrete planes leave unused - continuous interiors, forbidden-symmetry hotspots, residual homes when the grid is too coarse.
 
 One geometry, many projections: compression policy, swarm costmaps, shell inhibition, hardware analogues.
 
 ---
 
-# Chapter 5 — Mirrored Cost
+# Chapter 5 - Mirrored Cost
 
 The champion tracks a dual:
 
@@ -134,7 +134,7 @@ Under closed evolutionary selection, Residual-Hunter, Collapse-Guard, Speed-Tune
 
 ---
 
-# Chapter 6 — Residual energy as a stack
+# Chapter 6 - Residual energy as a stack
 
 Public enablement shape (no private coefficients):
 
@@ -142,10 +142,10 @@ Public enablement shape (no private coefficients):
 E = E_attractor + E_phason + E_Wasserstein + E_gap
 ```
 
-- **Attractor** — deviation from zero/ramp/walk families (bridge to ZRW).  
-- **Phason / cut-and-project** — golden-ratio window.  
-- **Wasserstein proxy** — mean/variance distance between clouds.  
-- **Gap-labelling** — centres k/phi mod 1, widths proportional to phi^{-k}.
+- **Attractor** - deviation from zero/ramp/walk families (bridge to ZRW).  
+- **Phason / cut-and-project** - golden-ratio window.  
+- **Wasserstein proxy** - mean/variance distance between clouds.  
+- **Gap-labelling** - centres k/phi mod 1, widths proportional to phi^{-k}.
 
 Internal ranking (governance/residual quality vs classic discrete 360):
 
@@ -162,7 +162,7 @@ Honest note from the board: internal/reference-engine results; external blinded 
 
 ---
 
-# Chapter 7 — Zero Range Wave
+# Chapter 7 - Zero Range Wave
 
 **ZRW** is the pure-JS integer compressor product line. Public npm is a **stub**. Real builds via Try Gate / license / private access.
 
@@ -170,33 +170,33 @@ Public shape of the method: single-op codes (repeat, inc, dec, d2, rice, normal)
 
 ZRW is the **codec projection** of the ZRQC axiom: eat structure with attractors; spend bits only on residual.
 
-Commercial tiers (Starting / Pro / l33t) govern production rights — not open-sourcing the engine.
+Commercial tiers (Starting / Pro / l33t) govern production rights - not open-sourcing the engine.
 
 ---
 
-# Chapter 8 — Swarms, shells, and inhibition
+# Chapter 8 - Swarms, shells, and inhibition
 
-**OS-RNS** — rotational neural swarm body: high-res planes, center/rim swarms, paces ~24k cycles with full invariant fulfillment in internal runs, ablation compensation stories.
+**OS-RNS** - rotational neural swarm body: high-res planes, center/rim swarms, paces ~24k cycles with full invariant fulfillment in internal runs, ablation compensation stories.
 
-**Smart Shell** — IDE/agent host as plugin to a nucleus; InhibitorBus before writes; event log replay; fewer late failures when blocks happen early.
+**Smart Shell** - IDE/agent host as plugin to a nucleus; InhibitorBus before writes; event log replay; fewer late failures when blocks happen early.
 
-**Cloak** — monitors residual/stagnation; releases Residual-Bot, Stagnation-Bot, and related classes.
+**Cloak** - monitors residual/stagnation; releases Residual-Bot, Stagnation-Bot, and related classes.
 
-**Five colonies** — Residual-Hunter, Collapse-Guard, Speed-Tuner, Power-Tuner, Cross-Scale under mirrored-cost selection.
+**Five colonies** - Residual-Hunter, Collapse-Guard, Speed-Tuner, Power-Tuner, Cross-Scale under mirrored-cost selection.
 
 **Inhibitor sketch:** low residual+density -> ALLOW; high residual or density -> BLOCK; elevated residual -> THROTTLE; else SUGGEST_ALT. Physical analogue: strong attenuation in hotspots, mild in safe zones.
 
 ---
 
-# Chapter 9 — Use cases: what the tech can do *now*
+# Chapter 9 - Use cases: what the tech can do *now*
 
 This chapter is deliberately concrete. It describes **near-term, shippable or near-shippable** applications of the public-safe stack: ZRW-class integer compression, Residual Governance (CDDG + Mirrored Cost as the lead story), commercial stubs + licensed engines, Try Gate evaluation, and inhibitor-style pre-commit thinking. Nothing here requires leaking private coefficients. Everything here assumes the commercial surface you already own: **www.slidphilabs.com**, Stripe tiers, PACKAGE ACCESS delivery, public npm stubs.
 
 Think in three layers you can sell or deploy today:
 
-1. **Codec layer** — compress structured integers better than general tools on the shapes you target.  
-2. **Residual-governance layer** — measure novelty against attractors; optimize under mirrored cost; rank geometries.  
-3. **Shell / inhibit layer** — decide ALLOW / BLOCK / THROTTLE / SUGGEST_ALT *before* irreversible side effects.
+1. **Codec layer** - compress structured integers better than general tools on the shapes you target.  
+2. **Residual-governance layer** - measure novelty against attractors; optimize under mirrored cost; rank geometries.  
+3. **Shell / inhibit layer** - decide ALLOW / BLOCK / THROTTLE / SUGGEST_ALT *before* irreversible side effects.
 
 ---
 
@@ -207,7 +207,7 @@ Field devices, edge gateways, and industrial PLCs produce long runs of counters,
 **What you can do now**
 
 - Ship a licensed ZRW path (Starting Gate / Pro / l33t) behind a private install so gateways pack integer batches before uplink.  
-- Store residual packets instead of raw series in local ring buffers — more history per flash, longer offline windows.  
+- Store residual packets instead of raw series in local ring buffers - more history per flash, longer offline windows.  
 - On battery nodes, fewer radio wakeups: same semantic content, fewer bytes on the air.
 
 **Why it fits today**
@@ -216,7 +216,7 @@ You do not need a full OS-RNS swarm in silicon. You need a pure-JS (or later nat
 
 **Buyer story**
 
-> “Our counters and status words already look like your benches. We pay for residual, not for re-encoding structure every minute.”
+> "Our counters and status words already look like your benches. We pay for residual, not for re-encoding structure every minute."
 
 ---
 
@@ -232,19 +232,19 @@ Prometheus-style counters, OpenTelemetry integer attributes, game telemetry, ad-
 
 **Why it fits today**
 
-Observability bills are dominated by volume. If structured series shrink without loss of round-trip truth, every dashboard and every multi-agent “here is the last 10k events” call gets cheaper.
+Observability bills are dominated by volume. If structured series shrink without loss of round-trip truth, every dashboard and every multi-agent "here is the last 10k events" call gets cheaper.
 
 ---
 
 ### 9.3 Agent payloads and multi-agent studios (now)
 
-Agents emit integer-ish structure constantly: token counts, edit distances, line numbers, file sizes, score vectors, exactness gates, policy hashes. CuNi / Agent-Rider-class workflows already care about *exactness* and identity of contracts — residual is a natural twin.
+Agents emit integer-ish structure constantly: token counts, edit distances, line numbers, file sizes, score vectors, exactness gates, policy hashes. CuNi / Agent-Rider-class workflows already care about *exactness* and identity of contracts - residual is a natural twin.
 
 **What you can do now**
 
 - Compress tool-result blobs and intermediate integer vectors between agents.  
 - Attach a **residual score** to risky actions as a soft signal before commit (even without full Inhibitor Bus hardware).  
-- Use Residual Governance packaging as the “brain” that ranks whether a change is on-attractor (boring, safe, cheap) or off-attractor (novel, expensive, worth human eyes).
+- Use Residual Governance packaging as the "brain" that ranks whether a change is on-attractor (boring, safe, cheap) or off-attractor (novel, expensive, worth human eyes).
 
 **Why it fits today**
 
@@ -265,13 +265,13 @@ Finance, health, infra, and enterprise repos do not need mystique; they need **b
 
 **What you can do now**
 
-- Wire a pre-write hook in CI, IDE plugins, or agent hosts: estimate residual of the proposed change relative to project attractors (e.g. “this repo’s normal edit patterns”).  
-- Log ALLOW/BLOCK with session ids the same way Stripe receipts map to PACKAGE ACCESS — support and compliance get a trail.  
+- Wire a pre-write hook in CI, IDE plugins, or agent hosts: estimate residual of the proposed change relative to project attractors (e.g. "this repo's normal edit patterns").  
+- Log ALLOW/BLOCK with session ids the same way Stripe receipts map to PACKAGE ACCESS - support and compliance get a trail.  
 - Sell **Support + Integration ($199)** and **Consulting ($250)** as the human path to install those hooks without open-sourcing engines.
 
 **Why it fits today**
 
-Regex denylists and post-hoc review miss structure. Residual is a continuous signal: not only “bad string,” but “this action is *far from the attractor*.”
+Regex denylists and post-hoc review miss structure. Residual is a continuous signal: not only "bad string," but "this action is *far from the attractor*."
 
 ---
 
@@ -291,7 +291,7 @@ The lab already has a storefront geometry:
 
 - Point every README and stub at **www.slidphilabs.com**.  
 - Deliver engines only through `/access` + PACKAGE ACCESS (interim) or session-verified download (target).  
-- Lead marketing with champion metrics that are already board-locked: mirror error 0.000, ~2.09× quality vs pure 360, residual cuts in the closed-loop suite — always with honesty that external blinded validation is still open.
+- Lead marketing with champion metrics that are already board-locked: mirror error 0.000, ~2.09x quality vs pure 360, residual cuts in the closed-loop suite - always with honesty that external blinded validation is still open.
 
 ---
 
@@ -301,31 +301,31 @@ Universities, labs, and internal R&D teams can use the *public narrative* plus l
 
 **What you can do now**
 
-- Teach the axiom in one lecture: attractor → residual → dual cost → inhibit.  
-- Reproduce public ZRW benches as coursework (“beat brotli-class on ramps”).  
+- Teach the axiom in one lecture: attractor -> residual -> dual cost -> inhibit.  
+- Reproduce public ZRW benches as coursework ("beat brotli-class on ramps").  
 - Use Cloak / colony language as a design pattern for student multi-agent systems even when the production Cloak is private.  
-- FR4 / honeycomb / forbidden-symmetry demos as *transfer proofs* of geometry — not required for the software SKUs, but excellent for talks.
+- FR4 / honeycomb / forbidden-symmetry demos as *transfer proofs* of geometry - not required for the software SKUs, but excellent for talks.
 
 ---
 
-### 9.7 What “now” deliberately is *not*
+### 9.7 What "now" deliberately is *not*
 
 To keep trust:
 
-- Not “download full engine from public npm.”  
-- Not “residual is always zero in production.”  
-- Not “granted patents.”  
-- Not “drop-in replacement for gzip on arbitrary text.”  
+- Not "download full engine from public npm."  
+- Not "residual is always zero in production."  
+- Not "granted patents."  
+- Not "drop-in replacement for gzip on arbitrary text."  
 
 **Now** means: structured integers, residual governance, licensed delivery, evaluation seats, and pre-commit residual thinking where you control the host.
 
 ---
 
-### 9.8 A one-page “deploy this week” checklist
+### 9.8 A one-page "deploy this week" checklist
 
 1. Pick a corpus that looks like zeros / ramps / walks / metrics counters.  
 2. Run public stub + Try Gate or buy Residual Governance / ZRW tier.  
-3. Email **PACKAGE ACCESS** (or use `/access?product=…&session=…`) for the real package.  
+3. Email **PACKAGE ACCESS** (or use `/access?product=...&session=...`) for the real package.  
 4. Measure bytes in / bytes out / round-trip equality on *your* data.  
 5. Optionally hang a residual score on one write path (agent tool or CI).  
 6. Decide: codec-only customer, governance customer, or shell/inhibit customer.
@@ -334,17 +334,17 @@ That is the present. Chapter 10 is what happens if those loops compound.
 
 ---
 
-# Chapter 10 — Possible futures: if residual becomes infrastructure
+# Chapter 10 - Possible futures: if residual becomes infrastructure
 
-This chapter is speculative by design — scenarios, not promises. It asks: if CDDG + Mirrored Cost, residual coding, and pre-side-effect inhibition became **normal infrastructure**, what changes in storage, networks, software, multi-agent society, markets, hardware, and culture?
+This chapter is speculative by design - scenarios, not promises. It asks: if CDDG + Mirrored Cost, residual coding, and pre-side-effect inhibition became **normal infrastructure**, what changes in storage, networks, software, multi-agent society, markets, hardware, and culture?
 
 Horizon bands (rough):
 
 | Band | Years | Character |
 |------|------:|-----------|
-| Near | 1–3 | Codecs + residual SaaS + agent hooks in niche verticals |
-| Mid | 3–7 | Residual as a first-class signal in clouds and IDEs |
-| Far | 7–15+ | Geometric substrates in silicon / RF / multi-agent commons |
+| Near | 1-3 | Codecs + residual SaaS + agent hooks in niche verticals |
+| Mid | 3-7 | Residual as a first-class signal in clouds and IDEs |
+| Far | 7-15+ | Geometric substrates in silicon / RF / multi-agent commons |
 
 ---
 
@@ -352,9 +352,9 @@ Horizon bands (rough):
 
 **Near.** Vertical stores (IoT lakes, game telemetry, industrial historians) adopt residual codecs for integer partitions. Object-storage bills drop where structure dominates; cold tiers keep residuals longer.
 
-**Mid.** Warehouses split tables into “attractor-shaped columns” vs “novelty columns.” Compaction jobs optimize for residual energy, not only dictionary size. Carbon accounting for data centers starts counting *structure re-encoded unnecessarily* as waste.
+**Mid.** Warehouses split tables into "attractor-shaped columns" vs "novelty columns." Compaction jobs optimize for residual energy, not only dictionary size. Carbon accounting for data centers starts counting *structure re-encoded unnecessarily* as waste.
 
-**Far.** Default archival format for scientific and civic integer time series is residual-first. “We stored the ramp as a ramp” is as boring as UTF-8.
+**Far.** Default archival format for scientific and civic integer time series is residual-first. "We stored the ramp as a ramp" is as boring as UTF-8.
 
 **Failure mode to watch.** Overclaiming on unstructured text or media; residual tech must stay honest about domain.
 
@@ -366,7 +366,7 @@ Horizon bands (rough):
 
 **Mid.** Mesh and LEO links budget watts against residual novelty: send what changed relative to the attractor shared at the edge, not full snapshots every time.
 
-**Far.** Protocol families where endpoints negotiate attractor families the way TLS negotiates ciphers — “we both speak zero/ramp/walk + CDDG residual.”
+**Far.** Protocol families where endpoints negotiate attractor families the way TLS negotiates ciphers - "we both speak zero/ramp/walk + CDDG residual."
 
 **Why it matters.** Bandwidth is still physics. Residual is a way to spend physics on *surprise*.
 
@@ -376,9 +376,9 @@ Horizon bands (rough):
 
 **Near.** Residual linters and pre-commit hooks in serious agent products; CI fails when residual of a diff exceeds policy without human ACK.
 
-**Mid.** “Residual allowed the write” becomes as common a green check as “tests passed.” Inhibitor Bus patterns ship in mainstream agent frameworks (even if under other names). Filesystem jails combine with geometric hotspots: some directories are high-density danger zones by construction.
+**Mid.** "Residual allowed the write" becomes as common a green check as "tests passed." Inhibitor Bus patterns ship in mainstream agent frameworks (even if under other names). Filesystem jails combine with geometric hotspots: some directories are high-density danger zones by construction.
 
-**Far.** Operating systems expose residual APIs the way they expose permissions. Installers and update systems score novelty of patches. Supply-chain attacks that look “structurally alien” to a project’s attractor get throttled automatically.
+**Far.** Operating systems expose residual APIs the way they expose permissions. Installers and update systems score novelty of patches. Supply-chain attacks that look "structurally alien" to a project's attractor get throttled automatically.
 
 **Cultural shift.** Review moves from pure line-by-line reading to *where is the residual concentrated?* Humans spend attention on novelty; machines eat structure.
 
@@ -390,19 +390,19 @@ Horizon bands (rough):
 
 **Mid.** Organizations maintain a **residual terrain map** of their systems: which services are on-attractor, which are permanently hot. Cloak-like monitors redeploy specialized bots when stagnation or high-ρ appears.
 
-**Far.** Multi-agent “commons” with explicit mirrored-cost accounting: you cannot claim a free win by dumping cost on another agent or on the environment. Residual becomes a diplomatic language — proof that your action was paid for.
+**Far.** Multi-agent "commons" with explicit mirrored-cost accounting: you cannot claim a free win by dumping cost on another agent or on the environment. Residual becomes a diplomatic language - proof that your action was paid for.
 
-**Risk.** Over-blocking freezes innovation; under-blocking recreates today’s chaos. Futures that work keep SUGGEST_ALT and human escalation as first-class, not afterthoughts.
+**Risk.** Over-blocking freezes innovation; under-blocking recreates today's chaos. Futures that work keep SUGGEST_ALT and human escalation as first-class, not afterthoughts.
 
 ---
 
 ### 10.5 Markets and business models (future)
 
-**Near (already starting).** Codec licenses; Residual Governance product; Support + Integration; Try Gate; sponsor/donate. Deep-tech template: **public stub · private engine · paid access · no permanent public engine URL.**
+**Near (already starting).** Codec licenses; Residual Governance product; Support + Integration; Try Gate; sponsor/donate. Deep-tech template: **public stub | private engine | paid access | no permanent public engine URL.**
 
 **Mid.** Residual-as-a-service APIs (score my series / score my diff / pack my counters). Enterprise shells with SSO and audit. Insurance and compliance products that price policies partly on residual hygiene.
 
-**Far.** Hardware accelerators for honeycomb / continuous-degree residual (if physical claims mature). Marketplace of attractor packs (industry-specific: “power grid counters,” “ad tallies,” “lab instruments”). Secondary market for residual benchmarks the way ML has ImageNet — competitive, public, hard to game.
+**Far.** Hardware accelerators for honeycomb / continuous-degree residual (if physical claims mature). Marketplace of attractor packs (industry-specific: "power grid counters," "ad tallies," "lab instruments"). Secondary market for residual benchmarks the way ML has ImageNet - competitive, public, hard to game.
 
 **Competitive dynamic.** General compressors remain kings of *generality*. Residual stacks win *vertical structure*. Coexistence is the healthy future, not total replacement.
 
@@ -412,9 +412,9 @@ Horizon bands (rough):
 
 **Near.** Software-only; FR4 / VNA / honeycomb as research demos and patents, not required for SKUs.
 
-**Mid.** Niche co-processors or FPGA packs for residual scoring on edge cameras, radio front-ends, or industrial controllers — *if* independent validation lands.
+**Mid.** Niche co-processors or FPGA packs for residual scoring on edge cameras, radio front-ends, or industrial controllers - *if* independent validation lands.
 
-**Far.** Continuous-degree geometries as a normal way to think about phased arrays, sensing, and low-power encoding — software axiom feeding hardware roadmap, not the other way around.
+**Far.** Continuous-degree geometries as a normal way to think about phased arrays, sensing, and low-power encoding - software axiom feeding hardware roadmap, not the other way around.
 
 **Honesty bar.** Physical futures stay conditional on third-party benches. The software residual story does not need them to ship; the silicon story does.
 
@@ -422,31 +422,31 @@ Horizon bands (rough):
 
 ### 10.7 Science, education, and culture (future)
 
-**Near.** Short courses and this book’s axiom as onboarding for engineers buying Try Gate.
+**Near.** Short courses and this book's axiom as onboarding for engineers buying Try Gate.
 
-**Mid.** Textbooks include residual duals next to information theory intros for practitioners. Design schools borrow aperiodic order as aesthetic (poster-locked brand becomes a recognizable visual language for “structure-aware compute”).
+**Mid.** Textbooks include residual duals next to information theory intros for practitioners. Design schools borrow aperiodic order as aesthetic (poster-locked brand becomes a recognizable visual language for "structure-aware compute").
 
-**Far.** Cultural expectation: if you can *see* the structure, charging full random-looking bit prices feels wasteful or extractive. “Impressive Compression..... see for yourself” ages from tagline into a consumer right — show me the residual bill.
+**Far.** Cultural expectation: if you can *see* the structure, charging full random-looking bit prices feels wasteful or extractive. "Impressive Compression..... see for yourself" ages from tagline into a consumer right - show me the residual bill.
 
 ---
 
 ### 10.8 Three scenario sketches (story form)
 
-**Scenario A — “The meter that sleeps.”**  
+**Scenario A - "The meter that sleeps."**  
 A city deploys residual packing on water-meter uplinks. Night-time ramps and long zero runs collapse to tiny residuals. Radios wake less. Battery swap trucks run half as often. Nobody outside the utility can read private coefficients; everyone sees the bill drop.
 
-**Scenario B — “The agent that asked first.”**  
-A coding agent scores residual of a proposed mass-delete against the repo’s attractor. Residual spikes; Inhibitor returns BLOCK + SUGGEST_ALT (archive branch instead). A human never has to reverse a catastrophe that never landed.
+**Scenario B - "The agent that asked first."**  
+A coding agent scores residual of a proposed mass-delete against the repo's attractor. Residual spikes; Inhibitor returns BLOCK + SUGGEST_ALT (archive branch instead). A human never has to reverse a catastrophe that never landed.
 
-**Scenario C — “The benchmark commons.”**  
-Labs publish public residual challenge sets (structured integers only). Codecs compete on quality under mirrored-cost rules. Marketing mystique dies; tables live. Slid Phi Labs still keeps production coefficients private — the same way chip makers keep process recipes private while publishing SPECish scores.
+**Scenario C - "The benchmark commons."**  
+Labs publish public residual challenge sets (structured integers only). Codecs compete on quality under mirrored-cost rules. Marketing mystique dies; tables live. Slid Phi Labs still keeps production coefficients private - the same way chip makers keep process recipes private while publishing SPECish scores.
 
 ---
 
 ### 10.9 Futures we refuse
 
 - Residual as unfalsifiable mysticism.  
-- Engines abandoned on public registries “for growth.”  
+- Engines abandoned on public registries "for growth."  
 - Claiming residual-zero as a universal law rather than a target on attractor data.  
 - Inhibitors that cannot explain SUGGEST_ALT to a human.  
 - Hardware claims that outrun measurement.
@@ -457,7 +457,7 @@ A good future is **boring where structure is boring, expensive where novelty is 
 
 ### 10.10 Bridge from now to then
 
-| If you only do one thing… | You plant the seed for… |
+| If you only do one thing... | You plant the seed for... |
 |---------------------------|-------------------------|
 | License ZRW on real counters | Storage & IoT residual economy |
 | Buy Residual Governance and score one pipeline | Governance-as-product markets |
@@ -465,12 +465,12 @@ A good future is **boring where structure is boring, expensive where novelty is 
 | Publish honest public benches | Benchmark commons / trust |
 | Keep engines private + stubs public | Sustainable deep-tech template |
 
-Chapter 9 is the shovel. Chapter 10 is the city. You do not need the city finished to start digging — but you dig better if you know what the city is for.
+Chapter 9 is the shovel. Chapter 10 is the city. You do not need the city finished to start digging - but you dig better if you know what the city is for.
 
 ---
 
 
-# Chapter 11 — Risks and honesty
+# Chapter 11 - Risks and honesty
 
 Not claimed: granted patents; universal residual-zero; public engines on npm; fully verified hardware everywhere.
 
@@ -480,7 +480,7 @@ Discipline: lead with CDDG+Mirrored Cost; keep production coefficients private; 
 
 ---
 
-# Chapter 12 — Epilogue
+# Chapter 12 - Epilogue
 
 The public dare:
 
@@ -524,6 +524,6 @@ Either way: see for yourself.
 
 ---
 
-*Draft for Corey / Slid Phi Labs. Chapters 9–10 expanded (near-term use cases + multi-horizon futures). Still public-safe: no private coefficients. Expand math chapters from SPECIFICATION.docx when the full zip lands on disk. Typeset to PDF/EPUB optional next.*
+*Draft for Corey / Slid Phi Labs. Chapters 9-10 expanded (near-term use cases + multi-horizon futures). Still public-safe: no private coefficients. Expand math chapters from SPECIFICATION.docx when the full zip lands on disk. Typeset to PDF/EPUB optional next.*
 
-— End —
+- End -

@@ -1,4 +1,4 @@
-# Quikgater — B2B
+# Quikgater - B2B
 
 Updated 2026-11-26. Source: pricing.json, TOP100 #58.
 

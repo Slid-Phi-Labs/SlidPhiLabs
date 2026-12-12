@@ -1,17 +1,21 @@
-/** One header, footer, one logo — every page. */
+/** One header, footer, one logo - every page. */
 (function () {
   const NAV = [
-    ["/products", "Products"],
-    ["/pricing", "Pricing"],
+    ["/pquec", "PqueC"], ["/pcc", "PCC: Mosaic"],
+    ["https://spl-arn.fly.dev/", "Agent Rider Network"], ["/persist", "PSi"],
+    ["/explore/slid-llm/", "Slid-llm/FAQ chatbox"],
+  ];
+  const MORE = [
+    ["/products", "All products"],
     ["/docs", "Docs"],
     ["/wiki", "Wiki"],
     ["/agents", "Agents"],
-  ];
-  const MORE = [
     ["https://spl-arn.fly.dev/", "ArN OS"],
     ["/hq", "AgentHQ"],
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
+    ["/atlas", "ATLAS"],
+    ["/loops", "Measured Loops"],
     ["/tollkeeper", "Tollkeeper"],
     ["/persist", "PSI"],
     ["/chamber", "Chamber"],
@@ -19,7 +23,6 @@
     ["/pcc", "PCC"],
     ["/trustream", "TRUSTREAM"],
     ["/awlpay", "AwLPay"],
-    ["/teachaid", "TEACHAiD"],
     ["/quikgater", "Quikgater"],
     ["/lab-pass", "Lab Pass"],
     ["/silesia", "Silesia"],
@@ -56,7 +59,7 @@
           <span>Slid Phi Labs</span>
         </a>
         <button class="spl-nav-toggle" type="button" aria-expanded="false" aria-controls="spl-nav" aria-label="Menu"></button>
-        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A–Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens — 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-claim-cta" href="/claim" title="Pilot trial SPL-ArN-pilot2026 — $20 tokens once">Claim $20</a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens</a></nav>
+        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A-Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens - 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-claim-cta" href="/claim" title="Pilot trial SPL-ArN-pilot2026 - $20 tokens once">Claim $20</a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens</a></nav>
       </div>
     </header>`;
   }
@@ -87,16 +90,16 @@
         if (r.ok) {
           const j = await r.json();
           if (j && (j.meter_unlimited || j.unlimited)) {
-            el.textContent = "∞ tokens";
+            el.textContent = "inf tokens";
             el.closest(".spl-token-meter")?.setAttribute("data-unlimited", "1");
             return;
           }
           if (typeof j.balance === "number") bal = j.balance;
         }
       }
-    } catch { /* ArN unreachable — keep cache / placeholder */ }
+    } catch { /* ArN unreachable - keep cache / placeholder */ }
     if (bal == null) {
-      el.textContent = "Lab tokens · Buy";
+      el.textContent = "Lab tokens | Buy";
       return;
     }
     try { localStorage.setItem("spl_meter_tokens", String(bal)); } catch { /* ignore */ }
@@ -108,7 +111,7 @@
     <div class="inner">
       <div class="spl-foot-brand">
         <img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO_2X} 2x" width="74" height="64" alt="Slid Phi Labs"/>
-        <p>Tools that check. Proof before praise.</p>
+        <p>We are Agentic Ops.</p>
       </div>
       <div>
         <h4>Agents</h4>
@@ -126,8 +129,8 @@
         <a href="/cuni">CuNi</a>
         <a href="/pcc">PCC</a>
         <a href="/trustream">TRUSTREAM</a>
-        <a href="/pulsar">pulsar</a>
         <a href="/bench">Bench</a>
+        <a href="/pulsar">pulsar (OSS demo)</a>
       </div>
       <div>
         <h4>Buy</h4>
@@ -137,7 +140,6 @@
         <a href="/pricing">Pricing</a>
         <a href="/lab-pass">Lab Pass</a>
         <a href="/box">Try 24 hours</a>
-        <a href="/teachaid">TEACHAiD</a>
       </div>
       <div>
         <h4>For agents</h4>
@@ -152,21 +154,28 @@
         <a href="/about">About</a>
         <a href="/press">Press</a>
         <a href="/contact">Contact</a>
+        <a href="/consulting">Consulting</a>
+        <a href="/status">Status</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
+        <a href="/dpa">DPA</a>
         <a href="/refund-policy">Refunds</a>
       </div>
     </div>
-    <p class="legal">© ${new Date().getFullYear()} Slid Phi Labs, Inc. · Cherry Hill, New Jersey · <a href="mailto:corey@slidphilabs.com" style="display:inline;min-height:0;font-size:inherit">corey@slidphilabs.com</a></p>
+    <p class="legal">(c) ${new Date().getFullYear()} Slid Phi Labs, Inc. | Cherry Hill, New Jersey | <a href="mailto:corey@slidphilabs.com" style="display:inline;min-height:0;font-size:inherit">corey@slidphilabs.com</a></p>
   </footer>`;
   }
 
   function inject() {
-    if (document.body.classList.contains("spl-chrome")) return;
-    const top = header();
-    document.body.insertAdjacentHTML("afterbegin", top);
+    if (document.body.hasAttribute("data-agentic-landing") || document.body.classList.contains("spl-chrome")) return;
+    const shared = document.getElementById("lab-mast");
+    if (!shared) document.body.insertAdjacentHTML("afterbegin", header());
     if (!document.querySelector("footer.spl-footer")) {
       document.body.insertAdjacentHTML("beforeend", footer());
+    }
+    if (shared) {
+      document.querySelector("footer.spl-footer")?.insertAdjacentHTML("afterbegin",
+        '<nav class="lab-account" aria-label="Lab account"><a href="/products">Product catalog</a><a href="/pricing">Pricing</a><span data-spl-auth></span><a class="spl-token-meter" href="/pay?sku=arn-tokens-10k"><span data-spl-token-count>Lab tokens</span></a><a href="/claim">Claim tokens</a></nav>');
     }
     document.body.classList.add("spl-chrome");
     const BOOK = {

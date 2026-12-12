@@ -1,5 +1,5 @@
 /**
- * HQ kill 0.1.0 — single kill/revoke check helper (WS6 control tower).
+ * HQ kill 0.1.0 - single kill/revoke check helper (WS6 control tower).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Scopes: HQ settings.killAll, agent status killed|revoked, run status

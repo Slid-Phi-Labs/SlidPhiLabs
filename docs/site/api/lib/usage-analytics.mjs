@@ -1,5 +1,5 @@
 /**
- * Usage analytics 0.1.0 — per-tool / per-rider rollups from receipt streams.
+ * Usage analytics 0.1.0 - per-tool / per-rider rollups from receipt streams.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * rollupUsage(receipts, { feeSchedule }) folds receipt streams into

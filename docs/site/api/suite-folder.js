@@ -1,5 +1,5 @@
 /**
- * GET /api/suite-folder — list SPL Pay Per Suite on-site data folder
+ * GET /api/suite-folder - list SPL Pay Per Suite on-site data folder
  * Static samples live under /suite-folder/ (served as static files).
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
@@ -35,7 +35,7 @@ async function handler(req, res) {
         product: "SPL Pay Per Suite",
         host: "site",
         path: "/pps#suiteFolder",
-        law: "encode · decode · download · recompress — stays on the site",
+        law: "encode | decode | download | recompress - stays on the site",
         ...man,
       }),
     );

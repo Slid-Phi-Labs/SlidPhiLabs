@@ -1,4 +1,4 @@
-# Chamber — LLM prompt pack (beta)
+# Chamber - LLM prompt pack (beta)
 
 Chamber seals blobs: `sealEnvelope(bytes)` returns a sealed envelope,
 `openEnvelope(blob)` opens it. Opening already-sealed blobs is free forever;
@@ -11,7 +11,7 @@ const opened = openEnvelope(sealed);      // throws on tamper
 ```
 
 Rules: keep envelopes under 64 KiB (split larger files), never log key
-material, treat any `openEnvelope` throw as tamper — fail closed, do not
+material, treat any `openEnvelope` throw as tamper - fail closed, do not
 retry with modified bytes.
 
 Cost: month $20 (sku `chamber-month`), year $200 (sku `chamber-year`) at

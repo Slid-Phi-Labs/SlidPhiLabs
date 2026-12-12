@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/benchx — extended bench route: private held-out bench
+ * GET|POST /api/benchx - extended bench route: private held-out bench
  * plus fixture-seed pack helpers. (The public /api/bench route is
  * untouched; this file only adds new actions.)
  *

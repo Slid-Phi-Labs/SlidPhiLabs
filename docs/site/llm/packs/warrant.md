@@ -1,4 +1,4 @@
-# Warrant — LLM prompt pack (beta)
+# Warrant - LLM prompt pack (beta)
 
 Warrants declare an agent fit to serve. Issue, verify on every gated action,
 revoke when done. Chain max 8, delegation modes supported.

@@ -115,6 +115,51 @@ test("held lock fails closed with lock_busy and writes nothing", () => {
   assert.equal(r.register(tool()).ok, true);
 });
 
+test("reload rebuilds: external rewrite drops stale in-memory entries", () => {
+  const fs = memFs();
+  const r = createPersistedRegistry({ path: "r.jsonl", fs });
+  r.register(tool());
+  r.register(tool({ version: "2.0.0" }));
+  // External compaction/rewrite keeps only 2.0.0 on disk.
+  fs.files.set(
+    "r.jsonl",
+    JSON.stringify(tool({ version: "2.0.0", price_cents: 50 })) + "\n",
+  );
+  assert.equal(r.reload().loaded, 1);
+  assert.equal(r.size(), 1);
+  assert.equal(r.get("spl_compress", "1.0.0").reason, "unknown_version");
+  assert.equal(r.get("spl_compress").tool.version, "2.0.0");
+});
+
+test("corrupt or missing reload never half-applies into the live index", () => {
+  const fs = memFs();
+  const r = createPersistedRegistry({ path: "r.jsonl", fs });
+  r.register(tool());
+  fs.files.set("r.jsonl", JSON.stringify(tool({ version: "2.0.0" })) + "\nnot json\n");
+  assert.equal(r.reload().reason, "corrupt_entry");
+  // Previous good state survives the failed reload untouched.
+  assert.equal(r.size(), 1);
+  assert.equal(r.get("spl_compress", "1.0.0").ok, true);
+  // A missing file is an empty registry under rebuild semantics.
+  fs.files.delete("r.jsonl");
+  assert.equal(r.reload().loaded, 0);
+  assert.equal(r.size(), 0);
+});
+
+test("hot path timed prove: register+get stay inside a generous budget", (t) => {
+  const r = createPersistedRegistry({ path: "hot.jsonl", fs: memFs() });
+  const started = performance.now();
+  for (let i = 0; i < 200; i++) {
+    assert.equal(r.register(tool({ version: `1.0.${i}` })).ok, true);
+  }
+  for (let i = 0; i < 200; i++) {
+    assert.equal(r.get("spl_compress").ok, true);
+  }
+  const duration_ms = Math.round((performance.now() - started) * 1000) / 1000;
+  t.diagnostic(`hot-path duration_ms=${duration_ms} ops=400`);
+  assert.ok(duration_ms < 5000, `hot path too slow: ${duration_ms}ms`);
+});
+
 test("compact rewrites atomically via tmp+rename", () => {
   const seen = [];
   const fs = memFs();

@@ -1,7 +1,7 @@
-# Lab ledger — Slid Phi Labs, all projects
+# Lab ledger - Slid Phi Labs, all projects
 
 Built 2026-11-02. History pass same day back to repo birth (lab git
-2026-07-29, 750 commits; psi git 2026-10-16; observatory 10-17→10-28).
+2026-07-29, 750 commits; psi git 2026-10-16; observatory 10-17->10-28).
 One index + three areas. Each area holds one file per project.
 
 **Attack list:** [TOP100-ATTACK.md](./TOP100-ATTACK.md) (positioning + effectiveness + betterment).  
@@ -25,7 +25,7 @@ One index + three areas. Each area holds one file per project.
 | warrant | Receipted warrants, $290/yr | `docs/site/licensing.json` |
 | tnssrc | Closed grant $369/yr | `docs/site/licensing.json` |
 | tollkeeper | Rider metered protection tools (posted prices on `/tollkeeper`) | [development/tollkeeper.md](./development/tollkeeper.md) |
-| quikgater | Named pay-per-fetch face · $0.02 after 100 free/mo (kept, not archived) | [development/quikgater.md](./development/quikgater.md) · `pricing.json` |
+| quikgater | Named pay-per-fetch face | $0.02 after 100 free/mo (kept, not archived) | [development/quikgater.md](./development/quikgater.md) | `pricing.json` |
 | teachaid | School product, suspended | residual ledger |
 
 ## Lab timeline (money + rails)
@@ -52,31 +52,31 @@ One index + three areas. Each area holds one file per project.
 - Incoming = **$0** until Stripe last-30-days is filled. Per funding figures.
 - Break-even: lean ~$800/mo (~27 seats); funded ~$15k/mo (~490 seats).
 - Runway plan: $500k YC or $750k seed, 18 mo. Per use of funds.
-- Milestones: M3 numbers public → M6 repeat seat signal → M12 named
-  customer → M18 default-alive or clean shutdown.
+- Milestones: M3 numbers public -> M6 repeat seat signal -> M12 named
+  customer -> M18 default-alive or clean shutdown.
 - Rails: humans Stripe, agents x402 (USDC Solana/Base), enterprise
   invoice/wire on request only. Contact corey@slidphilabs.com.
 - Infra: Fly hosts live; Vercel lab hosts dead; RunPod $0 (all EXITED);
   MongoDB $500 plan delivered, awaiting go. 2026-11-03: Nebius tokens +
-  other credits issued (vendors/amounts TBD) — extends bench/GPU runway.
+  other credits issued (vendors/amounts TBD) - extends bench/GPU runway.
 - Pipeline: first external conversation = Eficens meeting, this month,
   product development (details TBD). Everything else: 0 leads, 0 trials.
 
 ## Known doc conflicts (recorded, not resolved)
 
-- Suite free edge: **resolved** — quote unpaid **1 GB free once per address (lifetime)**, then
+- Suite free edge: **resolved** - quote unpaid **1 GB free once per address (lifetime)**, then
   **$0.05/GB** (bulk **$0.04/GB**), min **$0.05** (`licensing.json` caps.suite,
   `pricing.json` suite, `/pps`, `spl-pay-per-suite`). Old 2 GB / 100 GB free
   claims retired (TOP100 #8, 2026-11-26).
-- PCC year: **resolved** — quote **$250/yr** (`pcc-pro-year` in `licensing.json` /
+- PCC year: **resolved** - quote **$250/yr** (`pcc-pro-year` in `licensing.json` /
   `pricing.json` / funding). Old $369 vs $390 / gc-year conflict retired
   (TOP100 #6, 2026-11-26).
 - CuNi exception: canonical **$490** (`licensing.json` / unified grant).
-  Fixed `api/cuni-plans.json` cents 36900→49000 on 2026-11-26 (TOP100 #7).
+  Fixed `api/cuni-plans.json` cents 36900->49000 on 2026-11-26 (TOP100 #7).
 
 ## Update rule (standing)
 
 On every goal completion, update that project's three area files the same
 session: financial (any price/cost/revenue change), development (version,
 receipt, next milestone), b2b (pipeline, rails, license). Index truths
-only change when a canonical source changes — cite the source.
+only change when a canonical source changes - cite the source.

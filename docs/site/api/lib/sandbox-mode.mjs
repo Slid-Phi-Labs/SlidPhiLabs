@@ -1,5 +1,5 @@
 /**
- * Sandbox mode 0.1.0 — dry-run quote/settle previews that never move money.
+ * Sandbox mode 0.1.0 - dry-run quote/settle previews that never move money.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * dryRun(spec) returns a full quote/settle preview with $0 spend:
@@ -7,7 +7,7 @@
  * zero, and no settle adapter is ever invoked. Deterministic and offline:
  * the would-be estimate runs the REAL quote math (computeQuote from
  * ../suite-pricing.js: 1 GB free once per IP, then $0.25/GB, $1 card
- * minimum) over each item's input bytes — never a byte-length proxy, never
+ * minimum) over each item's input bytes - never a byte-length proxy, never
  * a rail call. Fail-closed: any live/settle adapter in the options is
  * refused with { ok:false } instead of running beside it.
  */

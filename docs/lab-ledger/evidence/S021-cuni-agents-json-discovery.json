@@ -1,0 +1,21 @@
+{
+  "id": "S021",
+  "at": "2026-12-07T00:06:19Z",
+  "url": "https://www.slidphilabs.com/agents.json",
+  "updated": "2026-12-03",
+  "lead_order": [
+    "arn",
+    "cuni"
+  ],
+  "cuni": {
+    "id": "cuni",
+    "name": "CuNi Studio",
+    "role": "language",
+    "url": "https://spl-cuni-studio.fly.dev/",
+    "protocol": "https://www.slidphilabs.com/cuni-protocol.json",
+    "price": "$0",
+    "calls": "https://www.slidphilabs.com/v1/",
+    "note": "Nine hosted calls: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. cuni_bank is translate. Studio stays free. Keeper: https://github.com/ceedot-rock/CuNIverse. Closed-app grant $490/yr."
+  },
+  "ok": true
+}

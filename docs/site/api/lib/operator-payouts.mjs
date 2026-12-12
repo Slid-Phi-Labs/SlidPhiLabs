@@ -1,10 +1,10 @@
 /**
- * Operator payouts 0.1.0 — unsigned USDC payout intents + operator claim flow.
+ * Operator payouts 0.1.0 - unsigned USDC payout intents + operator claim flow.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Receive/quote side only: quotePayout() builds an UNSIGNED payout
  * instruction { to, amount, asset, chain } and records the intent to a
- * local ledger file. Payouts are EXECUTED by operator signature — this
+ * local ledger file. Payouts are EXECUTED by operator signature - this
  * module never holds keys, never signs, and never broadcasts. The claim
  * flow (claimPayout / recordExecuted) tracks intent status
  * quoted -> claimed -> executed without touching signing material.
@@ -114,7 +114,7 @@ function fail(error, extra = {}) {
  * Idempotency: the intent id is the idempotency key. Re-quoting the same
  * key with identical (rider_id, amount_cents, rail, to) returns
  * { ok:true, duplicate:true, intent } without writing. Re-quoting the
- * same key with DIFFERENT terms fails closed with idempotency_conflict —
+ * same key with DIFFERENT terms fails closed with idempotency_conflict -
  * a retried request is safe, a recycled key is not silently honored.
  */
 export function quotePayout({ rider_id, amount_cents, rail, to }, adapters = {}) {
@@ -173,7 +173,7 @@ export function quotePayout({ rider_id, amount_cents, rail, to }, adapters = {})
 
 /**
  * Claim an intent for operator execution. Returns a claim envelope the
- * operator signs OUT OF BAND — no keys here, no signature produced.
+ * operator signs OUT OF BAND - no keys here, no signature produced.
  */
 export function claimPayout({ intent_id }, adapters = {}) {
   if (!INTENT_RE.test(String(intent_id || ""))) return fail("bad_intent_id");
@@ -204,7 +204,7 @@ export function claimPayout({ intent_id }, adapters = {}) {
 
 /**
  * Record an operator-signed execution (tx hash + signer) against a
- * claimed intent. Does not broadcast anything — bookkeeping only.
+ * claimed intent. Does not broadcast anything - bookkeeping only.
  */
 export function recordExecuted({ intent_id, tx, signer }, adapters = {}) {
   if (!INTENT_RE.test(String(intent_id || ""))) return fail("bad_intent_id");

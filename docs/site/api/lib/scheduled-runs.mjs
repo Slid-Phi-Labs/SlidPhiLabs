@@ -1,5 +1,5 @@
 /**
- * Scheduled runs 0.1.0 — cron-ish schedule store (memory default, file option).
+ * Scheduled runs 0.1.0 - cron-ish schedule store (memory default, file option).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Schedules are { schedule_id, run_id, spec, every_ms, next_at,

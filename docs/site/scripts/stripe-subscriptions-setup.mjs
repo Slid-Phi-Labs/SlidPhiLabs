@@ -3,8 +3,8 @@
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Stripe subscriptions setup + end-to-end proof for the Slid Phi Labs, Inc. account.
  *
- *   STRIPE_SETUP_KEY=sk_test_… node docs/site/scripts/stripe-subscriptions-setup.mjs           # test mode: setup + test-clock proof
- *   STRIPE_SETUP_KEY=sk_live_… node docs/site/scripts/stripe-subscriptions-setup.mjs --live    # live: setup only, no charges
+ *   STRIPE_SETUP_KEY=sk_test_... node docs/site/scripts/stripe-subscriptions-setup.mjs           # test mode: setup + test-clock proof
+ *   STRIPE_SETUP_KEY=sk_live_... node docs/site/scripts/stripe-subscriptions-setup.mjs --live    # live: setup only, no charges
  *
  * Idempotent. Creates (or finds) one Product per plan (fixed ids spl_*), one
  * recurring Price per SKU (lookup_key spl_<sku>, amounts from payments-rails.js),
@@ -74,7 +74,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function ensureProduct(id, name) {
   try { return await api("GET", `/products/${id}`); } catch (e) { if (e.status !== 404) throw e; }
-  return api("POST", "/products", { id, name: `Slid Phi Labs · ${name}`, metadata: { spl_family: id } });
+  return api("POST", "/products", { id, name: `Slid Phi Labs | ${name}`, metadata: { spl_family: id } });
 }
 
 async function ensurePrice(sku) {
@@ -88,7 +88,7 @@ async function ensurePrice(sku) {
   return api("POST", "/prices", {
     product: prodId, currency: "usd", unit_amount: p.amount_cents,
     recurring: { interval: p.recurring }, lookup_key: lookup, transfer_lookup_key: hit ? "true" : undefined,
-    nickname: `${fam} · ${p.recurring}ly`, metadata: { sku },
+    nickname: `${fam} | ${p.recurring}ly`, metadata: { sku },
   });
 }
 

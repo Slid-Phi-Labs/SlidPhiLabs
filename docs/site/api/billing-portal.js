@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * GET|POST /api/billing-portal?session_id=cs_…  — "Manage or cancel".
+ * GET|POST /api/billing-portal?session_id=cs_...  - "Manage or cancel".
  *
  * Opens the Stripe customer portal for the customer behind a subscription
  * Checkout Session. The cs_ id is what the buyer gets back on the success
@@ -8,7 +8,7 @@
  * straight to Stripe; POST answers { url }.
  *
  * Env: STRIPE_SECRET_KEY | STRIPE_RESTRICTED_KEY (needs Checkout Sessions
- * read + Customer portal write), optional STRIPE_PORTAL_CONFIG (bpc_…) per
+ * read + Customer portal write), optional STRIPE_PORTAL_CONFIG (bpc_...) per
  * mode, PUBLIC_SITE_ORIGIN.
  */
 import { stripeSecret, siteOrigin } from "./lib/payments-rails.js";

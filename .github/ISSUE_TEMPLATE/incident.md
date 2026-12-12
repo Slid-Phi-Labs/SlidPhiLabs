@@ -13,7 +13,7 @@ deploy, exposed secret). Open the issue first, then mitigate.
 
 ## Timeline (UTC)
 
-<!-- HH:MM — what happened / what was observed -->
+<!-- HH:MM - what happened / what was observed -->
 
 -
 -

@@ -1,4 +1,4 @@
-# Slid Phi Labs · funding figures
+# Slid Phi Labs | funding figures
 
 Arithmetic of the public price book, not a demand forecast. Until Stripe
 last-30-days is filled, treat incoming as $0 (per `USE_OF_FUNDS.md`).
@@ -16,14 +16,19 @@ The live book is https://www.slidphilabs.com/pricing.json. The October seat ladd
 | CuNi audit | $1.00 |
 | CuNi closed-app grant | $490/yr |
 | PCC meter | first 1 GB free once per address, then $0.25/GB. Card charges start at $1 |
-| PCC Pro | $25/mo (100 GB, then $0.20/GB) · $250/yr |
-| Chamber | $20/mo · $200/yr |
-| Rider | Solo $12/mo · Team $49/mo · Fleet $199/mo |
-| Warrant | $8/mo · $80/yr on Solo. Included in Team and Fleet |
-| Lab Pass | $495/yr. Parts sum $650. PCC is out |
+| PCC Pro | $25/mo (100 GB, then $0.20/GB) | $250/yr |
+| Chamber | $20/mo | $200/yr |
+| Rider | Solo $12/mo | Team $49/mo | Fleet $199/mo |
+| Warrant | $8/mo | $80/yr on Solo. Included in Team and Fleet |
+| PSI Meter | $79/seat/mo | $790/yr (500 sessions + 50M tokens saved/mo) |
+| PSI Org | $199/mo |
+| PSI Embed | $990/product/yr |
+| PERsiST usage | $0.25/session + $1.00 per 1M tokens saved; free 5k fold/day |
+| ArN Team | $79/mo | $790/yr (7,900 lab meter tokens/mo; 1 token ≡ $0.01) |
+| Lab Pass | $899/yr. Parts sum $1,190. PCC is out |
 | Quikgater | $0.02 per fetch, first 100 a month free |
 | TNSSRC closed grant | $369/yr (tnssrc-grant, TNSSRC 0.1.0 only) |
-| Rider Ops | $37/mo · $369/yr. Fleet includes the watch |
+| Rider Ops | $37/mo | $369/yr. Fleet includes the watch |
 
 ## Seat ladders
 
@@ -48,5 +53,5 @@ Compute budget: $60k / 18 mo from `USE_OF_FUNDS.md`. The PCC meter is $0.25/GB o
 ## Rails
 
 Humans: Stripe. Agents: x402 (USDC, Solana or Base), same catalog.
-Enterprise: invoice / wire / Stripe, on request only — nothing
+Enterprise: invoice / wire / Stripe, on request only - nothing
 enterprise is sold self-serve. Contact: corey@slidphilabs.com.

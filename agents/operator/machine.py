@@ -1,6 +1,6 @@
 """Machine verbs for the Yolegion operator (stdlib only).
 
-Closed verb list — there is no raw-shell path. Destructive verbs take
+Closed verb list - there is no raw-shell path. Destructive verbs take
 an explicit confirmed=True they can only get from a spoken YES upstream.
 Secrets policy: blocklisted paths refuse; outputs are redacted.
 """
@@ -72,10 +72,10 @@ def open_app(name):
 
 def read_file(path, limit=4000):
     if blocked(path):
-        return False, "That path is sealed — I don't read secret stores."
+        return False, "That path is sealed - I don't read secret stores."
     try:
         if os.path.getsize(path) > 200000:
-            return False, "That file is over 200 KB — say a smaller part."
+            return False, "That file is over 200 KB - say a smaller part."
         with open(path, encoding="utf-8", errors="replace") as f:
             text = f.read(limit)
     except OSError as e:
@@ -86,9 +86,9 @@ def read_file(path, limit=4000):
 
 def write_file(path, content, confirmed=False):
     if blocked(path):
-        return False, "That path is sealed — I don't write secret stores."
+        return False, "That path is sealed - I don't write secret stores."
     if os.path.exists(path) and not confirmed:
-        return False, "That file exists — overwriting needs a spoken YES."
+        return False, "That file exists - overwriting needs a spoken YES."
     try:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
@@ -101,7 +101,7 @@ def write_file(path, content, confirmed=False):
 
 def delete_file(path, confirmed=False):
     if not confirmed:
-        return False, "Deleting needs a spoken YES — say it and I'll do it."
+        return False, "Deleting needs a spoken YES - say it and I'll do it."
     if blocked(path):
         return False, "That path is sealed."
     try:

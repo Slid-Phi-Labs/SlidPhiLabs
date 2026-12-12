@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Yolegion — wake-word voice operator for the Legion (stdlib + audio).
+"""Yolegion - wake-word voice operator for the Legion (stdlib + audio).
 
 Standby sips the mic in short blocks and only spends STT on blocks
 that actually contain speech. On "Yolegion" it wakes, works the full

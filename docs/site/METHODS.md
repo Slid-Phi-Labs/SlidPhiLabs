@@ -16,9 +16,9 @@ SoT methods (this file)
   - xz-6 still ahead (~49.4M; no exact lab total published)
   - best / aware: no total until 12/12
 - Retired: AWARE+XZ1 **47,752,368**. That line occupied host xz. Off this scoreboard.
-- Zeros: 1e6 zero bytes → **8 B**, round-trip.
+- Zeros: 1e6 zero bytes -> **8 B**, round-trip.
 - Hosted API: 4 MiB, 45s, `/bench`. Not official Silesia.
-- Law: coded ≥ raw → raw + flag. Never expand. Not a #1 claim.
+- Law: coded >= raw -> raw + flag. Never expand. Not a #1 claim.
 
 ## Gate
 
@@ -34,5 +34,5 @@ SoT methods (this file)
 | site | https://www.slidphilabs.com |
 | Fly | https://slidphilabs.fly.dev (alias, not a second store) |
 | npm | package slid-phi homepage www.slidphilabs.com |
-| MCP/agents | /api/agent · /llms.txt · /agents.json |
+| MCP/agents | /api/agent | /llms.txt | /agents.json |
 | measurements | https://www.slidphilabs.com/pcc |

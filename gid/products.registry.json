@@ -165,7 +165,13 @@
       "focus": [
         "hq.js",
         "hq-slug",
-        "hq.test"
+        "hq.test",
+        "hq-agents",
+        "hq-approvals",
+        "hq-kill",
+        "hq-canary",
+        "regression-gate",
+        "claims-registry"
       ]
     },
     {

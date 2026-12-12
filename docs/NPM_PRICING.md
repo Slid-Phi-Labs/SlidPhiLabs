@@ -1,4 +1,4 @@
-# npm · product prices (canonical)
+# npm | product prices (canonical)
 
 **Updated:** 2026-09-05  
 **Live product host:** https://www.slidphilabs.com  
@@ -7,7 +7,7 @@
 **Team Mesh:** https://spl-team-mesh.fly.dev  
 
 Public product face is **TRU8** (not these npm names).  
-`shard-zip` and `shard-tsdb` are already-public OSS libraries. `blackjack-compression` is deprecated (consolidated into `slid-phi`). The $199 site SKU is **support / integration / indemnification** — not a secret extra engine.  
+`shard-zip` and `shard-tsdb` are already-public OSS libraries. `blackjack-compression` is deprecated (consolidated into `slid-phi`). The $199 site SKU is **support / integration / indemnification** - not a secret extra engine.  
 `slid-phi`, `zero-range-wave-compression`, and `spl-pay-per-suite` are **stubs or quote rails**.  
 Access after pay is an entitlement claim, not a private-engine dump. x402 auto-claim is not wired.
 
@@ -19,7 +19,7 @@ Access after pay is an entitlement claim, not a private-engine dump. x402 auto-c
 | `zrw-n00b` | ZRW N00b | **retired** | do not sell | stub npm only; git **private** |
 | `zrw-pro` | ZRW Pro | **retired** | do not sell | stub npm only; git **private** |
 | `zrw-l33t` | ZRW L33t$aUC3 | **retired** | do not sell | stub npm only; git **private** |
-| `blackjack` | Blackjack | **retired** | do not sell | `blackjack-compression` (deprecated → `slid-phi`) |
+| `blackjack` | Blackjack | **retired** | do not sell | `blackjack-compression` (deprecated -> `slid-phi`) |
 | `shard-zip` | shard-zip | **199** | https://www.slidphilabs.com/pay?sku=oss-support | `shard-zip` |
 | `shard-tsdb` | shard-tsdb | **199** | https://www.slidphilabs.com/pay?sku=oss-support | `shard-tsdb` (MIT open + commercial path) |
 | `slid-phi` | slid-phi | **199** | https://www.slidphilabs.com/pay?sku=consulting | `slid-phi` |
@@ -35,7 +35,7 @@ Access after pay is an entitlement claim, not a private-engine dump. x402 auto-c
 |--|--|
 | Unpaid | **1 GB free once per address (lifetime)** |
 | Then | **$0.05 / GB** |
-| Bulk | **$0.04 / GB** after 100 paid GB · min **$0.05** |
+| Bulk | **$0.04 / GB** after 100 paid GB | min **$0.05** |
 | Pro | PCC Pro: 100 GB included, then **$0.20 / GB** |
 | Quote | `POST https://www.slidphilabs.com/api/ppp-quote` |
 | Checkout | Stripe or x402 suite |
@@ -58,7 +58,7 @@ Each commercial package should expose:
     "amount_usd": "199.00",
     "amount_cents": 19900,
     "currency": "usd",
-    "buy": "https://buy.stripe.com/…",
+    "buy": "https://buy.stripe.com/...",
     "checkout": "https://www.slidphilabs.com/api/checkout",
     "access": "https://www.slidphilabs.com/access?product=<sku>",
     "catalog": "https://www.slidphilabs.com/api/x402-products",
@@ -88,12 +88,12 @@ Each commercial package should expose:
 | @cptasz13/tru8 | **deprecated** | **0.1.0** (broken: missing `stroke-ls.mjs`) |
 | shard-zip | historical | **0.4.1** |
 | shard-tsdb | historical | **0.3.1** |
-| pulsar | cargo/git, not npm | — |
+| pulsar | cargo/git, not npm | - |
 | zero-range-wave-compression | pending local tree | **Other Grok / Host** |
 
-**Canonical suite (must match API + MCP + npm):** unpaid **1 GB free once per address (lifetime)** · then **$0.05/GB** · bulk **$0.04/GB** · min **$0.05**.
+**Canonical suite (must match API + MCP + npm):** unpaid **1 GB free once per address (lifetime)** | then **$0.05/GB** | bulk **$0.04/GB** | min **$0.05**.
 
-## Handoff · This Grok ↔ Other Grok
+## Handoff | This Grok ↔ Other Grok
 
 ### This Grok (session) **did / owns**
 - Stripe Payment Links split per SKU (no shared $199 link)

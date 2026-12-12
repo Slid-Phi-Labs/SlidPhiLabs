@@ -1,5 +1,5 @@
 /**
- * spl-model-pay — pinned rate-card table (USD per 1M tokens).
+ * spl-model-pay - pinned rate-card table (USD per 1M tokens).
  *
  * These are OPERATOR-CONFIGURED seed values with explicit effective dates,
  * not vendor quotes. Update them when provider pricing moves, or publish a
@@ -22,7 +22,7 @@ export const PINNED_CARD = {
   models: {
     // Assumption profile used for psi operating-cost estimates 2026-10-28.
     frontier: { input: 3.0, cachedInput: 0.3, output: 15.0 },
-    // Operator placeholders — replace with real contracted rates.
+    // Operator placeholders - replace with real contracted rates.
     standard: { input: 0.8, cachedInput: 0.08, output: 2.4 },
     economy: { input: 0.15, cachedInput: 0.015, output: 0.6 },
   },

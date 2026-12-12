@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * POST /api/stripe-webhook — Stripe event receiver (0.2.0).
+ * POST /api/stripe-webhook - Stripe event receiver (0.2.0).
  *
  * Verifies the Stripe-Signature over the EXACT request bytes (server attaches
  * req.rawBody). Missing signing secret fails closed with 503.

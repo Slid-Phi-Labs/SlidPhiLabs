@@ -1,5 +1,5 @@
 /**
- * Persisted registry 0.1.0 — file-backed tool registry.
+ * Persisted registry 0.1.0 - file-backed tool registry.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline: JSONL append + in-memory index over the
@@ -8,7 +8,11 @@
  * (`<path>.lock`, exclusive create): every read-modify-write (register,
  * compact) holds the lock, so two writers cannot interleave appends or
  * clobber a compaction. A held lock fails closed with { ok:false,
- * reason:"lock_busy" } — never wait, never network. The fs surface is an
+ * reason:"lock_busy" } - never wait, never network. Recovery: `load()`
+ * (alias `reload()`) rebuilds the index by staging the whole file first
+ * and swapping only on success, so a corrupt or unreadable file leaves
+ * the previous in-memory index untouched instead of half-applying. The
+ * fs surface is an
  * injectable adapter ({ readFile, appendFile, writeFile, rename, lock,
  * unlock }); the default uses node:fs sync calls and touches no network.
  * Custom adapters may omit lock/unlock (treated as unlocked single-writer).
@@ -106,20 +110,27 @@ export function createPersistedRegistry(opts = {}) {
       raw = fs.readFile(path);
     } catch (err) {
       if (err && (err.code === "ENOENT" || /no such file/i.test(String(err.message)))) {
+        // Rebuild semantics: a missing file is an empty registry.
+        index.clear();
         return { ok: true, loaded: 0 };
       }
       return fail("read_error");
     }
     if (typeof raw !== "string") return fail("read_error");
+    // Stage first, swap only on success: a corrupt line must not
+    // half-apply into the live index (recovery keeps last good state).
+    const staged = new Map();
     let loaded = 0;
     for (const line of raw.split("\n")) {
       const t = line.trim();
       if (!t) continue;
       const clean = parseLine(t);
       if (!clean) return fail("corrupt_entry");
-      index.set(`${clean.id}@${clean.version}`, clean);
+      staged.set(`${clean.id}@${clean.version}`, clean);
       loaded += 1;
     }
+    index.clear();
+    for (const [k, v] of staged) index.set(k, v);
     return { ok: true, loaded };
   }
 
@@ -158,6 +169,8 @@ export function createPersistedRegistry(opts = {}) {
   return {
     path,
     load,
+    /** Recovery alias: rebuild the index from disk (see `load`). */
+    reload: load,
     register(tool) {
       const clean = cleanTool(tool);
       if (!clean) return fail("bad_tool");

@@ -1,5 +1,5 @@
 /**
- * Slid Phi Labs — dynamic metadata
+ * Slid Phi Labs - dynamic metadata
  * Loads /metadata.json and applies title, description, OG, Twitter, canonical,
  * product meta, and JSON-LD for the current path. Safe no-op if fetch fails.
  * Include on any page: <script src="/assets/dynamic-meta.js" defer></script>

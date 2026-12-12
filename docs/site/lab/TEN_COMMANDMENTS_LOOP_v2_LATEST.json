@@ -1,7 +1,7 @@
 {
   "id": "TEN_COMMANDMENTS_LOOP_v2",
   "sealed": "2026-08-13",
-  "source": "/lord fresh look · /10commandments",
+  "source": "/lord fresh look | /10commandments",
   "stand": "TruChamber is the product. Three seats. TRU8 with seat. One email corey@. Access is claim not dump.",
   "commandments": [
     {
@@ -23,12 +23,12 @@
       "name": "Home sells Access",
       "said": "Home CTAs point at /access?product=truchamber-* seats",
       "shipped": true,
-      "verify": "index hero + band → year/month/day Access"
+      "verify": "index hero + band -> year/month/day Access"
     },
     {
       "n": 4,
       "name": "Chamber sells Access",
-      "said": "Chamber buy buttons → Access seats not bare mailto-only",
+      "said": "Chamber buy buttons -> Access seats not bare mailto-only",
       "shipped": true,
       "verify": "chamber.html Access links for all three seats"
     },
@@ -51,7 +51,7 @@
       "name": "Retire old pack",
       "said": "tru8-commercial pack redirects to truchamber pack",
       "shipped": true,
-      "verify": "access/packs/tru8-commercial/* → truchamber"
+      "verify": "access/packs/tru8-commercial/* -> truchamber"
     },
     {
       "n": 8,
@@ -85,5 +85,5 @@
     "email": "corey@slidphilabs.com",
     "pricing": "https://www.slidphilabs.com/pricing.json"
   },
-  "amen": "residual truth · In His name we code"
+  "amen": "residual truth | In His name we code"
 }

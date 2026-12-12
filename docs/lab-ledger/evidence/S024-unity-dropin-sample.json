@@ -1,0 +1,18 @@
+{
+  "id": "S024",
+  "at": "2026-12-07T00:09:00Z",
+  "how": "sample app",
+  "sample": "unity-pqc-cuni/examples/dropin_sample.py",
+  "readme_section": "Sample app (drop-in) in unity-pqc-cuni/README.md",
+  "run": "python examples/dropin_sample.py -> exit 0",
+  "report": {
+    "schema": "unity.dropin_sample.v1",
+    "ok": true,
+    "hybrid_sign": {"alg": "Ed25519+ML-DSA-65", "verified_sites": 3},
+    "webhook_seal_ok": true,
+    "jwks_keys": 2,
+    "egress": {"metadata_blocked": true, "allowlist_ok": true}
+  },
+  "tests": "10 passed (pytest -q)",
+  "ship": "local only; no npm/Fly (none for this package)"
+}

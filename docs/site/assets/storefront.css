@@ -206,7 +206,7 @@ h2 { font-size: clamp(1.5rem, 2vw + 1rem, 2.1rem); margin: 0 0 0.4rem; }
   .top { backdrop-filter: none; }
 }
 
-/* Wings restore — hero, story, FAQ. Shop cards below stay as they were. */
+/* Wings restore - hero, story, FAQ. Shop cards below stay as they were. */
 body.shop {
   background:
     radial-gradient(900px 420px at 80% -10%, rgba(94, 240, 223, 0.10), transparent 60%),
@@ -390,7 +390,7 @@ body.shop {
   font-weight: 500;
   padding-inline-start: 1rem;
 }
-.faq details[open] summary::after { content: "–"; }
+.faq details[open] summary::after { content: "-"; }
 .faq details p {
   margin: 0.4rem 0 0.6rem;
   color: var(--muted);

@@ -1,5 +1,5 @@
 /**
- * Regression gate 0.1.0 — quality+cost gate over snapshots (WS6).
+ * Regression gate 0.1.0 - quality+cost gate over snapshots (WS6).
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Pure: evaluateRegression({ baseline, candidate, thresholds }) ->

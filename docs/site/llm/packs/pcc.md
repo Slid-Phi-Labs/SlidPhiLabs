@@ -1,7 +1,7 @@
-# PCC — LLM prompt pack (live)
+# PCC - LLM prompt pack (live)
 
 Hosted lossless compression over the lab MCP server. Round-trip verified
-2026-11-06 (compress → decompress → byte-identical).
+2026-11-06 (compress -> decompress -> byte-identical).
 
 ```bash
 ENDPOINT=https://www.slidphilabs.com/api/mcp
@@ -21,7 +21,7 @@ or plain English: `spl-acn ask "call spl_compress with data_b64=..."`.
 Cost: first 1 GB free once per IP, then $0.25/GB (sku `pcc-meter`,
 default $25 cap, alert 80%). Pro $25/month or $250/year, 100 GB included,
 $0.20/GB over. Card charges start at $1. Paid calls answer
-`payment_required` with `accepts` — pay, retry unchanged.
+`payment_required` with `accepts` - pay, retry unchanged.
 
 ## Honest benchmark note (2026-11-06, engines fixed)
 
@@ -36,7 +36,7 @@ everywhere. Pitch beating gzip on log/financial-type data (verified);
 do not claim xz parity. Full table: `.acn/bench/BENCH-REPORT.md`.
 
 Earlier the endpoint stored everything (missing engine binaries in the
-deploy) — fixed: pulsar 2.5.0 + lb 1.0.1 bake into the image, both doors
+deploy) - fixed: pulsar 2.5.0 + lb 1.0.1 bake into the image, both doors
 verified live.
 
-Page: https://www.slidphilabs.com/pcc — status live (verified end-to-end).
+Page: https://www.slidphilabs.com/pcc - status live (verified end-to-end).

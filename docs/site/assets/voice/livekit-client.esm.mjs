@@ -9364,7 +9364,7 @@ function requireSdp() {
       rtcpParameters.reducedSize = rsize.length > 0;
       rtcpParameters.compound = rsize.length === 0;
 
-      // parses the rtcp-mux attrіbute.
+      // parses the rtcp-mux attrbute.
       // Note that Edge does not support unmuxed RTCP.
       const mux = SDPUtils.matchPrefix(mediaSection, 'a=rtcp-mux');
       rtcpParameters.mux = mux.length > 0;
@@ -16640,7 +16640,7 @@ class LocalVideoTrack extends LocalTrack {
             targetBitrate: v.targetBitrate,
             timestamp: v.timestamp
           };
-          // locate the appropriate remote-inbound-rtp item
+          // locate the appropriate remote-inbound-rtp item
           const r = stats.get(v.remoteId);
           if (r) {
             vs.jitter = r.jitter;

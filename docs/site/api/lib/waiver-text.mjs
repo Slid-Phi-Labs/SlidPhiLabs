@@ -1,5 +1,5 @@
 /**
- * Waiver text 0.1.0 — frozen rider waiver + pinned acceptance receipts.
+ * Waiver text 0.1.0 - frozen rider waiver + pinned acceptance receipts.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Deterministic, offline, dependency-free: the waiver text is frozen below
@@ -26,7 +26,7 @@ export const ATTORNEY_REVIEW_PENDING = true;
 /** Frozen waiver text (v1). Do not edit: freeze a v2 instead. */
 export const WAIVER_V1 = Object.freeze(
   [
-    "SLID PHI LABS — AUTONOMOUS COMMERCE RIDER WAIVER (v1).",
+    "SLID PHI LABS - AUTONOMOUS COMMERCE RIDER WAIVER (v1).",
     "",
     "By accepting, the rider operator (1) assumes full responsibility for every",
     "action the rider takes under its safeguards, including spends, crossings,",
@@ -34,7 +34,7 @@ export const WAIVER_V1 = Object.freeze(
     "(spend cap, allowed crossings, velocity limit, allowed tools) and that any",
     "attempt to exceed them is blocked, not billed; (3) accepts that rating,",
     "reputation, stake, and slash outcomes are final once recorded; (4) agrees",
-    "that key rotation (rider recovery) does not erase history — prior actions",
+    "that key rotation (rider recovery) does not erase history - prior actions",
     "remain attributed through the rotation chain; (5) acknowledges this waiver",
     "is experimental text pending attorney review (see ATTORNEY_REVIEW_PENDING)",
     "and is NOT legal advice.",

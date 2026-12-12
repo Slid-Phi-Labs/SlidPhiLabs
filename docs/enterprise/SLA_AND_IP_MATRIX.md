@@ -1,6 +1,6 @@
 # Support tiers, SLAs, and IP/licensing matrix (v1 proposal)
 
-> Commercial terms below are the Lab's opening proposal — confirmed at
+> Commercial terms below are the Lab's opening proposal - confirmed at
 > signature on an enterprise order. Self-serve behavior is as documented on
 > https://www.slidphilabs.com/pricing-usage and /status.
 
@@ -26,9 +26,9 @@ maintenance with 72h notice. Service credits: 10% of monthly fees per
 | slid-phi (npm) | Per repo LICENSE | Per repo LICENSE | n/a | In commercial agreements |
 | spl-pay-per-suite (npm) | Per repo LICENSE | Per repo LICENSE | n/a | In commercial agreements |
 | Chamber (hosted) | Commercial | Paid tiers | Gated, metered | In commercial agreements |
-| Agent-Rider (hosted) | Commercial | Paid tiers | Gated, clearance L0–L4 | In commercial agreements |
+| Agent-Rider (hosted) | Commercial | Paid tiers | Gated, clearance L0-L4 | In commercial agreements |
 | Warrant / PERsiST integrations | Per repo LICENSE | Per repo LICENSE | Gated where hosted | In commercial agreements |
 
-Closed use — running Lab software without sharing changes — needs a
+Closed use - running Lab software without sharing changes - needs a
 commercial grant (see /license). Open-source boundaries are stated in each
 repo; nothing closed is silently metered and nothing open is silently gated.

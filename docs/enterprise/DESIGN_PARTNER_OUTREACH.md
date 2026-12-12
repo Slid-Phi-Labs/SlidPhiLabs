@@ -1,11 +1,11 @@
 # Design-partner outreach template (v1)
 
-Use for the first 2–3 external pilots (engineering teams or institutional
+Use for the first 2-3 external pilots (engineering teams or institutional
 users such as COABE). Personalize the bracketed lines; keep everything else.
 
 ---
 
-Subject: 30-day pilot — [Warrant spend mandates / PERsiST memory / Chamber receipts] at [Team]
+Subject: 30-day pilot - [Warrant spend mandates / PERsiST memory / Chamber receipts] at [Team]
 
 Hi [Name],
 
@@ -28,7 +28,7 @@ access to the engineer who wrote the code.
 
 Open to a 20-minute scoping call next week?
 
-— Corey, Slid Phi Labs (corey@slidphilabs.com, https://www.slidphilabs.com)
+- Corey, Slid Phi Labs (corey@slidphilabs.com, https://www.slidphilabs.com)
 
 ---
 

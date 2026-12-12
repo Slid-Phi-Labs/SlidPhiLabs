@@ -1,4 +1,4 @@
-# Slid Phi Labs — public share kit
+# Slid Phi Labs - public share kit
 
 **Canonical:** https://www.slidphilabs.com  
 **Press:** https://www.slidphilabs.com/press  
@@ -21,7 +21,7 @@
 
 ## X / Discord
 
-> Slid Phi Labs opened PCC: hosted lossless compression, dual-licensed. Four npm clients now call the live host — slid-phi 2.3.1, spl-pay-per-suite 1.2.2, blackjack-compression 1.6.1, @cptasz13/tru8 0.2.1. First 1 GB free once per address, then $0.25/GB. https://www.slidphilabs.com/press
+> Slid Phi Labs opened PCC: hosted lossless compression, dual-licensed. Four npm clients now call the live host - slid-phi 2.3.1, spl-pay-per-suite 1.2.2, blackjack-compression 1.6.1, @cptasz13/tru8 0.2.1. First 1 GB free once per address, then $0.25/GB. https://www.slidphilabs.com/press
 
 ## npm
 
@@ -33,4 +33,4 @@ npm i @cptasz13/tru8
 
 ## Contact
 
-corey@slidphilabs.com · @slidphilabs
+corey@slidphilabs.com | @slidphilabs

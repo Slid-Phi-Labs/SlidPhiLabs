@@ -1,5 +1,5 @@
 /**
- * TG8 pack — same frame as packages/trugame (MAGIC TG8\\x01).
+ * TG8 pack - same frame as packages/trugame (MAGIC TG8\\x01).
  * Node zlib residual; bit-exact within this packer.
  */
 import { deflateSync, inflateSync } from "node:zlib";

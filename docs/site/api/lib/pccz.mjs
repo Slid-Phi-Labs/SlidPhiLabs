@@ -1,5 +1,5 @@
 /**
- * .pcc archive — our zip. Container only. Occupants come from the host.
+ * .pcc archive - our zip. Container only. Occupants come from the host.
  * Magic PCCZ. Not PKZIP. Not deflate.
  */
 export const MAGIC = Buffer.from("PCCZ");

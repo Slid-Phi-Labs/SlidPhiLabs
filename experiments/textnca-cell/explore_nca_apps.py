@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """explore_nca_apps.py: TextNCA-like cells for parsing, matching, routing,
-compression — grown (12 NCA steps) vs static (0 steps), numpy only.
+compression - grown (12 NCA steps) vs static (0 steps), numpy only.
 
 Reuses Stage from textnca_cell.py (paper eq. 5-6, windows [2,4,8], Ts=4).
 Random weights throughout: anything grown wins here wins on mechanism

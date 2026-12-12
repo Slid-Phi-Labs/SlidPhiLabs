@@ -1,5 +1,5 @@
 /**
- * GET|POST /api/money — grouped money-movement route.
+ * GET|POST /api/money - grouped money-movement route.
  *
  * Dispatches by `action` (query for GET, body or query for POST):
  *   GET  payout-intent | payout-intents | dispute | disputes

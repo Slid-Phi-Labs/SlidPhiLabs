@@ -1,4 +1,4 @@
-# Agent-Rider — LLM prompt pack (beta)
+# Agent-Rider - LLM prompt pack (beta)
 
 Hire a verified agent identity and pay per call over x402 rails.
 

@@ -1,4 +1,4 @@
-# GitHub Engineer — operator manual
+# GitHub Engineer - operator manual
 
 Full-stack employee for **Slid-Phi-Labs/gitdepot-hub**. See
 [CHARTER.md](CHARTER.md) for the mission and iron gates.
@@ -18,12 +18,12 @@ python -m unittest tests.test_employee -v
 
 Merge refuses without all three: approval receipt (`approve --by`),
 `--confirm`, and green `gh pr checks`. Anything aimed at another repo
-refuses by warrant. Auth is `gh`'s own login — never put a token in here.
+refuses by warrant. Auth is `gh`'s own login - never put a token in here.
 
 ## Layout
 
-- `employee.py` — the loop: triage, review, draft, approve, merge, ledger.
-- `github_adapter.py` — thin `gh` wrapper (subprocess, stdlib only).
-- `repos.json` — warrant: the one repo and the merge preconditions.
-- `approvals/` — human signatures per PR. Created by `approve`.
-- `ledger.jsonl` — receipt per action. Auditability first.
+- `employee.py` - the loop: triage, review, draft, approve, merge, ledger.
+- `github_adapter.py` - thin `gh` wrapper (subprocess, stdlib only).
+- `repos.json` - warrant: the one repo and the merge preconditions.
+- `approvals/` - human signatures per PR. Created by `approve`.
+- `ledger.jsonl` - receipt per action. Auditability first.

@@ -137,16 +137,16 @@
     const code = (err && (err.error || err.message)) || "";
     const map = {
       account_required: "Enter email + password (min 8) to open an ArN account, or log in on ArN first.",
-      email_taken: "That email is already on ArN — enter the same password to claim.",
+      email_taken: "That email is already on ArN - enter the same password to claim.",
       promo_already_redeemed: "This account already claimed the $20 pilot trial.",
-      promo_unknown: "Unknown code — use SPL-ArN-pilot2026.",
+      promo_unknown: "Unknown code - use SPL-ArN-pilot2026.",
       promo_code_required: "Enter the pilot code.",
       bad_credentials: "Email and password required (password min 8 characters).",
       invalid_login: "Wrong email or password for that ArN account.",
       auth_required: "Sign in to ArN (or register below) to claim.",
     };
     if (map[code]) return map[code];
-    return String(code || "Claim failed — try again.");
+    return String(code || "Claim failed - try again.");
   }
 
   function mount(host) {
@@ -163,7 +163,7 @@
         <p class="lede" style="margin:0 0 .85rem">Working code <code>${DEFAULT_CODE}</code> credits <strong>2,000 tokens ($20)</strong> once per ArN account. 1 token = $0.01. Same ledger as <a href="${ARN}/">ArN OS</a>.</p>
         <form class="pay-form spl-pilot-form" id="pilotClaimForm">
           <label for="pilotCode">Trial code</label>
-          <input id="pilotCode" name="code" type="text" value="${prefill}" autocomplete="off" spellcheck="false" required/>
+          <input id="pilotCode" name="code" type="text" value="" autocomplete="off" spellcheck="false" required/>
           <label for="pilotEmail">Email <span class="mute">(ArN account)</span></label>
           <input id="pilotEmail" name="email" type="email" placeholder="you@company.com" autocomplete="username" required/>
           <label for="pilotPassword">Password</label>
@@ -177,6 +177,13 @@
         <div class="pay-msg" id="pilotClaimMsg" hidden></div>
       </div>`;
 
+    // P0-2 fix: never interpolate the untrusted ?code=/?promo= value into
+    // innerHTML (attribute breakout -> script execution). The template above
+    // now contains only constants; the prefill is assigned as an input
+    // .value property, which cannot break out of markup.
+    const prefillInput = host.querySelector("#pilotCode");
+    if (prefillInput) prefillInput.value = prefill;
+
     const form = $("#pilotClaimForm", host);
     const msg = $("#pilotClaimMsg", host);
     const btn = $("#pilotClaimBtn", host);
@@ -187,9 +194,9 @@
     if (hasArn) {
       const email = $("#pilotEmail", host);
       const pw = $("#pilotPassword", host);
-      if (email) { email.required = false; email.placeholder = "Optional — session already on this browser"; }
-      if (pw) { pw.required = false; pw.placeholder = "Optional — session already on this browser"; }
-      setMsg(msg, "ArN session found in this browser — click Claim to redeem on that account.", "ok");
+      if (email) { email.required = false; email.placeholder = "Optional - session already on this browser"; }
+      if (pw) { pw.required = false; pw.placeholder = "Optional - session already on this browser"; }
+      setMsg(msg, "ArN session found in this browser - click Claim to redeem on that account.", "ok");
       msg.hidden = false;
     }
 
@@ -197,7 +204,7 @@
       ev.preventDefault();
       btn.disabled = true;
       msg.hidden = false;
-      setMsg(msg, "Claiming…");
+      setMsg(msg, "Claiming...");
       try {
         const out = await claimPilot({
           code: $("#pilotCode", host).value,

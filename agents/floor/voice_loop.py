@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Voice loop — talk to every lab employee, no keyboard needed.
+"""Voice loop - talk to every lab employee, no keyboard needed.
 
 Push-to-talk without the push: open mic turns start on speech and end
 on silence. Say "talk to <seat>" to switch desks, "ask <seat> to
@@ -116,7 +116,7 @@ class VoiceLoop:
             return "%d open motion(s) now." % len(self.motions)
         if kind == "motions":
             if not self.motions:
-                return "Quiet floor — no open motions."
+                return "Quiet floor - no open motions."
             return "On the table: " + "; ".join(m["title"] for m in self.motions)
         if kind == "note":
             notes.note(HERE, payload)
@@ -132,7 +132,7 @@ class VoiceLoop:
             ok, out = actions.run(seat, cmd, args, AGENTS)
             notes.log(HERE, "@%s(voice)" % seat, ("OK: " if ok else "FAIL: ") + out[:500])
             return ("Done. " if ok else "That failed. ") + out[:400]
-        notes.log(HERE, "Corey(voice)→@%s" % self.active, utterance)
+        notes.log(HERE, "Corey(voice)->@%s" % self.active, utterance)
         hist = self.history[self.active][-8:]
         ok, reply = brain.chat(self.system_for(self.active), hist, utterance,
                                num_predict=150)

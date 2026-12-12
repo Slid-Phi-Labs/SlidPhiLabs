@@ -1,5 +1,5 @@
 /**
- * Chamber seal — two-key JSON seal stage for ACN runs.
+ * Chamber seal - two-key JSON seal stage for ACN runs.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Seal run artifacts so only both-key holders open them; opening is free
@@ -107,7 +107,7 @@ export function sealEnvelope(obj, opts = {}) {
 
 /**
  * Open a sealed envelope. Returns { ok:true, obj } or
- * { ok:false, reason } — wrong keys, tampering, and bad shapes all refuse.
+ * { ok:false, reason } - wrong keys, tampering, and bad shapes all refuse.
  */
 export function openEnvelope(env, opts = {}) {
   if (!env || typeof env !== "object") return { ok: false, reason: "not-an-object" };

@@ -16,3 +16,5 @@ assets/intro
 lab/*.log
 lab/*.jsonl
 **/*.tgz
+# Python LiveKit agent + .venv — not served by the site (browser voice is assets/voice/)
+voice-agent/

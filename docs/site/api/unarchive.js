@@ -1,5 +1,5 @@
 /**
- * POST /api/unarchive — restore files from a .pcc archive.
+ * POST /api/unarchive - restore files from a .pcc archive.
  * Body JSON: { packed_b64 } or raw PCCZ bytes.
  */
 import { isPccz } from "./lib/pccz.mjs";

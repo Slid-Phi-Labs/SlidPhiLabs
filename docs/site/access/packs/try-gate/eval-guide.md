@@ -1,19 +1,19 @@
-# Try Gate — Evaluation Guide
+# Try Gate - Evaluation Guide
 
-**SKU:** `try-gate` · **Seat:** evaluation · **Price:** $9 chip-in  
+**SKU:** `try-gate` | **Seat:** evaluation | **Price:** $9 chip-in  
 **Lab:** https://www.slidphilabs.com  
 ---
 
 ## What you unlocked
 
-Your **Try Gate evaluation seat** is a paid signal that you want a serious look at the lab’s Compression module and public rails.
+Your **Try Gate evaluation seat** is a paid signal that you want a serious look at the lab's Compression module and public rails.
 
 You get **immediate** access to:
 
-1. **Free web compress** — https://www.slidphilabs.com/web  
-2. **Public standings** — https://www.slidphilabs.com/standings  
-3. **Standings** — https://www.slidphilabs.com/standings  
-4. **Suite quote UI** — https://www.slidphilabs.com/pps (metered jobs; separate checkout)  
+1. **Free web compress** - https://www.slidphilabs.com/web  
+2. **Public standings** - https://www.slidphilabs.com/standings  
+3. **Standings** - https://www.slidphilabs.com/standings  
+4. **Suite quote UI** - https://www.slidphilabs.com/pps (metered jobs; separate checkout)  
 5. **This entitlement record** (download JSON from Access after payment verify)
 
 You do **not** get the private codec process or closed-source engines in this seat. Those ship only with full product packages (e.g. CDDG:Split, ZRW tiers) after dedicated purchase and manual/package delivery.
@@ -45,7 +45,7 @@ Same lab, machine door:
 
 ## Contact
 
-- One email: **corey@slidphilabs.com** · subject `PACKAGE ACCESS`  
+- One email: **corey@slidphilabs.com** | subject `PACKAGE ACCESS`  
 - X: https://x.com/slidphilabs  
 
 ---
@@ -53,4 +53,4 @@ Same lab, machine door:
 ## What we never put in this pack
 
 Private residual/wave math, internal coefficients, proprietary sources, or anything that would reverse the closed core.  
-*Impressive Compression….. see for yourself* — from the outside.
+*Impressive Compression..... see for yourself* - from the outside.

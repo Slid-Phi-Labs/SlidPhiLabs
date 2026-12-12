@@ -35,8 +35,8 @@ export default function handler(req, res) {
       ok: true,
       product: productCard(),
       pair: {
-        rider: "X-Agent-Rider — who acted (Agent-Rider)",
-        warrant: "X-Agent-Warrant — what they may do, then a receipt",
+        rider: "X-Agent-Rider - who acted (Agent-Rider)",
+        warrant: "X-Agent-Warrant - what they may do, then a receipt",
       },
       endpoints: {
         issue: "POST /api/warrant/issue",

@@ -1,4 +1,4 @@
-# AgentHQ — development
+# AgentHQ - development
 
 Updated 2026-11-26. Muse-owned API (`docs/site/api/hq.js`); Grok owns `hq.html` / discovery.
 
@@ -10,5 +10,5 @@ Updated 2026-11-26. Muse-owned API (`docs/site/api/hq.js`); Grok owns `hq.html` 
 
 ## History
 
-- 2026-11-26: create/activate live; PR #125–#130; session_used 409 + status slug echo.
+- 2026-11-26: create/activate live; PR #125-#130; session_used 409 + status slug echo.
 - 2026-11-26: registered in `gid/products.registry.json` for betterment loop.

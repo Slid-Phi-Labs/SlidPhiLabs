@@ -1,6 +1,6 @@
 /**
- * GET /api/duos — latest dual-surface secret-shopper report
- * POST /api/duos — re-run shopper (optional DUOS_TOKEN)
+ * GET /api/duos - latest dual-surface secret-shopper report
+ * POST /api/duos - re-run shopper (optional DUOS_TOKEN)
  * Also: GET /api/duos?surface=web|agent
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
@@ -67,7 +67,7 @@ async function handler(req, res) {
     if (!report) {
       return send(res, 404, {
         ok: false,
-        error: "no report yet — POST /api/duos to run shopper or run scripts/duos-shopper.mjs",
+        error: "no report yet - POST /api/duos to run shopper or run scripts/duos-shopper.mjs",
         path: "/duos",
       });
     }

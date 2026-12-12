@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Board convenor — /board starts a meeting with all agents reporting.
+"""Board convenor - /board starts a meeting with all agents reporting.
 
 Commands (run from this folder):
   meet [--with-verify]     reports, motions, interactive rulings, minutes
@@ -72,7 +72,7 @@ def trim(text, n=80):
     lines = text.splitlines()
     if len(lines) <= n:
         return text
-    return "\n".join(lines[:n]) + "\n… (%d more lines)" % (len(lines) - n)
+    return "\n".join(lines[:n]) + "\n... (%d more lines)" % (len(lines) - n)
 
 
 def seat_commands(agent, with_verify=False, agents_dir=AGENTS):
@@ -197,7 +197,7 @@ def minutes_path(ts=None):
 def write_minutes(reports, motions, rulings, mode, adjourned):
     path = minutes_path()
     with open(path, "w", encoding="utf-8") as f:
-        f.write("# Board minutes — %s UTC\n_Mode: %s. Chair: Corey._\n"
+        f.write("# Board minutes - %s UTC\n_Mode: %s. Chair: Corey._\n"
                 % (os.path.basename(path)[:-3], mode))
         f.write("\n## Reports\n")
         for seat, text in reports.items():
@@ -207,9 +207,9 @@ def write_minutes(reports, motions, rulings, mode, adjourned):
             for i, m in enumerate(motions, 1):
                 f.write("\n%d. %s\n```\n%s\n```\n" % (i, m["title"], trim(m["detail"], 20)))
         else:
-            f.write("\n(none — quiet meeting)\n")
+            f.write("\n(none - quiet meeting)\n")
         f.write("\n## Rulings\n")
-        f.write("\n".join("- %s — **%s**%s" % (r["motion"], r["ruling"],
+        f.write("\n".join("- %s - **%s**%s" % (r["motion"], r["ruling"],
                                               (". " + r["note"]) if r["note"] else "")
                          for r in rulings) + "\n" if rulings else "(none)\n")
         f.write("\n## Adjourned\n%s\n" % adjourned)
@@ -227,11 +227,11 @@ def record(minutes_file, motion, ruling, note=""):
     if not os.path.exists(path):
         return False, "no such minutes file: %s" % minutes_file
     with open(path, "a", encoding="utf-8") as f:
-        f.write("- %s — **%s**%s\n" % (motion, ruling, (". " + note) if note else ""))
+        f.write("- %s - **%s**%s\n" % (motion, ruling, (". " + note) if note else ""))
     ledger("board", "ruling", "%s: %s" % (motion[:80], ruling))
     psi.remember(HOME, "ruling filed: %s" % motion[:120], "board %s" % os.path.basename(path),
                  "%s%s" % (ruling, (". " + note) if note else ""))
-    return True, "recorded: %s — %s" % (motion[:80], ruling)
+    return True, "recorded: %s - %s" % (motion[:80], ruling)
 def chair(motions):
     """Interactive rulings. Returns (rulings, adjourned_line)."""
     rulings = []
@@ -268,7 +268,7 @@ def chair(motions):
             if rulings:
                 rulings[-1]["note"] = rest
             else:
-                print("nothing ruled yet — note dropped")
+                print("nothing ruled yet - note dropped")
         else:
             print("say a/d/r (+ optional note), s, raise <text>, note <text>, or end")
     return rulings, "all motions heard"

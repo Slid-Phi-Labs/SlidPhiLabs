@@ -1,17 +1,17 @@
-# BETTERMENT-37 — slid-llm (2026-12-03)
+# BETTERMENT-37 - slid-llm (2026-12-03)
 
 **Surface:** `packages/slid-llm`  
 **Branch:** `betterment/x37-slid-llm` (worktree `%TEMP%\spl-slid-llm-x37-wt`)  
 **Base:** `origin/main` @ `43778eaa`  
-**Version:** 0.2.0 → **0.2.1**  
+**Version:** 0.2.0 -> **0.2.1**  
 **Gates:** no push / no Fly / no Ollama recreate / no QLoRA retrain unless operator go.
 
-## Pass 0 — audit
+## Pass 0 - audit
 
 | Severity | Finding |
 |----------|---------|
 | P0 | `corpus.py` Q&A still taught **Meter $25/$250**, Org **$79**, Embed **$490**, **PERsiST not on sale** |
-| P0 | README claimed “Keeps PERsiST off sale” while SYSTEM_PROMPT already had on-sale rates |
+| P0 | README claimed "Keeps PERsiST off sale" while SYSTEM_PROMPT already had on-sale rates |
 | P1 | No ArN OS / PSI-engine framing in prompt or corpus |
 | P1 | No thrift honesty / invent-cache refuse in host |
 | P1 | Modelfile could drift from `__init__.SYSTEM_PROMPT` |
@@ -20,16 +20,16 @@
 | OK | SYSTEM_PROMPT / Modelfile on main already had $79/$790 Meter + PERsiST usage rates |
 | OK | Baseline pytest 7 passed before loop |
 
-**Score (subjective):** honesty ~45 → target ≥90 after fixes.
+**Score (subjective):** honesty ~45 -> target ≥90 after fixes.
 
-## Passes 1–37
+## Passes 1-37
 
 1. Bump package story to **0.2.1** in `__init__.py`.
 2. Expand **SYSTEM_PROMPT**: ArN door, PSI engine, Org/Embed/Lab Pass, thrift separate headlines.
 3. Sync **Modelfile** SYSTEM to the same prompt text.
-4. Fix corpus lead-product QA (drop “PERsiST not on sale”).
-5. Fix corpus Meter QA → **$79/$790** + Org/Embed/Lab Pass.
-6. Fix corpus PERsiST quote → **on sale** $0.25 / $1/1M (no invent seat).
+4. Fix corpus lead-product QA (drop "PERsiST not on sale").
+5. Fix corpus Meter QA -> **$79/$790** + Org/Embed/Lab Pass.
+6. Fix corpus PERsiST quote -> **on sale** $0.25 / $1/1M (no invent seat).
 7. Add Lab Pass **$899** QA.
 8. Add ArN vs PSI engine QA.
 9. Add thrift / cache honesty QA (corpus pin cite-only).
@@ -65,9 +65,9 @@
 ## Verify
 
 ```
-python -m pytest tests -q     → 14 passed
-python scripts/smoke_prices.py → ok slid-llm 0.2.1 price smoke
-python -m slid_llm.corpus      → 47 rows (discovery + priced QAs)
+python -m pytest tests -q     -> 14 passed
+python scripts/smoke_prices.py -> ok slid-llm 0.2.1 price smoke
+python -m slid_llm.corpus      -> 47 rows (discovery + priced QAs)
 ```
 
 ## Deferred (operator)
@@ -80,4 +80,4 @@ python -m slid_llm.corpus      → 47 rows (discovery + priced QAs)
 
 ## Product frame sealed
 
-ArN = OS desk · PSI = thrift engine · slid-llm = lab-grounded local chat for that story.
+ArN = OS desk | PSI = thrift engine | slid-llm = lab-grounded local chat for that story.

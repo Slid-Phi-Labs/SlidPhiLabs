@@ -1,0 +1,8 @@
+cmd: C:\Program Files\Python312\python.exe -m pytest -q tests/test_cuni_protocol.py
+cwd: C:\Users\ptasz\Agent-Rider-Network
+exit: 0
+duration_ms: 625
+error: None
+--- output tail ---
+...                                                                      [100%]
+3 passed in 0.12s

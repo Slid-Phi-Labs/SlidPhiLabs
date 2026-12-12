@@ -1,5 +1,5 @@
 /**
- * Fixture seeds 0.1.0 — versioned held-out fixture PACK format + loader.
+ * Fixture seeds 0.1.0 - versioned held-out fixture PACK format + loader.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * NO fixtures are bundled here on purpose (held-out): this module only

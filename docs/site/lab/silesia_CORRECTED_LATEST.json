@@ -3,16 +3,16 @@
   "correction": true,
   "prior_error": "First Silesia run scored industry codecs only (gzip/brotli/zstd), not OmniWave/SPL or ZRW. Incomplete for lab.",
   "engines": {
-    "right_for_silesia_general": "OmniWave (SPL Codec) — profile→route",
-    "right_for_structured_ints": "ZRW — zeros/ramp/walk domain only",
+    "right_for_silesia_general": "OmniWave (SPL Codec) - profile->route",
+    "right_for_structured_ints": "ZRW - zeros/ramp/walk domain only",
     "not_for_silesia_claim": "ZRW force on general files / Fly /api/compress always-zrw"
   },
   "float_path_warning": {
     "transform": "float_fixed_delta",
-    "behavior": "quantize float32 → milli-int (round * 1000) then delta",
+    "behavior": "quantize float32 -> milli-int (round * 1000) then delta",
     "byte_lossless": false,
-    "verified_on": "silesia/mr — 4.37M byte diffs after decompress",
-    "note": "Huge ratios (e.g. mr 924×) are NOT valid lossless claims"
+    "verified_on": "silesia/mr - 4.37M byte diffs after decompress",
+    "note": "Huge ratios (e.g. mr 924x) are NOT valid lossless claims"
   },
   "totals_211mb": {
     "raw": 211938580,

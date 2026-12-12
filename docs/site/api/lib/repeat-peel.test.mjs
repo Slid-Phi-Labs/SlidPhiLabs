@@ -70,7 +70,7 @@ assert.ok(uj && uj.equals(JSON_UNIT), "json period 52");
 assert.equal(ut.length, 24);
 assert.equal(uj.length, 52);
 
-// Pack sizes: 9 + period → 33 / 61
+// Pack sizes: 9 + period -> 33 / 61
 const pt = packRepeat(ut, TEXT_N);
 const pj = packRepeat(uj, JSON_N);
 assert.equal(pt.length, REPEAT_HDR_OVERHEAD + 24);
@@ -84,7 +84,7 @@ assert.equal(pj.readUInt32LE(1), 52);
 assert.equal(pt.readUInt32LE(5 + 24), TEXT_N);
 assert.equal(pj.readUInt32LE(5 + 52), JSON_N);
 
-// Roundtrip LBHX repeat via JS helpers (metadata twin — not hosted seating claim)
+// Roundtrip LBHX repeat via JS helpers (metadata twin - not hosted seating claim)
 for (const [raw, unit, n, aware] of [
   [text, ut, TEXT_N, 33],
   [json, uj, JSON_N, 61],

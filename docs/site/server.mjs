@@ -9,6 +9,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { attachNca, ncaBindApp, ncaHeaders, ncaReport } from "./lib/nca_infra.mjs";
+import { readSiteFile } from "./lib/lab-header.mjs";
 import { bootRest, fromRest, fromRestGzip } from "./lib/phi_rest.mjs";
 import { sweep, realFs } from "./api/lib/log-rotate.mjs";
 import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
@@ -53,7 +54,7 @@ function trustHeaders() {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
     "Content-Security-Policy":
-      "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.slidphilabs.com https://spl-cuni-studio.fly.dev https://agentrider.fly.dev https://l33tsaas.fly.dev https://teachaid.fly.dev https://tru-8guide-ke36mf81.livekit.cloud wss://tru-8guide-ke36mf81.livekit.cloud https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'",
+      "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.slidphilabs.com https://spl-cuni-studio.fly.dev https://agentrider.fly.dev https://l33tsaas.fly.dev https://teachaid.fly.dev https://tru-8guide-ke36mf81.livekit.cloud wss://tru-8guide-ke36mf81.livekit.cloud https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://spl-arn.fly.dev; frame-src 'self' https://spl-slid-llm-well.fly.dev; frame-ancestors 'none'; base-uri 'self'",
   };
 }
 
@@ -84,6 +85,8 @@ const REWRITES = {
   "/demos/": "/demos.html",
   "/license": "/license.html",
   "/license/": "/license.html",
+  "/licensing": "/licensing.html",
+  "/licensing/": "/licensing.html",
   "/specialist": "/specialist.html",
   "/specialist/": "/specialist.html",
   "/specialists": "/specialist.html",
@@ -91,6 +94,7 @@ const REWRITES = {
   "/about": "/about.html",
   "/about/": "/about.html",
   "/chamber": "/chamber.html",
+  "/railway": "/railway.html",
   "/chamber/": "/chamber.html",
   "/sios": "/sios.html",
   "/sios/": "/sios.html",
@@ -162,6 +166,10 @@ const REWRITES = {
   "/rider/": "/rider.html",
   "/warrant": "/warrant.html",
   "/warrant/": "/warrant.html",
+  "/atlas": "/atlas/index.html",
+  "/atlas/": "/atlas/index.html",
+  "/loops": "/loops/index.html",
+  "/loops/": "/loops/index.html",
   "/agent-warrant": "/warrant.html",
   "/agent-warrant/": "/warrant.html",
   "/agentrider": "/rider.html",
@@ -246,7 +254,7 @@ function sendFile(res, filePath, req) {
   const rested = fromRest(filePath);
   const wantsGz = /\bgzip\b/.test(String(req?.headers?.["accept-encoding"] || ""));
   const gz = wantsGz && !String(req?.headers?.range || "") ? fromRestGzip(filePath) : null;
-  const data = gz || rested || fs.readFileSync(filePath);
+  const data = gz || rested || readSiteFile(filePath);
   const total = data.length;
   const cache =
     base === "mcp-registry-auth"
@@ -736,7 +744,7 @@ function sweepLogs() {
     console.error(`[slidphilabs] log-rotate failed: ${String((e && e.message) || e)}`);
   }
 }
-const rest = bootRest(ROOT);
+const rest = bootRest(ROOT, undefined, readSiteFile);
 server.listen(PORT, HOST, () => {
   console.log(`[slidphilabs] fly host http://${HOST}:${PORT} root=${ROOT} phi-rest=${rest.n}/${rest.bytes}`);
   sweepLogs();

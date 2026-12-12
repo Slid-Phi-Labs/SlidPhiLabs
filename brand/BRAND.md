@@ -1,7 +1,7 @@
-# Slid Phi Labs — master brand
+# Slid Phi Labs - master brand
 
 ## Theme (locked)
-Mystical guardian era: **gold ornate metal · teal/cyan glow · lotus · wings · mandala · third-eye light · deep cosmic navy (#050b16)**.
+Mystical guardian era: **gold ornate metal | teal/cyan glow | lotus | wings | mandala | third-eye light | deep cosmic navy (#050b16)**.
 
 - Full-bleed square marks (1024²), **no light gray outer frames**, no iOS app-icon chrome.
 - Product logos share house system; product symbol differs, palette does not.
@@ -12,10 +12,10 @@ Master poster: `docs/site/assets/slid-phi-labs-master.jpg`
 
 | File | Use | Size |
 |------|-----|------|
-| `og-poster-tru8-125000x.jpg` | Open Graph / Twitter `summary_large_image` | 1200×630 |
-| `hero-bg-tru8.jpg` | Hero video poster + body fallback | 1920×1080 |
+| `og-poster-tru8-125000x.jpg` | Open Graph / Twitter `summary_large_image` | 1200x630 |
+| `hero-bg-tru8.jpg` | Hero video poster + body fallback | 1920x1080 |
 
-Visual: binary data vortex → crystalline TRU8 cube, teal `#00c2c7` + purple neon, “IMPRESSIVE COMPRESSION · 125,000×”.
+Visual: binary data vortex -> crystalline TRU8 cube, teal `#00c2c7` + purple neon, "IMPRESSIVE COMPRESSION | 125,000x".
 
 **Live site action (Host):** place both files under Fly `/assets/logos/`, then:
 
@@ -28,7 +28,7 @@ Visual: binary data vortex → crystalline TRU8 cube, teal `#00c2c7` + purple ne
 
 Cache-bust CSS/JS after deploy.
 
-## Product logos (uniform set · 2026-08-07)
+## Product logos (uniform set | 2026-08-07)
 
 | File | Product |
 |------|---------|

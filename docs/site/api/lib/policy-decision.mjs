@@ -1,5 +1,5 @@
 /**
- * Policy decision 0.1.0 — per-tool/action authorization gateway.
+ * Policy decision 0.1.0 - per-tool/action authorization gateway.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * decide(input, adapters) is pure and never throws: corrupt/unreadable policy

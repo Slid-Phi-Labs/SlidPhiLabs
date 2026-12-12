@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""PERsiST vs full-context retrieval on SWE-bench Lite — leaderboard harness.
+"""PERsiST vs full-context retrieval on SWE-bench Lite - leaderboard harness.
 
 Compares two context strategies for the same coding agent:
   baseline : problem statement + top-k retrieved files concatenated in full.
   persist  : empty start; candidate chunks folded one at a time under a token
-             budget (progressive condensation — the PERsiST strategy).
+             budget (progressive condensation - the PERsiST strategy).
 
 The agent under test is external: --agent-cmd receives one instance JSON on
 stdin and must print a unified diff on stdout; or --patch-dir supplies
 {instance_id}.diff files. With neither, the harness scores the empty patch
-(zero-shot base rate — a valid control run).
+(zero-shot base rate - a valid control run).
 
 Each instance is evaluated by applying the patch to --repo-root (which must
 already be checked out at the instance base_commit) and running the

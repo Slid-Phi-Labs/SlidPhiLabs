@@ -1,4 +1,4 @@
-/* Slid Phi Labs — legacy brand header, retired. The shared header in chrome.js carries the SP logo.
+/* Slid Phi Labs - legacy brand header, retired. The shared header in chrome.js carries the SP logo.
    Kept so old pages that link it still load; it only quiets the old wordmark if one is present. */
 .logo{display:inline-flex;align-items:center;gap:10px;color:var(--l-ink,#141413);font-weight:700;text-decoration:none}
 .logo img{height:40px;width:auto;border-radius:0;border:0;box-shadow:none}
