@@ -78,3 +78,13 @@ if (mast) {
   mobile.addEventListener("change", fit);
   fit();
 }
+
+// Show where you are: the destination for this page gets aria-current.
+(function () {
+  const here = location.pathname.replace(/\/+$/, "") || "/";
+  document.querySelectorAll("#lab-mast .lab-destination").forEach((a) => {
+    let path;
+    try { const u = new URL(a.href, location.href); if (u.origin !== location.origin) return; path = u.pathname.replace(/\/+$/, "") || "/"; } catch { return; }
+    if (path !== "/" && (here === path || here.startsWith(path + "/"))) a.setAttribute("aria-current", "page");
+  });
+})();

@@ -1,0 +1,208 @@
+/* Phi Console: the lab's sitewide look (Dec 2026).
+   Loaded on every page after lab-nav.css by lib/lab-header.mjs.
+   Deep ink, gold as light, Geist type, golden-ratio spacing. */
+
+@font-face{font-family:Geist;src:url("/assets/fonts/phi/geist-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Geist;src:url("/assets/fonts/phi/geist-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Geist;src:url("/assets/fonts/phi/geist-sans-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Geist;src:url("/assets/fonts/phi/geist-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/assets/fonts/phi/geist-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/assets/fonts/phi/geist-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/assets/fonts/phi/instrument-serif-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/assets/fonts/phi/instrument-serif-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+  --phi-ink:#05090f; --phi-surface:#0b1320; --phi-raise:#121b29; --phi-deep:#080e18;
+  --phi-line:rgb(255 255 255 / 8%); --phi-line-2:rgb(255 255 255 / 14%);
+  --phi-gold:#e9c46a; --phi-gold-hi:#f6dc97; --phi-gold-lo:#b8862e; --phi-gold-line:rgb(233 196 106 / 30%);
+  --phi-text:#eef0f3; --phi-bright:#f7f8fa; --phi-muted:#9aa4b2; --phi-dim:#6b7583;
+  --phi-sans:Geist,"Lab Plex",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --phi-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --phi-serif:"Instrument Serif",Georgia,serif;
+  --phi-radius:16px; --phi-max:80rem;
+}
+
+/* Page ground */
+html body:has(> #lab-watermark){
+  background:var(--phi-ink) radial-gradient(70rem 40rem at 10% -10%, rgb(233 196 106 / 7%), transparent 60%) no-repeat;
+  color:var(--phi-text); font-family:var(--phi-sans); padding-inline:0; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+html body:has(> #lab-watermark) #lab-frame{display:none}
+html body:has(> #lab-watermark) #lab-watermark{
+  background:url("/assets/brand/sp-logo-original.png") no-repeat right -8vw bottom -6vh / clamp(26rem,48vw,56rem) auto;
+  opacity:.07; filter:saturate(.7);
+}
+
+/* Header: glass bar, pill destinations, chat as a command bar */
+html body #lab-mast,html body:has(> #lab-watermark) #lab-mast{
+  position:sticky; top:0; z-index:60; gap:.5rem 1.25rem;
+  padding:.6rem clamp(1rem,3vw,2rem);
+  background:rgb(5 9 15 / 78%); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border:0; border-bottom:1px solid var(--phi-line); color:var(--phi-text); font-family:var(--phi-sans);
+}
+html body #lab-mast .lab-home img{height:2.7rem}
+html body #lab-mast #lab-primary{gap:.35rem; padding:0}
+html body #lab-mast .lab-section{gap:0}
+html body #lab-mast .lab-destination,
+html body #lab-mast .lab-toggle{
+  min-height:42px; border:1px solid transparent; background:transparent; color:#c7ced8;
+  font:500 .9rem/1.2 var(--phi-sans); letter-spacing:-.005em; border-radius:999px;
+}
+html body #lab-mast .lab-destination{padding:.6rem .95rem}
+html body #lab-mast .lab-section:has(.lab-toggle) .lab-destination{border-radius:999px; padding-right:.45rem}
+html body #lab-mast .lab-section:has(.lab-toggle) .lab-toggle{width:30px; margin-left:0; border-radius:999px}
+html body #lab-mast .lab-toggle i{width:6px;height:6px;border-width:0 1.5px 1.5px 0}
+html body #lab-mast .lab-destination:hover,
+html body #lab-mast .lab-toggle:hover,
+html body #lab-mast .lab-toggle[aria-expanded=true]{background:rgb(255 255 255 / 6%); border-color:transparent; color:#fff; text-decoration:none}
+html body #lab-mast .lab-destination[aria-current=page]{color:var(--phi-ink); background:var(--phi-gold)}
+html body #lab-mast .lab-chat-item .lab-destination{
+  margin-left:.4rem; padding:.6rem 1.1rem; border:1px solid rgb(233 196 106 / 45%); border-radius:999px;
+  background:rgb(233 196 106 / 8%); color:var(--phi-gold-hi); font-weight:500;
+}
+html body #lab-mast .lab-chat-item .lab-destination:hover{background:var(--phi-gold); border-color:var(--phi-gold); color:var(--phi-ink)}
+html body #lab-mast .lab-panel{
+  top:calc(100% + .5rem); width:19rem; padding:.4rem; border:1px solid var(--phi-line-2); border-radius:14px;
+  background:rgb(11 19 32 / 96%); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  box-shadow:0 24px 60px -20px rgb(0 0 0 / 80%);
+}
+html body #lab-mast .lab-panel a{border-radius:10px}
+html body #lab-mast .lab-panel a:hover,html body #lab-mast .lab-panel a:focus-visible{background:rgb(255 255 255 / 5%)}
+html body #lab-mast .lab-panel strong{color:var(--phi-bright); font:600 .92rem/1.3 var(--phi-sans)}
+html body #lab-mast .lab-panel small{color:var(--phi-muted); font:400 .84rem/1.45 var(--phi-sans)}
+html body #lab-mast #lab-mobile-toggle{min-height:42px; border:1px solid var(--phi-line-2); border-radius:10px; padding:0 .9rem; color:var(--phi-text); font:500 .9rem var(--phi-sans)}
+html body #lab-mast a:focus-visible,html body #lab-mast button:focus-visible{outline:2px solid var(--phi-gold); outline-offset:2px}
+@media(max-width:58rem){
+  html body #lab-mast #lab-primary{padding:.4rem 0 .6rem}
+  html body #lab-mast .lab-chat-item .lab-destination{margin-left:0}
+  html body #lab-mast .lab-panel{position:static; width:100%; border-radius:12px; margin-top:.3rem}
+}
+
+/* Slid-llm / FAQ dialog */
+html body #lab-faq{background:var(--phi-surface); color:var(--phi-text); border:1px solid var(--phi-gold-line); border-radius:18px; font-family:var(--phi-sans); box-shadow:0 40px 100px -30px #000}
+html body #lab-faq h2{font:600 1.8rem/1.1 var(--phi-sans); letter-spacing:-.03em; color:var(--phi-bright)}
+html body #lab-faq iframe{border:1px solid var(--phi-line-2); border-radius:12px; background:var(--phi-deep)}
+html body #lab-faq a{border-radius:8px; background:var(--phi-gold); color:var(--phi-ink)}
+html body #lab-faq button{border-radius:8px; background:transparent; color:var(--phi-text); border:1px solid var(--phi-line-2)}
+html body #lab-faq::backdrop{background:rgb(2 5 10 / 72%); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+
+/* Page panels: no boxed frame, content sits on the ink */
+html body:has(> #lab-watermark) :is(main.spl-page,main.pf-wrap){
+  max-width:var(--phi-max); margin:0 auto; padding:clamp(2.5rem,6vw,5.5rem) clamp(1rem,3vw,2rem) clamp(3rem,6vw,5rem);
+  background:transparent; border:0; box-shadow:none; color:var(--phi-text);
+}
+html body:has(> #lab-watermark) :is(h1,h2,h3,h4){font-family:var(--phi-sans); color:var(--phi-bright); text-wrap:balance}
+html body:has(> #lab-watermark) :is(main.spl-page,main.pf-wrap) h1{font-weight:600; font-size:clamp(2.6rem,5.6vw,4.6rem); line-height:1; letter-spacing:-.05em; margin:.4rem 0 1.2rem}
+html body:has(> #lab-watermark) :is(main.spl-page,main.pf-wrap) h2{font-weight:600; letter-spacing:-.03em; border-color:var(--phi-line)}
+html body:has(> #lab-watermark) :is(p,li,dd,small,.lede,.pf-lede,.spl-note,.muted,.note){color:var(--phi-muted)}
+html body:has(> #lab-watermark) :is(.lede,.pf-lede){font-size:clamp(1.05rem,1.4vw,1.25rem); line-height:1.6}
+html body:has(> #lab-watermark) :is(strong,dt,.spl-price){color:var(--phi-bright)}
+html body:has(> #lab-watermark) a{color:var(--phi-gold)}
+html body:has(> #lab-watermark) a:hover{color:var(--phi-gold-hi)}
+html body:has(> #lab-watermark) :is(.spl-kicker,.lb-secnum,.label){font:500 .78rem/1.5 var(--phi-mono); letter-spacing:.04em; text-transform:none; color:var(--phi-gold)}
+html body:has(> #lab-watermark) code,html body:has(> #lab-watermark) kbd{font-family:var(--phi-mono); background:rgb(255 255 255 / 5%); border-radius:6px; padding:.05em .35em; color:var(--phi-bright)}
+
+/* Cards */
+html body:has(> #lab-watermark) :is(.spl-card,.pf-card,.plate,.slip,.card-grid > article){
+  background:var(--phi-surface); color:var(--phi-text); border:1px solid var(--phi-line); border-radius:var(--phi-radius);
+  box-shadow:none; transition:border-color .2s ease, transform .2s ease;
+}
+html body:has(> #lab-watermark) :is(.spl-card,.pf-card):hover{border-color:var(--phi-gold-line); box-shadow:none; transform:translateY(-2px)}
+html body:has(> #lab-watermark) :is(.spl-grid,.pf-grid,.collection-grid){gap:16px}
+
+/* Buttons */
+html body:has(> #lab-watermark) :is(.spl-btn,.pf-btn){border-radius:10px !important; font:600 .95rem/1 var(--phi-sans); min-height:46px; padding:.85rem 1.25rem; text-decoration:none}
+html body:has(> #lab-watermark) :is(.spl-btn-dark,.pf-btn-solid),
+html body:has(> #lab-watermark) a:is(.spl-btn-dark,.pf-btn-solid){background:linear-gradient(180deg,#f2d68a,#e0b65a) !important; color:var(--phi-ink) !important; border:0 !important}
+html body:has(> #lab-watermark) :is(.spl-btn-dark,.pf-btn-solid):hover{filter:brightness(1.06)}
+html body:has(> #lab-watermark) :is(.spl-btn-line,.pf-btn-line),
+html body:has(> #lab-watermark) a:is(.spl-btn-line,.pf-btn-line){background:rgb(255 255 255 / 3%) !important; color:var(--phi-text) !important; border:1px solid var(--phi-line-2) !important; text-decoration:none}
+
+/* Tables and forms */
+html body:has(> #lab-watermark) table{border-color:var(--phi-line)}
+html body:has(> #lab-watermark) :is(th,td){border-color:var(--phi-line) !important; color:var(--phi-text)}
+html body:has(> #lab-watermark) th{color:var(--phi-muted); font:500 .8rem var(--phi-mono)}
+html body:has(> #lab-watermark) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]){background:var(--phi-deep); color:var(--phi-text); border:1px solid var(--phi-line-2); border-radius:10px}
+
+/* Footer */
+html body:has(> #lab-watermark) :is(footer,.spl-footer){background:transparent; border-top:1px solid var(--phi-line); color:var(--phi-muted)}
+html body:has(> #lab-watermark) .spl-footer h4{color:var(--phi-gold); font-family:var(--phi-mono)}
+html body:has(> #lab-watermark) .spl-footer a{color:var(--phi-muted)}
+html body:has(> #lab-watermark) .spl-footer a:hover{color:var(--phi-bright)}
+
+@media(prefers-reduced-motion:reduce){html body:has(> #lab-watermark) :is(.spl-card,.pf-card){transition:none}}
+@media print{html body:has(> #lab-watermark){background:#fff; color:#000}}
+
+/* Shared footer, styled here so it looks the same whether or not a page loads chrome.css */
+html body .spl-footer{margin-top:0; padding:clamp(2.5rem,5vw,4rem) clamp(1rem,3vw,2rem) 2rem; font-family:var(--phi-sans); background:transparent; border-top:1px solid var(--phi-line)}
+html body .spl-footer > *{max-width:var(--phi-max); margin-inline:auto}
+html body .spl-footer .lab-account{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.4rem; padding:0 0 1.6rem; margin-bottom:2rem; border-bottom:1px solid var(--phi-line)}
+html body .spl-footer .inner{display:grid; grid-template-columns:minmax(12rem,1.618fr) repeat(auto-fit,minmax(9rem,1fr)); gap:2rem 2.5rem}
+html body .spl-footer .spl-foot-brand img{height:56px; width:auto; display:block; margin-bottom:.9rem}
+html body .spl-footer .spl-foot-brand p{margin:0; max-width:18rem; font:400 italic 1.35rem/1.2 var(--phi-serif); color:var(--phi-gold)}
+html body .spl-footer h4{margin:0 0 .75rem; font:500 .74rem/1.4 var(--phi-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--phi-gold)}
+html body .spl-footer a{display:flex; align-items:center; min-height:32px; padding:0; color:var(--phi-muted); text-decoration:none; font-size:.9rem}
+html body .spl-footer .lab-account a{display:inline-flex}
+html body .spl-footer a:hover{color:var(--phi-bright)}
+html body .spl-footer .legal{margin-top:2.5rem; padding-top:1.4rem; border-top:1px solid var(--phi-line); font-size:.82rem; color:var(--phi-dim)}
+html body .spl-footer .legal a{display:inline; min-height:0}
+@media(max-width:40rem){html body .spl-footer .inner{grid-template-columns:repeat(2,minmax(0,1fr))} html body .spl-footer .spl-foot-brand{grid-column:1/-1}}
+
+/* Map the older page palette (chrome.css, platform.css) onto Phi, so every legacy component turns dark. */
+html body:has(> #lab-watermark){
+  --l-card:#0b1320; --l-paper:#080e18; --l-paper-2:#121b29; --l-ink:#eef0f3; --l-ink-2:#9aa4b2; --l-mut:#9aa4b2;
+  --l-rule:rgb(255 255 255 / 14%); --l-hair:rgb(255 255 255 / 8%); --l-signal:#e9c46a; --l-signal-pale:rgb(233 196 106 / 12%);
+  --l-gold-ink:#b8862e; --ink:#eef0f3; --navy:#e9c46a; --accent-ink:#05090f;
+}
+/* Headlines: one clean sans, no outline stroke */
+html body:has(> #lab-watermark) main :is(h1,h2,h3,h4),
+html body:has(> #lab-watermark) .pf :is(h1,h2,h3){
+  color:var(--phi-bright) !important; -webkit-text-fill-color:currentColor !important; -webkit-text-stroke:0 !important;
+  font-family:var(--phi-sans) !important; text-shadow:none !important; background-image:none !important;
+}
+html body:has(> #lab-watermark) :is(main.spl-page,main.pf-wrap) h1{font-weight:600 !important; letter-spacing:-.05em}
+html body:has(> #lab-watermark) :is(main.spl-page,main.pf-wrap) :is(h2,h3){font-weight:600 !important; letter-spacing:-.025em}
+/* Notes and callouts */
+html body:has(> #lab-watermark) .spl-note,html body:has(> #lab-watermark) .pf-note{background:var(--phi-surface) !important; color:var(--phi-muted) !important; border:1px solid var(--phi-line) !important; border-left:2px solid var(--phi-gold) !important; border-radius:12px}
+html body:has(> #lab-watermark) .spl-note *{color:inherit}
+html body:has(> #lab-watermark) .spl-note :is(strong,b,a){color:var(--phi-bright)}
+html body:has(> #lab-watermark) .spl-note a{color:var(--phi-gold)}
+/* PSi's own sub-menu */
+html body:has(> #lab-watermark) .pf-top{background:rgb(5 9 15 / 80%) !important; border-bottom:1px solid var(--phi-line) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px)}
+html body:has(> #lab-watermark) .pf-top a{color:var(--phi-muted) !important; font-family:var(--phi-sans)}
+html body:has(> #lab-watermark) .pf-top a:hover{color:var(--phi-bright) !important}
+/* Buy panel */
+html body:has(> #lab-watermark) .spl-buy{background:linear-gradient(180deg,#121b29,#0b1320); border:1px solid var(--phi-gold-line); box-shadow:0 30px 80px -30px #000; border-radius:18px; color:var(--phi-text)}
+html body:has(> #lab-watermark) :is(.spl-buy-plan,.spl-buy-rail,.spl-buy-copy){background:rgb(255 255 255 / 3%); color:var(--phi-text); border:1px solid var(--phi-line-2); border-radius:10px}
+html body:has(> #lab-watermark) .spl-buy-plan[aria-pressed=true]{background:rgb(233 196 106 / 10%); border:1px solid rgb(233 196 106 / 60%); padding:12px 14px}
+html body:has(> #lab-watermark) .spl-buy-plan[aria-pressed=true] .spl-buy-dot{border:4px solid var(--phi-gold)}
+html body:has(> #lab-watermark) .spl-buy-rail[aria-pressed=true]{background:rgb(233 196 106 / 12%); color:var(--phi-gold-hi); border:1px solid rgb(233 196 106 / 60%); padding:10px 12px}
+html body:has(> #lab-watermark) .spl-buy-rail[aria-pressed=true] small{color:var(--phi-muted)}
+html body:has(> #lab-watermark) .spl-buy-cycle{border:1px solid var(--phi-line-2); border-radius:8px; overflow:hidden}
+html body:has(> #lab-watermark) .spl-buy-cycle button{background:transparent; color:var(--phi-muted)}
+html body:has(> #lab-watermark) .spl-buy-cycle button[aria-pressed=true]{background:var(--phi-gold); color:var(--phi-ink)}
+html body:has(> #lab-watermark) .spl-buy-receipt{border-color:rgb(233 196 106 / 35%)}
+html body:has(> #lab-watermark) .spl-buy-go{background:linear-gradient(180deg,#f2d68a,#e0b65a); color:var(--phi-ink); border-radius:10px}
+html body:has(> #lab-watermark) .spl-buy-go:hover{background:linear-gradient(180deg,#f6dc97,#e9c46a)}
+html body:has(> #lab-watermark) .spl-buy-field :is(input,select){background:var(--phi-deep) !important}
+html body:has(> #lab-watermark) .spl-buy-addr-row code{background:var(--phi-deep) !important; color:var(--phi-text)}
+html body:has(> #lab-watermark) .spl-buy-out{border-radius:10px}
+/* PqueC cover and other inline images */
+html body:has(> #lab-watermark) main img{border-radius:12px}
+html body:has(> #lab-watermark) main .spl-foot-brand img,html body:has(> #lab-watermark) main svg img{border-radius:0}
+
+/* Benchmark block used on product pages (PCC: Mosaic enwik8) */
+html body:has(> #lab-watermark) .phi-bench{display:flex; flex-wrap:wrap; gap:2.5rem; align-items:center; margin:2.5rem 0; padding:clamp(1.5rem,4vw,2.75rem); border-radius:22px; border:1px solid rgb(233 196 106 / 25%); background:radial-gradient(80% 120% at 0% 0%,rgb(233 196 106 / 12%),transparent 60%),var(--phi-surface)}
+html body:has(> #lab-watermark) .phi-bench-left{flex:1 1 20rem; min-width:0}
+html body:has(> #lab-watermark) .phi-bench-left h2{margin:.6rem 0 .8rem; font-size:clamp(1.6rem,2.6vw,2.2rem); border:0; padding:0}
+html body:has(> #lab-watermark) .phi-bench .phi-bench-big{margin:.4rem 0 .3rem; font:500 clamp(3rem,5.5vw,4.4rem)/1 var(--phi-mono); letter-spacing:-.04em; color:var(--phi-gold-hi)}
+html body:has(> #lab-watermark) .phi-bars{flex:1.618 1 28rem; min-width:0; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.7rem; font:400 .82rem var(--phi-mono)}
+html body:has(> #lab-watermark) .phi-bars li{margin:0; padding:0; color:var(--phi-muted)}
+html body:has(> #lab-watermark) .phi-bars li>span{display:flex; justify-content:space-between; gap:1rem; margin-bottom:.3rem}
+html body:has(> #lab-watermark) .phi-bars b{font-weight:400; color:var(--phi-muted)}
+html body:has(> #lab-watermark) .phi-bars .track{height:12px; border-radius:6px; background:rgb(255 255 255 / 5%)}
+html body:has(> #lab-watermark) .phi-bars .fill{height:100%; border-radius:6px; background:#3a475b}
+html body:has(> #lab-watermark) .phi-bars li.me>span,html body:has(> #lab-watermark) .phi-bars li.me b{color:var(--phi-gold-hi); font-weight:500}
+html body:has(> #lab-watermark) .phi-bars li.me .fill{background:linear-gradient(90deg,var(--phi-gold-lo),var(--phi-gold-hi))}
+html body:has(> #lab-watermark) .phi-bars .note{font:400 .76rem/1.5 var(--phi-sans); color:var(--phi-dim)}

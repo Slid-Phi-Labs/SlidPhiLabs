@@ -43,6 +43,26 @@
       <div data-drop-out hidden></div>
     </div>
     <p class="spl-note" style="margin:0.4rem 0 0">Want the full engine for a day? <a href="/box">24-hour try</a> - no account, no card. Prefer the API? Same engine over HTTP with a key, npm, or MCP - <a href="/docs">docs</a>.</p>
+<section class="phi-bench" id="enwik8" aria-labelledby="enwik8-h">
+  <div class="phi-bench-left">
+    <p class="spl-kicker">PCC: Mosaic · enwik8 · lower is better</p>
+    <p class="phi-bench-big">18.6 MB</p>
+    <p>From 100 MB of Wikipedia text in. Every byte decoded and checked.</p>
+    <h2 id="enwik8-h">25% smaller than xz. Ahead of lpaq1.</h2>
+    <p>enwik8 is the first 100 MB of Wikipedia used by Matt Mahoney's Large Text Compression Benchmark, the standard test for serious compressors. Mosaic lands between lpaq1 and zpaq at its maximum setting.</p>
+  </div>
+  <ol class="phi-bars" aria-label="enwik8 compressed size, smallest first">
+      <li><span>cmix v21<b>14,623,723</b></span><div class="track"><div class="fill" style="width:59.2%"></div></div></li>
+      <li><span>paq8px v206 -12L<b>15,849,084</b></span><div class="track"><div class="fill" style="width:64.2%"></div></div></li>
+      <li><span>zpaq -max<b>17,855,729</b></span><div class="track"><div class="fill" style="width:72.3%"></div></div></li>
+      <li class="me"><span>PCC: Mosaic<b>18.6 MB</b></span><div class="track"><div class="fill" style="width:75.3%"></div></div></li>
+      <li><span>lpaq1<b>19,755,948</b></span><div class="track"><div class="fill" style="width:80.0%"></div></div></li>
+      <li><span>CM2<b>20,739,735</b></span><div class="track"><div class="fill" style="width:84.0%"></div></div></li>
+      <li><span>xz -9e<b>24,703,772</b></span><div class="track"><div class="fill" style="width:100.0%"></div></div></li>
+    <li class="note">enwik8, 100,000,000 bytes in, compressed bytes out. Other results as listed on <a href="https://mattmahoney.net/dc/text.html" rel="noopener">Matt Mahoney's Large Text Compression Benchmark</a>.</li>
+  </ol>
+</section>
+
 <section class="spl-prose spl-full" id="what-pcc" aria-labelledby="what-pcc-h">
   <div data-spl-buy="pcc"></div>
 <h2 id="what-pcc-h">What PCC is</h2>
