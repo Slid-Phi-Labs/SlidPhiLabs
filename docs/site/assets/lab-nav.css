@@ -162,8 +162,8 @@ body:has(> #lab-watermark) {
   background:#071525;
 }
 #lab-watermark {
-  background:url("/assets/brand/sp-logo-original.png") no-repeat center 56% / clamp(27rem,62vw,70rem) auto;
-  opacity:.48;
+  background:url("/assets/brand/sp-logo-original.png") no-repeat 88% 12% / clamp(12rem,18vw,18rem) auto;
+  opacity:.1;
 }
 body:has(> #lab-watermark) :is(main.spl-page,main.pf-wrap) {
   background:rgb(9 25 43 / 79%);
@@ -176,7 +176,7 @@ body:has(> #lab-watermark) :is(.spl-card,.pf-card,.plate,.slip,.card-grid > arti
   color:#f7f4ec;
   border-color:rgb(194 165 102 / 57%);
 }
-body:has(> #lab-watermark) :is(h1,h2,h3,h4,strong,dt) { color:#f8f5ed; }
+body:has(> #lab-watermark) :is(h1,h2,h3,h4,strong,dt) { color:#f8f5ed; -webkit-text-stroke:0; paint-order:normal; }
 body:has(> #lab-watermark) :is(p,li,dd,small,.muted,.note,.spl-muted) { color:#d7e0e9; }
 body:has(> #lab-watermark) a { color:#e3c67f; }
 body:has(> #lab-watermark) a:hover { color:#fff0bf; }
@@ -211,5 +211,35 @@ body:has(> #lab-watermark) #lab-mast {
 body:has(> #lab-watermark) footer,body:has(> #lab-watermark) .spl-footer {
   background:rgb(5 17 31 / 88%);color:#f5f2eb;border-color:rgb(194 165 102 / 50%);
 }
-@media(max-width:45rem) { #lab-watermark {background-position:center 55%;background-size:clamp(25rem,115vw,42rem);opacity:.39;} }
+@media(max-width:45rem) { #lab-watermark {background-position:center 6%;background-size:clamp(9rem,34vw,14rem);opacity:.08;} }
+
+/* The checkout card stays a light ticket. Page text is light, so pin dark type inside it. */
+body:has(> #lab-watermark) .spl-buy {
+  background:#fffdf8;
+  color:#1c1915;
+  border:1px solid #c6a55d;
+  box-shadow:none;
+}
+body:has(> #lab-watermark) .spl-buy :is(h2,h3,p,li,dd,small,b,strong,label,dt,span) {
+  color:#1c1915;
+  -webkit-text-stroke:0;
+}
+body:has(> #lab-watermark) .spl-buy :is(small,.spl-buy-note,.spl-buy-tag,.spl-buy-fine,.spl-buy-agent,.mut) {
+  color:#4a4338;
+}
+body:has(> #lab-watermark) .spl-buy a { color:#5a3e0b; }
+body:has(> #lab-watermark) .spl-buy :is(.spl-buy-plan,.spl-buy-rail,input,select,textarea) {
+  background:#fffdf8;
+  color:#1c1915;
+  border-color:#c6a55d;
+}
+body:has(> #lab-watermark) .spl-buy :is(.spl-buy-plan,.spl-buy-rail)[aria-pressed="true"],
+body:has(> #lab-watermark) .spl-buy :is(.spl-buy-plan,.spl-buy-rail)[aria-pressed="true"] :is(b,small,span) {
+  background:#091a2c;
+  color:#fffdf8;
+}
+body:has(> #lab-watermark) .spl-buy .spl-buy-go {
+  background:#091a2c;
+  color:#fffdf8;
+}
 

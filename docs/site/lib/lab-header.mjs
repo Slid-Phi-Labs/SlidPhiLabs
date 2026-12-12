@@ -46,7 +46,7 @@ const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <details><summary>What does a token cost?</summary><p>The base rate is 100 tokens per dollar. From $20 to $60, each step adds 5 percent: 2,100, 3,300, 4,600, 6,000, then 7,500 tokens. The ladder is on the pricing page.</p></details>
   <p><a href="/explore/slid-llm/#help-title">All Slid-LLM FAQs</a></p>
 </dialog>`;
-const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=editorial-3"><script defer src="/assets/lab-nav.js?v=editorial-3"></script>';
+const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=editorial-4"><script defer src="/assets/lab-nav.js?v=editorial-4"></script>';
 
 export function renderLabPage(html) {
   if (!/<body\b/i.test(html) || !/<\/head>/i.test(html) || /<meta\b[^>]*http-equiv=["']refresh/i.test(html)) return html;
