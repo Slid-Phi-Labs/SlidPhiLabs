@@ -2,16 +2,40 @@ import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 
 const destinations = [
-  ["/pquec", "PqueC"],
-  ["/pcc", "PCC: Mosaic"],
-  ["https://spl-arn.fly.dev/", "Agent Rider Network"],
-  ["/persist", "PSi"],
-  ["/explore/slid-llm/", "Slid-llm/FAQ chatbox"],
+  { url: "/pquec", label: "PqueC", links: [
+    ["/pquec", "The PqueC project", "Read the post-quantum partnership brief."],
+    ["/contact", "Talk to the lab", "Discuss a validation or integration pilot."],
+  ] },
+  { url: "/pcc", label: "PCC: Mosaic", links: [
+    ["/pcc", "Lossless compression", "Compress a file and recover its original bytes."],
+    ["/pcc#diner-check", "Inspect a receipt", "See the evidence from a compression run."],
+    ["/explore/trustream/", "TRUSTREAM", "Compress a log as it grows."],
+  ] },
+  { url: "https://spl-arn.fly.dev/", label: "Agent Rider Network", links: [
+    ["/explore/arn/", "Explore ArN", "See how mandates, spending limits and receipts fit together."],
+    ["https://spl-arn.fly.dev/", "Open the workspace", "Sign in to work with your agents."],
+    ["/explore/hq/", "AgentHQ", "Follow the work while it runs."],
+  ] },
+  { url: "/persist", label: "PSi", links: [
+    ["/persist", "Memory and metering", "Trace what agents did and what each task cost."],
+    ["/pricing", "Plans and pricing", "Compare seats, meters and lab tokens."],
+  ] },
+  { url: "/explore/slid-llm/", label: "Slid-llm/FAQ chatbox", chat: true },
 ];
+
+function navItem({ url, label, chat, links }, i) {
+  const link = `<a class="lab-destination" href="${url}"${chat ? " data-lab-chat" : ""}>${label}</a>`;
+  if (chat) return `<div class="lab-section lab-chat-item">${link}</div>`;
+  const id = `lab-links-${i}`;
+  const panel = links.map(([href, name, description]) =>
+    `<a href="${href}"><strong>${name}</strong><small>${description}</small></a>`).join("");
+  return `<div class="lab-section">${link}<button type="button" hidden class="lab-toggle" aria-label="More about ${label}" aria-controls="${id}" aria-expanded="false"><i aria-hidden="true"></i></button><div hidden class="lab-panel" id="${id}">${panel}</div></div>`;
+}
+
 export const header = `<header id="lab-mast">
   <a class="lab-home" href="https://www.slidphilabs.com/"><img src="/assets/brand/sp-logo-240.png" width="87" height="76" alt="Slid Phi Labs home"></a>
-  <nav aria-label="Lab navigation">${destinations.map(([url, label], i) =>
-    `<a href="${url}"${i === destinations.length - 1 ? " data-lab-chat" : ""}>${label}</a>`).join("\n")}</nav>
+  <button hidden type="button" id="lab-mobile-toggle" aria-expanded="false" aria-controls="lab-primary">Menu</button>
+  <nav id="lab-primary" aria-label="Lab navigation">${destinations.map(navItem).join("\n")}</nav>
 </header>`;
 const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <form method="dialog" class="faq-close"><button type="submit" aria-label="Close FAQ">Close</button></form>
@@ -22,7 +46,7 @@ const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <details><summary>What does a token cost?</summary><p>One lab token is worth $0.01.</p></details>
   <p><a href="/explore/slid-llm/#help-title">All Slid-LLM FAQs</a></p>
 </dialog>`;
-const assets = '<link rel="stylesheet" href="/assets/lab-nav.css"><script defer src="/assets/lab-nav.js"></script>';
+const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=editorial-1"><script defer src="/assets/lab-nav.js?v=editorial-1"></script>';
 
 export function renderLabPage(html) {
   if (!/<body\b/i.test(html) || !/<\/head>/i.test(html) || /<meta\b[^>]*http-equiv=["']refresh/i.test(html)) return html;

@@ -1,0 +1,25 @@
+name: Browser check for lab navigation
+on:
+  pull_request:
+    paths:
+      - 'docs/site/index.html'
+      - 'docs/site/assets/lab-*.css'
+      - 'docs/site/assets/lab-nav.js'
+      - 'docs/site/lib/lab-header.mjs'
+      - 'docs/site/scripts/check-navigation.mjs'
+      - '.github/workflows/site-navigation.yml'
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check desktop and mobile interactions
+        run: node docs/site/scripts/check-navigation.mjs
+      - name: Save viewport previews
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lab-homepage-previews
+          path: ${{ runner.temp }}/lab-homepage-*.jpg
