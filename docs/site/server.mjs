@@ -17,6 +17,7 @@ import { assessDestination, sitePqDecisionAsync, sitePqEnabled } from "./api/lib
 import { verifyProtectedCredential } from "./api/lib/rider-credential.mjs";
 import { stripSeatHeaders } from "./api/lib/verified-seat.mjs";
 import { SECURITY_HEADERS, applySecurityHeaders } from "./api/lib/security-headers.mjs";
+import { isAllowedApiRoute } from "./api/lib/api-route-allowlist.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -393,16 +394,25 @@ const handlerCache = new Map();
 async function loadApiHandler(apiPath) {
   let rel = apiPath.replace(/^\/api\/?/, "");
   if (!rel) return null;
+  // H9: explicit route allowlist, checked BEFORE any import. Test files,
+  // lib helpers, dotfiles, and traversal segments are never loaded —
+  // importing a test file executed its tests inside the live server.
+  if (!isAllowedApiRoute(rel)) return null;
+  const apiRoot = path.join(ROOT, "api");
   const candidates = [
     path.join(ROOT, "api", rel + ".js"),
     path.join(ROOT, "api", rel, "index.js"),
   ];
   for (const c of candidates) {
-    if (fs.existsSync(c) && c.startsWith(path.join(ROOT, "api"))) {
+    if (fs.existsSync(c) && c.startsWith(apiRoot + path.sep)) {
       const key = c;
       if (!handlerCache.has(key)) {
         const mod = await import(pathToFileURL(c).href + `?t=${Date.now()}`);
-        handlerCache.set(key, mod.default || mod.handler);
+        const h = mod.default || mod.handler;
+        // Only a function export is a route. Anything else (a pure
+        // module that happens to sit under api/) is not loadable as
+        // a handler and is never cached as one.
+        handlerCache.set(key, typeof h === "function" ? h : null);
       }
       return handlerCache.get(key);
     }
