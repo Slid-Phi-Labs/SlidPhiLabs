@@ -24,11 +24,14 @@ export const RDOM_CAP = 32_768;
 
 const engine = await import("./vendor/engine.mjs").catch(() => null);
 
+import { gunzipCapped, brotliCapped } from "./resource-limits.mjs";
+
 function gzip9(buf) {
   return zlib.gzipSync(buf, { level: 9 });
 }
 function gunzip(buf) {
-  return zlib.gunzipSync(buf);
+  // M8: capped — a gzip bomb must not expand unboundedly in memory.
+  return gunzipCapped(buf);
 }
 function brotli11(buf) {
   return zlib.brotliCompressSync(buf, {
@@ -36,7 +39,8 @@ function brotli11(buf) {
   });
 }
 function unbrotli(buf) {
-  return zlib.brotliDecompressSync(buf);
+  // M8: capped — a brotli bomb must not expand unboundedly in memory.
+  return brotliCapped(buf);
 }
 
 export function asI32(buf) {

@@ -2,7 +2,8 @@
  * Hosted pulsar 2.5.0. GPL-3.0-or-later.
  */
 import { execFile } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { withChildSlot, readCappedFile } from "./resource-limits.mjs";
 import { platform, tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
@@ -21,14 +22,14 @@ export async function pulsarEncode(raw, { timeoutMs = 60_000 } = {}) {
   const out = join(dir, "out.pulsar");
   try {
     await writeFile(inn, raw);
-    await execFileP(pulsarBin(), ["encode", inn, "-o", out], {
+    await withChildSlot(() => execFileP(pulsarBin(), ["encode", inn, "-o", out], {
       timeout: timeoutMs,
       maxBuffer: 16 * 1024 * 1024,
-    });
-    return await readFile(out);
+    }));
+    return await readCappedFile(out);
   } catch (e) {
     const msg = String(e.stderr || e.message || e);
-    if (/not compressible/i.test(msg)) return null;
+    if (/not compressible|child_output_too_large/i.test(msg)) return null;
     throw e;
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -41,11 +42,11 @@ export async function pulsarDecode(blob, { timeoutMs = 60_000 } = {}) {
   const out = join(dir, "out.bin");
   try {
     await writeFile(inn, blob);
-    await execFileP(pulsarBin(), ["decode", inn, "-o", out], {
+    await withChildSlot(() => execFileP(pulsarBin(), ["decode", inn, "-o", out], {
       timeout: timeoutMs,
       maxBuffer: 16 * 1024 * 1024,
-    });
-    return await readFile(out);
+    }));
+    return await readCappedFile(out);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

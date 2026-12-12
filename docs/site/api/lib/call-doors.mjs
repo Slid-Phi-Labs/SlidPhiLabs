@@ -3,6 +3,8 @@
  * POST /v1/<name>, the MCP tool, and the Python SDK use that name.
  * Prices below are the ones already published. This file adds none.
  */
+import { readCappedResponse, readCappedText } from "./resource-limits.mjs";
+
 const DROP = ["payment", "paymentHeader", "api_key", "apiKey", "authorization", "merchant_key", "merchantKey"];
 
 export const SITE_REWRITES = Object.freeze({
@@ -408,12 +410,18 @@ export async function postJson(url, body, args) {
     body: JSON.stringify(body == null ? {} : body),
     signal: AbortSignal.timeout(90000),
   });
-  const text = await response.text();
+  // M8: stream the upstream body with a cap instead of buffering an
+  // unbounded response.text().
+  const capped = await readCappedText(response, MAX_FETCH_BYTES);
   let parsed = null;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    parsed = { raw: text.slice(0, 4000) };
+  if (!capped.ok) {
+    parsed = { ok: false, error: "payload_too_large", max_bytes: MAX_FETCH_BYTES };
+  } else {
+    try {
+      parsed = JSON.parse(capped.text);
+    } catch {
+      parsed = { raw: capped.text.slice(0, 4000) };
+    }
   }
   const paymentHeaders = {};
   for (const name of ["payment-required", "x-payment-required", "payment-response", "x-payment-response"]) {
@@ -464,17 +472,22 @@ export async function quikgaterProxy(target, headersIn = {}) {
     redirect: "manual",
     signal: AbortSignal.timeout(30000),
   });
-  const body = Buffer.from(await response.arrayBuffer());
+  // M8: stream with a cap and abort past it — the old code fully
+  // downloaded the body with arrayBuffer() before checking the size.
+  const capped = await readCappedResponse(response, MAX_FETCH_BYTES);
+  const body = capped.ok
+    ? capped.body
+    : Buffer.from(JSON.stringify({ ok: false, error: "payload_too_large", max_bytes: MAX_FETCH_BYTES }));
   const paymentHeaders = {};
   for (const name of ["payment-required", "x-payment-required", "payment-response", "x-payment-response"]) {
     const value = response.headers.get(name);
     if (value) paymentHeaders[name] = value;
   }
-  if (body.length > MAX_FETCH_BYTES) {
+  if (!capped.ok) {
     return {
       status: 413,
       contentType: "application/json; charset=utf-8",
-      body: Buffer.from(JSON.stringify({ ok: false, error: "payload_too_large", max_bytes: MAX_FETCH_BYTES })),
+      body,
       paymentHeaders,
     };
   }

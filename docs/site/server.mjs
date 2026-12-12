@@ -18,6 +18,7 @@ import { verifyProtectedCredential } from "./api/lib/rider-credential.mjs";
 import { stripSeatHeaders } from "./api/lib/verified-seat.mjs";
 import { SECURITY_HEADERS, applySecurityHeaders } from "./api/lib/security-headers.mjs";
 import { isAllowedApiRoute } from "./api/lib/api-route-allowlist.mjs";
+import { readCappedBuffer, readCappedResponse } from "./api/lib/resource-limits.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -572,9 +573,19 @@ const server = http.createServer(async (req, res) => {
     }
     const tollName = url.pathname.startsWith("/v1/") ? url.pathname.slice(4) : "";
     if (TOLL_TOOLS.includes(tollName)) {
-      const chunks = [];
-      for await (const c of req) chunks.push(c);
-      const raw = Buffer.concat(chunks);
+      // M8: capped request read (the outer 32 MB guard) — the old
+      // code buffered the whole stream with no limit.
+      let raw;
+      try {
+        raw = await readCappedBuffer(req);
+      } catch (e) {
+        if (e && e.code === "body_too_large") {
+          res.writeHead(413, { "Content-Type": "application/json", ...trustHeaders() });
+          res.end(JSON.stringify({ ok: false, error: "body_too_large", limit: e.limit }));
+          return;
+        }
+        throw e;
+      }
       const hopIn = {};
       for (const name of [
         "content-type",
@@ -610,7 +621,12 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ ok: false, error: "upstream_unreachable", tool: tollName, detail: String(err.message || err) }));
         return;
       }
-      const buf = Buffer.from(await up.arrayBuffer());
+      // M8: capped upstream response — abort past the cap instead
+      // of buffering an unbounded arrayBuffer().
+      const cappedUp = await readCappedResponse(up, MAX_BODY_BYTES);
+      const buf = cappedUp.ok
+        ? cappedUp.body
+        : Buffer.from(JSON.stringify({ ok: false, error: "payload_too_large", limit: cappedUp.limit }));
       const hop = {
         "Content-Type": up.headers.get("content-type") || "application/json",
         "Access-Control-Allow-Origin": "*",
@@ -621,7 +637,7 @@ const server = http.createServer(async (req, res) => {
         const value = up.headers.get(name);
         if (value) hop[name] = value;
       }
-      res.writeHead(up.status, hop);
+      res.writeHead(cappedUp.ok ? up.status : 413, hop);
       res.end(buf);
       return;
     }
@@ -670,9 +686,19 @@ const server = http.createServer(async (req, res) => {
           return;
         }
       }
-      const chunks = [];
-      for await (const c of req) chunks.push(c);
-      const raw = Buffer.concat(chunks);
+      // M8: capped request read + capped upstream response (see the
+      // toll branch above for the same guards).
+      let raw;
+      try {
+        raw = await readCappedBuffer(req);
+      } catch (e) {
+        if (e && e.code === "body_too_large") {
+          res.writeHead(413, { "Content-Type": "application/json", ...trustHeaders() });
+          res.end(JSON.stringify({ ok: false, error: "body_too_large", limit: e.limit }));
+          return;
+        }
+        throw e;
+      }
       const up = await fetch(store + url.pathname, {
         method: req.method,
         headers: {
@@ -683,7 +709,10 @@ const server = http.createServer(async (req, res) => {
         body: req.method === "POST" ? raw : undefined,
         signal: AbortSignal.timeout(90000),
       });
-      const buf = Buffer.from(await up.arrayBuffer());
+      const cappedUp = await readCappedResponse(up, MAX_BODY_BYTES);
+      const buf = cappedUp.ok
+        ? cappedUp.body
+        : Buffer.from(JSON.stringify({ ok: false, error: "payload_too_large", limit: cappedUp.limit }));
       const hop = {
         "Content-Type": up.headers.get("content-type") || "application/json",
         "Access-Control-Allow-Origin": "*",
@@ -694,7 +723,7 @@ const server = http.createServer(async (req, res) => {
         const value = up.headers.get(name);
         if (value) hop[name] = value;
       }
-      res.writeHead(up.status, hop);
+      res.writeHead(cappedUp.ok ? up.status : 413, hop);
       res.end(buf);
       return;
     }

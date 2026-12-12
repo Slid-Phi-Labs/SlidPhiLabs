@@ -4,6 +4,7 @@
  * POST /api/specialist - encode (zeros or pulsar) or decode
  */
 import { decodeFrame, inputToRaw, machineCard, MAX_RAW } from "./lib/specialist.mjs";
+import { readCappedBody as readBody } from "./lib/resource-limits.mjs";
 import { runHostedEncode } from "./lib/hosted-job.mjs";
 import { meterSnapshot } from "./lib/usage-meter.mjs";
 import { applyClaimSeat, claimAuthError } from "./lib/claim-seat.mjs";
@@ -23,22 +24,6 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    if (req.body != null && !Buffer.isBuffer(req.body) && typeof req.body === "object") {
-      resolve({ kind: "json", value: req.body });
-      return;
-    }
-    if (Buffer.isBuffer(req.body)) {
-      resolve({ kind: "bin", value: req.body });
-      return;
-    }
-    const chunks = [];
-    req.on("data", (c) => chunks.push(c));
-    req.on("end", () => resolve({ kind: "bin", value: Buffer.concat(chunks) }));
-    req.on("error", reject);
-  });
-}
 
 function asJson(body) {
   if (body.kind === "json") return body.value;
@@ -109,6 +94,7 @@ export default async function handler(req, res) {
     const job = await runHostedEncode(req, raw);
     return json(res, job.status, job.body);
   } catch (e) {
+    if (e && e.code === "body_too_large") return json(res, 413, { ok: false, error: "body_too_large", limit: e.limit });
     return json(res, 400, { ok: false, error: String(e.message || e), host_fallback: false, max_raw: MAX_RAW });
   }
 }

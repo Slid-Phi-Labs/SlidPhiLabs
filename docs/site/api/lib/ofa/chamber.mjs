@@ -4,7 +4,8 @@
  * Pattern mirrors packages/sim-arl/src/chamber.ts (CHMB1).
  */
 import { createHash, createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
-import { deflateSync, inflateSync } from "node:zlib";
+import { deflateSync } from "node:zlib";
+import { inflateCapped, sealedDecompressCapBytes } from "../resource-limits.mjs";
 
 export const MAGIC = "CHMB1";
 const APP_SALT = "ofa-chamber-splabs-v1";
@@ -126,7 +127,7 @@ export function chamberUnseal(seal, opts = {}) {
     const decipher = createDecipheriv("aes-256-gcm", key, iv);
     decipher.setAuthTag(tag);
     let packed = new Uint8Array(Buffer.concat([decipher.update(ct), decipher.final()]));
-    if (seal.meta.compressed) packed = inflateSync(packed);
+    if (seal.meta.compressed) packed = inflateCapped(packed, { maxBytes: sealedDecompressCapBytes() });
     return JSON.parse(td().decode(packed));
   }
 
@@ -138,6 +139,6 @@ export function chamberUnseal(seal, opts = {}) {
     throw new Error("CHAMBER HALT: stitch integrity fail");
   }
   let packed = bodyBytes;
-  if (seal.meta.compressed) packed = inflateSync(packed);
+  if (seal.meta.compressed) packed = inflateCapped(packed, { maxBytes: sealedDecompressCapBytes() });
   return JSON.parse(td().decode(packed));
 }

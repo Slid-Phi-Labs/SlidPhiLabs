@@ -15,7 +15,8 @@ import {
   hkdfSync,
   randomBytes,
 } from "node:crypto";
-import { deflateSync, inflateSync } from "node:zlib";
+import { deflateSync } from "node:zlib";
+import { inflateCapped, sealedDecompressCapBytes } from "./resource-limits.mjs";
 
 export const CHAMBER_MAGIC = "ACNCH1";
 export const CHAMBER_SEAL_VERSION = "0.1.0";
@@ -134,7 +135,7 @@ export function openEnvelope(env, opts = {}) {
   }
   let raw;
   try {
-    raw = env.compressed === true ? Buffer.from(inflateSync(body)) : body;
+    raw = env.compressed === true ? Buffer.from(inflateCapped(body, { maxBytes: sealedDecompressCapBytes() })) : body; // M8: capped (sealed cap: bytes are AES-GCM-authenticated)
   } catch {
     return { ok: false, reason: "decompress-failed" };
   }

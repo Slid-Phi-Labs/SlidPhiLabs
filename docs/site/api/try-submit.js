@@ -4,6 +4,7 @@
  * Env: NOTION_TOKEN, optional NOTION_GROK_NOTES_DB (default Notes for Grok id)
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
+import { readCappedBuffer } from "./lib/resource-limits.mjs";
 
 import { randomBytes } from "node:crypto";
 
@@ -108,9 +109,14 @@ async function handler(req, res) {
   }
 
   try {
-    const chunks = [];
-    for await (const c of req) chunks.push(c);
-    const raw = Buffer.concat(chunks).toString("utf8") || "{}";
+    // M8: capped body read (1 MB — a small form, not a bulk upload).
+    let raw;
+    try {
+      raw = (await readCappedBuffer(req, 1024 * 1024)).toString("utf8") || "{}";
+    } catch (e) {
+      if (e && e.code === "body_too_large") return json(res, 413, { error: "body_too_large", limit: e.limit });
+      throw e;
+    }
     const body = JSON.parse(raw);
 
     const name = String(body.name || "").trim().slice(0, 80);
