@@ -383,7 +383,14 @@ async function verifyBasePayment(proof, expected) {
   const payTo = (expected.payTo || base.payTo).toLowerCase();
   const need = BigInt(expected.maxAmountRequired || "0");
 
-  const txHashes = [];
+  // Security fix 2026-12-12 (review finding C3): exactly ONE tx hash
+  // is accepted, lowercased before anything keys on it. The old code
+  // collected a LIST of hashes, verified the SUM across them, and
+  // recorded `seenReceipts.join(",")` as the spent key — so changing
+  // the case or order of the same hashes produced a fresh key and the
+  // same payment bought unlimited orders. A list (or a duplicate) is
+  // now refused outright, before any receipt is read or spent.
+  const candidates = [];
   const single =
     proof?.payload?.transaction ||
     proof?.payload?.txHash ||
@@ -393,57 +400,51 @@ async function verifyBasePayment(proof, expected) {
     String(proof.payload.signature).length === 66
       ? proof.payload.signature
       : null);
-  if (single) txHashes.push(single);
+  if (single) candidates.push(single);
   const multi = proof?.payload?.transactions;
   if (Array.isArray(multi)) {
     for (const t of multi) {
-      if (typeof t === "string" && t.startsWith("0x") && !txHashes.includes(t)) {
-        txHashes.push(t);
-      }
+      if (typeof t === "string" && t.startsWith("0x")) candidates.push(t);
     }
   }
-
-  if (!txHashes.length) {
+  if (candidates.length !== 1) {
     return {
       ok: false,
-      reason:
-        "Base payment requires on-chain tx hash in payload.transaction (USDC transfer or transferWithAuthorization receipt)",
+      reason: `Base payment requires exactly one tx hash (got ${candidates.length})`,
     };
   }
-
-  let paid = 0n;
-  const seenReceipts = [];
-  for (const txHash of txHashes) {
-    let receipt = null;
-    for (let i = 0; i < 8; i++) {
-      receipt = await ethRpc(base.rpc, "eth_getTransactionReceipt", [txHash]);
-      if (receipt && receipt.status) break;
-      await new Promise((r) => setTimeout(r, 750));
-    }
-    if (!receipt) return { ok: false, reason: "tx not found on Base", signature: txHash };
-    if (receipt.status !== "0x1") return { ok: false, reason: "tx failed on Base", signature: txHash };
-    seenReceipts.push(txHash);
-
-    const toTopic = padAddressTopic(payTo);
-    const logs = receipt.logs || [];
-    for (const log of logs) {
-      if (String(log.address || "").toLowerCase() !== asset) continue;
-      if (!log.topics || log.topics[0]?.toLowerCase() !== TRANSFER_TOPIC) continue;
-      if ((log.topics[2] || "").toLowerCase() !== toTopic) continue;
-      paid += BigInt(log.data || "0x0");
-    }
+  const txHash = String(candidates[0]).toLowerCase();
+  if (!/^0x[0-9a-f]{64}$/.test(txHash)) {
+    return { ok: false, reason: "malformed Base tx hash", signature: txHash };
   }
-  const signature = seenReceipts.join(",");
+
+  let receipt = null;
+  for (let i = 0; i < 8; i++) {
+    receipt = await ethRpc(base.rpc, "eth_getTransactionReceipt", [txHash]);
+    if (receipt && receipt.status) break;
+    await new Promise((r) => setTimeout(r, 750));
+  }
+  if (!receipt) return { ok: false, reason: "tx not found on Base", signature: txHash };
+  if (receipt.status !== "0x1") return { ok: false, reason: "tx failed on Base", signature: txHash };
+
+  const toTopic = padAddressTopic(payTo);
+  let paid = 0n;
+  for (const log of receipt.logs || []) {
+    if (String(log.address || "").toLowerCase() !== asset) continue;
+    if (!log.topics || log.topics[0]?.toLowerCase() !== TRANSFER_TOPIC) continue;
+    if ((log.topics[2] || "").toLowerCase() !== toTopic) continue;
+    paid += BigInt(log.data || "0x0");
+  }
   if (paid < need) {
     return {
       ok: false,
       reason: `USDC Transfer to payTo insufficient: got ${paid} need ${need}`,
-      signature,
+      signature: txHash,
     };
   }
   return {
     ok: true,
-    signature,
+    signature: txHash,
     network: BASE_NETWORK,
     payTo: base.payTo,
     asset: base.asset,
