@@ -283,7 +283,7 @@ function err(id, code, message) {
   return { jsonrpc: "2.0", id: id ?? null, error: { code, message } };
 }
 
-async function callTool(name, args = {}, req) {
+export async function callTool(name, args = {}, req) {
   const aliased = aliasTool(name);
   if (aliased) name = aliased;
   const cat = dispatchCatalog(name, args);

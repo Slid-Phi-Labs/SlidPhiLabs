@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasp explainer</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #161513; color: #e4d9c6; font-family: Palatino, Georgia, serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    img { width: 100%; height: auto; display: block; background: #161513; }
+    p { font-size: 1.35rem; line-height: 1.45; min-height: 4.5rem; }
+    button { background: #6e2430; color: #f6efe4; border: 0; padding: 0.6rem 1rem; font: inherit; cursor: pointer; }
+    .row { display: flex; gap: 12px; align-items: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="row">
+      <button type="button" id="play">Play the explainer</button>
+      <p id="count"></p>
+    </div>
+    <img id="frame" alt="Hasp frame" src="/brand/01-title.png">
+    <p id="line">This is Hasp, the slid-llm bench. slid-llm sits in the center.</p>
+  </main>
+  <script>
+    const frames = [
+      ["/brand/01-title.png", "This is Hasp, the slid-llm bench. slid-llm sits in the center."],
+      ["/brand/02-sealed.png", "The desk stays sealed until the two key halves meet. The drawers are ArN, PSI, Rider, Warrant, Chamber, CuNi, and PCC."],
+      ["/brand/03-page.png", "One page. The mission echoes the prompt. The gutter holds a digest. A file becomes a chip only after it is read. The chain is you, the tool, then slid-llm."],
+      ["/brand/04-quarantine.png", "Web text stays in quarantine with a hash. Admit a span to bring it onto the page. The witness only records hashes. It cannot speak."],
+      ["/brand/05-frost.png", "The quote is lab meter tokens. Seven tokens is seven cents. At the cap the well freezes until Release. The seal reads A C N C H 1."]
+    ];
+    const img = document.getElementById("frame");
+    const line = document.getElementById("line");
+    const count = document.getElementById("count");
+    let i = 0;
+    function show(n) {
+      i = n;
+      img.src = frames[n][0];
+      img.alt = frames[n][1];
+      line.textContent = frames[n][1];
+      count.textContent = (n + 1) + " / " + frames.length;
+    }
+    function speak(n) {
+      const utter = new SpeechSynthesisUtterance(frames[n][1]);
+      utter.rate = 0.96;
+      utter.onend = () => { if (n + 1 < frames.length) { show(n + 1); speak(n + 1); } };
+      speechSynthesis.speak(utter);
+    }
+    document.getElementById("play").addEventListener("click", () => {
+      speechSynthesis.cancel();
+      show(0);
+      speak(0);
+    });
+    show(0);
+  </script>
+</body>
+</html>

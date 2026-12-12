@@ -4,30 +4,30 @@
   "description": "Tools for agents doing real work. AgentHQ, Agent Rider, CuNi, and PCC, built by hand in Cherry Hill.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07111c",
-  "theme_color": "#07111c",
+  "background_color": "#12110f",
+  "theme_color": "#12110f",
   "lang": "en",
   "icons": [
     {
-      "src": "/assets/wings/app-icon/icon-192.png",
+      "src": "/assets/brand/mark-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/wings/app-icon/icon-512.png",
+      "src": "/assets/brand/mark-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/wings/app-icon/icon-maskable-192.png",
+      "src": "/assets/brand/mark-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/assets/wings/app-icon/icon-maskable-512.png",
+      "src": "/assets/brand/mark-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

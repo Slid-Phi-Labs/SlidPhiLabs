@@ -24,6 +24,8 @@ train = [
 
 [project.scripts]
 slid-llm-host = "slid_llm.host:main"
+slid-llm-ide = "slid_llm.ide:main"
+slid-llm-meld = "slid_llm.meld:main"
 slid-llm-corpus = "slid_llm.corpus:main"
 slid-llm-train = "slid_llm.train_qlora:main"
 

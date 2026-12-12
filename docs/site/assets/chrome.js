@@ -241,6 +241,25 @@
   }
   loadGa4();
 
+  function night() {
+    if (document.getElementById("spl-night")) return;
+    const s = document.createElement("style");
+    s.id = "spl-night";
+    s.textContent = [
+      "html, body.spl-chrome { background:#12110f !important; color:#ffffff !important; }",
+      "body.spl-chrome h1, body.spl-chrome h2, body.spl-chrome h3, body.spl-chrome h4 { color:#f5c85a !important; }",
+      "body.spl-chrome p, body.spl-chrome li, body.spl-chrome td, body.spl-chrome th, body.spl-chrome label, body.spl-chrome dd, body.spl-chrome span, body.spl-chrome div { color:#ffffff; }",
+      "body.spl-chrome a { color:#f5c85a !important; }",
+      "body.spl-chrome a.spl-btn-dark, body.spl-chrome button, body.spl-chrome .spl-btn { background:#f5c85a !important; color:#12110f !important; border-color:#f5c85a !important; }",
+      "body.spl-chrome a.spl-btn-line { background:transparent !important; color:#ffffff !important; border-color:#f5c85a !important; }",
+      "body.spl-chrome article, body.spl-chrome .card, body.spl-chrome .spl-card, body.spl-chrome .panel { background:rgba(28,26,23,0.72) !important; }",
+      "body.spl-chrome input, body.spl-chrome textarea, body.spl-chrome select { background:#1c1a17 !important; color:#ffffff !important; border-color:#f5c85a !important; }",
+      "body.spl-chrome pre, body.spl-chrome code { background:#1c1a17 !important; color:#ffffff !important; }",
+    ].join("");
+    document.head.appendChild(s);
+  }
+
+  night();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inject);
   else inject();
 })();
