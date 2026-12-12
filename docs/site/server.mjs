@@ -13,6 +13,7 @@ import { readSiteFile } from "./lib/lab-header.mjs";
 import { bootRest, fromRest, fromRestGzip } from "./lib/phi_rest.mjs";
 import { sweep, realFs } from "./api/lib/log-rotate.mjs";
 import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
+import { assessDestination, sitePqDecision, sitePqEnabled } from "./api/lib/pq-sentinels-gate.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -525,6 +526,23 @@ const server = http.createServer(async (req, res) => {
       });
       return res.end();
     }
+    const pq = sitePqDecision({
+      path: url.pathname,
+      headers: req.headers,
+    });
+    if (pq && pq.ok === false) {
+      res.writeHead(403, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+      });
+      res.end(JSON.stringify({
+        ok: false,
+        error: pq.reason,
+        fail_closed: true,
+        module_certificate: null,
+      }));
+      return;
+    }
     const rewritten = siteRewrite(url.pathname);
     if (rewritten) {
       url.pathname = rewritten;
@@ -549,9 +567,18 @@ const server = http.createServer(async (req, res) => {
         if (req.headers[name]) hopIn[name] = req.headers[name];
       }
       if (!hopIn["content-type"]) hopIn["content-type"] = "application/json";
+      const tollDest = tollUrl(tollName);
+      if (sitePqEnabled()) {
+        const edge = assessDestination(tollDest);
+        if (!edge.ok) {
+          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.end(JSON.stringify({ ok: false, error: "egress_blocked", fail_closed: true, module_certificate: null }));
+          return;
+        }
+      }
       let up;
       try {
-        up = await fetch(tollUrl(tollName), {
+        up = await fetch(tollDest, {
           method: req.method,
           headers: hopIn,
           body: req.method === "POST" ? raw : undefined,
@@ -612,6 +639,14 @@ const server = http.createServer(async (req, res) => {
       const classicStore = (process.env.LAB_AGENT_URL || "https://spl-lab-agent.fly.dev").replace(/\/$/, "");
       const callStore = (process.env.LAB_CALLS_URL || "https://spl-lab-agent2.fly.dev").replace(/\/$/, "");
       const store = callVerbs.includes(url.pathname) ? callStore : classicStore;
+      if (sitePqEnabled()) {
+        const edge = assessDestination(store);
+        if (!edge.ok) {
+          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.end(JSON.stringify({ ok: false, error: "egress_blocked", fail_closed: true, module_certificate: null }));
+          return;
+        }
+      }
       const chunks = [];
       for await (const c of req) chunks.push(c);
       const raw = Buffer.concat(chunks);
@@ -661,7 +696,15 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === "/healthz" || url.pathname === "/api/healthz") {
       const body = attachNca(
-        { ok: true, host: "fly", app: process.env.FLY_APP_NAME || "slidphilabs", at: new Date().toISOString() },
+        {
+          ok: true,
+          host: "fly",
+          app: process.env.FLY_APP_NAME || "slidphilabs",
+          at: new Date().toISOString(),
+          pq_sentinels: sitePqEnabled(),
+          pq_enforced: sitePqEnabled() ? ["TRAFFIC", "EDGE"] : [],
+          module_certificate: null,
+        },
         "health", { ok: true }
       );
       res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders() });
