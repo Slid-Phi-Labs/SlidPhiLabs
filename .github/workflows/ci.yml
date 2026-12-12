@@ -16,11 +16,10 @@ jobs:
         with:
           username: ${{ vars.DOCKER_USER }}
           password: ${{ secrets.DOCKER_PAT }}
+      # Run 49020766708 failed: Docker Cloud builder ceedotrock/slidphi hit concurrent build limit 0.
+      # The runner builder can still push the image.
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
-        with:
-          driver: cloud
-          endpoint: "ceedotrock/slidphi"
       - name: Build and push site
         uses: docker/build-push-action@v6
         with:
