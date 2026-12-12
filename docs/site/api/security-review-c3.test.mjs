@@ -54,15 +54,34 @@ function receipt({ to = PAY_TO, asset = ASSET, amount, status = "0x1" }) {
 }
 
 let rpcCalls = [];
+let currentRef = "";
 function installRpc(receiptsByHash) {
   rpcCalls = [];
   globalThis.fetch = async (_url, opts) => {
     const { method, params } = JSON.parse(opts.body);
     rpcCalls.push(method);
+    if (method === "eth_getTransactionByHash") {
+      // M3: the fake tx carries the current challenge reference in its
+      // input data, as an EIP-3009 nonce would.
+      return { json: async () => ({ result: { input: "0x" + currentRef } }) };
+    }
     assert.equal(method, "eth_getTransactionReceipt");
     const h = String(params[0]).toLowerCase();
     return { json: async () => ({ result: receiptsByHash[h] ?? null }) };
   };
+}
+
+/** M3: fetch a fresh signed per-challenge reference from a 402. */
+async function freshReference() {
+  const m = mockRes();
+  await handler({ method: "POST", headers: {}, query: {}, url: "/api/x402-products",
+    body: { sku: "rider-solo", email: "buyer@example.com" } }, m.res);
+  assert.equal(m.res.statusCode, 402);
+  const base = (m.json().accepts || []).find((a) => String(a.network).includes("8453"));
+  const token = base?.extra?.reference;
+  assert.ok(token, "402 must carry a signed reference");
+  const payload = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString("utf8"));
+  return { token, ref: payload.ref };
 }
 
 async function quoteNeed() {
@@ -76,8 +95,10 @@ async function quoteNeed() {
 }
 
 async function buy(payload) {
+  const { token, ref } = await freshReference();
+  currentRef = ref;
   const m = mockRes();
-  await handler({ method: "POST", headers: { "x-payment": proofB64({ x402Version: 1, network: "eip155:8453", payload }) }, query: {}, url: "/api/x402-products",
+  await handler({ method: "POST", headers: { "x-payment": proofB64({ x402Version: 1, network: "eip155:8453", reference: token, payload }) }, query: {}, url: "/api/x402-products",
     body: { sku: "rider-solo", email: "buyer@example.com" } }, m.res);
   return { status: m.res.statusCode, json: m.json() };
 }

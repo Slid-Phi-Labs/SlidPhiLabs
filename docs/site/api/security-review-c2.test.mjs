@@ -16,6 +16,7 @@ process.env.X402_ASSET = "USDCMint1111111111111111111111111111111111";
 process.env.X402_NETWORK = "solana-mainnet-beta";
 process.env.SOLANA_RPC_URL = "https://rpc.example.invalid";
 process.env.X402_DEV_BYPASS = "0";
+process.env.X402_CLAIM_SECRET = "test-claim-secret-c2-m3-long-enough";
 delete process.env.X402_PAY_TO_BASE;
 delete process.env.NOTION_TOKEN;
 
@@ -38,16 +39,24 @@ function proofB64(proof) {
   return Buffer.from(JSON.stringify(proof)).toString("base64");
 }
 
-/** Build a getTransaction envelope paying `amount` of `mint` to `to`. */
-function txEnvelope({ to, mint, amount, from = "Payer11111111111111111111111111111111111" }) {
-  return {
+/** Build a getTransaction envelope paying `amount` of `mint` to `to`.
+ * With `ref`, adds a memo instruction carrying the reference id (M3). */
+function txEnvelope({ to, mint, amount, ref, from = "Payer11111111111111111111111111111111111" }) {
+  const env = {
     meta: {
       err: null,
       preTokenBalances: [{ accountIndex: 1, mint, owner: to, uiTokenAmount: { amount: "0" } }],
       postTokenBalances: [{ accountIndex: 1, mint, owner: to, uiTokenAmount: { amount: String(amount) } }],
     },
-    transaction: { message: { accountKeys: [from, to] } },
+    transaction: { message: { accountKeys: [from, to], instructions: [] } },
   };
+  if (ref) {
+    env.transaction.message.instructions.push({
+      programId: "MemoSq4gqABAXKb96qnH8TysNcWxMyWC5XgDLGmfcHr",
+      parsed: { info: { memo: `spl-x402:${ref}` } },
+    });
+  }
+  return env;
 }
 
 /**
@@ -90,6 +99,20 @@ async function quoteNeed() {
   const sol = (m.json().accepts || []).find((a) => String(a.network).includes("solana"));
   assert.ok(sol, "solana accept present");
   return BigInt(sol.maxAmountRequired);
+}
+
+/** M3: fetch a fresh signed per-challenge reference (and its id) from
+ * a 402, for signature-only proofs. */
+async function freshReference() {
+  const m = mockRes();
+  await handler({ method: "POST", headers: {}, query: {}, url: "/api/x402-suite",
+    body: { product: "auto", op: "compress", bytes: 20e9, data_class: "text" } }, m.res);
+  assert.equal(m.res.statusCode, 402);
+  const sol = (m.json().accepts || []).find((a) => String(a.network).includes("solana"));
+  const token = sol?.extra?.reference;
+  assert.ok(token, "402 must carry a signed reference");
+  const payload = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString("utf8"));
+  return { token, ref: payload.ref };
 }
 
 async function pay({ proof, calls }) {
@@ -145,26 +168,30 @@ test("C2: unconfirmed payment is NEVER accepted (no optimistic accept; getTransa
 
 test("C2: sendTransaction error + client signature that never confirms is rejected", async () => {
   const s = sig();
-  installRpc({ sendSig: null, sendError: "blockhash not found", statuses: [UNCONFIRMED], txBySig: {} });
-  const r = await pay({ proof: { x402Version: 1, network: "solana-mainnet-beta", payload: { serializedTransaction: "AAAA", signature: s } } });
+  const { token, ref } = await freshReference();
+  installRpc({ sendSig: null, sendError: "blockhash not found", statuses: [UNCONFIRMED], txBySig: { [s]: txEnvelope({ to: PAY_TO, mint: MINT, amount: NEED, ref }) } });
+  const r = await pay({ proof: { x402Version: 1, network: "solana-mainnet-beta", reference: token, payload: { serializedTransaction: "AAAA", signature: s } } });
   assert.equal(r.status, 402, "old code optimistically accepted this after ~6s");
 });
 
 test("C2: already-submitted tx (send error + client sig) that confirms AND pays correctly still works", async () => {
   const s = sig();
-  installRpc({ sendSig: null, sendError: "already processed", statuses: [CONFIRMED], txBySig: { [s]: txEnvelope({ to: PAY_TO, mint: MINT, amount: NEED }) } });
-  const r = await pay({ proof: { x402Version: 1, network: "solana-mainnet-beta", payload: { serializedTransaction: "AAAA", signature: s } } });
+  const { token, ref } = await freshReference();
+  installRpc({ sendSig: null, sendError: "already processed", statuses: [CONFIRMED], txBySig: { [s]: txEnvelope({ to: PAY_TO, mint: MINT, amount: NEED, ref }) } });
+  const r = await pay({ proof: { x402Version: 1, network: "solana-mainnet-beta", reference: token, payload: { serializedTransaction: "AAAA", signature: s } } });
   assert.equal(r.status, 200, JSON.stringify(r.json).slice(0, 300));
 });
 
 test("C2: signature-only proof for a confirmed correct tx is accepted; unconfirmed sig-only is rejected", async () => {
   const s1 = sig();
-  installRpc({ sendSig: null, statuses: [CONFIRMED], txBySig: { [s1]: txEnvelope({ to: PAY_TO, mint: MINT, amount: NEED }) } });
-  const ok = await pay({ proof: { x402Version: 1, network: "solana-mainnet-beta", payload: { signature: s1 } } });
+  const ref1 = await freshReference();
+  installRpc({ sendSig: null, statuses: [CONFIRMED], txBySig: { [s1]: txEnvelope({ to: PAY_TO, mint: MINT, amount: NEED, ref: ref1.ref }) } });
+  const ok = await pay({ proof: { x402Version: 1, network: "solana-mainnet-beta", reference: ref1.token, payload: { signature: s1 } } });
   assert.equal(ok.status, 200, JSON.stringify(ok.json).slice(0, 300));
 
   const s2 = sig();
+  const ref2 = await freshReference();
   installRpc({ sendSig: null, statuses: [UNCONFIRMED], txBySig: {} });
-  const no = await pay({ proof: { x402Version: 1, network: "solana-mainnet-beta", payload: { signature: s2 } } });
+  const no = await pay({ proof: { x402Version: 1, network: "solana-mainnet-beta", reference: ref2.token, payload: { signature: s2 } } });
   assert.equal(no.status, 402);
 });

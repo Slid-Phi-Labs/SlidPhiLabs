@@ -23,6 +23,14 @@ import {
   consumePaymentTx,
   alreadyUsedResponse,
 } from "./lib/x402-spent-ledger.mjs";
+import {
+  issuePaymentReference,
+  verifyPaymentReference,
+  referenceFromProof,
+  txContainsMemo,
+  txInputContainsReference,
+  consumePaymentReference,
+} from "./lib/x402-reference.mjs";
 
 const DB = (
   process.env.NOTION_GROK_NOTES_DB ||
@@ -112,7 +120,7 @@ function centsToRawAmount(cents, decimals) {
   return whole.toString();
 }
 
-function buildAccepts(quote) {
+function buildAccepts(quote, { email } = {}) {
   const sol = networkConfig();
   const base = baseConfig();
   const extra = {
@@ -121,6 +129,16 @@ function buildAccepts(quote) {
     quote: quote.breakdown,
     service: "SPL Pay Per Suite",
     human_checkout: "https://www.slidphilabs.com/pps",
+  };
+  // M3: per-challenge signed references, one per rail (see x402-reference.mjs).
+  const refFor = (network) => {
+    const issued = issuePaymentReference({
+      resource: "spl-pay-per-suite",
+      amount_cents: quote.amount_cents,
+      network,
+      email,
+    });
+    return issued.ok ? issued.token : null;
   };
   const accepts = [];
   if (sol.enabled || sol.payTo) {
@@ -133,7 +151,7 @@ function buildAccepts(quote) {
       resource: "spl-pay-per-suite",
       description: `SPL Pay Per Suite | $${quote.amount_display} | Solana USDC`,
       mimeType: "application/json",
-      extra: { ...extra, chain: "solana" },
+      extra: { ...extra, chain: "solana", reference: refFor(sol.network) },
     });
   }
   if (base.enabled) {
@@ -146,7 +164,7 @@ function buildAccepts(quote) {
       resource: "spl-pay-per-suite",
       description: `SPL Pay Per Suite | $${quote.amount_display} | Base USDC`,
       mimeType: "application/json",
-      extra: { ...extra, chain: "base", eip3009: true },
+      extra: { ...extra, chain: "base", eip3009: true, reference: refFor(base.network) },
     });
   }
   if (!accepts.length) {
@@ -246,7 +264,7 @@ function solanaReceivedAmount(tx, { payTo, mint }) {
  * inspection, so a signature for a nonexistent or wrong-payment tx can
  * never pass. Never accept an unconfirmed payment.
  */
-async function verifySolanaPayment(proof, expected) {
+async function verifySolanaPayment(proof, expected, { email } = {}) {
   const { rpc, payTo, asset } = networkConfig();
   if (!payTo) {
     return { ok: false, reason: "X402_PAY_TO not configured on server" };
@@ -258,6 +276,7 @@ async function verifySolanaPayment(proof, expected) {
   const sigOnly = proof?.payload?.signature || proof?.payload?.txSignature;
 
   let signature = null;
+  let needReference = false;
   if (ser && !String(ser).startsWith("0x")) {
     try {
       signature = await solanaRpc(rpc, "sendTransaction", [
@@ -267,11 +286,28 @@ async function verifySolanaPayment(proof, expected) {
     } catch (e) {
       if (!sigOnly) return { ok: false, reason: `sendTransaction failed: ${String(e.message || e)}` };
       signature = sigOnly;
+      needReference = true;
     }
   } else if (sigOnly && !String(sigOnly).startsWith("0x")) {
     signature = sigOnly;
+    needReference = true;
   }
   if (!signature) return { ok: false, reason: "no serializedTransaction or signature in payment payload" };
+
+  // M3: signature-only proofs must carry a signed per-challenge
+  // reference whose id appears in a memo (see x402-products.js).
+  let verifiedRef = null;
+  if (needReference) {
+    const refToken = referenceFromProof(proof);
+    if (!refToken) return { ok: false, reason: "payment_reference_required", signature };
+    verifiedRef = verifyPaymentReference(refToken, {
+      resource: expected.resource,
+      amount_cents: Number(expected.extra?.amount_cents) || 0,
+      network: expected.network,
+      email,
+    });
+    if (!verifiedRef.ok) return { ok: false, reason: verifiedRef.reason, signature };
+  }
 
   let confirmed = false;
   for (let i = 0; i < 12; i++) {
@@ -295,6 +331,9 @@ async function verifySolanaPayment(proof, expected) {
   if (paid < need) {
     return { ok: false, reason: `USDC to payTo insufficient: got ${paid} need ${need}`, signature };
   }
+  if (verifiedRef && !txContainsMemo(tx, verifiedRef.payload.ref)) {
+    return { ok: false, reason: "payment_reference_missing_from_tx", signature };
+  }
   return {
     ok: true,
     signature,
@@ -302,6 +341,7 @@ async function verifySolanaPayment(proof, expected) {
     amount: paid.toString(),
     payTo,
     asset,
+    referenceRef: verifiedRef ? verifiedRef.payload.ref : null,
   };
 }
 
@@ -409,7 +449,7 @@ async function ethRpc(rpc, method, params) {
   return data.result;
 }
 
-async function verifyBasePayment(proof, expected) {
+async function verifyBasePayment(proof, expected, { email } = {}) {
   const base = baseConfig();
   if (!base.payTo) return { ok: false, reason: "X402_PAY_TO_BASE not configured" };
   const asset = (expected.asset || base.asset).toLowerCase();
@@ -427,6 +467,17 @@ async function verifyBasePayment(proof, expected) {
   if (!txHash || !String(txHash).startsWith("0x")) {
     return { ok: false, reason: "Base requires payload.transaction tx hash" };
   }
+  // M3: signed per-challenge reference required; its id must appear in
+  // the transaction input data (EIP-3009 nonce).
+  const refToken = referenceFromProof(proof);
+  if (!refToken) return { ok: false, reason: "payment_reference_required", signature: txHash };
+  const verifiedRef = verifyPaymentReference(refToken, {
+    resource: expected.resource,
+    amount_cents: Number(expected.extra?.amount_cents) || 0,
+    network: expected.network,
+    email,
+  });
+  if (!verifiedRef.ok) return { ok: false, reason: verifiedRef.reason, signature: txHash };
   let receipt = null;
   for (let i = 0; i < 8; i++) {
     receipt = await ethRpc(base.rpc, "eth_getTransactionReceipt", [txHash]);
@@ -446,7 +497,11 @@ async function verifyBasePayment(proof, expected) {
   if (paid < need) {
     return { ok: false, reason: `USDC to payTo insufficient: ${paid} < ${need}`, signature: txHash };
   }
-  return { ok: true, signature: txHash, network: BASE_NETWORK, payTo: base.payTo, asset: base.asset };
+  const tx = await ethRpc(base.rpc, "eth_getTransactionByHash", [txHash]).catch(() => null);
+  if (!tx || !txInputContainsReference(tx, verifiedRef.payload.ref)) {
+    return { ok: false, reason: "payment_reference_not_in_tx", signature: txHash };
+  }
+  return { ok: true, signature: txHash, network: BASE_NETWORK, payTo: base.payTo, asset: base.asset, referenceRef: verifiedRef.payload.ref };
 }
 
 function selectAccept(proof, requirements) {
@@ -471,11 +526,11 @@ function selectAccept(proof, requirements) {
   return accepts[0];
 }
 
-async function verifyPayment(proof, requirements) {
+async function verifyPayment(proof, requirements, { email } = {}) {
   const expected = selectAccept(proof, requirements);
   if (!expected) return { ok: false, reason: "no accepts" };
-  if (isBaseNetwork(expected.network)) return verifyBasePayment(proof, expected);
-  return verifySolanaPayment(proof, expected);
+  if (isBaseNetwork(expected.network)) return verifyBasePayment(proof, expected, { email });
+  return verifySolanaPayment(proof, expected, { email });
 }
 
 export default async function handler(req, res) {
@@ -507,7 +562,7 @@ export default async function handler(req, res) {
   const tool = clean(body.tool || product, 40);
 
   const quote = computeQuote({ product, dataClass, op, bytes });
-  const requirements = buildAccepts(quote);
+  const requirements = buildAccepts(quote, { email });
   const accept0 = requirements.accepts?.[0];
   // Either rail is enough to take payment: Solana (X402_PAY_TO) or Base (X402_PAY_TO_BASE).
   const payTo = networkConfig().payTo || (baseConfig().enabled ? baseConfig().payTo : "");
@@ -557,7 +612,7 @@ export default async function handler(req, res) {
       return json(res, 400, { error: "Invalid X-PAYMENT header (expected base64 JSON proof)" });
     }
     try {
-      paymentResult = await verifyPayment(proof, requirements);
+      paymentResult = await verifyPayment(proof, requirements, { email });
     } catch (e) {
       return json(res, 402, {
         ...requirements,
@@ -586,6 +641,15 @@ export default async function handler(req, res) {
   }
 
   const id = jobId();
+  // M3: consume the per-challenge reference exactly once, before granting.
+  if (paymentResult.referenceRef) {
+    const refSpent = consumePaymentReference(paymentResult.referenceRef, {
+      endpoint: "x402-suite", network: paymentResult.network || null,
+    });
+    if (!refSpent.ok) {
+      return json(res, 409, { ...requirements, error: "Payment already used", reason: refSpent.reason });
+    }
+  }
   const spent = consumePaymentTx(paymentResult.signature, {
     endpoint: "x402-suite",
     ref: id,
