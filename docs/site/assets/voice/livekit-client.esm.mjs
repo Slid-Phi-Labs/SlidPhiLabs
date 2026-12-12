@@ -9364,25 +9364,25 @@ function requireSdp() {
  rtcpParameters.reducedSize = rsize.length > 0;
  rtcpParameters.compound = rsize.length === 0;
 
- // parses the rtcp-mux attrbute.
- // Note that Edge does not support unmuxed RTCP.
- const mux = SDPUtils.matchPrefix(mediaSection, 'a=rtcp-mux');
- rtcpParameters.mux = mux.length > 0;
- return rtcpParameters;
- };
- SDPUtils.writeRtcpParameters = function (rtcpParameters) {
- let sdp = '';
- if (rtcpParameters.reducedSize) {
- sdp += 'a=rtcp-rsize\r\n';
- }
- if (rtcpParameters.mux) {
- sdp += 'a=rtcp-mux\r\n';
- }
- if (rtcpParameters.ssrc !== undefined && rtcpParameters.cname) {
- sdp += 'a=ssrc:' + rtcpParameters.ssrc + ' cname:' + rtcpParameters.cname + '\r\n';
- }
- return sdp;
- };
+      // parses the rtcp-mux attrbute.
+      // Note that Edge does not support unmuxed RTCP.
+      const mux = SDPUtils.matchPrefix(mediaSection, 'a=rtcp-mux');
+      rtcpParameters.mux = mux.length > 0;
+      return rtcpParameters;
+    };
+    SDPUtils.writeRtcpParameters = function (rtcpParameters) {
+      let sdp = '';
+      if (rtcpParameters.reducedSize) {
+        sdp += 'a=rtcp-rsize\r\n';
+      }
+      if (rtcpParameters.mux) {
+        sdp += 'a=rtcp-mux\r\n';
+      }
+      if (rtcpParameters.ssrc !== undefined && rtcpParameters.cname) {
+        sdp += 'a=ssrc:' + rtcpParameters.ssrc + ' cname:' + rtcpParameters.cname + '\r\n';
+      }
+      return sdp;
+    };
 
  // parses either a=msid: or a=ssrc:... msid lines and returns
  // the id of the MediaStream and MediaStreamTrack.
@@ -16411,470 +16411,470 @@ function getDefaultDegradationPreference(track) {
 
 const refreshSubscribedCodecAfterNewCodec = 5000;
 class LocalVideoTrack extends LocalTrack {
- get sender() {
- return this._sender;
- }
- set sender(sender) {
- this._sender = sender;
- if (this.degradationPreference) {
- this.setDegradationPreference(this.degradationPreference);
- }
- }
- /**
- *
- * @param mediaTrack
- * @param constraints MediaTrackConstraints that are being used when restarting or reacquiring tracks
- * @param userProvidedTrack Signals to the SDK whether or not the mediaTrack should be managed (i.e. released and reacquired) internally by the SDK
- */
- constructor(mediaTrack, constraints) {
- let userProvidedTrack = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
- let loggerOptions = arguments.length > 3 ? arguments[3] : undefined;
- super(mediaTrack, Track.Kind.Video, constraints, userProvidedTrack, loggerOptions);
- /* @internal */
- this.simulcastCodecs = new Map();
- this.degradationPreference = 'balanced';
- this.monitorSender = () => __awaiter(this, void 0, void 0, function* () {
- if (!this.sender) {
- this._currentBitrate = 0;
- return;
- }
- let stats;
- try {
- stats = yield this.getSenderStats();
- } catch (e) {
- this.log.error('could not get audio sender stats', Object.assign(Object.assign({}, this.logContext), {
- error: e
- }));
- return;
- }
- const statsMap = new Map(stats.map(s => [s.rid, s]));
- if (this.prevStats) {
- let totalBitrate = 0;
- statsMap.forEach((s, key) => {
- var _a;
- const prev = (_a = this.prevStats) === null || _a === void 0 ? void 0 : _a.get(key);
- totalBitrate += computeBitrate(s, prev);
- });
- this._currentBitrate = totalBitrate;
- }
- this.prevStats = statsMap;
- });
- this.senderLock = new _();
- }
- get isSimulcast() {
- if (this.sender && this.sender.getParameters().encodings.length > 1) {
- return true;
- }
- return false;
- }
- /* @internal */
- startMonitor(signalClient) {
- var _a;
- this.signalClient = signalClient;
- if (!isWeb()) {
- return;
- }
- // save original encodings
- // TODO : merge simulcast tracks stats
- const params = (_a = this.sender) === null || _a === void 0 ? void 0 : _a.getParameters();
- if (params) {
- this.encodings = params.encodings;
- }
- if (this.monitorInterval) {
- return;
- }
- this.monitorInterval = setInterval(() => {
- this.monitorSender();
- }, monitorFrequency);
- }
- stop() {
- this._mediaStreamTrack.getConstraints();
- this.simulcastCodecs.forEach(trackInfo => {
- trackInfo.mediaStreamTrack.stop();
- });
- super.stop();
- }
- pauseUpstream() {
- const _super = Object.create(null, {
- pauseUpstream: {
- get: () => super.pauseUpstream
- }
- });
- return __awaiter(this, void 0, void 0, function* () {
- var _a, e_1, _b, _c;
- var _d;
- yield _super.pauseUpstream.call(this);
- try {
- for (var _e = true, _f = __asyncValues(this.simulcastCodecs.values()), _g; _g = yield _f.next(), _a = _g.done, !_a; _e = true) {
- _c = _g.value;
- _e = false;
- const sc = _c;
- yield (_d = sc.sender) === null || _d === void 0 ? void 0 : _d.replaceTrack(null);
- }
- } catch (e_1_1) {
- e_1 = {
- error: e_1_1
- };
- } finally {
- try {
- if (!_e && !_a && (_b = _f.return)) yield _b.call(_f);
- } finally {
- if (e_1) throw e_1.error;
- }
- }
- });
- }
- resumeUpstream() {
- const _super = Object.create(null, {
- resumeUpstream: {
- get: () => super.resumeUpstream
- }
- });
- return __awaiter(this, void 0, void 0, function* () {
- var _a, e_2, _b, _c;
- var _d;
- yield _super.resumeUpstream.call(this);
- try {
- for (var _e = true, _f = __asyncValues(this.simulcastCodecs.values()), _g; _g = yield _f.next(), _a = _g.done, !_a; _e = true) {
- _c = _g.value;
- _e = false;
- const sc = _c;
- yield (_d = sc.sender) === null || _d === void 0 ? void 0 : _d.replaceTrack(sc.mediaStreamTrack);
- }
- } catch (e_2_1) {
- e_2 = {
- error: e_2_1
- };
- } finally {
- try {
- if (!_e && !_a && (_b = _f.return)) yield _b.call(_f);
- } finally {
- if (e_2) throw e_2.error;
- }
- }
- });
- }
- mute() {
- const _super = Object.create(null, {
- mute: {
- get: () => super.mute
- }
- });
- return __awaiter(this, void 0, void 0, function* () {
- const unlock = yield this.muteLock.lock();
- try {
- if (this.isMuted) {
- this.log.debug('Track already muted', this.logContext);
- return this;
- }
- if (this.source === Track.Source.Camera && !this.isUserProvided) {
- this.log.debug('stopping camera track', this.logContext);
- // also stop the track, so that camera indicator is turned off
- this._mediaStreamTrack.stop();
- }
- yield _super.mute.call(this);
- return this;
- } finally {
- unlock();
- }
- });
- }
- unmute() {
- const _super = Object.create(null, {
- unmute: {
- get: () => super.unmute
- }
- });
- return __awaiter(this, void 0, void 0, function* () {
- const unlock = yield this.muteLock.lock();
- try {
- if (!this.isMuted) {
- this.log.debug('Track already unmuted', this.logContext);
- return this;
- }
- if (this.source === Track.Source.Camera && !this.isUserProvided) {
- this.log.debug('reacquiring camera track', this.logContext);
- yield this.restartTrack();
- }
- yield _super.unmute.call(this);
- return this;
- } finally {
- unlock();
- }
- });
- }
- setTrackMuted(muted) {
- super.setTrackMuted(muted);
- for (const sc of this.simulcastCodecs.values()) {
- sc.mediaStreamTrack.enabled = !muted;
- }
- }
- getSenderStats() {
- return __awaiter(this, void 0, void 0, function* () {
- var _a;
- if (!((_a = this.sender) === null || _a === void 0 ? void 0 : _a.getStats)) {
- return [];
- }
- const items = [];
- const stats = yield this.sender.getStats();
- stats.forEach(v => {
- var _a;
- if (v.type === 'outbound-rtp') {
- const vs = {
- type: 'video',
- streamId: v.id,
- frameHeight: v.frameHeight,
- frameWidth: v.frameWidth,
- framesPerSecond: v.framesPerSecond,
- framesSent: v.framesSent,
- firCount: v.firCount,
- pliCount: v.pliCount,
- nackCount: v.nackCount,
- packetsSent: v.packetsSent,
- bytesSent: v.bytesSent,
- qualityLimitationReason: v.qualityLimitationReason,
- qualityLimitationDurations: v.qualityLimitationDurations,
- qualityLimitationResolutionChanges: v.qualityLimitationResolutionChanges,
- rid: (_a = v.rid) !== null && _a !== void 0 ? _a : v.id,
- retransmittedPacketsSent: v.retransmittedPacketsSent,
- targetBitrate: v.targetBitrate,
- timestamp: v.timestamp
- };
- // locate the appropriate remote-inbound-rtp item
- const r = stats.get(v.remoteId);
- if (r) {
- vs.jitter = r.jitter;
- vs.packetsLost = r.packetsLost;
- vs.roundTripTime = r.roundTripTime;
- }
- items.push(vs);
- }
- });
- // make sure highest res layer is always first
- items.sort((a, b) => {
- var _a, _b;
- return ((_a = b.frameWidth) !== null && _a !== void 0 ? _a : 0) - ((_b = a.frameWidth) !== null && _b !== void 0 ? _b : 0);
- });
- return items;
- });
- }
- setPublishingQuality(maxQuality) {
- const qualities = [];
- for (let q = VideoQuality.LOW; q <= VideoQuality.HIGH; q += 1) {
- qualities.push(new SubscribedQuality({
- quality: q,
- enabled: q <= maxQuality
- }));
- }
- this.log.debug("setting publishing quality. max quality ".concat(maxQuality), this.logContext);
- this.setPublishingLayers(qualities);
- }
- restartTrack(options) {
- return __awaiter(this, void 0, void 0, function* () {
- var _a, e_3, _b, _c;
- var _d;
- let constraints;
- if (options) {
- const streamConstraints = constraintsForOptions({
- video: options
- });
- if (typeof streamConstraints.video !== 'boolean') {
- constraints = streamConstraints.video;
- }
- }
- yield this.restart(constraints);
- try {
- for (var _e = true, _f = __asyncValues(this.simulcastCodecs.values()), _g; _g = yield _f.next(), _a = _g.done, !_a; _e = true) {
- _c = _g.value;
- _e = false;
- const sc = _c;
- if (sc.sender && ((_d = sc.sender.transport) === null || _d === void 0 ? void 0 : _d.state) !== 'closed') {
- sc.mediaStreamTrack = this.mediaStreamTrack.clone();
- yield sc.sender.replaceTrack(sc.mediaStreamTrack);
- }
- }
- } catch (e_3_1) {
- e_3 = {
- error: e_3_1
- };
- } finally {
- try {
- if (!_e && !_a && (_b = _f.return)) yield _b.call(_f);
- } finally {
- if (e_3) throw e_3.error;
- }
- }
- });
- }
- setProcessor(processor_1) {
- const _super = Object.create(null, {
- setProcessor: {
- get: () => super.setProcessor
- }
- });
- return __awaiter(this, arguments, void 0, function (processor) {
- var _this = this;
- let showProcessedStreamLocally = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
- return function* () {
- var _a, e_4, _b, _c;
- var _d, _e;
- yield _super.setProcessor.call(_this, processor, showProcessedStreamLocally);
- if ((_d = _this.processor) === null || _d === void 0 ? void 0 : _d.processedTrack) {
- try {
- for (var _f = true, _g = __asyncValues(_this.simulcastCodecs.values()), _h; _h = yield _g.next(), _a = _h.done, !_a; _f = true) {
- _c = _h.value;
- _f = false;
- const sc = _c;
- yield (_e = sc.sender) === null || _e === void 0 ? void 0 : _e.replaceTrack(_this.processor.processedTrack);
- }
- } catch (e_4_1) {
- e_4 = {
- error: e_4_1
- };
- } finally {
- try {
- if (!_f && !_a && (_b = _g.return)) yield _b.call(_g);
- } finally {
- if (e_4) throw e_4.error;
- }
- }
- }
- }();
- });
- }
- setDegradationPreference(preference) {
- return __awaiter(this, void 0, void 0, function* () {
- this.degradationPreference = preference;
- if (this.sender) {
- try {
- this.log.debug("setting degradationPreference to ".concat(preference), this.logContext);
- const params = this.sender.getParameters();
- params.degradationPreference = preference;
- this.sender.setParameters(params);
- } catch (e) {
- this.log.warn("failed to set degradationPreference", Object.assign({
- error: e
- }, this.logContext));
- }
- }
- });
- }
- addSimulcastTrack(codec, encodings) {
- if (this.simulcastCodecs.has(codec)) {
- this.log.error("".concat(codec, " already added, skipping adding simulcast codec"), this.logContext);
- return;
- }
- const simulcastCodecInfo = {
- codec,
- mediaStreamTrack: this.mediaStreamTrack.clone(),
- sender: undefined,
- encodings
- };
- this.simulcastCodecs.set(codec, simulcastCodecInfo);
- return simulcastCodecInfo;
- }
- setSimulcastTrackSender(codec, sender) {
- const simulcastCodecInfo = this.simulcastCodecs.get(codec);
- if (!simulcastCodecInfo) {
- return;
- }
- simulcastCodecInfo.sender = sender;
- // browser will reenable disabled codec/layers after new codec has been published,
- // so refresh subscribedCodecs after publish a new codec
- setTimeout(() => {
- if (this.subscribedCodecs) {
- this.setPublishingCodecs(this.subscribedCodecs);
- }
- }, refreshSubscribedCodecAfterNewCodec);
- }
- /**
- * @internal
- * Sets codecs that should be publishing, returns new codecs that have not yet
- * been published
- */
- setPublishingCodecs(codecs) {
- return __awaiter(this, void 0, void 0, function* () {
- var _a, codecs_1, codecs_1_1;
- var _b, e_5, _c, _d;
- this.log.debug('setting publishing codecs', Object.assign(Object.assign({}, this.logContext), {
- codecs,
- currentCodec: this.codec
- }));
- // only enable simulcast codec for preference codec setted
- if (!this.codec && codecs.length > 0) {
- yield this.setPublishingLayers(codecs[0].qualities);
- return [];
- }
- this.subscribedCodecs = codecs;
- const newCodecs = [];
- try {
- for (_a = true, codecs_1 = __asyncValues(codecs); codecs_1_1 = yield codecs_1.next(), _b = codecs_1_1.done, !_b; _a = true) {
- _d = codecs_1_1.value;
- _a = false;
- const codec = _d;
- if (!this.codec || this.codec === codec.codec) {
- yield this.setPublishingLayers(codec.qualities);
- } else {
- const simulcastCodecInfo = this.simulcastCodecs.get(codec.codec);
- this.log.debug("try setPublishingCodec for ".concat(codec.codec), Object.assign(Object.assign({}, this.logContext), {
- simulcastCodecInfo
- }));
- if (!simulcastCodecInfo || !simulcastCodecInfo.sender) {
- for (const q of codec.qualities) {
- if (q.enabled) {
- newCodecs.push(codec.codec);
- break;
- }
- }
- } else if (simulcastCodecInfo.encodings) {
- this.log.debug("try setPublishingLayersForSender ".concat(codec.codec), this.logContext);
- yield setPublishingLayersForSender(simulcastCodecInfo.sender, simulcastCodecInfo.encodings, codec.qualities, this.senderLock, this.log, this.logContext);
- }
- }
- }
- } catch (e_5_1) {
- e_5 = {
- error: e_5_1
- };
- } finally {
- try {
- if (!_a && !_b && (_c = codecs_1.return)) yield _c.call(codecs_1);
- } finally {
- if (e_5) throw e_5.error;
- }
- }
- return newCodecs;
- });
- }
- /**
- * @internal
- * Sets layers that should be publishing
- */
- setPublishingLayers(qualities) {
- return __awaiter(this, void 0, void 0, function* () {
- this.log.debug('setting publishing layers', Object.assign(Object.assign({}, this.logContext), {
- qualities
- }));
- if (!this.sender || !this.encodings) {
- return;
- }
- yield setPublishingLayersForSender(this.sender, this.encodings, qualities, this.senderLock, this.log, this.logContext);
- });
- }
- handleAppVisibilityChanged() {
- const _super = Object.create(null, {
- handleAppVisibilityChanged: {
- get: () => super.handleAppVisibilityChanged
- }
- });
- return __awaiter(this, void 0, void 0, function* () {
- yield _super.handleAppVisibilityChanged.call(this);
- if (!isMobile()) return;
- if (this.isInBackground && this.source === Track.Source.Camera) {
- this._mediaStreamTrack.enabled = false;
- }
- });
- }
+  get sender() {
+    return this._sender;
+  }
+  set sender(sender) {
+    this._sender = sender;
+    if (this.degradationPreference) {
+      this.setDegradationPreference(this.degradationPreference);
+    }
+  }
+  /**
+   *
+   * @param mediaTrack
+   * @param constraints MediaTrackConstraints that are being used when restarting or reacquiring tracks
+   * @param userProvidedTrack Signals to the SDK whether or not the mediaTrack should be managed (i.e. released and reacquired) internally by the SDK
+   */
+  constructor(mediaTrack, constraints) {
+    let userProvidedTrack = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+    let loggerOptions = arguments.length > 3 ? arguments[3] : undefined;
+    super(mediaTrack, Track.Kind.Video, constraints, userProvidedTrack, loggerOptions);
+    /* @internal */
+    this.simulcastCodecs = new Map();
+    this.degradationPreference = 'balanced';
+    this.monitorSender = () => __awaiter(this, void 0, void 0, function* () {
+      if (!this.sender) {
+        this._currentBitrate = 0;
+        return;
+      }
+      let stats;
+      try {
+        stats = yield this.getSenderStats();
+      } catch (e) {
+        this.log.error('could not get audio sender stats', Object.assign(Object.assign({}, this.logContext), {
+          error: e
+        }));
+        return;
+      }
+      const statsMap = new Map(stats.map(s => [s.rid, s]));
+      if (this.prevStats) {
+        let totalBitrate = 0;
+        statsMap.forEach((s, key) => {
+          var _a;
+          const prev = (_a = this.prevStats) === null || _a === void 0 ? void 0 : _a.get(key);
+          totalBitrate += computeBitrate(s, prev);
+        });
+        this._currentBitrate = totalBitrate;
+      }
+      this.prevStats = statsMap;
+    });
+    this.senderLock = new _();
+  }
+  get isSimulcast() {
+    if (this.sender && this.sender.getParameters().encodings.length > 1) {
+      return true;
+    }
+    return false;
+  }
+  /* @internal */
+  startMonitor(signalClient) {
+    var _a;
+    this.signalClient = signalClient;
+    if (!isWeb()) {
+      return;
+    }
+    // save original encodings
+    // TODO : merge simulcast tracks stats
+    const params = (_a = this.sender) === null || _a === void 0 ? void 0 : _a.getParameters();
+    if (params) {
+      this.encodings = params.encodings;
+    }
+    if (this.monitorInterval) {
+      return;
+    }
+    this.monitorInterval = setInterval(() => {
+      this.monitorSender();
+    }, monitorFrequency);
+  }
+  stop() {
+    this._mediaStreamTrack.getConstraints();
+    this.simulcastCodecs.forEach(trackInfo => {
+      trackInfo.mediaStreamTrack.stop();
+    });
+    super.stop();
+  }
+  pauseUpstream() {
+    const _super = Object.create(null, {
+      pauseUpstream: {
+        get: () => super.pauseUpstream
+      }
+    });
+    return __awaiter(this, void 0, void 0, function* () {
+      var _a, e_1, _b, _c;
+      var _d;
+      yield _super.pauseUpstream.call(this);
+      try {
+        for (var _e = true, _f = __asyncValues(this.simulcastCodecs.values()), _g; _g = yield _f.next(), _a = _g.done, !_a; _e = true) {
+          _c = _g.value;
+          _e = false;
+          const sc = _c;
+          yield (_d = sc.sender) === null || _d === void 0 ? void 0 : _d.replaceTrack(null);
+        }
+      } catch (e_1_1) {
+        e_1 = {
+          error: e_1_1
+        };
+      } finally {
+        try {
+          if (!_e && !_a && (_b = _f.return)) yield _b.call(_f);
+        } finally {
+          if (e_1) throw e_1.error;
+        }
+      }
+    });
+  }
+  resumeUpstream() {
+    const _super = Object.create(null, {
+      resumeUpstream: {
+        get: () => super.resumeUpstream
+      }
+    });
+    return __awaiter(this, void 0, void 0, function* () {
+      var _a, e_2, _b, _c;
+      var _d;
+      yield _super.resumeUpstream.call(this);
+      try {
+        for (var _e = true, _f = __asyncValues(this.simulcastCodecs.values()), _g; _g = yield _f.next(), _a = _g.done, !_a; _e = true) {
+          _c = _g.value;
+          _e = false;
+          const sc = _c;
+          yield (_d = sc.sender) === null || _d === void 0 ? void 0 : _d.replaceTrack(sc.mediaStreamTrack);
+        }
+      } catch (e_2_1) {
+        e_2 = {
+          error: e_2_1
+        };
+      } finally {
+        try {
+          if (!_e && !_a && (_b = _f.return)) yield _b.call(_f);
+        } finally {
+          if (e_2) throw e_2.error;
+        }
+      }
+    });
+  }
+  mute() {
+    const _super = Object.create(null, {
+      mute: {
+        get: () => super.mute
+      }
+    });
+    return __awaiter(this, void 0, void 0, function* () {
+      const unlock = yield this.muteLock.lock();
+      try {
+        if (this.isMuted) {
+          this.log.debug('Track already muted', this.logContext);
+          return this;
+        }
+        if (this.source === Track.Source.Camera && !this.isUserProvided) {
+          this.log.debug('stopping camera track', this.logContext);
+          // also stop the track, so that camera indicator is turned off
+          this._mediaStreamTrack.stop();
+        }
+        yield _super.mute.call(this);
+        return this;
+      } finally {
+        unlock();
+      }
+    });
+  }
+  unmute() {
+    const _super = Object.create(null, {
+      unmute: {
+        get: () => super.unmute
+      }
+    });
+    return __awaiter(this, void 0, void 0, function* () {
+      const unlock = yield this.muteLock.lock();
+      try {
+        if (!this.isMuted) {
+          this.log.debug('Track already unmuted', this.logContext);
+          return this;
+        }
+        if (this.source === Track.Source.Camera && !this.isUserProvided) {
+          this.log.debug('reacquiring camera track', this.logContext);
+          yield this.restartTrack();
+        }
+        yield _super.unmute.call(this);
+        return this;
+      } finally {
+        unlock();
+      }
+    });
+  }
+  setTrackMuted(muted) {
+    super.setTrackMuted(muted);
+    for (const sc of this.simulcastCodecs.values()) {
+      sc.mediaStreamTrack.enabled = !muted;
+    }
+  }
+  getSenderStats() {
+    return __awaiter(this, void 0, void 0, function* () {
+      var _a;
+      if (!((_a = this.sender) === null || _a === void 0 ? void 0 : _a.getStats)) {
+        return [];
+      }
+      const items = [];
+      const stats = yield this.sender.getStats();
+      stats.forEach(v => {
+        var _a;
+        if (v.type === 'outbound-rtp') {
+          const vs = {
+            type: 'video',
+            streamId: v.id,
+            frameHeight: v.frameHeight,
+            frameWidth: v.frameWidth,
+            framesPerSecond: v.framesPerSecond,
+            framesSent: v.framesSent,
+            firCount: v.firCount,
+            pliCount: v.pliCount,
+            nackCount: v.nackCount,
+            packetsSent: v.packetsSent,
+            bytesSent: v.bytesSent,
+            qualityLimitationReason: v.qualityLimitationReason,
+            qualityLimitationDurations: v.qualityLimitationDurations,
+            qualityLimitationResolutionChanges: v.qualityLimitationResolutionChanges,
+            rid: (_a = v.rid) !== null && _a !== void 0 ? _a : v.id,
+            retransmittedPacketsSent: v.retransmittedPacketsSent,
+            targetBitrate: v.targetBitrate,
+            timestamp: v.timestamp
+          };
+          // locate the appropriate remote-inbound-rtp item
+          const r = stats.get(v.remoteId);
+          if (r) {
+            vs.jitter = r.jitter;
+            vs.packetsLost = r.packetsLost;
+            vs.roundTripTime = r.roundTripTime;
+          }
+          items.push(vs);
+        }
+      });
+      // make sure highest res layer is always first
+      items.sort((a, b) => {
+        var _a, _b;
+        return ((_a = b.frameWidth) !== null && _a !== void 0 ? _a : 0) - ((_b = a.frameWidth) !== null && _b !== void 0 ? _b : 0);
+      });
+      return items;
+    });
+  }
+  setPublishingQuality(maxQuality) {
+    const qualities = [];
+    for (let q = VideoQuality.LOW; q <= VideoQuality.HIGH; q += 1) {
+      qualities.push(new SubscribedQuality({
+        quality: q,
+        enabled: q <= maxQuality
+      }));
+    }
+    this.log.debug("setting publishing quality. max quality ".concat(maxQuality), this.logContext);
+    this.setPublishingLayers(qualities);
+  }
+  restartTrack(options) {
+    return __awaiter(this, void 0, void 0, function* () {
+      var _a, e_3, _b, _c;
+      var _d;
+      let constraints;
+      if (options) {
+        const streamConstraints = constraintsForOptions({
+          video: options
+        });
+        if (typeof streamConstraints.video !== 'boolean') {
+          constraints = streamConstraints.video;
+        }
+      }
+      yield this.restart(constraints);
+      try {
+        for (var _e = true, _f = __asyncValues(this.simulcastCodecs.values()), _g; _g = yield _f.next(), _a = _g.done, !_a; _e = true) {
+          _c = _g.value;
+          _e = false;
+          const sc = _c;
+          if (sc.sender && ((_d = sc.sender.transport) === null || _d === void 0 ? void 0 : _d.state) !== 'closed') {
+            sc.mediaStreamTrack = this.mediaStreamTrack.clone();
+            yield sc.sender.replaceTrack(sc.mediaStreamTrack);
+          }
+        }
+      } catch (e_3_1) {
+        e_3 = {
+          error: e_3_1
+        };
+      } finally {
+        try {
+          if (!_e && !_a && (_b = _f.return)) yield _b.call(_f);
+        } finally {
+          if (e_3) throw e_3.error;
+        }
+      }
+    });
+  }
+  setProcessor(processor_1) {
+    const _super = Object.create(null, {
+      setProcessor: {
+        get: () => super.setProcessor
+      }
+    });
+    return __awaiter(this, arguments, void 0, function (processor) {
+      var _this = this;
+      let showProcessedStreamLocally = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+      return function* () {
+        var _a, e_4, _b, _c;
+        var _d, _e;
+        yield _super.setProcessor.call(_this, processor, showProcessedStreamLocally);
+        if ((_d = _this.processor) === null || _d === void 0 ? void 0 : _d.processedTrack) {
+          try {
+            for (var _f = true, _g = __asyncValues(_this.simulcastCodecs.values()), _h; _h = yield _g.next(), _a = _h.done, !_a; _f = true) {
+              _c = _h.value;
+              _f = false;
+              const sc = _c;
+              yield (_e = sc.sender) === null || _e === void 0 ? void 0 : _e.replaceTrack(_this.processor.processedTrack);
+            }
+          } catch (e_4_1) {
+            e_4 = {
+              error: e_4_1
+            };
+          } finally {
+            try {
+              if (!_f && !_a && (_b = _g.return)) yield _b.call(_g);
+            } finally {
+              if (e_4) throw e_4.error;
+            }
+          }
+        }
+      }();
+    });
+  }
+  setDegradationPreference(preference) {
+    return __awaiter(this, void 0, void 0, function* () {
+      this.degradationPreference = preference;
+      if (this.sender) {
+        try {
+          this.log.debug("setting degradationPreference to ".concat(preference), this.logContext);
+          const params = this.sender.getParameters();
+          params.degradationPreference = preference;
+          this.sender.setParameters(params);
+        } catch (e) {
+          this.log.warn("failed to set degradationPreference", Object.assign({
+            error: e
+          }, this.logContext));
+        }
+      }
+    });
+  }
+  addSimulcastTrack(codec, encodings) {
+    if (this.simulcastCodecs.has(codec)) {
+      this.log.error("".concat(codec, " already added, skipping adding simulcast codec"), this.logContext);
+      return;
+    }
+    const simulcastCodecInfo = {
+      codec,
+      mediaStreamTrack: this.mediaStreamTrack.clone(),
+      sender: undefined,
+      encodings
+    };
+    this.simulcastCodecs.set(codec, simulcastCodecInfo);
+    return simulcastCodecInfo;
+  }
+  setSimulcastTrackSender(codec, sender) {
+    const simulcastCodecInfo = this.simulcastCodecs.get(codec);
+    if (!simulcastCodecInfo) {
+      return;
+    }
+    simulcastCodecInfo.sender = sender;
+    // browser will reenable disabled codec/layers after new codec has been published,
+    // so refresh subscribedCodecs after publish a new codec
+    setTimeout(() => {
+      if (this.subscribedCodecs) {
+        this.setPublishingCodecs(this.subscribedCodecs);
+      }
+    }, refreshSubscribedCodecAfterNewCodec);
+  }
+  /**
+   * @internal
+   * Sets codecs that should be publishing, returns new codecs that have not yet
+   * been published
+   */
+  setPublishingCodecs(codecs) {
+    return __awaiter(this, void 0, void 0, function* () {
+      var _a, codecs_1, codecs_1_1;
+      var _b, e_5, _c, _d;
+      this.log.debug('setting publishing codecs', Object.assign(Object.assign({}, this.logContext), {
+        codecs,
+        currentCodec: this.codec
+      }));
+      // only enable simulcast codec for preference codec setted
+      if (!this.codec && codecs.length > 0) {
+        yield this.setPublishingLayers(codecs[0].qualities);
+        return [];
+      }
+      this.subscribedCodecs = codecs;
+      const newCodecs = [];
+      try {
+        for (_a = true, codecs_1 = __asyncValues(codecs); codecs_1_1 = yield codecs_1.next(), _b = codecs_1_1.done, !_b; _a = true) {
+          _d = codecs_1_1.value;
+          _a = false;
+          const codec = _d;
+          if (!this.codec || this.codec === codec.codec) {
+            yield this.setPublishingLayers(codec.qualities);
+          } else {
+            const simulcastCodecInfo = this.simulcastCodecs.get(codec.codec);
+            this.log.debug("try setPublishingCodec for ".concat(codec.codec), Object.assign(Object.assign({}, this.logContext), {
+              simulcastCodecInfo
+            }));
+            if (!simulcastCodecInfo || !simulcastCodecInfo.sender) {
+              for (const q of codec.qualities) {
+                if (q.enabled) {
+                  newCodecs.push(codec.codec);
+                  break;
+                }
+              }
+            } else if (simulcastCodecInfo.encodings) {
+              this.log.debug("try setPublishingLayersForSender ".concat(codec.codec), this.logContext);
+              yield setPublishingLayersForSender(simulcastCodecInfo.sender, simulcastCodecInfo.encodings, codec.qualities, this.senderLock, this.log, this.logContext);
+            }
+          }
+        }
+      } catch (e_5_1) {
+        e_5 = {
+          error: e_5_1
+        };
+      } finally {
+        try {
+          if (!_a && !_b && (_c = codecs_1.return)) yield _c.call(codecs_1);
+        } finally {
+          if (e_5) throw e_5.error;
+        }
+      }
+      return newCodecs;
+    });
+  }
+  /**
+   * @internal
+   * Sets layers that should be publishing
+   */
+  setPublishingLayers(qualities) {
+    return __awaiter(this, void 0, void 0, function* () {
+      this.log.debug('setting publishing layers', Object.assign(Object.assign({}, this.logContext), {
+        qualities
+      }));
+      if (!this.sender || !this.encodings) {
+        return;
+      }
+      yield setPublishingLayersForSender(this.sender, this.encodings, qualities, this.senderLock, this.log, this.logContext);
+    });
+  }
+  handleAppVisibilityChanged() {
+    const _super = Object.create(null, {
+      handleAppVisibilityChanged: {
+        get: () => super.handleAppVisibilityChanged
+      }
+    });
+    return __awaiter(this, void 0, void 0, function* () {
+      yield _super.handleAppVisibilityChanged.call(this);
+      if (!isMobile()) return;
+      if (this.isInBackground && this.source === Track.Source.Camera) {
+        this._mediaStreamTrack.enabled = false;
+      }
+    });
+  }
 }
 function setPublishingLayersForSender(sender, senderEncodings, qualities, senderLock, log, logContext) {
  return __awaiter(this, void 0, void 0, function* () {

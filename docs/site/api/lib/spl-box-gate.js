@@ -82,39 +82,39 @@ export function readBox(req) {
 }
 
 export function inspect(req) {
- const paid = seatOk(req);
- if (paid.ok) {
- return { ok: true, protocol: PROTOCOL, door: "seat", sku: paid.sku, box_open: true, hours_left: null };
- }
- const box = readBox(req);
- const now = Date.now();
- if (!box) {
- return { ok: true, protocol: PROTOCOL, door: "open", first: true, box_open: true, hours_left: 24 };
- }
- if (box.started > now + 60_000) {
- return { ok: false, protocol: PROTOCOL, error: "HALT: clock tamper", tamper: "HALT" };
- }
- const left = BOX_MS - (now - box.started);
- if (left > 0) {
- return {
- ok: true,
- protocol: PROTOCOL,
- door: "black-box",
- box: box.id,
- box_open: true,
- hours_left: +(left / 3600000).toFixed(3),
- };
- }
- return {
- ok: false,
- protocol: PROTOCOL,
- door: "gated",
- box_open: false,
- hours_left: 0,
- error: "black box closed - buy a seat",
- buy: BUY,
- inbox: "corey@slidphilabs.com",
- };
+  const paid = seatOk(req);
+  if (paid.ok) {
+    return { ok: true, protocol: PROTOCOL, door: "seat", sku: paid.sku, box_open: true, hours_left: null };
+  }
+  const box = readBox(req);
+  const now = Date.now();
+  if (!box) {
+    return { ok: true, protocol: PROTOCOL, door: "open", first: true, box_open: true, hours_left: 24 };
+  }
+  if (box.started > now + 60_000) {
+    return { ok: false, protocol: PROTOCOL, error: "HALT: clock tamper", tamper: "HALT" };
+  }
+  const left = BOX_MS - (now - box.started);
+  if (left > 0) {
+    return {
+      ok: true,
+      protocol: PROTOCOL,
+      door: "black-box",
+      box: box.id,
+      box_open: true,
+      hours_left: +(left / 3600000).toFixed(3),
+    };
+  }
+  return {
+    ok: false,
+    protocol: PROTOCOL,
+    door: "gated",
+    box_open: false,
+    hours_left: 0,
+    error: "black box closed - buy a seat",
+    buy: BUY,
+    inbox: "corey@slidphilabs.com",
+  };
 }
 
 export function admit(req, res, product = "lab") {

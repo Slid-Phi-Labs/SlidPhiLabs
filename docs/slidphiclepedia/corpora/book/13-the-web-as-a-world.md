@@ -91,7 +91,7 @@ Your fifteen lines are a real server, but not yet a real *service*. The gap is f
 
 **A domain.** `127.0.0.1:8000` is an address only you can visit. A domain name - `yourthing.com` - is a name anyone can type, resolved by DNS (Chapter 11) to the address of a computer that is always on. The domain is not technical machinery so much as it is a promise: this place has a name, and names imply someone will be home.
 
-**HTTPS.** Right now your server speaks plain HTTP: anyone on the network between the user and you - the cafe wifi, the ISP - can read every request, including passwords. HTTPS is HTTP wrapped in TLS encryption (the handshake from Chapter 11's world, applied here): it encrypts the conversation and, via certificates, proves to the user that the server is who the domain says it is. One honest caveat: the padlock means the *pipe* is private, not that the *site* is trustworthy. An encrypted connection to a scammer is still a scammer.
+**HTTPS.** Right now your server speaks plain HTTP: anyone on the network between the user and you - the café wifi, the ISP - can read every request, including passwords. HTTPS is HTTP wrapped in TLS encryption (the handshake from Chapter 11's world, applied here): it encrypts the conversation and, via certificates, proves to the user that the server is who the domain says it is. One honest caveat: the padlock means the *pipe* is private, not that the *site* is trustworthy. An encrypted connection to a scammer is still a scammer.
 
 **A database.** As established: memory forgets, disks (via Chapter 12) remember. Every real service is a server plus a database - the server thinks, the database remembers what it thought.
 

@@ -23,16 +23,16 @@ No live revenue. The money path is fail-closed and still gated:
 ## Uptime
 
 - Hourly probe workflow (`.github/workflows/uptime.yml`) plus `UPTIME.md`
- incident drill; live `status.html` probes `/api/health` with checked_at.
+  incident drill; live `status.html` probes `/api/health` with checked_at.
 - Backup restore drilled on temp dirs (SHA ae7fa915..., PASSED). Live-volume
- run still needs Fly access from an equipped box.
+  run still needs Fly access from an equipped box.
 
 ## Open security items (owner: operator unless noted)
 
 1. Counsel-gated: liability waiver, IP assignments, 83(b) before 2026-12-04,
- patent file-or-abandon (needs lawyer/CPA).
+   patent file-or-abandon (needs lawyer/CPA).
 2. `C:/Users/ptasz/data/warrant/secret.txt` vaulted but still on disk -
- delete/rotate pending owner go.
+   delete/rotate pending owner go.
 3. Owner decisions: robots.txt posture, GA4 collector removal, second Fly
  machine, backup destination, spend approvals.
 

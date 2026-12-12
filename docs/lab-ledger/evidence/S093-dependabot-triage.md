@@ -25,6 +25,6 @@ Weekly triage **cleared** = inventory + decisions recorded. Execution of merges 
 
 ## Next ship batch candidates (when go)
 
-1. SlidPhiLabs codeql-action 4.39.3 -> 4.39.5 (#160/#161) and docker action majors after skim 
-2. Agent-Rider supabase-js patch (#122) 
-3. Skip Stripe/Anthropic/React majors until owner review 
+1. SlidPhiLabs codeql-action 4.39.3 -> 4.39.5 (#160/#161) and docker action majors after skim  
+2. Agent-Rider supabase-js patch (#122)  
+3. Skip Stripe/Anthropic/React majors until owner review  

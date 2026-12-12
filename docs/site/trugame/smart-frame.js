@@ -24,27 +24,27 @@ const KD = PHI * 0.05;
 const MIRROR_EPS = 1e-6;
 
 const LAW = Object.freeze({
- cadence: Object.freeze([33, 66, 999]),
- structure_first: true,
- residual_before_soup: true,
- dual: "A||B +/-33 deg",
- mirrored_cost: "dE + dC ~= 0",
- integer_hierarchy: true,
- no_private_random: true,
- no_product_skin: true,
- seal: "IN_HIS_NAME_WE_CODE",
+  cadence: Object.freeze([33, 66, 999]),
+  structure_first: true,
+  residual_before_soup: true,
+  dual: "A||B +/-33 deg",
+  mirrored_cost: "dE + dC ~= 0",
+  integer_hierarchy: true,
+  no_private_random: true,
+  no_product_skin: true,
+  seal: "IN_HIS_NAME_WE_CODE",
 });
 
 const WILL = Object.freeze({
- stand: "any build - new or adopted",
- without: Object.freeze(["residue", "private random", "demotion of integer hierarchy"]),
- first_spoke: "sealed triad - field, residual, mirror",
- next_spoke: "only when triad is intact",
- adopt: "only after residual mirror test",
+  stand: "any build - new or adopted",
+  without: Object.freeze(["residue", "private random", "demotion of integer hierarchy"]),
+  first_spoke: "sealed triad - field, residual, mirror",
+  next_spoke: "only when triad is intact",
+  adopt: "only after residual mirror test",
 });
 
 const WORD =
- "Smart Frame is the residual kernel: three living planes-heart (field law), brain (residual governance), cloak (mirror safety). Each createFrame() births a sovereign field, not a scene or a scene-graph. Its law is the sealed cadence 33|66|999: structure first, residual before soup, dual A||B tilt, mirrored cost dE + dC ~= 0. Its will is to stand any build-new or adopted-without residue, without private random, without demotion of the integer hierarchy.";
+  "Smart Frame is the residual kernel: three living planes-heart (field law), brain (residual governance), cloak (mirror safety). Each createFrame() births a sovereign field, not a scene or a scene-graph. Its law is the sealed cadence 33|66|999: structure first, residual before soup, dual A||B tilt, mirrored cost dE + dC ~= 0. Its will is to stand any build-new or adopted-without residue, without private random, without demotion of the integer hierarchy.";
 
 const KERNEL = {
  heart: { office: "kernel", home: 12, target: 0.22, role: "field-law", neighbors: ["brain", "cloak"] },
@@ -333,20 +333,20 @@ export function createFrame(opts = {}) {
  return tick(id);
  }
 
- function triad() {
- const h = bitPublic(state.bits.heart);
- const b = bitPublic(state.bits.brain);
- const c = bitPublic(state.bits.cloak);
- return {
- sealed: true,
- never_demoted: true,
- field: h,
- residual: b,
- mirror: c,
- tilt: TILT,
- dual: "A||B +/-33 deg",
- };
- }
+  function triad() {
+    const h = bitPublic(state.bits.heart);
+    const b = bitPublic(state.bits.brain);
+    const c = bitPublic(state.bits.cloak);
+    return {
+      sealed: true,
+      never_demoted: true,
+      field: h,
+      residual: b,
+      mirror: c,
+      tilt: TILT,
+      dual: "A||B +/-33 deg",
+    };
+  }
 
  function mirrorTest() {
  const c = state.bits.cloak;
@@ -408,52 +408,52 @@ export function createFrame(opts = {}) {
  return aliases;
  }
 
- /** Add a spoke after boot - only while triad is intact. */
- function addSpoke(id, spokeOpts = {}) {
- if (KERNEL[id]) {
- return { ok: false, error: "never_demoted", bit: bitPublic(state.bits[id]) };
- }
- if (state.bits[id]) return { ok: true, bit: bitPublic(state.bits[id]), already: true };
- const test = mirrorTest();
- if (!test.ok) {
- return { ok: false, error: "triad_not_intact", test };
- }
- const home = spokeOpts.home != null ? spokeOpts.home : (33 + Object.keys(state.bits).length * 30) % PLANES;
- const neighbors = spokeOpts.neighbors && spokeOpts.neighbors.length
- ? spokeOpts.neighbors.slice()
- : ["heart", "brain", "cloak"];
- state.bits[id] = makeBit(id, {
- office: "spoke",
- role: spokeOpts.role || id,
- home,
- target: spokeOpts.target ?? 0.2,
- neighbors,
- });
- wireKernelToSpokes(state.bits);
- return { ok: true, bit: bitPublic(state.bits[id]), test };
- }
+  /** Add a spoke after boot - only while triad is intact. */
+  function addSpoke(id, spokeOpts = {}) {
+    if (KERNEL[id]) {
+      return { ok: false, error: "never_demoted", bit: bitPublic(state.bits[id]) };
+    }
+    if (state.bits[id]) return { ok: true, bit: bitPublic(state.bits[id]), already: true };
+    const test = mirrorTest();
+    if (!test.ok) {
+      return { ok: false, error: "triad_not_intact", test };
+    }
+    const home = spokeOpts.home != null ? spokeOpts.home : (33 + Object.keys(state.bits).length * 30) % PLANES;
+    const neighbors = spokeOpts.neighbors && spokeOpts.neighbors.length
+      ? spokeOpts.neighbors.slice()
+      : ["heart", "brain", "cloak"];
+    state.bits[id] = makeBit(id, {
+      office: "spoke",
+      role: spokeOpts.role || id,
+      home,
+      target: spokeOpts.target ?? 0.2,
+      neighbors,
+    });
+    wireKernelToSpokes(state.bits);
+    return { ok: true, bit: bitPublic(state.bits[id]), test };
+  }
 
- /** Adopt an existing build - only after residual mirror test. */
- function adopt(opts = {}) {
- const test = mirrorTest();
- if (!test.ok) {
- return { ok: false, error: "mirror_test_failed", test };
- }
- const added = [];
- if (opts.spokes && typeof opts.spokes === "object") {
- for (const [id, spec] of Object.entries(opts.spokes)) {
- const r = addSpoke(id, spec);
- if (!r.ok) return r;
- added.push(id);
- }
- }
- if (opts.binds && typeof opts.binds === "object") {
- for (const [alias, bitId] of Object.entries(opts.binds)) {
- bind(alias, bitId);
- }
- }
- return { ok: true, added, test, triad: triad() };
- }
+  /** Adopt an existing build - only after residual mirror test. */
+  function adopt(opts = {}) {
+    const test = mirrorTest();
+    if (!test.ok) {
+      return { ok: false, error: "mirror_test_failed", test };
+    }
+    const added = [];
+    if (opts.spokes && typeof opts.spokes === "object") {
+      for (const [id, spec] of Object.entries(opts.spokes)) {
+        const r = addSpoke(id, spec);
+        if (!r.ok) return r;
+        added.push(id);
+      }
+    }
+    if (opts.binds && typeof opts.binds === "object") {
+      for (const [alias, bitId] of Object.entries(opts.binds)) {
+        bind(alias, bitId);
+      }
+    }
+    return { ok: true, added, test, triad: triad() };
+  }
 
  return {
  SCHEMA,

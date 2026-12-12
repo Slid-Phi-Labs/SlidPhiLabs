@@ -39,21 +39,21 @@ function readBody(req) {
 }
 
 export default async function handler(req, res) {
- cors(res);
- if (req.method === "OPTIONS") {
- res.statusCode = 204;
- return res.end();
- }
- if (req.method === "GET") {
- return json(res, 200, {
- ok: true,
- how: "POST same body as /api/compress - encode then decode, report round-trip",
- ...codexStamp(),
- });
- }
- if (req.method !== "POST") {
- return json(res, 405, { ok: false, error: "POST only" });
- }
+  cors(res);
+  if (req.method === "OPTIONS") {
+    res.statusCode = 204;
+    return res.end();
+  }
+  if (req.method === "GET") {
+    return json(res, 200, {
+      ok: true,
+      how: "POST same body as /api/compress - encode then decode, report round-trip",
+      ...codexStamp(),
+    });
+  }
+  if (req.method !== "POST") {
+    return json(res, 405, { ok: false, error: "POST only" });
+  }
 
  // Agent license bridge + tool gate: hosted compression serves tools only.
  const seat = applyClaimSeat(req);

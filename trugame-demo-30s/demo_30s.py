@@ -106,89 +106,89 @@ def main() -> int:
  print("matplotlib/numpy required: pip install matplotlib numpy", file=sys.stderr)
  return 1
 
- print(f"simulating {N_FRAMES} frames @ {FPS} fps ...")
- for i in range(N_FRAMES):
- phys.tick(world.ecs, DT)
- fig, ax = plt.subplots(figsize=(6.4, 3.6), dpi=100)
- ax.set_xlim(-6, 6)
- ax.set_ylim(-0.5, 22)
- ax.set_aspect("equal")
- ax.set_facecolor("#0b1020")
- fig.patch.set_facecolor("#0b1020")
- ax.axhline(0, color="#3d5a80", lw=2)
- ax.set_xticks([])
- ax.set_yticks([])
- ax.set_title(
- f"TruGame demo t={i / FPS:05.2f}s entities={len(world.ecs.entities)}",
- color="#e0e6f0",
- fontsize=10,
- )
- colors = ["#ee6c4d", "#98c1d9", "#e0fbfc", "#f0c808"]
- for n, (eid, comps) in enumerate(
- world.ecs.query(Transform, RigidBody)
- ):
- if eid == ground_id:
- continue
- trans, body = comps
- x, y = trans.pos[0], trans.pos[1]
- r = 0.35 + 0.05 * (n % 3)
- circ = plt.Circle((x, y), r, color=colors[n % len(colors)], ec="#fff", lw=0.5)
- ax.add_patch(circ)
- if not body.is_static:
- ax.arrow(
- x,
- y,
- 0,
- max(-1.5, min(0, body.vel[1] * 0.05)),
- head_width=0.15,
- color="#ffffff88",
- length_includes_head=True,
- )
- # Bitstream delta size as a tiny HUD (engine idea: state compression)
- delta = world.ecs.to_bitstream_delta()
- ax.text(
- 0.02,
- 0.98,
- f"bitstream_delta={len(delta)} B",
- transform=ax.transAxes,
- va="top",
- color="#98c1d9",
- fontsize=8,
- family="monospace",
- )
- out = FRAMES / f"frame_{i:05d}.png"
- fig.savefig(out, facecolor=fig.get_facecolor())
- plt.close(fig)
- if i % FPS == 0:
- print(f" {i // FPS:02d}s wrote {out.name}")
+    print(f"simulating {N_FRAMES} frames @ {FPS} fps ...")
+    for i in range(N_FRAMES):
+        phys.tick(world.ecs, DT)
+        fig, ax = plt.subplots(figsize=(6.4, 3.6), dpi=100)
+        ax.set_xlim(-6, 6)
+        ax.set_ylim(-0.5, 22)
+        ax.set_aspect("equal")
+        ax.set_facecolor("#0b1020")
+        fig.patch.set_facecolor("#0b1020")
+        ax.axhline(0, color="#3d5a80", lw=2)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(
+            f"TruGame demo  t={i / FPS:05.2f}s  entities={len(world.ecs.entities)}",
+            color="#e0e6f0",
+            fontsize=10,
+        )
+        colors = ["#ee6c4d", "#98c1d9", "#e0fbfc", "#f0c808"]
+        for n, (eid, comps) in enumerate(
+            world.ecs.query(Transform, RigidBody)
+        ):
+            if eid == ground_id:
+                continue
+            trans, body = comps
+            x, y = trans.pos[0], trans.pos[1]
+            r = 0.35 + 0.05 * (n % 3)
+            circ = plt.Circle((x, y), r, color=colors[n % len(colors)], ec="#fff", lw=0.5)
+            ax.add_patch(circ)
+            if not body.is_static:
+                ax.arrow(
+                    x,
+                    y,
+                    0,
+                    max(-1.5, min(0, body.vel[1] * 0.05)),
+                    head_width=0.15,
+                    color="#ffffff88",
+                    length_includes_head=True,
+                )
+        # Bitstream delta size as a tiny HUD (engine idea: state compression)
+        delta = world.ecs.to_bitstream_delta()
+        ax.text(
+            0.02,
+            0.98,
+            f"bitstream_delta={len(delta)} B",
+            transform=ax.transAxes,
+            va="top",
+            color="#98c1d9",
+            fontsize=8,
+            family="monospace",
+        )
+        out = FRAMES / f"frame_{i:05d}.png"
+        fig.savefig(out, facecolor=fig.get_facecolor())
+        plt.close(fig)
+        if i % FPS == 0:
+            print(f"  {i // FPS:02d}s  wrote {out.name}")
 
  manifest = world.to_manifest()
  print("manifest entities:", manifest["entities"])
 
- mp4 = ROOT / "trugame_demo_30s.mp4"
- ffmpeg = _which("ffmpeg")
- if ffmpeg:
- cmd = [
- ffmpeg,
- "-y",
- "-framerate",
- str(FPS),
- "-i",
- str(FRAMES / "frame_%05d.png"),
- "-c:v",
- "libx264",
- "-pix_fmt",
- "yuv420p",
- str(mp4),
- ]
- print("encoding", mp4.name, "...")
- r = subprocess.run(cmd, capture_output=True, text=True)
- if r.returncode == 0:
- print("wrote", mp4)
- else:
- print("ffmpeg failed:", r.stderr[-400:], file=sys.stderr)
- else:
- print("ffmpeg not on PATH - frames only at", FRAMES)
+    mp4 = ROOT / "trugame_demo_30s.mp4"
+    ffmpeg = _which("ffmpeg")
+    if ffmpeg:
+        cmd = [
+            ffmpeg,
+            "-y",
+            "-framerate",
+            str(FPS),
+            "-i",
+            str(FRAMES / "frame_%05d.png"),
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            str(mp4),
+        ]
+        print("encoding", mp4.name, "...")
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0:
+            print("wrote", mp4)
+        else:
+            print("ffmpeg failed:", r.stderr[-400:], file=sys.stderr)
+    else:
+        print("ffmpeg not on PATH - frames only at", FRAMES)
 
  print("done.")
  return 0

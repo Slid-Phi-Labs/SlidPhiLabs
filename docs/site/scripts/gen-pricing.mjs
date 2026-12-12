@@ -21,16 +21,16 @@ if (!built.ok || !valid.ok) {
 }
 
 if (process.argv.includes("--check")) {
- const readOr = (rel) => { try { return readFileSync(join(SITE, rel), "utf8"); } catch { return ""; } };
- const drift = checkDrift(pricing, {
- pricingData: readOr(join("assets", "pricing-data.mjs")),
- claims: readOr("claims.json"),
- });
- if (!drift.ok) {
- console.error(`gen-pricing: DRIFT in ${drift.drift.join(", ")} - run gen-pricing.mjs`);
- process.exit(1);
- }
- console.log(`gen-pricing: fresh (${built.claims.length} claims)`);
+  const readOr = (rel) => { try { return readFileSync(join(SITE, rel), "utf8"); } catch { return ""; } };
+  const drift = checkDrift(pricing, {
+    pricingData: readOr(join("assets", "pricing-data.mjs")),
+    claims: readOr("claims.json"),
+  });
+  if (!drift.ok) {
+    console.error(`gen-pricing: DRIFT in ${drift.drift.join(", ")} - run gen-pricing.mjs`);
+    process.exit(1);
+  }
+  console.log(`gen-pricing: fresh (${built.claims.length} claims)`);
 } else {
  const writeAtomic = (rel, content) => {
  const target = join(SITE, rel);

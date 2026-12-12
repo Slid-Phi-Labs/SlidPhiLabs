@@ -12,7 +12,7 @@ Updated 2026-11-02. Source: `~/psi/SELL-KIT.md`, `licensing.json` SKUs.
 ## History
 
 - 2026-10-16: born - 116 tweaks wired, gate green (`73ef035`); dual
- license AGPL-3.0 OR Commercial (`1d4145a`); README + DEMO + CI (`f879187`).
+  license AGPL-3.0 OR Commercial (`1d4145a`); README + DEMO + CI (`f879187`).
 - 2026-10-17/18: tweak sets 118-175, doctor behavior checks, obs one-command.
 - 2026-10-26: PSI-by-default decree; token economy + price book settled.
 - 2026-10-28: winbox green + savings meter; AGPL lane closed,

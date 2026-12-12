@@ -29,4 +29,4 @@ search over schedules, stage counts, iteration counts.
 
 - Mechanics run; untrained tissue diverges (recovery -516%/-46%/+7%).
 - 4-track probe: parse 0.82->0.95 pursue; match 0.027->0.647 pursue hard;
- route 0.75->0.23 stop naive; compress stage-R2 0.31->0.33->0.68->1.0.
+  route 0.75->0.23 stop naive; compress stage-R² 0.31->0.33->0.68->1.0.

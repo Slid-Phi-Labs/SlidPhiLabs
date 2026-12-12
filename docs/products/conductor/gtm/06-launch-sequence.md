@@ -6,8 +6,8 @@ skipped because a date arrived.
 ## Phase 0 - Demo reproducibility (blocks everything)
 Gate G0 (Corey verifies personally):
 - Clean-machine run: `npm install && npm test && npm run dev` + `npm run seed`
- reproduces DEMO.md end-to-end. (psi goals.md still lists the user-side
- wrangler run as open - G0 is not met until that closes.)
+  reproduces DEMO.md end-to-end. (psi goals.md still lists the user-side
+  wrangler run as open - G0 is not met until that closes.)
 - README/DEMO match observed behavior (test count, env defaults).
 This GTM track's partial evidence: 52/52 node tests green against the
 shipped `dist/` build (2026-11-28). That is necessary, not sufficient.
@@ -31,7 +31,7 @@ Gate G3 (Corey approves final copy + venue):
 - G0 re-verified the same week; landing copy re-checked against
  00-capability-grounding.md line by line.
 - Pricing, if any appears, is set by Corey from opened pricing sources at
- that time - modeled, never silently charged.
+  that time - modeled, never silently charged.
 - Every external claim in listing copy carries an opened source
  (03-*.md sources section is the template).
 

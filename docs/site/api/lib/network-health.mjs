@@ -95,11 +95,11 @@ export function defaultProbes() {
 /**
  * Create a health checker.
  * @param {object} [opts] { probes, nowMs, fs, dataDir } - probes maps
- * stage name -> probe fn (ctx) => { ok } | truthy. Extra probes merge
- * over (and may override) the defaults; pass { probes: {...}, } with
- * a stage set to null to disable a default. dataDir selects the volume
- * the ledger_writable probe exercises (default /data; tmpDir kept as a
- * legacy alias for the same slot).
+ *   stage name -> probe fn (ctx) => { ok } | truthy. Extra probes merge
+ *   over (and may override) the defaults; pass { probes: {...}, } with
+ *   a stage set to null to disable a default. dataDir selects the volume
+ *   the ledger_writable probe exercises (default /data; tmpDir kept as a
+ *   legacy alias for the same slot).
  */
 export function createHealthChecker(opts = {}) {
  const o = isPlainObject(opts) ? opts : {};

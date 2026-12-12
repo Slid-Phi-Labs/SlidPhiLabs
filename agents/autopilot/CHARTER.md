@@ -8,12 +8,12 @@ It may do three things alone: look (detect), fix sure meter drift
 
 1. **Detect.** All 7 board reports + motions, read-only, on schedule.
 2. **Autofix - PCC meter numerics only.** When `package.json` and
- `README.md` agree and `docs/site/pricing.json` differs, patch the
- pricing.json meter numbers to the agreed pair, with a `.bak` backup
- and a ledger receipt. Prose is never rewritten by machine. Any other
- split - all
- three disagree, README unreadable, anything ambiguous - becomes a
- proposal, never an edit.
+   `README.md` agree and `docs/site/pricing.json` differs, patch the
+   pricing.json meter numbers to the agreed pair, with a `.bak` backup
+   and a ledger receipt. Prose is never rewritten by machine. Any other
+   split - all
+   three disagree, README unreadable, anything ambiguous - becomes a
+   proposal, never an edit.
 3. **Propose.** Every remaining motion becomes a file in `proposals/`
  for the next `/board` meeting.
 

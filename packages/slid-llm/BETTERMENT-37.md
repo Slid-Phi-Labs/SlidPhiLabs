@@ -1,9 +1,9 @@
 # BETTERMENT-37 - slid-llm (2026-12-03)
 
-**Surface:** `packages/slid-llm` 
-**Branch:** `betterment/x37-slid-llm` (worktree `%TEMP%\spl-slid-llm-x37-wt`) 
-**Base:** `origin/main` @ `43778eaa` 
-**Version:** 0.2.0 -> **0.2.1** 
+**Surface:** `packages/slid-llm`  
+**Branch:** `betterment/x37-slid-llm` (worktree `%TEMP%\spl-slid-llm-x37-wt`)  
+**Base:** `origin/main` @ `43778eaa`  
+**Version:** 0.2.0 -> **0.2.1**  
 **Gates:** no push / no Fly / no Ollama recreate / no QLoRA retrain unless operator go.
 
 ## Pass 0 - audit
@@ -20,7 +20,7 @@
 | OK | SYSTEM_PROMPT / Modelfile on main already had $79/$790 Meter + PERsiST usage rates |
 | OK | Baseline pytest 7 passed before loop |
 
-**Score (subjective):** honesty ~45 -> target >=90 after fixes.
+**Score (subjective):** honesty ~45 -> target ≥90 after fixes.
 
 ## Passes 1-37
 
@@ -65,9 +65,9 @@
 ## Verify
 
 ```
-python -m pytest tests -q -> 14 passed
+python -m pytest tests -q     -> 14 passed
 python scripts/smoke_prices.py -> ok slid-llm 0.2.1 price smoke
-python -m slid_llm.corpus -> 47 rows (discovery + priced QAs)
+python -m slid_llm.corpus      -> 47 rows (discovery + priced QAs)
 ```
 
 ## Deferred (operator)

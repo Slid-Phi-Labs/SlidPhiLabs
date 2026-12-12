@@ -3,11 +3,11 @@
  * Agentic Commerce Drop - sells the lab's catalog to agents on every
  * configured payment rail from one auto-routed 402.
  *
- * GET /api/agentic-commerce-drop -> drop manifest + rail readiness
- * GET /api/agentic-commerce-drop?view=config -> readiness + env template
- * POST /api/agentic-commerce-drop { sku } -> routed 402 challenge
- * POST /api/agentic-commerce-drop { sku, nonce, ...credential }
- * -> Rider/Warrant policy -> exact-price settle -> receipt
+ *   GET  /api/agentic-commerce-drop           -> drop manifest + rail readiness
+ *   GET  /api/agentic-commerce-drop?view=config -> readiness + env template
+ *   POST /api/agentic-commerce-drop { sku }   -> routed 402 challenge
+ *   POST /api/agentic-commerce-drop { sku, nonce, ...credential }
+ *        -> Rider/Warrant policy -> exact-price settle -> receipt
  *
  * Rails and guardrails live in lib/payment-gateway.mjs; routing and
  * configuration reporting live in lib/agentic-commerce-drop.mjs.

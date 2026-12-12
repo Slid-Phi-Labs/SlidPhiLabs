@@ -88,37 +88,37 @@ export default async function handler(req, res) {
  ? Math.round(Number(body.amount_usd) * 100)
  : null;
 
- if (sku === "suite") {
- return json(res, 200, {
- ok: true,
- mode: "suite",
- message: "Metered suite - use /pps or ppp-checkout",
- ui: `${origin}/pps`,
- checkout: `POST ${origin}/api/ppp-checkout`,
- });
- }
+  if (sku === "suite") {
+    return json(res, 200, {
+      ok: true,
+      mode: "suite",
+      message: "Metered suite - use /pps or ppp-checkout",
+      ui: `${origin}/pps`,
+      checkout: `POST ${origin}/api/ppp-checkout`,
+    });
+  }
 
- if (sku && PRODUCT_CATALOG[sku]?.parked) {
- const p = PRODUCT_CATALOG[sku];
- return json(res, 410, {
- error: "product_parked",
- sku,
- message: p.blurb || "Parked - not for sale.",
- info: "https://www.slidphilabs.com/pricing",
- });
- }
+  if (sku && PRODUCT_CATALOG[sku]?.parked) {
+    const p = PRODUCT_CATALOG[sku];
+    return json(res, 410, {
+      error: "product_parked",
+      sku,
+      message: p.blurb || "Parked - not for sale.",
+      info: "https://www.slidphilabs.com/pricing",
+    });
+  }
 
- if (sku && PRODUCT_CATALOG[sku] && (PRODUCT_CATALOG[sku].kind === "usage" || PRODUCT_CATALOG[sku].sell === false)) {
- const p = PRODUCT_CATALOG[sku];
- return json(res, 200, {
- ok: true,
- mode: "usage",
- sku,
- message: p.blurb || "Usage product - not a Stripe seat.",
- url: p.page || p.x402 || p.stripe,
- x402: p.x402 || null,
- });
- }
+  if (sku && PRODUCT_CATALOG[sku] && (PRODUCT_CATALOG[sku].kind === "usage" || PRODUCT_CATALOG[sku].sell === false)) {
+    const p = PRODUCT_CATALOG[sku];
+    return json(res, 200, {
+      ok: true,
+      mode: "usage",
+      sku,
+      message: p.blurb || "Usage product - not a Stripe seat.",
+      url: p.page || p.x402 || p.stripe,
+      x402: p.x402 || null,
+    });
+  }
 
  let amount_cents;
  let name;
@@ -180,90 +180,90 @@ export default async function handler(req, res) {
  });
  }
 
- if (rail === "x402" || rail === "agent") {
- if (!sku) {
- return json(res, 400, { error: "x402_requires_sku" });
- }
- return json(res, 200, {
- ok: true,
- mode: "x402",
- next: {
- method: "POST",
- url: `${origin}/api/x402-products`,
- body: { sku, email: email || undefined },
- },
- note: `POST buy without payment -> 402 accepts[] (${x402ChainsLabel()}). Pay exact, retry with X-PAYMENT.`,
- });
- }
+  if (rail === "x402" || rail === "agent") {
+    if (!sku) {
+      return json(res, 400, { error: "x402_requires_sku" });
+    }
+    return json(res, 200, {
+      ok: true,
+      mode: "x402",
+      next: {
+        method: "POST",
+        url: `${origin}/api/x402-products`,
+        body: { sku, email: email || undefined },
+      },
+      note: `POST buy without payment -> 402 accepts[] (${x402ChainsLabel()}). Pay exact, retry with X-PAYMENT.`,
+    });
+  }
 
- if (rail === "invoice" || rail === "wire" || rail === "ach_offline") {
- return json(res, 200, {
- ok: true,
- mode: "invoice",
- email: contactEmail(),
- subject: `Invoice request | ${name} | $${(amount_cents / 100).toFixed(2)}`,
- amount_usd: (amount_cents / 100).toFixed(2),
- amount_cents,
- sku: sku || "custom",
- kind,
- body_template: `Please invoice:\nSKU: ${sku || "custom"}\nAmount: $${(amount_cents / 100).toFixed(2)} USD\nCompany:\nBilling email: ${email || ""}\nAddress:\nPreferred rail: ACH / wire / Stripe invoice\n`,
- });
- }
+  if (rail === "invoice" || rail === "wire" || rail === "ach_offline") {
+    return json(res, 200, {
+      ok: true,
+      mode: "invoice",
+      email: contactEmail(),
+      subject: `Invoice request | ${name} | $${(amount_cents / 100).toFixed(2)}`,
+      amount_usd: (amount_cents / 100).toFixed(2),
+      amount_cents,
+      sku: sku || "custom",
+      kind,
+      body_template: `Please invoice:\nSKU: ${sku || "custom"}\nAmount: $${(amount_cents / 100).toFixed(2)} USD\nCompany:\nBilling email: ${email || ""}\nAddress:\nPreferred rail: ACH / wire / Stripe invoice\n`,
+    });
+  }
 
- // default: stripe multi-method session. Plans with a saved recurring
- // Price id check out as real subscriptions (renew until cancelled).
- const priceId = sku ? subscriptionPriceId(sku) : null;
- const interval = priceId ? subscriptionInterval(sku) : null;
- try {
- const session = await createStripeCheckoutSession({
- priceId,
- amountCents: amount_cents,
- name: `Slid Phi Labs - ${name}`,
- description: `${kind} | lab seat`,
- sku: sku || "custom",
- email,
- origin,
- metadata: {
- kind,
- note: String(body.note || "").slice(0, 200),
- },
- successPath: String(sku || "").startsWith("rider-") ? "/rider/claim" : "/access",
- cancelPath: "/pay?cancel=1",
- });
- return json(res, 200, {
- ok: true,
- mode: priceId ? "stripe_subscription" : "stripe_checkout",
- renews: interval || null,
- manage: priceId ? `${origin}/api/billing-portal?session_id=${encodeURIComponent(session.id)}` : null,
- url: session.url,
- session_id: session.id,
- payment_method_types: session.payment_method_types,
- amount_cents,
- amount_usd: (amount_cents / 100).toFixed(2),
- sku: sku || "custom",
- name,
- payment_link_fallback: payment_link,
- also: {
- crypto: `POST ${origin}/api/checkout { "sku": "${sku || "custom"}", "rail": "crypto" }`,
- x402: sku ? `POST ${origin}/api/x402-products { "sku": "${sku}" }` : null,
- invoice: `POST ${origin}/api/checkout { "sku": "${sku || "custom"}", "rail": "invoice" }`,
- },
- });
- } catch (e) {
- if (payment_link) {
- return json(res, 200, {
- ok: true,
- mode: "payment_link_fallback",
- url: payment_link,
- warning: "provider_session_failed",
- request_id: logInternal(req, "checkout", e),
- sku,
- amount_cents,
- });
- }
- return json(res, 502, {
- error: "checkout_failed",
- request_id: logInternal(req, "checkout", e),
- });
- }
+  // default: stripe multi-method session. Plans with a saved recurring
+  // Price id check out as real subscriptions (renew until cancelled).
+  const priceId = sku ? subscriptionPriceId(sku) : null;
+  const interval = priceId ? subscriptionInterval(sku) : null;
+  try {
+    const session = await createStripeCheckoutSession({
+      priceId,
+      amountCents: amount_cents,
+      name: `Slid Phi Labs - ${name}`,
+      description: `${kind} | lab seat`,
+      sku: sku || "custom",
+      email,
+      origin,
+      metadata: {
+        kind,
+        note: String(body.note || "").slice(0, 200),
+      },
+      successPath: String(sku || "").startsWith("rider-") ? "/rider/claim" : "/access",
+      cancelPath: "/pay?cancel=1",
+    });
+    return json(res, 200, {
+      ok: true,
+      mode: priceId ? "stripe_subscription" : "stripe_checkout",
+      renews: interval || null,
+      manage: priceId ? `${origin}/api/billing-portal?session_id=${encodeURIComponent(session.id)}` : null,
+      url: session.url,
+      session_id: session.id,
+      payment_method_types: session.payment_method_types,
+      amount_cents,
+      amount_usd: (amount_cents / 100).toFixed(2),
+      sku: sku || "custom",
+      name,
+      payment_link_fallback: payment_link,
+      also: {
+        crypto: `POST ${origin}/api/checkout { "sku": "${sku || "custom"}", "rail": "crypto" }`,
+        x402: sku ? `POST ${origin}/api/x402-products { "sku": "${sku}" }` : null,
+        invoice: `POST ${origin}/api/checkout { "sku": "${sku || "custom"}", "rail": "invoice" }`,
+      },
+    });
+  } catch (e) {
+    if (payment_link) {
+      return json(res, 200, {
+        ok: true,
+        mode: "payment_link_fallback",
+        url: payment_link,
+        warning: "provider_session_failed",
+        request_id: logInternal(req, "checkout", e),
+        sku,
+        amount_cents,
+      });
+    }
+    return json(res, 502, {
+      error: "checkout_failed",
+      request_id: logInternal(req, "checkout", e),
+    });
+  }
 }

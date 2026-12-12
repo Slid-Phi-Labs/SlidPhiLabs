@@ -40,4 +40,4 @@ control plane.
  ([conductor/package.json](/C:/Users/ptasz/conductor/package.json),
  panel footer). Not sold as a hosted, supported product in these docs.
 - Without `ARN_AUTH_REQUIRED=true`, mutating routes bind the anonymous local
- seat. A security-conscious buyer must flip it - say so in every demo.
+  seat. A security-conscious buyer must flip it - say so in every demo.

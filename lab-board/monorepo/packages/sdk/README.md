@@ -14,7 +14,7 @@ an injected `fetchImpl` for tests.
 
 Important identity caveat: `issueIdentity` generates a fresh keypair on every
 call and embeds the public key in the token. `verifyIdentity` therefore
-proves signature integrity and expiry aEUR" not that a trusted issuer minted the
+proves signature integrity and expiry â€" not that a trusted issuer minted the
 token. Do not use it alone as an authorization boundary.
 
 ## Install
@@ -107,13 +107,13 @@ with a mocked fetch, and `SdkError` shape.
  `{ body, sig, public_key }`, all base64url strings. Each call issues a
  fresh keypair; there is no registry to consult or revoke against.
 - `verifyIdentity(token)` returns `{ ok: true, claims }` or, for
- well-formed tokens, `{ ok: false, reason: "bad_signature" | "expired" }`.
- Malformed tokens may throw during decode/key construction aEUR" callers must
- catch at their boundary and treat throws as invalid input.
+  well-formed tokens, `{ ok: false, reason: "bad_signature" | "expired" }`.
+  Malformed tokens may throw during decode/key construction â€" callers must
+  catch at their boundary and treat throws as invalid input.
 - `silentErrors(source)` coerces nullish input to empty text and always
  returns an array of `{ rule, detail }` findings (possibly empty).
 - `warrantVerify` never throws on network/HTTP failure; it returns
- `{ ok: false, valid: false, reason }`. Missing warrant a' `missing_warrant`.
+  `{ ok: false, valid: false, reason }`. Missing warrant â†' `missing_warrant`.
 - `mcpCall` throws `SdkError("missing_tool")` when `name` is empty; network
  failures return `{ ok: false, reason }` instead of throwing.
 - `observeCall` never changes the wrapped call's value or error: it
@@ -145,7 +145,7 @@ Identity/rules are stateless: expired or tampered tokens are discarded,
 never repaired; issue a fresh identity instead. `silentErrors` is pure and
 idempotent. HTTP helpers are retry-safe for read paths (`warrantVerify`,
 `mcpListTools`, read-only tools/call). Rolling back means reverting to the
-previous package version/path aEUR" no persisted data or migration is involved.
+previous package version/path â€" no persisted data or migration is involved.
 
 ## License
 
@@ -155,6 +155,6 @@ Dual-licensed AGPL-3.0-or-later OR the Slid Phi Labs, Inc Commercial License. Se
 
 1. Open `lab-board/monorepo/packages/sdk`.
 2. Follow Private install (workspace or `file:`).
-3. Run `npm test` aEUR" expect a clear pass or an honest toolchain block (no fake green).
+3. Run `npm test` â€" expect a clear pass or an honest toolchain block (no fake green).
 
 Cold-start target: **a 15 minutes** on a clean machine with documented runtimes.

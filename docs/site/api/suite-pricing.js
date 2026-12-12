@@ -83,84 +83,84 @@ export function computeQuote({
  used_bytes = 0,
  sku = "",
 } = {}) {
- const b = Math.max(0, Math.min(Number(bytes) || 0, MAX_BYTES));
- const used = Math.max(0, Number(used_bytes) || 0);
- const operation = typeof op === "string" && op ? op : "compress";
- const included = includedBytesForSku(sku);
- const rate = rateCentsPerGbForSku(sku);
- const free_left = Math.max(0, included - used);
- const billable = Math.max(0, b - free_left);
- const free = billable <= 0;
- const rates = {
- free_cap_gb: FREE_GB,
- free_window: FREE_WINDOW,
- included_gb: included / (1024 * 1024 * 1024),
- usd_per_gb: CENTS_PER_GB / 100,
- usd_per_gb_bulk: BULK_CENTS_PER_GB / 100,
- pro_usd_per_gb: PRO_CENTS_PER_GB / 100,
- applied_usd_per_gb: rate / 100,
- min_paid_usd: MIN_PAID_CENTS / 100,
- window: FREE_WINDOW,
- cap_default_cents: DEFAULT_CAP_CENTS,
- alert_fraction: ALERT_FRACTION,
- alert_at_cents: Math.round(DEFAULT_CAP_CENTS * ALERT_FRACTION),
- };
- const plain_free = `First ${FREE_GB} GB free once per address (lifetime, no monthly reset). Then $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB after ${BULK_AFTER_PAID_GB} paid GB). Min $${(MIN_PAID_CENTS / 100).toFixed(2)}. Pro plan: 100 GB included, then $${(PRO_CENTS_PER_GB / 100).toFixed(2)}/GB.`;
- if (free) {
- return {
- ok: true,
- service: "SPL Pay Per Suite",
- plain: plain_free,
- currency: "usd",
- amount_cents: 0,
- amount_display: "0.00",
- free: true,
- tier: "unpaid_cap",
- message: plain_free,
- breakdown: {
- product,
- op: operation,
- data_class: dataClass,
- bytes: b,
- used_bytes: used,
- free_left,
- billable_bytes: 0,
- usage_cents: 0,
- rates,
- sku: sku || null,
- },
- };
- }
- const usage = usageFeeCents(billable, sku);
- const cents = Math.min(MAX_CENTS, Math.max(MIN_PAID_CENTS, usage));
- return {
- ok: true,
- service: "SPL Pay Per Suite",
- plain: `${plain_free} This job: $${(cents / 100).toFixed(2)}.`,
- currency: "usd",
- amount_cents: cents,
- amount_display: (cents / 100).toFixed(2),
- free: false,
- tier: "usage",
- message: `Over first ${FREE_GB} GB free (lifetime per address) - $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB), min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`,
- breakdown: {
- product,
- op: operation,
- data_class: dataClass,
- bytes: b,
- used_bytes: used,
- free_left,
- billable_bytes: billable,
- usage_cents: usage,
- rates,
- sku: sku || null,
- },
- };
+  const b = Math.max(0, Math.min(Number(bytes) || 0, MAX_BYTES));
+  const used = Math.max(0, Number(used_bytes) || 0);
+  const operation = typeof op === "string" && op ? op : "compress";
+  const included = includedBytesForSku(sku);
+  const rate = rateCentsPerGbForSku(sku);
+  const free_left = Math.max(0, included - used);
+  const billable = Math.max(0, b - free_left);
+  const free = billable <= 0;
+  const rates = {
+    free_cap_gb: FREE_GB,
+    free_window: FREE_WINDOW,
+    included_gb: included / (1024 * 1024 * 1024),
+    usd_per_gb: CENTS_PER_GB / 100,
+    usd_per_gb_bulk: BULK_CENTS_PER_GB / 100,
+    pro_usd_per_gb: PRO_CENTS_PER_GB / 100,
+    applied_usd_per_gb: rate / 100,
+    min_paid_usd: MIN_PAID_CENTS / 100,
+    window: FREE_WINDOW,
+    cap_default_cents: DEFAULT_CAP_CENTS,
+    alert_fraction: ALERT_FRACTION,
+    alert_at_cents: Math.round(DEFAULT_CAP_CENTS * ALERT_FRACTION),
+  };
+  const plain_free = `First ${FREE_GB} GB free once per address (lifetime, no monthly reset). Then $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB after ${BULK_AFTER_PAID_GB} paid GB). Min $${(MIN_PAID_CENTS / 100).toFixed(2)}. Pro plan: 100 GB included, then $${(PRO_CENTS_PER_GB / 100).toFixed(2)}/GB.`;
+  if (free) {
+    return {
+      ok: true,
+      service: "SPL Pay Per Suite",
+      plain: plain_free,
+      currency: "usd",
+      amount_cents: 0,
+      amount_display: "0.00",
+      free: true,
+      tier: "unpaid_cap",
+      message: plain_free,
+      breakdown: {
+        product,
+        op: operation,
+        data_class: dataClass,
+        bytes: b,
+        used_bytes: used,
+        free_left,
+        billable_bytes: 0,
+        usage_cents: 0,
+        rates,
+        sku: sku || null,
+      },
+    };
+  }
+  const usage = usageFeeCents(billable, sku);
+  const cents = Math.min(MAX_CENTS, Math.max(MIN_PAID_CENTS, usage));
+  return {
+    ok: true,
+    service: "SPL Pay Per Suite",
+    plain: `${plain_free} This job: $${(cents / 100).toFixed(2)}.`,
+    currency: "usd",
+    amount_cents: cents,
+    amount_display: (cents / 100).toFixed(2),
+    free: false,
+    tier: "usage",
+    message: `Over first ${FREE_GB} GB free (lifetime per address) - $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB), min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`,
+    breakdown: {
+      product,
+      op: operation,
+      data_class: dataClass,
+      bytes: b,
+      used_bytes: used,
+      free_left,
+      billable_bytes: billable,
+      usage_cents: usage,
+      rates,
+      sku: sku || null,
+    },
+  };
 }
 
 export const PRICING_EXAMPLES = [
- { gb: 1, label: "1 GB", approx: "$0 (under first 1 GB free, lifetime)" },
- { gb: 10, label: "10 GB", approx: "$0.45 (9 GB over x 5c)" },
- { gb: 20, label: "20 GB on Pro", approx: "$0 (under 100 GB included)" },
- { gb: 120, label: "120 GB on Pro", approx: "$4.00 (20 GB over at 20c)" },
+  { gb: 1, label: "1 GB", approx: "$0 (under first 1 GB free, lifetime)" },
+  { gb: 10, label: "10 GB", approx: "$0.45 (9 GB over x 5c)" },
+  { gb: 20, label: "20 GB on Pro", approx: "$0 (under 100 GB included)" },
+  { gb: 120, label: "120 GB on Pro", approx: "$4.00 (20 GB over at 20c)" },
 ];

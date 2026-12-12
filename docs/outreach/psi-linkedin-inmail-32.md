@@ -29,22 +29,22 @@ old $25/$79/$490 prices - **stale, do not quote it.**
 - Lead desk: **ArN** (product OS + meter tokens). **PSI** is the thrift/memory
  engine under ArN (shop `/persist`). Do not pitch Rider-only as the day desk.
 - **PSI Meter** is a per-model-call **spend log for agents** (usage-line
- meter + token-economy rules + quarterly audits). It is not PERsiST
- (the memory product); do not conflate them.
+  meter + token-economy rules + quarterly audits). It is not PERsiST
+  (the memory product); do not conflate them.
 - Free tier: 1 seat | 10,000 calls/month | 7-day retention.
- **First audit free.**
+  **First audit free.**
 - Paid (tokens first, peg 1 = $0.01): PSI Meter **7,900 tokens ($79)/seat/mo**
- or **79,000 ($790)/yr** | PSI Org **19,900 ($199)/mo** | PSI Embed
- **99,000 ($990)/product/yr**.
+  or **79,000 ($790)/yr** | PSI Org **19,900 ($199)/mo** | PSI Embed
+  **99,000 ($990)/product/yr**.
 - **No savings-% claims in copy** unless cite-only with basis. The "-83%" /
- thrift-peak figures are measured pins under stated assumptions - not
- every empty workspace. Pitch visibility (what each call/agent/customer
- cost), not promised savings.
+  thrift-peak figures are measured pins under stated assumptions - not
+  every empty workspace. Pitch visibility (what each call/agent/customer
+  cost), not promised savings.
 - Proof point that is on file: measured basis in pricing.json - 5
- sessions, 787.7M in / 6.35M out, Oct 2026, ~94% cached share. Use
- only if asked, with that basis attached.
+  sessions, 787.7M in / 6.35M out, Oct 2026, ~94% cached share. Use
+  only if asked, with that basis attached.
 - Pilot soft CTA when useful: slidphilabs.com/claim | `SPL-ArN-pilot2026`
- | 2,000 tokens ($20).
+  | 2,000 tokens ($20).
 
 ## Segment A - inference at big players (12)
 
@@ -152,8 +152,8 @@ Subject: Per-agent spend, as a layer your users can see
 2. Confirm LinkedIn account, Sales Navigator access, and the actual
  InMail credit balance in the signed-in browser (32 is unverified).
 3. For each row: open the LinkedIn search string, match the person
- against the cited source (photo, current title, company). If title
- moved (watch A2, A7, A12), retarget or drop - do not guess.
+   against the cited source (photo, current title, company). If title
+   moved (watch A2, A7, A12), retarget or drop - do not guess.
 4. Personalize `<hook>` per row; never send the template bare.
 5. Pace sends; log each send back into this file (date, row, status).
 6. Update the lab-ledger PSI b2b file the same session as any reply.
@@ -162,7 +162,7 @@ Subject: Per-agent spend, as a layer your users can see
 
 - A12 Groq CEO: sources conflict (Simon Edwards vs Adam Winter).
 - A7 Meta: Santosh Janardhan is outgoing (early 2027); Dave Brown is
- the successor - A/B choice for Corey.
+  the successor - A/B choice for Corey.
 - All titles are web-source dated as cited; LinkedIn is the final
  check at send time, per checklist item 3.
 - Segment B verification was done by the prior session's subagent

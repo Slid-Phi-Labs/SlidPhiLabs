@@ -220,8 +220,8 @@ npm view slid-phi version
 ## 10. Don't
 
 ```bash
-cd \~/SlidPhiLabs # wrong - escapes ~
-npm publish # if version already on npm
+cd \~/SlidPhiLabs          # wrong - escapes ~
+npm publish                # if version already on npm
 # paste recovery codes in chat
 # claim compression below ideal minimum on uniform 1..10k
 ```

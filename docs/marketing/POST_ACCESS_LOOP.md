@@ -18,8 +18,8 @@ https://www.slidphilabs.com/access?product=try-gate
 
 What you don't get: secret sauce. Private engines stay private.
 
-3/ Humans -> https://www.slidphilabs.com/humans 
-Agents -> https://www.slidphilabs.com/agents | GET /api/agent 
+3/ Humans -> https://www.slidphilabs.com/humans  
+Agents -> https://www.slidphilabs.com/agents | GET /api/agent  
 
 One mission | two attack vectors | one team.
 
@@ -36,11 +36,11 @@ We closed the loop we kept promising:
 
 Full licensed packages still human-fulfilled after buy (IP guard). Public process is open; private process isn't.
 
-- Try: https://www.slidphilabs.com/try 
-- Access: https://www.slidphilabs.com/access 
-- Free demo: https://www.slidphilabs.com/web 
-- Dual doors: /humans | /agents 
-- Blog: https://www.slidphilabs.com/blog 
+- Try: https://www.slidphilabs.com/try  
+- Access: https://www.slidphilabs.com/access  
+- Free demo: https://www.slidphilabs.com/web  
+- Dual doors: /humans | /agents  
+- Blog: https://www.slidphilabs.com/blog  
 
 Happy to answer how the public rails work - not how the vault works.
 

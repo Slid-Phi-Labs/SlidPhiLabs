@@ -55,14 +55,14 @@ def spendable(seat, usd):
 
 
 def status(home):
- seat = load(home)
- return "\n".join([
- "seat: %s" % seat.get("seat", "?"),
- "network: %s" % seat.get("network", NETWORK),
- "allows: %s" % (", ".join(seat.get("allows", [])) or "(none)"),
- "cap_usd: %s" % seat.get("cap_usd", 0),
- "claim token: %s" % ("present (env only)" if key_present(seat) else "absent - paid calls closed"),
- ])
+    seat = load(home)
+    return "\n".join([
+        "seat: %s" % seat.get("seat", "?"),
+        "network: %s" % seat.get("network", NETWORK),
+        "allows: %s" % (", ".join(seat.get("allows", [])) or "(none)"),
+        "cap_usd: %s" % seat.get("cap_usd", 0),
+        "claim token: %s" % ("present (env only)" if key_present(seat) else "absent - paid calls closed"),
+    ])
 
 
 def receipt(home, actor, tool, ok, detail=""):

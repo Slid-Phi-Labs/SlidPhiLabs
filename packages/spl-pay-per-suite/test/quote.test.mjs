@@ -26,12 +26,12 @@ test("1 GB lifetime free edge is free", () => {
  assert.equal(q.free, true);
 });
 
-test("just over unpaid cap bills at 25c/GB with $0.25 min", () => {
- const q = computeQuote({ bytes: FREE_BYTES + 1 * GiB, product: "auto" });
- assert.equal(q.free, false);
- assert.equal(q.breakdown.usage_cents, 25, "1 GB over x 25c = 25");
- assert.equal(q.amount_cents, 25, "$0.25 min");
- assert.equal(q.breakdown.rates.usd_per_gb, 0.25);
+test("just over unpaid cap bills at 25¢/GB with $0.25 min", () => {
+  const q = computeQuote({ bytes: FREE_BYTES + 1 * GiB, product: "auto" });
+  assert.equal(q.free, false);
+  assert.equal(q.breakdown.usage_cents, 25, "1 GB over x 25¢ = 25");
+  assert.equal(q.amount_cents, 25, "$0.25 min");
+  assert.equal(q.breakdown.rates.usd_per_gb, 0.25);
 });
 
 test("FREE_BYTES is the 1 GB lifetime free edge", () => {

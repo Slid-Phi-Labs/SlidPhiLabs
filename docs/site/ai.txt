@@ -9,7 +9,7 @@
 
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/api/agent | GET /.well-known/mcp/server-card.json | GET /llms.txt
-2. MCP: npx -y @slidphi/spl-pay-per-suite mcp OR POST https://www.slidphilabs.com/mcp
+2. MCP: npx -y @slidphi/spl-pay-per-suite mcp  OR  POST https://www.slidphilabs.com/mcp
 3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-10k"} or {"sku":"arn-team"} or {"sku":"psi-meter"} or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight.
 4. Humans: https://spl-arn.fly.dev | /pay?sku=arn-tokens-10k | PSI engine /pay?sku=psi-meter | Rider /pay?sku=rider-solo
 4a. Pilot trial tokens: https://www.slidphilabs.com/claim | code SPL-ArN-pilot2026 -> 2,000 tokens ($20) once per ArN account (POST https://spl-arn.fly.dev/api/tokens/redeem or register with promo_code)

@@ -30,8 +30,8 @@ curl -sS -X POST "https://www.slidphilabs.com/api/hq?action=create" \
 
 # Activate after paid return (?paid=1&session_id=cs_...)
 curl -sS -X POST "https://www.slidphilabs.com/api/hq?action=activate" \
- -H "content-type: application/json" \
- -d '{"session_id":"cs_live_..."}'
+  -H "content-type: application/json" \
+  -d '{"session_id":"cs_live_..."}'
 
 # Owner settings (Bearer = one-time management token from activate)
 curl -sS "https://www.slidphilabs.com/api/hq?action=settings&name=aurora" \

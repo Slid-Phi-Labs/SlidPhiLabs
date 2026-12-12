@@ -77,48 +77,48 @@ def haversine_km(lat1, lon1, lat2, lon2):
 
 
 def search(conn, query, lat=None, lon=None, max_km=None, blocked=(), top_k=5, now=None):
- """Retrieve array entries for a user query. Filters before ranking."""
- terms = _terms(query)
- if not terms:
- return []
- match = " OR ".join('"%s"' % t for t in terms)
- rows = conn.execute(
- "SELECT ads.id, ads.advertiser, ads.title, ads.body, ads.subjects,"
- " ads.lat, ads.lon, ads.radius_km,"
- " ads.sched_start, ads.sched_end, ads.claim_refs, rank FROM ads"
- " JOIN ads_fts ON ads.rowid = ads_fts.rowid"
- " WHERE ads_fts MATCH ? ORDER BY rank LIMIT 50", (match,)).fetchall()
- now = now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
- blocked = set(blocked or [])
- out = []
- for (aid, adv, title, body, subjects, alat, alon, rad, s0, s1, refs, rank) in rows:
- if adv in blocked:
- continue
- if s0 and now < s0:
- continue
- if s1 and now > s1:
- continue
- dist = None
- if alat is not None and lat is not None and lon is not None:
- dist = haversine_km(lat, lon, alat, alon)
- fence = rad if rad else (max_km if max_km else float("inf"))
- if dist > fence:
- continue
- if max_km is not None and dist > max_km:
- continue
- elif max_km is not None and alat is not None:
- continue # user set a distance but gave no position: skip fenced ads
- prox = 1.0 / (1.0 + (dist or 0.0) / 10.0)
- text = 1.0 / (1.0 + abs(rank))
- out.append({"id": aid, "advertiser": adv, "title": title,
- "subjects": subjects.split(), "distance_km": dist,
- "claim_refs": json.loads(refs),
- "score": round(0.7 * text + 0.3 * prox, 4),
- "why": "subjects [%s]%s" % (
- ", ".join(s for s in subjects.split() if s in terms),
- " | %.1f km away" % dist if dist is not None else "")})
- out.sort(key=lambda e: -e["score"])
- return out[:top_k]
+    """Retrieve array entries for a user query. Filters before ranking."""
+    terms = _terms(query)
+    if not terms:
+        return []
+    match = " OR ".join('"%s"' % t for t in terms)
+    rows = conn.execute(
+        "SELECT ads.id, ads.advertiser, ads.title, ads.body, ads.subjects,"
+        " ads.lat, ads.lon, ads.radius_km,"
+        " ads.sched_start, ads.sched_end, ads.claim_refs, rank FROM ads"
+        " JOIN ads_fts ON ads.rowid = ads_fts.rowid"
+        " WHERE ads_fts MATCH ? ORDER BY rank LIMIT 50", (match,)).fetchall()
+    now = now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    blocked = set(blocked or [])
+    out = []
+    for (aid, adv, title, body, subjects, alat, alon, rad, s0, s1, refs, rank) in rows:
+        if adv in blocked:
+            continue
+        if s0 and now < s0:
+            continue
+        if s1 and now > s1:
+            continue
+        dist = None
+        if alat is not None and lat is not None and lon is not None:
+            dist = haversine_km(lat, lon, alat, alon)
+            fence = rad if rad else (max_km if max_km else float("inf"))
+            if dist > fence:
+                continue
+            if max_km is not None and dist > max_km:
+                continue
+        elif max_km is not None and alat is not None:
+            continue  # user set a distance but gave no position: skip fenced ads
+        prox = 1.0 / (1.0 + (dist or 0.0) / 10.0)
+        text = 1.0 / (1.0 + abs(rank))
+        out.append({"id": aid, "advertiser": adv, "title": title,
+                    "subjects": subjects.split(), "distance_km": dist,
+                    "claim_refs": json.loads(refs),
+                    "score": round(0.7 * text + 0.3 * prox, 4),
+                    "why": "subjects [%s]%s" % (
+                        ", ".join(s for s in subjects.split() if s in terms),
+                        " | %.1f km away" % dist if dist is not None else "")})
+    out.sort(key=lambda e: -e["score"])
+    return out[:top_k]
 
 
 def receipt(query, results, array="default"):

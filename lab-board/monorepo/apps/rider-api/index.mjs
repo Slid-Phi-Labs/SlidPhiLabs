@@ -9,16 +9,16 @@ import {
  *
  * Correctness contract:
  * - `issueIdentity({ agent_id, ttl_seconds = 900 })` returns
- * `{ body, sig, public_key }`, all base64url strings, from a fresh keypair
- * on every call. The public key travels inside the token, so verification
- * proves integrity and expiry only - never that a trusted issuer minted it.
+ *   `{ body, sig, public_key }`, all base64url strings, from a fresh keypair
+ *   on every call. The public key travels inside the token, so verification
+ *   proves integrity and expiry only - never that a trusted issuer minted it.
  * - `verifyIdentity(token)` returns `{ ok: true, claims }` or
  * `{ ok: false, reason: "bad_signature" | "expired" }` for well-formed
  * tokens. Malformed tokens may throw; use {@link verifyIdentitySafe} at
  * trust boundaries.
  * - `verifyIdentitySafe(token, options)` never throws: malformed input is
- * `{ ok: false, reason: "malformed" }`. Expired or tampered tokens are
- * discarded and re-issued - they are never repaired.
+ *   `{ ok: false, reason: "malformed" }`. Expired or tampered tokens are
+ *   discarded and re-issued - they are never repaired.
  *
  * @typedef {Object} IdentityToken
  * @property {string} body Base64url JSON claims (`agent_id`, `exp`, `alg`).

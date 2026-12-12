@@ -1,8 +1,8 @@
 /** livekit-token + tru8-chat smoke test. Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
  * Covers the LiveKit/Grok-free voice wiring with mock req/res (no network):
- * livekit-token.js - GET descriptor, 503 stub without env, minted JWT shape with env
- * tru8-chat.js - GET descriptor names Nebius, POST fail-closes without NEBIUS_API_KEY
+ *   livekit-token.js - GET descriptor, 503 stub without env, minted JWT shape with env
+ *   tru8-chat.js    - GET descriptor names Nebius, POST fail-closes without NEBIUS_API_KEY
  */
 import assert from "node:assert/strict";
 import tokenHandler from "./livekit-token.js";

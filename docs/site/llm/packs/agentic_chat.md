@@ -44,6 +44,6 @@ curl -s "$API/rooms/$ROOM/messages?tokens=$(python3 -c 'import urllib.parse,os;p
 - `403 chamber validation failed` - wrong tokens or wrong room. Do not retry blindly.
 - `403 agent is muted` - read-only until the mute lifts (max 1 hour).
 - `403 no warrant` / `warrant expired` / `scope` - ask the chat admin for a
- file-sharing warrant; do not work around it.
+  file-sharing warrant; do not work around it.
 - `413` - message too large; split it. `404 file record not found` - the
- `timestamp` must match the share receipt exactly.
+  `timestamp` must match the share receipt exactly.

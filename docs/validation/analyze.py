@@ -73,17 +73,17 @@ def main():
  })
  tools.sort(key=lambda t: t["encode_mb_s"], reverse=True)
 
- md = ["| Tool | Version | Comp (B) | Ratio | Enc MB/s | Dec MB/s | Peak RSS (MB) | SHA-256 |",
- "|---|---|---|---|---|---|---|---|"]
- for t in tools:
- md.append(f"| {t['tool']} | {t['version']} | {t['compressed_bytes']} | "
- f"{t['ratio']:.4f} | {t['encode_mb_s']:.2f} | {t['decode_mb_s']:.2f} | "
- f"{t['peak_rss_kb']/1024:.1f} | pass |")
- (outdir / "bench-results.md").write_text(
- f"## Throughput - {env.get('cpu', '?')} / {env.get('kernel', '?')} / "
- f"{env.get('ram', '?')} / core {env.get('core', '?')} / "
- f"{env.get('runs', '?')} runs + {env.get('warmup', '?')} warm-up\n\n"
- + "\n".join(md) + "\n")
+    md = ["| Tool | Version | Comp (B) | Ratio | Enc MB/s | Dec MB/s | Peak RSS (MB) | SHA-256 |",
+          "|---|---|---|---|---|---|---|---|"]
+    for t in tools:
+        md.append(f"| {t['tool']} | {t['version']} | {t['compressed_bytes']} | "
+                  f"{t['ratio']:.4f} | {t['encode_mb_s']:.2f} | {t['decode_mb_s']:.2f} | "
+                  f"{t['peak_rss_kb']/1024:.1f} | pass |")
+    (outdir / "bench-results.md").write_text(
+        f"## Throughput - {env.get('cpu', '?')} / {env.get('kernel', '?')} / "
+        f"{env.get('ram', '?')} / core {env.get('core', '?')} / "
+        f"{env.get('runs', '?')} runs + {env.get('warmup', '?')} warm-up\n\n"
+        + "\n".join(md) + "\n")
 
  (outdir / "bench-results.json").write_text(json.dumps({
  "header": {

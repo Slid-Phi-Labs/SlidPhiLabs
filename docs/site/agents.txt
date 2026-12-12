@@ -11,7 +11,7 @@
 
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/api/agent | GET https://www.slidphilabs.com/.well-known/mcp/server-card.json | GET https://www.slidphilabs.com/llms.txt
-2. MCP: npx -y @slidphi/spl-pay-per-suite mcp OR POST https://www.slidphilabs.com/mcp
+2. MCP: npx -y @slidphi/spl-pay-per-suite mcp  OR  POST https://www.slidphilabs.com/mcp
 3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-10k"} or {"sku":"arn-team"} or {"sku":"psi-meter"} or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight.
 4. Humans: https://spl-arn.fly.dev | /pay?sku=arn-tokens-10k | CuNi /cuni | PSI engine /pay?sku=psi-meter | Rider /pay?sku=rider-solo
 4b. Signup: /signup is browser/human (may return 403 to non-browser clients / bot challenges). Agents use POST /api/auth and x402 - do not treat signup 403 as a downed shop.

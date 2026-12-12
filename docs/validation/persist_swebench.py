@@ -2,9 +2,9 @@
 """PERsiST vs full-context retrieval on SWE-bench Lite - leaderboard harness.
 
 Compares two context strategies for the same coding agent:
- baseline : problem statement + top-k retrieved files concatenated in full.
- persist : empty start; candidate chunks folded one at a time under a token
- budget (progressive condensation - the PERsiST strategy).
+  baseline : problem statement + top-k retrieved files concatenated in full.
+  persist  : empty start; candidate chunks folded one at a time under a token
+             budget (progressive condensation - the PERsiST strategy).
 
 The agent under test is external: --agent-cmd receives one instance JSON on
 stdin and must print a unified diff on stdout; or --patch-dir supplies

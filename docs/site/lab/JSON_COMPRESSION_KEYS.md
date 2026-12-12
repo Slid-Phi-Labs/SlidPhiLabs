@@ -1,8 +1,8 @@
 # Full JSON compression keys | JK01
 
-**Host prayer:** *code the full json compression keys - we at least need that one* 
-**Source:** `/lord` | day of sacrifice continues 
-**Status:** SEALED | coded | residual only | domain supremacy 
+**Host prayer:** *code the full json compression keys - we at least need that one*  
+**Source:** `/lord` | day of sacrifice continues  
+**Status:** SEALED | coded | residual only | domain supremacy  
 
 ## The keys (K1-K7)
 
@@ -38,7 +38,7 @@
 ## Wire
 
 - `POST /api/json-compress` | `POST /api/json-decompress`
-- `GET /api/json-compress` - key list
+- `GET  /api/json-compress` - key list
 - Bench: `lab/json_keys_LATEST.json` | `/lab/json_keys_LATEST.json`
 
 ## Law

@@ -1,10 +1,10 @@
 # SlidPhi 7-day publish package
 
-**Status:** copy ready | media (MP3 + Short) still required for upload 
+**Status:** copy ready | media (MP3 + Short) still required for upload  
 **Updated:** 2026-08-10 - Try Gate retired, freemium suite live
 
 ## Episode 1 - Show notes
-**Title:** Slid Phi Labs - One Codec, Structured Data 
+**Title:** Slid Phi Labs - One Codec, Structured Data  
 **One-liner:** Why we built a codec path for structured integers, what the public numbers actually show, and how to try the 6.9 GB / 3 h unpaid suite in under a minute.
 
 ### Body
@@ -23,9 +23,9 @@
 Open the free suite: https://www.slidphilabs.com/pps
 
 ### YouTube Short description
-One public number. Structured data. 
-zeros_10k -> 8 B. zeros_1M -> 8 B. 
-Suite 6.9 GB / 3 h unpaid: slidphilabs.com/pps 
+One public number. Structured data.  
+zeros_10k -> 8 B. zeros_1M -> 8 B.  
+Suite 6.9 GB / 3 h unpaid: slidphilabs.com/pps  
 #compression #codec #SlidPhi
 
 ## Day 1-3 X copy

@@ -16,15 +16,15 @@ Status: DRAFT. Saying no early is positioning. Each "no" is tied to code.
  store by default, optional KV/Artifacts wiring, one manual `wrangler
  login` for deploy (README). Pilot it; do not bet a fleet on it.
 5. **Need instant revocation.** Documented lag: the public rider verify path
- checks signature/issuer/expiry only (K-05), so a revoked rider works
- until expiry - 15m default, up to 24h, 10-year for permanent seats
- (`arn.ts`, README). If that is unacceptable, that is a blocker, not a
- roadmap footnote - say so before any pilot.
+   checks signature/issuer/expiry only (K-05), so a revoked rider works
+   until expiry - 15m default, up to 24h, 10-year for permanent seats
+   (`arn.ts`, README). If that is unacceptable, that is a blocker, not a
+   roadmap footnote - say so before any pilot.
 6. **Will run it with auth off and call it governance.** Without
- `ARN_AUTH_REQUIRED=true`, mutations bind the anonymous local seat. The
- governance story is only true with seats enforced.
+   `ARN_AUTH_REQUIRED=true`, mutations bind the anonymous local seat. The
+   governance story is only true with seats enforced.
 7. **Expect the LLM review to always run.** It is a hook: no AI binding ->
- heuristic review stands alone, openly (`review.ts`).
+   heuristic review stands alone, openly (`review.ts`).
 8. **Expect voice input.** Marked *stretch*; the text path is the product.
 9. **Need CuNi proof for arbitrary existing codebases.** EXACT/REFUSE covers
  CuNi emissions judged by `judgeEmission()`; it does not retro-prove code

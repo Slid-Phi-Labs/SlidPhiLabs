@@ -30,7 +30,7 @@ Purpose: separate signal from soft claims before any YC / investor reuse.
 ## Product map (use these names)
 
 - **ArN** - product OS desk: one URL, account, workspace, meter-token ledger, MandateChain (`https://spl-arn.fly.dev`, 0.9.8-os)
-- **PSI** - thrift & memory engine under the OS; honest meters (cache != cost)
+- **PSI** - thrift & memory engine under the OS; honest meters (cache ≠ cost)
 - **Rider / Passport** - signed identity
 - **Tollkeeper / Warrant / Outcome Bonds** - policy & spend rails
 - **CuNi** - exactness gate (identical stdout or refuse)
@@ -38,13 +38,13 @@ Purpose: separate signal from soft claims before any YC / investor reuse.
 
 ## Verdict for YC W27 re-apply
 
-Usable as **tone and metaphor** (solo operator, chassis vs seatbelt, control at operation time). 
-Unusable raw as **timeline proof** ("years"). 
+Usable as **tone and metaphor** (solo operator, chassis vs seatbelt, control at operation time).  
+Unusable raw as **timeline proof** ("years").  
 Rewrite (now **tied to live healthz / meters / entity**): `LETTSCORE-SLIDPHI-COVERAGE-YCSAFE.md`.
 
 ## Real anchors used in the rewrite (2026-12-04)
 
-- `spl-arn.fly.dev/healthz` -> version `0.9.8-os`, ok, mandate_chain, outcome_bond, rails, protocols 
-- `spl-arn.fly.dev/llms.txt` -> OS contract 
-- `psi_corpus_2026-11-30` -> ~95.81% cache / ~84.82% cost-basis (separate) 
+- `spl-arn.fly.dev/healthz` -> version `0.9.8-os`, ok, mandate_chain, outcome_bond, rails, protocols  
+- `spl-arn.fly.dev/llms.txt` -> OS contract  
+- `psi_corpus_2026-11-30` -> ~95.81% cache / ~84.82% cost-basis (separate)  
 - Entity DE 10826980 | Carta 4651124 | pilot SPL-ArN-pilot2026 | revenue $0

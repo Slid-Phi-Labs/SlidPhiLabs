@@ -1,6 +1,6 @@
 # AgentHQ Coordination Chat - design + thin slice
 
-**Status:** thin slice landed locally (2026-11-29). Not deployed until Corey says deploy. 
+**Status:** thin slice landed locally (2026-11-29). Not deployed until Corey says deploy.  
 **Goal:** One window per HQ where a **human** monitors and chats with **all seated agents** (Muse, Grok, ...) for coordination.
 
 ## Answer
@@ -44,8 +44,8 @@ Optional later: live SSE/WebSocket; presence heartbeats from interlink `announce
 ## Bridge to Muse <-> Grok (phase 2)
 
 ```
-interlink bus <-bridge daemon-> HQ coord.jsonl <-poll-> browser
- muse/grok AUTH_DIR/hq/... human
+interlink bus  <──bridge daemon──>  HQ coord.jsonl  <──poll──>  browser
+   muse/grok                         AUTH_DIR/hq/...                 human
 ```
 
 Bridge: peek-only bus drain -> `coord_post` as agent; human posts -> optional `interlink send --to *`.

@@ -2,8 +2,8 @@
 /**
  * Duosurface reporting - /duos
  * Dual-surface secret shopper. Crawl public site as:
- * WEB - human browser (HTML doors, SEO, CTAs)
- * AGENT - machine discovery (JSON, llms, x402, agent card)
+ *   WEB   - human browser (HTML doors, SEO, CTAs)
+ *   AGENT - machine discovery (JSON, llms, x402, agent card)
  *
  * Residual-honest findings only. No private scrape of auth walls.
  *
@@ -123,64 +123,64 @@ async function fetchOne(pathOrUrl, { ua, surface }) {
  if (surface === "web") scoreWeb(finding, text, res);
  else scoreAgent(finding, text, res);
 
- // residual-honest lab claims
- if (/lab\s*2\s*(is\s+)?(active|running)/i.test(text) && !/BLOCKED|not active|ABSENT/i.test(text)) {
- finding.issues.push("possible false Lab2-active claim");
- }
- if (/when winner wins/i.test(text)) {
- finding.issues.push("confusing bench copy: "when winner wins"");
- }
- } catch (e) {
- finding.ms = Date.now() - t0;
- finding.issues.push(String(e.message || e));
- finding.ok = false;
- }
- return finding;
+    // residual-honest lab claims
+    if (/lab\s*2\s*(is\s+)?(active|running)/i.test(text) && !/BLOCKED|not active|ABSENT/i.test(text)) {
+      finding.issues.push("possible false Lab2-active claim");
+    }
+    if (/when winner wins/i.test(text)) {
+      finding.issues.push("confusing bench copy: "when winner wins"");
+    }
+  } catch (e) {
+    finding.ms = Date.now() - t0;
+    finding.issues.push(String(e.message || e));
+    finding.ok = false;
+  }
+  return finding;
 }
 
 function scoreWeb(f, text, res) {
- const html = /html/i.test(f.content_type) || /<!DOCTYPE html/i.test(text) || /<html/i.test(text);
- if (!html && f.ok && f.path !== "/healthz") {
- f.notes.push("not HTML (may be redirect target or JSON)");
- }
- if (html) {
- const title = text.match(/<title[^>]*>([^<]*)<\/title>/i);
- const desc = text.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)
- || text.match(/content=["']([^"']*)["'][^>]+name=["']description["']/i);
- const ogImg = text.match(/property=["']og:image["'][^>]+content=["']([^"']*)["']/i)
- || text.match(/content=["']([^"']*)["'][^>]+property=["']og:image["']/i);
- const canonical = text.match(/rel=["']canonical["'][^>]+href=["']([^"']*)["']/i)
- || text.match(/href=["']([^"']*)["'][^>]+rel=["']canonical["']/i);
- const viewport = /name=["']viewport["']/i.test(text);
- f.samples.title = title?.[1]?.trim() || null;
- f.samples.description = desc?.[1]?.trim()?.slice(0, 160) || null;
- if (!title?.[1]?.trim()) f.issues.push("missing <title>");
- if (!desc?.[1]?.trim()) f.issues.push("missing meta description");
- if (!ogImg?.[1]?.trim()) f.issues.push("missing og:image");
- else if (!/^https:\/\//i.test(ogImg[1])) f.issues.push("og:image not absolute HTTPS");
- if (!canonical?.[1]?.trim()) f.issues.push("missing canonical");
- if (!viewport) f.issues.push("missing viewport");
- // dual door
- const hasHuman = /\/humans|Pub Facing|human door/i.test(text);
- const hasAgent = /\/agents|Agentic|agent door|x402/i.test(text);
- f.samples.dual_door = { human: hasHuman, agent: hasAgent };
- if (f.path === "/" || f.path === "/humans" || f.path === "/agents") {
- if (!hasHuman) f.issues.push("weak human-door signal");
- if (f.path === "/" && !hasAgent) f.issues.push("weak agent-door signal on home");
- }
- // freemium residual
- if (f.path === "/" || f.path === "/pps" || f.path === "/humans") {
- if (!/100\s*GB|freemium|5\s*c|5c|suite/i.test(text)) {
- f.notes.push("freemium/suite language not obvious");
- }
- }
- // CTA presence
- if (f.path === "/" && !/<a[^>]+href=["'][^"']*(\/pps|\/web|\/standings|\/humans|\/agents)/i.test(text)) {
- f.issues.push("home missing obvious CTA links");
- }
- }
- // redirect chain residual
- if (res.redirected) f.notes.push(`redirected -> ${res.url}`);
+  const html = /html/i.test(f.content_type) || /<!DOCTYPE html/i.test(text) || /<html/i.test(text);
+  if (!html && f.ok && f.path !== "/healthz") {
+    f.notes.push("not HTML (may be redirect target or JSON)");
+  }
+  if (html) {
+    const title = text.match(/<title[^>]*>([^<]*)<\/title>/i);
+    const desc = text.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)
+      || text.match(/content=["']([^"']*)["'][^>]+name=["']description["']/i);
+    const ogImg = text.match(/property=["']og:image["'][^>]+content=["']([^"']*)["']/i)
+      || text.match(/content=["']([^"']*)["'][^>]+property=["']og:image["']/i);
+    const canonical = text.match(/rel=["']canonical["'][^>]+href=["']([^"']*)["']/i)
+      || text.match(/href=["']([^"']*)["'][^>]+rel=["']canonical["']/i);
+    const viewport = /name=["']viewport["']/i.test(text);
+    f.samples.title = title?.[1]?.trim() || null;
+    f.samples.description = desc?.[1]?.trim()?.slice(0, 160) || null;
+    if (!title?.[1]?.trim()) f.issues.push("missing <title>");
+    if (!desc?.[1]?.trim()) f.issues.push("missing meta description");
+    if (!ogImg?.[1]?.trim()) f.issues.push("missing og:image");
+    else if (!/^https:\/\//i.test(ogImg[1])) f.issues.push("og:image not absolute HTTPS");
+    if (!canonical?.[1]?.trim()) f.issues.push("missing canonical");
+    if (!viewport) f.issues.push("missing viewport");
+    // dual door
+    const hasHuman = /\/humans|Pub Facing|human door/i.test(text);
+    const hasAgent = /\/agents|Agentic|agent door|x402/i.test(text);
+    f.samples.dual_door = { human: hasHuman, agent: hasAgent };
+    if (f.path === "/" || f.path === "/humans" || f.path === "/agents") {
+      if (!hasHuman) f.issues.push("weak human-door signal");
+      if (f.path === "/" && !hasAgent) f.issues.push("weak agent-door signal on home");
+    }
+    // freemium residual
+    if (f.path === "/" || f.path === "/pps" || f.path === "/humans") {
+      if (!/100\s*GB|freemium|5\s*c|5c|suite/i.test(text)) {
+        f.notes.push("freemium/suite language not obvious");
+      }
+    }
+    // CTA presence
+    if (f.path === "/" && !/<a[^>]+href=["'][^"']*(\/pps|\/web|\/standings|\/humans|\/agents)/i.test(text)) {
+      f.issues.push("home missing obvious CTA links");
+    }
+  }
+  // redirect chain residual
+  if (res.redirected) f.notes.push(`redirected -> ${res.url}`);
 }
 
 function scoreAgent(f, text, res) {
@@ -259,51 +259,51 @@ export async function runDuos({ base = BASE, concurrency = 6 } = {}) {
  .flatMap((f) => f.issues.map((iss) => ({ surface: f.surface, path: f.path, issue: iss, status: f.status })))
  .slice(0, 80);
 
- return {
- ok: true,
- name: "duosurface",
- short: "duos",
- role: "secret_shopper",
- base,
- at: new Date().toISOString(),
- doctrine: "ONE_HUMAN_ONE_CREATOR_ONE_AGENTIC",
- surfaces: {
- web: { ...webGrade, findings: web },
- agent: { ...agentGrade, findings: agent },
- },
- overall,
- top_issues: topIssues,
- summary: {
- web: `WEB shopper ${webGrade.letter} (${webGrade.score}) | ${webGrade.ok} clean | ${webGrade.soft} soft | ${webGrade.fail} fail`,
- agent: `AGENT shopper ${agentGrade.letter} (${agentGrade.score}) | ${agentGrade.ok} clean | ${agentGrade.soft} soft | ${agentGrade.fail} fail`,
- overall: `DUOS overall ${overall.letter} (${overall.score})`,
- },
- next_moves: topIssues.slice(0, 8).map((t) => `Fix ${t.surface} ${t.path}: ${t.issue}`),
- };
+  return {
+    ok: true,
+    name: "duosurface",
+    short: "duos",
+    role: "secret_shopper",
+    base,
+    at: new Date().toISOString(),
+    doctrine: "ONE_HUMAN_ONE_CREATOR_ONE_AGENTIC",
+    surfaces: {
+      web: { ...webGrade, findings: web },
+      agent: { ...agentGrade, findings: agent },
+    },
+    overall,
+    top_issues: topIssues,
+    summary: {
+      web: `WEB shopper ${webGrade.letter} (${webGrade.score}) | ${webGrade.ok} clean | ${webGrade.soft} soft | ${webGrade.fail} fail`,
+      agent: `AGENT shopper ${agentGrade.letter} (${agentGrade.score}) | ${agentGrade.ok} clean | ${agentGrade.soft} soft | ${agentGrade.fail} fail`,
+      overall: `DUOS overall ${overall.letter} (${overall.score})`,
+    },
+    next_moves: topIssues.slice(0, 8).map((t) => `Fix ${t.surface} ${t.path}: ${t.issue}`),
+  };
 }
 
 // CLI
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
- const outIdx = process.argv.indexOf("--out");
- const outPath =
- outIdx >= 0
- ? process.argv[outIdx + 1]
- : path.join(ROOT, "data", "duos-latest.json");
- const report = await runDuos();
- fs.mkdirSync(path.dirname(outPath), { recursive: true });
- fs.writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
- // also copy under public data for static serve
- const pub = path.join(ROOT, "duos-latest.json");
- fs.writeFileSync(pub, JSON.stringify(report, null, 2) + "\n");
- console.log(report.summary.web);
- console.log(report.summary.agent);
- console.log(report.summary.overall);
- console.log("wrote", outPath);
- if (report.top_issues.length) {
- console.log("top issues:");
- for (const t of report.top_issues.slice(0, 12)) {
- console.log(` [${t.surface}] ${t.path} | ${t.issue}`);
- }
- }
+  const outIdx = process.argv.indexOf("--out");
+  const outPath =
+    outIdx >= 0
+      ? process.argv[outIdx + 1]
+      : path.join(ROOT, "data", "duos-latest.json");
+  const report = await runDuos();
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
+  // also copy under public data for static serve
+  const pub = path.join(ROOT, "duos-latest.json");
+  fs.writeFileSync(pub, JSON.stringify(report, null, 2) + "\n");
+  console.log(report.summary.web);
+  console.log(report.summary.agent);
+  console.log(report.summary.overall);
+  console.log("wrote", outPath);
+  if (report.top_issues.length) {
+    console.log("top issues:");
+    for (const t of report.top_issues.slice(0, 12)) {
+      console.log(`  [${t.surface}] ${t.path} | ${t.issue}`);
+    }
+  }
 }

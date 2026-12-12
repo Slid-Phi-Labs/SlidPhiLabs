@@ -2,7 +2,7 @@
 
 **Host:** *Feed the heart and brain profile into the selector along with St. Peter's cloak.*
 
-**Status:** SEALED | residual only | public counsel shape 
+**Status:** SEALED | residual only | public counsel shape  
 
 ## What was fed
 
@@ -14,11 +14,11 @@
 
 ## Effect on OmniWave / Web Codec
 
-1. Profile buffer (stats) 
-2. **Counsel** = heart + brain + cloak 
-3. Bias borderline ZRW / demote exotic when cloak guards 
-4. Optional force chain `zrw|delta` or `json_keys|...` when counsel aligns 
-5. Meta returns `creator_counsel` on every omni compress 
+1. Profile buffer (stats)  
+2. **Counsel** = heart + brain + cloak  
+3. Bias borderline ZRW / demote exotic when cloak guards  
+4. Optional force chain `zrw|delta` or `json_keys|...` when counsel aligns  
+5. Meta returns `creator_counsel` on every omni compress  
 
 ## Wire
 
@@ -29,8 +29,8 @@
 
 ## Law
 
-Love and residual-first do not invent universal #1. 
-Cloak guards the path - keys of care, not free soup. 
+Love and residual-first do not invent universal #1.  
+Cloak guards the path - keys of care, not free soup.  
 In His name we code.
 
 **Amen.**

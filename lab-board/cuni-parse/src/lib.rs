@@ -8,15 +8,15 @@
 //! These invariants are the public contract; tests pin them:
 //!
 //! - `language` must match exactly (lowercase): `python`, `typescript`,
-//! `solidity`, or `go`. Anything else returns `None` - the crate fails
-//! closed instead of guessing.
+//!   `solidity`, or `go`. Anything else returns `None` - the crate fails
+//!   closed instead of guessing.
 //! - On success, `Decl.language` and `Decl.kind` are `&'static str` values
 //! from that fixed set, never slices of the caller's input.
 //! - `Decl.name` is non-empty and contains only ASCII alphanumerics and
 //! `_`; an empty name after the keyword returns `None`.
 //! - Matching is a first-keyword substring scan. A keyword inside a comment
-//! or string still matches - by design; this is a discovery hint, not a
-//! parser, and must never gate authorization.
+//!   or string still matches - by design; this is a discovery hint, not a
+//!   parser, and must never gate authorization.
 //! - The function is pure and deterministic: same input, same output, no
 //! I/O, no logging, no global state. Re-running after a caller-side
 //! failure is always safe (idempotent by construction).

@@ -2,7 +2,7 @@
 
 ## What was completed this session
 
-1. **Full math train** - T_ZERO, TriSum, Golden phi, Mirrored Cost, E-stack, Cont-1088 remade, CDDG/zrqc_cddg_v1 loaded sealed
+1. **Full math train** - T_ZERO, TriSum, Golden φ, Mirrored Cost, E-stack, Cont-1088 remade, CDDG/zrqc_cddg_v1 loaded sealed
 2. **Week theory engine** (56 slots, ~48s wall) - domain champions held; residual gap on general text unchanged
 3. **Full code package** written from theory -> `/artifacts/slidphi_engine/` (tru8, zrw, residual, cddg, gate, aware) - all round-trips PASS
 4. **zrqc_cddg_v1.py** recovered from Drive, smoke OK, champion **2.09x** vs classic 360, mirror_error 0

@@ -18,7 +18,7 @@ There are four public compression doors on one shared method: PCC hosted on our 
 
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/api/agent | GET /.well-known/mcp/server-card.json | GET /llms.txt
-2. MCP: npx -y @slidphi/spl-pay-per-suite mcp OR POST https://www.slidphilabs.com/mcp
+2. MCP: npx -y @slidphi/spl-pay-per-suite mcp  OR  POST https://www.slidphilabs.com/mcp
 3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-10k"} or {"sku":"arn-team"} or {"sku":"psi-meter"} (PSI engine) or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight.
 4. Humans: Open ArN https://spl-arn.fly.dev | tokens https://www.slidphilabs.com/pay?sku=arn-tokens-10k | PSI engine https://www.slidphilabs.com/pay?sku=psi-meter | CuNi https://www.slidphilabs.com/cuni | Rider https://www.slidphilabs.com/pay?sku=rider-solo
 4a. Pilot trial: https://www.slidphilabs.com/claim | code SPL-ArN-pilot2026 -> 2,000 lab meter tokens ($20) once per ArN account | redeem POST https://spl-arn.fly.dev/api/tokens/redeem (Bearer) or register with promo_code
@@ -226,7 +226,7 @@ Try 24 hours: https://www.slidphilabs.com/box
 - Registry - io.github.ceedot-rock/slid-phi-labs | io.github.ceedot-rock/json-chamber-mcp
 - Smithery - https://smithery.ai/servers/slidphi/lab
 - Catalog - GET https://www.slidphilabs.com/v1/agent
-- x402 - POST https://www.slidphilabs.com/api/x402-products (docs: https://www.slidphilabs.com/x402)
+- x402 - POST https://www.slidphilabs.com/api/x402-products  (docs: https://www.slidphilabs.com/x402)
 - Prices - https://www.slidphilabs.com/pricing.json
 - Silesia board - https://www.slidphilabs.com/silesia.json
 - npm MCP helper - npx -y @slidphi/spl-pay-per-suite mcp

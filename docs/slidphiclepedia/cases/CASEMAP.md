@@ -11,7 +11,7 @@ Status key: CONVICTED / CHARGED / ACQUITTED - allegations track status strictly.
 - CASE-TECATE: bribes to ignore smuggling (CONVICTED)
 - CASE-MISSISSIPPI: 2 sheriffs + 12 officers, drug bribery scheme (CHARGED Oct 2025)
 - CASE-PPD-NARCOTICS: six officers tried 2014-15 (ACQUITTED); 130+ linked
- convictions vacated as unreliable testimony - pattern stands on vacaturs
+  convictions vacated as unreliable testimony - pattern stands on vacaturs
 - CASE-MSC-GAYANE: ~20 tons via Philly terminal; crew charged; related
  juror-bribe arrests (mixed convictions)
 - CASE-CAMDEN-JAIL: 31 charged, jail drug ring (CHARGED)

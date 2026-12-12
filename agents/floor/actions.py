@@ -62,24 +62,24 @@ def needs_confirm(cmd):
 
 
 def trim(text, n=60):
- lines = text.splitlines()
- return text if len(lines) <= n else "\n".join(lines[:n]) + "\n... (%d more)" % (len(lines) - n)
+    lines = text.splitlines()
+    return text if len(lines) <= n else "\n".join(lines[:n]) + "\n... (%d more)" % (len(lines) - n)
 
 
 def run(seat, cmd, args, agents_dir=AGENTS, timeout=600):
- """Run an in-scope command. Returns (ok, output). No confirm here -
- the caller prompts; this enforces scope only."""
- if seat not in PALETTES or cmd not in PALETTES[seat]:
- return False, "%s cannot %r (in scope: %s)" % (seat, cmd, ", ".join(palette(seat)))
- if cmd == "feedback" and seat == "slidphi-agent":
- return feedback(agents_dir, args)
- if cmd in ("seat", "recall") and seat == "slidphi-agent":
- return greeter_side(agents_dir, cmd, args)
- home = os.path.join(agents_dir, seat)
- proc = subprocess.run([PY, RUNNERS[seat]] + [cmd] + args, capture_output=True,
- text=True, timeout=timeout, cwd=home)
- out = (proc.stdout if proc.returncode == 0 else proc.stderr).strip()[:6000]
- return proc.returncode == 0, out or "(no output)"
+    """Run an in-scope command. Returns (ok, output). No confirm here -
+    the caller prompts; this enforces scope only."""
+    if seat not in PALETTES or cmd not in PALETTES[seat]:
+        return False, "%s cannot %r (in scope: %s)" % (seat, cmd, ", ".join(palette(seat)))
+    if cmd == "feedback" and seat == "slidphi-agent":
+        return feedback(agents_dir, args)
+    if cmd in ("seat", "recall") and seat == "slidphi-agent":
+        return greeter_side(agents_dir, cmd, args)
+    home = os.path.join(agents_dir, seat)
+    proc = subprocess.run([PY, RUNNERS[seat]] + [cmd] + args, capture_output=True,
+                          text=True, timeout=timeout, cwd=home)
+    out = (proc.stdout if proc.returncode == 0 else proc.stderr).strip()[:6000]
+    return proc.returncode == 0, out or "(no output)"
 
 
 def feedback(agents_dir, args):

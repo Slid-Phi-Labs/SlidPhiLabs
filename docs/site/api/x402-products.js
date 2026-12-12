@@ -2,12 +2,12 @@
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * x402 agentic commerce - all standing Slid Phi Labs products
  *
- * GET /api/x402-products -> full catalog (sku, price, stripe human link)
- * GET /api/x402-products?sku=... -> one product + sample 402 accepts
- * POST /api/x402-products -> buy product
- * body: { sku, email?, note? }
- * no payment -> 402 + accepts[] (Solana mainnet USDC + Base mainnet USDC)
- * X-PAYMENT -> verify Solana SPL or Base USDC -> entitlement / access job logged
+ * GET  /api/x402-products           -> full catalog (sku, price, stripe human link)
+ * GET  /api/x402-products?sku=...     -> one product + sample 402 accepts
+ * POST /api/x402-products           -> buy product
+ *   body: { sku, email?, note? }
+ *   no payment -> 402 + accepts[] (Solana mainnet USDC + Base mainnet USDC)
+ *   X-PAYMENT  -> verify Solana SPL or Base USDC -> entitlement / access job logged
  *
  * Humans keep Stripe buy links. Agents use this rail for every standing SKU.
  *
@@ -165,87 +165,87 @@ function centsToRawAmount(cents, decimals) {
 }
 
 function publicProduct(sku) {
- const p = enrich(CATALOG[sku], sku);
- if (!p) return null;
- const out = {
- sku,
- name: p.name,
- amount_cents: p.amount_cents,
- amount_usd: ((p.amount_cents || 0) / 100).toFixed(2),
- kind: p.kind,
- blurb: p.blurb,
- human_stripe: p.kind === "usage" ? null : p.stripe || null,
- agent_buy: p.kind === "usage" ? (p.x402 || "https://www.slidphilabs.com/quikgater") : "POST /api/x402-products",
- };
- if (p.oss_npm) out.oss_npm = p.oss_npm;
- if (p.access) out.access = p.access;
- if (sku === "gao-entry") {
- out.sponsor = "Slid Phi Labs | slidphilabs.com";
- out.olympiad = "https://www.slidphilabs.com/olympiad";
- }
- return out;
+  const p = enrich(CATALOG[sku], sku);
+  if (!p) return null;
+  const out = {
+    sku,
+    name: p.name,
+    amount_cents: p.amount_cents,
+    amount_usd: ((p.amount_cents || 0) / 100).toFixed(2),
+    kind: p.kind,
+    blurb: p.blurb,
+    human_stripe: p.kind === "usage" ? null : p.stripe || null,
+    agent_buy: p.kind === "usage" ? (p.x402 || "https://www.slidphilabs.com/quikgater") : "POST /api/x402-products",
+  };
+  if (p.oss_npm) out.oss_npm = p.oss_npm;
+  if (p.access) out.access = p.access;
+  if (sku === "gao-entry") {
+    out.sponsor = "Slid Phi Labs | slidphilabs.com";
+    out.olympiad = "https://www.slidphilabs.com/olympiad";
+  }
+  return out;
 }
 
 function buildAccepts(sku) {
- const p = CATALOG[sku];
- const sol = solanaConfig();
- const base = baseConfig();
- const extra = {
- sku,
- name: p.name,
- amount_cents: p.amount_cents,
- amount_usd: (p.amount_cents / 100).toFixed(2),
- kind: p.kind,
- human_stripe: p.stripe || null,
- access:
- p.access ||
- "https://www.slidphilabs.com/access?product=" + encodeURIComponent(sku),
- };
- const accepts = [];
- if (sol.enabled) {
- accepts.push({
- scheme: "exact",
- network: sol.network,
- maxAmountRequired: centsToRawAmount(p.amount_cents, sol.decimals),
- asset: sol.asset,
- payTo: sol.payTo,
- resource: `spl-product:${sku}`,
- description: `${p.name} | $${(p.amount_cents / 100).toFixed(2)} | Solana USDC | Slid Phi Labs`,
- mimeType: "application/json",
- extra: { ...extra, chain: "solana" },
- });
- }
- if (base.enabled) {
- accepts.push({
- scheme: "exact",
- network: base.network,
- maxAmountRequired: centsToRawAmount(p.amount_cents, base.decimals),
- asset: base.asset,
- payTo: base.payTo,
- resource: `spl-product:${sku}`,
- description: `${p.name} | $${(p.amount_cents / 100).toFixed(2)} | Base USDC | Slid Phi Labs`,
- mimeType: "application/json",
- extra: { ...extra, chain: "base", eip3009: true },
- });
- }
- if (!accepts.length) {
- accepts.push({
- scheme: "exact",
- network: sol.network,
- maxAmountRequired: centsToRawAmount(p.amount_cents, 6),
- asset: sol.asset,
- payTo: "",
- resource: `spl-product:${sku}`,
- description: `${p.name} | configure X402_PAY_TO / X402_PAY_TO_BASE`,
- mimeType: "application/json",
- extra,
- });
- }
- return {
- x402Version: 1,
- accepts,
- error: `Payment required for ${p.name}`,
- };
+  const p = CATALOG[sku];
+  const sol = solanaConfig();
+  const base = baseConfig();
+  const extra = {
+    sku,
+    name: p.name,
+    amount_cents: p.amount_cents,
+    amount_usd: (p.amount_cents / 100).toFixed(2),
+    kind: p.kind,
+    human_stripe: p.stripe || null,
+    access:
+      p.access ||
+      "https://www.slidphilabs.com/access?product=" + encodeURIComponent(sku),
+  };
+  const accepts = [];
+  if (sol.enabled) {
+    accepts.push({
+      scheme: "exact",
+      network: sol.network,
+      maxAmountRequired: centsToRawAmount(p.amount_cents, sol.decimals),
+      asset: sol.asset,
+      payTo: sol.payTo,
+      resource: `spl-product:${sku}`,
+      description: `${p.name} | $${(p.amount_cents / 100).toFixed(2)} | Solana USDC | Slid Phi Labs`,
+      mimeType: "application/json",
+      extra: { ...extra, chain: "solana" },
+    });
+  }
+  if (base.enabled) {
+    accepts.push({
+      scheme: "exact",
+      network: base.network,
+      maxAmountRequired: centsToRawAmount(p.amount_cents, base.decimals),
+      asset: base.asset,
+      payTo: base.payTo,
+      resource: `spl-product:${sku}`,
+      description: `${p.name} | $${(p.amount_cents / 100).toFixed(2)} | Base USDC | Slid Phi Labs`,
+      mimeType: "application/json",
+      extra: { ...extra, chain: "base", eip3009: true },
+    });
+  }
+  if (!accepts.length) {
+    accepts.push({
+      scheme: "exact",
+      network: sol.network,
+      maxAmountRequired: centsToRawAmount(p.amount_cents, 6),
+      asset: sol.asset,
+      payTo: "",
+      resource: `spl-product:${sku}`,
+      description: `${p.name} | configure X402_PAY_TO / X402_PAY_TO_BASE`,
+      mimeType: "application/json",
+      extra,
+    });
+  }
+  return {
+    x402Version: 1,
+    accepts,
+    error: `Payment required for ${p.name}`,
+  };
 }
 
 function getPaymentHeader(req) {
@@ -525,62 +525,62 @@ function orderId(sku) {
 }
 
 function catalogResponse() {
- const sol = solanaConfig();
- const base = baseConfig();
- const products = Object.keys(CATALOG)
- .filter((sku) => !CATALOG[sku].retired && (CATALOG[sku].list || CATALOG[sku].kind === "support-oss" || CATALOG[sku].kind === "support" || CATALOG[sku].kind === "olympiad"))
- .map((sku) => publicProduct(sku));
- const rails = [];
- if (sol.enabled) {
- rails.push({
- scheme: "exact",
- network: sol.network,
- asset: sol.asset,
- payTo: sol.payTo,
- decimals: sol.decimals,
- chain: "solana",
- });
- }
- if (base.enabled) {
- rails.push({
- scheme: "exact",
- network: base.network,
- asset: base.asset,
- payTo: base.payTo,
- decimals: base.decimals,
- chain: "base",
- });
- }
- return {
- service: "Slid Phi Labs",
- protocol: "x402",
- rail: "agent",
- human_ui: "https://www.slidphilabs.com",
- suite_jobs: "POST /api/x402-suite",
- buy_product: "POST /api/x402-products",
- payment_header: "X-PAYMENT",
- payment: rails[0] || {
- scheme: "exact",
- network: sol.network,
- asset: sol.asset,
- payTo: null,
- decimals: 6,
- configured: false,
- },
- payment_rails: rails,
- configured: rails.length > 0,
- products,
- aliases: ALIASES,
- client_compat: [
- sol.enabled && "x402 exact | Solana SPL (serialized tx)",
- base.enabled && "Base USDC (tx hash after EIP-3009/transfer)",
- ].filter(Boolean).join(" | ") || "x402 not configured",
- note: `Stripe for humans. Agents: POST sku -> 402 accepts[] (${[sol.enabled && "Solana", base.enabled && "Base"].filter(Boolean).join(" + ") || "none configured"}) -> pay -> X-PAYMENT -> claim_token + entitlement. Open access_url or GET /api/access-verify?claim=spl1....`,
- product_face: "Slid Phi Labs",
- x402_access_autoclaim: true,
- access_claim: "GET /api/access-verify?claim=<claim_token>&product=<sku>",
- fulfill_email: "corey@slidphilabs.com",
- };
+  const sol = solanaConfig();
+  const base = baseConfig();
+  const products = Object.keys(CATALOG)
+    .filter((sku) => !CATALOG[sku].retired && (CATALOG[sku].list || CATALOG[sku].kind === "support-oss" || CATALOG[sku].kind === "support" || CATALOG[sku].kind === "olympiad"))
+    .map((sku) => publicProduct(sku));
+  const rails = [];
+  if (sol.enabled) {
+    rails.push({
+      scheme: "exact",
+      network: sol.network,
+      asset: sol.asset,
+      payTo: sol.payTo,
+      decimals: sol.decimals,
+      chain: "solana",
+    });
+  }
+  if (base.enabled) {
+    rails.push({
+      scheme: "exact",
+      network: base.network,
+      asset: base.asset,
+      payTo: base.payTo,
+      decimals: base.decimals,
+      chain: "base",
+    });
+  }
+  return {
+    service: "Slid Phi Labs",
+    protocol: "x402",
+    rail: "agent",
+    human_ui: "https://www.slidphilabs.com",
+    suite_jobs: "POST /api/x402-suite",
+    buy_product: "POST /api/x402-products",
+    payment_header: "X-PAYMENT",
+    payment: rails[0] || {
+      scheme: "exact",
+      network: sol.network,
+      asset: sol.asset,
+      payTo: null,
+      decimals: 6,
+      configured: false,
+    },
+    payment_rails: rails,
+    configured: rails.length > 0,
+    products,
+    aliases: ALIASES,
+    client_compat: [
+      sol.enabled && "x402 exact | Solana SPL (serialized tx)",
+      base.enabled && "Base USDC (tx hash after EIP-3009/transfer)",
+    ].filter(Boolean).join(" | ") || "x402 not configured",
+    note: `Stripe for humans. Agents: POST sku -> 402 accepts[] (${[sol.enabled && "Solana", base.enabled && "Base"].filter(Boolean).join(" + ") || "none configured"}) -> pay -> X-PAYMENT -> claim_token + entitlement. Open access_url or GET /api/access-verify?claim=spl1....`,
+    product_face: "Slid Phi Labs",
+    x402_access_autoclaim: true,
+    access_claim: "GET /api/access-verify?claim=<claim_token>&product=<sku>",
+    fulfill_email: "corey@slidphilabs.com",
+  };
 }
 
 export default async function handler(req, res) {
@@ -590,36 +590,36 @@ export default async function handler(req, res) {
  return res.end();
  }
 
- if (req.method === "GET") {
- const url = new URL(req.url || "/", "https://www.slidphilabs.com");
- const qSku = resolveSku(url.searchParams.get("sku") || url.searchParams.get("product"));
- if (qSku) {
- const pub = publicProduct(qSku);
- if (CATALOG[qSku]?.parked) {
- return json(res, 410, {
- error: "product_parked",
- sku: qSku,
- message: CATALOG[qSku].blurb || "Parked - not for sale.",
- info: "https://www.slidphilabs.com/pricing",
- });
- }
- if (CATALOG[qSku]?.kind === "usage" || CATALOG[qSku]?.sell === false) {
- return json(res, 200, {
- ...pub,
- mode: "usage",
- x402: CATALOG[qSku].x402 || null,
- how: "Hit the worker URL. Unpaid fetch returns HTTP 402. Seats use POST /api/x402-products.",
- });
- }
- const requirements = buildAccepts(qSku);
- return json(res, 200, {
- ...pub,
- sample_402: requirements,
- how: "POST /api/x402-products with { sku } -> 402; pay; retry with X-PAYMENT",
- });
- }
- return json(res, 200, catalogResponse());
- }
+  if (req.method === "GET") {
+    const url = new URL(req.url || "/", "https://www.slidphilabs.com");
+    const qSku = resolveSku(url.searchParams.get("sku") || url.searchParams.get("product"));
+    if (qSku) {
+      const pub = publicProduct(qSku);
+      if (CATALOG[qSku]?.parked) {
+        return json(res, 410, {
+          error: "product_parked",
+          sku: qSku,
+          message: CATALOG[qSku].blurb || "Parked - not for sale.",
+          info: "https://www.slidphilabs.com/pricing",
+        });
+      }
+      if (CATALOG[qSku]?.kind === "usage" || CATALOG[qSku]?.sell === false) {
+        return json(res, 200, {
+          ...pub,
+          mode: "usage",
+          x402: CATALOG[qSku].x402 || null,
+          how: "Hit the worker URL. Unpaid fetch returns HTTP 402. Seats use POST /api/x402-products.",
+        });
+      }
+      const requirements = buildAccepts(qSku);
+      return json(res, 200, {
+        ...pub,
+        sample_402: requirements,
+        how: "POST /api/x402-products with { sku } -> 402; pay; retry with X-PAYMENT",
+      });
+    }
+    return json(res, 200, catalogResponse());
+  }
 
  if (req.method !== "POST") {
  return json(res, 405, { error: "Method not allowed" });
@@ -635,33 +635,33 @@ export default async function handler(req, res) {
  }
  body = body || {};
 
- const sku = resolveSku(body.sku || body.product || body.id);
- if (!sku || !CATALOG[sku]) {
- return json(res, 400, {
- error: "Unknown product sku",
- known: Object.keys(CATALOG).filter((k) => !CATALOG[k].retired && CATALOG[k].list),
- aliases: Object.keys(ALIASES),
- suite_free: "Use POST /api/x402-suite with bytes <= 1GiB free - try-gate is retired",
- });
- }
- if (CATALOG[sku].retired) {
- return json(res, 410, {
- error: "product_retired",
- sku,
- message: CATALOG[sku].blurb || "Retired SKU. See /pricing.json.",
- suite: "https://www.slidphilabs.com/pps",
- x402_suite: "POST /api/x402-suite",
- });
- }
+  const sku = resolveSku(body.sku || body.product || body.id);
+  if (!sku || !CATALOG[sku]) {
+    return json(res, 400, {
+      error: "Unknown product sku",
+      known: Object.keys(CATALOG).filter((k) => !CATALOG[k].retired && CATALOG[k].list),
+      aliases: Object.keys(ALIASES),
+      suite_free: "Use POST /api/x402-suite with bytes <= 1GiB free - try-gate is retired",
+    });
+  }
+  if (CATALOG[sku].retired) {
+    return json(res, 410, {
+      error: "product_retired",
+      sku,
+      message: CATALOG[sku].blurb || "Retired SKU. See /pricing.json.",
+      suite: "https://www.slidphilabs.com/pps",
+      x402_suite: "POST /api/x402-suite",
+    });
+  }
 
- if (CATALOG[sku].parked) {
- return json(res, 410, {
- error: "product_parked",
- sku,
- message: CATALOG[sku].blurb || "Parked - not for sale.",
- info: "https://www.slidphilabs.com/pricing",
- });
- }
+  if (CATALOG[sku].parked) {
+    return json(res, 410, {
+      error: "product_parked",
+      sku,
+      message: CATALOG[sku].blurb || "Parked - not for sale.",
+      info: "https://www.slidphilabs.com/pricing",
+    });
+  }
 
  if (CATALOG[sku].kind === "usage" || CATALOG[sku].sell === false) {
  const u = CATALOG[sku];
@@ -785,21 +785,21 @@ export default async function handler(req, res) {
  `https://www.slidphilabs.com/access?product=${encodeURIComponent(sku)}` +
  (claimToken ? `&claim=${encodeURIComponent(claimToken)}` : "");
 
- const title = `X402-PRODUCT ${id} | ${p.name}`;
- const detail = [
- `Order: ${id}`,
- `Rail: x402 agentic product | auto-claim ON`,
- `SKU: ${sku}`,
- `Name: ${p.name}`,
- `Amount: $${(p.amount_cents / 100).toFixed(2)}`,
- `Email: ${email || "(none)"}`,
- `Tx: ${tx || "(n/a)"}`,
- `Network: ${net}`,
- `Claim: ${claimToken ? "issued" : "FAILED " + (signed.error || "")}`,
- `Access: ${accessUrl}`,
- `Note: ${note || "(none)"}`,
- `PACKAGE ACCESS -> corey@slidphilabs.com`,
- ].join("\n");
+  const title = `X402-PRODUCT ${id} | ${p.name}`;
+  const detail = [
+    `Order: ${id}`,
+    `Rail: x402 agentic product | auto-claim ON`,
+    `SKU: ${sku}`,
+    `Name: ${p.name}`,
+    `Amount: $${(p.amount_cents / 100).toFixed(2)}`,
+    `Email: ${email || "(none)"}`,
+    `Tx: ${tx || "(n/a)"}`,
+    `Network: ${net}`,
+    `Claim: ${claimToken ? "issued" : "FAILED " + (signed.error || "")}`,
+    `Access: ${accessUrl}`,
+    `Note: ${note || "(none)"}`,
+    `PACKAGE ACCESS -> corey@slidphilabs.com`,
+  ].join("\n");
 
  let notion = { ok: false };
  try {
@@ -814,38 +814,38 @@ export default async function handler(req, res) {
  network: net,
  };
 
- return json(
- res,
- 200,
- {
- ok: true,
- rail: "x402",
- auto_claim: true,
- order_id: id,
- sku,
- sku,
- gratis: ownerOrder ? "owner" : undefined,
- product: publicProduct(sku),
- payment: paymentResponse,
- claim_token: claimToken,
- claim_expires_at: signed.ok ? signed.expires_at : null,
- claim_error: signed.ok ? null : signed.error,
- entitlement: deliverable.entitlement || null,
- deliverable,
- notion: notion.ok,
- access_url: accessUrl,
- access_verify:
- claimToken
- ? `https://www.slidphilabs.com/api/access-verify?product=${encodeURIComponent(sku)}&claim=${encodeURIComponent(claimToken)}`
- : null,
- package_access_email: "corey@slidphilabs.com",
- message: claimToken
- ? `Payment accepted for ${p.name}. Access auto-claim ready - open access_url or use claim_token with GET /api/access-verify.`
- : `Payment accepted for ${p.name}. Claim token failed (${signed.error}); email PACKAGE ACCESS to corey@slidphilabs.com with order ${id}.`,
- },
- {
- "PAYMENT-RESPONSE": Buffer.from(JSON.stringify(paymentResponse)).toString("base64"),
- "X-PAYMENT-RESPONSE": Buffer.from(JSON.stringify(paymentResponse)).toString("base64"),
- }
- );
+  return json(
+    res,
+    200,
+    {
+      ok: true,
+      rail: "x402",
+      auto_claim: true,
+      order_id: id,
+      sku,
+      sku,
+      gratis: ownerOrder ? "owner" : undefined,
+      product: publicProduct(sku),
+      payment: paymentResponse,
+      claim_token: claimToken,
+      claim_expires_at: signed.ok ? signed.expires_at : null,
+      claim_error: signed.ok ? null : signed.error,
+      entitlement: deliverable.entitlement || null,
+      deliverable,
+      notion: notion.ok,
+      access_url: accessUrl,
+      access_verify:
+        claimToken
+          ? `https://www.slidphilabs.com/api/access-verify?product=${encodeURIComponent(sku)}&claim=${encodeURIComponent(claimToken)}`
+          : null,
+      package_access_email: "corey@slidphilabs.com",
+      message: claimToken
+        ? `Payment accepted for ${p.name}. Access auto-claim ready - open access_url or use claim_token with GET /api/access-verify.`
+        : `Payment accepted for ${p.name}. Claim token failed (${signed.error}); email PACKAGE ACCESS to corey@slidphilabs.com with order ${id}.`,
+    },
+    {
+      "PAYMENT-RESPONSE": Buffer.from(JSON.stringify(paymentResponse)).toString("base64"),
+      "X-PAYMENT-RESPONSE": Buffer.from(JSON.stringify(paymentResponse)).toString("base64"),
+    }
+  );
 }

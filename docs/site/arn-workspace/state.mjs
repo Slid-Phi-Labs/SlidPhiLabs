@@ -80,25 +80,25 @@ function demoMandate() {
 }
 
 function demoInspector() {
- return {
- label: DEMO,
- jwks: {
- status: "fixture-only",
- detail: "No live JWKS fetched by this prototype. Production verify lives in Agent-Rider (agentrider.fly.dev) - see README.",
- kid: "demo-kid-001", alg: "EdDSA",
- },
- credential: {
- warrant_id: "wrt_demo_0a1b2c", level: "L2", rider_jti: "demo-jti-001",
- actions: ["fetch", "invoke"], allow_hosts: ["agentrider.fly.dev"],
- max_usd: 5, max_calls: 20, exp_label: "demo expiry (not a live token)",
- },
- budget: { cap_cents: 500, spent_cents: 137, calls_used: 6, calls_cap: 20 },
- traces: [
- { step: 1, stage: "register", tool: "hq-agents", verdict: "pass" },
- { step: 2, stage: "bind-warrant", tool: "warrant", verdict: "pass" },
- { step: 3, stage: "verify", tool: "jwks-verify (fixture)", verdict: "pending" },
- ],
- };
+  return {
+    label: DEMO,
+    jwks: {
+      status: "fixture-only",
+      detail: "No live JWKS fetched by this prototype. Production verify lives in Agent-Rider (agentrider.fly.dev) - see README.",
+      kid: "demo-kid-001", alg: "EdDSA",
+    },
+    credential: {
+      warrant_id: "wrt_demo_0a1b2c", level: "L2", rider_jti: "demo-jti-001",
+      actions: ["fetch", "invoke"], allow_hosts: ["agentrider.fly.dev"],
+      max_usd: 5, max_calls: 20, exp_label: "demo expiry (not a live token)",
+    },
+    budget: { cap_cents: 500, spent_cents: 137, calls_used: 6, calls_cap: 20 },
+    traces: [
+      { step: 1, stage: "register", tool: "hq-agents", verdict: "pass" },
+      { step: 2, stage: "bind-warrant", tool: "warrant", verdict: "pass" },
+      { step: 3, stage: "verify", tool: "jwks-verify (fixture)", verdict: "pending" },
+    ],
+  };
 }
 
 /**
@@ -121,17 +121,17 @@ export function createWorkspace(opts = {}) {
  ];
  for (const r of riders) check(`register:${r.agent_id}`, registry.register(r));
 
- const r1 = check("submitRun:queued", runs.submitRun(
- { v: 1, task_id: "task_demo_verify", agent_id: "rider_alpha", tool: "jwks-verify", stage: "verify" }));
- const r2 = check("submitRun:awaiting", runs.submitRun(
- { v: 1, task_id: "task_demo_spend", agent_id: "rider_charlie", tool: "merchant-gate", stage: "spend" },
- { awaitingApproval: true }));
- const future = new Date(Date.parse(now()) + 3600_000).toISOString();
- const past = new Date(Date.parse(now()) - 3600_000).toISOString();
- check("enqueue:spend-approval", approvals.enqueue(
- { id: "appr_demo_spend", run_id: r2.run_id, agent_id: "rider_charlie", verdict: "spend_over_threshold", findings: ["budget.threshold:80% (demo)"], expires_at: future }));
- check("enqueue:expired-approval", approvals.enqueue(
- { id: "appr_demo_expired", run_id: r1.run_id, agent_id: "rider_alpha", verdict: "stale_review", findings: ["expired demo approval - must stay unapprovable"], expires_at: past }));
+  const r1 = check("submitRun:queued", runs.submitRun(
+    { v: 1, task_id: "task_demo_verify", agent_id: "rider_alpha", tool: "jwks-verify", stage: "verify" }));
+  const r2 = check("submitRun:awaiting", runs.submitRun(
+    { v: 1, task_id: "task_demo_spend", agent_id: "rider_charlie", tool: "merchant-gate", stage: "spend" },
+    { awaitingApproval: true }));
+  const future = new Date(Date.parse(now()) + 3600_000).toISOString();
+  const past = new Date(Date.parse(now()) - 3600_000).toISOString();
+  check("enqueue:spend-approval", approvals.enqueue(
+    { id: "appr_demo_spend", run_id: r2.run_id, agent_id: "rider_charlie", verdict: "spend_over_threshold", findings: ["budget.threshold:80% (demo)"], expires_at: future }));
+  check("enqueue:expired-approval", approvals.enqueue(
+    { id: "appr_demo_expired", run_id: r1.run_id, agent_id: "rider_alpha", verdict: "stale_review", findings: ["expired demo approval - must stay unapprovable"], expires_at: past }));
 
  const mandate = demoMandate();
  const events = [

@@ -1,8 +1,8 @@
 # BETTERMENT-OUTREACH-20 - targeting / comms (2026-12-07)
 
-**Surface:** `docs/outreach/**` (full pack) 
-**Branch:** `betterment/x-outreach-comms` (worktree `%TEMP%\spl-outreach-betterment-wt`) 
-**Base:** `origin/main` @ `68ab6cec` (pack was mostly untracked / branch-local - this seal adds it) 
+**Surface:** `docs/outreach/**` (full pack)  
+**Branch:** `betterment/x-outreach-comms` (worktree `%TEMP%\spl-outreach-betterment-wt`)  
+**Base:** `origin/main` @ `68ab6cec` (pack was mostly untracked / branch-local - this seal adds it)  
 **Gates:** draft-only; **no send** / no social pin / no push unless operator go.
 
 ## Pass 0 - audit

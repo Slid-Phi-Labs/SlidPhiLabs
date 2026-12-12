@@ -175,9 +175,9 @@ function storeSet(store, key, value) {
  * Evaluate the rule table against a dashboard snapshot.
  * @param {object} snapshot dashboard snapshot (spend_24h, runs_by_status, ...).
  * @param {object} [opts] { nowMs, store, rules, thresholds } - rules: array
- * of rule ids to run (default: all). store: Map or plain object for
- * cooldown state. thresholds: per-call { ruleId: number } overrides
- * (same fail-safe parsing as resolveThresholds).
+ *   of rule ids to run (default: all). store: Map or plain object for
+ *   cooldown state. thresholds: per-call { ruleId: number } overrides
+ *   (same fail-safe parsing as resolveThresholds).
  */
 export function evaluate(snapshot, opts = {}) {
  if (!isPlainObject(snapshot)) return { ok: false, error: "bad_snapshot" };

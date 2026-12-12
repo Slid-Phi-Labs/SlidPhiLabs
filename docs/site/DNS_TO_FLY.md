@@ -8,7 +8,7 @@
 | **https://slidphilabs.com** | Fly `slidphilabs` | same |
 | https://slidphilabs.fly.dev | Fly alternate | same app |
 
-Certs: `www.slidphilabs.com` | `slidphilabs.com` | **Issued** on Fly. 
+Certs: `www.slidphilabs.com` | `slidphilabs.com` | **Issued** on Fly.  
 Verify: `curl -sSI https://www.slidphilabs.com/pay | grep -i x-host` -> `fly-slidphilabs`.
 
 ## Law

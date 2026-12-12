@@ -8,12 +8,12 @@ by reading lab-store/server.py - variable-length bodies, direct subprocess
 dispatch, immediate send).
 
 Guards:
- 1. pad_body - response-size padding to a block multiple.
- 2. gate_to_quantum - fixed-window timing gate (pad elapsed time to quantum).
- 3. add_jitter - bounded uniform timing noise.
- 4. constant_time_equal - compare_digest wrapper for hash/token checks.
- 5. MicroBatcher - batching knob: hold requests up to batch_size or
- batch_window_s, dispatch as one group.
+  1. pad_body       - response-size padding to a block multiple.
+  2. gate_to_quantum - fixed-window timing gate (pad elapsed time to quantum).
+  3. add_jitter      - bounded uniform timing noise.
+  4. constant_time_equal - compare_digest wrapper for hash/token checks.
+  5. MicroBatcher    - batching knob: hold requests up to batch_size or
+                       batch_window_s, dispatch as one group.
 """
 
 from __future__ import annotations
@@ -92,10 +92,10 @@ def hash_equal_hex(data: bytes, hex_digest: str) -> bool:
 class MicroBatcher:
  """Collect items until batch_size or window closes, then flush as a group.
 
- Knobs: batch_size (count trigger), batch_window_s (time trigger),
- pad_to_full (pad short final groups with None so downstream work is
- size-constant - costs wasted compute, buys shape hiding).
- """
+    Knobs: batch_size (count trigger), batch_window_s (time trigger),
+    pad_to_full (pad short final groups with None so downstream work is
+    size-constant - costs wasted compute, buys shape hiding).
+    """
 
  batch_size: int = 8
  batch_window_s: float = 0.050
@@ -133,10 +133,10 @@ class MicroBatcher:
 
 # ---------------------------------------------------- measurement harness
 def simulate_plain(sizes: list[int], k: float = 0.0002,
- base: float = 0.001) -> list[float]:
- """Leaky model: latency grows linearly with input size (what plain
- serving does - bigger source => longer cuni run, visible in TTFB)."""
- return [base + k * s for s in sizes]
+                   base: float = 0.001) -> list[float]:
+    """Leaky model: latency grows linearly with input size (what plain
+    serving does - bigger source => longer cuni run, visible in TTFB)."""
+    return [base + k * s for s in sizes]
 
 
 def simulate_guarded(sizes: list[int], k: float = 0.0002,

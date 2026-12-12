@@ -14,9 +14,9 @@
  * Dashboard automaton only - does not encode files. Not a Silesia gene.
  *
  * Seats (public labels):
- * phi@p40 | grok@p100 | spl@p160 | zrw@p220 | suite@p280 | agentic@p340
+ *   phi@p40 | grok@p100 | spl@p160 | zrw@p220 | suite@p280 | agentic@p340
  * Infra process seats:
- * health | process | metrics | duos | mesh | teach | loadout | chamber | agent
+ *   health | process | metrics | duos | mesh | teach | loadout | chamber | agent
  *
  * Cadence: 33|66|999 | Dual A||B +/-33 deg | In His name we code
  */
@@ -53,17 +53,17 @@ export const INFRA_SEATS = Object.freeze({
 });
 
 const state = {
- app: process.env.FLY_APP_NAME || process.env.NCA_APP || "unknown",
- boot_at: new Date().toISOString(),
- ticks: 0,
- plane: AGENT_SEATS.phi,
- last_point: null,
- last_at: null,
- collapse: 0,
- depth: DEPTH_TARGET,
- aperiodicity: 0.5,
- residual_public: 0.25, // unit interval signal only - not private residual mass
- points: Object.create(null),
+  app: process.env.FLY_APP_NAME || process.env.NCA_APP || "unknown",
+  boot_at: new Date().toISOString(),
+  ticks: 0,
+  plane: AGENT_SEATS.phi,
+  last_point: null,
+  last_at: null,
+  collapse: 0,
+  depth: DEPTH_TARGET,
+  aperiodicity: 0.5,
+  residual_public: 0.25, // unit interval signal only - not private residual mass
+  points: Object.create(null),
 };
 
 function clamp(n, a, b) {
@@ -99,39 +99,39 @@ export function residualFromProcess(obs = {}) {
  * @param {object} [obs] - process observation (ok, mirror_error, ms, score, ...)
  */
 export function ncaTick(point = "status", obs = {}) {
- const home =
- INFRA_SEATS[point] != null
- ? INFRA_SEATS[point]
- : AGENT_SEATS[point] != null
- ? AGENT_SEATS[point]
- : state.plane;
- const residual = residualFromProcess(obs);
- // Walk plane with phi-step modulated by residual (public-safe walk)
- const step = 1 + Math.floor(residual * PHI * 3);
- state.plane = modPlane(home + step + state.ticks);
- state.ticks += 1;
- state.last_point = point;
- state.last_at = new Date().toISOString();
- state.residual_public = residual;
+  const home =
+    INFRA_SEATS[point] != null
+      ? INFRA_SEATS[point]
+      : AGENT_SEATS[point] != null
+        ? AGENT_SEATS[point]
+        : state.plane;
+  const residual = residualFromProcess(obs);
+  // Walk plane with phi-step modulated by residual (public-safe walk)
+  const step = 1 + Math.floor(residual * PHI * 3);
+  state.plane = modPlane(home + step + state.ticks);
+  state.ticks += 1;
+  state.last_point = point;
+  state.last_at = new Date().toISOString();
+  state.residual_public = residual;
 
- // Cloak public shape: drive collapse->0, depth->12, force aperiodicity
- const aperBase = 0.35 + (state.ticks % 33) / 100 + residual * PSI * 0.2;
- state.aperiodicity = clamp(aperBase, 0.2, 0.95);
- if (state.aperiodicity < 0.28) {
- state.residual_public = clamp(state.residual_public + 0.05, 0, 1);
- }
- if (residual < 0.15 && state.aperiodicity > 0.4) {
- state.collapse = Math.max(0, state.collapse * 0.5 - 0.04);
- } else if (residual > 0.45) {
- state.collapse = clamp(state.collapse + 0.03, 0, 1);
- } else {
- state.collapse *= 0.9;
- }
- state.depth = clamp(
- DEPTH_TARGET + (state.aperiodicity - 0.5) * 2 - state.collapse * 3,
- 8,
- 16
- );
+  // Cloak public shape: drive collapse->0, depth->12, force aperiodicity
+  const aperBase = 0.35 + (state.ticks % 33) / 100 + residual * PSI * 0.2;
+  state.aperiodicity = clamp(aperBase, 0.2, 0.95);
+  if (state.aperiodicity < 0.28) {
+    state.residual_public = clamp(state.residual_public + 0.05, 0, 1);
+  }
+  if (residual < 0.15 && state.aperiodicity > 0.4) {
+    state.collapse = Math.max(0, state.collapse * 0.5 - 0.04);
+  } else if (residual > 0.45) {
+    state.collapse = clamp(state.collapse + 0.03, 0, 1);
+  } else {
+    state.collapse *= 0.9;
+  }
+  state.depth = clamp(
+    DEPTH_TARGET + (state.aperiodicity - 0.5) * 2 - state.collapse * 3,
+    8,
+    16
+  );
 
  const rec = {
  point,
@@ -194,37 +194,37 @@ export function ncaReport(opts = {}) {
  const infra = {};
  for (const [k, p] of Object.entries(INFRA_SEATS)) infra[k] = `${k}@p${p}`;
 
- return {
- schema: "spl.nca.infra.v1",
- ok: true,
- name: "NCA",
- full: "Neural Cellular Automata | process coat",
- public_safe: true,
- private_engine: "chamber agent_nca only - not on public rails",
- app,
- plane: state.plane,
- planes: PLANES,
- degree: 1,
- seat: seatLabel(point, state.plane),
- point: state.last_point,
- ticks: state.ticks,
- cloak: {
- on: true,
- collapse: +state.collapse.toFixed(4),
- depth: +state.depth.toFixed(3),
- depth_target: DEPTH_TARGET,
- aperiodicity: +state.aperiodicity.toFixed(4),
- },
- residual_public: +state.residual_public.toFixed(4),
- cadence: [33, 66, 999],
- dual: "A||B +/-33 deg",
- agent_seats: seats,
- infra_seats: infra,
- recent_points: Object.values(state.points).slice(-8),
- boot_at: state.boot_at,
- at: new Date().toISOString(),
- motto: "In His name we code | through it we live",
- };
+  return {
+    schema: "spl.nca.infra.v1",
+    ok: true,
+    name: "NCA",
+    full: "Neural Cellular Automata | process coat",
+    public_safe: true,
+    private_engine: "chamber agent_nca only - not on public rails",
+    app,
+    plane: state.plane,
+    planes: PLANES,
+    degree: 1,
+    seat: seatLabel(point, state.plane),
+    point: state.last_point,
+    ticks: state.ticks,
+    cloak: {
+      on: true,
+      collapse: +state.collapse.toFixed(4),
+      depth: +state.depth.toFixed(3),
+      depth_target: DEPTH_TARGET,
+      aperiodicity: +state.aperiodicity.toFixed(4),
+    },
+    residual_public: +state.residual_public.toFixed(4),
+    cadence: [33, 66, 999],
+    dual: "A||B +/-33 deg",
+    agent_seats: seats,
+    infra_seats: infra,
+    recent_points: Object.values(state.points).slice(-8),
+    boot_at: state.boot_at,
+    at: new Date().toISOString(),
+    motto: "In His name we code | through it we live",
+  };
 }
 
 /**

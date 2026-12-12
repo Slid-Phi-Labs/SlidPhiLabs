@@ -12,12 +12,12 @@ Verified by opening every cited file on 2026-11-28.
  owner adds the same check to ingest, or confirms the asymmetry is
  intended.
 2. Site price surface uses a different number. `docs/site/llms.txt:77`
- lists `cuni-check | 0.05 | first 100 checks/month free` (site SKU
- dollars) while the hosted x402 run is 10c everywhere in this
- fence (`PRODUCTS` in `rider-x402/server.py:242`, catalog.csv
- `cuni,check,10`, `arms/cuni-check.json`). These may be different
- surfaces (site metered check vs hosted run); owner to confirm
- they are not the same product at two prices.
+   lists `cuni-check | 0.05 | first 100 checks/month free` (site SKU
+   dollars) while the hosted x402 run is 10c everywhere in this
+   fence (`PRODUCTS` in `rider-x402/server.py:242`, catalog.csv
+   `cuni,check,10`, `arms/cuni-check.json`). Honesty: the $0.05 site
+   door and the 10c x402 check door are different check products, not
+   one SKU at two prices; keep them labeled as separate doors.
 3. The lab catalog names a different cuni-check. `docs/PRODUCT-CATALOG.md`
  secB (:93) lists nine Rust focus arms over `../CuNIverse`
  (cuni-check/translate/ingest/audit/money/time/chain/ship/parity)

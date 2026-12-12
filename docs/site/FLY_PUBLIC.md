@@ -9,7 +9,7 @@ Vercel www is **402 DEPLOYMENT_DISABLED** - this Fly app is the replacement publ
 ## Deploy
 
 ```bash
-export FLY_API_TOKEN=... # ~/.env_secrets
+export FLY_API_TOKEN=...   # ~/.env_secrets
 cd /home/cee/projects/SlidPhiLabs/docs/site
 fly deploy --remote-only --ha=false
 ```
@@ -74,7 +74,7 @@ chmod +x "$SITE/bin/lb"
 
 # prove repeat crown (model_id=7)
 # text_repeat_256k: aware_bytes=33 -> LBHX frame 46 B, kind=repeat
-# json_128k: aware_bytes=61 -> LBHX frame 74 B, kind=repeat
+# json_128k:        aware_bytes=61 -> LBHX frame 74 B, kind=repeat
 "$SITE/bin/lb" aware /path/to/corpora/periodic/text_repeat_256k.bin /tmp/t.out
 "$SITE/bin/lb" aware /path/to/corpora/periodic/json_128k.bin /tmp/j.out
 # expect: kind=repeat coded=46 / 74 DECODE_OK

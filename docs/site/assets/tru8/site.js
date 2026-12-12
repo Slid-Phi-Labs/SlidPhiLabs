@@ -194,72 +194,72 @@
  const zerosHex = document.getElementById("demoZerosHex");
  const zerosBar = document.getElementById("demoZerosBar");
 
- function updateZeros() {
- if (!zerosRange || !zerosOut) return;
- const n = Number(zerosRange.value) || 1_000_000;
- const packed = packZeroRun(n);
- const ratio = n / packed.length;
- zerosOut.innerHTML = `<span class="arrow">-></span>${packed.length}&nbsp;B`;
- if (zerosMeta) {
- zerosMeta.innerHTML = `raw ${fmtBytes(n)} | ratio <strong style="color:var(--teal)">${fmt(Math.round(ratio))}x</strong> | token T_ZERO`;
- }
- if (zerosHex) zerosHex.textContent = toHex(packed);
- if (zerosBar) {
- const pct = Math.min(100, (packed.length / Math.max(n, 1)) * 100 * 8000);
- zerosBar.style.width = `${Math.max(0.4, pct)}%`;
- }
- const label = document.getElementById("demoZerosLabel");
- if (label) label.textContent = fmt(n) + " zeros";
- }
- if (zerosRange) {
- zerosRange.addEventListener("input", updateZeros);
- updateZeros();
- }
+  function updateZeros() {
+    if (!zerosRange || !zerosOut) return;
+    const n = Number(zerosRange.value) || 1_000_000;
+    const packed = packZeroRun(n);
+    const ratio = n / packed.length;
+    zerosOut.innerHTML = `<span class="arrow">-></span>${packed.length}&nbsp;B`;
+    if (zerosMeta) {
+      zerosMeta.innerHTML = `raw ${fmtBytes(n)} | ratio <strong style="color:var(--teal)">${fmt(Math.round(ratio))}x</strong> | token T_ZERO`;
+    }
+    if (zerosHex) zerosHex.textContent = toHex(packed);
+    if (zerosBar) {
+      const pct = Math.min(100, (packed.length / Math.max(n, 1)) * 100 * 8000);
+      zerosBar.style.width = `${Math.max(0.4, pct)}%`;
+    }
+    const label = document.getElementById("demoZerosLabel");
+    if (label) label.textContent = fmt(n) + " zeros";
+  }
+  if (zerosRange) {
+    zerosRange.addEventListener("input", updateZeros);
+    updateZeros();
+  }
 
  const triWord = document.getElementById("demoTriWord");
  const triCount = document.getElementById("demoTriCount");
  const triOut = document.getElementById("demoTriOut");
  const triMeta = document.getElementById("demoTriMeta");
 
- function updateTri() {
- if (!triOut) return;
- const word = ((triWord && triWord.value) || "the").slice(0, 3).toLowerCase();
- const count = Number((triCount && triCount.value) || 1000);
- const raw = word.length * count;
- const s = triToSum(word);
- const tru8 = 2 + count;
- const save = (1 - tru8 / raw) * 100;
- triOut.innerHTML = `<span class="arrow">-></span>${tru8}&nbsp;B`;
- if (triMeta) {
- triMeta.innerHTML = `"${word}" x ${fmt(count)} | raw ${fmt(raw)} B | sum <strong style="color:var(--teal)">0x${s.toString(16).padStart(4, "0")}</strong> | save <strong style="color:var(--teal)">${save.toFixed(1)}%</strong>`;
- }
- }
- if (triWord) triWord.addEventListener("input", updateTri);
- if (triCount) triCount.addEventListener("input", updateTri);
- if (triOut) updateTri();
+  function updateTri() {
+    if (!triOut) return;
+    const word = ((triWord && triWord.value) || "the").slice(0, 3).toLowerCase();
+    const count = Number((triCount && triCount.value) || 1000);
+    const raw = word.length * count;
+    const s = triToSum(word);
+    const tru8 = 2 + count;
+    const save = (1 - tru8 / raw) * 100;
+    triOut.innerHTML = `<span class="arrow">-></span>${tru8}&nbsp;B`;
+    if (triMeta) {
+      triMeta.innerHTML = `"${word}" x ${fmt(count)} | raw ${fmt(raw)} B | sum <strong style="color:var(--teal)">0x${s.toString(16).padStart(4, "0")}</strong> | save <strong style="color:var(--teal)">${save.toFixed(1)}%</strong>`;
+    }
+  }
+  if (triWord) triWord.addEventListener("input", updateTri);
+  if (triCount) triCount.addEventListener("input", updateTri);
+  if (triOut) updateTri();
 
  const dictHits = document.getElementById("demoDictHits");
  const dictOut = document.getElementById("demoDictOut");
  const dictMeta = document.getElementById("demoDictMeta");
  const dictBar = document.getElementById("demoDictBar");
 
- function updateDict() {
- if (!dictOut) return;
- const hits = Number((dictHits && dictHits.value) || 100);
- const raw = 1024 * hits;
- const one = packDictPtr(0, 0);
- const tru8 = one.length * hits;
- const ratio = raw / tru8;
- dictOut.innerHTML = `<span class="arrow">-></span>${fmt(tru8)}&nbsp;B`;
- if (dictMeta) {
- dictMeta.innerHTML = `${fmt(hits)} x 1 KB | raw ${fmtBytes(raw)} | ratio <strong style="color:var(--teal)">${ratio.toFixed(0)}x</strong> | T_DICT`;
- }
- if (dictBar) dictBar.style.width = `${Math.max(0.5, (tru8 / raw) * 100 * 50)}%`;
- }
- if (dictHits) {
- dictHits.addEventListener("input", updateDict);
- updateDict();
- }
+  function updateDict() {
+    if (!dictOut) return;
+    const hits = Number((dictHits && dictHits.value) || 100);
+    const raw = 1024 * hits;
+    const one = packDictPtr(0, 0);
+    const tru8 = one.length * hits;
+    const ratio = raw / tru8;
+    dictOut.innerHTML = `<span class="arrow">-></span>${fmt(tru8)}&nbsp;B`;
+    if (dictMeta) {
+      dictMeta.innerHTML = `${fmt(hits)} x 1 KB | raw ${fmtBytes(raw)} | ratio <strong style="color:var(--teal)">${ratio.toFixed(0)}x</strong> | T_DICT`;
+    }
+    if (dictBar) dictBar.style.width = `${Math.max(0.5, (tru8 / raw) * 100 * 50)}%`;
+  }
+  if (dictHits) {
+    dictHits.addEventListener("input", updateDict);
+    updateDict();
+  }
 
  /* smooth magnetic buttons (subtle) */
  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

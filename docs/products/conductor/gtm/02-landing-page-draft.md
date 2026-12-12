@@ -14,10 +14,10 @@ main, or rejects it.
 
 ## How it works (3 blocks)
 1. **Dispatch.** One sentence becomes a task on its own branch. No git
- commands for the human - ever.
+   commands for the human - ever.
 2. **Review.** Every agent push runs an automated review - diffstat, secret
- scan, TODO scan, size flags - before a human sees it. A blocked review
- blocks the merge.
+   scan, TODO scan, size flags - before a human sees it. A blocked review
+   blocks the merge.
 3. **Decide.** Approve merges to main; reject closes the task. That's the
  whole UI.
 

@@ -14,10 +14,10 @@ always `raise` a motion from the floor.
 ## Iron gates
 
 1. **Read-only meeting.** The only writes are the minutes file and this
- board's own ledger receipt. Seat commands never deploy; nothing here
- spends, merges, or publishes.
+   board's own ledger receipt. Seat commands never deploy; nothing here
+   spends, merges, or publishes.
 2. **Failures shown as-is.** A seat that errors still reports - its
- error text becomes part of the minutes, never a silent skip.
+   error text becomes part of the minutes, never a silent skip.
 3. **Motions are problems.** Four detectors, no more without a charter
  line: drift, failures, unapproved drafts, customer complaints.
 4. **Rulings are Corey's.** `meet` takes them from the chair live;

@@ -27,5 +27,5 @@ if time is short, drop Shot 4's scroll, never drop the "simulated push" honesty 
 
 - Live intent dispatch typing (use the seeded `in review` task instead).
 - Platform receipts tab, spend-cap 402, evidence export - 402 is API-only and
- export is REQUIRES-BUILD; name them only in Q&A using `04`/`05`.
+  export is REQUIRES-BUILD; name them only in Q&A using `04`/`05`.
 - Voice, LLM review, multi-language counts beyond py+js.

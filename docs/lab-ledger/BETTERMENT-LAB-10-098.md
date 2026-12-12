@@ -1,9 +1,9 @@
 # Lab betterment x10 - ArN 0.9.8 cohesion (`BETTERMENT-LAB-10-098`)
 
-Started: 2026-12-02 
-Scope: entire Slid Phi Labs sell + agent + discovery honesty after ArN 0.9.8-os engines land 
-Branch: `betterment/x10-lab-098` (worktree `%TEMP%\spl-lab-betterment-wt` from `origin/main`) 
-Prior seal: `docs/lab-ledger/BETTERMENT-LAB-10.md` (2026-12-01; **never pushed** - origin/main still carried the old sheet) 
+Started: 2026-12-02  
+Scope: entire Slid Phi Labs sell + agent + discovery honesty after ArN 0.9.8-os engines land  
+Branch: `betterment/x10-lab-098` (worktree `%TEMP%\spl-lab-betterment-wt` from `origin/main`)  
+Prior seal: `docs/lab-ledger/BETTERMENT-LAB-10.md` (2026-12-01; **never pushed** - origin/main still carried the old sheet)  
 Gates: **no git push, no Fly deploy, no Stripe**
 
 ## Pass 0 - Audit
@@ -44,7 +44,7 @@ Origin/main tip `9bcfd7e8` mixed a raised human sheet (`pricing.html`, `products
 | Pass | SHA | What |
 |---|---|---|
 | 1 | `b5a29fb5` | `docs/site/pricing.json` - PSI 79/790, Org 199, Embed 990, Lab Pass 899/parts 1190, suite 0.25, PERsiST rates set |
-| 2 | `19eae9e0` | `docs/site/api/suite-pricing.js` + `packages/spl-pay-per-suite` (quote/README/package.json/mcp-server/tests) - 25c, drop duplicate `free_window` |
+| 2 | `19eae9e0` | `docs/site/api/suite-pricing.js` + `packages/spl-pay-per-suite` (quote/README/package.json/mcp-server/tests) - 25¢, drop duplicate `free_window` |
 | 3 | `3aa6431d` | `docs/site/assets/buy.js` FALLBACK: psi-meter 7900 | psi-org 19900 | psi-meter-year 79000 | lab-pass 89900 |
 | 4 | `e8c2badf` | `docs/site/api/lib/payments-rails.js` matching cents + suite rate_cents 25 |
 | 5 | `b9f8e6e6` | `docs/site/api/agent.js` STANDING + one_liner + suite_pricing; notes ArN 0.9.7-os |
@@ -56,22 +56,22 @@ Origin/main tip `9bcfd7e8` mixed a raised human sheet (`pricing.html`, `products
 
 ## Verify (local)
 
-- `node --test docs/site/api/lib/price-sweep.test.mjs` -> **22/22** 
-- `node docs/site/api/suite-pricing.test.mjs` -> **OK** 
-- `cd packages/spl-pay-per-suite && npm test` -> **16/16** 
-- Grep sell/agent paths: Lab Pass **$899**, parts **$1,190**, suite **$0.25**, PSI Meter **$79**, no live **$495** on primary doors 
+- `node --test docs/site/api/lib/price-sweep.test.mjs` -> **22/22**  
+- `node docs/site/api/suite-pricing.test.mjs` -> **OK**  
+- `cd packages/spl-pay-per-suite && npm test` -> **16/16**  
+- Grep sell/agent paths: Lab Pass **$899**, parts **$1,190**, suite **$0.25**, PSI Meter **$79**, no live **$495** on primary doors  
 
 ## Residual (owner / later loop)
 
-- **No push / no Fly** - live `www.slidphilabs.com` still serves pre-heal tip until owner deploys 
-- Stripe Price objects may still be old IDs; checkout can fall back - Stripe edits gated 
-- Wiki `/wiki/psi` still cites Meter $25 / Embed $490 / Lab Pass $495 in body copy 
-- `scripts/render-platform.mjs` Lab Pass generator strings still $495 (regenerate wiki when convenient) 
-- `projects.json` / `updates.json` historical blurbs; blog archive intentionally keeps old c rates 
-- `api/bench.js` comment still says 5c (bench page, not checkout SoT) 
-- Dirty tree `work/sue-v2-labwide-attack` untouched (worktree isolation) 
-- Confirm live x402/suite charges at 25c after deploy 
-- ArN host discovery (`spl-arn.fly.dev/llms.txt`) is source of truth for OS facts; lab file now points there for 0.9.x 
+- **No push / no Fly** - live `www.slidphilabs.com` still serves pre-heal tip until owner deploys  
+- Stripe Price objects may still be old IDs; checkout can fall back - Stripe edits gated  
+- Wiki `/wiki/psi` still cites Meter $25 / Embed $490 / Lab Pass $495 in body copy  
+- `scripts/render-platform.mjs` Lab Pass generator strings still $495 (regenerate wiki when convenient)  
+- `projects.json` / `updates.json` historical blurbs; blog archive intentionally keeps old ¢ rates  
+- `api/bench.js` comment still says 5¢ (bench page, not checkout SoT)  
+- Dirty tree `work/sue-v2-labwide-attack` untouched (worktree isolation)  
+- Confirm live x402/suite charges at 25¢ after deploy  
+- ArN host discovery (`spl-arn.fly.dev/llms.txt`) is source of truth for OS facts; lab file now points there for 0.9.x  
 
 ## Out of scope / gated
 

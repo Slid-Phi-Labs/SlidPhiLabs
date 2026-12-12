@@ -30,22 +30,22 @@ I ran this session with quoted output. "Inferred" = follows from code read.
 ## Contradictions A-H - dispositions
 
 - **A (concurrency-suite name):** canonical to the audit file only; no such name in
- site code. Kept as stated-in/audited. No code change.
+  site code. Kept as stated-in/audited. No code change.
 - **B (row 37 vs conductor gate):** different surfaces - gitforge merge gate (proven,
- row stays closed) vs conductor task pipeline (hole was real for legacy store
- records). Fixed with `not_reviewed` gate. Both statements now true, no conflict.
+  row stays closed) vs conductor task pipeline (hole was real for legacy store
+  records). Fixed with `not_reviewed` gate. Both statements now true, no conflict.
 - **C/D (robots.txt):** file is 60+ lines, dated 2026-10-15, `Allow: /` for all
- including AI trainers - while banners warn in words only. Genuine posture
- mismatch. **Decision needed (yours):** tighten robots or reword banner to match
- the open policy. No change made - discoverability is a business call.
+  including AI trainers - while banners warn in words only. Genuine posture
+  mismatch. **Decision needed (yours):** tighten robots or reword banner to match
+  the open policy. No change made - discoverability is a business call.
 - **E (telemetry):** no consent/configbook switch in site code; only a GA4
- server-side collector (`api/lib/ga4.mjs`, secret-injected) plus marketing prose.
- "Telemetry disabled" referred to this CLI session, not product code. Flagged, no
- change - analytics removal is a business call.
+  server-side collector (`api/lib/ga4.mjs`, secret-injected) plus marketing prose.
+  "Telemetry disabled" referred to this CLI session, not product code. Flagged, no
+  change - analytics removal is a business call.
 - **F (Depot push target):** tension stands - Depot named as push target while lab
- posture says externals untrusted. Needs your explicit per-item go per push.
+  posture says externals untrusted. Needs your explicit per-item go per push.
 - **G (conductor + zero-trust):** resolved - tests green, phantom file confirmed
- absent with zero references.
+  absent with zero references.
 - **H (offline-only rows):** rows whose only gate is a skipped-unless-key live test
  stay OPEN until keys exist (SKU map, refund live, SMTP/uptime drill). No
  silent closes.
@@ -61,11 +61,11 @@ I ran this session with quoted output. "Inferred" = follows from code read.
 6. Delete or secure disk copy of `secret.txt` after vault confirm.
 7. Re-point remotes `ceedot-rock` -> `Slid-Phi-Labs`; verify redirects.
 8. Lab login credential invalid (4 rejections) - reset or Passkey; Hashnode PAT
- dead - fresh token + publication; dev.to 403 edge bot wall - appeal route.
+   dead - fresh token + publication; dev.to 403 edge bot wall - appeal route.
 
 ## Suite state observed
 
 - `npm run test:site`: 700 tests, 699 pass, 1 skip (refund live, no key).
 - `conductor-tasks.test.mjs`: 11/11. `conductor-review.test.mjs`: 13/13.
 - `npm install hashnode` (unrelated, earlier): 17 vulns (5 low / 5 moderate /
- 7 high) - triage pending, left as-is.
+  7 high) - triage pending, left as-is.

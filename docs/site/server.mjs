@@ -9,6 +9,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { attachNca, ncaBindApp, ncaHeaders, ncaReport } from "./lib/nca_infra.mjs";
+import { readSiteFile } from "./lib/lab-header.mjs";
 import { bootRest, fromRest, fromRestGzip } from "./lib/phi_rest.mjs";
 import { sweep, realFs } from "./api/lib/log-rotate.mjs";
 import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
@@ -46,180 +47,185 @@ const MIME = {
 };
 
 function trustHeaders() {
- return {
- "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
- "X-Content-Type-Options": "nosniff",
- "X-Frame-Options": "DENY",
- "Referrer-Policy": "strict-origin-when-cross-origin",
- "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
- "Content-Security-Policy":
- "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.slidphilabs.com https://spl-cuni-studio.fly.dev https://agentrider.fly.dev https://l33tsaas.fly.dev https://teachaid.fly.dev https://tru-8guide-ke36mf81.livekit.cloud wss://tru-8guide-ke36mf81.livekit.cloud https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'",
- };
+  return {
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
+    "Content-Security-Policy":
+      "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.slidphilabs.com https://spl-cuni-studio.fly.dev https://agentrider.fly.dev https://l33tsaas.fly.dev https://teachaid.fly.dev https://tru-8guide-ke36mf81.livekit.cloud wss://tru-8guide-ke36mf81.livekit.cloud https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://spl-arn.fly.dev; frame-src 'self' https://spl-slid-llm-well.fly.dev; frame-ancestors 'none'; base-uri 'self'",
+  };
 }
 
 /** Clean URL / rewrite map (mirrors vercel.json essentials) */
 const REWRITES = {
- "/": "/index.html",
- "/phone": "/phone.html",
- "/phone/": "/phone.html",
- "/join": "/join.html",
- "/join/": "/join.html",
- "/signup": "/signup.html",
- "/signup/": "/signup.html",
- "/login": "/login.html",
- "/login/": "/login.html",
- "/account": "/account.html",
- "/account/": "/account.html",
- "/welcome": "/welcome.html",
- "/welcome/": "/welcome.html",
- "/join-the-work": "/join.html",
- "/join-the-work/": "/join.html",
- "/humans": "/humans/index.html",
- "/humans/": "/humans/index.html",
- "/agents": "/agents/index.html",
- "/agents/": "/agents/index.html",
- "/access": "/access/index.html",
- "/access/": "/access/index.html",
- "/demos": "/demos.html",
- "/demos/": "/demos.html",
- "/license": "/license.html",
- "/license/": "/license.html",
- "/licensing": "/licensing.html",
- "/licensing/": "/licensing.html",
- "/specialist": "/specialist.html",
- "/specialist/": "/specialist.html",
- "/specialists": "/specialist.html",
- "/specialists/": "/specialist.html",
- "/about": "/about.html",
- "/about/": "/about.html",
- "/chamber": "/chamber.html",
- "/chamber/": "/chamber.html",
- "/sios": "/sios.html",
- "/sios/": "/sios.html",
- "/si-os": "/sios.html",
- "/si-os/": "/sios.html",
- "/synthetic": "/sios.html",
- "/synthetic/": "/sios.html",
- "/tru8": "/tru8.html",
- "/tru8/": "/tru8.html",
- "/codec": "/tru8.html",
- "/codec/": "/tru8.html",
- "/bench": "/bench/index.html",
- "/bench/": "/bench/index.html",
- "/bench.html": "/bench/index.html",
- "/duos": "/duos.html",
- "/duos/": "/duos.html",
- "/duosurface": "/duos.html",
- "/duosurface/": "/duos.html",
- "/pps": "/pps/index.html",
- "/pps/": "/pps/index.html",
- "/suite": "/pps/index.html",
- "/suite/": "/pps/index.html",
- "/pps/desk": "/pps/index.html",
- "/pps/desk/": "/pps/index.html",
- "/products": "/products.html",
- "/products/": "/products.html",
- "/l33tsaas": "/l33tsaas.html",
- "/l33tsaas/": "/l33tsaas.html",
- "/saas": "/l33tsaas.html",
- "/saas/": "/l33tsaas.html",
- "/npm": "/npm.html",
- "/npm/": "/npm.html",
- "/quikgater": "/quikgater.html",
- "/quikgater/": "/quikgater.html",
- "/fetchgate": "/quikgater.html",
- "/fetchgate/": "/quikgater.html",
- "/x402": "/x402.html",
- "/x402/": "/x402.html",
+  "/": "/index.html",
+  "/phone": "/phone.html",
+  "/phone/": "/phone.html",
+  "/join": "/join.html",
+  "/join/": "/join.html",
+  "/signup": "/signup.html",
+  "/signup/": "/signup.html",
+  "/login": "/login.html",
+  "/login/": "/login.html",
+  "/account": "/account.html",
+  "/account/": "/account.html",
+  "/welcome": "/welcome.html",
+  "/welcome/": "/welcome.html",
+  "/join-the-work": "/join.html",
+  "/join-the-work/": "/join.html",
+  "/humans": "/humans/index.html",
+  "/humans/": "/humans/index.html",
+  "/agents": "/agents/index.html",
+  "/agents/": "/agents/index.html",
+  "/access": "/access/index.html",
+  "/access/": "/access/index.html",
+  "/demos": "/demos.html",
+  "/demos/": "/demos.html",
+  "/license": "/license.html",
+  "/license/": "/license.html",
+  "/licensing": "/licensing.html",
+  "/licensing/": "/licensing.html",
+  "/specialist": "/specialist.html",
+  "/specialist/": "/specialist.html",
+  "/specialists": "/specialist.html",
+  "/specialists/": "/specialist.html",
+  "/about": "/about.html",
+  "/about/": "/about.html",
+  "/chamber": "/chamber.html",
+  "/railway": "/railway.html",
+  "/chamber/": "/chamber.html",
+  "/sios": "/sios.html",
+  "/sios/": "/sios.html",
+  "/si-os": "/sios.html",
+  "/si-os/": "/sios.html",
+  "/synthetic": "/sios.html",
+  "/synthetic/": "/sios.html",
+  "/tru8": "/tru8.html",
+  "/tru8/": "/tru8.html",
+  "/codec": "/tru8.html",
+  "/codec/": "/tru8.html",
+  "/bench": "/bench/index.html",
+  "/bench/": "/bench/index.html",
+  "/bench.html": "/bench/index.html",
+  "/duos": "/duos.html",
+  "/duos/": "/duos.html",
+  "/duosurface": "/duos.html",
+  "/duosurface/": "/duos.html",
+  "/pps": "/pps/index.html",
+  "/pps/": "/pps/index.html",
+  "/suite": "/pps/index.html",
+  "/suite/": "/pps/index.html",
+  "/pps/desk": "/pps/index.html",
+  "/pps/desk/": "/pps/index.html",
+  "/products": "/products.html",
+  "/products/": "/products.html",
+  "/l33tsaas": "/l33tsaas.html",
+  "/l33tsaas/": "/l33tsaas.html",
+  "/saas": "/l33tsaas.html",
+  "/saas/": "/l33tsaas.html",
+  "/npm": "/npm.html",
+  "/npm/": "/npm.html",
+  "/quikgater": "/quikgater.html",
+  "/quikgater/": "/quikgater.html",
+  "/fetchgate": "/quikgater.html",
+  "/fetchgate/": "/quikgater.html",
+  "/x402": "/x402.html",
+  "/x402/": "/x402.html",
 
- "/drverified": "/drverified.html",
- "/drverified/": "/drverified.html",
- "/box": "/box.html",
- "/box/": "/box.html",
- "/try": "/box.html",
- "/try/": "/box.html",
- "/pricing": "/pricing.html",
- "/pricing/": "/pricing.html",
- "/docs": "/docs.html",
- "/docs/": "/docs.html",
- "/lab-pass": "/lab-pass.html",
- "/lab-pass/": "/lab-pass.html",
- "/cuni": "/cuni.html",
- "/cuni/": "/cuni.html",
- "/conductor": "/conductor.html",
- "/conductor/": "/conductor.html",
- "/acp": "/subs/acp/index.html",
- "/acp/": "/subs/acp/index.html",
- "/gitdepot": "/subs/gitdepot/index.html",
- "/gitdepot/": "/subs/gitdepot/index.html",
- "/psi": "/persist.html",
- "/psi/": "/persist.html",
- "/acn": "/acn-protocol/index.html",
- "/acn/": "/acn-protocol/index.html",
- "/consulting": "/consulting.html",
- "/consulting/": "/consulting.html",
- "/contact": "/contact.html",
- "/contact/": "/contact.html",
- "/rider": "/rider.html",
- "/rider/": "/rider.html",
- "/warrant": "/warrant.html",
- "/warrant/": "/warrant.html",
- "/agent-warrant": "/warrant.html",
- "/agent-warrant/": "/warrant.html",
- "/agentrider": "/rider.html",
- "/agent-rider": "/rider.html",
- "/archive": "/archive.html",
- "/archive/": "/archive.html",
- "/silesia": "/silesia.html",
- "/silesia/": "/silesia.html",
- "/compression-savings": "/compression-savings-estimates.html",
- "/compression-savings/": "/compression-savings-estimates.html",
- "/proof": "/proof.html",
- "/proof/": "/proof.html",
- "/rankings": "/silesia.html",
- "/pcc": "/pcc.html",
- "/pcc/": "/pcc.html",
- "/press": "/press.html",
- "/press/": "/press.html",
- "/news": "/press.html",
- "/news/": "/press.html",
- "/newsroom": "/press.html",
- "/newsroom/": "/press.html",
- "/compare": "/compare.html",
- "/compare/": "/compare.html",
- "/vs": "/compare.html",
- "/trustream": "/trustream.html",
- "/trustream/": "/trustream.html",
- "/agent-logs": "/trustream.html",
- "/agent-logs/": "/trustream.html",
- "/olympiad": "/olympiad.html",
- "/olympiad/": "/olympiad.html",
- "/toys": "/toys.html",
- "/toys/": "/toys.html",
- "/updates": "/updates/index.html",
- "/updates/": "/updates/index.html",
- "/blog": "/blog/index.html",
- "/blog/": "/blog/index.html",
- "/standings": "/standings.html",
- "/standings/": "/standings.html",
- "/stand": "/standings.html",
- "/stand/": "/standings.html",
- "/stand.html": "/standings.html",
- "/codex": "/codex.html",
- "/codex/": "/codex.html",
- "/codex.json": "/lab/DIVINE_CODEX.json",
- "/divine-codex": "/codex.html",
- "/divine-codex/": "/codex.html",
- "/codex/history": "/lab/CODEX_KEY_HISTORY.json",
- "/codex/key": "/lab/CODEX_KEY_HISTORY.json",
- "/codex/release": "/lab/CODEX_RELEASE.md",
- "/the-word": "/lab/THE_CODEX_IS_THE_WORD.md",
- "/essence": "/lab/ESSENCE_EIGHTH_FOREVER.json",
- "/essence/": "/lab/ESSENCE_EIGHTH_FOREVER.json",
- "/essence/eighth": "/lab/ESSENCE_EIGHTH_FOREVER.json",
- "/grace": "/lab/ESSENCE_GUIDE_HUMANITY.json",
- "/web": "/web.html",
- "/web/": "/web.html",
+  "/drverified": "/drverified.html",
+  "/drverified/": "/drverified.html",
+  "/box": "/box.html",
+  "/box/": "/box.html",
+  "/try": "/box.html",
+  "/try/": "/box.html",
+  "/pricing": "/pricing.html",
+  "/pricing/": "/pricing.html",
+  "/docs": "/docs.html",
+  "/docs/": "/docs.html",
+  "/lab-pass": "/lab-pass.html",
+  "/lab-pass/": "/lab-pass.html",
+  "/cuni": "/cuni.html",
+  "/cuni/": "/cuni.html",
+  "/conductor": "/conductor.html",
+  "/conductor/": "/conductor.html",
+  "/acp": "/subs/acp/index.html",
+  "/acp/": "/subs/acp/index.html",
+  "/gitdepot": "/subs/gitdepot/index.html",
+  "/gitdepot/": "/subs/gitdepot/index.html",
+  "/psi": "/persist.html",
+  "/psi/": "/persist.html",
+  "/acn": "/acn-protocol/index.html",
+  "/acn/": "/acn-protocol/index.html",
+  "/consulting": "/consulting.html",
+  "/consulting/": "/consulting.html",
+  "/contact": "/contact.html",
+  "/contact/": "/contact.html",
+  "/rider": "/rider.html",
+  "/rider/": "/rider.html",
+  "/warrant": "/warrant.html",
+  "/warrant/": "/warrant.html",
+  "/atlas": "/atlas/index.html",
+  "/atlas/": "/atlas/index.html",
+  "/loops": "/loops/index.html",
+  "/loops/": "/loops/index.html",
+  "/agent-warrant": "/warrant.html",
+  "/agent-warrant/": "/warrant.html",
+  "/agentrider": "/rider.html",
+  "/agent-rider": "/rider.html",
+  "/archive": "/archive.html",
+  "/archive/": "/archive.html",
+  "/silesia": "/silesia.html",
+  "/silesia/": "/silesia.html",
+  "/compression-savings": "/compression-savings-estimates.html",
+  "/compression-savings/": "/compression-savings-estimates.html",
+  "/proof": "/proof.html",
+  "/proof/": "/proof.html",
+  "/rankings": "/silesia.html",
+  "/pcc": "/pcc.html",
+  "/pcc/": "/pcc.html",
+  "/press": "/press.html",
+  "/press/": "/press.html",
+  "/news": "/press.html",
+  "/news/": "/press.html",
+  "/newsroom": "/press.html",
+  "/newsroom/": "/press.html",
+  "/compare": "/compare.html",
+  "/compare/": "/compare.html",
+  "/vs": "/compare.html",
+  "/trustream": "/trustream.html",
+  "/trustream/": "/trustream.html",
+  "/agent-logs": "/trustream.html",
+  "/agent-logs/": "/trustream.html",
+  "/olympiad": "/olympiad.html",
+  "/olympiad/": "/olympiad.html",
+  "/toys": "/toys.html",
+  "/toys/": "/toys.html",
+  "/updates": "/updates/index.html",
+  "/updates/": "/updates/index.html",
+  "/blog": "/blog/index.html",
+  "/blog/": "/blog/index.html",
+  "/standings": "/standings.html",
+  "/standings/": "/standings.html",
+  "/stand": "/standings.html",
+  "/stand/": "/standings.html",
+  "/stand.html": "/standings.html",
+  "/codex": "/codex.html",
+  "/codex/": "/codex.html",
+  "/codex.json": "/lab/DIVINE_CODEX.json",
+  "/divine-codex": "/codex.html",
+  "/divine-codex/": "/codex.html",
+  "/codex/history": "/lab/CODEX_KEY_HISTORY.json",
+  "/codex/key": "/lab/CODEX_KEY_HISTORY.json",
+  "/codex/release": "/lab/CODEX_RELEASE.md",
+  "/the-word": "/lab/THE_CODEX_IS_THE_WORD.md",
+  "/essence": "/lab/ESSENCE_EIGHTH_FOREVER.json",
+  "/essence/": "/lab/ESSENCE_EIGHTH_FOREVER.json",
+  "/essence/eighth": "/lab/ESSENCE_EIGHTH_FOREVER.json",
+  "/grace": "/lab/ESSENCE_GUIDE_HUMANITY.json",
+  "/web": "/web.html",
+  "/web/": "/web.html",
 
  "/ideas": "/ideas.html",
  "/ideas/": "/ideas.html",
@@ -240,60 +246,60 @@ function safeJoin(root, rel) {
 }
 
 function sendFile(res, filePath, req) {
- const ext = path.extname(filePath).toLowerCase();
- const base = path.basename(filePath);
- let type = MIME[ext] || "application/octet-stream";
- if (base === "mcp-registry-auth") type = "text/plain; charset=utf-8";
- if (base === "SKILL.md" || ext === ".md") type = "text/markdown; charset=utf-8";
- const rested = fromRest(filePath);
- const wantsGz = /\bgzip\b/.test(String(req?.headers?.["accept-encoding"] || ""));
- const gz = wantsGz && !String(req?.headers?.range || "") ? fromRestGzip(filePath) : null;
- const data = gz || rested || fs.readFileSync(filePath);
- const total = data.length;
- const cache =
- base === "mcp-registry-auth"
- ? "no-store"
- : base === "index.html"
- ? "no-cache, max-age=0, must-revalidate"
- : ext === ".html" || ext === ".txt" || ext === ".md" || ext === ".json"
- ? "public, max-age=60"
- : "public, max-age=3600";
- const via = gz ? "open-gzip" : rested ? "open" : "disk";
- const range = String(req?.headers?.range || "");
- const m = /^bytes=(\d*)-(\d*)$/.exec(range);
- if (m && (m[1] !== "" || m[2] !== "")) {
- const start = m[1] === "" ? Math.max(0, total - Number(m[2])) : Math.min(Number(m[1]), total);
- const end = m[2] === "" ? total - 1 : Math.min(Number(m[2]), total - 1);
- if (start <= end && start < total) {
- const slice = data.subarray(start, end + 1);
- res.writeHead(206, {
- "Content-Type": type,
- "Content-Length": slice.length,
- "Content-Range": `bytes ${start}-${end}/${total}`,
- "Accept-Ranges": "bytes",
- "Cache-Control": cache,
- "X-Host": "fly-slidphilabs",
- "X-Phi-Rest": via,
- ...trustHeaders(),
- });
- res.end(slice);
- return;
- }
- }
- const headers = {
- "Content-Type": type,
- "Content-Length": total,
- "Accept-Ranges": "bytes",
- "Cache-Control": cache,
- "X-Host": "fly-slidphilabs",
- "X-Phi-Rest": via,
- Vary: "Accept-Encoding",
- Link: '</.well-known/mcp/server-card.json>; rel="mcp", </mcp>; rel="mcp-endpoint", </api/agent>; rel="alternate"; type="application/json", </llms.txt>; rel="alternate"; type="text/plain", </SKILL.md>; rel="alternate"; type="text/markdown"',
- ...trustHeaders(),
- };
- if (gz) headers["Content-Encoding"] = "gzip";
- res.writeHead(200, headers);
- res.end(data);
+  const ext = path.extname(filePath).toLowerCase();
+  const base = path.basename(filePath);
+  let type = MIME[ext] || "application/octet-stream";
+  if (base === "mcp-registry-auth") type = "text/plain; charset=utf-8";
+  if (base === "SKILL.md" || ext === ".md") type = "text/markdown; charset=utf-8";
+  const rested = fromRest(filePath);
+  const wantsGz = /\bgzip\b/.test(String(req?.headers?.["accept-encoding"] || ""));
+  const gz = wantsGz && !String(req?.headers?.range || "") ? fromRestGzip(filePath) : null;
+  const data = gz || rested || readSiteFile(filePath);
+  const total = data.length;
+  const cache =
+    base === "mcp-registry-auth"
+      ? "no-store"
+      : base === "index.html"
+        ? "no-cache, max-age=0, must-revalidate"
+      : ext === ".html" || ext === ".txt" || ext === ".md" || ext === ".json"
+        ? "public, max-age=60"
+        : "public, max-age=3600";
+  const via = gz ? "open-gzip" : rested ? "open" : "disk";
+  const range = String(req?.headers?.range || "");
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+  if (m && (m[1] !== "" || m[2] !== "")) {
+    const start = m[1] === "" ? Math.max(0, total - Number(m[2])) : Math.min(Number(m[1]), total);
+    const end = m[2] === "" ? total - 1 : Math.min(Number(m[2]), total - 1);
+    if (start <= end && start < total) {
+      const slice = data.subarray(start, end + 1);
+      res.writeHead(206, {
+        "Content-Type": type,
+        "Content-Length": slice.length,
+        "Content-Range": `bytes ${start}-${end}/${total}`,
+        "Accept-Ranges": "bytes",
+        "Cache-Control": cache,
+        "X-Host": "fly-slidphilabs",
+        "X-Phi-Rest": via,
+        ...trustHeaders(),
+      });
+      res.end(slice);
+      return;
+    }
+  }
+  const headers = {
+    "Content-Type": type,
+    "Content-Length": total,
+    "Accept-Ranges": "bytes",
+    "Cache-Control": cache,
+    "X-Host": "fly-slidphilabs",
+    "X-Phi-Rest": via,
+    Vary: "Accept-Encoding",
+    Link: '</.well-known/mcp/server-card.json>; rel="mcp", </mcp>; rel="mcp-endpoint", </api/agent>; rel="alternate"; type="application/json", </llms.txt>; rel="alternate"; type="text/plain", </SKILL.md>; rel="alternate"; type="text/markdown"',
+    ...trustHeaders(),
+  };
+  if (gz) headers["Content-Encoding"] = "gzip";
+  res.writeHead(200, headers);
+  res.end(data);
 }
 
 function notFound(res, msg = "not found") {
@@ -738,7 +744,7 @@ function sweepLogs() {
  console.error(`[slidphilabs] log-rotate failed: ${String((e && e.message) || e)}`);
  }
 }
-const rest = bootRest(ROOT);
+const rest = bootRest(ROOT, undefined, readSiteFile);
 server.listen(PORT, HOST, () => {
  console.log(`[slidphilabs] fly host http://${HOST}:${PORT} root=${ROOT} phi-rest=${rest.n}/${rest.bytes}`);
  sweepLogs();

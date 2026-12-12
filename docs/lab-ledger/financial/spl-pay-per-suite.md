@@ -13,8 +13,8 @@ Updated 2026-11-26. Source: `packages/spl-pay-per-suite`, NPM pricing, TOP100 #8
 ## History
 
 - 2026-08-07: x402 commerce surface; Try Gate retired for freemium suite.
-- Price path: ~1.5c/GB -> 1 GB free -> 100 GB free -> 1 GB free once per address (lifetime) gate
- (08-29). Each step documented in git, none earned revenue.
+- Price path: ~1.5¢/GB -> 1 GB free -> 100 GB free -> 1 GB free once per address (lifetime) gate
+  (08-29). Each step documented in git, none earned revenue.
 - 2026-09-05: npm 1.1.9 published. 2026-10-16: LLC attribution.
 - 2026-10-28: price truth sweep; owner gratis lane (suite 36/36 tests).
 - Rails history: Stripe day-1 (07-29) -> x402 08-07 -> aligned 08-25.

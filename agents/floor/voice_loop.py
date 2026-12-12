@@ -104,42 +104,42 @@ class VoiceLoop:
  answer = (self.mic(8) or "").lower()
  return "yes" in answer
 
- def handle(self, utterance):
- kind, payload = parse(utterance)
- if kind == "quit":
- return "QUIT"
- if kind == "switch":
- self.active = payload
- return "You're with @%s." % payload
- if kind == "refresh":
- self.reports, self.motions = floor_mod.opening_brief(self.board)
- return "%d open motion(s) now." % len(self.motions)
- if kind == "motions":
- if not self.motions:
- return "Quiet floor - no open motions."
- return "On the table: " + "; ".join(m["title"] for m in self.motions)
- if kind == "note":
- notes.note(HERE, payload)
- return "Noted."
- if kind == "act":
- seat, cmd, args = payload
- if cmd not in actions.palette(seat):
- return "@%s cannot %s. In scope: %s." % (seat, cmd, ", ".join(actions.palette(seat)))
- if actions.needs_confirm(cmd):
- if not self.confirm_voice("@%s %s %s" % (seat, cmd, " ".join(args))):
- return "Stood down."
- notes.log(HERE, "Corey(voice)@%s" % seat, "%s %s" % (cmd, " ".join(args)))
- ok, out = actions.run(seat, cmd, args, AGENTS)
- notes.log(HERE, "@%s(voice)" % seat, ("OK: " if ok else "FAIL: ") + out[:500])
- return ("Done. " if ok else "That failed. ") + out[:400]
- notes.log(HERE, "Corey(voice)->@%s" % self.active, utterance)
- hist = self.history[self.active][-8:]
- ok, reply = brain.chat(self.system_for(self.active), hist, utterance,
- num_predict=150)
- if ok:
- self.history[self.active].extend([("user", utterance), ("assistant", reply)])
- notes.log(HERE, "@%s(voice)" % self.active, reply)
- return reply if ok else "I lost the brain: %s." % reply
+    def handle(self, utterance):
+        kind, payload = parse(utterance)
+        if kind == "quit":
+            return "QUIT"
+        if kind == "switch":
+            self.active = payload
+            return "You're with @%s." % payload
+        if kind == "refresh":
+            self.reports, self.motions = floor_mod.opening_brief(self.board)
+            return "%d open motion(s) now." % len(self.motions)
+        if kind == "motions":
+            if not self.motions:
+                return "Quiet floor - no open motions."
+            return "On the table: " + "; ".join(m["title"] for m in self.motions)
+        if kind == "note":
+            notes.note(HERE, payload)
+            return "Noted."
+        if kind == "act":
+            seat, cmd, args = payload
+            if cmd not in actions.palette(seat):
+                return "@%s cannot %s. In scope: %s." % (seat, cmd, ", ".join(actions.palette(seat)))
+            if actions.needs_confirm(cmd):
+                if not self.confirm_voice("@%s %s %s" % (seat, cmd, " ".join(args))):
+                    return "Stood down."
+            notes.log(HERE, "Corey(voice)@%s" % seat, "%s %s" % (cmd, " ".join(args)))
+            ok, out = actions.run(seat, cmd, args, AGENTS)
+            notes.log(HERE, "@%s(voice)" % seat, ("OK: " if ok else "FAIL: ") + out[:500])
+            return ("Done. " if ok else "That failed. ") + out[:400]
+        notes.log(HERE, "Corey(voice)->@%s" % self.active, utterance)
+        hist = self.history[self.active][-8:]
+        ok, reply = brain.chat(self.system_for(self.active), hist, utterance,
+                               num_predict=150)
+        if ok:
+            self.history[self.active].extend([("user", utterance), ("assistant", reply)])
+        notes.log(HERE, "@%s(voice)" % self.active, reply)
+        return reply if ok else "I lost the brain: %s." % reply
 
  def run(self):
  ok, msg = voice_mod.status()

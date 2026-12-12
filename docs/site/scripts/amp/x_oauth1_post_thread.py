@@ -20,11 +20,11 @@ Live proof bar | standings | metrics
 https://www.slidphilabs.com""",
  """What just went live:
 
-- Hero leads with the 8 B claim
-- Proof bar: ratio | cycles | self-tunes | last path
-- Standings first-paint (no Loading...)
-- GET /api/phi/metrics -> alive:true
-- Headers: X-Slid-Engine: alive
+• Hero leads with the 8 B claim
+• Proof bar: ratio | cycles | self-tunes | last path
+• Standings first-paint (no Loading...)
+• GET /api/phi/metrics -> alive:true
+• Headers: X-Slid-Engine: alive
 
 Pulse: https://www.slidphilabs.com/api/phi/metrics
 Standings: https://www.slidphilabs.com/standings""",
@@ -80,17 +80,17 @@ def main():
  print("pip install tweepy")
  return 1
 
- client = tweepy.Client(
- consumer_key=os.environ["X_API_KEY"],
- consumer_secret=os.environ["X_API_SECRET"],
- access_token=os.environ["X_ACCESS_TOKEN"],
- access_token_secret=os.environ["X_ACCESS_SECRET"],
- )
- me = client.get_me(user_auth=True)
- if not me.data:
- print("get_me failed - tokens invalid or read-only")
- return 1
- print(f"auth ok @{me.data.username}")
+    client = tweepy.Client(
+        consumer_key=os.environ["X_API_KEY"],
+        consumer_secret=os.environ["X_API_SECRET"],
+        access_token=os.environ["X_ACCESS_TOKEN"],
+        access_token_secret=os.environ["X_ACCESS_SECRET"],
+    )
+    me = client.get_me(user_auth=True)
+    if not me.data:
+        print("get_me failed - tokens invalid or read-only")
+        return 1
+    print(f"auth ok @{me.data.username}")
 
  reply = None
  ids = []

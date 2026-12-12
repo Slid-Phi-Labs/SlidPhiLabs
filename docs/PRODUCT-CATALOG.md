@@ -21,13 +21,13 @@ First 1 GB free once per address (lifetime), then usage-metered
 (the model string is `lifetime_1gb_25c`).
 
 - **Entry:** `src/index.mjs` (+ `./quote`); bins `spl-pps`,
- `spl-pay-per-suite`, `pay-per-suite`, `spl-mcp`.
-- **Features:** lifetime meter gold (1 GB free, 25c/GB over,
- $1 card floor), Pro SKU (100 GB included, then 20c/GB),
- suite-pricing + cap/alert engine, MCP server, invalid-input
- fallbacks (negative/NaN/unknown-product clamp instead of charging).
+  `spl-pay-per-suite`, `pay-per-suite`, `spl-mcp`.
+- **Features:** lifetime meter gold (1 GB free, 25¢/GB over,
+  $1 card floor), Pro SKU (100 GB included, then 20¢/GB),
+  suite-pricing + cap/alert engine, MCP server, invalid-input
+  fallbacks (negative/NaN/unknown-product clamp instead of charging).
 - **Suite:** `node --test test/*.test.mjs` - 16 pass, 0 fail,
- 0 skipped (quote gold, cuni live-prove opt-in, invalid-input case).
+  0 skipped (quote gold, cuni live-prove opt-in, invalid-input case).
 
 ### spl-model-pay - v0.1.0 - 100/100
 
@@ -47,8 +47,8 @@ no meter, no checkout. "After fire, rest" - open once, serve from RAM.
 
 - **Entry:** `src/phi_rest.mjs` (+ `./vite` plugin, `./cjs`).
 - **Features:** `cloak`/`open` (AES-256-GCM over phi-split shares),
- `phiSplit`/`phiJoin` key sharing, `createRest`/`bootRest` RAM-serve
- with gzip variants, `walkCalled` fixture loader.
+  `phiSplit`/`phiJoin` key sharing, `createRest`/`bootRest` RAM-serve
+  with gzip variants, `walkCalled` fixture loader.
 - **Suite:** `node --test test/` - offline, no network, no build step.
 
 ### spl-lab-calls - v0.1.0 - 100/100
@@ -76,8 +76,8 @@ bitstream world-state snapshots. Engine entry points are license-gated
 - **Entry:** `core.py` (`TruGameEngine`, `WorldState`, `Entity`);
  modules loaded directly (folder name is not an importable package).
 - **Features:** `add_mesh_instance`, per-tick `separate_buffers`
- (keep/resid split), `to_bitstream`/`to_manifest`, negative-path
- coverage (ECS query mismatch returns no entities).
+  (keep/resid split), `to_bitstream`/`to_manifest`, negative-path
+  coverage (ECS query mismatch returns no entities).
 - **Suite:** `python -m pytest test/` - 6 passed.
 
 ---
@@ -93,11 +93,11 @@ All run green via the WSL cargo fallback (native Windows lacks a linker).
 ### cuni-check / cuni-translate / cuni-ingest / cuni-audit / cuni-money / cuni-time / cuni-chain / cuni-ship / cuni-parity - 100/100 each
 
 - **Focus files:** `check.rs`, `bank.rs`, `ingest.rs`, `audit.rs`,
- and six `main.rs` arms (money, time, chain, ship, parity + shared).
+  and six `main.rs` arms (money, time, chain, ship, parity + shared).
 - **Features:** per-arm suites - `#[test]` fns (`four_languages`:
- python/typescript/solidity/go top-level-declaration parsing),
- conformance, proof cadence/crypto/finance/firmware/ink/mlparity/
- crosschain/solana/vyper/cairo/ink, repo hygiene, typeck guards.
+  python/typescript/solidity/go top-level-declaration parsing),
+  conformance, proof cadence/crypto/finance/firmware/ink/mlparity/
+  crosschain/solana/vyper/cairo/ink, repo hygiene, typeck guards.
 - **Suite:** `cargo test --lib` under WSL (26-test corpus per arm dir).
 
 ### cuni-parse - 100/100
@@ -118,8 +118,8 @@ Board package re-exporting the CuNi silent-error rules shared with
 
 - **Entry:** `index.mjs` (re-exports `./silent-rules.mjs`).
 - **Features:** three rules - `money-float` (money in floats without
- bigint/Decimal/cents), `time-local` (`new Date()` without
- timezone/UTC), `crypto-float` (wei/lamports/satoshi as floats).
+  bigint/Decimal/cents), `time-local` (`new Date()` without
+  timezone/UTC), `crypto-float` (wei/lamports/satoshi as floats).
 - **Suite:** `node --test silent-rules.test.mjs` - 2 pass.
 
 ### cuni-api (`@slidphi/cuni-api`) - 100/100
@@ -138,9 +138,9 @@ Nine CuNi verbs with the same names on CLI, POST /v1, MCP, and SDK:
 check, translate, ingest, audit, money, time, chain, ship, parity.
 
 - **Features:** `CUNI_VERBS` + `CUNI_TOOLS` tool schemas (read-only,
- non-destructive), alias map (`cuni_bank`/`bank_paste`->translate),
- per-verb blurbs with SKU + price, `dispatchCuni` (unknown verbs
- refused without any network).
+  non-destructive), alias map (`cuni_bank`/`bank_paste`->translate),
+  per-verb blurbs with SKU + price, `dispatchCuni` (unknown verbs
+  refused without any network).
 - **Suite:** `cuni-calls.test.mjs` in the site gate.
 
 ### exact-odds - 100/100 (site focus entry, `docs/site/api/lib`)
@@ -152,7 +152,7 @@ same outcome (`djb2`-style hash mod list length).
  (`{ok, pick|reason: match|mismatch|no_draw|no_outcomes}`).
 - **Features:** used by the lab's exact-odds and cuni proof flows.
 - **Suite:** `exactodds.test.mjs` - 3 pass (determinism, empty-list
- refusal, seed-divergence + non-ok-draw refusal).
+  refusal, seed-divergence + non-ok-draw refusal).
 
 ### usage-meter - 100/100 (site focus entry, `docs/site/api/lib`)
 
@@ -189,10 +189,10 @@ day with verified example READMEs, CHANGELOG entries, and lockfiles.
 Workspace package that issues an Ed25519 agent identity for the lab.
 
 - **Entry:** `index.mjs` (re-exports
- `lab-board/identity/ed25519.mjs`; declared `main`/`exports`).
+  `lab-board/identity/ed25519.mjs`; declared `main`/`exports`).
 - **Features:** `issueIdentity({agent_id, ttl_seconds})` ->
- `{body, sig, public_key}` (base64url); `verifyIdentity` returns
- `{ok, claims}` or `{ok:false, reason: bad_signature|expired}`.
+  `{body, sig, public_key}` (base64url); `verifyIdentity` returns
+  `{ok, claims}` or `{ok:false, reason: bad_signature|expired}`.
 - **Suite:** `node --test test.mjs` - 2 pass (roundtrip + refusal).
 
 ### lab-sdk (`@slidphi/sdk`) - private 0.2.0
@@ -201,9 +201,9 @@ Identity + CuNi silent-error rules + Warrant verify client + MCP client.
 
 - **Entry:** `lab-board/monorepo/packages/sdk/index.mjs` (`main` + `npm test`).
 - **Features:** `issueIdentity` / `verifyIdentity`, `silentErrors`,
- `warrantVerify`, `mcpListTools` / `mcpCall`, `SdkError`, `observeCall`.
+  `warrantVerify`, `mcpListTools` / `mcpCall`, `SdkError`, `observeCall`.
 - **Install:** private - workspace / `file:` / git path; see package README
- (`Private install`). npm publish blocked without operator GO.
+  (`Private install`). npm publish blocked without operator GO.
 - **Suite:** `node --test sdk.test.mjs`.
 
 ### lab-db (`@slidphi/db`) - 100/100
@@ -213,8 +213,8 @@ Postgres schema for Ed25519 agent identities. Not applied to a server.
 - **Entry:** `src/index.mjs` (`LEDGER_POINTER`, `LEDGER_SCHEMA`,
  `readLedgerSchema`, `readLedgerPointer`).
 - **Features:** `agent_identity` table (id, public key, issued/expires/
- revoked), `identity_receipt` table (FK to agent); pointer file
- `ledger.sql` names the canonical schema; tamper-flagging guard.
+  revoked), `identity_receipt` table (FK to agent); pointer file
+  `ledger.sql` names the canonical schema; tamper-flagging guard.
 - **Suite:** `node --test db.test.mjs` - 4 pass.
 
 ### lab-dashboard (`@slidphi/lab-dashboard`) - 100/100
@@ -224,8 +224,8 @@ Serves the Agents-and-spend page plus the L / OPEN / R co-op lanes board.
 
 - **Entry:** `server.mjs` (`main` + wired `npm test`).
 - **Features:** `page()` renders warrants/receipts/spend;
- `/lanes` + `/lanes.json`; claim/release/done endpoints restricted
- to crew {muse, tandem, grok}; atomic tmp+rename state writes.
+  `/lanes` + `/lanes.json`; claim/release/done endpoints restricted
+  to crew {muse, tandem, grok}; atomic tmp+rename state writes.
 - **Suite:** `node --test server.test.mjs lanes.test.mjs` - 8 pass.
 
 ### lab-identity (`@slidphi/lab-identity`) - 100/100
@@ -236,7 +236,7 @@ Ed25519 agent identity issuer and verifier for the lab.
 - **Features:** time-boxed tokens, SPKI keys, tamper + expiry refusal.
 - **Suite:** `node --test ed25519.test.mjs` - 2 pass.
 
-### cuni-parse - 100/100 (see secB; board crate, listed here once)
+### cuni-parse - 100/100 (see §B; board crate, listed here once)
 
 Covered in the CuNi family above; toolchain fix + WSL execution
 closed its last gap.
@@ -251,10 +251,10 @@ Slid Phi Labs public site - Fly.io host (static + /api).
 
 - **Entry:** `server.mjs` (`main`; `start`/`dev` scripts).
 - **Features:** static hosting + Vercel-style `/api/*.js` handlers,
- route table in `api/lib/call-doors.mjs` (`siteRewrite`,
- `aliasTool`, toll rails), ~100 lib modules with per-module suites.
+  route table in `api/lib/call-doors.mjs` (`siteRewrite`,
+  `aliasTool`, toll rails), ~100 lib modules with per-module suites.
 - **Suite:** `npm test` - 890+ pass (incl. `test/site-smoke.test.mjs`:
- warrant rewrites, unknown-path/tool refusal).
+  warrant rewrites, unknown-path/tool refusal).
 
 ### slid-phi (v2.3.2, repo root) - 100/100
 
@@ -291,8 +291,8 @@ key, Ed25519 peer identities, HMAC'd envelopes), charter admission
 announce/peers/send/recv/route/reply/gateway).
 
 - **Features:** pending->admitted membership flow, charter
- propose/ack/reject, presence heartbeat/leave, model.route/model.reply,
- sealed-bus chat, HTTP join gateway for remote peers.
+  propose/ack/reject, presence heartbeat/leave, model.route/model.reply,
+  sealed-bus chat, HTTP join gateway for remote peers.
 - **Suite:** `test_interlink.py`; live on this box (muse + grok
  admitted, ring `f78f1be4`).
 
@@ -315,45 +315,45 @@ its own suite in the site gate. Shared README: verified usage examples
 with verbatim outputs; shared lockfile beside the site manifest.
 
 - **warrant** (`warrant`): HMAC tool registry for Agent-Rider -
- registration, issuance, verification; scoped actions (spend, fetch,
- publish, compress, invoke); free quotas (3 issues / 10 receipts per
- day); fail-closed envelopes.
+  registration, issuance, verification; scoped actions (spend, fetch,
+  publish, compress, invoke); free quotas (3 issues / 10 receipts per
+  day); fail-closed envelopes.
 - **chamber** (`chamber-seal`): seal run artifacts so only both-key
  holders open them; AES-256-GCM over deflated JSON, digest-bound
  envelopes; opening is free forever once both keys meet.
 - **gitdepot** (`depot-receipts`, `depot-store`, `depot-billing`):
- team blob depot - publish/retrieve with per-team quotas, marginal
- overage quotes ($0.10/GB over 10 GB pooled), receipt digests.
+  team blob depot - publish/retrieve with per-team quotas, marginal
+  overage quotes ($0.10/GB over 10 GB pooled), receipt digests.
 - **trustream** (`trustream`): TS01 tiled stream codec (4096-byte
  tiles), zero-tile elision, roundtrip-verified.
 - **pcc** (`pccz`, `engines`, `hosted-job`, `specialist`,
- `context-compress`): PCC lossless family - PCCZ frame
- (magic/crc32/EOCD), hosted encode jobs, specialist dispatch.
+  `context-compress`): PCC lossless family - PCCZ frame
+  (magic/crc32/EOCD), hosted encode jobs, specialist dispatch.
 - **quikgater** (`docs/site/api`, `quikgater`): Quikgater face -
- named entry surface with its own suite.
+  named entry surface with its own suite.
 - **arp** (`acp-layers`): ArP protocol - thirteen ACP layers, each
- pinned to a file that already exists (identity, warrant, chamber,
- payments, depot, receipt, ...).
+  pinned to a file that already exists (identity, warrant, chamber,
+  payments, depot, receipt, ...).
 - **arn** (`acn-schema`, `acn-accounting`): ArN network - protocol
- schema gate (type/const/enum/required/properties/items/anyOf/oneOf/
- pattern/length/range checks; pure, no network) plus accounting.
+  schema gate (type/const/enum/required/properties/items/anyOf/oneOf/
+  pattern/length/range checks; pure, no network) plus accounting.
 - **conductor** (`conductor-tasks`, `conductor-review`): deterministic
- offline task state machine (intent -> pushed -> in_review -> approved /
- rejected) with digest-chained receipts; review gate with
- fail-closed unknown-tool handling.
+  offline task state machine (intent -> pushed -> in_review -> approved /
+  rejected) with digest-chained receipts; review gate with
+  fail-closed unknown-tool handling.
 - **awlpay** (`payment-gateway`, `operator-payouts`, `payments-rails`):
- one challenge, every configured rail - 402s whose `accepts[]` lists
- each settleable protocol (x402 Solana USDC, Stripe-style, ACP
- delegated token); operator payouts.
+  one challenge, every configured rail - 402s whose `accepts[]` lists
+  each settleable protocol (x402 Solana USDC, Stripe-style, ACP
+  delegated token); operator payouts.
 - **pulsar** (`pulsar-host`): pulsar binary host - resolves
- `PULSAR_BIN` (or platform default), runs encodes in temp dirs.
+  `PULSAR_BIN` (or platform default), runs encodes in temp dirs.
 - **mcp-host** (`product-mcp`): every named lab product gets an
- `spl_<product>` MCP tool with an `op` argument; engines reuse
- existing libs; live adapters fail closed when unset; prices
- reference /pay and pricing.json SKUs, never invented here.
+  `spl_<product>` MCP tool with an `op` argument; engines reuse
+  existing libs; live adapters fail closed when unset; prices
+  reference /pay and pricing.json SKUs, never invented here.
 - **tollkeeper** (`call-doors`): toll shelf - flat per-tool USD prices
- (`TOLL_USD`), `tollUrl` routing, `SITE_REWRITES` path map,
- `aliasTool` verb canonicalization (unknown tools refused).
+  (`TOLL_USD`), `tollUrl` routing, `SITE_REWRITES` path map,
+  `aliasTool` verb canonicalization (unknown tools refused).
 - **lab-pass** (`storefront-skills`, `subscriptions`, `claim-seat`):
  frozen storefront price table (gitdepot monthly/annual + PCC and
  Chamber seats, $1 card floor); subscriptions with prorated upgrades;

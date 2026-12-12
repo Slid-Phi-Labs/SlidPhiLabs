@@ -50,84 +50,84 @@ export default async function handler(req, res) {
  "Schedule pathway bench call if needed",
  ];
 
- const onboarding_email = {
- to: email || "(collect at checkout)",
- subject: "Slid Phi Labs - Support + Integration onboarding",
- body: [
- "Thanks for purchasing Support + Integration ($199).",
- "",
- "Next steps:",
- "1. Open https://www.slidphilabs.com/access?product=support-integration" +
- (session ? "&session=" + session : ""),
- "2. Reply to this email with your primary codebase / data shape.",
- "3. We return pathway choice + bench notes (usually same day).",
- "",
- "- Slid Phi Labs",
- ].join("\n"),
- };
+  const onboarding_email = {
+    to: email || "(collect at checkout)",
+    subject: "Slid Phi Labs - Support + Integration onboarding",
+    body: [
+      "Thanks for purchasing Support + Integration ($199).",
+      "",
+      "Next steps:",
+      "1. Open https://www.slidphilabs.com/access?product=support-integration" +
+        (session ? "&session=" + session : ""),
+      "2. Reply to this email with your primary codebase / data shape.",
+      "3. We return pathway choice + bench notes (usually same day).",
+      "",
+      "- Slid Phi Labs",
+    ].join("\n"),
+  };
 
- let notion = { ok: false };
- const token = process.env.NOTION_TOKEN;
- if (token) {
- try {
- const r = await fetch("https://api.notion.com/v1/pages", {
- method: "POST",
- headers: {
- Authorization: `Bearer ${token}`,
- "Notion-Version": "2022-06-28",
- "Content-Type": "application/json",
- },
- body: JSON.stringify({
- parent: { database_id: DB },
- properties: {
- Name: {
- title: [
- {
- text: {
- content: `SUPPORT ONBOARD | ${product} | ${email || session || "pending"}`.slice(
- 0,
- 200
- ),
- },
- },
- ],
- },
- Note: {
- rich_text: [
- {
- text: {
- content: [
- `product=${product}`,
- `email=${email || "(none)"}`,
- `session=${session || "(none)"}`,
- "",
- onboarding_email.body.slice(0, 1500),
- ].join("\n").slice(0, 1900),
- },
- },
- ],
- },
- Priority: { select: { name: "High" } },
- Status: { select: { name: "New" } },
- },
- }),
- });
- notion = { ok: r.ok, status: r.status };
- } catch (e) {
- notion = { ok: false, error: String(e.message || e) };
- }
- }
+  let notion = { ok: false };
+  const token = process.env.NOTION_TOKEN;
+  if (token) {
+    try {
+      const r = await fetch("https://api.notion.com/v1/pages", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Notion-Version": "2022-06-28",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          parent: { database_id: DB },
+          properties: {
+            Name: {
+              title: [
+                {
+                  text: {
+                    content: `SUPPORT ONBOARD | ${product} | ${email || session || "pending"}`.slice(
+                      0,
+                      200
+                    ),
+                  },
+                },
+              ],
+            },
+            Note: {
+              rich_text: [
+                {
+                  text: {
+                    content: [
+                      `product=${product}`,
+                      `email=${email || "(none)"}`,
+                      `session=${session || "(none)"}`,
+                      "",
+                      onboarding_email.body.slice(0, 1500),
+                    ].join("\n").slice(0, 1900),
+                  },
+                },
+              ],
+            },
+            Priority: { select: { name: "High" } },
+            Status: { select: { name: "New" } },
+          },
+        }),
+      });
+      notion = { ok: r.ok, status: r.status };
+    } catch (e) {
+      notion = { ok: false, error: String(e.message || e) };
+    }
+  }
 
- return json(res, 200, {
- ok: true,
- product,
- checklist,
- onboarding_email,
- notion,
- access_url:
- "https://www.slidphilabs.com/access?product=" +
- encodeURIComponent(product) +
- (session ? "&session=" + encodeURIComponent(session) : ""),
- note: "Email send not yet wired - ops uses onboarding_email body or future Resend/SMTP.",
- });
+  return json(res, 200, {
+    ok: true,
+    product,
+    checklist,
+    onboarding_email,
+    notion,
+    access_url:
+      "https://www.slidphilabs.com/access?product=" +
+      encodeURIComponent(product) +
+      (session ? "&session=" + encodeURIComponent(session) : ""),
+    note: "Email send not yet wired - ops uses onboarding_email body or future Resend/SMTP.",
+  });
 }

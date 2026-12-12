@@ -1,10 +1,10 @@
 # YC Winter 2027 | draft answers (SUPERSEDED)
 
-**Superseded by growth re-apply:** [`YC_W27_REAPPLY_ARN.md`](./YC_W27_REAPPLY_ARN.md) 
-**Live draft (overwrite in progress):** https://apply.ycombinator.com/apps/0d081c3f-fc53-477d-a625-ea389b783989/edit 
-**YC login shown:** agentrider (founder account). Company on the form is **Slid Phi Labs**. 
-**On-time deadline:** 2 Nov 2026, 8pm PT - **late applications still accepted** as of Dec 2026. 
-**Batch:** Jan-Mar 2027, San Francisco (**YES** confirmed). 
+**Superseded by growth re-apply:** [`YC_W27_REAPPLY_ARN.md`](./YC_W27_REAPPLY_ARN.md)  
+**Live draft (overwrite in progress):** https://apply.ycombinator.com/apps/0d081c3f-fc53-477d-a625-ea389b783989/edit  
+**YC login shown:** agentrider (founder account). Company on the form is **Slid Phi Labs**.  
+**On-time deadline:** 2 Nov 2026, 8pm PT - **late applications still accepted** as of Dec 2026.  
+**Batch:** Jan-Mar 2027, San Francisco (**YES** confirmed).  
 **SF attendance:** YES.
 
 This file is the **first** compression-led draft. Do not paste it into the live form. Use the ArN/PSI re-apply doc.
@@ -60,10 +60,10 @@ We know because we run the checkout and the MCP ourselves. Named logos: none yet
 
 ## Competitors (who you fear)
 
-- **xz / zstd / brotli / gzip** - default tools. pulsar loses to xz-6 on Silesia. If we pretend otherwise we are done. 
-- **zpaq / PAQ family** - better ratio, worse product. 
-- **Hosted compression SaaS and CDN features** (Cloudflare, AWS). They have distribution. 
-- **Agent identity / x402 wallets** - Coinbase stack, other 402 shops. Rider is a seat, not a chain. 
+- **xz / zstd / brotli / gzip** - default tools. pulsar loses to xz-6 on Silesia. If we pretend otherwise we are done.  
+- **zpaq / PAQ family** - better ratio, worse product.  
+- **Hosted compression SaaS and CDN features** (Cloudflare, AWS). They have distribution.  
+- **Agent identity / x402 wallets** - Coinbase stack, other 402 shops. Rider is a seat, not a chain.  
 There are many file compressors. We are not "the 20th codec." We are a **measured hosted job + seats**.
 
 ---
@@ -90,10 +90,10 @@ There are many file compressors. We are not "the 20th codec." We are a **measure
 
 ## Other YC fields (short)
 
-**How did you hear about YC?** Other founders / public batches. 
-**Where do you live?** Cherry Hill, New Jersey, USA. 
-**Can you be in SF for the batch?** `[YES/NO - Host]`. If no, do not apply this cycle. 
-**Tech stack:** Rust engines (private), Node site, Fly, Stripe, x402, MCP. 
+**How did you hear about YC?** Other founders / public batches.  
+**Where do you live?** Cherry Hill, New Jersey, USA.  
+**Can you be in SF for the batch?** `[YES/NO - Host]`. If no, do not apply this cycle.  
+**Tech stack:** Rust engines (private), Node site, Fly, Stripe, x402, MCP.  
 **Category:** B2B / developer tools / infrastructure.
 
 ---

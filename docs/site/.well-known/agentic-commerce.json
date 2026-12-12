@@ -1,119 +1,119 @@
 {
- "name": "Slid Phi Labs",
- "version": "1.23.0",
- "updated": "2026-11-14",
- "site": "https://www.slidphilabs.com",
- "lead_product": "rider",
- "cash_product": "pcc-pro-year",
- "one_liner": "Tools that check. Rider Solo $12-Fleet $199. CuNi 0.10.2, 53 targets, Studio $0. Warrant $8/$80 add-on. Tollkeeper meters ten live tools. PCC metered $0.25/GB, Pro $25/mo (board 51,498,645). TNSSRC 0.1.0. Chamber $20/$200. AwLPay 0.5% with no fixed fee. Stripe / x402.",
- "protocols": [
- "x402"
- ],
- "discovery": "https://www.slidphilabs.com/api/agent",
- "catalog": "https://www.slidphilabs.com/api/x402-products",
- "buy": "POST https://www.slidphilabs.com/api/x402-products",
- "suite": "POST https://www.slidphilabs.com/api/x402-suite",
- "human_stripe": "https://www.slidphilabs.com/pay",
- "mcp": "https://www.slidphilabs.com/mcp",
- "mcp_registry": "io.github.ceedot-rock/slid-phi-labs",
- "smithery": "https://smithery.ai/servers/slidphi/lab",
- "agents_txt": "https://www.slidphilabs.com/agents.txt",
- "agents_json": "https://www.slidphilabs.com/agents.json",
- "llms_txt": "https://www.slidphilabs.com/llms.txt",
- "skill": "https://www.slidphilabs.com/SKILL.md",
- "signup": "https://www.slidphilabs.com/signup",
- "network": "eip155:8453",
- "asset": "USDC",
- "networks": [
- "eip155:8453"
- ],
- "ecosystem": {
- "cuni_studio": "https://spl-cuni-studio.fly.dev/",
- "agent_rider": "https://agentrider.fly.dev/",
- "quikgater_worker": "https://quikgater-worker.ceedotrock.workers.dev"
- },
- "products": {
- "cuni": {
- "price": "$0",
- "url": "https://spl-cuni-studio.fly.dev/"
- },
- "chamber": {
- "month": 20,
- "year": 200,
- "url": "https://www.slidphilabs.com/chamber"
- },
- "pcc": {
- "name": "PCC",
- "meter_usd_per_gb": 0.25,
- "free_gb_once_per_address": 1,
- "free_window": "lifetime",
- "pro_month": 25,
- "pro_year": 250,
- "url": "https://www.slidphilabs.com/pcc"
- },
- "trustream": {
- "included_with": "pcc",
- "url": "https://www.slidphilabs.com/trustream"
- },
- "rider": {
- "solo": 12,
- "team": 49,
- "fleet": 199,
- "url": "https://agentrider.fly.dev/"
- },
- "warrant": {
- "addon_month": 8,
- "addon_year": 80,
- "url": "https://www.slidphilabs.com/warrant"
- },
- "suite": {
- "unpaid_gb": 1,
- "window": "lifetime",
- "usd_per_gb": 0.25,
- "cap_default_usd": 25,
- "alert_at_pct": 80,
- "url": "https://www.slidphilabs.com/pps"
- },
- "gitdepot": {
- "seat_month": 15,
- "seat_year": 150,
- "invite_only": true,
- "url": "https://www.slidphilabs.com/products"
- },
- "quikgater": {
- "usd_per_fetch": 0.02,
- "free_fetches_per_month": 100,
- "cap_default_usd": 10,
- "alert_at_pct": 80,
- "url": "https://www.slidphilabs.com/quikgater"
- },
- "acp": {
- "price": 0,
- "certification_usd": 990,
- "url": "https://www.slidphilabs.com/products"
- },
- "teachaid": {
- "student_month": 6,
- "student_year": 60,
- "school_per_student_per_semester": 20,
- "district_per_student_per_semester": 16,
- "pilot_discount_pct": 33.3,
- "pilot_note": "Per-student pilot at 33.3% off, private trial week first. Checkout runs in the TEACHAiD app.",
- "url": "https://www.slidphilabs.com/teachaid"
- },
- "lab_pass": {
- "year": 495,
- "url": "https://www.slidphilabs.com/lab-pass"
- }
- },
- "suite_pricing": {
- "free_cap_gb": 1,
- "window": "lifetime",
- "usd_per_gb_after_free": 0.25,
- "min_paid_usd": 1,
- "cap_default_usd": 25,
- "alert_at_pct": 80,
- "suite_url": "https://www.slidphilabs.com/pps"
- },
- "x402_access_autoclaim": true
+  "name": "Slid Phi Labs",
+  "version": "1.23.0",
+  "updated": "2026-11-14",
+  "site": "https://www.slidphilabs.com",
+  "lead_product": "rider",
+  "cash_product": "pcc-pro-year",
+  "one_liner": "Tools that check. Rider Solo $12-Fleet $199. CuNi 0.10.2, 53 targets, Studio $0. Warrant $8/$80 add-on. Tollkeeper meters ten live tools. PCC metered $0.25/GB, Pro $25/mo (board 51,498,645). TNSSRC 0.1.0. Chamber $20/$200. AwLPay 0.5% with no fixed fee. Stripe / x402.",
+  "protocols": [
+    "x402"
+  ],
+  "discovery": "https://www.slidphilabs.com/api/agent",
+  "catalog": "https://www.slidphilabs.com/api/x402-products",
+  "buy": "POST https://www.slidphilabs.com/api/x402-products",
+  "suite": "POST https://www.slidphilabs.com/api/x402-suite",
+  "human_stripe": "https://www.slidphilabs.com/pay",
+  "mcp": "https://www.slidphilabs.com/mcp",
+  "mcp_registry": "io.github.ceedot-rock/slid-phi-labs",
+  "smithery": "https://smithery.ai/servers/slidphi/lab",
+  "agents_txt": "https://www.slidphilabs.com/agents.txt",
+  "agents_json": "https://www.slidphilabs.com/agents.json",
+  "llms_txt": "https://www.slidphilabs.com/llms.txt",
+  "skill": "https://www.slidphilabs.com/SKILL.md",
+  "signup": "https://www.slidphilabs.com/signup",
+  "network": "eip155:8453",
+  "asset": "USDC",
+  "networks": [
+    "eip155:8453"
+  ],
+  "ecosystem": {
+    "cuni_studio": "https://spl-cuni-studio.fly.dev/",
+    "agent_rider": "https://agentrider.fly.dev/",
+    "quikgater_worker": "https://quikgater-worker.ceedotrock.workers.dev"
+  },
+  "products": {
+    "cuni": {
+      "price": "$0",
+      "url": "https://spl-cuni-studio.fly.dev/"
+    },
+    "chamber": {
+      "month": 20,
+      "year": 200,
+      "url": "https://www.slidphilabs.com/chamber"
+    },
+    "pcc": {
+      "name": "PCC",
+      "meter_usd_per_gb": 0.25,
+      "free_gb_once_per_address": 1,
+      "free_window": "lifetime",
+      "pro_month": 25,
+      "pro_year": 250,
+      "url": "https://www.slidphilabs.com/pcc"
+    },
+    "trustream": {
+      "included_with": "pcc",
+      "url": "https://www.slidphilabs.com/trustream"
+    },
+    "rider": {
+      "solo": 12,
+      "team": 49,
+      "fleet": 199,
+      "url": "https://agentrider.fly.dev/"
+    },
+    "warrant": {
+      "addon_month": 8,
+      "addon_year": 80,
+      "url": "https://www.slidphilabs.com/warrant"
+    },
+    "suite": {
+      "unpaid_gb": 1,
+      "window": "lifetime",
+      "usd_per_gb": 0.25,
+      "cap_default_usd": 25,
+      "alert_at_pct": 80,
+      "url": "https://www.slidphilabs.com/pps"
+    },
+    "gitdepot": {
+      "seat_month": 15,
+      "seat_year": 150,
+      "invite_only": true,
+      "url": "https://www.slidphilabs.com/products"
+    },
+    "quikgater": {
+      "usd_per_fetch": 0.02,
+      "free_fetches_per_month": 100,
+      "cap_default_usd": 10,
+      "alert_at_pct": 80,
+      "url": "https://www.slidphilabs.com/quikgater"
+    },
+    "acp": {
+      "price": 0,
+      "certification_usd": 990,
+      "url": "https://www.slidphilabs.com/products"
+    },
+    "teachaid": {
+      "student_month": 6,
+      "student_year": 60,
+      "school_per_student_per_semester": 20,
+      "district_per_student_per_semester": 16,
+      "pilot_discount_pct": 33.3,
+      "pilot_note": "Per-student pilot at 33.3% off, private trial week first. Checkout runs in the TEACHAiD app.",
+      "url": "https://www.slidphilabs.com/teachaid"
+    },
+    "lab_pass": {
+      "year": 495,
+      "url": "https://www.slidphilabs.com/lab-pass"
+    }
+  },
+  "suite_pricing": {
+    "free_cap_gb": 1,
+    "window": "lifetime",
+    "usd_per_gb_after_free": 0.25,
+    "min_paid_usd": 1,
+    "cap_default_usd": 25,
+    "alert_at_pct": 80,
+    "suite_url": "https://www.slidphilabs.com/pps"
+  },
+  "x402_access_autoclaim": true
 }

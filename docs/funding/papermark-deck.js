@@ -1,12 +1,12 @@
 const pptxgen = require("pptxgenjs");
 
 async function main() {
- const pres = new pptxgen();
- pres.defineLayout({ name: "WIDE", width: 13.333, height: 7.5 });
- pres.layout = "WIDE";
- pres.author = "Slid Phi Labs";
- pres.title = "Slid Phi Labs";
- pres.subject = "Papermark pitch - the lab";
+  const pres = new pptxgen();
+  pres.defineLayout({ name: "WIDE", width: 13.333, height: 7.5 });
+  pres.layout = "WIDE";
+  pres.author = "Slid Phi Labs";
+  pres.title = "Slid Phi Labs";
+  pres.subject = "Papermark pitch - the lab";
 
  const C = {
  bg: "07111A",

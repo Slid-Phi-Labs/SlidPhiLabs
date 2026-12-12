@@ -35,8 +35,8 @@ def recall(home, n=5):
 
 
 def formatted(home, n=5):
- rows = recall(home, n)
- if not rows:
- return "(no lessons yet - failures will teach this memory)"
- return "\n".join("- [%s] d:%s c:%s o:%s" % (r.get("at", "?")[:10], r.get("d"),
- r.get("c"), r.get("o")) for r in rows)
+    rows = recall(home, n)
+    if not rows:
+        return "(no lessons yet - failures will teach this memory)"
+    return "\n".join("- [%s] d:%s c:%s o:%s" % (r.get("at", "?")[:10], r.get("d"),
+                                                r.get("c"), r.get("o")) for r in rows)

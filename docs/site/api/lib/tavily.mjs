@@ -46,68 +46,68 @@ function clampResults(v) {
  * at 10. Never throws on bad input.
  */
 export async function searchTavily(opts = {}) {
- const query = cleanString(opts.query).trim();
- if (!query) return { ok: false, error: "bad_query" };
- const key = tavilyKey(opts.apiKey);
- if (!key) {
- return {
- ok: false,
- error: "tavily_unset",
- hint: "Set TAVILY_API_KEY in Fly secrets or Vercel project env. Tavily is the lab default - no fallback provider.",
- };
- }
- const depth = opts.search_depth === "advanced" ? "advanced" : "basic";
- const body = {
- query,
- search_depth: depth,
- max_results: clampResults(opts.max_results),
- ...(opts.include_answer === true ? { include_answer: true } : {}),
- };
- const fetchFn =
- typeof opts.fetchFn === "function"
- ? opts.fetchFn
- : typeof fetch === "function"
- ? fetch.bind(globalThis)
- : null;
- if (!fetchFn) return { ok: false, error: "network_failed" };
- const timeoutMs =
- Number.isFinite(Number(opts.timeoutMs)) && Number(opts.timeoutMs) > 0
- ? Math.floor(Number(opts.timeoutMs))
- : DEFAULT_TIMEOUT_MS;
- let res;
- try {
- res = await fetchFn(TAVILY_SEARCH_URL, {
- method: "POST",
- headers: { "content-type": "application/json", authorization: "Bearer " + key },
- body: JSON.stringify(body),
- signal: AbortSignal.timeout(timeoutMs),
- });
- } catch {
- return { ok: false, error: "network_failed" };
- }
- if (!res.ok) return { ok: false, error: "tavily_error", status: res.status };
- let data = null;
- try {
- data = await res.json();
- } catch {
- return { ok: false, error: "bad_response", status: res.status };
- }
- const raw = data && Array.isArray(data.results) ? data.results : null;
- if (!raw) return { ok: false, error: "bad_response", status: res.status };
- const results = raw.slice(0, clampResults(opts.max_results)).map((r) => ({
- title: cleanString(r && r.title).slice(0, 200),
- url: cleanString(r && r.url).slice(0, 500),
- content: cleanString(r && r.content).slice(0, 1500),
- ...(r && typeof r.score === "number" ? { score: r.score } : {}),
- ...(r && r.published_date ? { published_date: cleanString(r.published_date).slice(0, 40) } : {}),
- }));
- return {
- ok: true,
- query,
- depth,
- results,
- ...(data && typeof data.answer === "string" && data.answer ? { answer: data.answer.slice(0, 2000) } : {}),
- };
+  const query = cleanString(opts.query).trim();
+  if (!query) return { ok: false, error: "bad_query" };
+  const key = tavilyKey(opts.apiKey);
+  if (!key) {
+    return {
+      ok: false,
+      error: "tavily_unset",
+      hint: "Set TAVILY_API_KEY in Fly secrets or Vercel project env. Tavily is the lab default - no fallback provider.",
+    };
+  }
+  const depth = opts.search_depth === "advanced" ? "advanced" : "basic";
+  const body = {
+    query,
+    search_depth: depth,
+    max_results: clampResults(opts.max_results),
+    ...(opts.include_answer === true ? { include_answer: true } : {}),
+  };
+  const fetchFn =
+    typeof opts.fetchFn === "function"
+      ? opts.fetchFn
+      : typeof fetch === "function"
+        ? fetch.bind(globalThis)
+        : null;
+  if (!fetchFn) return { ok: false, error: "network_failed" };
+  const timeoutMs =
+    Number.isFinite(Number(opts.timeoutMs)) && Number(opts.timeoutMs) > 0
+      ? Math.floor(Number(opts.timeoutMs))
+      : DEFAULT_TIMEOUT_MS;
+  let res;
+  try {
+    res = await fetchFn(TAVILY_SEARCH_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + key },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch {
+    return { ok: false, error: "network_failed" };
+  }
+  if (!res.ok) return { ok: false, error: "tavily_error", status: res.status };
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {
+    return { ok: false, error: "bad_response", status: res.status };
+  }
+  const raw = data && Array.isArray(data.results) ? data.results : null;
+  if (!raw) return { ok: false, error: "bad_response", status: res.status };
+  const results = raw.slice(0, clampResults(opts.max_results)).map((r) => ({
+    title: cleanString(r && r.title).slice(0, 200),
+    url: cleanString(r && r.url).slice(0, 500),
+    content: cleanString(r && r.content).slice(0, 1500),
+    ...(r && typeof r.score === "number" ? { score: r.score } : {}),
+    ...(r && r.published_date ? { published_date: cleanString(r.published_date).slice(0, 40) } : {}),
+  }));
+  return {
+    ok: true,
+    query,
+    depth,
+    results,
+    ...(data && typeof data.answer === "string" && data.answer ? { answer: data.answer.slice(0, 2000) } : {}),
+  };
 }
 
 /**
@@ -116,12 +116,12 @@ export async function searchTavily(opts = {}) {
  * so model context stays bounded. Pass only ok:true results.
  */
 export function formatContext(searched, maxChars = CONTEXT_CHARS) {
- if (!searched || searched.ok !== true || !Array.isArray(searched.results)) return "";
- const lines = ["Fresh web sources (Tavily default search):"];
- searched.results.forEach((r, i) => {
- lines.push(`${i + 1}. ${r.title || "untitled"} - ${r.url || "no url"}`);
- if (r.content) lines.push(` ${r.content.slice(0, 400)}`);
- });
- const cap = Number.isFinite(Number(maxChars)) && Number(maxChars) > 0 ? Math.floor(Number(maxChars)) : CONTEXT_CHARS;
- return lines.join("\n").slice(0, cap);
+  if (!searched || searched.ok !== true || !Array.isArray(searched.results)) return "";
+  const lines = ["Fresh web sources (Tavily default search):"];
+  searched.results.forEach((r, i) => {
+    lines.push(`${i + 1}. ${r.title || "untitled"} - ${r.url || "no url"}`);
+    if (r.content) lines.push(`   ${r.content.slice(0, 400)}`);
+  });
+  const cap = Number.isFinite(Number(maxChars)) && Number(maxChars) > 0 ? Math.floor(Number(maxChars)) : CONTEXT_CHARS;
+  return lines.join("\n").slice(0, cap);
 }

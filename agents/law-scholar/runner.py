@@ -49,13 +49,13 @@ def sh(cmd, cwd):
 
 
 def status(run=sh):
- ok, git = run("git status --short", LAB)
- return "\n".join([
- "SEAT: builder-law - licenses, terms, grant language. Drafts only.",
- "BRIEFS: %s" % ", ".join(sorted(
- f for f in os.listdir(_p("briefs")) if f.endswith(".md"))
- if os.path.isdir(_p("briefs")) else []),
- "GIT:\n" + (git if ok else "(git unreadable: %s)" % git)])
+    ok, git = run("git status --short", LAB)
+    return "\n".join([
+        "SEAT: builder-law - licenses, terms, grant language. Drafts only.",
+        "BRIEFS: %s" % ", ".join(sorted(
+            f for f in os.listdir(_p("briefs")) if f.endswith(".md"))
+            if os.path.isdir(_p("briefs")) else []),
+        "GIT:\n" + (git if ok else "(git unreadable: %s)" % git)])
 
 
 def lookup(query, note="law-scholar"):
@@ -67,22 +67,22 @@ def lookup(query, note="law-scholar"):
 
 
 def brief(topic, post=None):
- """Research TOPIC: Tavily pulls + cited draft brief. Returns (ok, path|msg)."""
- kw = {"post": post} if post else {}
- ok, out = tavily.search(topic, note="law-scholar-brief", **kw)
- if not ok:
- ledger("law-scholar", "brief-failed", topic[:120])
- return False, out
- slug = re.sub(r"[^a-z0-9]+", "-", topic.lower())[:40].strip("-") or "brief"
- os.makedirs(_p("briefs"), exist_ok=True)
- path = _p("briefs", "%s-%s.md" % (time.strftime("%Y-%m-%d", time.gmtime()), slug))
- with open(path, "w", encoding="utf-8") as f:
- f.write("# Brief (DRAFT - human approves before use): %s\n\n" % topic)
- f.write("_Pulled %s. Every claim below needs its pull citation before use._\n\n" %
- time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
- f.write("```\n%s\n```\n" % out[:4000])
- ledger("law-scholar", "brief", os.path.basename(path))
- return True, path
+    """Research TOPIC: Tavily pulls + cited draft brief. Returns (ok, path|msg)."""
+    kw = {"post": post} if post else {}
+    ok, out = tavily.search(topic, note="law-scholar-brief", **kw)
+    if not ok:
+        ledger("law-scholar", "brief-failed", topic[:120])
+        return False, out
+    slug = re.sub(r"[^a-z0-9]+", "-", topic.lower())[:40].strip("-") or "brief"
+    os.makedirs(_p("briefs"), exist_ok=True)
+    path = _p("briefs", "%s-%s.md" % (time.strftime("%Y-%m-%d", time.gmtime()), slug))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("# Brief (DRAFT - human approves before use): %s\n\n" % topic)
+        f.write("_Pulled %s. Every claim below needs its pull citation before use._\n\n" %
+                time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        f.write("```\n%s\n```\n" % out[:4000])
+    ledger("law-scholar", "brief", os.path.basename(path))
+    return True, path
 
 
 def main(argv):

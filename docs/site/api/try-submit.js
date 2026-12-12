@@ -120,33 +120,33 @@ async function handler(req, res) {
  const note = String(body.note || "").trim().slice(0, 500);
  const paidConfirm = Boolean(body.paidConfirm);
 
- if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
- return json(res, 400, { error: "Valid email required." });
- }
- if (path !== "review" && path !== "donate") {
- return json(res, 400, { error: "Choose review or donate." });
- }
- if (path === "review") {
- if (!looksPublicReview(reviewUrl)) {
- return json(res, 400, {
- error:
- "We couldn't verify that submission (private post, missing link-back, or invalid URL). Reply with a public URL.",
- });
- }
- }
- if (path === "donate" && !paidConfirm) {
- return json(res, 400, {
- error: "Confirm you completed Stripe checkout with this email.",
- });
- }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json(res, 400, { error: "Valid email required." });
+    }
+    if (path !== "review" && path !== "donate") {
+      return json(res, 400, { error: "Choose review or donate." });
+    }
+    if (path === "review") {
+      if (!looksPublicReview(reviewUrl)) {
+        return json(res, 400, {
+          error:
+            "We couldn't verify that submission (private post, missing link-back, or invalid URL). Reply with a public URL.",
+        });
+      }
+    }
+    if (path === "donate" && !paidConfirm) {
+      return json(res, 400, {
+        error: "Confirm you completed Stripe checkout with this email.",
+      });
+    }
 
- const issuedCount = await countIssued();
- if (issuedCount >= FREE_CAP) {
- return json(res, 403, {
- error:
- "Free Gate is full (25/25). Please buy N00b or higher - see https://www.slidphilabs.com/#pricing - or open SPL Pay Per Suite at /pps.",
- });
- }
+    const issuedCount = await countIssued();
+    if (issuedCount >= FREE_CAP) {
+      return json(res, 403, {
+        error:
+          "Free Gate is full (25/25). Please buy N00b or higher - see https://www.slidphilabs.com/#pricing - or open SPL Pay Per Suite at /pps.",
+      });
+    }
 
  const id = randomBytes(4).toString("hex").toUpperCase();
  const key = `ZRW-FREE-${id}`;
@@ -166,53 +166,53 @@ async function handler(req, res) {
  .filter(Boolean)
  .join("\n");
 
- // Log submission + issued key (public board - no secrets beyond free key which is user-facing)
- await notion("POST", "/pages", {
- parent: { database_id: DB },
- properties: {
- Name: {
- title: [
- {
- text: {
- content: `TRY GATE | ${path} | ${email.slice(0, 40)}`.slice(
- 0,
- 100
- ),
- },
- },
- ],
- },
- Status: { select: { name: "Discussed" } },
- Priority: { select: { name: "Normal" } },
- Note: { rich_text: [{ text: { content: summary.slice(0, 1900) } }] },
- },
- });
+    // Log submission + issued key (public board - no secrets beyond free key which is user-facing)
+    await notion("POST", "/pages", {
+      parent: { database_id: DB },
+      properties: {
+        Name: {
+          title: [
+            {
+              text: {
+                content: `TRY GATE | ${path} | ${email.slice(0, 40)}`.slice(
+                  0,
+                  100
+                ),
+              },
+            },
+          ],
+        },
+        Status: { select: { name: "Discussed" } },
+        Priority: { select: { name: "Normal" } },
+        Note: { rich_text: [{ text: { content: summary.slice(0, 1900) } }] },
+      },
+    });
 
- await notion("POST", "/pages", {
- parent: { database_id: DB },
- properties: {
- Name: {
- title: [
- {
- text: {
- content: `ZRW-FREE-ISSUED ${key} | slot ${slot}`.slice(0, 100),
- },
- },
- ],
- },
- Status: { select: { name: "Discussed" } },
- Priority: { select: { name: "Normal" } },
- Note: {
- rich_text: [
- {
- text: {
- content: `Issued via Try Gate\n${summary}`.slice(0, 1900),
- },
- },
- ],
- },
- },
- });
+    await notion("POST", "/pages", {
+      parent: { database_id: DB },
+      properties: {
+        Name: {
+          title: [
+            {
+              text: {
+                content: `ZRW-FREE-ISSUED ${key} | slot ${slot}`.slice(0, 100),
+              },
+            },
+          ],
+        },
+        Status: { select: { name: "Discussed" } },
+        Priority: { select: { name: "Normal" } },
+        Note: {
+          rich_text: [
+            {
+              text: {
+                content: `Issued via Try Gate\n${summary}`.slice(0, 1900),
+              },
+            },
+          ],
+        },
+      },
+    });
 
  return json(res, 200, {
  ok: true,

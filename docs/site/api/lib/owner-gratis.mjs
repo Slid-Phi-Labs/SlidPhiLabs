@@ -13,7 +13,7 @@
  * ever minted on lane 1 (see x402-products.js), or
  * 3. isOwnerAgent(agentId) where agentId comes from a VERIFIED Rider token.
  * - Gratis is always RECORDED (gratis:"owner" on claims/entitlements/records),
- * never silent - the ledger must show what the owner took for free.
+ *   never silent - the ledger must show what the owner took for free.
  * - Owner emails are configuration (SPL_OWNER_EMAILS, comma-separated) and
  * are used only for labelling, never for authorization.
  */
@@ -34,8 +34,8 @@ export function ownerEmails(env = process.env) {
 export const OWNER_EMAILS = ownerEmails();
 
 /** Corey's human Rider seat (type human, operator corey). Lab worker seats
- * are deliberately NOT here - workers stay metered so PSI keeps score.
- * Only ever compared against an agent_id taken from a verified Rider token. */
+ *  are deliberately NOT here - workers stay metered so PSI keeps score.
+ *  Only ever compared against an agent_id taken from a verified Rider token. */
 export const OWNER_AGENT_IDS = ["2742251400a7dfcd"];
 
 export function normEmail(e) {

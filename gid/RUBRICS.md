@@ -4,7 +4,7 @@
 scoreboards forever. Never average, sum, or fold any into another, and
 never report a blended mega-score. Report side by side, e.g.
 `GID 100 | SUE 100 | SLO PASS | E2E 100 PASS | SCA 85 WARN`.
-Authority: `gid/rubric-contract.md` sec1 (separation), sec4 (gates), sec5 (evidence).
+Authority: `gid/rubric-contract.md` §1 (separation), §4 (gates), §5 (evidence).
 
 GID and SUE score presence and docs in the checkout and now saturate
 (GID mean 99.8; SUE 50/50 at 100 - see headlines below). SLO, E2E, and SCA
@@ -20,7 +20,7 @@ implemented post-saturation scoreboards and do not replace those charters.
 
 | Rubric | What it measures (only this) | Runner | Standings | Definition |
 |--------|------------------------------|--------|-----------|------------|
-| **GID** (hygiene) | Shippability hygiene in the checkout: manifest, entry source, tests wired, license, no plaintext-secret literals, README/NOTICE/CHANGELOG, versioned, no scaffold placeholders; `known-gaps.jsonl` overlay (-5 each, cap 15) | `python gid/gid.py` (also `--score-only`, `--product NAME`, `--no-fix`) | `gid/STANDINGS.md` + `gid/standings.jsonl` | `gid/rubric.md`, `gid/README.md` |
+| **GID** (hygiene) | Shippability hygiene in the checkout: manifest, entry source, tests wired, license, no plaintext-secret literals, README/NOTICE/CHANGELOG, versioned, no scaffold placeholders; `known-gaps.jsonl` overlay (−5 each, cap 15) | `python gid/gid.py` (also `--score-only`, `--product NAME`, `--no-fix`) | `gid/STANDINGS.md` + `gid/standings.jsonl` | `gid/rubric.md`, `gid/README.md` |
 | **SUE** (excellence) | Excellence beyond hygiene: Secure / Usable / Efficient / Superior, 4x25, evidence-citing checks (threat notes, auth path, task path, perf budget, correctness contract, live parity, ...). A product can be GID 100 and SUE 40 | `python gid/sue.py` (score-only; does not change GID) | `gid/SUE-STANDINGS.md` + `gid/sue-standings.jsonl` | `gid/SUE.md` |
 | **SLO** (live availability/latency) | Whether public lab surfaces are reachable *right now*, answer with the documented status, and their slow-tail latency (p95). 12 documented GET endpoints x 3 timed probes. All targets **PROPOSED** until Corey ratifies; single-run spot check, not a windowed error budget | `python gid/slo/slo.py` (`--dry-run` validates config; exit 0 PASS / 1 WARN|FAIL / 2 usage) | `gid/slo/SLO-STANDINGS.md` + `gid/slo/slo-standings.jsonl` (+ `gid/slo/evidence/`) | `gid/slo/SLO.md`, `gid/slo/endpoints.json` |
 | **E2E** (journeys) | Whether a whole public journey, run through its real entry surface, produces its expected observable outcome this run. Six runnable journeys E-1...E-6 (=100 pts; critical E-1/E-2/E-6). Live-paid/deploy/Stripe/external-send journeys E-B1...E-B5 are catalogued **BLOCKED-BY-GATE**, never run or scored | `python gid/e2e/e2e.py` (exit 0 ran / 2 usage) | `gid/e2e/E2E-STANDINGS.md` + `gid/e2e/e2e-standings.jsonl` (+ `gid/e2e/evidence/`) | `gid/e2e/E2E.md` |
@@ -35,32 +35,32 @@ E2E scores 6 lab journeys.
 ## When each gates a sale / ship decision
 
 - **GID** - hygiene gate for *ship*: below the shippable band (90) a
- product is not presented as shippable; fix `proposed` gaps or file
- them as known gaps first. GID alone never justifies a sale claim
- about behaviour, availability, or security depth.
+  product is not presented as shippable; fix `proposed` gaps or file
+  them as known gaps first. GID alone never justifies a sale claim
+  about behaviour, availability, or security depth.
 - **SUE** - excellence gate for *quality claims*: do not market a
- product as secure/usable/efficient/superior on GID alone; the claim
- needs its SUE pillar evidence. A SUE gap blocks the claim, not
- necessarily an internal ship.
+  product as secure/usable/efficient/superior on GID alone; the claim
+  needs its SUE pillar evidence. A SUE gap blocks the claim, not
+  necessarily an internal ship.
 - **SLO** - gate for *live/availability claims and selling a hosted
- surface*: a critical-endpoint FAIL blocks selling or announcing that
- surface as live until re-probed PASS. While targets are PROPOSED,
- SLO results are internal only - no customer-facing availability or
- latency promise until Corey ratifies the targets.
+  surface*: a critical-endpoint FAIL blocks selling or announcing that
+  surface as live until re-probed PASS. While targets are PROPOSED,
+  SLO results are internal only - no customer-facing availability or
+  latency promise until Corey ratifies the targets.
 - **E2E** - gate for *"it works end to end" claims*: a critical
- journey FAIL/UNVERIFIED blocks shipping or selling that journey as
- working. E-B1...E-B5 stay blocked until an explicit operator gate
- names the journey (spend, Stripe, deploy, external send) - their
- absence must be disclosed, never papered over with the offline 100.
+  journey FAIL/UNVERIFIED blocks shipping or selling that journey as
+  working. E-B1...E-B5 stay blocked until an explicit operator gate
+  names the journey (spend, Stripe, deploy, external send) - their
+  absence must be disclosed, never papered over with the offline 100.
 - **SCA** - gate for *selling/shipping a product to a third party*:
- a product-level FAIL blocks sale/ship of that product until its
- dependencies are locked/pinned (or the rubric rule is amended by
- the owner). WARN ships only with the flagged items named. No
- product can be represented as vulnerability-scanned while S-6 is
- UNVERIFIED.
+  a product-level FAIL blocks sale/ship of that product until its
+  dependencies are locked/pinned (or the rubric rule is amended by
+  the owner). WARN ships only with the flagged items named. No
+  product can be represented as vulnerability-scanned while S-6 is
+  UNVERIFIED.
 
-General gate reading (per `gid/rubric-contract.md` sec4 where a rubric
-adopts it): `PASS` >=80 with no critical FAIL/UNVERIFIED; `WARN`
+General gate reading (per `gid/rubric-contract.md` §4 where a rubric
+adopts it): `PASS` ≥80 with no critical FAIL/UNVERIFIED; `WARN`
 50-79 or non-critical UNVERIFIED; `FAIL` <50 or any critical
 FAIL/UNVERIFIED. `UNVERIFIED` earns 0 and is never reported as a
 measured failure - it means "not judged", and it blocks any claim
@@ -70,9 +70,9 @@ that depends on that check.
 
 | Rubric | Headline | Top blocker |
 |--------|----------|-------------|
-| GID | Mean 99.8, 50/50 >=90, 2 open gaps (`gid/STANDINGS.md`, run 2026-11-29 00:36 UTC); lowest: teachaid 90 | Saturated - no longer discriminates; teachaid G-EXEC-01/02 open |
+| GID | Mean 99.8, 50/50 ≥90, 2 open gaps (`gid/STANDINGS.md`, run 2026-11-29 00:36 UTC); lowest: teachaid 90 | Saturated - no longer discriminates; teachaid G-EXEC-01/02 open |
 | SUE | 50/50 at 100, mean 100.0 (`gid/SUE-STANDINGS.md`, run 2026-11-29 06:28 UTC) | Saturated - excellence claims now need SLO/E2E/SCA evidence beside it |
-| SLO | Gate **PASS**, 12/12 endpoints PASS, all 3/3 availability (run 2026-11-29T08:40:03Z); worst p95 site-home 254 ms vs <=1500 ms proposed | Targets PROPOSED/unratified; HQ 200 status shape UNVERIFIED by design (only 404 arm probed); TeachAid doc-vs-live conflict (docs say suspended, probe measured 200x3) - owner must fix one doc |
+| SLO | Gate **PASS**, 12/12 endpoints PASS, all 3/3 availability (run 2026-11-29T08:40:03Z); worst p95 site-home 254 ms vs ≤1500 ms proposed | Targets PROPOSED/unratified; HQ 200 status shape UNVERIFIED by design (only 404 arm probed); TeachAid doc-vs-live conflict (docs say suspended, probe measured 200x3) - owner must fix one doc |
 | E2E | **100 PASS**, verified 6/6 journeys (run 2026-11-29T08:40:04Z) | E-B1...E-B5 live journeys BLOCKED-BY-GATE (deploy/spend/Stripe/send) - offline score must not be sold as live proof; known defect: `E2E-STANDINGS.md` is cp1252, not valid UTF-8 (JSONL row is clean) |
 | SCA | Mean 80.8 over 50; PASS 0 | WARN 48 | FAIL 2 (`gitdepot-hub`, `slid-llm` at 45 - Python deps with no lock/pin) | S-6 known-vuln coverage UNVERIFIED for all 50 (no offline advisory DB on this box), so PASS is impossible by design until one exists; `gitdepot-hub` FAIL rests on a dev-only `requirements.txt` counting as unlocked deps - owner may amend |
 
@@ -84,7 +84,7 @@ SLO probes are read-only GETs to documented public endpoints.
 ## How to use this index
 
 1. Pick the decision (ship, sell, claim) and read only the rubrics
- that gate it above - never substitute one scoreboard for another.
+   that gate it above - never substitute one scoreboard for another.
 2. Re-run that rubric's runner; trust only the fresh standings row
  and its `evidence/` receipts, not this headline table.
 3. Report every scoreboard you consulted, side by side, with its

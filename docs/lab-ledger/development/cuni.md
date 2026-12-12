@@ -18,9 +18,9 @@ Updated 2026-11-02. Source: psi goals.md, standing memory, STATUS.md.
 - intune arc: reps + parse built, frame v5, full bench pending user run.
 
 - 2026-11-26 (Muse unfinished): attempted CuNi EXEC unblock - host has rustc
- 1.99 + llvm-mingw gcc, but MSVC `link.exe` missing and windows-gnu link fails
- (`-lgcc_eh`/`-lgcc`). Arms stay honest 96 blocked. Conductor API tests green
- without CUNI_BIN; see development/conductor-repro.md.
+  1.99 + llvm-mingw gcc, but MSVC `link.exe` missing and windows-gnu link fails
+  (`-lgcc_eh`/`-lgcc`). Arms stay honest 96 blocked. Conductor API tests green
+  without CUNI_BIN; see development/conductor-repro.md.
 
 
 - 2026-11-26 eve (GID close-out, second session):

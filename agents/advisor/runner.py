@@ -79,50 +79,50 @@ def triage(run=sh):
 
 
 def advise(topic):
- """Point at the right door for TOPIC. Advice only - never acts."""
- doors = scope()["doors"]
- low = (topic or "").lower()
- if any(w in low for w in ("money", "stripe", "spend", "budget", "invoice", "billing")):
- return ("Money door: %s. Incoming stays $0 until Stripe last-30-days fills. "
- "Spend needs your per-item go (which card, how much) - I cannot spend." % doors["money"])
- if any(w in low for w in ("deploy", "ship", "publish", "release", "fly")):
- return ("Deploy door: %s. I run allow-listed deploys only "
- "(currently: %s), each needing --by and --confirm." %
- (doors["deploys"], ", ".join(sorted(scope()["deploys"]))))
- if any(w in low for w in ("product", "price", "pricing", "pcc", "rider", "cuni")):
- return "Product doors: %s | %s." % (doors["products"], doors["docs"])
- if any(w in low for w in ("agent", "hire", "employee", "swarm", "worker")):
- return ("Agents live in %s - adswarm (ads), slidphi-agent (greeter), "
- "compression, teachaid, advisor, github-*. Each has a CHARTER, "
- "a warrant, and a ledger." % doors["agents"])
- return ("Doors - money: %s | products: %s | docs: %s | agents: %s. "
- "Ask me about money, deploys, products, or agents." %
- (doors["money"], doors["products"], doors["docs"], doors["agents"]))
+    """Point at the right door for TOPIC. Advice only - never acts."""
+    doors = scope()["doors"]
+    low = (topic or "").lower()
+    if any(w in low for w in ("money", "stripe", "spend", "budget", "invoice", "billing")):
+        return ("Money door: %s. Incoming stays $0 until Stripe last-30-days fills. "
+                "Spend needs your per-item go (which card, how much) - I cannot spend." % doors["money"])
+    if any(w in low for w in ("deploy", "ship", "publish", "release", "fly")):
+        return ("Deploy door: %s. I run allow-listed deploys only "
+                "(currently: %s), each needing --by and --confirm." %
+                (doors["deploys"], ", ".join(sorted(scope()["deploys"]))))
+    if any(w in low for w in ("product", "price", "pricing", "pcc", "rider", "cuni")):
+        return "Product doors: %s | %s." % (doors["products"], doors["docs"])
+    if any(w in low for w in ("agent", "hire", "employee", "swarm", "worker")):
+        return ("Agents live in %s - adswarm (ads), slidphi-agent (greeter), "
+                "compression, teachaid, advisor, github-*. Each has a CHARTER, "
+                "a warrant, and a ledger." % doors["agents"])
+    return ("Doors - money: %s | products: %s | docs: %s | agents: %s. "
+            "Ask me about money, deploys, products, or agents." %
+            (doors["money"], doors["products"], doors["docs"], doors["agents"]))
 
 
 def deploy(target, by, confirm, run=sh):
- """Run an allow-listed deploy. Refuses everything else."""
- allowed = scope()["deploys"]
- if target not in allowed:
- ledger("advisor", "deploy-refused", "%s: outside allow-list" % target)
- return False, ("warrant denies deploy target %r (allow-list: %s). "
- "Advise-only for this one - here is the plan instead: "
- "pin the command in scope.json, then re-run." %
- (target, ", ".join(sorted(allowed)) or "(empty)"))
- if not by:
- return False, "deploy needs --by NAME (human owner of this ship)"
- if not confirm:
- ledger("advisor", "deploy-refused", "%s: missing --confirm" % target)
- return False, "pass --confirm to deploy %s" % target
- print("SPEND REMINDER: paid resources need Corey's per-item go first. "
- "Running the pinned command only.")
- spec = allowed[target]
- ok, out = run(spec["cmd"], spec["cwd"])
- ledger(by, "deploy" if ok else "deploy-failed", target)
- if not ok:
- psi.remember(HOME, "allow-listed deploy failed", target,
- out[-200:] if out else "no output")
- return ok, out
+    """Run an allow-listed deploy. Refuses everything else."""
+    allowed = scope()["deploys"]
+    if target not in allowed:
+        ledger("advisor", "deploy-refused", "%s: outside allow-list" % target)
+        return False, ("warrant denies deploy target %r (allow-list: %s). "
+                       "Advise-only for this one - here is the plan instead: "
+                       "pin the command in scope.json, then re-run." %
+                       (target, ", ".join(sorted(allowed)) or "(empty)"))
+    if not by:
+        return False, "deploy needs --by NAME (human owner of this ship)"
+    if not confirm:
+        ledger("advisor", "deploy-refused", "%s: missing --confirm" % target)
+        return False, "pass --confirm to deploy %s" % target
+    print("SPEND REMINDER: paid resources need Corey's per-item go first. "
+          "Running the pinned command only.")
+    spec = allowed[target]
+    ok, out = run(spec["cmd"], spec["cwd"])
+    ledger(by, "deploy" if ok else "deploy-failed", target)
+    if not ok:
+        psi.remember(HOME, "allow-listed deploy failed", target,
+                     out[-200:] if out else "no output")
+    return ok, out
 
 
 def main(argv):

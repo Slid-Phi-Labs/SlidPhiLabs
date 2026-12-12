@@ -27,16 +27,16 @@ after(() => {
 });
 
 describe("drop - readiness + config", () => {
- it("reports missing env names, never values", () => {
- const r = railReadiness(process.env);
- assert.equal(r.x402.configured, true);
- assert.equal(r.mpp.configured, false);
- assert.deepEqual(r.mpp.missing, ["STRIPE_SECRET_KEY", "GW_MPP_ENABLED=1"]);
- const c = configTemplate(process.env);
- assert.match(c.template, /GW_MPP_ENABLED=1/);
- assert.ok(c.commands.some((x) => x.includes("fly secrets set")));
- assert.ok(!JSON.stringify(c).includes(PAYTO) || c.missing_env.length > 0);
- });
+  it("reports missing env names, never values", () => {
+    const r = railReadiness(process.env);
+    assert.equal(r.x402.configured, true);
+    assert.equal(r.mpp.configured, false);
+    assert.deepEqual(r.mpp.missing, ["STRIPE_SECRET_KEY", "GW_MPP_ENABLED=1"]);
+    const c = configTemplate(process.env);
+    assert.match(c.template, /GW_MPP_ENABLED=1/);
+    assert.ok(c.commands.some((x) => x.includes("fly secrets set")));
+    assert.ok(!JSON.stringify(c).includes(PAYTO) || c.missing_env.length > 0);
+  });
 
  it("routes by amount: card rails vanish below the floor", () => {
  process.env.STRIPE_SECRET_KEY = "sk_test_x";
@@ -51,11 +51,11 @@ describe("drop - readiness + config", () => {
 });
 
 describe("drop - routed payment flow", () => {
- it("challenges, then settles x402 at the exact price with a receipt", async () => {
- const ch = await executeDropPayment({ req: fakeReq, body: { sku: "chamber-month" } });
- assert.equal(ch.status, 402);
- assert.equal(ch.body.drop.name, "Agentic Commerce Drop");
- assert.equal(ch.body.accepts[0].protocol, "x402");
+  it("challenges, then settles x402 at the exact price with a receipt", async () => {
+    const ch = await executeDropPayment({ req: fakeReq, body: { sku: "chamber-month" } });
+    assert.equal(ch.status, 402);
+    assert.equal(ch.body.drop.name, "Agentic Commerce Drop");
+    assert.equal(ch.body.accepts[0].protocol, "x402");
 
  const sig = "3".repeat(64);
  const adapters = {

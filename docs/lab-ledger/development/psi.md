@@ -4,12 +4,12 @@ Updated 2026-11-26. Source: `~/psi`, interlink doctor + SELL-KIT scorer example.
 
 - Repo: github.com/ceedot-rock/psi, PUBLIC. 116 tweaks wired.
 - Gate: `PSI-GREEN: quad complete, 116 wired` (bash doctor; needs
- `SLIDPHILABS_ROOT` or tools fail closed RED by design).
+  `SLIDPHILABS_ROOT` or tools fail closed RED by design).
 - Naming: [psi-persist-glossary.md](./psi-persist-glossary.md) - PSI Meter/Org/Embed
- vs PERsiST (not on sale; rates unset) (TOP100 #30).
+  vs PERsiST (not on sale; rates unset) (TOP100 #30).
 - Interlink doctor (Windows): **9/9 PASS** on Corey box - see
- [psi-doctor-windows-2026-11-26.md](./psi-doctor-windows-2026-11-26.md)
- (TOP100 #16).
+  [psi-doctor-windows-2026-11-26.md](./psi-doctor-windows-2026-11-26.md)
+  (TOP100 #16).
 - Proof: DEMO.md transcript real; retrieval scorer shipped; savings meter live.
 - SELL-KIT: concrete scars>RAG retrieval example added locally in
  `~/psi/SELL-KIT.md` (+ docs-source); psi push blocked pending Corey go
@@ -36,15 +36,15 @@ Top hit matches the task scar; scorer is `retrieval/score.py`. Re-verified
 ## History
 
 - 2026-11-26: TOP100 #30 - PSI vs PERsiST glossary filed as
- `psi-persist-glossary.md` and linked here.
+  `psi-persist-glossary.md` and linked here.
 - 2026-11-26: TOP100 #16 - `python -m interlink doctor --peer muse` -> 9/9
- PASS, home=`C:\Users\ptasz\.psi\a2a` (pathlib Windows-safe). Transcript
- filed under development/. No psi code fix needed; psi push still blocked.
+  PASS, home=`C:\Users\ptasz\.psi\a2a` (pathlib Windows-safe). Transcript
+  filed under development/. No psi code fix needed; psi push still blocked.
 - 2026-11-26: TOP100 #26 - psi surprise log template for HN harvest filed as
- `psi-surprise-log.md` and linked from this page.
+  `psi-surprise-log.md` and linked from this page.
 - 2026-11-26: TOP100 #18 - concrete retrieval-scorer example (scars > RAG)
- patched into local `~/psi/SELL-KIT.md` + docs-source (unpushed) and mirrored
- here for ledger truth.
+  patched into local `~/psi/SELL-KIT.md` + docs-source (unpushed) and mirrored
+  here for ledger truth.
 - 2026-10-16: quad wired + green gate; dressing (README, DEMO, CI).
 - 2026-10-17/18: sets 118-175 (ship checklist, scope boxes, obs command).
 - 2026-10-26: H100 compression results logged; PSI-by-default decree.

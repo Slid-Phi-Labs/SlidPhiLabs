@@ -89,25 +89,25 @@ def cmd_status(_argv):
 
 
 def cmd_scout(argv):
- query = " ".join(argv[2:]) if len(argv) > 2 else (
- "AI agent memory FinOps persistent context token cost reduction 2026"
- )
- note_path = _p("cycles", "scout-%s.md" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
- lines = ["# Scout", "", "Query: %s" % query]
- ok = False
- text = ""
- if tavily is None:
- lines.append("Tavily module missing - local priority book only.")
- ok = False
- else:
- ok, text = tavily.search(query, note="lab-genius", max_results=5)
- lines.append(text if ok else ("scout failed: %s" % text))
- write_text(note_path, "\n".join(lines))
- ledger("scout", query[:120], ok=ok, path=str(note_path))
- observatory("scout", ok=ok, query=query[:120])
- print(note_path)
- print("\n".join(lines[:40]))
- return 0 if ok or tavily is None else 1
+    query = " ".join(argv[2:]) if len(argv) > 2 else (
+        "AI agent memory FinOps persistent context token cost reduction 2026"
+    )
+    note_path = _p("cycles", "scout-%s.md" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
+    lines = ["# Scout", "", "Query: %s" % query]
+    ok = False
+    text = ""
+    if tavily is None:
+        lines.append("Tavily module missing - local priority book only.")
+        ok = False
+    else:
+        ok, text = tavily.search(query, note="lab-genius", max_results=5)
+        lines.append(text if ok else ("scout failed: %s" % text))
+    write_text(note_path, "\n".join(lines))
+    ledger("scout", query[:120], ok=ok, path=str(note_path))
+    observatory("scout", ok=ok, query=query[:120])
+    print(note_path)
+    print("\n".join(lines[:40]))
+    return 0 if ok or tavily is None else 1
 
 
 def cmd_rank(_argv):
@@ -139,18 +139,18 @@ def _products_by_id(book):
 
 
 def cmd_cycle(argv):
- """Autonomous batch: rank -> draft top N -> critic -> queue."""
- n = 4
- if len(argv) >= 3 and argv[2].isdigit():
- n = max(1, min(12, int(argv[2])))
- book = brain.load_priority(HOME)
- math = brain.load_pricing_math(LAB_ROOT)
- ranked = brain.rank_products(book)
- types = book.get("artifact_types") or []
- by_id = _products_by_id(book)
- stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
- cycle_id = "cycle-%s" % stamp
- results = []
+    """Autonomous batch: rank -> draft top N -> critic -> queue."""
+    n = 4
+    if len(argv) >= 3 and argv[2].isdigit():
+        n = max(1, min(12, int(argv[2])))
+    book = brain.load_priority(HOME)
+    math = brain.load_pricing_math(LAB_ROOT)
+    ranked = brain.rank_products(book)
+    types = book.get("artifact_types") or []
+    by_id = _products_by_id(book)
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    cycle_id = "cycle-%s" % stamp
+    results = []
 
  for i, product in enumerate(ranked[:n]):
  artifact = brain.pick_artifact_type(product, i, types)
@@ -251,33 +251,33 @@ def cmd_publish(_argv):
 
 
 def main(argv=None):
- argv = list(argv or sys.argv)
- if len(argv) < 2:
- print(
- "lab-genius - autonomous lab marketing (draft-default)\n"
- " status\n"
- " scout [query]\n"
- " rank\n"
- " cycle [N] # draft top N products (default 4)\n"
- " critic <id>\n"
- " publish # always refuses (use AdSwarm after approval)\n"
- )
- return 1
- cmd = argv[1]
- if cmd == "status":
- return cmd_status(argv)
- if cmd == "scout":
- return cmd_scout(argv)
- if cmd == "rank":
- return cmd_rank(argv)
- if cmd == "cycle":
- return cmd_cycle(argv)
- if cmd == "critic":
- return cmd_critic(argv)
- if cmd == "publish":
- return cmd_publish(argv)
- print("unknown command:", cmd)
- return 1
+    argv = list(argv or sys.argv)
+    if len(argv) < 2:
+        print(
+            "lab-genius - autonomous lab marketing (draft-default)\n"
+            "  status\n"
+            "  scout [query]\n"
+            "  rank\n"
+            "  cycle [N]     # draft top N products (default 4)\n"
+            "  critic <id>\n"
+            "  publish       # always refuses (use AdSwarm after approval)\n"
+        )
+        return 1
+    cmd = argv[1]
+    if cmd == "status":
+        return cmd_status(argv)
+    if cmd == "scout":
+        return cmd_scout(argv)
+    if cmd == "rank":
+        return cmd_rank(argv)
+    if cmd == "cycle":
+        return cmd_cycle(argv)
+    if cmd == "critic":
+        return cmd_critic(argv)
+    if cmd == "publish":
+        return cmd_publish(argv)
+    print("unknown command:", cmd)
+    return 1
 
 
 if __name__ == "__main__":

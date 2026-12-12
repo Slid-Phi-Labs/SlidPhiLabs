@@ -2,10 +2,10 @@
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Unified agent payment gateway - one 402, every configured rail.
  *
- * GET /api/payment-gateway -> discovery (protocols + rails)
- * POST /api/payment-gateway { sku } -> 402 unified challenge
- * POST /api/payment-gateway { sku, nonce, ...credential }
- * -> policy (Rider/Warrant) -> exact-price settle -> receipt
+ *   GET  /api/payment-gateway            -> discovery (protocols + rails)
+ *   POST /api/payment-gateway { sku }    -> 402 unified challenge
+ *   POST /api/payment-gateway { sku, nonce, ...credential }
+ *        -> policy (Rider/Warrant) -> exact-price settle -> receipt
  *
  * Protocols: x402 (Solana USDC, live here; Base stays on
  * /api/x402-suite), mpp + acp (Stripe capture when enabled),
@@ -72,25 +72,25 @@ export default async function handler(req, res) {
  return res.end();
  }
 
- if (req.method === "GET") {
- return json(res, 200, {
- ok: true,
- gateway: GATEWAY_VERSION,
- endpoint: "/api/payment-gateway",
- protocols: configuredProtocols(),
- rails: {
- x402: "Solana USDC exact (Base via /api/x402-suite)",
- mpp: process.env.GW_MPP_ENABLED === "1" ? "stripe (enabled)" : "stripe (not enabled)",
- acp: process.env.GW_ACP_ENABLED === "1" ? "stripe (enabled)" : "stripe (not enabled)",
- ap2: process.env.GW_AP2_MERCHANT_ID ? "signed mandate" : "not configured",
- },
- flow: [
- "POST { sku } -> 402 challenge with accepts[] + single-use nonce",
- "Retry with the same nonce + one protocol credential",
- "Policy (Rider/Warrant) -> exact-price settle -> signed receipt",
- ],
- });
- }
+  if (req.method === "GET") {
+    return json(res, 200, {
+      ok: true,
+      gateway: GATEWAY_VERSION,
+      endpoint: "/api/payment-gateway",
+      protocols: configuredProtocols(),
+      rails: {
+        x402: "Solana USDC exact (Base via /api/x402-suite)",
+        mpp: process.env.GW_MPP_ENABLED === "1" ? "stripe (enabled)" : "stripe (not enabled)",
+        acp: process.env.GW_ACP_ENABLED === "1" ? "stripe (enabled)" : "stripe (not enabled)",
+        ap2: process.env.GW_AP2_MERCHANT_ID ? "signed mandate" : "not configured",
+      },
+      flow: [
+        "POST { sku } -> 402 challenge with accepts[] + single-use nonce",
+        "Retry with the same nonce + one protocol credential",
+        "Policy (Rider/Warrant) -> exact-price settle -> signed receipt",
+      ],
+    });
+  }
 
  if (req.method !== "POST") return json(res, 405, { error: "Method not allowed" });
 
@@ -101,12 +101,12 @@ export default async function handler(req, res) {
  if (!priced) return json(res, 404, { ok: false, error: "unknown_or_unpriced_sku", sku: body.sku || null });
  const { sku, amount_cents } = priced;
 
- // No credential yet -> unified 402 challenge.
- const protocol = detectProtocol({ headers: req.headers, body });
- if (!protocol) {
- if (!body.nonce) return json(res, 402, issueChallenge({ sku, amount_cents }));
- return json(res, 400, { ok: false, error: "unrecognized_payment_credential" });
- }
+  // No credential yet -> unified 402 challenge.
+  const protocol = detectProtocol({ headers: req.headers, body });
+  if (!protocol) {
+    if (!body.nonce) return json(res, 402, issueChallenge({ sku, amount_cents }));
+    return json(res, 400, { ok: false, error: "unrecognized_payment_credential" });
+  }
 
  // Guardrail 1: identity + policy before any money moves.
  const policy = await checkPolicy({ req, amount_cents });

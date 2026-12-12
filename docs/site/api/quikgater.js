@@ -21,40 +21,40 @@ export async function ping(url, init) {
 }
 
 export async function handleQuikgater(req, res, pingFn = ping) {
- res.setHeader("Access-Control-Allow-Origin", "*");
- res.setHeader("Content-Type", "application/json; charset=utf-8");
- res.setHeader("Cache-Control", "no-store");
- if (req.method === "OPTIONS") {
- res.statusCode = 204;
- return res.end();
- }
- if (req.method !== "GET") {
- res.statusCode = 405;
- return res.end(JSON.stringify({ ok: false, error: "GET only" }));
- }
- const [missing, unpaid, health] = await Promise.all([
- pingFn(WORKER + "/"),
- pingFn(WORKER + "/?url=" + encodeURIComponent("https://example.com")),
- pingFn(RENDER + "/health"),
- ]);
- const live = quikgaterLive({ missing, unpaid, health });
- res.statusCode = 200;
- res.end(
- JSON.stringify({
- ok: true,
- product: "quikgater",
- live,
- worker: WORKER,
- render: RENDER,
- checks: {
- missing_url: missing,
- unpaid_example: unpaid,
- render_health: health,
- },
- expect: "missing URL -> 400 | URL without payment -> 402",
- page: "https://www.slidphilabs.com/quikgater",
- }),
- );
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  if (req.method === "OPTIONS") {
+    res.statusCode = 204;
+    return res.end();
+  }
+  if (req.method !== "GET") {
+    res.statusCode = 405;
+    return res.end(JSON.stringify({ ok: false, error: "GET only" }));
+  }
+  const [missing, unpaid, health] = await Promise.all([
+    pingFn(WORKER + "/"),
+    pingFn(WORKER + "/?url=" + encodeURIComponent("https://example.com")),
+    pingFn(RENDER + "/health"),
+  ]);
+  const live = quikgaterLive({ missing, unpaid, health });
+  res.statusCode = 200;
+  res.end(
+    JSON.stringify({
+      ok: true,
+      product: "quikgater",
+      live,
+      worker: WORKER,
+      render: RENDER,
+      checks: {
+        missing_url: missing,
+        unpaid_example: unpaid,
+        render_health: health,
+      },
+      expect: "missing URL -> 400 | URL without payment -> 402",
+      page: "https://www.slidphilabs.com/quikgater",
+    }),
+  );
 }
 
 export default function handler(req, res) {

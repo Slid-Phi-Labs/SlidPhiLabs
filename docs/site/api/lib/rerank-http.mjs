@@ -8,15 +8,15 @@
  * Auth: `Authorization: Bearer <token>` (Modal Secret `rerank-auth`).
  *
  * Operator env (read at call time, never at import):
- * RERANK_ENDPOINT Full endpoint URL. UNSET by default: the offline
- * BM25-only default is unchanged, unit tests never touch
- * the network. Set it in production to enable reranking.
- * RERANK_TOKEN Bearer token (matches Modal Secret `rerank-auth` key
- * RERANK_TOKEN). Missing token degrades to BM25 fallback.
- * RERANK_TIMEOUT_MS Per-request timeout, default 8000. Any timeout, network
- * error, non-2xx status, or malformed body falls back to
- * the stage-1 BM25 scores - the adapter never throws and
- * never returns malformed scores.
+ *   RERANK_ENDPOINT   Full endpoint URL. UNSET by default: the offline
+ *                     BM25-only default is unchanged, unit tests never touch
+ *                     the network. Set it in production to enable reranking.
+ *   RERANK_TOKEN      Bearer token (matches Modal Secret `rerank-auth` key
+ *                     RERANK_TOKEN). Missing token degrades to BM25 fallback.
+ *   RERANK_TIMEOUT_MS Per-request timeout, default 8000. Any timeout, network
+ *                     error, non-2xx status, or malformed body falls back to
+ *                     the stage-1 BM25 scores - the adapter never throws and
+ *                     never returns malformed scores.
  *
  * Wiring: agentic-platform run/dispatch use defaultProductionRerankFn() as
  * the lowest-priority rerankFn (explicit spec/adapters injection still wins;

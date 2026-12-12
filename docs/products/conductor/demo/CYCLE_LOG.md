@@ -9,6 +9,6 @@
 | 025 | `02-demo-script-60s.md` | Cut from 01; omissions list states 402/export exclusions | PASS |
 | 026 | `03-demo-checklist.md` | Env vars from index.ts Env + wrangler.toml; seed order from seed-demo.mjs:33-43 | PASS - 12 fallback lines F0-F11 |
 | 027 | `04-objection-handling.md` | approve-refuses tests (tasks.test.mjs) + receipt tests (platform.test.mjs); no external market source opened -> none quoted | PASS |
-| 028 | `05-demo-data-spec.md` secsec0-3 | Seed bodies transcribed from seed-demo.mjs (key redacted); hashes from public/demo/cuni-example.json | PASS |
-| 029 | `05-demo-data-spec.md` secsec4-6 | 402/cap matrix from platform.test.mjs cycle 031; evidence filtering from index.ts | PASS |
+| 028 | `05-demo-data-spec.md` §§0-3 | Seed bodies transcribed from seed-demo.mjs (key redacted); hashes from public/demo/cuni-example.json | PASS |
+| 029 | `05-demo-data-spec.md` §§4-6 | 402/cap matrix from platform.test.mjs cycle 031; evidence filtering from index.ts | PASS |
 | 030 | Consistency gate over demo pack | Word-count + label/REQUIRES-BUILD scan (see verification note in parent evidence); fence check: writes only under docs/products/conductor/demo/ | PASS |

@@ -25,8 +25,8 @@ The production engine is private. A $199 OSS-support SKU is help, not a license,
 
 2. **Paid closed-source exception.** To ship pulsar or CuNi **inside a closed-source product**, you need a written exception. Pay the matching SKU; the invoice is the grant.
 
- - pulsar exception: `$490 / year` | SKU `pulsar-exception` | https://www.slidphilabs.com/pay?sku=pulsar-exception
- - CuNi exception: `$490 / year` | SKU `cuni-exception` | https://www.slidphilabs.com/pay?sku=cuni-exception
+   - pulsar exception: `$490 / year` | SKU `pulsar-exception` | https://www.slidphilabs.com/pay?sku=pulsar-exception
+   - CuNi exception: `$490 / year` | SKU `cuni-exception` | https://www.slidphilabs.com/pay?sku=cuni-exception
 
 ## Unified closed-use grant schedule
 

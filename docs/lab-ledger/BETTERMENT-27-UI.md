@@ -1,10 +1,10 @@
 # Agent-Rider-Network + site betterment loop x27
 
-Started: 2026-12-02 
-Sealed: 2026-12-02 
-Scope: ArN UI (human + agentic) + Slid Phi Labs public site token/price honesty 
-Branches: `betterment/x27-ui` (ArN) | `betterment/x27-site` (site worktree) 
-Prior: BETTERMENT-40 (ArN), site token deploy PR #166 / Fly image `deployment-01M8VXETCS336YE0M9PGHPYC8R` 
+Started: 2026-12-02  
+Sealed: 2026-12-02  
+Scope: ArN UI (human + agentic) + Slid Phi Labs public site token/price honesty  
+Branches: `betterment/x27-ui` (ArN) | `betterment/x27-site` (site worktree)  
+Prior: BETTERMENT-40 (ArN), site token deploy PR #166 / Fly image `deployment-01M8VXETCS336YE0M9PGHPYC8R`  
 Gates: **no git push, no Fly, no Stripe** without Corey go
 
 ## Pass 0 scores
@@ -44,19 +44,19 @@ Tests: `pytest tests/test_arn_os.py` 5 passed; `node --check app/ui/app.js` ok.
 
 Worktree `%TEMP%\spl-token-deploy-wt` branch `betterment/x27-site`.
 
-17. lab-pass.html -> 89,900 tokens ($899) / parts $1,190 
-18. persist.html PSI Org 19,900 ($199); Meter year 79,000 ($790) 
-19. pricing.html PSI Org dual 
-20. llms.txt strip BOM junk 
-21. agents.txt psi-meter 79/790 + PERsiST on sale 
-22. api/agent.js updated 2026-12-02 + suite $0.25/GB + token_note 
-23. wiki/lab-pass.html -> $899 / $1,190 
-24. agents.json lab-pass 899 + tokens 89900 
-25. rider.html + index.html dual-display seats 
-26. Sweep $495 Lab Pass leftovers across access/box/license/drverified/pricing-data/metadata/llms-full/licensing/COMMERCIAL-LICENSE 
+17. lab-pass.html -> 89,900 tokens ($899) / parts $1,190  
+18. persist.html PSI Org 19,900 ($199); Meter year 79,000 ($790)  
+19. pricing.html PSI Org dual  
+20. llms.txt strip BOM junk  
+21. agents.txt psi-meter 79/790 + PERsiST on sale  
+22. api/agent.js updated 2026-12-02 + suite $0.25/GB + token_note  
+23. wiki/lab-pass.html -> $899 / $1,190  
+24. agents.json lab-pass 899 + tokens 89900  
+25. rider.html + index.html dual-display seats  
+26. Sweep $495 Lab Pass leftovers across access/box/license/drverified/pricing-data/metadata/llms-full/licensing/COMMERCIAL-LICENSE  
 27. ai.txt PCC Pro $250/yr dual (fix $790 typo)
 
-Commits: `b3d3d33e` | `abb3aa73` | `cb0566a1` | `a7a536f1` 
+Commits: `b3d3d33e` | `abb3aa73` | `cb0566a1` | `a7a536f1`  
 `price-sweep.test.mjs` **24/24**.
 
 ## Not in this loop

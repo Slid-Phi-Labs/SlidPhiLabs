@@ -13,31 +13,31 @@
  history = [];
  }
 
- const root = document.createElement("div");
- root.className = "tru8-chat-root";
- root.innerHTML = `
- <div class="tru8-chat-panel" role="dialog" aria-label="TRU8 AI guide" aria-modal="false">
- <div class="tru8-chat-head">
- <div>
- <h2>TRU<span>8</span> guide</h2>
- <p>LiveKit voice + Nebius | public product facts only</p>
- </div>
- <button type="button" class="tru8-chat-talk" id="tru8ChatTalk" aria-label="Talk to the voice guide">Talk</button>
- <button type="button" class="tru8-chat-close" aria-label="Close">x</button>
- </div>
- <div class="tru8-chat-msgs" id="tru8ChatMsgs"></div>
- <div class="tru8-chat-chips" id="tru8ChatChips"></div>
- <form class="tru8-chat-form" id="tru8ChatForm">
- <input id="tru8ChatInput" type="text" maxlength="1200" placeholder="Ask about TRU8..." autocomplete="off" />
- <button type="submit" id="tru8ChatSend">Send</button>
- </form>
- </div>
- <button type="button" class="tru8-chat-fab" id="tru8ChatFab" aria-expanded="false">
- <span class="dot" aria-hidden="true"></span>
- Ask TRU8
- </button>
- `;
- document.body.appendChild(root);
+  const root = document.createElement("div");
+  root.className = "tru8-chat-root";
+  root.innerHTML = `
+    <div class="tru8-chat-panel" role="dialog" aria-label="TRU8 AI guide" aria-modal="false">
+      <div class="tru8-chat-head">
+        <div>
+          <h2>TRU<span>8</span> guide</h2>
+          <p>LiveKit voice + Nebius | public product facts only</p>
+        </div>
+        <button type="button" class="tru8-chat-talk" id="tru8ChatTalk" aria-label="Talk to the voice guide">Talk</button>
+        <button type="button" class="tru8-chat-close" aria-label="Close">x</button>
+      </div>
+      <div class="tru8-chat-msgs" id="tru8ChatMsgs"></div>
+      <div class="tru8-chat-chips" id="tru8ChatChips"></div>
+      <form class="tru8-chat-form" id="tru8ChatForm">
+        <input id="tru8ChatInput" type="text" maxlength="1200" placeholder="Ask about TRU8..." autocomplete="off" />
+        <button type="submit" id="tru8ChatSend">Send</button>
+      </form>
+    </div>
+    <button type="button" class="tru8-chat-fab" id="tru8ChatFab" aria-expanded="false">
+      <span class="dot" aria-hidden="true"></span>
+      Ask TRU8
+    </button>
+  `;
+  document.body.appendChild(root);
 
  const msgs = root.querySelector("#tru8ChatMsgs");
  const form = root.querySelector("#tru8ChatForm");
@@ -56,13 +56,13 @@
  return el;
  }
 
- function greet() {
- if (msgs.children.length) return;
- addMsg(
- "bot",
- "TRU8 | Less is more. Ask about tokens (T_ZERO, T_DICT, T_TRISUM_HOT), demos, credit, or commercial license."
- );
- }
+  function greet() {
+    if (msgs.children.length) return;
+    addMsg(
+      "bot",
+      "TRU8 | Less is more. Ask about tokens (T_ZERO, T_DICT, T_TRISUM_HOT), demos, credit, or commercial license."
+    );
+  }
 
  function open() {
  root.classList.add("open");
@@ -108,49 +108,49 @@
  chips.appendChild(b);
  });
 
- async function ask(message) {
- addMsg("user", message);
- history.push({ role: "user", content: message });
- history = history.slice(-8);
- const typing = addMsg("bot", "...", "typing");
- sendBtn.disabled = true;
- try {
- const r = await fetch("/api/tru8-chat", {
- method: "POST",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify({
- message,
- history: history.slice(0, -1),
- }),
- });
- const data = await r.json().catch(() => ({}));
- typing.remove();
- if (!r.ok || !data.ok) {
- const err =
- data.error === "rate_limited"
- ? "Rate limit - try again in a minute."
- : data.error === "llm_unconfigured"
- ? "AI guide offline (NEBIUS_API_KEY not configured)."
- : "Could not reach the guide. Try again.";
- addMsg("bot", err, "error");
- return;
- }
- addMsg("bot", data.reply);
- history.push({ role: "assistant", content: data.reply });
- history = history.slice(-8);
- try {
- sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history));
- } catch {
- /* ignore */
- }
- } catch {
- typing.remove();
- addMsg("bot", "Network error. Try again.", "error");
- } finally {
- sendBtn.disabled = false;
- input.focus();
- }
- }
+  async function ask(message) {
+    addMsg("user", message);
+    history.push({ role: "user", content: message });
+    history = history.slice(-8);
+    const typing = addMsg("bot", "...", "typing");
+    sendBtn.disabled = true;
+    try {
+      const r = await fetch("/api/tru8-chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message,
+          history: history.slice(0, -1),
+        }),
+      });
+      const data = await r.json().catch(() => ({}));
+      typing.remove();
+      if (!r.ok || !data.ok) {
+        const err =
+          data.error === "rate_limited"
+            ? "Rate limit - try again in a minute."
+            : data.error === "llm_unconfigured"
+              ? "AI guide offline (NEBIUS_API_KEY not configured)."
+              : "Could not reach the guide. Try again.";
+        addMsg("bot", err, "error");
+        return;
+      }
+      addMsg("bot", data.reply);
+      history.push({ role: "assistant", content: data.reply });
+      history = history.slice(-8);
+      try {
+        sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+      } catch {
+        /* ignore */
+      }
+    } catch {
+      typing.remove();
+      addMsg("bot", "Network error. Try again.", "error");
+    } finally {
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
 
  form.addEventListener("submit", (e) => {
  e.preventDefault();

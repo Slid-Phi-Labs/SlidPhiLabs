@@ -62,40 +62,40 @@ async function handler(req, res) {
  return res.end();
  }
 
- if (method === "GET") {
- const report = loadLatest();
- if (!report) {
- return send(res, 404, {
- ok: false,
- error: "no report yet - POST /api/duos to run shopper or run scripts/duos-shopper.mjs",
- path: "/duos",
- });
- }
- const surface = url.searchParams.get("surface");
- if (surface === "web" || surface === "agent") {
- return send(res, 200, {
- ok: true,
- surface,
- at: report.at,
- base: report.base,
- grade: report.surfaces?.[surface],
- summary: report.summary?.[surface],
- findings: report.surfaces?.[surface]?.findings || [],
- });
- }
- if (url.searchParams.get("summary") === "1") {
- return send(res, 200, {
- ok: true,
- at: report.at,
- base: report.base,
- overall: report.overall,
- summary: report.summary,
- top_issues: report.top_issues?.slice(0, 20) || [],
- next_moves: report.next_moves || [],
- });
- }
- return send(res, 200, report);
- }
+  if (method === "GET") {
+    const report = loadLatest();
+    if (!report) {
+      return send(res, 404, {
+        ok: false,
+        error: "no report yet - POST /api/duos to run shopper or run scripts/duos-shopper.mjs",
+        path: "/duos",
+      });
+    }
+    const surface = url.searchParams.get("surface");
+    if (surface === "web" || surface === "agent") {
+      return send(res, 200, {
+        ok: true,
+        surface,
+        at: report.at,
+        base: report.base,
+        grade: report.surfaces?.[surface],
+        summary: report.summary?.[surface],
+        findings: report.surfaces?.[surface]?.findings || [],
+      });
+    }
+    if (url.searchParams.get("summary") === "1") {
+      return send(res, 200, {
+        ok: true,
+        at: report.at,
+        base: report.base,
+        overall: report.overall,
+        summary: report.summary,
+        top_issues: report.top_issues?.slice(0, 20) || [],
+        next_moves: report.next_moves || [],
+      });
+    }
+    return send(res, 200, report);
+  }
 
  if (method === "POST") {
  const token = process.env.DUOS_TOKEN || "";

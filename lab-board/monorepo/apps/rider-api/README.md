@@ -49,9 +49,9 @@ no token leakage, and recovery by re-issue after expiry.
  claims are `{ agent_id, exp, alg: "Ed25519" }` with `exp` in epoch
  seconds (default TTL 900s).
 - `verifyIdentity` fails closed with `bad_signature` or `expired` for
- well-formed tokens and may throw on malformed ones;
- `verifyIdentitySafe` converts every failure - malformed included - into
- `{ ok: false, reason }` and never throws.
+  well-formed tokens and may throw on malformed ones;
+  `verifyIdentitySafe` converts every failure - malformed included - into
+  `{ ok: false, reason }` and never throws.
 - Verification proves the embedded key signed the body and the token is
  unexpired. It does not prove a trusted issuer, revocation status, or
  authorization; gates belong to callers (see `SECURITY.md`).

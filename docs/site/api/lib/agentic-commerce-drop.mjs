@@ -83,37 +83,37 @@ export function railReadiness(env = process.env) {
 
 /** Copy-paste env template + fly commands to configure the new rails. */
 export function configTemplate(env = process.env) {
- const readiness = railReadiness(env);
- const lines = [
- "# Agentic Commerce Drop - rail configuration",
- "# Values are secrets: set them in the Fly app, never commit them.",
- "",
- "# x402 (already live when X402_PAY_TO is set)",
- "X402_PAY_TO=",
- "SOLANA_RPC_URL=https://api.mainnet-beta.solana.com",
- "",
- "# MPP - Stripe Shared Payment Tokens",
- "STRIPE_SECRET_KEY=",
- "GW_MPP_ENABLED=1",
- "",
- "# ACP - delegated payment tokens (shares the Stripe key)",
- "GW_ACP_ENABLED=1",
- "",
- "# AP2 - signed mandates (public key is not a secret)",
- "AP2_ISSUER_PUBLIC_KEY=-----BEGIN PUBLIC KEY-----",
- "GW_AP2_MERCHANT_ID=",
- "",
- "# Guardrails",
- "GW_MIN_CARD_SETTLE_CENTS=50",
- "GW_REQUIRE_RIDER=0",
- ];
- const missing = Object.values(readiness).flatMap((r) => r.missing);
- const commands = [
- "fly secrets set STRIPE_SECRET_KEY=<key> GW_MPP_ENABLED=1 GW_ACP_ENABLED=1 -a spl-slidphilabs",
- "fly secrets set AP2_ISSUER_PUBLIC_KEY=<pem> GW_AP2_MERCHANT_ID=<merchant> -a spl-slidphilabs",
- "fly secrets set X402_PAY_TO=<solana-usdc-recipient> -a spl-slidphilabs",
- ];
- return { template: lines.join("\n"), commands, missing_env: [...new Set(missing)], readiness };
+  const readiness = railReadiness(env);
+  const lines = [
+    "# Agentic Commerce Drop - rail configuration",
+    "# Values are secrets: set them in the Fly app, never commit them.",
+    "",
+    "# x402 (already live when X402_PAY_TO is set)",
+    "X402_PAY_TO=",
+    "SOLANA_RPC_URL=https://api.mainnet-beta.solana.com",
+    "",
+    "# MPP - Stripe Shared Payment Tokens",
+    "STRIPE_SECRET_KEY=",
+    "GW_MPP_ENABLED=1",
+    "",
+    "# ACP - delegated payment tokens (shares the Stripe key)",
+    "GW_ACP_ENABLED=1",
+    "",
+    "# AP2 - signed mandates (public key is not a secret)",
+    "AP2_ISSUER_PUBLIC_KEY=-----BEGIN PUBLIC KEY-----",
+    "GW_AP2_MERCHANT_ID=",
+    "",
+    "# Guardrails",
+    "GW_MIN_CARD_SETTLE_CENTS=50",
+    "GW_REQUIRE_RIDER=0",
+  ];
+  const missing = Object.values(readiness).flatMap((r) => r.missing);
+  const commands = [
+    "fly secrets set STRIPE_SECRET_KEY=<key> GW_MPP_ENABLED=1 GW_ACP_ENABLED=1 -a spl-slidphilabs",
+    "fly secrets set AP2_ISSUER_PUBLIC_KEY=<pem> GW_AP2_MERCHANT_ID=<merchant> -a spl-slidphilabs",
+    "fly secrets set X402_PAY_TO=<solana-usdc-recipient> -a spl-slidphilabs",
+  ];
+  return { template: lines.join("\n"), commands, missing_env: [...new Set(missing)], readiness };
 }
 
 /**
@@ -213,19 +213,19 @@ export async function executeDropPayment({ req, body, env = process.env, fetchIm
 }
 
 export function dropManifest(env = process.env) {
- return {
- ok: true,
- name: DROP_NAME,
- version: DROP_VERSION,
- tagline: "Sell to agents on every major payment rail from one 402.",
- endpoint: "/api/agentic-commerce-drop",
- rails: railReadiness(env),
- buy_flow: [
- "POST /api/agentic-commerce-drop { sku } -> routed 402 (accepts ordered for this amount)",
- "Agent retries with the challenge nonce + one credential (x402 tx, spt_ token, delegated token, or AP2 mandate)",
- "Gateway checks Rider/Warrant policy, settles the exact catalog price, returns a signed receipt",
- ],
- config: "GET /api/agentic-commerce-drop?view=config returns readiness + env template (names only, no secrets)",
- pricing: "Charges are catalog prices (payments-rails PRODUCT_CATALOG). The drop adds no markup field of its own.",
- };
+  return {
+    ok: true,
+    name: DROP_NAME,
+    version: DROP_VERSION,
+    tagline: "Sell to agents on every major payment rail from one 402.",
+    endpoint: "/api/agentic-commerce-drop",
+    rails: railReadiness(env),
+    buy_flow: [
+      "POST /api/agentic-commerce-drop { sku } -> routed 402 (accepts ordered for this amount)",
+      "Agent retries with the challenge nonce + one credential (x402 tx, spt_ token, delegated token, or AP2 mandate)",
+      "Gateway checks Rider/Warrant policy, settles the exact catalog price, returns a signed receipt",
+    ],
+    config: "GET /api/agentic-commerce-drop?view=config returns readiness + env template (names only, no secrets)",
+    pricing: "Charges are catalog prices (payments-rails PRODUCT_CATALOG). The drop adds no markup field of its own.",
+  };
 }

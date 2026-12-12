@@ -1,11 +1,11 @@
 # AI VC blast - 2026-12-03
 
-**From:** corey@slidphilabs.com 
-**Subject:** 95.9% cache hit / 85% cost-basis vs industry prompt-cache bands - Slid Phi Labs (ArN + PSI) 
-**Attempted:** 40 individual emails (not BCC) 
-**Accepted / no bounce yet:** 37 
-**Hard bounces (mailer-daemon):** 3 - `general@radical.vc` (group/permission), `keiran@10kentrepreneurs.org` (550), `jjkasper@blue.xyz` (550) 
-**Skipped:** 1 (AI Fund `investors@` - LP path, not founder pitches) 
+**From:** corey@slidphilabs.com  
+**Subject:** 95.9% cache hit / 85% cost-basis vs industry prompt-cache bands - Slid Phi Labs (ArN + PSI)  
+**Attempted:** 40 individual emails (not BCC)  
+**Accepted / no bounce yet:** 37  
+**Hard bounces (mailer-daemon):** 3 - `general@radical.vc` (group/permission), `keiran@10kentrepreneurs.org` (550), `jjkasper@blue.xyz` (550)  
+**Skipped:** 1 (AI Fund `investors@` - LP path, not founder pitches)  
 **No email:** 9 (apply/portal/URL-only: Sequoia, Greylock, Gradient, Conviction, AIX, Basis Set, SignalFire, Zetta, Menlo Anthology)
 
 ## Lead numbers in body

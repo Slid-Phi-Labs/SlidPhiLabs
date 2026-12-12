@@ -94,28 +94,28 @@ function receipt(o, kind, credits, ref, memo) {
 
 /** Mint credits from a verified x402 purchase. Idempotent on order_id and tx. */
 export function mintAgc({ agent_id, order_id, tx, network, credits = AGC_PER_PACK, pack_sku = "agc-pack" }) {
- const agentId = String(agent_id || "").toLowerCase();
- if (!AGENT_RE.test(agentId)) return { ok: false, error: "bad_agent_id" };
- if (!ORDER_RE.test(String(order_id || ""))) return { ok: false, error: "bad_order_id" };
- const n = Math.floor(Number(credits));
- if (!Number.isSafeInteger(n) || n <= 0) return { ok: false, error: "bad_credits" };
- const loaded = loadOrCorrupt(agentId);
- if (!loaded.ok) return loaded;
- const o = loaded.store;
- if (o.orders[order_id]) {
- return { ok: true, duplicate: true, balance: o.balance, receipt: o.orders[order_id].receipt };
- }
- for (const [oid, rec] of Object.entries(o.orders)) {
- if (tx && rec.tx && rec.tx === tx) {
- return { ok: true, duplicate: true, balance: o.balance, receipt: rec.receipt, via_order: oid };
- }
- }
- o.balance += n;
- o.minted_total += n;
- const r = receipt(o, "mint", n, String(order_id), `${pack_sku} | tx ${tx || "n/a"} | ${network || "n/a"}`);
- o.orders[order_id] = { credits: n, tx: tx || null, network: network || null, sku: pack_sku, receipt: r };
- save(o);
- return { ok: true, balance: o.balance, receipt: r };
+  const agentId = String(agent_id || "").toLowerCase();
+  if (!AGENT_RE.test(agentId)) return { ok: false, error: "bad_agent_id" };
+  if (!ORDER_RE.test(String(order_id || ""))) return { ok: false, error: "bad_order_id" };
+  const n = Math.floor(Number(credits));
+  if (!Number.isSafeInteger(n) || n <= 0) return { ok: false, error: "bad_credits" };
+  const loaded = loadOrCorrupt(agentId);
+  if (!loaded.ok) return loaded;
+  const o = loaded.store;
+  if (o.orders[order_id]) {
+    return { ok: true, duplicate: true, balance: o.balance, receipt: o.orders[order_id].receipt };
+  }
+  for (const [oid, rec] of Object.entries(o.orders)) {
+    if (tx && rec.tx && rec.tx === tx) {
+      return { ok: true, duplicate: true, balance: o.balance, receipt: rec.receipt, via_order: oid };
+    }
+  }
+  o.balance += n;
+  o.minted_total += n;
+  const r = receipt(o, "mint", n, String(order_id), `${pack_sku} | tx ${tx || "n/a"} | ${network || "n/a"}`);
+  o.orders[order_id] = { credits: n, tx: tx || null, network: network || null, sku: pack_sku, receipt: r };
+  save(o);
+  return { ok: true, balance: o.balance, receipt: r };
 }
 
 /** Spend credits. Fails closed when balance is short. Idempotent on ref. */

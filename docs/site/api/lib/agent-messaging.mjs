@@ -180,8 +180,8 @@ function secretFor(keys, rider) {
  * - storePath (+ optional fs): file-backed nonce store, survives restarts.
  * - keys: Map | { getSecret } of rider_id -> HMAC secret for sender auth.
  * - draft/quote build digest-authenticated envelopes (HMAC `sig` added
- * when the sender's secret is known; unknown sender with keys configured
- * fails closed with unknown_rider - no silent downgrade to digest-only).
+ *   when the sender's secret is known; unknown sender with keys configured
+ *   fails closed with unknown_rider - no silent downgrade to digest-only).
  * - ack verifies digest (+ sig when keys are configured) then marks the
  * nonce (replay fails closed).
  */

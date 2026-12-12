@@ -32,7 +32,7 @@ Bring counsel:
 Bring CPA + counsel immediately; this deadline does not move:
 - Grant dates, vesting schedules, and FMV at grant for each founder grant.
 - Confirmation each grant is restricted stock / early-exercise (not options -
- different treatment).
+  different treatment).
 - Mailing plan: 83(b) goes to the IRS service center within 30 days of grant,
  plus copy to the company.
 - Ask: who prepares, who mails certified, proof-of-filing retained where.

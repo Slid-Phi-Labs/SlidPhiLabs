@@ -11,9 +11,9 @@ const RENT_MS = 7 * 24 * 3600 * 1000;
 const COOKIE = "spl_rent";
 const PASS = "spl_game";
 const BUY = {
- rent: { sku: "trugame-rent-week", usd: 3.99, label: "Rent 7 days | $3.99" },
- month: { sku: "trugame-month", usd: 12, label: "Buy month | $12" },
- year: { sku: "trugame-year", usd: 79, label: "Buy year | $79" },
+  rent: { sku: "trugame-rent-week", usd: 3.99, label: "Rent 7 days | $3.99" },
+  month: { sku: "trugame-month", usd: 12, label: "Buy month | $12" },
+  year: { sku: "trugame-year", usd: 79, label: "Buy year | $79" },
 };
 
 function cors(res) {

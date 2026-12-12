@@ -29,14 +29,14 @@ test("claims derive from pricing.json only; every claim labeled; disputed exclud
 });
 
 test("generated files on disk are fresh (drift check)", () => {
- const pricingData = readFileSync(join(SITE, "assets", "pricing-data.mjs"), "utf8");
- const claims = readFileSync(join(SITE, "claims.json"), "utf8");
- assert.ok(pricingData.startsWith(GENERATED_HEADER));
- const drift = checkDrift(pricing, { pricingData, claims });
- assert.equal(drift.ok, true, `drift: ${drift.drift.join(",")} - run gen-pricing.mjs`);
- const parsed = JSON.parse(claims);
- assert.equal(parsed.generated_from, "pricing.json");
- assert.equal(parsed.claims.length, buildClaims(pricing).claims.length);
+  const pricingData = readFileSync(join(SITE, "assets", "pricing-data.mjs"), "utf8");
+  const claims = readFileSync(join(SITE, "claims.json"), "utf8");
+  assert.ok(pricingData.startsWith(GENERATED_HEADER));
+  const drift = checkDrift(pricing, { pricingData, claims });
+  assert.equal(drift.ok, true, `drift: ${drift.drift.join(",")} - run gen-pricing.mjs`);
+  const parsed = JSON.parse(claims);
+  assert.equal(parsed.generated_from, "pricing.json");
+  assert.equal(parsed.claims.length, buildClaims(pricing).claims.length);
 });
 
 test("render is deterministic and round-trips the pricing object", async () => {

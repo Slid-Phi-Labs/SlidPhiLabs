@@ -92,24 +92,24 @@ def audit(run=sh):
 
 
 def deploy(by, confirm, run=sh):
- """Fly deploy, gated: --by human, --confirm, tests green first."""
- if not by:
- return False, "deploy needs --by NAME (human owner of this ship)"
- if not confirm:
- ledger("teachaid", "deploy-refused", "missing --confirm")
- return False, "pass --confirm to deploy TeachAid"
- ok, report = verify(run=run)
- if not ok:
- ledger("teachaid", "deploy-refused", "tests red")
- return False, "tests are red - deploy refused:\n" + report
- print("SPEND REMINDER: deploys that create paid resources still need "
- "Corey's per-item go. This runs the pinned command only.")
- okd, out = run(scope()["deploy"]["teachaid"], repo())
- ledger(by, "deploy" if okd else "deploy-failed", "teachaid -> %s" % scope()["live"])
- if not okd:
- psi.remember(HOME, "fly deploy failed", "teachaid -> %s" % scope()["live"],
- out[-200:] if out else "no output")
- return okd, out
+    """Fly deploy, gated: --by human, --confirm, tests green first."""
+    if not by:
+        return False, "deploy needs --by NAME (human owner of this ship)"
+    if not confirm:
+        ledger("teachaid", "deploy-refused", "missing --confirm")
+        return False, "pass --confirm to deploy TeachAid"
+    ok, report = verify(run=run)
+    if not ok:
+        ledger("teachaid", "deploy-refused", "tests red")
+        return False, "tests are red - deploy refused:\n" + report
+    print("SPEND REMINDER: deploys that create paid resources still need "
+          "Corey's per-item go. This runs the pinned command only.")
+    okd, out = run(scope()["deploy"]["teachaid"], repo())
+    ledger(by, "deploy" if okd else "deploy-failed", "teachaid -> %s" % scope()["live"])
+    if not okd:
+        psi.remember(HOME, "fly deploy failed", "teachaid -> %s" % scope()["live"],
+                     out[-200:] if out else "no output")
+    return okd, out
 
 
 def main(argv):

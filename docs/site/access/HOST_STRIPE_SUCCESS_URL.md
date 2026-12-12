@@ -2,7 +2,7 @@
 
 SoT: `/pricing.json` | One inbox: `corey@slidphilabs.com`
 
-Two products. Each has Day | Month | Year. 
+Two products. Each has Day | Month | Year.  
 Chamber = security only (half). TRU8 Year = both products.
 
 ## After payment redirect
@@ -16,7 +16,7 @@ Chamber = security only (half). TRU8 Year = both products.
 | `tru8-month` | 17500 | https://www.slidphilabs.com/license | `.../access?product=tru8-month&session={CHECKOUT_SESSION_ID}` |
 | `tru8-year` | 190000 | /pay?sku=chamber-year | `.../access?product=tru8-year&session={CHECKOUT_SESSION_ID}` |
 
-Checkout metadata: `sku=<sku>` (preferred) and `product=<sku>`. 
+Checkout metadata: `sku=<sku>` (preferred) and `product=<sku>`.  
 Aliases: `truchamber-*` -> `tru8-*`.
 
 ## Retired (do not sell)

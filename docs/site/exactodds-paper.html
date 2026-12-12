@@ -6,26 +6,26 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
- <title>ExactOdds paper | Slid Phi Labs</title>
- <meta name="description" content="The ExactOdds paper: fair outcomes through commit-reveal, plus provably identical game rules on every runtime. With the operator one-pager."/>
- <link rel="canonical" href="https://www.slidphilabs.com/exactodds-paper"/>
- <meta property="og:title" content="ExactOdds: Fair Outcomes, Provably Identical Rules"/>
- <meta property="og:url" content="https://www.slidphilabs.com/exactodds-paper"/>
- <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
- <meta property="og:description" content="The ExactOdds paper: fair outcomes through commit-reveal, plus provably identical game rules on every runtime. With the operator one-pager."/>
- <meta name="twitter:card" content="summary_large_image"/>
+  <title>ExactOdds paper | Slid Phi Labs</title>
+  <meta name="description" content="The ExactOdds paper: fair outcomes through commit-reveal, plus provably identical game rules on every runtime. With the operator one-pager."/>
+  <link rel="canonical" href="https://www.slidphilabs.com/exactodds-paper"/>
+  <meta property="og:title" content="ExactOdds: Fair Outcomes, Provably Identical Rules"/>
+  <meta property="og:url" content="https://www.slidphilabs.com/exactodds-paper"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <meta property="og:description" content="The ExactOdds paper: fair outcomes through commit-reveal, plus provably identical game rules on every runtime. With the operator one-pager."/>
+  <meta name="twitter:card" content="summary_large_image"/>
 <link rel="stylesheet" href="/assets/chrome.css?v=54"/>
 </head>
 <body>
- <main class="spl-page" id="main">
- <p class="spl-kicker">ExactOdds | paper</p>
- <h1>ExactOdds: Fair Outcomes, Provably Identical Rules</h1>
- <p class="spl-actions">
- <a class="spl-btn spl-btn-dark" href="https://www.npmjs.com/package/exactodds">Get it on npm</a>
- <a class="spl-btn spl-btn-line" href="/exactodds">Back to ExactOdds</a>
- <a class="spl-btn spl-btn-line" href="#operator-one-pager">Operator one-pager</a>
- </p>
- <section class="spl-prose spl-full" id="paper">
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">ExactOdds | paper</p>
+    <h1>ExactOdds: Fair Outcomes, Provably Identical Rules</h1>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="https://www.npmjs.com/package/exactodds">Get it on npm</a>
+      <a class="spl-btn spl-btn-line" href="/exactodds">Back to ExactOdds</a>
+      <a class="spl-btn spl-btn-line" href="#operator-one-pager">Operator one-pager</a>
+    </p>
+    <section class="spl-prose spl-full" id="paper">
 <h2>ExactOdds: Fair Outcomes, Provably Identical Rules</h2>
 <p><strong>Slid Phi Labs - 26 September 2026</strong></p>
 <hr />
@@ -58,10 +58,10 @@ unchanged:</p>
 <p><strong>Half 2 - exactness (the rules are provable).</strong> This is the new part:</p>
 <ol>
 <li>Every game is written once, in one source file (the reference games live
- in <code>games/</code> in this repository).</li>
+   in <code>games/</code> in this repository).</li>
 <li>That source compiles to every target seat - Python, JavaScript,
- TypeScript, C, C++ - and every seat must produce <strong>byte-identical
- output</strong> for the same inputs. Not "equivalent". Byte-identical.</li>
+   TypeScript, C, C++ - and every seat must produce <strong>byte-identical
+   output</strong> for the same inputs. Not "equivalent". Byte-identical.</li>
 <li>If any seat disagrees, or if a program can't be compiled exactly, the
  compiler <strong>refuses</strong> the program. There is no "close enough" mode.</li>
 <li>The gate writes a <strong>source-hash receipt</strong>: SHA-256 of the exact source
@@ -141,16 +141,16 @@ Stdout SHA-256: <code>f3cc95467f2d41d7f96cccb08ba84bd95f53adc0bcb6a5752a7f1e6cab
 <li><strong>Get the source.</strong> Download <code>games/provably-fair-coin-flip.exactodds</code> from
  this repository, or from the house's published copy.</li>
 <li><strong>Check the source hash.</strong> Run <code>sha256sum</code> on the file. It must equal the
- source hash in the receipt (<code>receipts/provably-fair-coin-flip.receipt.json</code>)
- and the hash the house published with its game listing. If it doesn't
- match, stop - that's a different game.</li>
+   source hash in the receipt (<code>receipts/provably-fair-coin-flip.receipt.json</code>)
+   and the hash the house published with its game listing. If it doesn't
+   match, stop - that's a different game.</li>
 <li><strong>Get the revealed seeds.</strong> After your round, the house reveals its
  <code>server_seed</code>. Check <code>SHA-256(server_seed)</code> against the commitment it
  published before you bet.</li>
 <li><strong>Re-run the round.</strong> Plug the revealed server seed, your client seed,
- and the round number into the program's <code>flip</code> function (any seat - the
- gate guarantees they all agree). The output must match what the house
- reported for your round.</li>
+   and the round number into the program's <code>flip</code> function (any seat - the
+   gate guarantees they all agree). The output must match what the house
+   reported for your round.</li>
 <li><strong>Check the receipt.</strong> The receipt in this repository records the gated
  verdict and per-seat results. An independent auditor can re-run
  <code>./gate/run-gate.sh</code> and reproduce the same PASS.</li>
@@ -180,13 +180,13 @@ The receipt is not trust - it's a checkable claim.</p>
 <li><strong>No custody of funds.</strong> There is no wallet, no escrow, no token. Money
  movement is entirely outside this protocol.</li>
 <li><strong>Not a randomness source.</strong> The protocol consumes seeds; it does not
- generate them. Seed generation and commitment handling are the operator's
- job, and they must be done honestly - the math only catches cheating, it
- doesn't prevent a dishonest setup.</li>
+  generate them. Seed generation and commitment handling are the operator's
+  job, and they must be done honestly - the math only catches cheating, it
+  doesn't prevent a dishonest setup.</li>
 <li><strong>Three games, not a platform.</strong> Dice, coin flip, and roulette demonstrate
- the pattern. Blackjack, slots - each new game needs its own source, its own
- gate pass, its own receipt. The pattern scales; the games don't write
- themselves.</li>
+  the pattern. Blackjack, slots - each new game needs its own source, its own
+  gate pass, its own receipt. The pattern scales; the games don't write
+  themselves.</li>
 </ul>
 <h3>6. For operators: what you get</h3>
 <ul>
@@ -205,8 +205,8 @@ The receipt is not trust - it's a checkable claim.</p>
 <p><em>Reference implementation and gate by Slid Phi Labs, Cherry Hill, NJ.
 Protocol: commit-reveal seeds + exactness law (same program, every seat,
 byte-identical or refused). License: AGPL-3.0, commercial licenses available.</em></p>
- </section>
- <section class="spl-prose spl-full" id="operator-one-pager">
+    </section>
+    <section class="spl-prose spl-full" id="operator-one-pager">
 <h2>ExactOdds - one page for casino operators</h2>
 <p><strong>Fair outcomes you can prove. Rules you can prove. Both, or neither.</strong></p>
 <h3>The gap in today's "provably fair"</h3>
@@ -229,8 +229,8 @@ game doesn't ship.</p>
  behavior and the gate fails. "Different code in production" becomes
  checkable by anyone.</li>
 <li><strong>Audits that fit in a receipt.</strong> The gate writes a source-hash receipt:
- SHA-256 of the exact source, the pass verdict, per-seat results. That's
- your audit artifact - publish it next to the source hash.</li>
+  SHA-256 of the exact source, the pass verdict, per-seat results. That's
+  your audit artifact - publish it next to the source hash.</li>
 <li><strong>Verification players can actually do.</strong> Get the source, hash it, check
  the revealed seed against the pre-bet commitment, re-run the round in any
  language, compare. Five steps, free tools, tonight.</li>
@@ -240,12 +240,12 @@ game doesn't ship.</p>
 byte-identical):</p>
 <ul>
 <li><strong>Dice</strong> - Park-Miller mix of server seed + client seed + round, roll is
- <code>(state % 6) + 1</code>. Source <code>795a43fa...ccdbb44</code>.</li>
+  <code>(state % 6) + 1</code>. Source <code>795a43fa...ccdbb44</code>.</li>
 <li><strong>Coin flip</strong> - same derivation, heads on even state, tails on odd.
- Source <code>04783043...7510c3d0</code>.</li>
+  Source <code>04783043...7510c3d0</code>.</li>
 <li><strong>Roulette</strong> - same derivation, winning number <code>(state % 37)</code> on a European
- wheel; color, odd/even, high/low derived from the number. Source
- <code>1eaac333...79c9cc9c</code>.</li>
+  wheel; color, odd/even, high/low derived from the number. Source
+  <code>1eaac333...79c9cc9c</code>.</li>
 </ul>
 <p>Each new game (blackjack, roulette, slots) follows the same pattern: one
 source, one gate pass, one receipt.</p>
@@ -257,8 +257,8 @@ escrow, no tokens. Your compliance and your money handling stay yours.</p>
 to reproduce the PASS yourself. The gate either passes everywhere or the
 game is refused - that's the whole pitch.</p>
 <p><em>Slid Phi Labs - AGPL-3.0, or commercial license at $2,500/yr per operator. Contact Corey@slidphilabs.com.</em></p>
- </section>
- </main>
- <script src="/assets/chrome.js?v=54" defer></script>
+    </section>
+  </main>
+  <script src="/assets/chrome.js?v=54" defer></script>
 </body>
 </html>

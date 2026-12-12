@@ -40,10 +40,10 @@ Also accepted: `X_ACCESS_TOKEN_SECRET` (same as Access Secret).
 
 1. Log out of personal X if needed.
 2. Log in as **@slidphilabs** (the account that should own the posts).
-3. Open: **https://developer.x.com** 
- (or **https://console.x.com** if they redirect you - same ecosystem).
+3. Open: **https://developer.x.com**  
+   (or **https://console.x.com** if they redirect you - same ecosystem).
 
-If X asks you to "sign up as a developer" / accept terms / describe use case, do it. 
+If X asks you to "sign up as a developer" / accept terms / describe use case, do it.  
 Use case example (honest):
 
 > Post product updates and proof metrics for Slid Phi Labs (our own account only). No scraping, no spam.
@@ -71,7 +71,7 @@ In the App settings:
 
 1. Open the App -> **Keys and tokens**.
 2. Under **Authentication Tokens** / Access Token:
- - Click **Generate** (or Regenerate).
+   - Click **Generate** (or Regenerate).
 3. Confirm the UI says permissions are **Read and write** (or "Created with Read and Write").
 4. Copy **all four**:
  - API Key 

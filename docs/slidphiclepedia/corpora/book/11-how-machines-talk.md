@@ -10,7 +10,7 @@ Define the atom first: a **packet** is a small chunk of data bundled with addres
 
 Why chop data up at all? Four reasons, each worth one line. **Fairness:** the network is shared, and chopping prevents one giant transfer from hogging a link while everyone else's packets queue behind it - small packets interleave. **Recovery:** if something goes wrong mid-transfer, you retransmit the lost packet, not the whole file. **Routing:** each packet carries its destination, so routers can forward packets independently along whatever path is best right now - no setup, no ceremony. **Diversity:** the networks in between have different limits (an Ethernet link caps a packet around 1,500 bytes - the **MTU**, maximum transmission unit), and small packets fit everywhere.
 
-Quantify it: that 1,500-byte MTU means a 1 GB video file becomes roughly 700,000 packets (1,000,000,000 / 1,500 ~= 666,667). Your machine sends and reassembles hundreds of thousands of addressed envelopes per file without you ever knowing. The postal analogy is almost too good: imagine mailing a book by tearing out each page, putting every page in its own envelope with the destination address, and trusting the world's postal services - plural, uncoordinated - to deliver them all. That's the internet. The miracle is that the book arrives readable.
+Quantify it: that 1,500-byte MTU means a 1 GB video file becomes roughly 700,000 packets (1,000,000,000 ÷ 1,500 ≈ 666,667). Your machine sends and reassembles hundreds of thousands of addressed envelopes per file without you ever knowing. The postal analogy is almost too good: imagine mailing a book by tearing out each page, putting every page in its own envelope with the destination address, and trusting the world's postal services - plural, uncoordinated - to deliver them all. That's the internet. The miracle is that the book arrives readable.
 
 ## IP: Addresses as Numbers
 
@@ -51,20 +51,20 @@ DNS gets you the address; TCP gets you the reliable pipe. But what do the two en
 Here is a real HTTP exchange, annotated. The request - what your browser sends:
 
 ```
-GET /hello HTTP/1.1 <- method + path + version: "get me /hello"
-Host: example.com <- which site (one server can host many)
+GET /hello HTTP/1.1          <- method + path + version: "get me /hello"
+Host: example.com            <- which site (one server can host many)
 User-Agent: chapter-11-reader/1.0
-Accept: */* <- I'll take any content type
- <- blank line: headers end here
+Accept: */*                  <- I'll take any content type
+                             <- blank line: headers end here
 ```
 
 The response - what the server sends back:
 
 ```
-HTTP/1.1 200 OK <- version + status: 200 means success
-Content-Type: text/plain; charset=utf-8 <- what the bytes mean
-Content-Length: 13 <- how many bytes follow
- <- blank line: headers end, body begins
+HTTP/1.1 200 OK                    <- version + status: 200 means success
+Content-Type: text/plain; charset=utf-8   <- what the bytes mean
+Content-Length: 13                 <- how many bytes follow
+                                   <- blank line: headers end, body begins
 Hello, world!
 ```
 
@@ -84,6 +84,6 @@ Next: we've moved data between machines. Now we need somewhere to *keep* it - or
 
 ## Build it
 
-1. **Measure the speed of light (approximately).** Run `ping -c 4 example.com` and note the round-trip time. Now compute an upper bound on how far your packets traveled: distance <= (RTT / 2) x 200,000 km/s. An 80 ms RTT means your packets went at most 8,000 km each way - the fiber path, including every detour, fits inside that number. Physics gave you a ruler; use it. (Optional: `traceroute example.com` shows the actual hops - each line a router that only knew its own neighborhood.)
+1. **Measure the speed of light (approximately).** Run `ping -c 4 example.com` and note the round-trip time. Now compute an upper bound on how far your packets traveled: distance ≤ (RTT ÷ 2) x 200,000 km/s. An 80 ms RTT means your packets went at most 8,000 km each way - the fiber path, including every detour, fits inside that number. Physics gave you a ruler; use it. (Optional: `traceroute example.com` shows the actual hops - each line a router that only knew its own neighborhood.)
 2. **Read a real HTTP conversation.** Run `curl -v https://example.com -o /dev/null` and study the output: find the request line (`GET / HTTP/2` or similar), the request headers your machine sent, the status line of the response, and the response headers. Annotate each line the way this chapter did. You are now literate in the protocol that carries the Web.
 3. **Watch DNS caching work.** Run `dig example.com` and note the `Query time`. Run it again immediately - the second query should return in ~0 ms, served from cache. Then try `dig +short` on three sites you use daily and write down their IPs. You looked up the phone book; the phone book remembered you.

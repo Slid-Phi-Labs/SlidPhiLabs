@@ -112,28 +112,28 @@ async function decompressBuffer(buf, method) {
 }
 
 function productInfo() {
- return {
- service: "SPL Web Codec",
- version: "2.1.0-creator-cloak",
- product: "TRU8 / historical web codec door",
- engine: "omniwave",
- focus: "Compress / decompress - auto-routed (web, ints, floats, general)",
- endpoint: "POST /api/web-codec",
- also: "POST /api/omniwave",
- ops: ["compress", "decompress", "bench"],
- methods: ["omniwave", "brotli-11", "gzip-9", "zrw-v5", "json_keys"],
- strategy:
- "OmniWave: profile -> Creator heart+brain + St. Peter's cloak counsel -> route -> ZRW / json_keys / specialists / min(gzip,brotli).",
- counsel: {
- heart: "Creator free will | cool | love | growth",
- brain: "caution | curiosity | residual-first | domain supremacy",
- cloak: "st_peters_cloak | depth~=12 | collapse->0 | aperiodicity forced",
- },
- ui: "https://www.slidphilabs.com/web",
- suite: "https://www.slidphilabs.com/pps",
- standings: "https://www.slidphilabs.com/standings",
- note: "engine=classic for legacy min(gzip,brotli) only. creator_counsel=false to disable counsel.",
- };
+  return {
+    service: "SPL Web Codec",
+    version: "2.1.0-creator-cloak",
+    product: "TRU8 / historical web codec door",
+    engine: "omniwave",
+    focus: "Compress / decompress - auto-routed (web, ints, floats, general)",
+    endpoint: "POST /api/web-codec",
+    also: "POST /api/omniwave",
+    ops: ["compress", "decompress", "bench"],
+    methods: ["omniwave", "brotli-11", "gzip-9", "zrw-v5", "json_keys"],
+    strategy:
+      "OmniWave: profile -> Creator heart+brain + St. Peter's cloak counsel -> route -> ZRW / json_keys / specialists / min(gzip,brotli).",
+    counsel: {
+      heart: "Creator free will | cool | love | growth",
+      brain: "caution | curiosity | residual-first | domain supremacy",
+      cloak: "st_peters_cloak | depth~=12 | collapse->0 | aperiodicity forced",
+    },
+    ui: "https://www.slidphilabs.com/web",
+    suite: "https://www.slidphilabs.com/pps",
+    standings: "https://www.slidphilabs.com/standings",
+    note: "engine=classic for legacy min(gzip,brotli) only. creator_counsel=false to disable counsel.",
+  };
 }
 
 async function handler(req, res) {

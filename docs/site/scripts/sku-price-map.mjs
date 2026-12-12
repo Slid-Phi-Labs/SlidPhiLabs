@@ -29,22 +29,22 @@ let mismatched = [];
 let liveSkipped = true;
 const key = process.env.STRIPE_SECRET_KEY || "";
 if (key) {
- liveSkipped = false;
- for (const [sku, priceId] of Object.entries(mapped)) {
- const want = skus.find(([s]) => s === sku);
- if (!want) continue;
- const r = await fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(priceId)}`, {
- headers: { Authorization: `Bearer ${key}` },
- });
- if (!r.ok) {
- mismatched.push(`${sku}: stripe lookup failed (${r.status})`);
- continue;
- }
- const p = await r.json();
- if (!p.active || p.unit_amount !== want[1].amount_cents || (p.currency || "").toLowerCase() !== "usd") {
- mismatched.push(`${sku}: want ${want[1].amount_cents}c usd active, got ${p.unit_amount}c ${p.currency} active=${p.active}`);
- }
- }
+  liveSkipped = false;
+  for (const [sku, priceId] of Object.entries(mapped)) {
+    const want = skus.find(([s]) => s === sku);
+    if (!want) continue;
+    const r = await fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(priceId)}`, {
+      headers: { Authorization: `Bearer ${key}` },
+    });
+    if (!r.ok) {
+      mismatched.push(`${sku}: stripe lookup failed (${r.status})`);
+      continue;
+    }
+    const p = await r.json();
+    if (!p.active || p.unit_amount !== want[1].amount_cents || (p.currency || "").toLowerCase() !== "usd") {
+      mismatched.push(`${sku}: want ${want[1].amount_cents}c usd active, got ${p.unit_amount}c ${p.currency} active=${p.active}`);
+    }
+  }
 }
 
 console.log(`catalog: ${skus.length} SKUs with amounts`);

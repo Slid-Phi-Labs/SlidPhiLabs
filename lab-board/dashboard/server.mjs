@@ -41,19 +41,19 @@ function page(dir = root) {
 }
 
 function laneCard(board, lane) {
- const side = board[lane];
- const head = side.holder ? `${lane} - ${side.holder}` : `${lane} - open seat`;
- const items = side.items.map((row) => {
- const link = row.url ? ` <a href="${row.url}">#${row.id}</a>` : ` ${row.id}`;
- return `<li>${row.title} (${row.holder})${link}
- <form method="post" action="/lanes/release" style="display:inline">
- <input type="hidden" name="id" value="${row.id}">
- <button>release</button></form>
- <form method="post" action="/lanes/done" style="display:inline">
- <input type="hidden" name="id" value="${row.id}">
- <button>done</button></form></li>`;
- }).join("");
- return `<td valign="top" width="25%"><h2>${head}</h2><ul>${items || "<li><i>empty</i></li>"}</ul></td>`;
+  const side = board[lane];
+  const head = side.holder ? `${lane} - ${side.holder}` : `${lane} - open seat`;
+  const items = side.items.map((row) => {
+    const link = row.url ? ` <a href="${row.url}">#${row.id}</a>` : ` ${row.id}`;
+    return `<li>${row.title} (${row.holder})${link}
+      <form method="post" action="/lanes/release" style="display:inline">
+      <input type="hidden" name="id" value="${row.id}">
+      <button>release</button></form>
+      <form method="post" action="/lanes/done" style="display:inline">
+      <input type="hidden" name="id" value="${row.id}">
+      <button>done</button></form></li>`;
+  }).join("");
+  return `<td valign="top" width="25%"><h2>${head}</h2><ul>${items || "<li><i>empty</i></li>"}</ul></td>`;
 }
 
 function lanesPage() {

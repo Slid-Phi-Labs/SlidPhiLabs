@@ -109,9 +109,9 @@ async function handler(req, res) {
  const note = clean(body.note, 800);
  const sampleHint = clean(body.sampleHint || body.sample_hint || "", 400);
 
- const title = `SPL-PPS ${id} | ${op} | ${tool}`;
- const detail = [
- `Service: SPL Pay Per Suite
+  const title = `SPL-PPS ${id} | ${op} | ${tool}`;
+  const detail = [
+    `Service: SPL Pay Per Suite
 Job: ${id}`,
  `Email: ${email}`,
  `Paid confirm: ${paidConfirm}`,

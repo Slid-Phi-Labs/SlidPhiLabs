@@ -51,13 +51,13 @@ Same seats. Occupants are lab engines. Host gzip / brotli / xz are not genes.
 
 ```
 Input -> classify (Fill / Sparse / Text / Binary)
- -> ZRW_delegate TRU8 / TR8X (zeros, ramps, sparse)
- -> struct_text pulsar BW22 (was brotli-11 skin)
- -> general LBR1 (was gzip-9 skin)
- -> mixed LBHX (own split, >=8% mixed)
- -> CDDG residual / Split (not a Silesia GP)
- -> AWARE private own-path (legacy seat label; competes with struct_text + general)
- -> float_xor vacant (lossy quantize retired)
+  -> ZRW_delegate     TRU8 / TR8X          (zeros, ramps, sparse)
+  -> struct_text      pulsar BW22          (was brotli-11 skin)
+  -> general          LBR1                 (was gzip-9 skin)
+  -> mixed            LBHX                 (own split, ≥8% mixed)
+  -> CDDG             residual / Split     (not a Silesia GP)
+  -> AWARE            private own-path     (legacy seat label; competes with struct_text + general)
+  -> float_xor        vacant               (lossy quantize retired)
 -> lab magics only + DECODE_OK
 ```
 

@@ -68,52 +68,52 @@ function lcg(seed) {
  * @param {number} bytes target size (capped)
  */
 function buildClass(klass, bytes) {
- const n = Math.max(1024, Math.min(bytes, 512 * 1024)); // serverless-safe cap 512 KiB
- const buf = Buffer.allocUnsafe(n);
- if (klass === "structured") {
- // Unchanged test vector: int32 ramp / plateau every 64 bytes (16 int32 holds).
- // Attack lives in the encoder (stride residual -> ZRW), not in the corpus.
- const view = new DataView(buf.buffer, buf.byteOffset, n - (n % 4));
- let v = 0;
- for (let i = 0; i + 4 <= n; i += 4) {
- if (i % 64 === 0) v += 1;
- view.setInt32(i, v, true);
- }
- for (let i = n - (n % 4); i < n; i++) buf[i] = 0;
- return {
- buf,
- label: "structured",
- note: "int32 ramp | residual integer plane",
- };
- }
- if (klass === "float") {
- const view = new DataView(buf.buffer, buf.byteOffset, n - (n % 4));
- for (let i = 0; i + 4 <= n; i += 4) {
- const t = i / 4;
- view.setFloat32(i, Math.sin(t / 17) * 100 + Math.cos(t / 31) * 40, true);
- }
- for (let i = n - (n % 4); i < n; i++) buf[i] = 0;
- return { buf, label: "float", note: "float32 smooth series | OmniWave float path" };
- }
- // mixed: text + float + high-entropy tail
- const tLen = Math.floor(n * 0.4);
- const fLen = Math.floor(n * 0.35) & ~3;
- const hLen = n - tLen - fLen;
- const unit = Buffer.from(
- '{"id":1,"msg":"residual first","vals":[1,2,3],"ok":true}\n',
- );
- for (let i = 0; i < tLen; i++) buf[i] = unit[i % unit.length];
- const view = new DataView(buf.buffer, buf.byteOffset + tLen, fLen);
- for (let i = 0; i + 4 <= fLen; i += 4) {
- view.setFloat32(i, Math.sin(i / 40) * 50, true);
- }
- const rnd = lcg(0xc0ffee);
- for (let i = 0; i < hLen; i++) buf[tLen + fLen + i] = rnd() & 0xff;
- return {
- buf,
- label: "mixed",
- note: "text 40% | float 35% | high-entropy 25% | OmniWave private routes",
- };
+  const n = Math.max(1024, Math.min(bytes, 512 * 1024)); // serverless-safe cap 512 KiB
+  const buf = Buffer.allocUnsafe(n);
+  if (klass === "structured") {
+    // Unchanged test vector: int32 ramp / plateau every 64 bytes (16 int32 holds).
+    // Attack lives in the encoder (stride residual -> ZRW), not in the corpus.
+    const view = new DataView(buf.buffer, buf.byteOffset, n - (n % 4));
+    let v = 0;
+    for (let i = 0; i + 4 <= n; i += 4) {
+      if (i % 64 === 0) v += 1;
+      view.setInt32(i, v, true);
+    }
+    for (let i = n - (n % 4); i < n; i++) buf[i] = 0;
+    return {
+      buf,
+      label: "structured",
+      note: "int32 ramp | residual integer plane",
+    };
+  }
+  if (klass === "float") {
+    const view = new DataView(buf.buffer, buf.byteOffset, n - (n % 4));
+    for (let i = 0; i + 4 <= n; i += 4) {
+      const t = i / 4;
+      view.setFloat32(i, Math.sin(t / 17) * 100 + Math.cos(t / 31) * 40, true);
+    }
+    for (let i = n - (n % 4); i < n; i++) buf[i] = 0;
+    return { buf, label: "float", note: "float32 smooth series | OmniWave float path" };
+  }
+  // mixed: text + float + high-entropy tail
+  const tLen = Math.floor(n * 0.4);
+  const fLen = Math.floor(n * 0.35) & ~3;
+  const hLen = n - tLen - fLen;
+  const unit = Buffer.from(
+    '{"id":1,"msg":"residual first","vals":[1,2,3],"ok":true}\n',
+  );
+  for (let i = 0; i < tLen; i++) buf[i] = unit[i % unit.length];
+  const view = new DataView(buf.buffer, buf.byteOffset + tLen, fLen);
+  for (let i = 0; i + 4 <= fLen; i += 4) {
+    view.setFloat32(i, Math.sin(i / 40) * 50, true);
+  }
+  const rnd = lcg(0xc0ffee);
+  for (let i = 0; i < hLen; i++) buf[tLen + fLen + i] = rnd() & 0xff;
+  return {
+    buf,
+    label: "mixed",
+    note: "text 40% | float 35% | high-entropy 25% | OmniWave private routes",
+  };
 }
 
 function intsFromBuf(buf) {
@@ -167,92 +167,92 @@ async function benchBrotli(buf) {
 }
 
 async function benchZrw(buf) {
- if (!zrwMod && !omniMod) {
- return { engine: "zrw", skipped: true, reason: "engine_not_on_this_surface" };
- }
- if (buf.length < 8 || buf.length % 4 !== 0) {
- return {
- engine: "zrw",
- skipped: true,
- reason: "not_int32_aligned",
- };
- }
- // Attack vector (not test change): multi-angle residual -> ZRW via OmniWave assassin
- // angle4 = stride-16 deinterleave for step-64 plateaus
- try {
- const t0 = nowMs();
- const out = await omniCompress(buf, {
- path: "zrw",
- cascade: false,
- creator_counsel: false,
- });
- const enc = nowMs() - t0;
- const packed = out.packed;
- const plen = Buffer.isBuffer(packed) ? packed.length : 0;
- let dec = null;
- let rt = false;
- try {
- const t1 = nowMs();
- const back = await omniDecompress(packed);
- dec = nowMs() - t1;
- rt = Buffer.isBuffer(back) && back.length === buf.length && back.equals(buf);
- } catch {
- rt = false;
- }
- if (!rt || out.meta?.path !== "zrw") {
- // fall back to direct single-pack for small domains (bench metric without OMWV frame tax)
- const ints = intsFromBuf(buf);
- const t2 = nowMs();
- const p = zrwPack(ints);
- const enc2 = nowMs() - t2;
- const back = zrwUnpack(p);
- let ok = back && back.length === ints.length;
- if (ok) {
- for (let i = 0; i < ints.length; i++) {
- if ((back[i] | 0) !== (ints[i] | 0)) {
- ok = false;
- break;
- }
- }
- }
- if (!ok) {
- return {
- engine: "zrw",
- error: out.meta?.zrw?.reason || "roundtrip_fail",
- path: out.meta?.path,
- };
- }
- return {
- engine: "zrw",
- packed_bytes: p.length,
- ratio: +ratio(p.length, buf.length).toFixed(6),
- encode_ms: +enc2.toFixed(3),
- decode_ms: null,
- mode: "direct",
- domain_note: "direct ZRW",
- };
- }
- // Report payload (pre-frame) when available - fair vs gzip/brotli bare sizes
- const payload =
- (out.meta?.sizes && out.meta.sizes.payload) != null
- ? out.meta.sizes.payload
- : plen;
- return {
- engine: "zrw",
- packed_bytes: payload,
- framed_bytes: plen,
- ratio: +ratio(payload, buf.length).toFixed(6),
- encode_ms: +enc.toFixed(3),
- decode_ms: dec != null ? +dec.toFixed(3) : null,
- mode: out.meta?.zrw?.mode,
- method: out.meta?.method,
- domain_note:
- "multi-angle residual | angle4 stride-16 plateaus -> unit ramps",
- roundtrip: true,
- };
- } catch (e) {
- return { engine: "zrw", error: String(e.message || e).slice(0, 160) };
- }
+  if (!zrwMod && !omniMod) {
+    return { engine: "zrw", skipped: true, reason: "engine_not_on_this_surface" };
+  }
+  if (buf.length < 8 || buf.length % 4 !== 0) {
+    return {
+      engine: "zrw",
+      skipped: true,
+      reason: "not_int32_aligned",
+    };
+  }
+  // Attack vector (not test change): multi-angle residual -> ZRW via OmniWave assassin
+  // angle4 = stride-16 deinterleave for step-64 plateaus
+  try {
+    const t0 = nowMs();
+    const out = await omniCompress(buf, {
+      path: "zrw",
+      cascade: false,
+      creator_counsel: false,
+    });
+    const enc = nowMs() - t0;
+    const packed = out.packed;
+    const plen = Buffer.isBuffer(packed) ? packed.length : 0;
+    let dec = null;
+    let rt = false;
+    try {
+      const t1 = nowMs();
+      const back = await omniDecompress(packed);
+      dec = nowMs() - t1;
+      rt = Buffer.isBuffer(back) && back.length === buf.length && back.equals(buf);
+    } catch {
+      rt = false;
+    }
+    if (!rt || out.meta?.path !== "zrw") {
+      // fall back to direct single-pack for small domains (bench metric without OMWV frame tax)
+      const ints = intsFromBuf(buf);
+      const t2 = nowMs();
+      const p = zrwPack(ints);
+      const enc2 = nowMs() - t2;
+      const back = zrwUnpack(p);
+      let ok = back && back.length === ints.length;
+      if (ok) {
+        for (let i = 0; i < ints.length; i++) {
+          if ((back[i] | 0) !== (ints[i] | 0)) {
+            ok = false;
+            break;
+          }
+        }
+      }
+      if (!ok) {
+        return {
+          engine: "zrw",
+          error: out.meta?.zrw?.reason || "roundtrip_fail",
+          path: out.meta?.path,
+        };
+      }
+      return {
+        engine: "zrw",
+        packed_bytes: p.length,
+        ratio: +ratio(p.length, buf.length).toFixed(6),
+        encode_ms: +enc2.toFixed(3),
+        decode_ms: null,
+        mode: "direct",
+        domain_note: "direct ZRW",
+      };
+    }
+    // Report payload (pre-frame) when available - fair vs gzip/brotli bare sizes
+    const payload =
+      (out.meta?.sizes && out.meta.sizes.payload) != null
+        ? out.meta.sizes.payload
+        : plen;
+    return {
+      engine: "zrw",
+      packed_bytes: payload,
+      framed_bytes: plen,
+      ratio: +ratio(payload, buf.length).toFixed(6),
+      encode_ms: +enc.toFixed(3),
+      decode_ms: dec != null ? +dec.toFixed(3) : null,
+      mode: out.meta?.zrw?.mode,
+      method: out.meta?.method,
+      domain_note:
+        "multi-angle residual | angle4 stride-16 plateaus -> unit ramps",
+      roundtrip: true,
+    };
+  } catch (e) {
+    return { engine: "zrw", error: String(e.message || e).slice(0, 160) };
+  }
 }
 
 async function benchSpl(buf, forcePath) {
@@ -319,11 +319,11 @@ async function runClass(klass, sizeBytes, emit) {
  };
  if (emit) emit(head);
 
- const engines = [];
- // Order: SPL (full story) | ZRW | gzip | brotli
- const spl = await benchSpl(built.buf);
- engines.push(spl);
- if (emit) emit({ event: "engine", class: built.label, ...spl });
+  const engines = [];
+  // Order: SPL (full story) | ZRW | gzip | brotli
+  const spl = await benchSpl(built.buf);
+  engines.push(spl);
+  if (emit) emit({ event: "engine", class: built.label, ...spl });
 
  const zrw = await benchZrw(built.buf);
  engines.push(zrw);
@@ -417,28 +417,28 @@ async function handler(req, res) {
  }
  }
 
- if (req.method === "GET" && url.searchParams.get("meta") === "1") {
- res.statusCode = 200;
- res.setHeader("Content-Type", "application/json; charset=utf-8");
- res.setHeader("Cache-Control", "public, max-age=120");
- return res.end(
- JSON.stringify({
- ok: true,
- route: "/bench",
- api: "/api/bench",
- classes: ["structured", "float", "mixed"],
- engines: ["spl_omniwave", "zrw", "gzip-9", "brotli-11"],
- freemium: {
- first_gb: 1,
- note: "Live paid jobs after the free 1 GB (once per IP); this open bench uses public synthetic slices <=512 KiB so proof is free and self-serve.",
- },
- stream: "GET /api/bench?stream=1&bytes=65536 -> NDJSON events",
- json: "GET /api/bench?bytes=65536 -> full JSON report",
- pricing: "https://www.slidphilabs.com/pps",
- standings: "https://www.slidphilabs.com/standings",
- }),
- );
- }
+  if (req.method === "GET" && url.searchParams.get("meta") === "1") {
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=120");
+    return res.end(
+      JSON.stringify({
+        ok: true,
+        route: "/bench",
+        api: "/api/bench",
+        classes: ["structured", "float", "mixed"],
+        engines: ["spl_omniwave", "zrw", "gzip-9", "brotli-11"],
+        freemium: {
+          first_gb: 1,
+          note: "Live paid jobs after the free 1 GB (once per IP); this open bench uses public synthetic slices <=512 KiB so proof is free and self-serve.",
+        },
+        stream: "GET /api/bench?stream=1&bytes=65536 -> NDJSON events",
+        json: "GET /api/bench?bytes=65536 -> full JSON report",
+        pricing: "https://www.slidphilabs.com/pps",
+        standings: "https://www.slidphilabs.com/standings",
+      }),
+    );
+  }
 
  if (req.method !== "GET" && req.method !== "POST") {
  res.statusCode = 405;
@@ -474,42 +474,42 @@ async function handler(req, res) {
  return res.end(JSON.stringify(benchBlocked.body));
  }
 
- if (opts.stream) {
- res.statusCode = 200;
- res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
- res.setHeader("Cache-Control", "no-store");
- res.setHeader("X-Bench-Stream", "1");
- const write = (obj) => {
- res.write(JSON.stringify(obj) + "\n");
- };
- write({
- event: "start",
- bytes_per_class: opts.size,
- classes: opts.classes,
- engines: ["spl_omniwave", "zrw", "gzip-9", "brotli-11"],
- freemium_gb: 1,
- at: new Date().toISOString(),
- });
- const results = [];
- for (const c of opts.classes) {
- results.push(await runClass(c, opts.size, write));
- }
- write({
- event: "done",
- wall_ms: +(nowMs() - tAll).toFixed(3),
- classes: results.map((r) => ({
- class: r.class,
- winner: r.winner,
- vs_gzip: r.vs_gzip,
- })),
- cta: {
- suite: "https://www.slidphilabs.com/pps",
- note: "First 1 GB free once per address (lifetime), then 25c/GB - proof is above.",
- },
- });
- recordMeteredBytes(req, benchBytes);
- return res.end();
- }
+  if (opts.stream) {
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Bench-Stream", "1");
+    const write = (obj) => {
+      res.write(JSON.stringify(obj) + "\n");
+    };
+    write({
+      event: "start",
+      bytes_per_class: opts.size,
+      classes: opts.classes,
+      engines: ["spl_omniwave", "zrw", "gzip-9", "brotli-11"],
+      freemium_gb: 1,
+      at: new Date().toISOString(),
+    });
+    const results = [];
+    for (const c of opts.classes) {
+      results.push(await runClass(c, opts.size, write));
+    }
+    write({
+      event: "done",
+      wall_ms: +(nowMs() - tAll).toFixed(3),
+      classes: results.map((r) => ({
+        class: r.class,
+        winner: r.winner,
+        vs_gzip: r.vs_gzip,
+      })),
+      cta: {
+        suite: "https://www.slidphilabs.com/pps",
+        note: "First 1 GB free once per address (lifetime), then 25c/GB - proof is above.",
+      },
+    });
+    recordMeteredBytes(req, benchBytes);
+    return res.end();
+  }
 
  // Full JSON
  const results = [];

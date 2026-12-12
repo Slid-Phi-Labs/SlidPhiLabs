@@ -13,25 +13,25 @@ const store = {
 };
 
 async function api(path, body, timeoutMs) {
- const ctrl = new AbortController();
- const timer = timeoutMs ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
- let res;
- try {
- res = await fetch(path, {
- method: body === undefined ? "GET" : "POST",
- headers: { "Content-Type": "application/json", "X-Floor-Token": store.token },
- body: body === undefined ? undefined : JSON.stringify(body),
- signal: ctrl.signal,
- });
- } catch (e) {
- throw new Error(e.name === "AbortError"
- ? "taking too long - the floor may be waking up; wait a minute and resend"
- : "network failed: " + e.message);
- } finally {
- if (timer) clearTimeout(timer);
- }
- if (res.status === 401) { askToken(); throw new Error("bad token"); }
- return res.json();
+  const ctrl = new AbortController();
+  const timer = timeoutMs ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+  let res;
+  try {
+    res = await fetch(path, {
+      method: body === undefined ? "GET" : "POST",
+      headers: { "Content-Type": "application/json", "X-Floor-Token": store.token },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: ctrl.signal,
+    });
+  } catch (e) {
+    throw new Error(e.name === "AbortError"
+      ? "taking too long - the floor may be waking up; wait a minute and resend"
+      : "network failed: " + e.message);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+  if (res.status === 401) { askToken(); throw new Error("bad token"); }
+  return res.json();
 }
 
 function say(who, text, me) {
@@ -51,16 +51,16 @@ function say(who, text, me) {
 function setStatus(t) { statusEl.textContent = t; }
 
 async function send() {
- const text = input.value.trim();
- if (!text) return;
- input.value = "";
- say("you->@" + seatSel.value, text, true);
- setStatus("@" + seatSel.value + " thinking...");
- try {
- const out = await api("/api/chat", { seat: seatSel.value, message: text }, 300000);
- setStatus("");
- say("@" + seatSel.value, out.reply || out.error);
- } catch (e) { setStatus("send failed: " + e.message); }
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  say("you->@" + seatSel.value, text, true);
+  setStatus("@" + seatSel.value + " thinking...");
+  try {
+    const out = await api("/api/chat", { seat: seatSel.value, message: text }, 300000);
+    setStatus("");
+    say("@" + seatSel.value, out.reply || out.error);
+  } catch (e) { setStatus("send failed: " + e.message); }
 }
 
 function askToken() {
@@ -77,22 +77,22 @@ $("tokenDlg").addEventListener("close", () => {
 });
 
 async function boot() {
- if (!store.token) { askToken(); return; }
- try {
- const seats = await api("/api/seats");
- seatSel.innerHTML = "";
- for (const [id, line] of Object.entries(seats)) {
- const o = document.createElement("option");
- o.value = id; o.textContent = "@" + id;
- o.title = line;
- seatSel.append(o);
- }
- const motions = await api("/api/motions");
- $("motions").textContent = motions.length
- ? motions.length + " motion(s): " + motions.map((m) => m.title).join(" | ")
- : "Quiet floor - no open motions.";
- buildActions();
- } catch (e) { setStatus("connect failed: " + e.message); }
+  if (!store.token) { askToken(); return; }
+  try {
+    const seats = await api("/api/seats");
+    seatSel.innerHTML = "";
+    for (const [id, line] of Object.entries(seats)) {
+      const o = document.createElement("option");
+      o.value = id; o.textContent = "@" + id;
+      o.title = line;
+      seatSel.append(o);
+    }
+    const motions = await api("/api/motions");
+    $("motions").textContent = motions.length
+      ? motions.length + " motion(s): " + motions.map((m) => m.title).join(" | ")
+      : "Quiet floor - no open motions.";
+    buildActions();
+  } catch (e) { setStatus("connect failed: " + e.message); }
 }
 
 const PALETTES = {
@@ -121,38 +121,38 @@ function buildActions() {
  }
 }
 seatSel.addEventListener("change", () => {
- input.placeholder = "Talk to @" + seatSel.value + "...";
- buildActions();
+  input.placeholder = "Talk to @" + seatSel.value + "...";
+  buildActions();
 });
 
 async function runAction(cmd, ticket) {
- const seat = seatSel.value;
- const extra = cmd === "feedback" ? ["request", "from the floor"] : [];
- if (!ticket && DESTRUCTIVE.has(cmd)) {
- $("confirm-preview").textContent = "@" + seat + " " + cmd + " " + extra.join(" ");
- const dlg = $("confirm");
- dlg.showModal();
- const choice = await new Promise((res) => {
- dlg.addEventListener("close", () => { const v = dlg.returnValue; dlg.returnValue = ""; res(v); }, { once: true });
- });
- if (choice !== "yes") return;
- }
- setStatus("@" + seat + " " + cmd + "...");
- try {
- let out = ticket
- ? await api("/api/act/confirm", { ticket })
- : await api("/api/act", { seat, cmd, args: extra });
- if (out.need_confirm) { await runAction(cmd, out.ticket); return; }
- setStatus("");
- const li = document.createElement("li");
- const w = document.createElement("div");
- w.className = "who"; w.textContent = "@" + seat + " " + cmd;
- const pre = document.createElement("pre");
- pre.textContent = out.ok === false ? ("FAILED: " + (out.output || out.error)) : (out.output || "done");
- li.append(w, pre);
- msgs.append(li);
- li.scrollIntoView({ block: "nearest" });
- } catch (e) { setStatus("action failed: " + e.message); }
+  const seat = seatSel.value;
+  const extra = cmd === "feedback" ? ["request", "from the floor"] : [];
+  if (!ticket && DESTRUCTIVE.has(cmd)) {
+    $("confirm-preview").textContent = "@" + seat + " " + cmd + " " + extra.join(" ");
+    const dlg = $("confirm");
+    dlg.showModal();
+    const choice = await new Promise((res) => {
+      dlg.addEventListener("close", () => { const v = dlg.returnValue; dlg.returnValue = ""; res(v); }, { once: true });
+    });
+    if (choice !== "yes") return;
+  }
+  setStatus("@" + seat + " " + cmd + "...");
+  try {
+    let out = ticket
+      ? await api("/api/act/confirm", { ticket })
+      : await api("/api/act", { seat, cmd, args: extra });
+    if (out.need_confirm) { await runAction(cmd, out.ticket); return; }
+    setStatus("");
+    const li = document.createElement("li");
+    const w = document.createElement("div");
+    w.className = "who"; w.textContent = "@" + seat + "  " + cmd;
+    const pre = document.createElement("pre");
+    pre.textContent = out.ok === false ? ("FAILED: " + (out.output || out.error)) : (out.output || "done");
+    li.append(w, pre);
+    msgs.append(li);
+    li.scrollIntoView({ block: "nearest" });
+  } catch (e) { setStatus("action failed: " + e.message); }
 }
 
 $("send").addEventListener("click", send);
@@ -167,22 +167,22 @@ $("noteBtn").addEventListener("click", async () => {
 
 /* Voice input: mic button uses on-device recognition; replies speak when toggled. */
 $("mic").addEventListener("click", () => {
- const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
- if (!SR) { setStatus("voice input not supported in this browser"); return; }
- if (!("speechSynthesis" in window)) { setStatus("voice output not supported in this browser"); return; }
- speakOn = !speakOn;
- $("mic").textContent = speakOn ? "" : "";
- if (!speakOn) { speechSynthesis.cancel(); setStatus("voice off"); return; }
- const rec = new SR();
- rec.lang = "en-US";
- rec.onresult = (e) => {
- input.value = e.results[0][0].transcript;
- setStatus("");
- send();
- };
- rec.onerror = (e) => setStatus("mic error: " + e.error);
- setStatus("listening...");
- rec.start();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { setStatus("voice input not supported in this browser"); return; }
+  if (!("speechSynthesis" in window)) { setStatus("voice output not supported in this browser"); return; }
+  speakOn = !speakOn;
+  $("mic").textContent = speakOn ? "" : "";
+  if (!speakOn) { speechSynthesis.cancel(); setStatus("voice off"); return; }
+  const rec = new SR();
+  rec.lang = "en-US";
+  rec.onresult = (e) => {
+    input.value = e.results[0][0].transcript;
+    setStatus("");
+    send();
+  };
+  rec.onerror = (e) => setStatus("mic error: " + e.error);
+  setStatus("listening...");
+  rec.start();
 });
 
 /* Install: Web Install API when present, classic prompt as fallback. */

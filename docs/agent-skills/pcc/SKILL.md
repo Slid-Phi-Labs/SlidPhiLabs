@@ -8,11 +8,11 @@ version: 1.0.0
 
 Hosted lossless compression. Dual-licensed (AGPL-3.0-or-later or a paid grant). The host races every pathway it owns and keeps the smallest file that still restores every byte.
 
-Product: https://www.slidphilabs.com/pcc 
-API: POST https://www.slidphilabs.com/api/compress | POST /api/decompress 
-MCP: `spl_compress` / `spl_decompress` / `spl_zip` / `spl_unzip` / `spl_quote` 
-npm: `slid-phi` `compress()` / `decompress()` / `zip()` / `unzip()` 
-Source tag for OSCB: https://github.com/ceedot-rock/lbr1/tree/pcc-0.12.1 
+Product: https://www.slidphilabs.com/pcc  
+API: POST https://www.slidphilabs.com/api/compress | POST /api/decompress  
+MCP: `spl_compress` / `spl_decompress` / `spl_zip` / `spl_unzip` / `spl_quote`  
+npm: `slid-phi` `compress()` / `decompress()` / `zip()` / `unzip()`  
+Source tag for OSCB: https://github.com/ceedot-rock/lbr1/tree/pcc-0.12.1  
 
 TRUSTREAM is the same plan for live logs: https://www.slidphilabs.com/trustream 
 `.pcc` is the multi-file archive (our zip): https://www.slidphilabs.com/archive 

@@ -24,9 +24,9 @@ assert.equal(oneOver.breakdown.rates.usd_per_gb, 0.25);
 const twenty = computeQuote({ bytes: 20 * gib, used_bytes: 0 });
 assert.equal(twenty.free, false);
 {
- const expect = Math.round(((20 * gib - FREE_BYTES) / gib) * 25);
- assert.equal(twenty.breakdown.usage_cents, expect, "over first 1 GB free at 25c");
- assert.equal(twenty.amount_cents, expect);
+  const expect = Math.round(((20 * gib - FREE_BYTES) / gib) * 25);
+  assert.equal(twenty.breakdown.usage_cents, expect, "over first 1 GB free at 25c");
+  assert.equal(twenty.amount_cents, expect);
 }
 
 assert.equal(FREE_BYTES, Math.round(1 * gib));

@@ -55,11 +55,11 @@ There is no CLI and therefore no `--help`; `npm test` names each behavior
 it proves in words and does not rely on color alone.
 
 - `agent_identity` - one row per agent: `agent_id` (primary key),
- `public_key`, `issued_at`, `expires_at`, and nullable `revoked_at`
- (set when an identity is retired; rows are revoked, not deleted).
+  `public_key`, `issued_at`, `expires_at`, and nullable `revoked_at`
+  (set when an identity is retired; rows are revoked, not deleted).
 - `identity_receipt` - filed receipts per agent: surrogate `id`,
- `agent_id` foreign key into `agent_identity`, the signed `body` and
- `signature`, and `filed_at`. Receipts are append-only evidence.
+  `agent_id` foreign key into `agent_identity`, the signed `body` and
+  `signature`, and `filed_at`. Receipts are append-only evidence.
 
 ## Recovery
 

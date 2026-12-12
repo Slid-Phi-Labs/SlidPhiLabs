@@ -58,7 +58,7 @@ you must watch live and tap Claim within 60 seconds if called.
 ### 3. Hustler's MicroGrant ($1k monthly) - NEEDS $15 FEE APPROVAL
 Link: hersuitespot.com/hustlersgrant. Open to any US small business.
 - Business info + how funds used: paste reusable answers; revenue: $0
- pre-revenue (honest - several past winners are pre-revenue).
+  pre-revenue (honest - several past winners are pre-revenue).
 - Say `pay $15` and I'll note it approved, or skip this one.
 
 ### 4. Hello Alice rounds ($1k-$10k)

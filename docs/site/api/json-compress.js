@@ -71,59 +71,59 @@ function parseInput(body) {
 }
 
 async function handler(req, res) {
- cors(req, res);
- if (req.method === "OPTIONS") {
- res.statusCode = 204;
- return res.end();
- }
- if (req.method === "GET") {
- return json(res, 200, {
- ok: true,
- engine: "json_keys",
- magic: "JK01",
- keys: JSON_KEYS,
- how: "POST JSON body (document) or { value|json|data }",
- decompress: "POST /api/json-decompress { packed_b64 }",
- law: "publish_delta true only when packed < brotli-11 on that exact document",
- domain: "structured JSON | int arrays via ZRW residual plane",
- not: "universal #1 - domain supremacy only",
- codex: "the dViNE CodEX",
- seal_day: "2026-08-08",
- });
- }
- if (req.method !== "POST") {
- return json(res, 405, { ok: false, error: "POST only" });
- }
- try {
- const body = await readBody(req);
- const input = parseInput(body);
- const verify = req.headers["x-verify"] === "1" || body.value?.verify;
- if (verify) {
- const v = verifyJsonKeys(input);
- return json(res, 200, {
- ok: v.ok,
- ...v.meta,
- can_len: v.can_len,
- packed_len: v.packed_len,
- keys: JSON_KEYS,
- });
- }
- const blocked = usageGate(req, canonicalBytes(input).length);
- if (blocked) return json(res, blocked.status, blocked.body);
- const { packed, meta } = compressJsonKeys(input);
- recordMeteredBytes(req, meta.sizes.raw);
- return json(res, 200, {
- ok: true,
- packed_b64: packed.toString("base64"),
- packed_bytes: packed.length,
- raw_bytes: meta.sizes.raw,
- ...meta,
- keys: JSON_KEYS,
- at: new Date().toISOString(),
- });
- } catch (e) {
- return json(res, 400, { ok: false, error: String(e.message || e) });
- }
+  cors(req, res);
+  if (req.method === "OPTIONS") {
+    res.statusCode = 204;
+    return res.end();
+  }
+  if (req.method === "GET") {
+    return json(res, 200, {
+      ok: true,
+      engine: "json_keys",
+      magic: "JK01",
+      keys: JSON_KEYS,
+      how: "POST JSON body (document) or { value|json|data }",
+      decompress: "POST /api/json-decompress { packed_b64 }",
+      law: "publish_delta true only when packed < brotli-11 on that exact document",
+      domain: "structured JSON | int arrays via ZRW residual plane",
+      not: "universal #1 - domain supremacy only",
+      codex: "the dViNE CodEX",
+      seal_day: "2026-08-08",
+    });
+  }
+  if (req.method !== "POST") {
+    return json(res, 405, { ok: false, error: "POST only" });
+  }
+  try {
+    const body = await readBody(req);
+    const input = parseInput(body);
+    const verify = req.headers["x-verify"] === "1" || body.value?.verify;
+    if (verify) {
+      const v = verifyJsonKeys(input);
+      return json(res, 200, {
+        ok: v.ok,
+        ...v.meta,
+        can_len: v.can_len,
+        packed_len: v.packed_len,
+        keys: JSON_KEYS,
+      });
+    }
+    const blocked = usageGate(req, canonicalBytes(input).length);
+    if (blocked) return json(res, blocked.status, blocked.body);
+    const { packed, meta } = compressJsonKeys(input);
+    recordMeteredBytes(req, meta.sizes.raw);
+    return json(res, 200, {
+      ok: true,
+      packed_b64: packed.toString("base64"),
+      packed_bytes: packed.length,
+      raw_bytes: meta.sizes.raw,
+      ...meta,
+      keys: JSON_KEYS,
+      at: new Date().toISOString(),
+    });
+  } catch (e) {
+    return json(res, 400, { ok: false, error: String(e.message || e) });
+  }
 }
 
 export default withProductBox(handler, 'tru8');

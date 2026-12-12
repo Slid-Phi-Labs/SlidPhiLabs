@@ -10,7 +10,7 @@ Not a designed PPTX. Speak this. Do not add a Silesia "we won" slide.
 
 4. **Proof** - 1e6 zeros -> 8 B. pulsar Silesia 55.7M / 211.9M, DECODE_OK 12/12. Beats gzip-9. Loses to xz-6.
 
-5. **Commerce** - Stripe humans. x402 agents. Suite 6.9 GB / 3 h then ~5c/GB (under ~9c egress).
+5. **Commerce** - Stripe humans. x402 agents. Suite 6.9 GB / 3 h then ~5¢/GB (under ~9¢ egress).
 
 6. **Why now** - Agent catalogs and 402 are live. Egress still expensive. Solo lab already has checkout.
 

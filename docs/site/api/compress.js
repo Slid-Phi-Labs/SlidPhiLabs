@@ -40,35 +40,35 @@ function readBody(req) {
 }
 
 export default async function handler(req, res) {
- cors(req, res);
- if (req.method === "OPTIONS") {
- res.statusCode = 204;
- return res.end();
- }
- if (req.method === "GET") {
- return json(res, 200, {
- ok: true,
- path: "hosted-compression",
- ...machineCard(),
- pair: "POST /api/decompress | full loop POST /api/process",
- usage: meterSnapshot(req),
- ...codexStamp({ half: "compress" }),
- });
- }
- if (req.method !== "POST") {
- return json(res, 405, { ok: false, error: "POST only" });
- }
+  cors(req, res);
+  if (req.method === "OPTIONS") {
+    res.statusCode = 204;
+    return res.end();
+  }
+  if (req.method === "GET") {
+    return json(res, 200, {
+      ok: true,
+      path: "hosted-compression",
+      ...machineCard(),
+      pair: "POST /api/decompress | full loop POST /api/process",
+      usage: meterSnapshot(req),
+      ...codexStamp({ half: "compress" }),
+    });
+  }
+  if (req.method !== "POST") {
+    return json(res, 405, { ok: false, error: "POST only" });
+  }
 
- // Agent license bridge: a valid x402 claim (Bearer spl1....) counts as the
- // seat for metering. Bad/expired claim -> honest 401, never silent free-tier.
- const seat = applyClaimSeat(req);
- if (!seat.ok && seat.tokenPresent) {
- return json(res, 401, claimAuthError(seat.reason));
- }
- // Tool-called only: hosted compression serves tools, not browser uploads.
- if (!toolGate(req, seat).ok) {
- return json(res, 402, toolOnly402());
- }
+  // Agent license bridge: a valid x402 claim (Bearer spl1....) counts as the
+  // seat for metering. Bad/expired claim -> honest 401, never silent free-tier.
+  const seat = applyClaimSeat(req);
+  if (!seat.ok && seat.tokenPresent) {
+    return json(res, 401, claimAuthError(seat.reason));
+  }
+  // Tool-called only: hosted compression serves tools, not browser uploads.
+  if (!toolGate(req, seat).ok) {
+    return json(res, 402, toolOnly402());
+  }
 
  try {
  const body = await readBody(req);

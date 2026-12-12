@@ -1,9 +1,9 @@
 # Omni Head Display (OHD) - Design Card
 
-**Status:** VERTICAL_GREEN (smallest-among-DECODE_OK) 
-**Lab name:** Omni Head Display / OHD 
-**Identity:** **OHD = OmniWave** (Corey lock 2026-09-18) - same router; lab rename only. Not a second product. 
-**Role:** Router + dispatch only. **Not a codec.** Seats compress; OHD peeks, tries, gates. 
+**Status:** VERTICAL_GREEN (smallest-among-DECODE_OK)  
+**Lab name:** Omni Head Display / OHD  
+**Identity:** **OHD = OmniWave** (Corey lock 2026-09-18) - same router; lab rename only. Not a second product.  
+**Role:** Router + dispatch only. **Not a codec.** Seats compress; OHD peeks, tries, gates.  
 **Public product:** **PCC** (see site / suite). OHD is the lab router name.
 
 ---
@@ -25,13 +25,13 @@
 
 ```
 Input bytes
- -> cheap peek (features only; no encode)
- -> ordered seat try-list (registry available binaries caps)
- -> for each seat: encode -> decode -> cmp(raw)
- keep DECODE_OK + shrinks-vs-raw
- -> pick smallest packed; tie -> scout
- -> write framed blob (meta + payload)
- -> print seat id
+  -> cheap peek (features only; no encode)
+  -> ordered seat try-list (registry ∩ available binaries ∩ caps)
+  -> for each seat: encode -> decode -> cmp(raw)
+       keep DECODE_OK + shrinks-vs-raw
+  -> pick smallest packed; tie -> scout
+  -> write framed blob (meta + payload)
+  -> print seat id
 ```
 
 If no seat returns DECODE_OK -> fail loud (non-zero exit). No soft fallback.
@@ -131,14 +131,14 @@ Meta fields (v1):
 ### CLI (vertical)
 
 ```bash
-ohd compress <in> <out> # peek -> race seats -> smallest DECODE_OK -> framed out; prints seat
-ohd decompress <out> <raw> # unframe -> seat.d -> raw
+ohd compress <in> <out>     # peek -> race seats -> smallest DECODE_OK -> framed out; prints seat
+ohd decompress <out> <raw>  # unframe -> seat.d -> raw
 ```
 
 ### HTTP (sketch only; not required for vertical)
 
 ```http
-POST /v1/compress body: raw octets -> 200 + OHD1 frame; header X-OHD-Seat: sniper
+POST /v1/compress   body: raw octets -> 200 + OHD1 frame; header X-OHD-Seat: sniper
 POST /v1/decompress body: OHD1 frame -> 200 + raw octets
 ```
 

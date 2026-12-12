@@ -37,8 +37,8 @@ if (zj.packed_b64) {
 }
 
 if (!(zj.claim_check && zj.claim_check.matches_flagship_8b_on_10k)) {
- console.error("flagship miss - 10k zeros should pack to 8 B");
- process.exit(2);
+  console.error("flagship miss - 10k zeros should pack to 8 B");
+  process.exit(2);
 }
 console.log("hours_left", g.hours_left);
 console.log("Powered by TRU8 | Slid Phi Labs");

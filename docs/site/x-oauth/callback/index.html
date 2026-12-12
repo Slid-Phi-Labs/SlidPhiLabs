@@ -36,44 +36,44 @@ button{background:#141413;color:#ffffff;border:0;padding:10px 16px;border-radius
 <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
 </head>
 <body>
- <h1 id="title">X connect</h1>
- <p class="muted" id="msg">Reading callback...</p>
- <div class="box" id="urlbox" style="display:none"></div>
- <p><button type="button" id="copy" style="display:none">Copy full URL</button></p>
- <p class="muted">Paste that URL back in the lab chat (or to the engineer). Do not post it publicly - it is a one-time login code.</p>
- <p><a href="/" style="color:#0f766e"><- Home</a></p>
+  <h1 id="title">X connect</h1>
+  <p class="muted" id="msg">Reading callback...</p>
+  <div class="box" id="urlbox" style="display:none"></div>
+  <p><button type="button" id="copy" style="display:none">Copy full URL</button></p>
+  <p class="muted">Paste that URL back in the lab chat (or to the engineer). Do not post it publicly - it is a one-time login code.</p>
+  <p><a href="/" style="color:#0f766e"><- Home</a></p>
 <script>
 (function () {
- var u = location.href;
- var q = new URLSearchParams(location.search);
- var code = q.get("code");
- var err = q.get("error");
- var title = document.getElementById("title");
- var msg = document.getElementById("msg");
- var box = document.getElementById("urlbox");
- var btn = document.getElementById("copy");
- if (err) {
- title.textContent = "Auth failed";
- title.className = "err";
- msg.textContent = "Error: " + err + (q.get("error_description") ? " - " + q.get("error_description") : "");
- return;
- }
- if (!code) {
- title.textContent = "Waiting for X";
- msg.innerHTML = "This page is the OAuth callback. Open the authorize link first. After you approve, X will send you back here with a code.";
- return;
- }
- title.textContent = "Connected - send this URL back";
- title.className = "ok";
- msg.textContent = "Copy the box below and paste it in chat so we can finish login.";
- box.style.display = "block";
- box.textContent = u;
- btn.style.display = "inline-block";
- btn.onclick = function () {
- navigator.clipboard.writeText(u).then(function () {
- btn.textContent = "Copied";
- });
- };
+  var u = location.href;
+  var q = new URLSearchParams(location.search);
+  var code = q.get("code");
+  var err = q.get("error");
+  var title = document.getElementById("title");
+  var msg = document.getElementById("msg");
+  var box = document.getElementById("urlbox");
+  var btn = document.getElementById("copy");
+  if (err) {
+    title.textContent = "Auth failed";
+    title.className = "err";
+    msg.textContent = "Error: " + err + (q.get("error_description") ? " - " + q.get("error_description") : "");
+    return;
+  }
+  if (!code) {
+    title.textContent = "Waiting for X";
+    msg.innerHTML = "This page is the OAuth callback. Open the authorize link first. After you approve, X will send you back here with a code.";
+    return;
+  }
+  title.textContent = "Connected - send this URL back";
+  title.className = "ok";
+  msg.textContent = "Copy the box below and paste it in chat so we can finish login.";
+  box.style.display = "block";
+  box.textContent = u;
+  btn.style.display = "inline-block";
+  btn.onclick = function () {
+    navigator.clipboard.writeText(u).then(function () {
+      btn.textContent = "Copied";
+    });
+  };
 })();
 </script>
 <script src="/assets/chrome.js?v=51" defer></script>

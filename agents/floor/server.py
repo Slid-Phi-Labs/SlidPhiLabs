@@ -44,9 +44,9 @@ import notes
 
 TOKEN = os.environ.get("FLOOR_TOKEN", "")
 if not TOKEN:
- TOKEN = secrets.token_hex(24)
- print("FLOOR_TOKEN unset - ephemeral token for this run only: %s" % TOKEN)
- print("Set FLOOR_TOKEN in the environment to keep it across restarts.")
+    TOKEN = secrets.token_hex(24)
+    print("FLOOR_TOKEN unset - ephemeral token for this run only: %s" % TOKEN)
+    print("Set FLOOR_TOKEN in the environment to keep it across restarts.")
 
 SEATS = ("advisor", "compression", "teachaid", "autopilot", "board",
  "adswarm", "github-webdev", "github-engineer", "slidphi-agent",
@@ -122,14 +122,14 @@ def get_brief(force=False):
 
 
 def system_for(seat):
- b = get_brief()
- if not b["reports"]:
- b = {"reports": {s: "(brief warming - answer from charter, offer refresh)" for s in SEATS},
- "motions": []}
- return brain.build_system(seat, CARDS[seat]["identity"], CARDS[seat]["allows"],
- b["reports"].get(seat, "(no brief)"),
- psi.recall(seat_home(seat)),
- [m["title"] for m in b["motions"]])
+    b = get_brief()
+    if not b["reports"]:
+        b = {"reports": {s: "(brief warming - answer from charter, offer refresh)" for s in SEATS},
+             "motions": []}
+    return brain.build_system(seat, CARDS[seat]["identity"], CARDS[seat]["allows"],
+                              b["reports"].get(seat, "(no brief)"),
+                              psi.recall(seat_home(seat)),
+                              [m["title"] for m in b["motions"]])
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
  "/app.js": ("app.js", "text/javascript; charset=utf-8"),
  "/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
@@ -198,51 +198,51 @@ class Handler(BaseHTTPRequestHandler):
  return self._json({"notes": notes.list_notes(NHOME)})
  return self._json({"error": "no such route"}, 404)
 
- def do_POST(self):
- if not authed(self):
- return self._json({"error": "bad token"}, 401)
- path = self.path.split("?", 1)[0]
- body = self._body()
- if path == "/api/refresh":
- b = get_brief(force=True)
- return self._json({"motions": [m["title"] for m in b["motions"]]})
- if path == "/api/chat":
- seat, message = body.get("seat", ""), (body.get("message", "") or "").strip()
- if seat not in SEATS or not message:
- return self._json({"error": "need seat + message"}, 400)
- notes.log(NHOME, "Corey->@%s" % seat, message)
- hist = HIST[seat][-8:]
- ok, reply = brain.chat(system_for(seat), hist, message)
- if ok:
- HIST[seat].extend([("user", message), ("assistant", reply)])
- notes.log(NHOME, "@%s" % seat, reply)
- if not ok:
- return self._json({"error": reply}, 502)
- return self._json({"reply": reply})
- if path == "/api/act":
- seat, cmd = body.get("seat", ""), (body.get("cmd", "") or "").lower()
- args = [str(a) for a in body.get("args", [])]
- if seat not in SEATS or cmd not in actions.palette(seat):
- return self._json({"error": "out of scope"}, 400)
- if actions.needs_confirm(cmd):
- ticket = secrets.token_hex(8)
- TICKETS[ticket] = {"seat": seat, "cmd": cmd, "args": args,
- "expires": time.time() + TICKET_TTL}
- return self._json({"need_confirm": True, "ticket": ticket,
- "preview": "@%s %s %s" % (seat, cmd, " ".join(args))})
- ok, out = actions.run(seat, cmd, args, AGENTS)
- return self._json({"ok": ok, "output": actions.trim(out)})
- if path == "/api/act/confirm":
- spec = TICKETS.pop(body.get("ticket", ""), None)
- if not spec or spec["expires"] < time.time():
- return self._json({"error": "ticket expired or used"}, 400)
- ok, out = actions.run(spec["seat"], spec["cmd"], spec["args"], AGENTS)
- return self._json({"ok": ok, "output": actions.trim(out)})
- if path == "/api/notes":
- if not (body.get("text", "") or "").strip():
- return self._json({"error": "empty note"}, 400)
- return self._json({"saved": notes.note(NHOME, body["text"])})
- return self._json({"error": "no such route"}, 404)
+    def do_POST(self):
+        if not authed(self):
+            return self._json({"error": "bad token"}, 401)
+        path = self.path.split("?", 1)[0]
+        body = self._body()
+        if path == "/api/refresh":
+            b = get_brief(force=True)
+            return self._json({"motions": [m["title"] for m in b["motions"]]})
+        if path == "/api/chat":
+            seat, message = body.get("seat", ""), (body.get("message", "") or "").strip()
+            if seat not in SEATS or not message:
+                return self._json({"error": "need seat + message"}, 400)
+            notes.log(NHOME, "Corey->@%s" % seat, message)
+            hist = HIST[seat][-8:]
+            ok, reply = brain.chat(system_for(seat), hist, message)
+            if ok:
+                HIST[seat].extend([("user", message), ("assistant", reply)])
+            notes.log(NHOME, "@%s" % seat, reply)
+            if not ok:
+                return self._json({"error": reply}, 502)
+            return self._json({"reply": reply})
+        if path == "/api/act":
+            seat, cmd = body.get("seat", ""), (body.get("cmd", "") or "").lower()
+            args = [str(a) for a in body.get("args", [])]
+            if seat not in SEATS or cmd not in actions.palette(seat):
+                return self._json({"error": "out of scope"}, 400)
+            if actions.needs_confirm(cmd):
+                ticket = secrets.token_hex(8)
+                TICKETS[ticket] = {"seat": seat, "cmd": cmd, "args": args,
+                                   "expires": time.time() + TICKET_TTL}
+                return self._json({"need_confirm": True, "ticket": ticket,
+                                   "preview": "@%s %s %s" % (seat, cmd, " ".join(args))})
+            ok, out = actions.run(seat, cmd, args, AGENTS)
+            return self._json({"ok": ok, "output": actions.trim(out)})
+        if path == "/api/act/confirm":
+            spec = TICKETS.pop(body.get("ticket", ""), None)
+            if not spec or spec["expires"] < time.time():
+                return self._json({"error": "ticket expired or used"}, 400)
+            ok, out = actions.run(spec["seat"], spec["cmd"], spec["args"], AGENTS)
+            return self._json({"ok": ok, "output": actions.trim(out)})
+        if path == "/api/notes":
+            if not (body.get("text", "") or "").strip():
+                return self._json({"error": "empty note"}, 400)
+            return self._json({"saved": notes.note(NHOME, body["text"])})
+        return self._json({"error": "no such route"}, 404)
 
 
 def main(argv):

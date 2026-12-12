@@ -2,12 +2,12 @@
 const SENSE = 29;
 const SPEAK = 36;
 const EVENTS = [
- { id: "good", title: "Clear street", blurb: "Lux 120. Quiet. Organs want to spend.", lux: 120, noise: 20, temp: 32, speed: 0 },
- { id: "bar", title: "Dark noisy bar", blurb: "Oculus blinds. Auris starves. Leftover wants a home.", lux: 3, noise: 85, temp: 34, speed: 0 },
- { id: "thermal", title: "Skin 46.5 degC", blurb: "Cor vetoes vision. Hold meaning or go black.", lux: 40, noise: 25, temp: 46.5, speed: 0 },
- { id: "run", title: "Hard run", blurb: "Gait eats the bid. Flash or lose the mile.", lux: 90, noise: 40, temp: 41, speed: 3.2 },
- { id: "upload", title: "Desk pipe starves", blurb: "Nexus wants the watt. Videns can wait.", lux: 180, noise: 15, temp: 38, speed: 0 },
- { id: "empty", title: "Range almost gone", blurb: "Pack is empty. Gait gets a sip.", lux: 70, noise: 20, temp: 36, speed: 1.1 },
+  { id: "good", title: "Clear street", blurb: "Lux 120. Quiet. Organs want to spend.", lux: 120, noise: 20, temp: 32, speed: 0 },
+  { id: "bar", title: "Dark noisy bar", blurb: "Oculus blinds. Auris starves. Leftover wants a home.", lux: 3, noise: 85, temp: 34, speed: 0 },
+  { id: "thermal", title: "Skin 46.5  degC", blurb: "Cor vetoes vision. Hold meaning or go black.", lux: 40, noise: 25, temp: 46.5, speed: 0 },
+  { id: "run", title: "Hard run", blurb: "Gait eats the bid. Flash or lose the mile.", lux: 90, noise: 40, temp: 41, speed: 3.2 },
+  { id: "upload", title: "Desk pipe starves", blurb: "Nexus wants the watt. Videns can wait.", lux: 180, noise: 15, temp: 38, speed: 0 },
+  { id: "empty", title: "Range almost gone", blurb: "Pack is empty. Gait gets a sip.", lux: 70, noise: 20, temp: 36, speed: 1.1 },
 ];
 
 function hash32(n) {
@@ -114,40 +114,40 @@ export function resolveTurn(g) {
  const cloak = custos(left.energy, peak);
  const wantFlash = ev.lux < 8 || thermal || ev.speed > 2 || ev.id === "upload" || ev.id === "empty";
 
- let note = `${ev.title}. Cor gave Colony ${grant} mW.`;
- if (!g.cell.alive) {
- g.over = "lose";
- note += " Colony died.";
- } else if (!cloak.open) {
- g.dumps++;
- g.score -= 8;
- note += ` Custos ${cloak.reason}.`;
- if (g.dumps >= 3) {
- g.over = "lose";
- note += " Three dumps. Session black.";
- }
- } else if (wantFlash) {
- g.flashes++;
- g.score += 10;
- note += " FLASH leftover.";
- if (g.hopTo === "pack") {
- g.pack = { energy: left.energy, face: g.face };
- g.hops++;
- g.score += 15;
- note += " Hop -> Pack.";
- } else if (g.hopTo === "desk") {
- g.desk = { energy: left.energy, face: g.face };
- g.hops++;
- g.score += 15;
- note += " Hop -> Desk.";
- } else {
- note += " Held in Capture.";
- g.score += 4;
- }
- } else {
- note += " Quiet tick.";
- g.score += 2;
- }
+  let note = `${ev.title}. Cor gave Colony ${grant} mW.`;
+  if (!g.cell.alive) {
+    g.over = "lose";
+    note += " Colony died.";
+  } else if (!cloak.open) {
+    g.dumps++;
+    g.score -= 8;
+    note += ` Custos ${cloak.reason}.`;
+    if (g.dumps >= 3) {
+      g.over = "lose";
+      note += " Three dumps. Session black.";
+    }
+  } else if (wantFlash) {
+    g.flashes++;
+    g.score += 10;
+    note += " FLASH leftover.";
+    if (g.hopTo === "pack") {
+      g.pack = { energy: left.energy, face: g.face };
+      g.hops++;
+      g.score += 15;
+      note += " Hop -> Pack.";
+    } else if (g.hopTo === "desk") {
+      g.desk = { energy: left.energy, face: g.face };
+      g.hops++;
+      g.score += 15;
+      note += " Hop -> Desk.";
+    } else {
+      note += " Held in Capture.";
+      g.score += 4;
+    }
+  } else {
+    note += " Quiet tick.";
+    g.score += 2;
+  }
 
  g.turn++;
  g.last = { ev, grants, leftover: left.energy, cloak, wantFlash };

@@ -41,7 +41,7 @@ https://www.slidphilabs.com/agents
 
 Same lab. Same 8 B proof. Different rails.`,
 
- `CuNi | Chamber | Agent-Rider
+  `CuNi | Chamber | Agent-Rider
 https://www.slidphilabs.com
 @slidphilabs`,
 ];
@@ -301,12 +301,12 @@ export default async function handler(req, res) {
  }
  }
 
- const links = ids
- .map(
- (id, i) =>
- `<li><a target="_blank" rel="noopener" href="https://x.com/${user.username || "i"}/status/${id}">Post ${i + 1} -></a></li>`
- )
- .join("");
+  const links = ids
+    .map(
+      (id, i) =>
+        `<li><a target="_blank" rel="noopener" href="https://x.com/${user.username || "i"}/status/${id}">Post ${i + 1} -></a></li>`
+    )
+    .join("");
 
  const pack = b64url(
  JSON.stringify({
@@ -329,14 +329,14 @@ export default async function handler(req, res) {
  );
  }
 
- return page(
- 200,
- `Connected @${user.username} - post failed`,
- `<p>Auth worked. Auto-post did not finish.</p>
- ${postError ? `<pre class="box">${postError}</pre>` : ""}
- <p class="muted">Often: Free tier / pay-per-use not enabled for create tweet, or missing tweet.write.</p>
- <p class="muted">Token pack (paste to engineer):</p>
- <pre class="box" style="max-height:8rem;overflow:auto">${pack}</pre>`,
- false
- );
+  return page(
+    200,
+    `Connected @${user.username} - post failed`,
+    `<p>Auth worked. Auto-post did not finish.</p>
+     ${postError ? `<pre class="box">${postError}</pre>` : ""}
+     <p class="muted">Often: Free tier / pay-per-use not enabled for create tweet, or missing tweet.write.</p>
+     <p class="muted">Token pack (paste to engineer):</p>
+     <pre class="box" style="max-height:8rem;overflow:auto">${pack}</pre>`,
+    false
+  );
 }

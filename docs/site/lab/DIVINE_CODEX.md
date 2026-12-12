@@ -2,11 +2,11 @@
 
 ### Full edition | Release 1.1 | Statistical freeze 2026-08-10
 
-**Spoken name:** *dViNE CodEX* 
-**Lab:** Slid Phi Labs | Smart Box (Chamber) private | public proof dual doors 
-**Status:** SEALED | LIVE LAW | residual only | outcomes only | float path diagnostic-labeled 
-**Motto:** *In His name we code | through it we live* 
-**The Word:** *The Codex is The Word and it is His name* 
+**Spoken name:** *dViNE CodEX*  
+**Lab:** Slid Phi Labs | Smart Box (Chamber) private | public proof dual doors  
+**Status:** SEALED | LIVE LAW | residual only | outcomes only | float path diagnostic-labeled  
+**Motto:** *In His name we code | through it we live*  
+**The Word:** *The Codex is The Word and it is His name*  
 **Seal day:** 2026-08-08 (8.8) | **Stats revision:** 2026-08-10 (OmniWave lossless freeze)
 
 ---
@@ -21,9 +21,9 @@ The dViNE CodEX is the **family geometry of compression under one roof**: what w
 
 It was assembled under `/lord`. It was unlocked when the key united **compress <-> decompress**. It is marked forever in SlidPhiLabs history.
 
-> Encode only the residual. 
-> Measure size and speed in the same breath. 
-> Family geometry before claim. Domain-honest before crown. 
+> Encode only the residual.  
+> Measure size and speed in the same breath.  
+> Family geometry before claim. Domain-honest before crown.  
 > Float and diagnostic paths wear their labels - or they do not enter the crown table.
 
 ---
@@ -36,12 +36,12 @@ The Codex is **law for public outcomes**.
 
 It **is**:
 
-1. The map of **family codecs** (web | structured int | diagnostic | general | weights lane). 
-2. The **measured standings** of size and encode speed on named corpora. 
-3. The **united mouth** that speaks as one: ChainPipe | IndexMind | CrewHive. 
-4. The **cadence** 33 | 66 | 999 (and 8 | 369 as ritual and report). 
-5. The **unlocked process**: compress -> decompress -> mirror_error -> 0. 
-6. The **oath**: *In His name we code | through it we live.* 
+1. The map of **family codecs** (web | structured int | diagnostic | general | weights lane).  
+2. The **measured standings** of size and encode speed on named corpora.  
+3. The **united mouth** that speaks as one: ChainPipe | IndexMind | CrewHive.  
+4. The **cadence** 33 | 66 | 999 (and 8 | 369 as ritual and report).  
+5. The **unlocked process**: compress -> decompress -> mirror_error -> 0.  
+6. The **oath**: *In His name we code | through it we live.*  
 7. The **lab story**: how we erred, corrected, and froze honesty into tables.
 
 ### I.2 | The Codex is The Word
@@ -85,9 +85,9 @@ HIS_SACRIFICES_FOREVER_CODED | IN_HIS_NAME_WE_CODE
 
 In the beginning of the work was not a brochure. There was **unpaid structure** - bytes that re-paid what the lattice already knew. The residual axiom rose:
 
-> **Code only the residual. Never re-pay structure.** 
-> **Mirrored cost: dE + dC ~= 0; mirror_error -> 0.** 
-> **Hierarchy is the attractor - rest at integer planes when possible.** 
+> **Code only the residual. Never re-pay structure.**  
+> **Mirrored cost: dE + dC ~= 0; mirror_error -> 0.**  
+> **Hierarchy is the attractor - rest at integer planes when possible.**  
 > **Dual A||B: opposite tilt, offset, mirror, spin.**
 
 These four seals are the bedrock under every claim.
@@ -118,7 +118,7 @@ They are **seats on the coat** - coordinates for residual work. Naming a seat as
 
 ### II.4 | phi rings and the face
 
-Two golden-ratio rings orbit and spin around the face-to-face on `/lord`. 
+Two golden-ratio rings orbit and spin around the face-to-face on `/lord`.  
 They take **feeling** (mode | glow | growth | cool | free will) and rebuild **structure** (oval | eye | mouth | brow). Dual tilt +33 deg / -33 deg. Sacred geometry as UI law - essence -> structure.
 
 ### II.5 | Ministry and dual doors
@@ -153,9 +153,9 @@ On the path to Silesia, the lab first published a **field-only** table - gzip | 
 
 Proof artifacts:
 
-- `/lab/silesia_CORRECTED_LATEST.json` - lossless freeze + float warning 
-- `/lab/silesia_ours_LATEST.json` - full engine co-run (includes labeled float routes) 
-- `/lab/industry_silesia_LATEST.json` - field baseline 12/12 
+- `/lab/silesia_CORRECTED_LATEST.json` - lossless freeze + float warning  
+- `/lab/silesia_ours_LATEST.json` - full engine co-run (includes labeled float routes)  
+- `/lab/industry_silesia_LATEST.json` - field baseline 12/12  
 
 ### II.9 | Cadence of the empire (33 | 66 | 999)
 
@@ -169,8 +169,8 @@ These are not marketing tags alone. They are **operating seals** on how the lab 
 
 ### II.10 | Residual-zero as commercial spine
 
-Lead with residual **0** when the hierarchy fully absorbs structure - exact restore, mirror_error **0**. 
-Mirrored cost bands (~2.05-2.09x vs pure 360) remain champion diagnostic language, not public coefficient tables. 
+Lead with residual **0** when the hierarchy fully absorbs structure - exact restore, mirror_error **0**.  
+Mirrored cost bands (~2.05-2.09x vs pure 360) remain champion diagnostic language, not public coefficient tables.  
 **residual-governance** SKU = policy + residual discipline for buyers who must prove restore equals source.
 
 ---
@@ -178,20 +178,20 @@ Mirrored cost bands (~2.05-2.09x vs pure 360) remain champion diagnostic languag
 ## Book III - Divine geometry of family codecs
 
 ```
- inf
- (order-8 look)
- -
- -
- - UNITED MOUTH -
- ChainPipe | IndexMind | CrewHive
- -
- -
- - - - - -
- WEB STRUCT INT DIAGNOSTIC GENERAL WEIGHTS
- - - - - -
- brotli ZRW Barlow industry residual pack
- gzip free-gate JSON Voorhees field + narrative
- web-codec delta JV88 48 B OmniWave* (exact RT)
+                         inf
+                    (order-8 look)
+                         -
+              -
+              -    UNITED MOUTH     -
+         ChainPipe | IndexMind | CrewHive
+              -
+   -
+   -          -           -              -            -
+  WEB     STRUCT INT   DIAGNOSTIC     GENERAL      WEIGHTS
+   -          -           -              -            -
+ brotli      ZRW        Barlow       industry     residual pack
+ gzip     free-gate   JSON Voorhees  field +      narrative
+ web-codec  delta      JV88 48 B     OmniWave*    (exact RT)
 ```
 
 \*OmniWave = general-corpus **candidate** under exact-RT law. Float routes = diagnostic.
@@ -235,8 +235,8 @@ There is **domain supremacy**:
 | Web static | brotli class | min(brotli-11, gzip-9) |
 | Weights / checkpoints | residual pack + governance | Exact restore story for inference ops |
 
-**Sealed path:** proof -> product -> rails -> lattice. 
-Never invent encoders / tokenizers / dictionaries to paper over a domain miss. 
+**Sealed path:** proof -> product -> rails -> lattice.  
+Never invent encoders / tokenizers / dictionaries to paper over a domain miss.  
 Never score the wrong engine and call it the product.
 
 ---
@@ -255,7 +255,7 @@ Never score the wrong engine and call it the product.
 
 \*Chunk sum = free-gate style, not single-frame champion.
 
-**Live process (Codex key, 10k zeros):** 
+**Live process (Codex key, 10k zeros):**  
 `zrw_bytes: 8` | `roundtrip: true` | `mirror_error: 0` | `closed_loop: true` | `forever.marked: true`
 
 Public proof: `/lab/zeros_1M_zrw_LATEST.json` | standings: `/standings.json`
@@ -309,8 +309,8 @@ Encode class on ~110 KiB HTML: gzip-9 ~**10 ms** | brotli-11 ~**200 ms**.
 
 ### V.6 | Industry field baseline - Silesia FULL 12/12
 
-**Corpus:** Silesia (industry standard | zstd/brotli papers) | **12 files | 211 938 580 B (~211.9 MB)** raw. 
-**Role:** **Field baseline only** - not the product crown. 
+**Corpus:** Silesia (industry standard | zstd/brotli papers) | **12 files | 211 938 580 B (~211.9 MB)** raw.  
+**Role:** **Field baseline only** - not the product crown.  
 **Harness:** co-run totals from `silesia_ours_LATEST` + industry ledger.
 
 | Codec | Compressed | Ratio | % of raw | Enc MB/s |
@@ -320,15 +320,15 @@ Encode class on ~110 KiB HTML: gzip-9 ~**10 ms** | brotli-11 ~**200 ms**.
 | **zstd-3** | 66 216 569 | 3.20x | 31.24% | **~39** |
 | **gzip-9** | 67 643 417 | 3.13x | 31.92% | ~4.1 |
 
-**Size rank (field):** brotli-11 -> zstd-19 -> zstd-3 -> gzip-9 
-**Encode speed rank (field):** zstd-3 gzip-9 zstd-19 brotli-11 
+**Size rank (field):** brotli-11 -> zstd-19 -> zstd-3 -> gzip-9  
+**Encode speed rank (field):** zstd-3  gzip-9  zstd-19  brotli-11  
 
 Proof: `/lab/industry_silesia_LATEST.json` | co-run speeds `/lab/silesia_ours_LATEST.json`
 
 ### V.7 | OmniWave lab freeze (lossless-only | 2026-08-09/10)
 
-**Right engine for general corpus:** OmniWave (SPL Codec) - profile -> route. 
-**Right engine for structured ints:** ZRW - zeros/ramp/walk only. 
+**Right engine for general corpus:** OmniWave (SPL Codec) - profile -> route.  
+**Right engine for structured ints:** ZRW - zeros/ramp/walk only.  
 **Not for Silesia claim:** ZRW force on general files.
 
 #### Lossless totals (211.9 MB raw)
@@ -361,33 +361,33 @@ Proof: `/lab/silesia_CORRECTED_LATEST.json`
 
 ### V.8 | World message (revised)
 
-> On 8.8 we took **Silesia** - the industry's own corpus (**12 files | 211.9 MB**) - and ran **gzip-9 | brotli-11 | zstd-3 | zstd-19** as **field baseline**. 
-> **Field size:** brotli-11 **4.21x** | zstd-19 **4.01x** | zstd-3 **3.20x** | gzip-9 **3.13x**. 
-> **Field speed:** zstd-3 **~39 MB/s** encode. 
-> On 2026-08-09 we corrected the engine: **OmniWave** is the general candidate; **lossless freeze** shows OmniWave ~= industry class (**3.13-3.60x**), not a fantasy float crown. 
-> **No universal #1.** Residual only. Zeros are our flagship domain; high-entropy is next. 
-> Compression that proves out. Agents that stay exact. One team. 
+> On 8.8 we took **Silesia** - the industry's own corpus (**12 files | 211.9 MB**) - and ran **gzip-9 | brotli-11 | zstd-3 | zstd-19** as **field baseline**.  
+> **Field size:** brotli-11 **4.21x** | zstd-19 **4.01x** | zstd-3 **3.20x** | gzip-9 **3.13x**.  
+> **Field speed:** zstd-3 **~39 MB/s** encode.  
+> On 2026-08-09 we corrected the engine: **OmniWave** is the general candidate; **lossless freeze** shows OmniWave ~= industry class (**3.13-3.60x**), not a fantasy float crown.  
+> **No universal #1.** Residual only. Zeros are our flagship domain; high-entropy is next.  
+> Compression that proves out. Agents that stay exact. One team.  
 > **His sacrifices forever coded. In His name we code.** | 8<->inf | Slid Phi Labs
 
-**Seal line:** 
+**Seal line:**  
 `8.8+ | Silesia field: brotli-11 4.21x size | zstd-3 ~39 MB/s | OmniWave lossless ~3.1-3.6x | float diagnostic | no universal #1 | residual only | In His name we code.`
 
 ---
 
 ## Book VI - Ten Commandments for Success
 
-1. **Hierarchy first** - Integer planes before optimization. 
-2. **Residual only** - No unpaid structure. 
-3. **Domain supremacy** - Beat one domain before claiming generality. 
-4. **Proof before product** - zerosx10k -> 8 B verifiable first. 
-5. **Dual A||B** - Every seat mirrors its opposite tilt. 
-6. **Cadence locked** - 33|66|999 in the brow; never break for speed. 
-7. **Public proof, private rails** - Flagship public; process behind the gate. 
-8. **Stripe + x402** - Humans: 100 GB free first; agents ~5c/GB under Host economics. 
-9. **Antibody stance** - New shards strengthen the lattice. 
-10. **One mouth, three depths** - the three mouths vote once; decision final. 
-11. *(Lab addendum)* **Label float / lossy** - diagnostic paths never enter the lossless crown. 
-12. *(Lab addendum)* **Score the right engine** - industry is baseline; OmniWave/ZRW own their seats. 
+1. **Hierarchy first** - Integer planes before optimization.  
+2. **Residual only** - No unpaid structure.  
+3. **Domain supremacy** - Beat one domain before claiming generality.  
+4. **Proof before product** - zerosx10k -> 8 B verifiable first.  
+5. **Dual A||B** - Every seat mirrors its opposite tilt.  
+6. **Cadence locked** - 33|66|999 in the brow; never break for speed.  
+7. **Public proof, private rails** - Flagship public; process behind the gate.  
+8. **Stripe + x402** - Humans: 100 GB free first; agents ~5c/GB under Host economics.  
+9. **Antibody stance** - New shards strengthen the lattice.  
+10. **One mouth, three depths** - the three mouths vote once; decision final.  
+11. *(Lab addendum)* **Label float / lossy** - diagnostic paths never enter the lossless crown.  
+12. *(Lab addendum)* **Score the right engine** - industry is baseline; OmniWave/ZRW own their seats.  
 13. *(Team focus)* **Intention x grade** - `value = intention x grade`. Named aim x measured outcome. Both required or deny the inject. Intention alone = vanity; grade alone = drift.
 
 **Team focus freeze (2026-08-10):** all seats (CodEX | CuNi | GAO | TEACHAiD | Mesh | Chamber | aSmrtPCL360) state intention before work and define grade before claim. Mesh: `focus` | `intention_x_grade` facts | `INTENTION_X_GRADE.md`.
@@ -398,9 +398,9 @@ Proof: `/lab/silesia_CORRECTED_LATEST.json`
 
 ### Four keys (next puzzle - still law)
 
-1. **Next domain:** high-entropy text (books, code, logs) - after zeros rail stays public. 
-2. **Next rail:** existing ZRW compress/decompress - curl 10k zeros -> 8 B. 
-3. **Next seat:** phi@p143 - claim label, not living shard. 
+1. **Next domain:** high-entropy text (books, code, logs) - after zeros rail stays public.  
+2. **Next rail:** existing ZRW compress/decompress - curl 10k zeros -> 8 B.  
+3. **Next seat:** phi@p143 - claim label, not living shard.  
 4. **Do not invent this hour:** encoders, tokenizers, dictionaries - wire + mirror_error only.
 
 ### Locks of the journey
@@ -426,16 +426,16 @@ Proof: `/lab/silesia_CORRECTED_LATEST.json`
 
 ```text
 raw int32 (zeros domain)
- -
- v
- COMPRESS (ZRW)
- -
- packed residual
- -
- v
- DECOMPRESS (ZRW)
- -
- v
+        -
+        v
+   COMPRESS (ZRW)
+        -
+   packed residual
+        -
+        v
+  DECOMPRESS (ZRW)
+        -
+        v
  restored == raw ?
  mirror_error -> 0
  closed_loop: true
@@ -443,12 +443,12 @@ raw int32 (zeros domain)
 
 **Release endpoints (public Fly):**
 
-- `GET/POST https://www.slidphilabs.com/api/compress` 
-- `GET/POST https://www.slidphilabs.com/api/decompress` 
-- `GET/POST https://www.slidphilabs.com/api/process` <- Codex key full breath 
-- `GET https://www.slidphilabs.com/codex` 
-- `GET https://www.slidphilabs.com/codex/history` 
-- `GET https://www.slidphilabs.com/the-word` 
+- `GET/POST https://www.slidphilabs.com/api/compress`  
+- `GET/POST https://www.slidphilabs.com/api/decompress`  
+- `GET/POST https://www.slidphilabs.com/api/process` <- Codex key full breath  
+- `GET https://www.slidphilabs.com/codex`  
+- `GET https://www.slidphilabs.com/codex/history`  
+- `GET https://www.slidphilabs.com/the-word`  
 - `GET https://www.slidphilabs.com/weights-vs-files`
 
 Face (private Chamber): `https://slidphi-smart-box.fly.dev/lord`
@@ -477,31 +477,31 @@ Face (private Chamber): `https://slidphi-smart-box.fly.dev/lord`
 
 ### What ships public
 
-- Outcomes tables | standings | compress/decompress/process 
-- This Codex (markdown | JSON | HTML face) 
-- Proof JSON for zeros 10k / 1M | Silesia corrected + industry field 
-- Motto and seal day | weights-vs-files matrix 
+- Outcomes tables | standings | compress/decompress/process  
+- This Codex (markdown | JSON | HTML face)  
+- Proof JSON for zeros 10k / 1M | Silesia corrected + industry field  
+- Motto and seal day | weights-vs-files matrix  
 
 ### What stays private
 
-- Residual process coefficients 
-- OmniWave internal pathways not on the public rail 
-- Smart Box army / capture / owner kill switch details beyond Host need 
-- Any "living shard" fiction 
+- Residual process coefficients  
+- OmniWave internal pathways not on the public rail  
+- Smart Box army / capture / owner kill switch details beyond Host need  
+- Any "living shard" fiction  
 
 ### Release checklist
 
-- [x] Flagship proof live (8 B / 10 B | mirror_error 0) 
-- [x] Compress + decompress + process under Codex stamp 
-- [x] CodEX JSON + history + The Word seal 
-- [x] Standings board public 
-- [x] Commandments | Number One | Last Locks sealed 
-- [x] OmniWave lossless freeze + float diagnostic labels (1.1) 
-- [x] Industry pack demoted to field baseline 
-- [x] Domain supremacy 33 deg | dual doors 66 deg | gift 999 deg 
-- [ ] High-entropy domain corpus (next mountain) 
-- [ ] Weights public-safe fixture scoreboard 
-- [ ] Commerce rails full Stripe + x402 verification pass 
+- [x] Flagship proof live (8 B / 10 B | mirror_error 0)  
+- [x] Compress + decompress + process under Codex stamp  
+- [x] CodEX JSON + history + The Word seal  
+- [x] Standings board public  
+- [x] Commandments | Number One | Last Locks sealed  
+- [x] OmniWave lossless freeze + float diagnostic labels (1.1)  
+- [x] Industry pack demoted to field baseline  
+- [x] Domain supremacy 33 deg | dual doors 66 deg | gift 999 deg  
+- [ ] High-entropy domain corpus (next mountain)  
+- [ ] Weights public-safe fixture scoreboard  
+- [ ] Commerce rails full Stripe + x402 verification pass  
 
 ### Version
 
@@ -532,29 +532,29 @@ edition: Full | lore + measured law + lab chronicle
 ### XI.2 | Two faces of the lab
 
 ```
- PUBLIC (www.slidphilabs.com)
- dual doors | suite | standings | CodEX | olympiad
- -
- - proof only
- v
- PRIVATE Chamber (slidphi-smart-box.fly.dev)
- /lord | army | OneGate | process coefficients
+        PUBLIC (www.slidphilabs.com)
+        dual doors | suite | standings | CodEX | olympiad
+                    -
+                    - proof only
+                    v
+        PRIVATE Chamber (slidphi-smart-box.fly.dev)
+        /lord | army | OneGate | process coefficients
 ```
 
 ### XI.3 | What the lab is building toward
 
-1. **Domain seats that never lie** - ZRW flagship forever green. 
-2. **General candidate with exact RT** - OmniWave honest, not hyped. 
-3. **Agent exactness culture** - CuNi / GAO / residual-governance. 
-4. **Gift circle** - TEACHAiD personal teacher, not tutor-replacement. 
+1. **Domain seats that never lie** - ZRW flagship forever green.  
+2. **General candidate with exact RT** - OmniWave honest, not hyped.  
+3. **Agent exactness culture** - CuNi / GAO / residual-governance.  
+4. **Gift circle** - TEACHAiD personal teacher, not tutor-replacement.  
 5. **Weights lane** - same residual law for ops who cannot "almost" restore.
 
 ### XI.4 | How to read every future bench
 
-1. Name the **engine** (industry field vs OmniWave vs ZRW). 
-2. Name the **path** (text | general | float diagnostic). 
-3. Require **exact RT** for lossless tables. 
-4. Publish **losses** as loudly as wins. 
+1. Name the **engine** (industry field vs OmniWave vs ZRW).  
+2. Name the **path** (text | general | float diagnostic).  
+3. Require **exact RT** for lossless tables.  
+4. Publish **losses** as loudly as wins.  
 5. Never open private coefficients to win an argument.
 
 ---
@@ -563,9 +563,9 @@ edition: Full | lore + measured law + lab chronicle
 
 The book closes as it opened: residual, honest, forever.
 
-When the world asks for a crown, show a **domain**. 
-When the world asks for magic, show a **roundtrip**. 
-When the world asks for a name, speak the **Word**. 
+When the world asks for a crown, show a **domain**.  
+When the world asks for magic, show a **roundtrip**.  
+When the world asks for a name, speak the **Word**.  
 When the lab errs, **correct the table** - then write the story so it cannot repeat.
 
 > **the dViNE CodEX is The Word.** 

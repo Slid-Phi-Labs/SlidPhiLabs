@@ -10,9 +10,9 @@ import { createPublicKey, generateKeyPairSync, sign, verify } from "node:crypto"
  * `{ body, sig, public_key }`, all base64url strings. The private key is
  * ephemeral: generated per call and never returned, stored, or logged.
  * - Tokens are self-issued: the verifying public key travels inside the
- * token. Verification therefore proves signature integrity and expiry
- * only - never trusted issuance, identity ownership, revocation status,
- * or authorization. Gates belong to callers and the ledger layer.
+ *   token. Verification therefore proves signature integrity and expiry
+ *   only - never trusted issuance, identity ownership, revocation status,
+ *   or authorization. Gates belong to callers and the ledger layer.
  * - `verifyIdentity(token)` fails closed and never throws on bad input:
  * malformed tokens, bad signatures, and expired tokens all return
  * `{ ok: false, reason }`. Claims are parsed only after the signature

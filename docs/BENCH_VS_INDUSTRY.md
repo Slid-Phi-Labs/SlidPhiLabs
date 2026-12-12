@@ -77,7 +77,7 @@ Not a gzip size race.
 |--------------------------|------|
 | Residual cut | **~64-84%** class |
 | Quality vs pure-360 | **~2.05x-2.09x** |
-| Mirrored cost | deltaE+deltaC ~= 0 class |
+| Mirrored cost | ΔE+ΔC ≈ 0 class |
 
 Industry analogs: Gorilla, Delta-of-delta, FPC, FastPFor - not deflate.
 

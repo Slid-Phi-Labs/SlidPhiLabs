@@ -37,7 +37,7 @@ proxy it, so one entry lights up every rail at once.
 ## Explicit non-rails
 
 - The SDK never executes payment: no `pay()` that signs, no key
- storage, no dev-bypass outside local testing.
+  storage, no dev-bypass outside local testing.
 - The MCP server never invents SKUs: unknown sku -> 400 with the
- catalog, never a guess.
+  catalog, never a guess.
 - Support/consulting/gifts never ride MCP purchase: quote only.

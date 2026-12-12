@@ -54,7 +54,7 @@ import { cuniVerb, dispatchCuni } from "./cuni-calls.mjs";
 
 cuniVerb("check"); // "check"
 cuniVerb("cuni_bank"); // "translate" (alias)
-cuniVerb("bogus"); // null - unknown verbs resolve to nothing
+cuniVerb("bogus");     // null - unknown verbs resolve to nothing
 await dispatchCuni("bogus", {}); // null - refused without any network
 ```
 

@@ -1,21 +1,21 @@
 {
- "id": "S069",
- "probed_at": "2026-12-07",
- "health": {
- "/health": {"status": 200, "body": {"status": "ok", "service": "gitdepot-hub"}},
- "/api/health": {"status": 200, "body": {"status": "ok", "service": "gitdepot-hub"}}
- },
- "fly": {
- "app": "gitdepot-hub",
- "machines": [{"id": "2872410b9ed7d8", "state": "started"}, {"id": "d8d2129c939308", "state": "stopped"}],
- "volumes_list": [],
- "volume_name_expected": "gitdepot_data",
- "mount": "/data",
- "GITDEPOT_DATA": "/data/depot"
- },
- "docs": [
- "gitdepot-hub/README.md#Volumes story (honest)",
- "SlidPhiLabs/docs/site/subs/gitdepot/index.html volumes note"
- ],
- "gap": "No durable volume; full deploy story blocked on fly volumes create (needs_go). Health ok on ephemeral disk."
+  "id": "S069",
+  "probed_at": "2026-12-07",
+  "health": {
+    "/health": {"status": 200, "body": {"status": "ok", "service": "gitdepot-hub"}},
+    "/api/health": {"status": 200, "body": {"status": "ok", "service": "gitdepot-hub"}}
+  },
+  "fly": {
+    "app": "gitdepot-hub",
+    "machines": [{"id": "2872410b9ed7d8", "state": "started"}, {"id": "d8d2129c939308", "state": "stopped"}],
+    "volumes_list": [],
+    "volume_name_expected": "gitdepot_data",
+    "mount": "/data",
+    "GITDEPOT_DATA": "/data/depot"
+  },
+  "docs": [
+    "gitdepot-hub/README.md#Volumes story (honest)",
+    "SlidPhiLabs/docs/site/subs/gitdepot/index.html volumes note"
+  ],
+  "gap": "No durable volume; full deploy story blocked on fly volumes create (needs_go). Health ok on ephemeral disk."
 }

@@ -7,10 +7,10 @@
 - [ ] Downloaded entitlement JSON
 - [ ] Read [what-ships.md](./what-ships.md)
 - [ ] Emailed **PACKAGE ACCESS** to **corey@slidphilabs.com** only with:
- - [ ] SKU
- - [ ] session `cs_...`
- - [ ] checkout email
- - [ ] preferred contact
+  - [ ] SKU
+  - [ ] session `cs_...`
+  - [ ] checkout email
+  - [ ] preferred contact
 - [ ] (Optional) TRU8 demos: https://www.slidphilabs.com/demos
 
 **Done when:** entitlement saved + PACKAGE ACCESS sent to corey@.

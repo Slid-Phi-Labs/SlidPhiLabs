@@ -3,7 +3,7 @@
 Updated 2026-11-02. Source: `licensing.json`, STATUS.md.
 
 - Closed grant: **$390/yr** (`cuni-exception`; description says $369 -
- conflict, quote file value until fixed). Playground stays free.
+  conflict, quote file value until fixed). Playground stays free.
 - Studio host suspended: $0 while stopped.
 - Revenue to date: $0.
 - Next money step: Conductor demo reproducible on user machine, then grant.

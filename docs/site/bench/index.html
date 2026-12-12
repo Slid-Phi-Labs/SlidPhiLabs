@@ -6,138 +6,138 @@
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
- <title>Compression bench - live numbers | Slid Phi Labs</title>
- <meta name="description" content="Live PCC compression through your tools vs gzip-9 and brotli-11 on the same bytes. 4 MiB cap. DECODE_OK. Not a ranking claim."/>
- <meta name="theme-color" content="#f7f6f2"/>
- <meta name="robots" content="index,follow"/>
- <link rel="canonical" href="https://www.slidphilabs.com/bench"/>
- <link rel="alternate" type="application/json" href="https://www.slidphilabs.com/bench.json"/>
- <meta property="og:title" content="Compression bench"/>
- <meta property="og:description" content="Live POST /api/compress numbers. gzip-9 and brotli-11 as opponents. Not official Silesia."/>
- <meta property="og:url" content="https://www.slidphilabs.com/bench"/>
- <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
- <style>
- .spl-table { width:100%; border-collapse:collapse; font-size:0.88rem; margin:12px 0 8px; }
- .spl-table th, .spl-table td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
- .spl-table th { color:var(--mut); font-weight:600; font-size:0.75rem; letter-spacing:0.04em; text-transform:uppercase; }
- .spl-table td.win { font-weight:650; }
- .spl-note.err { color:#8a2f2f; }
- </style>
- <meta name="twitter:card" content="summary_large_image"/>
- <meta name="twitter:title" content="Compression bench"/>
- <meta name="twitter:description" content="Live POST /api/compress numbers. gzip-9 and brotli-11 as opponents. Not official Silesia."/>
- <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
- <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+  <title>Compression bench - live numbers | Slid Phi Labs</title>
+  <meta name="description" content="Live PCC compression through your tools vs gzip-9 and brotli-11 on the same bytes. 4 MiB cap. DECODE_OK. Not a ranking claim."/>
+  <meta name="theme-color" content="#f7f6f2"/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="canonical" href="https://www.slidphilabs.com/bench"/>
+  <link rel="alternate" type="application/json" href="https://www.slidphilabs.com/bench.json"/>
+  <meta property="og:title" content="Compression bench"/>
+  <meta property="og:description" content="Live POST /api/compress numbers. gzip-9 and brotli-11 as opponents. Not official Silesia."/>
+  <meta property="og:url" content="https://www.slidphilabs.com/bench"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <style>
+    .spl-table { width:100%; border-collapse:collapse; font-size:0.88rem; margin:12px 0 8px; }
+    .spl-table th, .spl-table td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+    .spl-table th { color:var(--mut); font-weight:600; font-size:0.75rem; letter-spacing:0.04em; text-transform:uppercase; }
+    .spl-table td.win { font-weight:650; }
+    .spl-note.err { color:#8a2f2f; }
+  </style>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Compression bench"/>
+  <meta name="twitter:description" content="Live POST /api/compress numbers. gzip-9 and brotli-11 as opponents. Not official Silesia."/>
+  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Compression bench - live numbers | Slid Phi Labs","description":"Live PCC compression through your tools vs gzip-9 and brotli-11 on the same bytes. 4 MiB cap. DECODE_OK. Not a ranking claim.","url":"https://www.slidphilabs.com/bench","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=50"/>
 </head>
 <body>
- <main class="spl-page" id="main">
- <p class="spl-kicker">Bench | live host</p>
- <h1>Compression, measured.</h1>
- <p class="lede">These numbers come from the live machine: <code>POST /api/compress</code>, then <code>POST /api/decompress</code>. Every keep restores. gzip-9 and brotli-11 ran on the same bytes as opponents - they are not what we ship. Requests are capped at 4 MiB. Silesia rows are the first N bytes of those files, not the official 12-file total. Not a #1 claim.</p>
- <p class="spl-note" id="meta">Loading <a href="/bench.json">bench.json</a>...</p>
- <div style="overflow-x:auto">
- <table class="spl-table" id="tbl">
- <thead>
- <tr>
- <th>File</th>
- <th>Raw</th>
- <th>PCC</th>
- <th>gzip-9</th>
- <th>brotli-11</th>
- <th>Method</th>
- <th>Encode</th>
- <th>OK</th>
- </tr>
- </thead>
- <tbody></tbody>
- </table>
- </div>
- <noscript>
- <table class="spl-table">
- <caption>Static snapshot of bench.json (2026-09-09, DECODE_OK 12/12) for crawlers and readers without JavaScript. Live numbers load above when JavaScript runs.</caption>
- <thead>
- <tr>
- <th>File</th>
- <th>Raw</th>
- <th>PCC</th>
- <th>gzip-9</th>
- <th>brotli-11</th>
- <th>Method</th>
- <th>Encode ms</th>
- <th>OK</th>
- </tr>
- </thead>
- <tbody>
- <tr><td>40,000 zeros</td><td>40000</td><td>14</td><td>73</td><td>13</td><td>zeros</td><td>418</td><td>pass</td></tr>
- <tr><td>1,000,000 zeros</td><td>1000000</td><td>14</td><td>1003</td><td>14</td><td>zeros</td><td>247</td><td>pass</td></tr>
- <tr><td>Repeating English 256 KiB</td><td>262144</td><td>174</td><td>696</td><td>44</td><td>pulsar</td><td>615</td><td>pass</td></tr>
- <tr><td>Repeating JSON 128 KiB</td><td>131072</td><td>330</td><td>470</td><td>61</td><td>pulsar</td><td>380</td><td>pass</td></tr>
- <tr><td>uint32 ramp 256 KiB</td><td>262144</td><td>3546</td><td>90677</td><td>80874</td><td>pulsar</td><td>1167</td><td>pass</td></tr>
- <tr><td>Zeros then text 256 KiB</td><td>262144</td><td>207</td><td>571</td><td>42</td><td>hosted</td><td>561</td><td>pass</td></tr>
- <tr><td>Incompressible 64 KiB</td><td>65536</td><td>65542</td><td>65574</td><td>65540</td><td>store</td><td>521</td><td>pass</td></tr>
- <tr><td>dickens first 1 MiB</td><td>1048576</td><td>293096</td><td>388949</td><td>305265</td><td>pulsar</td><td>10606</td><td>pass</td></tr>
- <tr><td>xml first 1 MiB</td><td>1048576</td><td>110890</td><td>147473</td><td>119727</td><td>pulsar</td><td>3002</td><td>pass</td></tr>
- <tr><td>ooffice first 1 MiB</td><td>1048576</td><td>526967</td><td>582532</td><td>488479</td><td>pulsar</td><td>18148</td><td>pass</td></tr>
- <tr><td>mr first 1 MiB</td><td>1048576</td><td>245283</td><td>346418</td><td>271989</td><td>pulsar</td><td>15410</td><td>pass</td></tr>
- <tr><td>dickens first 4 MiB</td><td>4194304</td><td>1218424</td><td>1579518</td><td>1194154</td><td>pulsar</td><td>105858</td><td>pass</td></tr>
- </tbody>
- </table>
- </noscript>
- <p class="spl-note">Zeros become 8 bytes. Incompressible input is stored as-is so it does not grow. Full Silesia does not fit in one request.</p>
- <p class="spl-actions">
- <a class="spl-btn spl-btn-dark" href="/pcc">PCC</a>
- <a class="spl-btn spl-btn-line" href="/bench.json">bench.json</a>
- <a class="spl-btn spl-btn-line" href="/docs">API</a>
- </p>
- <p class="spl-note"><span>(c) 2026 Slid Phi Labs, Inc. All rights reserved.</span></p>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">Bench | live host</p>
+    <h1>Compression, measured.</h1>
+    <p class="lede">These numbers come from the live machine: <code>POST /api/compress</code>, then <code>POST /api/decompress</code>. Every keep restores. gzip-9 and brotli-11 ran on the same bytes as opponents - they are not what we ship. Requests are capped at 4 MiB. Silesia rows are the first N bytes of those files, not the official 12-file total. Not a #1 claim.</p>
+    <p class="spl-note" id="meta">Loading <a href="/bench.json">bench.json</a>...</p>
+    <div style="overflow-x:auto">
+      <table class="spl-table" id="tbl">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Raw</th>
+            <th>PCC</th>
+            <th>gzip-9</th>
+            <th>brotli-11</th>
+            <th>Method</th>
+            <th>Encode</th>
+            <th>OK</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <noscript>
+      <table class="spl-table">
+        <caption>Static snapshot of bench.json (2026-09-09, DECODE_OK 12/12) for crawlers and readers without JavaScript. Live numbers load above when JavaScript runs.</caption>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Raw</th>
+            <th>PCC</th>
+            <th>gzip-9</th>
+            <th>brotli-11</th>
+            <th>Method</th>
+            <th>Encode ms</th>
+            <th>OK</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>40,000 zeros</td><td>40000</td><td>14</td><td>73</td><td>13</td><td>zeros</td><td>418</td><td>pass</td></tr>
+          <tr><td>1,000,000 zeros</td><td>1000000</td><td>14</td><td>1003</td><td>14</td><td>zeros</td><td>247</td><td>pass</td></tr>
+          <tr><td>Repeating English 256 KiB</td><td>262144</td><td>174</td><td>696</td><td>44</td><td>pulsar</td><td>615</td><td>pass</td></tr>
+          <tr><td>Repeating JSON 128 KiB</td><td>131072</td><td>330</td><td>470</td><td>61</td><td>pulsar</td><td>380</td><td>pass</td></tr>
+          <tr><td>uint32 ramp 256 KiB</td><td>262144</td><td>3546</td><td>90677</td><td>80874</td><td>pulsar</td><td>1167</td><td>pass</td></tr>
+          <tr><td>Zeros then text 256 KiB</td><td>262144</td><td>207</td><td>571</td><td>42</td><td>hosted</td><td>561</td><td>pass</td></tr>
+          <tr><td>Incompressible 64 KiB</td><td>65536</td><td>65542</td><td>65574</td><td>65540</td><td>store</td><td>521</td><td>pass</td></tr>
+          <tr><td>dickens first 1 MiB</td><td>1048576</td><td>293096</td><td>388949</td><td>305265</td><td>pulsar</td><td>10606</td><td>pass</td></tr>
+          <tr><td>xml first 1 MiB</td><td>1048576</td><td>110890</td><td>147473</td><td>119727</td><td>pulsar</td><td>3002</td><td>pass</td></tr>
+          <tr><td>ooffice first 1 MiB</td><td>1048576</td><td>526967</td><td>582532</td><td>488479</td><td>pulsar</td><td>18148</td><td>pass</td></tr>
+          <tr><td>mr first 1 MiB</td><td>1048576</td><td>245283</td><td>346418</td><td>271989</td><td>pulsar</td><td>15410</td><td>pass</td></tr>
+          <tr><td>dickens first 4 MiB</td><td>4194304</td><td>1218424</td><td>1579518</td><td>1194154</td><td>pulsar</td><td>105858</td><td>pass</td></tr>
+        </tbody>
+      </table>
+    </noscript>
+    <p class="spl-note">Zeros become 8 bytes. Incompressible input is stored as-is so it does not grow. Full Silesia does not fit in one request.</p>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="/pcc">PCC</a>
+      <a class="spl-btn spl-btn-line" href="/bench.json">bench.json</a>
+      <a class="spl-btn spl-btn-line" href="/docs">API</a>
+    </p>
+  <p class="spl-note"><span>(c) 2026 Slid Phi Labs, Inc. All rights reserved.</span></p>
 </main>
- <script src="/assets/chrome.js?v=51" defer></script>
- <script>
- function fmt(n) {
- if (n == null) return "-";
- return Number(n).toLocaleString("en-US");
- }
- function ratio(p, r) {
- if (!p || !r) return "";
- return (p / r).toFixed(3);
- }
- fetch("/bench.json", { cache: "no-store" })
- .then((r) => r.json())
- .then((j) => {
- const meta = document.getElementById("meta");
- meta.textContent = (j.at || "") + " | " + (j.origin || "") + " | cap " + fmt(j.cap_bytes) + " bytes | DECODE_OK " + j.decode_ok + "/" + j.n;
- const tb = document.querySelector("#tbl tbody");
- tb.innerHTML = "";
- for (const row of j.rows || []) {
- const h = row.hosted || {};
- const g = row.gzip9 || {};
- const b = row.brotli11 || {};
- const tr = document.createElement("tr");
- const cells = [
- row.label + (row.note && row.kind === "silesia-slice" ? " *" : ""),
- fmt(row.raw_bytes),
- h.ok ? fmt(h.packed_bytes) + " (" + ratio(h.packed_bytes, row.raw_bytes) + ")" : (h.error || "fail"),
- fmt(g.packed_bytes) + " (" + ratio(g.packed_bytes, row.raw_bytes) + ")",
- fmt(b.packed_bytes) + " (" + ratio(b.packed_bytes, row.raw_bytes) + ")",
- h.method || "-",
- h.encode_ms != null ? h.encode_ms + " ms" : "-",
- h.decode_ok ? "DECODE_OK" : "no",
- ];
- cells.forEach((c, i) => {
- const td = document.createElement("td");
- td.textContent = c;
- if (i === 2 && h.ok && h.packed_bytes <= (g.packed_bytes || Infinity) && h.packed_bytes <= (b.packed_bytes || Infinity)) td.className = "win";
- tr.appendChild(td);
- });
- tb.appendChild(tr);
- }
- })
- .catch((e) => {
- document.getElementById("meta").textContent = "Could not load bench.json: " + e;
- document.getElementById("meta").classList.add("err");
- });
- </script>
+  <script src="/assets/chrome.js?v=51" defer></script>
+  <script>
+    function fmt(n) {
+      if (n == null) return "-";
+      return Number(n).toLocaleString("en-US");
+    }
+    function ratio(p, r) {
+      if (!p || !r) return "";
+      return (p / r).toFixed(3);
+    }
+    fetch("/bench.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => {
+        const meta = document.getElementById("meta");
+        meta.textContent = (j.at || "") + " | " + (j.origin || "") + " | cap " + fmt(j.cap_bytes) + " bytes | DECODE_OK " + j.decode_ok + "/" + j.n;
+        const tb = document.querySelector("#tbl tbody");
+        tb.innerHTML = "";
+        for (const row of j.rows || []) {
+          const h = row.hosted || {};
+          const g = row.gzip9 || {};
+          const b = row.brotli11 || {};
+          const tr = document.createElement("tr");
+          const cells = [
+            row.label + (row.note && row.kind === "silesia-slice" ? " *" : ""),
+            fmt(row.raw_bytes),
+            h.ok ? fmt(h.packed_bytes) + " (" + ratio(h.packed_bytes, row.raw_bytes) + ")" : (h.error || "fail"),
+            fmt(g.packed_bytes) + " (" + ratio(g.packed_bytes, row.raw_bytes) + ")",
+            fmt(b.packed_bytes) + " (" + ratio(b.packed_bytes, row.raw_bytes) + ")",
+            h.method || "-",
+            h.encode_ms != null ? h.encode_ms + " ms" : "-",
+            h.decode_ok ? "DECODE_OK" : "no",
+          ];
+          cells.forEach((c, i) => {
+            const td = document.createElement("td");
+            td.textContent = c;
+            if (i === 2 && h.ok && h.packed_bytes <= (g.packed_bytes || Infinity) && h.packed_bytes <= (b.packed_bytes || Infinity)) td.className = "win";
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        }
+      })
+      .catch((e) => {
+        document.getElementById("meta").textContent = "Could not load bench.json: " + e;
+        document.getElementById("meta").classList.add("err");
+      });
+  </script>
 </body>
 </html>

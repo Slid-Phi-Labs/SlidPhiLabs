@@ -17,23 +17,23 @@ Machine table: `llm/compression-matrix.json`.
 ## Rules by customer dataset
 
 - **Legal, legislative, XML/doc archives** -> TNSSRC. It beats xz
- (4.53 vs 4.81) and everything else by a mile. Grant-gated ($369/yr tnssrc-grant; founding $190 first 10; 3+ $390).
+  (4.53 vs 4.81) and everything else by a mile. Grant-gated ($369/yr tnssrc-grant; founding $190 first 10; 3+ $390).
 - **Market data, ticks, order books, logs** -> xz if they insist on
- free; TNSSRC (17.86) if they buy; served PCC (18.66, beats gzip
- 20.85) for pay-as-you-go without a grant.
+  free; TNSSRC (17.86) if they buy; served PCC (18.66, beats gzip
+  20.85) for pay-as-you-go without a grant.
 - **Medical, EHR, epi tables** -> TNSSRC (9.37); xz (7.30) the free
- runner-up. Served PCC trails here - say so.
+  runner-up. Served PCC trails here - say so.
 - **Live streams** -> trustream, the ONLY fit. 4 KiB tiles, zeros and
- ramps shrink, everything else stores, never expands past framing.
+  ramps shrink, everything else stores, never expands past framing.
 - **Integer telemetry / sequences** -> ZRW. Never bytes - it expands them.
 - **Zero-fill / sparse** -> T_ZERO, 8 bytes, free demo.
 - **Unknown bytes, no license, instant** -> served PCC (1 GB free/IP,
- then $0.25/GB) or local pulsar (GPLv3).
+  then $0.25/GB) or local pulsar (GPLv3).
 
 ## Never say
 
 - xz parity for any lab algorithm (xz wins fin + med).
 - Ratios for corpora not in the table above.
 - Anything about licensed internals (T_SPARSE coefficients,
- Continuous-1088, CDDG tuning). Price the grant instead.
+  Continuous-1088, CDDG tuning). Price the grant instead.
 - "10x" or "#1" - the verse's own benchmark doc refuses these.

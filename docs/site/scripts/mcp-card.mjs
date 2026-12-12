@@ -27,14 +27,14 @@ writeFileSync(join(site, ".well-known", "mcp", "server-card.json"),
  JSON.stringify(SERVER_CARD, null, 2) + "\n");
 
 const countsLine =
- `<p><strong>${TOOLS.length} tools</strong> | ` +
- `<strong>${CATALOGS.length} catalogs</strong> | ` +
- `<strong>${COMMERCE.length} commerce tools</strong> | ` +
- `<strong>0 steps to start</strong></p>`;
+  `<p><strong>${TOOLS.length} tools</strong> | ` +
+  `<strong>${CATALOGS.length} catalogs</strong> | ` +
+  `<strong>${COMMERCE.length} commerce tools</strong> | ` +
+  `<strong>0 steps to start</strong></p>`;
 const page = join(site, "mcp-service.html");
 const html = readFileSync(page, "utf8");
 const countsRe =
- /\s*<p><strong>\d+ tools<\/strong> | <strong>\d+ catalogs<\/strong> | <strong>\d+ commerce tools<\/strong> | <strong>0 steps to start<\/strong><\/p>/;
+  /\s*<p><strong>\d+ tools<\/strong> | <strong>\d+ catalogs<\/strong> | <strong>\d+ commerce tools<\/strong> | <strong>0 steps to start<\/strong><\/p>/;
 if (!countsRe.test(html)) {
  console.error("counts line not found in mcp-service.html");
  process.exit(1);

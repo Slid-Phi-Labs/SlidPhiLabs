@@ -18,7 +18,7 @@ and keep transcripts and notes without being asked twice.
 2. **Scope is the charter.** `/act` runs only palette commands;
  anything else refuses with the in-scope list.
 3. **Writes ask first.** approve/merge/deploy/publish/draft/sweep need
- an inline YES - on top of the runners' own --by/--confirm gates.
+   an inline YES - on top of the runners' own --by/--confirm gates.
 4. **Voice is optional.** Missing key or audio libs degrade to text
  with an honest reason, never a crash.
 5. **Everything is written down.** Transcripts per session, notes on

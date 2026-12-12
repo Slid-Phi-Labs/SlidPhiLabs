@@ -40,29 +40,29 @@ def main() -> None:
  seat_a = bytes(SigningKey.generate())
  seat_b = bytes(SigningKey.generate())
 
- # arm: cuni-check - one envelope verifies offline, verdict present
- trail = receipts.CrewTrail(tmp / "trail.jsonl", iss_priv,
- key_id="ex:issuer",
- audit_id="cuni-arms/example",
- issuer_did="did:agent-rider:example")
- env1 = P.emit_to_trail(trail, "run.started", seat_a, job="ex-check")
- r1 = verify_envelope(env1, issuer_pubkey=iss_pub)
- check("cuni-check: envelope verifies, verdict=%s" % r1["verdict"],
- r1["envelope_valid"] and r1["verdict"] == "RECORDED")
+    # arm: cuni-check - one envelope verifies offline, verdict present
+    trail = receipts.CrewTrail(tmp / "trail.jsonl", iss_priv,
+                               key_id="ex:issuer",
+                               audit_id="cuni-arms/example",
+                               issuer_did="did:agent-rider:example")
+    env1 = P.emit_to_trail(trail, "run.started", seat_a, job="ex-check")
+    r1 = verify_envelope(env1, issuer_pubkey=iss_pub)
+    check("cuni-check: envelope verifies, verdict=%s" % r1["verdict"],
+          r1["envelope_valid"] and r1["verdict"] == "RECORDED")
 
- # arm: cuni-emit + cuni-ingest - records round-trip through the trail
- env2 = P.emit_to_trail(trail, "delivery.accepted", seat_a,
- task_id="t1", artifact_sha256="ab" * 32)
- env3 = P.emit_to_trail(trail, "pedia.pulled", seat_b,
- query_sha256="ab" * 32, result_sha256="cd" * 32)
- ok = all(verify_envelope(e, issuer_pubkey=iss_pub)["envelope_valid"]
- for e in (env2, env3))
- check("cuni-emit/ingest: 2 more envelopes verify", ok)
+    # arm: cuni-emit + cuni-ingest - records round-trip through the trail
+    env2 = P.emit_to_trail(trail, "delivery.accepted", seat_a,
+                           task_id="t1", artifact_sha256="ab" * 32)
+    env3 = P.emit_to_trail(trail, "pedia.pulled", seat_b,
+                           query_sha256="ab" * 32, result_sha256="cd" * 32)
+    ok = all(verify_envelope(e, issuer_pubkey=iss_pub)["envelope_valid"]
+             for e in (env2, env3))
+    check("cuni-emit/ingest: 2 more envelopes verify", ok)
 
- # arm: cuni-seats - distinct seat key ids in the chamber trail
- seats = sorted({e["tool_receipt"]["signer_pubkey"]
- for e in (env1, env2, env3)})
- check("cuni-seats: 2 seat key ids listed", len(seats) == 2)
+    # arm: cuni-seats - distinct seat key ids in the chamber trail
+    seats = sorted({e["tool_receipt"]["signer_pubkey"]
+                    for e in (env1, env2, env3)})
+    check("cuni-seats: 2 seat key ids listed", len(seats) == 2)
 
  # golden receipt shipped with the product docs
  golden = json.loads(GOLDEN.read_text())

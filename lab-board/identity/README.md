@@ -33,11 +33,11 @@ and backup/restore live at the ledger layer (`@slidphi/db`), not here.
 ## See also
 
 - [`@slidphi/db`](../monorepo/packages/db/README.md) - Postgres ledger
- schema for filed identities and receipts (revocation lives there).
+  schema for filed identities and receipts (revocation lives there).
 - [`@slidphi/sdk`](../monorepo/packages/sdk/README.md) - monorepo facade
- re-exporting this issuer/verifier with observability receipts.
+  re-exporting this issuer/verifier with observability receipts.
 - [`@slidphi/rider-api`](../monorepo/apps/rider-api/README.md) - rider
- package surface with the never-throws safe verifier.
+  package surface with the never-throws safe verifier.
 
 ## License
 

@@ -81,16 +81,16 @@ def _post_json(url: str, body: dict[str, Any], timeout: float = 120.0) -> dict[s
 
 
 def health(base_url: str | None = None, timeout: float = 5.0) -> dict[str, Any]:
- """Probe Ollama tags (or OpenAI models). Does not invent readiness."""
- host = (base_url or os.environ.get("SLID_LLM_URL") or "http://127.0.0.1:11434").rstrip("/")
- try:
- req = urllib.request.Request(f"{host}/api/tags", headers=_headers(), method="GET")
- with urllib.request.urlopen(req, timeout=timeout) as resp:
- data = json.loads(resp.read().decode("utf-8"))
- names = [m.get("name") for m in (data.get("models") or []) if isinstance(m, dict)]
- return {"ok": True, "host": host, "models": names}
- except Exception as exc: # noqa: BLE001 - surface honest down
- return {"ok": False, "host": host, "error": str(exc)}
+    """Probe Ollama tags (or OpenAI models). Does not invent readiness."""
+    host = (base_url or os.environ.get("SLID_LLM_URL") or "http://127.0.0.1:11434").rstrip("/")
+    try:
+        req = urllib.request.Request(f"{host}/api/tags", headers=_headers(), method="GET")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        names = [m.get("name") for m in (data.get("models") or []) if isinstance(m, dict)]
+        return {"ok": True, "host": host, "models": names}
+    except Exception as exc:  # noqa: BLE001 - surface honest down
+        return {"ok": False, "host": host, "error": str(exc)}
 
 
 def chat(

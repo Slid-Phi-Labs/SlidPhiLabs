@@ -142,257 +142,257 @@ footer .legal img{width:28px;height:28px;border-radius:50%;object-fit:cover;bord
 </head>
 <body>
 <header class="site-nav" role="banner">
- <div class="inner">
- <a class="brand" href="/" aria-label="Slid Phi Labs home">
- <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
- <span>Slid Phi Labs</span>
- </a>
- <nav class="nav-links" aria-label="Primary">
- <a href="/">Home</a>
- <a href="/products">Products</a>
- <a href="/pricing">Pricing</a>
- <a href="/box">Try</a>
- <a href="/pay">Pay</a>
- </nav>
- <div class="nav-cta">
- <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year">Chamber Year | $200</a>
- <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
- </div>
- </div>
+  <div class="inner">
+    <a class="brand" href="/" aria-label="Slid Phi Labs home">
+      <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
+      <span>Slid Phi Labs</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/box">Try</a>
+      <a href="/pay">Pay</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year">Chamber Year | $200</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
 </header>
 <div class="wrap">
- <div class="access-hero">
- <img class="access-poster" src="/assets/brand/sp-icon-192.png" width="100" height="100" alt="Slid Phi Labs"/>
- <div>
- <div class="badge">After pay | claim the entitlement you bought</div>
- <p class="ribbon">Not a dump. Not a second product.</p>
- <h1>Access</h1>
- <p class="note" style="margin-bottom:0">Pay for a lab seat - Chamber, PCC, Agent-Rider, Lab Pass - then this page opens what you bought. Support: <code>corey@slidphilabs.com</code>.</p>
- </div>
- </div>
+  <div class="access-hero">
+    <img class="access-poster" src="/assets/brand/sp-icon-192.png" width="100" height="100" alt="Slid Phi Labs"/>
+    <div>
+      <div class="badge">After pay | claim the entitlement you bought</div>
+      <p class="ribbon">Not a dump. Not a second product.</p>
+      <h1>Access</h1>
+      <p class="note" style="margin-bottom:0">Pay for a lab seat - Chamber, PCC, Agent-Rider, Lab Pass - then this page opens what you bought. Support: <code>corey@slidphilabs.com</code>.</p>
+    </div>
+  </div>
 
- <div class="step" style="border-color:var(--border-gold);margin-bottom:20px">
- <strong>Package Access opens on payment</strong>
- Stripe (or x402 claim) verifies -> this page unlocks your package immediately.
- Download entitlement JSON + open the package guide. Email
- <a href="mailto:corey@slidphilabs.com?subject=SUPPORT">corey@slidphilabs.com</a>
- only if you need human support. SoT: <a href="/pricing.json">pricing.json</a>.
- </div>
+  <div class="step" style="border-color:var(--border-gold);margin-bottom:20px">
+    <strong>Package Access opens on payment</strong>
+    Stripe (or x402 claim) verifies -> this page unlocks your package immediately.
+    Download entitlement JSON + open the package guide. Email
+    <a href="mailto:corey@slidphilabs.com?subject=SUPPORT">corey@slidphilabs.com</a>
+    only if you need human support. SoT: <a href="/pricing.json">pricing.json</a>.
+  </div>
 
- <div id="status-card" role="status">
- <div class="status-label" id="status-label">Session</div>
- <h2 id="status-title">Checking...</h2>
- <p class="note" id="status-body" style="margin-bottom:0"></p>
- <div class="deliver-box" id="deliver-box"></div>
- <div class="meta-row" id="meta-row"></div>
- <div class="links" id="status-actions" style="margin-top:16px"></div>
- </div>
+  <div id="status-card" role="status">
+    <div class="status-label" id="status-label">Session</div>
+    <h2 id="status-title">Checking...</h2>
+    <p class="note" id="status-body" style="margin-bottom:0"></p>
+    <div class="deliver-box" id="deliver-box"></div>
+    <div class="meta-row" id="meta-row"></div>
+    <div class="links" id="status-actions" style="margin-top:16px"></div>
+  </div>
 
- <h2>How it works</h2>
- <div class="step"><span class="num">1</span><strong>Buy on Stripe</strong>
- Checkout with your email. Prefer success URL back here with <code>session={CHECKOUT_SESSION_ID}</code>.
- </div>
- <div class="step"><span class="num">2</span><strong>We confirm payment</strong>
- Stripe session verify matches session -> product (metadata or amount heuristic).
- </div>
- <div class="step"><span class="num">3</span><strong>Package Access opens</strong>
- Payment confirmed -> this page unlocks your package: entitlement JSON, install guide, SDK links.
- Email corey@ is <em>support</em> only - not required to open the package.
- </div>
+  <h2>How it works</h2>
+  <div class="step"><span class="num">1</span><strong>Buy on Stripe</strong>
+    Checkout with your email. Prefer success URL back here with <code>session={CHECKOUT_SESSION_ID}</code>.
+  </div>
+  <div class="step"><span class="num">2</span><strong>We confirm payment</strong>
+    Stripe session verify matches session -> product (metadata or amount heuristic).
+  </div>
+  <div class="step"><span class="num">3</span><strong>Package Access opens</strong>
+    Payment confirmed -> this page unlocks your package: entitlement JSON, install guide, SDK links.
+    Email corey@ is <em>support</em> only - not required to open the package.
+  </div>
 
- <h2 id="interim">Already paid?</h2>
- <div class="step"><span class="num">1</span><strong>Open Access with your session</strong>
- <code>/access?product=tru8-year&amp;session=cs_...</code> (from Stripe redirect) or paste session id.
- Package Access opens when payment verifies - download entitlement + pack guide.
- </div>
- <div class="step"><span class="num">2</span><strong>Install from the open pack</strong>
- Chamber SDK + product pack docs. Closed residual still not a public dump URL.
- </div>
- <div class="step"><span class="num">3</span><strong>Stuck? Support only</strong>
- <a href="mailto:corey@slidphilabs.com?subject=SUPPORT">corey@slidphilabs.com</a> subject <code>SUPPORT</code> + SKU + session.
- </div>
+  <h2 id="interim">Already paid?</h2>
+  <div class="step"><span class="num">1</span><strong>Open Access with your session</strong>
+    <code>/access?product=tru8-year&amp;session=cs_...</code> (from Stripe redirect) or paste session id.
+    Package Access opens when payment verifies - download entitlement + pack guide.
+  </div>
+  <div class="step"><span class="num">2</span><strong>Install from the open pack</strong>
+    Chamber SDK + product pack docs. Closed residual still not a public dump URL.
+  </div>
+  <div class="step"><span class="num">3</span><strong>Stuck? Support only</strong>
+    <a href="mailto:corey@slidphilabs.com?subject=SUPPORT">corey@slidphilabs.com</a> subject <code>SUPPORT</code> + SKU + session.
+  </div>
 
- <h2>Products -> deliverables</h2>
- <div class="product-grid" id="product-grid"></div>
+  <h2>Products -> deliverables</h2>
+  <div class="product-grid" id="product-grid"></div>
 
- <h2>Not purchased yet?</h2>
- <div class="links">
- <a class="btn btn-gold" href="/pay?sku=chamber-year">Chamber Year | $200</a>
- <a class="btn btn-primary" href="/pay?sku=pcc-pro-year">PCC Pro year | $250</a>
- <a class="btn btn-teal" href="/pay?sku=rider-solo">Rider | from $12</a>
- <a class="btn btn-ghost" href="/pricing">Full price list</a>
- </div>
+  <h2>Not purchased yet?</h2>
+  <div class="links">
+    <a class="btn btn-gold" href="/pay?sku=chamber-year">Chamber Year | $200</a>
+    <a class="btn btn-primary" href="/pay?sku=pcc-pro-year">PCC Pro year | $250</a>
+    <a class="btn btn-teal" href="/pay?sku=rider-solo">Rider | from $12</a>
+    <a class="btn btn-ghost" href="/pricing">Full price list</a>
+  </div>
 
- <h2>Primary loop</h2>
- <p class="note">Try 24 hours on /box -> pay a seat on /pay -> this page opens Access. SoT: <a href="/pricing.json">pricing.json</a>.</p>
+  <h2>Primary loop</h2>
+  <p class="note">Try 24 hours on /box -> pay a seat on /pay -> this page opens Access. SoT: <a href="/pricing.json">pricing.json</a>.</p>
 
- <footer>
- <div class="lockup">
- <img src="/assets/brand/sp-icon-192.png" width="44" height="44" alt="Slid Phi Labs logo"/>
- <div>
- <p class="tag">Impressive Compression..... see for yourself</p>
- <p>SLID-PHI LABS | <a href="/">Home</a> | <a href="/license">License</a> | <a href="/demos">Demos</a></p>
- </div>
- </div>
- <p class="contact-line">
- One email:
- <a href="mailto:corey@slidphilabs.com?subject=PACKAGE%20ACCESS">corey@slidphilabs.com</a>
- | subject <code>PACKAGE ACCESS</code>
- </p>
- <div class="legal">
- <img src="/assets/brand/sp-icon-192.png" width="28" height="28" alt=""/>
- <span>(c) 2026 Slid Phi Labs, Inc. All rights reserved.</span>
- </div>
- 
- <p class="note agentic-marketing" style="margin-top:12px;font-size:0.9rem">
- <strong style="color:var(--teal-bright,#0f766e)">Agents:</strong>
- <a href="/api/agent"><code>GET /api/agent</code></a>
- | <a href="/agents.json">agents.json</a>
- | <a href="/agents.txt">agents.txt</a>
- | <a href="/llms.txt">llms.txt</a>
- - x402 USDC on <strong>Solana</strong> or <strong>Base</strong> mainnet (<code>X-PAYMENT</code>).
- </p>
+  <footer>
+    <div class="lockup">
+      <img src="/assets/brand/sp-icon-192.png" width="44" height="44" alt="Slid Phi Labs logo"/>
+      <div>
+        <p class="tag">Impressive Compression..... see for yourself</p>
+        <p>SLID-PHI LABS | <a href="/">Home</a> | <a href="/license">License</a> | <a href="/demos">Demos</a></p>
+      </div>
+    </div>
+    <p class="contact-line">
+      One email:
+      <a href="mailto:corey@slidphilabs.com?subject=PACKAGE%20ACCESS">corey@slidphilabs.com</a>
+      | subject <code>PACKAGE ACCESS</code>
+    </p>
+    <div class="legal">
+      <img src="/assets/brand/sp-icon-192.png" width="28" height="28" alt=""/>
+      <span>(c) 2026 Slid Phi Labs, Inc. All rights reserved.</span>
+    </div>
+  
+    <p class="note agentic-marketing" style="margin-top:12px;font-size:0.9rem">
+      <strong style="color:var(--teal-bright,#0f766e)">Agents:</strong>
+      <a href="/api/agent"><code>GET /api/agent</code></a>
+      | <a href="/agents.json">agents.json</a>
+      | <a href="/agents.txt">agents.txt</a>
+      | <a href="/llms.txt">llms.txt</a>
+      - x402 USDC on <strong>Solana</strong> or <strong>Base</strong> mainnet (<code>X-PAYMENT</code>).
+    </p>
 
  </footer>
 </div>
 <script>
 (function () {
- const FULFILL = 'corey@slidphilabs.com';
- const CATALOG = {
- 'chamber-year': {
- name: 'Chamber | annual seat',
- price: '$200/year',
- champ: true,
- deliver: 'Two-key JSON seal for one year. Not a compressor.',
- buy: '/pay?sku=chamber-year',
- blurb: 'JSON seal',
- },
- 'chamber-month': {
- name: 'Chamber | monthly seat',
- price: '$20/month',
- deliver: 'Two-key JSON seal for one calendar month.',
- buy: '/pay?sku=chamber-month',
- blurb: 'JSON seal',
- },
- 'chamber-day': {
- name: 'Chamber | 24-hour try',
- price: '24-hour try',
- deliver: 'Two-key JSON seal for 24 hours.',
- buy: '/pay?sku=chamber-day',
- blurb: 'JSON seal',
- },
- 'gc-year': {
- name: 'PCC Pro | annual',
- price: '$790/year',
- champ: true,
- deliver: 'Lossless compressor through your tools for one year. Engine stays in the lab.',
- buy: '/pay?sku=pcc-pro-year',
- blurb: 'Compressor',
- },
- 'gc-month': {
- name: 'PCC | monthly compressor seat',
- price: '$25/month',
- deliver: 'Lossless compressor through your tools for one calendar month.',
- buy: '/pay?sku=pcc-pro',
- blurb: 'Compressor',
- },
- 'gc-day': {
- name: 'PCC meter',
- price: '$0.25/GB after 1 GB once per address',
- deliver: 'Lossless compressor through your tools for 24 hours.',
- buy: '/pay?sku=pcc-day',
- blurb: 'Compressor',
- },
- 'rider-solo': {
- name: 'Rider | Solo',
- price: '$12/mo',
- champ: true,
- deliver: 'Signed agent identity L0-L4. Solo tier.',
- buy: '/pay?sku=rider-solo',
- blurb: 'Identity',
- },
- 'rider-bundle': {
- name: 'Rider | Team',
- price: '$49/mo',
- deliver: 'Signed agent identity L0-L4. Team tier. (legacy sku rider-bundle -> rider-team)',
- buy: '/pay?sku=rider-team',
- blurb: 'Identity',
- },
- 'rider-crew': {
- name: 'Rider | Team',
- price: '$49/mo',
- deliver: 'Signed agent identity L0-L4. Team tier. (legacy sku rider-crew -> rider-team)',
- buy: '/pay?sku=rider-team',
- blurb: 'Identity',
- },
- 'rider-shop': {
- name: 'Rider | Fleet',
- price: '$199/mo',
- deliver: 'Signed agent identity L0-L4. Fleet tier. (legacy sku rider-shop -> rider-fleet)',
- buy: '/pay?sku=rider-fleet',
- blurb: 'Identity',
- },
- 'rider-fleet': {
- name: 'Rider | Fleet',
- price: '$199/mo',
- deliver: 'Signed agent identity L0-L4. Fleet tier.',
- buy: '/pay?sku=rider-fleet',
- blurb: 'Identity',
- },
- 'rider-team': {
- name: 'Rider | Team',
- price: '$49/mo',
- deliver: 'Signed agent identity L0-L4. Team tier.',
- buy: '/pay?sku=rider-team',
- blurb: 'Identity',
- },
- 'lab-pass': {
- name: 'Lab Pass | annual',
- price: '$899/year',
- champ: true,
- deliver: 'Chamber + Rider Solo + PSI Meter + Warrant for 365 days.',
- buy: '/pay?sku=lab-pass',
- blurb: 'Bundle',
- },
- 'cuni-exception': {
- name: 'CuNi | closed-app exception',
- price: '$490/year',
- deliver: 'CuNi closed-app exception: one closed product, one year.',
- buy: '/pay?sku=cuni-exception',
- blurb: 'Language exception',
- },
- 'consulting': {
- name: 'Consulting',
- price: '$350',
- deliver: 'Two hours of lab time.',
- buy: '/pay?sku=consulting',
- blurb: 'Scoped session',
- },
- 'oss-support': {
- name: 'OSS support',
- price: '$199',
- deliver: 'Commercial support for an already-public library.',
- buy: '/pay?sku=oss-support',
- blurb: 'Public libraries',
- },
- };
+  const FULFILL = 'corey@slidphilabs.com';
+  const CATALOG = {
+    'chamber-year': {
+      name: 'Chamber | annual seat',
+      price: '$200/year',
+      champ: true,
+      deliver: 'Two-key JSON seal for one year. Not a compressor.',
+      buy: '/pay?sku=chamber-year',
+      blurb: 'JSON seal',
+    },
+    'chamber-month': {
+      name: 'Chamber | monthly seat',
+      price: '$20/month',
+      deliver: 'Two-key JSON seal for one calendar month.',
+      buy: '/pay?sku=chamber-month',
+      blurb: 'JSON seal',
+    },
+    'chamber-day': {
+      name: 'Chamber | 24-hour try',
+      price: '24-hour try',
+      deliver: 'Two-key JSON seal for 24 hours.',
+      buy: '/pay?sku=chamber-day',
+      blurb: 'JSON seal',
+    },
+    'gc-year': {
+      name: 'PCC Pro | annual',
+      price: '$790/year',
+      champ: true,
+      deliver: 'Lossless compressor through your tools for one year. Engine stays in the lab.',
+      buy: '/pay?sku=pcc-pro-year',
+      blurb: 'Compressor',
+    },
+    'gc-month': {
+      name: 'PCC | monthly compressor seat',
+      price: '$25/month',
+      deliver: 'Lossless compressor through your tools for one calendar month.',
+      buy: '/pay?sku=pcc-pro',
+      blurb: 'Compressor',
+    },
+    'gc-day': {
+      name: 'PCC meter',
+      price: '$0.25/GB after 1 GB once per address',
+      deliver: 'Lossless compressor through your tools for 24 hours.',
+      buy: '/pay?sku=pcc-day',
+      blurb: 'Compressor',
+    },
+    'rider-solo': {
+      name: 'Rider | Solo',
+      price: '$12/mo',
+      champ: true,
+      deliver: 'Signed agent identity L0-L4. Solo tier.',
+      buy: '/pay?sku=rider-solo',
+      blurb: 'Identity',
+    },
+    'rider-bundle': {
+      name: 'Rider | Team',
+      price: '$49/mo',
+      deliver: 'Signed agent identity L0-L4. Team tier. (legacy sku rider-bundle -> rider-team)',
+      buy: '/pay?sku=rider-team',
+      blurb: 'Identity',
+    },
+    'rider-crew': {
+      name: 'Rider | Team',
+      price: '$49/mo',
+      deliver: 'Signed agent identity L0-L4. Team tier. (legacy sku rider-crew -> rider-team)',
+      buy: '/pay?sku=rider-team',
+      blurb: 'Identity',
+    },
+    'rider-shop': {
+      name: 'Rider | Fleet',
+      price: '$199/mo',
+      deliver: 'Signed agent identity L0-L4. Fleet tier. (legacy sku rider-shop -> rider-fleet)',
+      buy: '/pay?sku=rider-fleet',
+      blurb: 'Identity',
+    },
+    'rider-fleet': {
+      name: 'Rider | Fleet',
+      price: '$199/mo',
+      deliver: 'Signed agent identity L0-L4. Fleet tier.',
+      buy: '/pay?sku=rider-fleet',
+      blurb: 'Identity',
+    },
+    'rider-team': {
+      name: 'Rider | Team',
+      price: '$49/mo',
+      deliver: 'Signed agent identity L0-L4. Team tier.',
+      buy: '/pay?sku=rider-team',
+      blurb: 'Identity',
+    },
+    'lab-pass': {
+      name: 'Lab Pass | annual',
+      price: '$899/year',
+      champ: true,
+      deliver: 'Chamber + Rider Solo + PSI Meter + Warrant for 365 days.',
+      buy: '/pay?sku=lab-pass',
+      blurb: 'Bundle',
+    },
+    'cuni-exception': {
+      name: 'CuNi | closed-app exception',
+      price: '$490/year',
+      deliver: 'CuNi closed-app exception: one closed product, one year.',
+      buy: '/pay?sku=cuni-exception',
+      blurb: 'Language exception',
+    },
+    'consulting': {
+      name: 'Consulting',
+      price: '$350',
+      deliver: 'Two hours of lab time.',
+      buy: '/pay?sku=consulting',
+      blurb: 'Scoped session',
+    },
+    'oss-support': {
+      name: 'OSS support',
+      price: '$199',
+      deliver: 'Commercial support for an already-public library.',
+      buy: '/pay?sku=oss-support',
+      blurb: 'Public libraries',
+    },
+  };
 
- const grid = document.getElementById('product-grid');
- Object.keys(CATALOG).forEach((key) => {
- if (/^(tru8|truchamber|zrw|cddg|json-chamber|try-gate|gate)/.test(key)) return;
- const p = CATALOG[key];
- const el = document.createElement('div');
- el.className = 'p-card' + (p.champ ? ' champ' : '');
- el.innerHTML =
- '<div class="name">' + p.name + '</div>' +
- '<div class="price">' + p.price + ' | <span class="mono">' + key + '</span></div>' +
- '<div class="blurb">' + p.blurb + '</div>' +
- '<div class="links" style="margin-top:6px">' +
- '<a class="btn ' + (p.champ ? 'btn-gold' : 'btn-ghost') + '" style="padding:7px 12px;font-size:.82rem" href="' + p.buy + '" target="_blank" rel="noopener">Buy</a>' +
- '<a class="btn btn-ghost" style="padding:7px 12px;font-size:.82rem" href="?product=' + key + '">Open</a>' +
- '</div>';
- grid.appendChild(el);
- });
+  const grid = document.getElementById('product-grid');
+  Object.keys(CATALOG).forEach((key) => {
+    if (/^(tru8|truchamber|zrw|cddg|json-chamber|try-gate|gate)/.test(key)) return;
+    const p = CATALOG[key];
+    const el = document.createElement('div');
+    el.className = 'p-card' + (p.champ ? ' champ' : '');
+    el.innerHTML =
+      '<div class="name">' + p.name + '</div>' +
+      '<div class="price">' + p.price + ' | <span class="mono">' + key + '</span></div>' +
+      '<div class="blurb">' + p.blurb + '</div>' +
+      '<div class="links" style="margin-top:6px">' +
+        '<a class="btn ' + (p.champ ? 'btn-gold' : 'btn-ghost') + '" style="padding:7px 12px;font-size:.82rem" href="' + p.buy + '" target="_blank" rel="noopener">Buy</a>' +
+        '<a class="btn btn-ghost" style="padding:7px 12px;font-size:.82rem" href="?product=' + key + '">Open</a>' +
+      '</div>';
+    grid.appendChild(el);
+  });
 
  const params = new URLSearchParams(location.search);
  let product = params.get('product') || params.get('purchase') || '';
@@ -447,145 +447,145 @@ footer .legal img{width:28px;height:28px;border-radius:50%;object-fit:cover;bord
 
  card.classList.add('on');
 
- if (claim) {
- card.classList.add('pending');
- label.textContent = 'Verifying x402 claim...';
- title.textContent = info ? info.name : (product || 'x402 purchase');
- body.textContent = 'Checking your x402 claim token...';
- meta.textContent = (product ? 'product=' + product + ' | ' : '') + 'claim=' + claim.slice(0, 18) + '...';
- actions.innerHTML = '';
- var claimUrl =
- '/api/access-verify?claim=' + encodeURIComponent(claim) +
- (product ? '&product=' + encodeURIComponent(product) : '');
- fetch(claimUrl)
- .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
- .then(function (_ref) {
- var j = _ref.j;
- if (j && j.ok && j.paid) {
- card.classList.remove('pending');
- card.classList.add('ok', 'paid');
- var d = j.deliverable || {};
- var sku = j.product_hint || product || '';
- label.textContent = (d.package_access === 'open' || d.instant) ? 'Package Access OPEN' : 'x402 payment confirmed';
- title.textContent = d.title || (info ? info.name : (sku || 'Purchase'));
- body.innerHTML =
- (d.summary || 'x402 claim verified.') +
- (j.order_id ? ' Order: <code>' + j.order_id + '</code>.' : '') +
- (j.email ? ' Email: <code>' + j.email + '</code>.' : '') +
- (j.tx ? ' Tx: <code>' + String(j.tx).slice(0, 18) + '...</code>.' : '');
- var html = '';
- if ((d.package_access === 'open' || d.instant) && d.steps && d.steps.length) {
- html += '<strong>Start now</strong><ul class="step-list">';
- d.steps.forEach(function (s) {
- html += '<li><span class="n">' + s.n + '</span><div>';
- if (s.href) html += '<a href="' + s.href + '">' + s.title + '</a>';
- else html += '<strong style="color:var(--text)">' + s.title + '</strong>';
- if (s.detail) html += '<div class="d">' + s.detail + '</div>';
- html += '</div></li>';
- });
- html += '</ul>';
- } else {
- html +=
- '<strong>You get:</strong> ' +
- (info ? info.deliver : d.next || 'Your product package.') +
- '<br/><br/><strong>Next:</strong> ' +
- (d.next || 'Email PACKAGE ACCESS with your order id.');
- }
- if (d.downloads && d.downloads.length) {
- html += '<div class="pack-links">';
- d.downloads.forEach(function (dl) {
- html +=
- '<a class="btn btn-ghost" style="padding:7px 12px;font-size:.82rem" href="' +
- dl.href +
- '" target="_blank" rel="noopener">' +
- dl.label +
- '</a>';
- });
- html += '</div>';
- }
- deliver.innerHTML = html;
- var act = '';
- if (d.entitlement) {
- act +=
- '<button type="button" class="btn btn-teal" id="dl-entitle">Download entitlement | Package Access</button>';
- }
- if (d.package_access === 'open' || d.state === 'package_open') {
- act += '<a class="btn btn-gold" href="' + ((d.downloads && d.downloads[0] && d.downloads[0].href) || '/pricing.json') + '">Open package guide</a>';
- act +=
- '<a class="btn btn-ghost" href="mailto:' + FULFILL + '?subject=' +
- encodeURIComponent('SUPPORT ' + sku) +
- '">Support (optional)</a>';
- } else {
- act +=
- '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=' +
- encodeURIComponent('SUPPORT ' + sku) +
- '">Support</a>';
- }
- act +=
- '<a class="btn btn-ghost" href="/demos">Demos</a>' +
- '<a class="btn btn-ghost" href="/">Lab home</a>';
- actions.innerHTML = act;
- var btn = document.getElementById('dl-entitle');
- if (btn && d.entitlement) {
- btn.addEventListener('click', function () {
- var blob = new Blob([JSON.stringify(d.entitlement, null, 2)], {
- type: 'application/json',
- });
- var a = document.createElement('a');
- a.href = URL.createObjectURL(blob);
- var sk = (d.sku || sku || 'seat').replace(/[^a-z0-9-]/gi, '-');
- a.download =
- 'slidphi-' + sk + '-' + (d.seat_id || j.order_id || 'seat') + '.json';
- a.click();
- URL.revokeObjectURL(a.href);
- });
- }
- } else {
- label.textContent = 'Claim not valid';
- title.textContent = info ? info.name : 'x402 claim';
- body.innerHTML =
- 'Could not verify claim (' +
- ((j && j.error) || 'unknown') +
- '). Email <a href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">' + FULFILL + '</a> with your order id / tx.';
- actions.innerHTML =
- '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email PACKAGE ACCESS</a>';
- }
- })
- .catch(function () {
- label.textContent = 'Claim verify offline';
- body.innerHTML = 'Could not reach verify API. Email PACKAGE ACCESS.';
- actions.innerHTML =
- '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email PACKAGE ACCESS</a>';
- });
- } else if (session) {
- card.classList.add('pending');
- label.textContent = 'Verifying payment...';
- title.textContent = info ? info.name : (product || 'Purchase');
- body.textContent = 'Checking your Stripe session...';
- meta.textContent =
- (product ? 'product=' + product + ' | ' : '') +
- 'session=' + session.slice(0, 18) + (session.length > 18 ? '...' : '');
- actions.innerHTML = '';
- var verifyUrl =
- '/api/access-verify?session=' + encodeURIComponent(session) +
- (product ? '&product=' + encodeURIComponent(product) : '');
- fetch(verifyUrl)
- .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
- .then(function (_ref) {
- var j = _ref.j;
- if (j && j.ok && j.paid) {
- card.classList.remove('pending');
- card.classList.add('ok', 'paid');
- var d = j.deliverable || {};
- var sku = j.product_hint || product || '';
- var namedSeat = sku === 'try-gate' || sku === 'gao-entry';
- var idLabel = namedSeat ? 'Seat id' : 'Entitlement id';
- label.textContent = (d.package_access === 'open' || d.instant) ? 'Package Access OPEN' : (d.instant && namedSeat ? 'Named seat unlocked' : 'Payment confirmed');
- title.textContent = d.title || (info ? info.name : (sku || 'Purchase'));
- body.innerHTML =
- (d.summary || 'Stripe reports <strong>paid</strong>.') +
- (j.email ? ' Checkout email: <code>' + j.email + '</code>.' : '') +
- (d.seat_id ? ' ' + idLabel + ': <code>' + d.seat_id + '</code>.' : '');
+  if (claim) {
+    card.classList.add('pending');
+    label.textContent = 'Verifying x402 claim...';
+    title.textContent = info ? info.name : (product || 'x402 purchase');
+    body.textContent = 'Checking your x402 claim token...';
+    meta.textContent = (product ? 'product=' + product + ' | ' : '') + 'claim=' + claim.slice(0, 18) + '...';
+    actions.innerHTML = '';
+    var claimUrl =
+      '/api/access-verify?claim=' + encodeURIComponent(claim) +
+      (product ? '&product=' + encodeURIComponent(product) : '');
+    fetch(claimUrl)
+      .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
+      .then(function (_ref) {
+        var j = _ref.j;
+        if (j && j.ok && j.paid) {
+          card.classList.remove('pending');
+          card.classList.add('ok', 'paid');
+          var d = j.deliverable || {};
+          var sku = j.product_hint || product || '';
+          label.textContent = (d.package_access === 'open' || d.instant) ? 'Package Access OPEN' : 'x402 payment confirmed';
+          title.textContent = d.title || (info ? info.name : (sku || 'Purchase'));
+          body.innerHTML =
+            (d.summary || 'x402 claim verified.') +
+            (j.order_id ? ' Order: <code>' + j.order_id + '</code>.' : '') +
+            (j.email ? ' Email: <code>' + j.email + '</code>.' : '') +
+            (j.tx ? ' Tx: <code>' + String(j.tx).slice(0, 18) + '...</code>.' : '');
+          var html = '';
+          if ((d.package_access === 'open' || d.instant) && d.steps && d.steps.length) {
+            html += '<strong>Start now</strong><ul class="step-list">';
+            d.steps.forEach(function (s) {
+              html += '<li><span class="n">' + s.n + '</span><div>';
+              if (s.href) html += '<a href="' + s.href + '">' + s.title + '</a>';
+              else html += '<strong style="color:var(--text)">' + s.title + '</strong>';
+              if (s.detail) html += '<div class="d">' + s.detail + '</div>';
+              html += '</div></li>';
+            });
+            html += '</ul>';
+          } else {
+            html +=
+              '<strong>You get:</strong> ' +
+              (info ? info.deliver : d.next || 'Your product package.') +
+              '<br/><br/><strong>Next:</strong> ' +
+              (d.next || 'Email PACKAGE ACCESS with your order id.');
+          }
+          if (d.downloads && d.downloads.length) {
+            html += '<div class="pack-links">';
+            d.downloads.forEach(function (dl) {
+              html +=
+                '<a class="btn btn-ghost" style="padding:7px 12px;font-size:.82rem" href="' +
+                dl.href +
+                '" target="_blank" rel="noopener">' +
+                dl.label +
+                '</a>';
+            });
+            html += '</div>';
+          }
+          deliver.innerHTML = html;
+          var act = '';
+          if (d.entitlement) {
+            act +=
+              '<button type="button" class="btn btn-teal" id="dl-entitle">Download entitlement | Package Access</button>';
+          }
+          if (d.package_access === 'open' || d.state === 'package_open') {
+            act += '<a class="btn btn-gold" href="' + ((d.downloads && d.downloads[0] && d.downloads[0].href) || '/pricing.json') + '">Open package guide</a>';
+            act +=
+              '<a class="btn btn-ghost" href="mailto:' + FULFILL + '?subject=' +
+              encodeURIComponent('SUPPORT ' + sku) +
+              '">Support (optional)</a>';
+          } else {
+            act +=
+              '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=' +
+              encodeURIComponent('SUPPORT ' + sku) +
+              '">Support</a>';
+          }
+          act +=
+            '<a class="btn btn-ghost" href="/demos">Demos</a>' +
+            '<a class="btn btn-ghost" href="/">Lab home</a>';
+          actions.innerHTML = act;
+          var btn = document.getElementById('dl-entitle');
+          if (btn && d.entitlement) {
+            btn.addEventListener('click', function () {
+              var blob = new Blob([JSON.stringify(d.entitlement, null, 2)], {
+                type: 'application/json',
+              });
+              var a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              var sk = (d.sku || sku || 'seat').replace(/[^a-z0-9-]/gi, '-');
+              a.download =
+                'slidphi-' + sk + '-' + (d.seat_id || j.order_id || 'seat') + '.json';
+              a.click();
+              URL.revokeObjectURL(a.href);
+            });
+          }
+        } else {
+          label.textContent = 'Claim not valid';
+          title.textContent = info ? info.name : 'x402 claim';
+          body.innerHTML =
+            'Could not verify claim (' +
+            ((j && j.error) || 'unknown') +
+            '). Email <a href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">' + FULFILL + '</a> with your order id / tx.';
+          actions.innerHTML =
+            '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email PACKAGE ACCESS</a>';
+        }
+      })
+      .catch(function () {
+        label.textContent = 'Claim verify offline';
+        body.innerHTML = 'Could not reach verify API. Email PACKAGE ACCESS.';
+        actions.innerHTML =
+          '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email PACKAGE ACCESS</a>';
+      });
+  } else if (session) {
+    card.classList.add('pending');
+    label.textContent = 'Verifying payment...';
+    title.textContent = info ? info.name : (product || 'Purchase');
+    body.textContent = 'Checking your Stripe session...';
+    meta.textContent =
+      (product ? 'product=' + product + ' | ' : '') +
+      'session=' + session.slice(0, 18) + (session.length > 18 ? '...' : '');
+    actions.innerHTML = '';
+    var verifyUrl =
+      '/api/access-verify?session=' + encodeURIComponent(session) +
+      (product ? '&product=' + encodeURIComponent(product) : '');
+    fetch(verifyUrl)
+      .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
+      .then(function (_ref) {
+        var j = _ref.j;
+        if (j && j.ok && j.paid) {
+          card.classList.remove('pending');
+          card.classList.add('ok', 'paid');
+          var d = j.deliverable || {};
+          var sku = j.product_hint || product || '';
+          var namedSeat = sku === 'try-gate' || sku === 'gao-entry';
+          var idLabel = namedSeat ? 'Seat id' : 'Entitlement id';
+          label.textContent = (d.package_access === 'open' || d.instant) ? 'Package Access OPEN' : (d.instant && namedSeat ? 'Named seat unlocked' : 'Payment confirmed');
+          title.textContent = d.title || (info ? info.name : (sku || 'Purchase'));
+          body.innerHTML =
+            (d.summary || 'Stripe reports <strong>paid</strong>.') +
+            (j.email ? ' Checkout email: <code>' + j.email + '</code>.' : '') +
+            (d.seat_id ? ' ' + idLabel + ': <code>' + d.seat_id + '</code>.' : '');
 
  var html = '';
  if ((d.package_access === 'open' || d.instant) && d.steps && d.steps.length) {
@@ -619,115 +619,115 @@ footer .legal img{width:28px;height:28px;border-radius:50%;object-fit:cover;bord
  }
  deliver.innerHTML = html;
 
- var act = '';
- if (d.entitlement) {
- act +=
- '<button type="button" class="btn btn-teal" id="dl-entitle">Download entitlement | Package Access</button>';
- }
- if (d.package_access === 'open' || d.state === 'package_open') {
- act += '<a class="btn btn-gold" href="' + ((d.downloads && d.downloads[0] && d.downloads[0].href) || '/pricing.json') + '">Open package guide</a>';
- }
- if (d.package_access === 'open' || d.state === 'package_open') {
- act +=
- '<a class="btn btn-ghost" href="/chamber">Chamber</a>' +
- '<a class="btn btn-ghost" href="/demos">TRU8 demos</a>' +
- '<a class="btn btn-ghost" href="mailto:' + FULFILL + '?subject=' +
- encodeURIComponent('SUPPORT ' + sku) +
- '">Support (optional)</a>';
- } else if (d.instant) {
- act +=
- '<a class="btn btn-gold" href="/demos">Open demos</a>' +
- '<a class="btn btn-ghost" href="/standings">Standings</a>';
- } else {
- act +=
- '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=' +
- encodeURIComponent('SUPPORT ' + sku) +
- '">Support</a>' +
- '<a class="btn btn-ghost" href="/demos">Demos</a>';
- }
- if (j.subscription && j.subscription.manage) {
- act +=
- '<a class="btn btn-ghost" href="' + j.subscription.manage + '">Manage or cancel</a>';
- }
- act += '<a class="btn btn-ghost" href="/">Lab home</a>';
- actions.innerHTML = act;
+          var act = '';
+          if (d.entitlement) {
+            act +=
+              '<button type="button" class="btn btn-teal" id="dl-entitle">Download entitlement | Package Access</button>';
+          }
+          if (d.package_access === 'open' || d.state === 'package_open') {
+            act += '<a class="btn btn-gold" href="' + ((d.downloads && d.downloads[0] && d.downloads[0].href) || '/pricing.json') + '">Open package guide</a>';
+          }
+          if (d.package_access === 'open' || d.state === 'package_open') {
+            act +=
+              '<a class="btn btn-ghost" href="/chamber">Chamber</a>' +
+              '<a class="btn btn-ghost" href="/demos">TRU8 demos</a>' +
+              '<a class="btn btn-ghost" href="mailto:' + FULFILL + '?subject=' +
+              encodeURIComponent('SUPPORT ' + sku) +
+              '">Support (optional)</a>';
+          } else if (d.instant) {
+            act +=
+              '<a class="btn btn-gold" href="/demos">Open demos</a>' +
+              '<a class="btn btn-ghost" href="/standings">Standings</a>';
+          } else {
+            act +=
+              '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=' +
+              encodeURIComponent('SUPPORT ' + sku) +
+              '">Support</a>' +
+              '<a class="btn btn-ghost" href="/demos">Demos</a>';
+          }
+          if (j.subscription && j.subscription.manage) {
+            act +=
+              '<a class="btn btn-ghost" href="' + j.subscription.manage + '">Manage or cancel</a>';
+          }
+          act += '<a class="btn btn-ghost" href="/">Lab home</a>';
+          actions.innerHTML = act;
 
- var btn = document.getElementById('dl-entitle');
- if (btn && d.entitlement) {
- btn.addEventListener('click', function () {
- var blob = new Blob([JSON.stringify(d.entitlement, null, 2)], {
- type: 'application/json',
- });
- var a = document.createElement('a');
- a.href = URL.createObjectURL(blob);
- var sk = (d.sku || sku || 'seat').replace(/[^a-z0-9-]/gi, '-');
- a.download =
- 'slidphi-' + sk + '-' + (d.seat_id || 'seat') + '.json';
- a.click();
- URL.revokeObjectURL(a.href);
- });
- }
- } else if (j && j.ok && !j.paid && j.subscription && j.subscription.status === 'canceled') {
- label.textContent = 'Plan cancelled';
- title.textContent = info ? info.name : 'Your plan';
- body.textContent = 'This plan was cancelled, so access has ended. You will not be charged again.';
- deliver.innerHTML = info && info.buy
- ? '<a class="btn btn-gold" href="' + info.buy + '" target="_blank" rel="noopener">Start it again</a>'
- : '';
- actions.innerHTML = '<a class="btn btn-ghost" href="/#pricing">Pricing</a>';
- } else if (j && j.ok && !j.paid) {
- label.textContent = 'Payment not complete';
- title.textContent = info ? info.name : 'Checkout open';
- body.textContent = 'This session is not marked paid yet. Finish Stripe checkout, then return here.';
- deliver.innerHTML = info && info.buy
- ? '<a class="btn btn-gold" href="' + info.buy + '" target="_blank" rel="noopener">Complete purchase</a>'
- : '';
- actions.innerHTML = '<a class="btn btn-ghost" href="/license">License</a>';
- } else {
- label.textContent = 'Could not verify automatically';
- title.textContent = info ? info.name : (product || 'Purchase');
- body.innerHTML =
- 'Thanks - we have your session id. Automatic verify is unavailable (' +
- ((j && j.error) || 'unknown') +
- '). Email us and we will send the package.';
- deliver.innerHTML =
- '<strong>You get:</strong> ' +
- (info ? info.deliver : 'Your product package.') +
- '<br/><br/>Email <a href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">' + FULFILL + '</a> subject <code>PACKAGE ACCESS</code> with session <code>' +
- session.slice(0, 24) + '...</code>.';
- actions.innerHTML =
- '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email PACKAGE ACCESS</a>' +
- '<a class="btn btn-ghost" href="/">Lab home</a>';
- }
- })
- .catch(function () {
- label.textContent = 'Verify offline';
- body.innerHTML =
- 'Could not reach verify API. Email <a href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">PACKAGE ACCESS</a> with your session id.';
- actions.innerHTML =
- '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email PACKAGE ACCESS</a>';
- });
- } else if (info) {
- card.classList.add('pending');
- label.textContent = 'Product selected';
- title.textContent = info.name;
- body.textContent = 'Ready to buy, or already paid? Use Buy below - or email PACKAGE ACCESS with your receipt if payment already cleared.';
- deliver.innerHTML = '<strong>You get:</strong> ' + info.deliver;
- meta.textContent = 'product=' + product;
- actions.innerHTML =
- '<a class="btn ' + (info.champ ? 'btn-gold' : 'btn-primary') + '" href="' + info.buy + '" target="_blank" rel="noopener">Buy ' + info.price + '</a>' +
- '<a class="btn btn-ghost" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Already paid?</a>';
- } else {
- card.classList.add('pending');
- label.textContent = 'Unknown product';
- title.textContent = product;
- body.textContent = 'That product key is not in the current map. Email us with your receipt and we will sort it.';
- deliver.innerHTML = '<strong>Next:</strong> email us with subject <code>PACKAGE ACCESS</code>.';
- meta.textContent = 'product=' + product;
- actions.innerHTML =
- '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email us</a>' +
- '<a class="btn btn-ghost" href="/license">See license</a>';
- }
+          var btn = document.getElementById('dl-entitle');
+          if (btn && d.entitlement) {
+            btn.addEventListener('click', function () {
+              var blob = new Blob([JSON.stringify(d.entitlement, null, 2)], {
+                type: 'application/json',
+              });
+              var a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              var sk = (d.sku || sku || 'seat').replace(/[^a-z0-9-]/gi, '-');
+              a.download =
+                'slidphi-' + sk + '-' + (d.seat_id || 'seat') + '.json';
+              a.click();
+              URL.revokeObjectURL(a.href);
+            });
+          }
+        } else if (j && j.ok && !j.paid && j.subscription && j.subscription.status === 'canceled') {
+          label.textContent = 'Plan cancelled';
+          title.textContent = info ? info.name : 'Your plan';
+          body.textContent = 'This plan was cancelled, so access has ended. You will not be charged again.';
+          deliver.innerHTML = info && info.buy
+            ? '<a class="btn btn-gold" href="' + info.buy + '" target="_blank" rel="noopener">Start it again</a>'
+            : '';
+          actions.innerHTML = '<a class="btn btn-ghost" href="/#pricing">Pricing</a>';
+        } else if (j && j.ok && !j.paid) {
+          label.textContent = 'Payment not complete';
+          title.textContent = info ? info.name : 'Checkout open';
+          body.textContent = 'This session is not marked paid yet. Finish Stripe checkout, then return here.';
+          deliver.innerHTML = info && info.buy
+            ? '<a class="btn btn-gold" href="' + info.buy + '" target="_blank" rel="noopener">Complete purchase</a>'
+            : '';
+          actions.innerHTML = '<a class="btn btn-ghost" href="/license">License</a>';
+        } else {
+          label.textContent = 'Could not verify automatically';
+          title.textContent = info ? info.name : (product || 'Purchase');
+          body.innerHTML =
+            'Thanks - we have your session id. Automatic verify is unavailable (' +
+            ((j && j.error) || 'unknown') +
+            '). Email us and we will send the package.';
+          deliver.innerHTML =
+            '<strong>You get:</strong> ' +
+            (info ? info.deliver : 'Your product package.') +
+            '<br/><br/>Email <a href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">' + FULFILL + '</a> subject <code>PACKAGE ACCESS</code> with session <code>' +
+            session.slice(0, 24) + '...</code>.';
+          actions.innerHTML =
+            '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email PACKAGE ACCESS</a>' +
+            '<a class="btn btn-ghost" href="/">Lab home</a>';
+        }
+      })
+      .catch(function () {
+        label.textContent = 'Verify offline';
+        body.innerHTML =
+          'Could not reach verify API. Email <a href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">PACKAGE ACCESS</a> with your session id.';
+        actions.innerHTML =
+          '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email PACKAGE ACCESS</a>';
+      });
+  } else if (info) {
+    card.classList.add('pending');
+    label.textContent = 'Product selected';
+    title.textContent = info.name;
+    body.textContent = 'Ready to buy, or already paid? Use Buy below - or email PACKAGE ACCESS with your receipt if payment already cleared.';
+    deliver.innerHTML = '<strong>You get:</strong> ' + info.deliver;
+    meta.textContent = 'product=' + product;
+    actions.innerHTML =
+      '<a class="btn ' + (info.champ ? 'btn-gold' : 'btn-primary') + '" href="' + info.buy + '" target="_blank" rel="noopener">Buy ' + info.price + '</a>' +
+      '<a class="btn btn-ghost" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Already paid?</a>';
+  } else {
+    card.classList.add('pending');
+    label.textContent = 'Unknown product';
+    title.textContent = product;
+    body.textContent = 'That product key is not in the current map. Email us with your receipt and we will sort it.';
+    deliver.innerHTML = '<strong>Next:</strong> email us with subject <code>PACKAGE ACCESS</code>.';
+    meta.textContent = 'product=' + product;
+    actions.innerHTML =
+      '<a class="btn btn-teal" href="mailto:' + FULFILL + '?subject=PACKAGE%20ACCESS">Email us</a>' +
+      '<a class="btn btn-ghost" href="/license">See license</a>';
+  }
 
  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 })();

@@ -61,16 +61,16 @@ test("error: signup validation envelope", () => {
 });
 
 test("error: HMAC token paths - tampered sig and garbage fail closed", () => {
- const l = login({ email: "ada@example.com", password: "correct-horse-01" });
- const parts = l.token.split(".");
- assert.equal(parts.length, 3);
- const badSig = `${parts[0]}.${parts[1]}.${parts[2].slice(0, -1)}${parts[2].endsWith("A") ? "B" : "A"}`;
- assert.equal(readToken(badSig), null);
- assert.equal(readToken("garbage"), null);
- assert.equal(readToken("a.b"), null);
- assert.equal(readToken(""), null);
- assert.equal(meFromAuth(`Bearer ${badSig}`), null);
- assert.equal(meFromAuth(""), null);
+  const l = login({ email: "ada@example.com", password: "correct-horse-01" });
+  const parts = l.token.split(".");
+  assert.equal(parts.length, 3);
+  const badSig = `${parts[0]}.${parts[1]}.${parts[2].slice(0, -1)}${parts[2].endsWith("A") ? "B" : "A"}`;
+  assert.equal(readToken(badSig), null);
+  assert.equal(readToken("garbage"), null);
+  assert.equal(readToken("a.b"), null);
+  assert.equal(readToken(""), null);
+  assert.equal(meFromAuth(`Bearer ${badSig}`), null);
+  assert.equal(meFromAuth(""), null);
 });
 
 test("happy: changePassword via old password, then via token", () => {

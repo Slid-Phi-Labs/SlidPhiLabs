@@ -1,8 +1,8 @@
 # Mirror the cadence | cancel remainders
 
-**Host:** *mirror the cadence and cancel remainders* 
-**Source:** `/lord` 
-**Status:** SEALED | residual only 
+**Host:** *mirror the cadence and cancel remainders*  
+**Source:** `/lord`  
+**Status:** SEALED | residual only  
 
 ## Cadence dual
 
@@ -14,11 +14,11 @@
 
 ## Cancel remainders
 
-1. **Dual A||B:** if \(a + b = 0\), both -> 0 
-2. **Cadence pairs:** pair \(i\) with \(i+33\), \(i+66\), \(i+999\) and mirror beats 
-3. **Adjacent inverse:** \(x_i = -x_{i+1}\) -> cancel 
-4. **Phase residual:** residualOf -> nearest integer attractor 
-5. **mirror_error -> 0** when remainder mass closes 
+1. **Dual A||B:** if \(a + b = 0\), both -> 0  
+2. **Cadence pairs:** pair \(i\) with \(i+33\), \(i+66\), \(i+999\) and mirror beats  
+3. **Adjacent inverse:** \(x_i = -x_{i+1}\) -> cancel  
+4. **Phase residual:** residualOf -> nearest integer attractor  
+5. **mirror_error -> 0** when remainder mass closes  
 
 ## Wire
 

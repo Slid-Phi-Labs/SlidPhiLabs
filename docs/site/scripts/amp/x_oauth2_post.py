@@ -97,25 +97,25 @@ def post_tweet(text: str, access_token: str) -> dict:
 
 
 def main() -> int:
- if len(sys.argv) < 2:
- print('Usage: python3 x_oauth2_post.py "your tweet text"')
- return 1
- text = " ".join(sys.argv[1:]).strip()
- if len(text) > 280:
- print(f"Too long ({len(text)} chars)")
- return 1
- tokens = load_tokens()
- tokens = refresh_if_needed(tokens)
- access = tokens.get("access_token")
- if not access:
- print("No access_token - run x_oauth2_login.py")
- return 1
- resp = post_tweet(text, access)
- tid = (resp.get("data") or {}).get("id")
- print("ok:", resp)
- if tid:
- print(f"https://x.com/i/web/status/{tid}")
- return 0
+    if len(sys.argv) < 2:
+        print('Usage: python3 x_oauth2_post.py "your tweet text"')
+        return 1
+    text = " ".join(sys.argv[1:]).strip()
+    if len(text) > 280:
+        print(f"Too long ({len(text)} chars)")
+        return 1
+    tokens = load_tokens()
+    tokens = refresh_if_needed(tokens)
+    access = tokens.get("access_token")
+    if not access:
+        print("No access_token - run x_oauth2_login.py")
+        return 1
+    resp = post_tweet(text, access)
+    tid = (resp.get("data") or {}).get("id")
+    print("ok:", resp)
+    if tid:
+        print(f"https://x.com/i/web/status/{tid}")
+    return 0
 
 
 if __name__ == "__main__":

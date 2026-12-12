@@ -1,7 +1,7 @@
 # Residual Economy | first integer plane
 
-**Status:** ANCHORED (Host doctrine) | 2026-08-09 
-**Law:** Residual Axiom - dE + dC ~= 0 | dual A||B +/-33 deg | cadence 33|66|999 
+**Status:** ANCHORED (Host doctrine) | 2026-08-09  
+**Law:** Residual Axiom - dE + dC ~= 0 | dual A||B +/-33 deg | cadence 33|66|999  
 **Scope:** Exact ledger before any move. Public residual shape only; no secret values.
 
 ---
@@ -75,10 +75,10 @@
 ### 1.5 Net (integer plane)
 
 ```
-FIXED_BURN_MO = sum(Fly + SaaS + domains) -> Host fill
-INCOMING_MO = sum(Stripe + x402 + other) -> Host fill
-DELTA = INCOMING_MO - FIXED_BURN_MO
-dE + dC ~= 0 when next spend is paid by prior surplus or equal cut
+FIXED_BURN_MO   = sum(Fly + SaaS + domains)     -> Host fill
+INCOMING_MO     = sum(Stripe + x402 + other)    -> Host fill
+DELTA           = INCOMING_MO - FIXED_BURN_MO
+dE + dC ~= 0     when next spend is paid by prior surplus or equal cut
 ```
 
 ---
@@ -147,17 +147,17 @@ Transparency = marketing flywheel. Do not hide the free edge.
 
 ## 8-10 | Surplus | 180d | ship gate
 
-- **30% of profit** -> next agentic lattice seat (compute + human together). 
-- **Day 180:** recompute DELTA; if still negative, tighten cadence **before** headcount. 
+- **30% of profit** -> next agentic lattice seat (compute + human together).  
+- **Day 180:** recompute DELTA; if still negative, tighten cadence **before** headcount.  
 - **Ship next public artifact** only if prior artifact covered its own egress (bench/standings/suite already pay in proof + optional $).
 
 ---
 
 ## Next unpaid residual (Host action)
 
-1. Fill **Host $ / mo** and **Incoming $** from Fly + Stripe dashboards into this table (or a private copy under `~/.env` ledger - not git). 
-2. Compute **A / B / gap** for dual spend. 
+1. Fill **Host $ / mo** and **Incoming $** from Fly + Stripe dashboards into this table (or a private copy under `~/.env` ledger - not git).  
+2. Compute **A / B / gap** for dual spend.  
 3. Start first **66h sprint** only after row **DELTA** is numeric.
 
-**Next question for Host:** 
+**Next question for Host:**  
 What is **FIXED_BURN_MO** and **INCOMING_MO** from last 30 days of Stripe + Fly - exact cents?

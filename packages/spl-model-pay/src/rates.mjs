@@ -14,18 +14,18 @@ export const RATES_URL =
  'https://www.slidphilabs.com/api/model-rates';
 
 export const PINNED_CARD = {
- id: 'pinned',
- version: '2026-10-28.1',
- // effectiveFrom is ISO UTC; the engine picks the newest card whose
- // effectiveFrom is at or before the usage timestamp.
- effectiveFrom: '2026-10-28T00:00:00Z',
- models: {
- // Assumption profile used for psi operating-cost estimates 2026-10-28.
- frontier: { input: 3.0, cachedInput: 0.3, output: 15.0 },
- // Operator placeholders - replace with real contracted rates.
- standard: { input: 0.8, cachedInput: 0.08, output: 2.4 },
- economy: { input: 0.15, cachedInput: 0.015, output: 0.6 },
- },
+  id: 'pinned',
+  version: '2026-10-28.1',
+  // effectiveFrom is ISO UTC; the engine picks the newest card whose
+  // effectiveFrom is at or before the usage timestamp.
+  effectiveFrom: '2026-10-28T00:00:00Z',
+  models: {
+    // Assumption profile used for psi operating-cost estimates 2026-10-28.
+    frontier: { input: 3.0, cachedInput: 0.3, output: 15.0 },
+    // Operator placeholders - replace with real contracted rates.
+    standard: { input: 0.8, cachedInput: 0.08, output: 2.4 },
+    economy: { input: 0.15, cachedInput: 0.015, output: 0.6 },
+  },
 };
 
 /** Pick the rate row for a model, throwing on unknown models (fail closed). */

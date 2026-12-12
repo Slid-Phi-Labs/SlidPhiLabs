@@ -5,16 +5,16 @@ top-level declaration name in a source snippet for the four languages the
 silent-error pass needs (`python`, `typescript`, `solidity`, `go`). It is a
 discovery hint, not a real parser - see `SECURITY.md` before trusting output.
 
-## Quick start - time-to-first-success <= 15 min (cold start)
+## Quick start - time-to-first-success ≤ 15 min (cold start)
 
 1. **Step 1 - toolchain.** Install Rust (rustup) so the pinned toolchain in
- `rust-toolchain.toml` resolves (needs a working linker such as MSVC `link.exe` or the GNU toolchain pin).
+   `rust-toolchain.toml` resolves (needs a working linker such as MSVC `link.exe` or the GNU toolchain pin).
 2. **Step 2 - depend on it.** From a sibling crate in this repo:
- `cuni-parse = { path = "../cuni-parse" }` in your `Cargo.toml`
- (adjust the relative path to where you checked it out).
+   `cuni-parse = { path = "../cuni-parse" }` in your `Cargo.toml`
+   (adjust the relative path to where you checked it out).
 3. **Step 3 - first success.** Call `parse_decl` (example under Usage)
- and run `cargo test` in this directory; the `four_languages` test is the
- green bar. No environment variables, keys, or services are needed.
+   and run `cargo test` in this directory; the `four_languages` test is the
+   green bar. No environment variables, keys, or services are needed.
 
 ## Usage
 

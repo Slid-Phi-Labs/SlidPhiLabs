@@ -10,9 +10,9 @@ task behaviour. This contract binds all three tracks.
 ## 1. Separation (hard rule)
 
 - Five separate scoreboards forever: GID, SUE, LIVE, PROVE, TASK.
- Never blend, average, or fold any into another; never report a mega-score.
+  Never blend, average, or fold any into another; never report a mega-score.
 - Each new rubric: own 0-100 score + own `PASS`/`WARN`/`FAIL` gate,
- reported side by side, e.g. `GID 100 | SUE 100 | LIVE 62 WARN`.
+  reported side by side, e.g. `GID 100 | SUE 100 | LIVE 62 WARN`.
 - No track edits `gid.py`, `sue.py`, existing standings, the registry,
  or any product source. Each track writes only inside its own fence
  `gid/<name>/` (contract file excepted: this file only).
@@ -35,11 +35,11 @@ latency is LIVE/TASK evidence only when measured; PROVE never credits it.
  Pilot first run (all three tracks, same six): `site`, `agenthq`,
  `conductor`, `psi-interlink`, `cuni-parse`, `lab-sdk`; then full 50.
 - LIVE endpoint scope: only endpoints documented in a file the track
- opened (product README/docs). Each probed URL is listed in
- `gid/live/RUBRIC.md` with its source `file:line` before probing.
- No guessed URLs, no auth, no POST, <=10 probes/product/run.
- Non-hosted products (libs/CLI/Rust foci) get LIVE `UNVERIFIED`
- with reason `no documented public endpoint` - never a probed guess.
+  opened (product README/docs). Each probed URL is listed in
+  `gid/live/RUBRIC.md` with its source `file:line` before probing.
+  No guessed URLs, no auth, no POST, ≤10 probes/product/run.
+  Non-hosted products (libs/CLI/Rust foci) get LIVE `UNVERIFIED`
+  with reason `no documented public endpoint` - never a probed guess.
 - PROVE scope: local only. Mutating-surface products first (`agenthq`,
  `awlpay`, `warrant`, `chamber`, `gitdepot`, `tollkeeper`, `lab-pass`,
  `psi-interlink`, `psi-persist`, `gitdepot-hub`); libs prove via their
@@ -54,10 +54,10 @@ latency is LIVE/TASK evidence only when measured; PROVE never credits it.
  `L-` / `P-` / `T-`, points summing to exactly 100. Score-only: no autofix.
 - Per-check status is exactly one of `PASS`, `FAIL`, `UNVERIFIED`.
 - Gate per product per rubric:
- - `PASS`: score >=80, zero critical-check `FAIL`, zero critical `UNVERIFIED`.
- - `WARN`: score 50-79, or any non-critical `UNVERIFIED`.
- - `FAIL`: score <50, or any critical check `FAIL`/`UNVERIFIED`.
- Critical checks are marked `critical` in `RUBRIC.md` (>=1 per rubric).
+  - `PASS`: score ≥80, zero critical-check `FAIL`, zero critical `UNVERIFIED`.
+  - `WARN`: score 50-79, or any non-critical `UNVERIFIED`.
+  - `FAIL`: score <50, or any critical check `FAIL`/`UNVERIFIED`.
+  Critical checks are marked `critical` in `RUBRIC.md` (≥1 per rubric).
 - `UNVERIFIED` earns 0 points but is never reported as measured failure;
  standings show `score (verified n/N checks)` so coverage is visible.
 
@@ -79,20 +79,20 @@ variable name only.
 ## 6. Required outputs per rubric (all inside `gid/<name>/`)
 
 1. `RUBRIC.md` - check table (ID, points, critical?, pass condition,
- evidence kind required), endpoint/task scope tables (sec3).
+   evidence kind required), endpoint/task scope tables (§3).
 2. `<name>.py` - checker, Python stdlib only, score-only.
- CLI: `python gid/<name>/<name>.py [--product NAME] [--score-only]`.
- Exit 0 = ran (gate in output), 2 = usage/config error. No network
- except LIVE's sec3 probes; no writes outside its fence.
+   CLI: `python gid/<name>/<name>.py [--product NAME] [--score-only]`.
+   Exit 0 = ran (gate in output), 2 = usage/config error. No network
+   except LIVE's §3 probes; no writes outside its fence.
 3. `STANDINGS.md` + `standings.jsonl` - generated, never hand-edited.
- JSONL row: `{product, rubric, score, gate, verified, total_checks,
- checks:[{id,status,points,max,evidence_kind,evidence}], run_at,
- checker}` - one row per product per run, append-only.
+   JSONL row: `{product, rubric, score, gate, verified, total_checks,
+   checks:[{id,status,points,max,evidence_kind,evidence}], run_at,
+   checker}` - one row per product per run, append-only.
 4. `test_<name>.py` + `fixtures/` - tests with at least one `PASS`,
- one `FAIL`, and one `UNVERIFIED` fixture product each; run and
- report real pass/fail counts before claiming done.
+   one `FAIL`, and one `UNVERIFIED` fixture product each; run and
+   report real pass/fail counts before claiming done.
 5. `evidence/` - per-run receipts (probe logs, timings, harness output)
- that standings rows point to.
+   that standings rows point to.
 
 ## 7. Standing hard rules (all tracks)
 

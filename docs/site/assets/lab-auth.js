@@ -16,17 +16,34 @@
  history.replaceState({}, "", clean);
  }
 
- function withToken(href, token) {
- if (!href || !token) return href;
- try {
- const u = new URL(href, location.href);
- if (u.origin === location.origin && u.hostname === location.hostname) return u.href;
- u.hash = "spl=" + encodeURIComponent(token);
- return u.toString();
- } catch {
- return href;
- }
- }
+  // P0-3 fix: the session token rides in #spl= only to our own sites.
+  // Any other origin gets the link back with no token, so the session can
+  // no longer leak to a third-party site.
+  const LAB_ORIGINS = [
+    "https://www.slidphilabs.com",
+    "https://slidphilabs.com",
+    "https://agentrider.fly.dev",
+    "https://teachaid.fly.dev",
+    "https://spl-cuni-studio.fly.dev",
+    "https://spl-arn.fly.dev",
+    "https://l33tsaas.fly.dev",
+  ];
+  function isLabOrigin(u) {
+    return u.origin === location.origin || LAB_ORIGINS.indexOf(u.origin) !== -1;
+  }
+
+  function withToken(href, token) {
+    if (!href || !token) return href;
+    try {
+      const u = new URL(href, location.href);
+      if (u.protocol !== "https:" && u.origin !== location.origin) return u.href;
+      if (!isLabOrigin(u)) return u.href;
+      u.hash = "spl=" + encodeURIComponent(token);
+      return u.toString();
+    } catch {
+      return href;
+    }
+  }
 
  async function me() {
  const t = localStorage.getItem(KEY);
@@ -116,41 +133,58 @@
  });
  }
 
- function goAfter(token) {
- const n = new URLSearchParams(location.search).get("next") || HOME + "/account";
- location.href = withToken(n, token);
- }
+  // P0-3 fix: a ?next= value is honored only if it resolves to this page's
+  // own origin or one of our own sites (LAB_ORIGINS) over http/https.
+  // Anything else (other sites, protocol-relative URLs, javascript: or data:
+  // URLs, unparseable values) falls back to HOME + "/account".
+  function safeNext(raw) {
+    const fallback = HOME + "/account";
+    if (!raw) return fallback;
+    try {
+      const u = new URL(raw, location.href);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return fallback;
+      if (!isLabOrigin(u)) return fallback;
+      return u.href;
+    } catch {
+      return fallback;
+    }
+  }
 
- function paint(el, user) {
- if (!el) return;
- const next = encodeURIComponent(location.href.split("#")[0]);
- const tok = localStorage.getItem(KEY);
- if (user) {
- const acc = withToken(HOME + "/account", tok);
- el.innerHTML =
- '<a href="' +
- acc +
- '">' +
- String(user.name || user.email).replace(/[<>]/g, "") +
- '</a> | <button type="button" data-spl-logout style="background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0">Log out</button>';
- el.querySelector("[data-spl-logout]")?.addEventListener("click", () => {
- localStorage.removeItem(KEY);
- localStorage.removeItem(AR);
- location.reload();
- });
- } else {
- el.innerHTML =
- '<a href="' +
- HOME +
- "/signup?next=" +
- next +
- '">Sign up</a> | <a href="' +
- HOME +
- "/login?next=" +
- next +
- '">Log in</a>';
- }
- }
+  function goAfter(token) {
+    const n = safeNext(new URLSearchParams(location.search).get("next"));
+    location.href = withToken(n, token);
+  }
+
+  function paint(el, user) {
+    if (!el) return;
+    const next = encodeURIComponent(location.href.split("#")[0]);
+    const tok = localStorage.getItem(KEY);
+    if (user) {
+      const acc = withToken(HOME + "/account", tok);
+      el.innerHTML =
+        '<a href="' +
+        acc +
+        '">' +
+        String(user.name || user.email).replace(/[<>]/g, "") +
+        '</a> | <button type="button" data-spl-logout style="background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0">Log out</button>';
+      el.querySelector("[data-spl-logout]")?.addEventListener("click", () => {
+        localStorage.removeItem(KEY);
+        localStorage.removeItem(AR);
+        location.reload();
+      });
+    } else {
+      el.innerHTML =
+        '<a href="' +
+        HOME +
+        "/signup?next=" +
+        next +
+        '">Sign up</a> | <a href="' +
+        HOME +
+        "/login?next=" +
+        next +
+        '">Log in</a>';
+    }
+  }
 
  async function provisionRider(user) {
  if (!/agentrider\.(fly\.dev|vercel\.app)$/.test(location.hostname)) return;

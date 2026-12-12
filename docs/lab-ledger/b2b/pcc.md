@@ -4,7 +4,7 @@ Updated 2026-11-02. Source: licensing.json, funding figures, STATUS.md.
 
 - Buyer: teams shipping bytes (backups, datasets, edge). Self-serve meter.
 - Enterprise: priced on request above allowances - "where seven-figure
- months come from, not seat volume." Contact corey@slidphilabs.com.
+  months come from, not seat volume." Contact corey@slidphilabs.com.
 - Rails: Stripe (humans), x402 USDC (agents). Nothing enterprise self-serve.
 - Pipeline: 0 named customers. M12 milestone = one named bulk/ops customer.
 - Proof needed: customer-corpus bake-off with DECODE_OK receipts.

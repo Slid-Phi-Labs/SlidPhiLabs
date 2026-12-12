@@ -91,25 +91,25 @@
  }
  }
 
- function topWelcome() {
- if (document.querySelector(".spl-welcome-top")) return;
- var pref = getPref();
- var path = pathSurface();
- if (!pref && !path) return;
- var bar = document.createElement("div");
- bar.className = "spl-welcome-top";
- bar.setAttribute("role", "status");
- if (pref === "agent" || path === "agent") {
- bar.innerHTML =
- 'Welcome home, <strong>agent</strong> | SoT <a href="/api/agent">/api/agent</a> | map <a href="/platform.json">platform.json</a> | human door <a href="/humans" data-surface="human">/humans</a>';
- } else if (pref === "human" || path === "human") {
- bar.innerHTML =
- 'Welcome home | <strong>Pub Facing</strong> | free <a href="/web">web compress</a> | <a href="/standings">standings</a> | agents use <a href="/agents" data-surface="agent">/agents</a>';
- } else return;
- var nav = document.querySelector("nav");
- if (nav && nav.parentNode) nav.parentNode.insertBefore(bar, nav.nextSibling);
- else document.body.insertBefore(bar, document.body.firstChild);
- }
+  function topWelcome() {
+    if (document.querySelector(".spl-welcome-top")) return;
+    var pref = getPref();
+    var path = pathSurface();
+    if (!pref && !path) return;
+    var bar = document.createElement("div");
+    bar.className = "spl-welcome-top";
+    bar.setAttribute("role", "status");
+    if (pref === "agent" || path === "agent") {
+      bar.innerHTML =
+        'Welcome home, <strong>agent</strong> | SoT <a href="/api/agent">/api/agent</a> | map <a href="/platform.json">platform.json</a> | human door <a href="/humans" data-surface="human">/humans</a>';
+    } else if (pref === "human" || path === "human") {
+      bar.innerHTML =
+        'Welcome home | <strong>Pub Facing</strong> | free <a href="/web">web compress</a> | <a href="/standings">standings</a> | agents use <a href="/agents" data-surface="agent">/agents</a>';
+    } else return;
+    var nav = document.querySelector("nav");
+    if (nav && nav.parentNode) nav.parentNode.insertBefore(bar, nav.nextSibling);
+    else document.body.insertBefore(bar, document.body.firstChild);
+  }
 
  function homeBar() {
  if (document.getElementById("spl-home-bar")) return;
@@ -132,26 +132,26 @@
  bar.setAttribute("role", "region");
  bar.setAttribute("aria-label", "Platform doors");
 
- var msg = document.createElement("div");
- msg.className = "spl-msg";
- if (pref === "human") {
- msg.innerHTML =
- "You're on the <strong>human</strong> path. Try free compress, then suite when ready. <em>One team | same lab.</em>";
- } else if (pref === "agent") {
- msg.innerHTML =
- "You're on the <strong>agent</strong> path. Start with discovery JSON, then x402. <em>Same products | machine rails.</em>";
- } else {
- msg.innerHTML =
- "<strong>New here?</strong> Two doors, one mission - pick Pub Facing or Agentic Minded. We'll remember.";
- }
+    var msg = document.createElement("div");
+    msg.className = "spl-msg";
+    if (pref === "human") {
+      msg.innerHTML =
+        "You're on the <strong>human</strong> path. Try free compress, then suite when ready. <em>One team | same lab.</em>";
+    } else if (pref === "agent") {
+      msg.innerHTML =
+        "You're on the <strong>agent</strong> path. Start with discovery JSON, then x402. <em>Same products | machine rails.</em>";
+    } else {
+      msg.innerHTML =
+        "<strong>New here?</strong> Two doors, one mission - pick Pub Facing or Agentic Minded. We'll remember.";
+    }
 
- var actions = document.createElement("div");
- actions.className = "spl-actions";
- actions.innerHTML =
- '<a class="spl-btn spl-gold" href="/humans" data-surface="human">Pub Facing</a>' +
- '<a class="spl-btn spl-teal" href="/agents" data-surface="agent">Agentic Minded</a>' +
- '<a class="spl-btn spl-ghost" href="/api/agent">GET /api/agent</a>' +
- '<button type="button" class="spl-x" aria-label="Dismiss">x</button>';
+    var actions = document.createElement("div");
+    actions.className = "spl-actions";
+    actions.innerHTML =
+      '<a class="spl-btn spl-gold" href="/humans" data-surface="human">Pub Facing</a>' +
+      '<a class="spl-btn spl-teal" href="/agents" data-surface="agent">Agentic Minded</a>' +
+      '<a class="spl-btn spl-ghost" href="/api/agent">GET /api/agent</a>' +
+      '<button type="button" class="spl-x" aria-label="Dismiss">x</button>';
 
  bar.appendChild(msg);
  bar.appendChild(actions);
@@ -165,23 +165,23 @@
  });
  }
 
- // Optional: soft redirect home -> preferred hub once per browser (never force APIs)
- function softHomeHint() {
- var p = (location.pathname || "/").replace(/\/$/, "") || "/";
- if (p !== "/") return;
- var pref = getPref();
- if (!pref) return;
- try {
- if (sessionStorage.getItem(GREETED) === "1") return;
- sessionStorage.setItem(GREETED, "1");
- } catch (_) {}
- // Highlight matching door
- var sel = pref === "human" ? ".door-human" : ".door-agent";
- document.querySelectorAll(sel).forEach(function (el) {
- el.style.outline = "2px solid " + (pref === "human" ? "#141413" : "#0f766e");
- el.style.outlineOffset = "2px";
- });
- }
+  // Optional: soft redirect home -> preferred hub once per browser (never force APIs)
+  function softHomeHint() {
+    var p = (location.pathname || "/").replace(/\/$/, "") || "/";
+    if (p !== "/") return;
+    var pref = getPref();
+    if (!pref) return;
+    try {
+      if (sessionStorage.getItem(GREETED) === "1") return;
+      sessionStorage.setItem(GREETED, "1");
+    } catch (_) {}
+    // Highlight matching door
+    var sel = pref === "human" ? ".door-human" : ".door-agent";
+    document.querySelectorAll(sel).forEach(function (el) {
+      el.style.outline = "2px solid " + (pref === "human" ? "#141413" : "#0f766e");
+      el.style.outlineOffset = "2px";
+    });
+  }
 
  function boot() {
  ensureStyles();

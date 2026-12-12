@@ -213,25 +213,25 @@ function selectStation(i,j){
 }
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function showCat(i){
- clearSel();
- svg.querySelector(`.hub[data-cat="${i}"]`).classList.add("sel");
- const cat = CATS[i];
- let h = `<div class="num">ARM ${i+1} OF 8 | ${esc(cat.short)}</div><h3>${esc(cat.name)}</h3><p style="color:var(--mut)">${esc(cat.blurb)}</p><ul>`;
- cat.cases.forEach((c,j)=>{ h += `<li data-cat="${i}" data-case="${j}"><strong>${i*5+j+1}.</strong> ${esc(c.t)}</li>`; });
- detail.innerHTML = h + "</ul>";
- detail.querySelectorAll("li").forEach(li=>li.addEventListener("click",()=>selectStation(+li.dataset.cat,+li.dataset.case)));
+  clearSel();
+  svg.querySelector(`.hub[data-cat="${i}"]`).classList.add("sel");
+  const cat = CATS[i];
+  let h = `<div class="num">ARM ${i+1} OF 8 | ${esc(cat.short)}</div><h3>${esc(cat.name)}</h3><p style="color:var(--mut)">${esc(cat.blurb)}</p><ul>`;
+  cat.cases.forEach((c,j)=>{ h += `<li data-cat="${i}" data-case="${j}"><strong>${i*5+j+1}.</strong> ${esc(c.t)}</li>`; });
+  detail.innerHTML = h + "</ul>";
+  detail.querySelectorAll("li").forEach(li=>li.addEventListener("click",()=>selectStation(+li.dataset.cat,+li.dataset.case)));
 }
 function showCase(i,j){
- const cat = CATS[i], c = cat.cases[j], n = i*5+j+1;
- const inScope = scope.has(i+"-"+j);
- detail.innerHTML =
- `<div class="num">STATION ${n} OF 40 | ${esc(cat.name).toUpperCase()}</div>`+
- `<h3>${esc(c.t)}</h3>`+
- `<dl><dt>LIKELY BUYER</dt><dd>${esc(c.b)}</dd><dt>RECEIPT ANGLE</dt><dd>${esc(c.r)}</dd></dl>`+
- `<button class="btn" id="addScope" ${inScope?"disabled":""}>${inScope?"In pilot scope ":"Add to pilot scope"}</button> `+
- `<button class="btn ghost" id="viewArm">View full arm</button>`;
- document.getElementById("viewArm").addEventListener("click",()=>showCat(i));
- if(!inScope) document.getElementById("addScope").addEventListener("click",()=>addScope(i,j));
+  const cat = CATS[i], c = cat.cases[j], n = i*5+j+1;
+  const inScope = scope.has(i+"-"+j);
+  detail.innerHTML =
+    `<div class="num">STATION ${n} OF 40 | ${esc(cat.name).toUpperCase()}</div>`+
+    `<h3>${esc(c.t)}</h3>`+
+    `<dl><dt>LIKELY BUYER</dt><dd>${esc(c.b)}</dd><dt>RECEIPT ANGLE</dt><dd>${esc(c.r)}</dd></dl>`+
+    `<button class="btn" id="addScope" ${inScope?"disabled":""}>${inScope?"In pilot scope ":"Add to pilot scope"}</button> `+
+    `<button class="btn ghost" id="viewArm">View full arm</button>`;
+  document.getElementById("viewArm").addEventListener("click",()=>showCat(i));
+  if(!inScope) document.getElementById("addScope").addEventListener("click",()=>addScope(i,j));
 }
 // Filter
 const q = document.getElementById("q");
@@ -267,14 +267,14 @@ function renderScope(){
 function addScope(i,j){ scope.add(i+"-"+j); renderScope(); showCase(i,j); }
 document.getElementById("clearScope").addEventListener("click",()=>{ scope.clear(); renderScope(); });
 document.getElementById("copyScope").addEventListener("click",()=>{
- if(!scope.size) return;
- const lines = ["PERsiST on AcN - GovCloud pilot scope ("+scope.size+" stations):"];
- [...scope].sort().forEach(key=>{ const [i,j]=key.split("-").map(Number);
- lines.push(`- [${i*5+j+1}] ${CATS[i].cases[j].t} | buyer: ${CATS[i].cases[j].b} | proof: ${CATS[i].cases[j].r}`); });
- lines.push("All stations run receipted on the GovCloud showcase tenant: clean install, no outside influence, built from inside. 30-day isolated pilot, signed destruction receipt at teardown.");
- const txt = lines.join("\n");
- if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert("Scope copied."),()=>alert(txt));
- else alert(txt);
+  if(!scope.size) return;
+  const lines = ["PERsiST on AcN - GovCloud pilot scope ("+scope.size+" stations):"];
+  [...scope].sort().forEach(key=>{ const [i,j]=key.split("-").map(Number);
+    lines.push(`- [${i*5+j+1}] ${CATS[i].cases[j].t} | buyer: ${CATS[i].cases[j].b} | proof: ${CATS[i].cases[j].r}`); });
+  lines.push("All stations run receipted on the GovCloud showcase tenant: clean install, no outside influence, built from inside. 30-day isolated pilot, signed destruction receipt at teardown.");
+  const txt = lines.join("\n");
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert("Scope copied."),()=>alert(txt));
+  else alert(txt);
 });
 // Simulated PERsiST receipt ticker
 const ticker = document.getElementById("ticker");

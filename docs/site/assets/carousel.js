@@ -1,9 +1,9 @@
 /* Homepage project carousel - vanilla JS, no dependencies.
- Pattern: W3C APG grouped carousel; accessibility.build carousel guidance.
- No auto-advance; the prev/next buttons and the dot picker are the primary
- path. Left/Right keys and touch swipe are conveniences. Focus never moves
- on a slide change. Non-visible slides are hidden, so they leave the
- accessibility tree and the tab order. */
+   Pattern: W3C APG grouped carousel; accessibility.build carousel guidance.
+   No auto-advance; the prev/next buttons and the dot picker are the primary
+   path. Left/Right keys and touch swipe are conveniences. Focus never moves
+   on a slide change. Non-visible slides are hidden, so they leave the
+   accessibility tree and the tab order. */
 (function () {
  var carousel = document.querySelector('.spl-carousel');
  if (!carousel) return;

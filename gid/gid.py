@@ -599,116 +599,116 @@ def check_product(
  pass
  placeholders_ok = not bool(PLACEHOLDER_RE.search(head))
 
- mname = manifest_file.name if manifest_file is not None else None
- mdir = manifest_file.parent if manifest_file is not None else None
- script = ""
- if isinstance(manifest, dict):
- scripts = manifest.get("scripts")
- if isinstance(scripts, dict):
- script = " ".join(str(v) for v in scripts.values())
- pytest_cfg = bool(isinstance(manifest, dict) and manifest.get("_pytest"))
- tfiles = _product_tests(pdir, focus, focus_files)
- if not tfiles and rust_tests and any(
- str(s).endswith(".rs") for s in (focus or [])):
- # Rust convention: #[test] fns live inside src files - the crate
- # itself is the executable test carrier.
- tfiles = [f for f in focus_files if f.suffix == ".rs"]
- if not tfiles and mname == "Cargo.toml" \
- and (pdir / "Cargo.toml").is_file():
- # Owned crate without a test/ dir: in-source #[test] fns are the
- # suite; cargo runs them from the manifest.
- srcd = pdir / "src"
- if srcd.is_dir():
- tfiles = sorted(f for f in srcd.iterdir()
- if f.is_file() and f.suffix == ".rs")
- wired = _wired_ok(mname, script, tfiles, rust_tests, pytest_cfg,
- bool(shtest_wired))
- surf = _surface_ok(pdir, manifest, mname, focus)
- execm = _run_suite(pdir, mname, tfiles)
- everd = execm["verdict"]
- if not tfiles:
- e1, e2 = 0, POINTS
- elif everd == "green":
- e1 = POINTS
- e2 = POINTS if execm["skipped"] == 0 else 0
- elif everd == "blocked":
- e1, e2 = POINTS_BLOCKED, POINTS_BLOCKED
- else:
- e1, e2 = 0, 0
- neg = False
- for f in tfiles:
- try:
- if NEG_RE.search(f.read_text(encoding="utf-8",
- errors="replace")):
- neg = True
- break
- except OSError:
- pass
- try:
- readme_text = readme.read_text(
- encoding="utf-8", errors="replace")[:30000] if readme_ok else ""
- except OSError:
- readme_text = ""
- clog = pdir / "CHANGELOG.md"
- try:
- clog_ok = clog.is_file() and len(clog.read_text(
- encoding="utf-8", errors="replace")) > 200
- except OSError:
- clog_ok = False
- todo_re = re.compile(r"\b(TODO|FIXME)\b", re.IGNORECASE)
- # Test files ARE in scope: real debt lives in tests too (e.g. a test
- # noting an unverified security check). Test *data* for the
- # marker-detector feature itself is not debt: markers inside string
- # literals are stripped before matching, comments still count.
- # This scanner file is never product debt (slid-phi path=".").
- self_file = Path(__file__).resolve()
- if focus:
- todo_scope = list(focus_files)
- else:
- todo_scope = [
- f for f in _tree_files(pdir)
- if f.suffix in SOURCE_SUFFIXES
- and not _VENDOR_TODO_NAME.search(f.name)
- ]
- todo_scope = [
- f for f in todo_scope
- if f.resolve() != self_file
- and not _VENDOR_TODO_NAME.search(f.name)
- ]
- todo_ok = True
- for f in todo_scope:
- try:
- text = _strip_string_literals(f.read_text(encoding="utf-8",
- errors="replace"))
- if todo_re.search(text):
- todo_ok = False
- break
- except OSError:
- pass
- checks = {
- "G-FUNC-01": POINTS if manifest_file is not None else 0,
- "G-FUNC-02": POINTS if src_ok else 0,
- "G-WIRE-01": POINTS if wired else 0,
- "G-SURF-01": POINTS if surf else 0,
- "G-REL-01": POINTS if ((test_dir and test_files)
- or rust_tests) else 0,
- "G-EXEC-01": e1,
- "G-EXEC-02": e2,
- "G-NEG-01": POINTS if neg else 0,
- "G-SEC-01": POINTS if lic_ok else 0,
- "G-SEC-02": POINTS if secrets_ok else 0,
- "G-LOCK-01": POINTS if _lockfile_ok(mdir) else 0,
- "G-HTTPS-01": POINTS if _https_ok(manifest_file) else 0,
- "G-DOC-01": POINTS if readme_ok else 0,
- "G-DOC-02": POINTS if notice_ok else 0,
- "G-USAGE-01": POINTS if _usage_ok(readme_text) else 0,
- "G-LOG-01": POINTS if clog_ok else 0,
- "G-OPS-01": POINTS if versioned_ok else 0,
- "G-OPS-02": POINTS if placeholders_ok else 0,
- "G-JUNK-01": POINTS if _junk_ok(pdir) else 0,
- "G-TODO-01": POINTS if todo_ok else 0,
- }
- return checks, {"exec": execm}
+    mname = manifest_file.name if manifest_file is not None else None
+    mdir = manifest_file.parent if manifest_file is not None else None
+    script = ""
+    if isinstance(manifest, dict):
+        scripts = manifest.get("scripts")
+        if isinstance(scripts, dict):
+            script = " ".join(str(v) for v in scripts.values())
+    pytest_cfg = bool(isinstance(manifest, dict) and manifest.get("_pytest"))
+    tfiles = _product_tests(pdir, focus, focus_files)
+    if not tfiles and rust_tests and any(
+            str(s).endswith(".rs") for s in (focus or [])):
+        # Rust convention: #[test] fns live inside src files - the crate
+        # itself is the executable test carrier.
+        tfiles = [f for f in focus_files if f.suffix == ".rs"]
+    if not tfiles and mname == "Cargo.toml" \
+            and (pdir / "Cargo.toml").is_file():
+        # Owned crate without a test/ dir: in-source #[test] fns are the
+        # suite; cargo runs them from the manifest.
+        srcd = pdir / "src"
+        if srcd.is_dir():
+            tfiles = sorted(f for f in srcd.iterdir()
+                            if f.is_file() and f.suffix == ".rs")
+    wired = _wired_ok(mname, script, tfiles, rust_tests, pytest_cfg,
+                      bool(shtest_wired))
+    surf = _surface_ok(pdir, manifest, mname, focus)
+    execm = _run_suite(pdir, mname, tfiles)
+    everd = execm["verdict"]
+    if not tfiles:
+        e1, e2 = 0, POINTS
+    elif everd == "green":
+        e1 = POINTS
+        e2 = POINTS if execm["skipped"] == 0 else 0
+    elif everd == "blocked":
+        e1, e2 = POINTS_BLOCKED, POINTS_BLOCKED
+    else:
+        e1, e2 = 0, 0
+    neg = False
+    for f in tfiles:
+        try:
+            if NEG_RE.search(f.read_text(encoding="utf-8",
+                                         errors="replace")):
+                neg = True
+                break
+        except OSError:
+            pass
+    try:
+        readme_text = readme.read_text(
+            encoding="utf-8", errors="replace")[:30000] if readme_ok else ""
+    except OSError:
+        readme_text = ""
+    clog = pdir / "CHANGELOG.md"
+    try:
+        clog_ok = clog.is_file() and len(clog.read_text(
+            encoding="utf-8", errors="replace")) > 200
+    except OSError:
+        clog_ok = False
+    todo_re = re.compile(r"\b(TODO|FIXME)\b", re.IGNORECASE)
+    # Test files ARE in scope: real debt lives in tests too (e.g. a test
+    # noting an unverified security check). Test *data* for the
+    # marker-detector feature itself is not debt: markers inside string
+    # literals are stripped before matching, comments still count.
+    # This scanner file is never product debt (slid-phi path=".").
+    self_file = Path(__file__).resolve()
+    if focus:
+        todo_scope = list(focus_files)
+    else:
+        todo_scope = [
+            f for f in _tree_files(pdir)
+            if f.suffix in SOURCE_SUFFIXES
+            and not _VENDOR_TODO_NAME.search(f.name)
+        ]
+    todo_scope = [
+        f for f in todo_scope
+        if f.resolve() != self_file
+        and not _VENDOR_TODO_NAME.search(f.name)
+    ]
+    todo_ok = True
+    for f in todo_scope:
+        try:
+            text = _strip_string_literals(f.read_text(encoding="utf-8",
+                                                      errors="replace"))
+            if todo_re.search(text):
+                todo_ok = False
+                break
+        except OSError:
+            pass
+    checks = {
+        "G-FUNC-01": POINTS if manifest_file is not None else 0,
+        "G-FUNC-02": POINTS if src_ok else 0,
+        "G-WIRE-01": POINTS if wired else 0,
+        "G-SURF-01": POINTS if surf else 0,
+        "G-REL-01": POINTS if ((test_dir and test_files)
+                               or rust_tests) else 0,
+        "G-EXEC-01": e1,
+        "G-EXEC-02": e2,
+        "G-NEG-01": POINTS if neg else 0,
+        "G-SEC-01": POINTS if lic_ok else 0,
+        "G-SEC-02": POINTS if secrets_ok else 0,
+        "G-LOCK-01": POINTS if _lockfile_ok(mdir) else 0,
+        "G-HTTPS-01": POINTS if _https_ok(manifest_file) else 0,
+        "G-DOC-01": POINTS if readme_ok else 0,
+        "G-DOC-02": POINTS if notice_ok else 0,
+        "G-USAGE-01": POINTS if _usage_ok(readme_text) else 0,
+        "G-LOG-01": POINTS if clog_ok else 0,
+        "G-OPS-01": POINTS if versioned_ok else 0,
+        "G-OPS-02": POINTS if placeholders_ok else 0,
+        "G-JUNK-01": POINTS if _junk_ok(pdir) else 0,
+        "G-TODO-01": POINTS if todo_ok else 0,
+    }
+    return checks, {"exec": execm}
 
 
 _STRING_LITERAL_RE = re.compile(
@@ -751,12 +751,12 @@ def _linker_ok() -> bool:
 
 
 def _win_to_wsl_path(p: Path) -> str:
- """Map C:\\foo\\bar -> /mnt/c/foo/bar for WSL cargo runs."""
- resolved = p.resolve()
- s = str(resolved)
- if len(s) >= 2 and s[1] == ":":
- return "/mnt/" + s[0].lower() + s[2:].replace("\\", "/")
- return s.replace("\\", "/")
+    """Map C:\\foo\\bar -> /mnt/c/foo/bar for WSL cargo runs."""
+    resolved = p.resolve()
+    s = str(resolved)
+    if len(s) >= 2 and s[1] == ":":
+        return "/mnt/" + s[0].lower() + s[2:].replace("\\", "/")
+    return s.replace("\\", "/")
 
 
 def _wsl_rust_ok() -> bool:
@@ -972,37 +972,37 @@ def _junk_ok(pdir: Path) -> bool:
 
 
 FIX_GUIDANCE = {
- "G-FUNC-01": "Add package.json/pyproject.toml with name, version, test script.",
- "G-FUNC-02": "Add src/ with the product entry point.",
- "G-REL-01": "Scaffold test/ with one smoke test for the happy path.",
- "G-SEC-01": "Copy the owning project's license set (lab dual-license trio / psi commercial LICENSE) - never mix them.",
- "G-SEC-02": "Move the literal into vault/env config; never commit live secrets.",
- "G-DOC-01": "Auto-fixable: stub README created from manifest name/version.",
- "G-DOC-02": "Auto-fixable: stub NOTICE / CHANGELOG.md created.",
- "G-OPS-01": "Cut a version past 0.1.0 with a CHANGELOG entry.",
- "G-OPS-02": (
- "Fill each TODO/PLACEHOLDER or file an issue and drop the marker."
- ),
- "G-WIRE-01": "Reference the product's own test file/dir in the manifest test command (cargo test / pytest config counts).",
- "G-SURF-01": "Declare the surface (npm main/exports, named project package, binary target) or gain an importer.",
- "G-EXEC-01": "Make the suite green; on a blocked box, re-run where the toolchain exists (output excerpt in record).",
- "G-EXEC-02": (
- "Unskip or remove skipped/todo tests; on a blocked box, re-run "
- "where the toolchain exists."
- ),
- "G-NEG-01": "Add one negative-path case (refusal/mismatch/invalid) to the suite.",
- "G-LOCK-01": "Cut a lockfile beside the manifest; never auto-run, log the command.",
- "G-HTTPS-01": "Move the URL to https.",
- "G-USAGE-01": "Human writes a real usage example with expected output; never fabricated.",
- "G-LOG-01": "Human records real CHANGELOG entries past the GID stub.",
- "G-JUNK-01": "Untrack the build artifact and ignore it; never ship caches.",
- "G-TODO-01": (
- "Fill each source TODO/FIXME or file an issue and drop the marker."
- ),
- "G-KNOWN-01": (
- "Close the matching row in gid/known-gaps.jsonl (safe rows auto-fix "
- "on betterment passes; unsafe rows need a human patch)."
- ),
+    "G-FUNC-01": "Add package.json/pyproject.toml with name, version, test script.",
+    "G-FUNC-02": "Add src/ with the product entry point.",
+    "G-REL-01": "Scaffold test/ with one smoke test for the happy path.",
+    "G-SEC-01": "Copy the owning project's license set (lab dual-license trio / psi commercial LICENSE) - never mix them.",
+    "G-SEC-02": "Move the literal into vault/env config; never commit live secrets.",
+    "G-DOC-01": "Auto-fixable: stub README created from manifest name/version.",
+    "G-DOC-02": "Auto-fixable: stub NOTICE / CHANGELOG.md created.",
+    "G-OPS-01": "Cut a version past 0.1.0 with a CHANGELOG entry.",
+    "G-OPS-02": (
+        "Fill each TODO/PLACEHOLDER or file an issue and drop the marker."
+    ),
+    "G-WIRE-01": "Reference the product's own test file/dir in the manifest test command (cargo test / pytest config counts).",
+    "G-SURF-01": "Declare the surface (npm main/exports, named project package, binary target) or gain an importer.",
+    "G-EXEC-01": "Make the suite green; on a blocked box, re-run where the toolchain exists (output excerpt in record).",
+    "G-EXEC-02": (
+        "Unskip or remove skipped/todo tests; on a blocked box, re-run "
+        "where the toolchain exists."
+    ),
+    "G-NEG-01": "Add one negative-path case (refusal/mismatch/invalid) to the suite.",
+    "G-LOCK-01": "Cut a lockfile beside the manifest; never auto-run, log the command.",
+    "G-HTTPS-01": "Move the URL to https.",
+    "G-USAGE-01": "Human writes a real usage example with expected output; never fabricated.",
+    "G-LOG-01": "Human records real CHANGELOG entries past the GID stub.",
+    "G-JUNK-01": "Untrack the build artifact and ignore it; never ship caches.",
+    "G-TODO-01": (
+        "Fill each source TODO/FIXME or file an issue and drop the marker."
+    ),
+    "G-KNOWN-01": (
+        "Close the matching row in gid/known-gaps.jsonl (safe rows auto-fix "
+        "on betterment passes; unsafe rows need a human patch)."
+    ),
 }
 
 
@@ -1021,47 +1021,47 @@ COMMERCIAL_LICENSE_NOTE = (
 def safe_fix(
  pdir: Path, gap: str, manifest: dict, commercial: bool = False
 ) -> str | None:
- """Apply additive boilerplate fixes. Returns description or None."""
- name = manifest.get("name", pdir.name) if isinstance(manifest, dict) else pdir.name
- version = manifest.get("version", "0.1.0") if isinstance(manifest, dict) else "0.1.0"
- lic = COMMERCIAL_LICENSE_NOTE if commercial else DUAL_LICENSE_NOTE
- try:
- if gap == "G-DOC-01" and not (pdir / "README.md").is_file():
- (pdir / "README.md").write_text(
- f"# {name}\n\n> GID starter README ({version}). Flesh out each "
- "section below with the product's real behavior before calling "
- "this doc done.\n\n"
- f"## What {name} does\n\nShort paragraph: who it serves, what "
- "it computes or serves, and where it sits in the lab stack.\n\n"
- "## Install\n\nCommands to install, required runtimes, and "
- "environment variables. Keep secrets in the vault, never here.\n\n"
- "## Usage\n\nMinimal end-to-end example with real commands and "
- "expected output. Link the entry point under src/.\n\n"
- "## Testing\n\nHow to run the suite and what it covers.\n\n"
- f"## License\n\n{lic}\n",
- encoding="utf-8",
- )
- return "created README.md starter (>500 chars)"
- if gap == "G-DOC-02":
- made = []
- if not (pdir / "NOTICE").is_file():
- (pdir / "NOTICE").write_text(
- f"{name} {version}\n{lic}\n",
- encoding="utf-8",
- )
- made.append("NOTICE")
- if not (pdir / "CHANGELOG.md").is_file():
- (pdir / "CHANGELOG.md").write_text(
- f"# Changelog - {name}\n\n## {version} - GID baseline\n\n"
- "- Initial standing-record entry.\n",
- encoding="utf-8",
- )
- made.append("CHANGELOG.md")
- if made:
- return "created " + " + ".join(made)
- except OSError as exc:
- return f"FAILED ({exc})"
- return None
+    """Apply additive boilerplate fixes. Returns description or None."""
+    name = manifest.get("name", pdir.name) if isinstance(manifest, dict) else pdir.name
+    version = manifest.get("version", "0.1.0") if isinstance(manifest, dict) else "0.1.0"
+    lic = COMMERCIAL_LICENSE_NOTE if commercial else DUAL_LICENSE_NOTE
+    try:
+        if gap == "G-DOC-01" and not (pdir / "README.md").is_file():
+            (pdir / "README.md").write_text(
+                f"# {name}\n\n> GID starter README ({version}). Flesh out each "
+                "section below with the product's real behavior before calling "
+                "this doc done.\n\n"
+                f"## What {name} does\n\nShort paragraph: who it serves, what "
+                "it computes or serves, and where it sits in the lab stack.\n\n"
+                "## Install\n\nCommands to install, required runtimes, and "
+                "environment variables. Keep secrets in the vault, never here.\n\n"
+                "## Usage\n\nMinimal end-to-end example with real commands and "
+                "expected output. Link the entry point under src/.\n\n"
+                "## Testing\n\nHow to run the suite and what it covers.\n\n"
+                f"## License\n\n{lic}\n",
+                encoding="utf-8",
+            )
+            return "created README.md starter (>500 chars)"
+        if gap == "G-DOC-02":
+            made = []
+            if not (pdir / "NOTICE").is_file():
+                (pdir / "NOTICE").write_text(
+                    f"{name} {version}\n{lic}\n",
+                    encoding="utf-8",
+                )
+                made.append("NOTICE")
+            if not (pdir / "CHANGELOG.md").is_file():
+                (pdir / "CHANGELOG.md").write_text(
+                    f"# Changelog - {name}\n\n## {version} - GID baseline\n\n"
+                    "- Initial standing-record entry.\n",
+                    encoding="utf-8",
+                )
+                made.append("CHANGELOG.md")
+            if made:
+                return "created " + " + ".join(made)
+    except OSError as exc:
+        return f"FAILED ({exc})"
+    return None
 
 
 def score(checks: dict[str, int]) -> tuple[int, dict[str, int]]:
@@ -1112,65 +1112,65 @@ def render_standings(
  *,
  run_ts: str | None = None,
 ) -> None:
- # Header uses the scoring run timestamp (record time), not render time.
- if run_ts:
- try:
- dt = _dt.datetime.fromisoformat(run_ts.replace("Z", "+00:00"))
- ts = dt.astimezone(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
- except ValueError:
- ts = run_ts
- else:
- stamp = max((str(r.get("ts") or "") for r in records), default="")
- if stamp:
- try:
- dt = _dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
- ts = dt.astimezone(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
- except ValueError:
- ts = stamp
- else:
- ts = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
- rows = sorted(records, key=lambda r: (-r["score"], r["name"]))
- band = lambda s: (
- "shippable" if s >= 90 else "credible" if s >= 70
- else "gappy" if s >= 40 else "scaffold"
- )
- scores = [r["score"] for r in rows]
- n = len(scores)
- mean = sum(scores) / n if n else 0
- median = upper_median(scores)
- ship = sum(1 for s in scores if s >= 90)
- gaps = sum(len(r.get("open_gaps", [])) for r in rows)
- dims: dict[str, list[int]] = {}
- for r in rows:
- for d, v in (r.get("dims") or {}).items():
- dims.setdefault(d, []).append(v)
- dimline = ", ".join(
- f"{d} {sum(v) / len(v):.1f}/20" for d, v in sorted(dims.items())
- )
- lines = [
- "# GID Standings",
- "",
- f"Last run: {ts} (run-start / record time). Scores 1-100 per `rubric.md`. Best first.",
- "",
- f"Lab as a whole: {n} products, mean {mean:.1f}, median {median} (upper-median), "
- f"{ship}/{n} shippable (>=90), "
- f"{gaps} open gap{'s' if gaps != 1 else ''}.",
- f"Dimension means: {dimline}." if dimline else "",
- "",
- "| Rank | Product | Score | Band | delta vs last | Open gaps | Fixes applied |",
- "|-----:|---------|------:|------|----------:|-----------|---------------|",
- ]
- for i, r in enumerate(rows, 1):
- d = r.get("delta")
- dstr = "-" if d is None else (f"+{d}" if d > 0 else str(d))
- gaps = ", ".join(r.get("open_gaps", [])) or "none"
- fixes = "; ".join(r.get("fixes_applied", [])) or "-"
- lines.append(
- f"| {i} | {r['name']} | {r['score']} | {band(r['score'])} "
- f"| {dstr} | {gaps} | {fixes} |"
- )
- lines += ["", "_Generated by `gid.py`. Do not hand-edit; re-run GID._", ""]
- path.write_text("\n".join(lines), encoding="utf-8")
+    # Header uses the scoring run timestamp (record time), not render time.
+    if run_ts:
+        try:
+            dt = _dt.datetime.fromisoformat(run_ts.replace("Z", "+00:00"))
+            ts = dt.astimezone(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        except ValueError:
+            ts = run_ts
+    else:
+        stamp = max((str(r.get("ts") or "") for r in records), default="")
+        if stamp:
+            try:
+                dt = _dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                ts = dt.astimezone(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            except ValueError:
+                ts = stamp
+        else:
+            ts = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    rows = sorted(records, key=lambda r: (-r["score"], r["name"]))
+    band = lambda s: (
+        "shippable" if s >= 90 else "credible" if s >= 70
+        else "gappy" if s >= 40 else "scaffold"
+    )
+    scores = [r["score"] for r in rows]
+    n = len(scores)
+    mean = sum(scores) / n if n else 0
+    median = upper_median(scores)
+    ship = sum(1 for s in scores if s >= 90)
+    gaps = sum(len(r.get("open_gaps", [])) for r in rows)
+    dims: dict[str, list[int]] = {}
+    for r in rows:
+        for d, v in (r.get("dims") or {}).items():
+            dims.setdefault(d, []).append(v)
+    dimline = ", ".join(
+        f"{d} {sum(v) / len(v):.1f}/20" for d, v in sorted(dims.items())
+    )
+    lines = [
+        "# GID Standings",
+        "",
+        f"Last run: {ts} (run-start / record time). Scores 1-100 per `rubric.md`. Best first.",
+        "",
+        f"Lab as a whole: {n} products, mean {mean:.1f}, median {median} (upper-median), "
+        f"{ship}/{n} shippable (>=90), "
+        f"{gaps} open gap{'s' if gaps != 1 else ''}.",
+        f"Dimension means: {dimline}." if dimline else "",
+        "",
+        "| Rank | Product | Score | Band | Δ vs last | Open gaps | Fixes applied |",
+        "|-----:|---------|------:|------|----------:|-----------|---------------|",
+    ]
+    for i, r in enumerate(rows, 1):
+        d = r.get("delta")
+        dstr = "-" if d is None else (f"+{d}" if d > 0 else str(d))
+        gaps = ", ".join(r.get("open_gaps", [])) or "none"
+        fixes = "; ".join(r.get("fixes_applied", [])) or "-"
+        lines.append(
+            f"| {i} | {r['name']} | {r['score']} | {band(r['score'])} "
+            f"| {dstr} | {gaps} | {fixes} |"
+        )
+    lines += ["", "_Generated by `gid.py`. Do not hand-edit; re-run GID._", ""]
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def _run_once(
@@ -1182,105 +1182,105 @@ def _run_once(
  prev: dict[str, int],
  run_ts: str,
 ) -> list[dict]:
- """Score (+ optional safe fixes) one pass. Re-runs suite only when fixes landed."""
- run_records: list[dict] = []
- for p in products:
- name = p["name"]
- pdir = root / p["path"]
- if not pdir.is_dir():
- checks = {gid: 0 for gid, _, _ in CHECKS}
- gaps = ["missing-dir:" + p["path"]]
- run_records.append({
- "ts": run_ts, "name": name, "path": p["path"],
- "score": 1, "dims": {}, "open_gaps": gaps,
- "fixes_applied": [],
- "delta": 1 - prev[name] if name in prev else None,
- "exec": {"verdict": "missing",
- "reason": "product dir absent"},
- })
- print(f"{name:22s} MISSING DIR -> 1")
- continue
- focus = p.get("focus")
- prefer_cargo = bool(focus) and any(
- str(s).endswith(".rs") for s in focus
- )
- mname, manifest, mdir = find_manifest(pdir, root, prefer_cargo)
- manifest_file = (mdir / mname) if (mdir and mname) else None
- if not isinstance(manifest, dict):
- manifest = {}
- checks, meta = check_product(pdir, manifest, root, manifest_file,
- focus)
- fixes_applied: list[str] = []
- # Focus entries share their directory with other modules: audit-grade
- # only, never write stubs into a shared dir.
- can_write = not focus
- # License stubs must match the owning tree: lab dual-license vs
- # psi commercial - never mix them.
- try:
- commercial = not pdir.resolve().is_relative_to(root.resolve())
- except OSError:
- commercial = False
- if apply_fixes and can_write:
- n_before = len(fixes_applied)
- for gid, _, _ in CHECKS:
- if checks[gid] < POINTS and gid in SAFE_FIXABLE:
- msg = safe_fix(pdir, gid, manifest, commercial)
- if msg and not msg.startswith("FAILED"):
- fixes_applied.append(f"{gid}: {msg}")
- if len(fixes_applied) > n_before:
- checks, meta = check_product(pdir, manifest, root,
- manifest_file,
- focus) # re-score post-fix
- # Known small fixes (walk gaps, copy regressions): apply safe
- # patches even for focus products when the target file is named
- # explicitly - these never stub shared dirs.
- kg_open, kg_fixes = apply_known_gaps(
- root, name, apply_fixes=apply_fixes,
- )
- fixes_applied.extend(kg_fixes)
- s, dims = score(checks)
- if kg_open:
- penalty = min(KNOWN_GAP_PENALTY_CAP, KNOWN_GAP_PENALTY * len(kg_open))
- s = max(1, s - penalty)
- dims = dict(dims)
- dims["Ops"] = max(0, dims.get("Ops", 0) - penalty)
- open_gaps = [gid for gid, _, _ in CHECKS if checks[gid] < POINTS]
- open_gaps.extend(kg_open)
- steps = []
- exec_reason = str(meta.get("exec", {}).get("reason", "") or "")
- exec_reason = " ".join(exec_reason.split())
- for g in open_gaps:
- if g.startswith("KG:"):
- kid = g[3:]
- note = FIX_GUIDANCE["G-KNOWN-01"]
- for entry in known_gaps_for(name):
- if entry.get("id") == kid and entry.get("note"):
- note = str(entry["note"])
- break
- steps.append(f"{g}: {note}")
- continue
- note = FIX_GUIDANCE[g]
- if g.startswith("G-EXEC") and exec_reason:
- note += f" [suite: {exec_reason[-160:]}]"
- if focus and g in SAFE_FIXABLE:
- note += " (shared dir: stub not auto-written; fix at owning-project level)"
- steps.append(f"{g}: {note}")
- rec = {
- "ts": run_ts, "name": name, "path": p["path"],
- "score": s, "dims": dims, "open_gaps": open_gaps,
- "fixes_applied": fixes_applied,
- "next_steps": steps,
- "delta": s - prev[name] if name in prev else None,
- "exec": meta.get("exec", {}),
- }
- if focus:
- rec["focus"] = focus
- if manifest_file is not None:
- rec["manifest"] = str(manifest_file)
- run_records.append(rec)
- flag = " (fixed: %s)" % "; ".join(fixes_applied) if fixes_applied else ""
- print(f"{name:22s} {s:3d} gaps={open_gaps or ['none']}{flag}")
- return run_records
+    """Score (+ optional safe fixes) one pass. Re-runs suite only when fixes landed."""
+    run_records: list[dict] = []
+    for p in products:
+        name = p["name"]
+        pdir = root / p["path"]
+        if not pdir.is_dir():
+            checks = {gid: 0 for gid, _, _ in CHECKS}
+            gaps = ["missing-dir:" + p["path"]]
+            run_records.append({
+                "ts": run_ts, "name": name, "path": p["path"],
+                "score": 1, "dims": {}, "open_gaps": gaps,
+                "fixes_applied": [],
+                "delta": 1 - prev[name] if name in prev else None,
+                "exec": {"verdict": "missing",
+                         "reason": "product dir absent"},
+            })
+            print(f"{name:22s} MISSING DIR -> 1")
+            continue
+        focus = p.get("focus")
+        prefer_cargo = bool(focus) and any(
+            str(s).endswith(".rs") for s in focus
+        )
+        mname, manifest, mdir = find_manifest(pdir, root, prefer_cargo)
+        manifest_file = (mdir / mname) if (mdir and mname) else None
+        if not isinstance(manifest, dict):
+            manifest = {}
+        checks, meta = check_product(pdir, manifest, root, manifest_file,
+                                     focus)
+        fixes_applied: list[str] = []
+        # Focus entries share their directory with other modules: audit-grade
+        # only, never write stubs into a shared dir.
+        can_write = not focus
+        # License stubs must match the owning tree: lab dual-license vs
+        # psi commercial - never mix them.
+        try:
+            commercial = not pdir.resolve().is_relative_to(root.resolve())
+        except OSError:
+            commercial = False
+        if apply_fixes and can_write:
+            n_before = len(fixes_applied)
+            for gid, _, _ in CHECKS:
+                if checks[gid] < POINTS and gid in SAFE_FIXABLE:
+                    msg = safe_fix(pdir, gid, manifest, commercial)
+                    if msg and not msg.startswith("FAILED"):
+                        fixes_applied.append(f"{gid}: {msg}")
+            if len(fixes_applied) > n_before:
+                checks, meta = check_product(pdir, manifest, root,
+                                             manifest_file,
+                                             focus)  # re-score post-fix
+        # Known small fixes (walk gaps, copy regressions): apply safe
+        # patches even for focus products when the target file is named
+        # explicitly - these never stub shared dirs.
+        kg_open, kg_fixes = apply_known_gaps(
+            root, name, apply_fixes=apply_fixes,
+        )
+        fixes_applied.extend(kg_fixes)
+        s, dims = score(checks)
+        if kg_open:
+            penalty = min(KNOWN_GAP_PENALTY_CAP, KNOWN_GAP_PENALTY * len(kg_open))
+            s = max(1, s - penalty)
+            dims = dict(dims)
+            dims["Ops"] = max(0, dims.get("Ops", 0) - penalty)
+        open_gaps = [gid for gid, _, _ in CHECKS if checks[gid] < POINTS]
+        open_gaps.extend(kg_open)
+        steps = []
+        exec_reason = str(meta.get("exec", {}).get("reason", "") or "")
+        exec_reason = " ".join(exec_reason.split())
+        for g in open_gaps:
+            if g.startswith("KG:"):
+                kid = g[3:]
+                note = FIX_GUIDANCE["G-KNOWN-01"]
+                for entry in known_gaps_for(name):
+                    if entry.get("id") == kid and entry.get("note"):
+                        note = str(entry["note"])
+                        break
+                steps.append(f"{g}: {note}")
+                continue
+            note = FIX_GUIDANCE[g]
+            if g.startswith("G-EXEC") and exec_reason:
+                note += f" [suite: {exec_reason[-160:]}]"
+            if focus and g in SAFE_FIXABLE:
+                note += " (shared dir: stub not auto-written; fix at owning-project level)"
+            steps.append(f"{g}: {note}")
+        rec = {
+            "ts": run_ts, "name": name, "path": p["path"],
+            "score": s, "dims": dims, "open_gaps": open_gaps,
+            "fixes_applied": fixes_applied,
+            "next_steps": steps,
+            "delta": s - prev[name] if name in prev else None,
+            "exec": meta.get("exec", {}),
+        }
+        if focus:
+            rec["focus"] = focus
+        if manifest_file is not None:
+            rec["manifest"] = str(manifest_file)
+        run_records.append(rec)
+        flag = " (fixed: %s)" % "; ".join(fixes_applied) if fixes_applied else ""
+        print(f"{name:22s} {s:3d}  gaps={open_gaps or ['none']}{flag}")
+    return run_records
 
 
 def _write_standings(run_records: list[dict], all_names: set[str], run_ts: str) -> None:

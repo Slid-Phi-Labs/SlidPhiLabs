@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
- title: Slid Phi Labs - live endpoints referenced by the static site
- version: 1.0.0
+  title: Slid Phi Labs - live endpoints referenced by the static site
+  version: 1.0.0
 servers:
  - url: https://agentrider.fly.dev
  - url: https://www.slidphilabs.com

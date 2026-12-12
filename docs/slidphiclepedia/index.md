@@ -144,8 +144,8 @@ Full records in `pulls.jsonl`. Rule in `README.md`.
 - LM-Eval-Harness (EleutherAI, open) / Inspect AI (UK AISI, Python lib MIT, py3.10+, prebuilt web/bash/tools) - eval frameworks, both open
 - METR RE-Bench (7 ML-research envs, 71x8h attempts by 61 experts; Hawk-on-Inspect; Task Standard) + time-horizons suite - autonomous R&D, open
 - ARC-AGI (interactive fluid-reasoning; humans ~100%, frontier <1% on AGI-3; pass@2 exact-grid; 1430-team prize) / BIG-bench (204 tasks, 442+ authors, 132 institutions; <20% avg) - generalization, open
-- MLPerf inference (Llama3.1-405B TTFT 6s/TPOT 175ms; Llama2-70B 450ms/40ms; Llama3.1-8B <=2s/<=100ms; server+interactive scenarios) - latency/throughput, open MLCommons
-- Flaws meta (contamination everywhere; exploit-demos hit 100% on Verified/WebArena via hooks/trojans; scores!=production; no cost/safety/tail-failure) + harness meta (Python/GitHub norm) - see pulls.jsonl survey=A-benchmark-survey
+- MLPerf inference (Llama3.1-405B TTFT 6s/TPOT 175ms; Llama2-70B 450ms/40ms; Llama3.1-8B ≤2s/≤100ms; server+interactive scenarios) - latency/throughput, open MLCommons
+- Flaws meta (contamination everywhere; exploit-demos hit 100% on Verified/WebArena via hooks/trojans; scores≠production; no cost/safety/tail-failure) + harness meta (Python/GitHub norm) - see pulls.jsonl survey=A-benchmark-survey
 
 ## Survey A cross-encoder-reranker pulls 2026-11-05 (9 records)
 

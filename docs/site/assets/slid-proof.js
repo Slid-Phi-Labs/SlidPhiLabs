@@ -48,24 +48,24 @@
  fetch("/standings.json", { cache: "no-store" }),
  ]);
 
- if (metricsRes.status === "fulfilled" && metricsRes.value.ok) {
- const m = await metricsRes.value.json();
- if (m.ratio != null)
- setText("[data-slid=ratio]", Number(m.ratio).toFixed(2));
- if (m.cycles != null) setText("[data-slid=cycles]", m.cycles);
- if (m.self_tune_count != null)
- setText("[data-slid=tunes]", m.self_tune_count);
- if (m.last_path) setText("[data-slid=path]", m.last_path);
- if (m.flagship_zeros_10k_zrw_bytes != null)
- setText(
- "[data-slid=zrw-zeros]",
- m.flagship_zeros_10k_zrw_bytes + " B"
- );
- $all("[data-slid=alive]").forEach((el) => {
- el.textContent = m.alive ? "alive" : "-";
- el.classList.toggle("gold", !!m.alive);
- });
- }
+      if (metricsRes.status === "fulfilled" && metricsRes.value.ok) {
+        const m = await metricsRes.value.json();
+        if (m.ratio != null)
+          setText("[data-slid=ratio]", Number(m.ratio).toFixed(2));
+        if (m.cycles != null) setText("[data-slid=cycles]", m.cycles);
+        if (m.self_tune_count != null)
+          setText("[data-slid=tunes]", m.self_tune_count);
+        if (m.last_path) setText("[data-slid=path]", m.last_path);
+        if (m.flagship_zeros_10k_zrw_bytes != null)
+          setText(
+            "[data-slid=zrw-zeros]",
+            m.flagship_zeros_10k_zrw_bytes + " B"
+          );
+        $all("[data-slid=alive]").forEach((el) => {
+          el.textContent = m.alive ? "alive" : "-";
+          el.classList.toggle("gold", !!m.alive);
+        });
+      }
 
  if (standingsRes.status === "fulfilled" && standingsRes.value.ok) {
  const s = await standingsRes.value.json();

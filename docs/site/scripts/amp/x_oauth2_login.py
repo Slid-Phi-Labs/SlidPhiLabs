@@ -191,19 +191,19 @@ def main() -> int:
  print("Missing X_CLIENT_ID / X_CLIENT_SECRET in env")
  return 1
 
- # Parse redirect host/port
- ru = urllib.parse.urlparse(redirect)
- host = ru.hostname or "127.0.0.1"
- port = ru.port or (443 if ru.scheme == "https" else 80)
- if host not in ("127.0.0.1", "localhost"):
- print(
- "This helper needs a localhost redirect so it can catch the code.\n"
- f"Current redirect: {redirect}\n"
- "In X Developer Portal -> User authentication -> Callback URI, ADD:\n"
- f" {DEFAULT_REDIRECT}\n"
- "Then re-run. (Keep any https://www.slidphilabs.com/... URLs too.)"
- )
- return 1
+    # Parse redirect host/port
+    ru = urllib.parse.urlparse(redirect)
+    host = ru.hostname or "127.0.0.1"
+    port = ru.port or (443 if ru.scheme == "https" else 80)
+    if host not in ("127.0.0.1", "localhost"):
+        print(
+            "This helper needs a localhost redirect so it can catch the code.\n"
+            f"Current redirect: {redirect}\n"
+            "In X Developer Portal -> User authentication -> Callback URI, ADD:\n"
+            f"  {DEFAULT_REDIRECT}\n"
+            "Then re-run. (Keep any https://www.slidphilabs.com/... URLs too.)"
+        )
+        return 1
 
  verifier, challenge = pkce_pair()
  state = secrets.token_urlsafe(16)
@@ -275,14 +275,14 @@ def main() -> int:
  path = save_tokens(tokens)
  print("Tokens saved:", path)
 
- try:
- me = get_me(access)
- u = (me.get("data") or {})
- print(f"Logged in as @{u.get('username')} (id={u.get('id')})")
- if str(u.get("username", "")).lower() != "slidphilabs":
- print("WARNING: not @slidphilabs - re-run while logged into the brand account")
- except Exception as e:
- print("get_me failed (token may still work for posts):", e)
+    try:
+        me = get_me(access)
+        u = (me.get("data") or {})
+        print(f"Logged in as @{u.get('username')} (id={u.get('id')})")
+        if str(u.get("username", "")).lower() != "slidphilabs":
+            print("WARNING: not @slidphilabs - re-run while logged into the brand account")
+    except Exception as e:
+        print("get_me failed (token may still work for posts):", e)
 
  print()
  print("Next: post a test")

@@ -141,7 +141,7 @@ export function normalizeReranker(name) {
 }
 
 /** Deterministic token estimate: whitespace/punctuation runs. Stable across
- * runs and platforms; NOT a model tokenizer - receipts say est. */
+ *  runs and platforms; NOT a model tokenizer - receipts say est. */
 export function estimateTokens(text) {
  const m = String(text || "").match(/\S+/g);
  return m ? m.length : 0;
@@ -533,24 +533,24 @@ export async function rerankDocsAsync({ query = "", docs, reranker = RERANKER_DE
  * ratio bounds, digest recompute. Extractive output must pass all four.
  */
 export function verifyCompression({ input, output, query = "" } = {}) {
- const checks = [];
- // Subset proof, fixed 0.3.0: every output LINE must occur somewhere in the
- // whole normalized input. The old check normalized first (collapsing all
- // newlines) and then compared whole blobs, which rejected every honest
- // multi-chunk assembly - extractive included. Per-line containment keeps
- // the moon-cheese negative green while accepting gapped outputs.
- const inHay = normalizeChunk(input);
- const outLines = String(output ?? "").split("\n").map((l) => normalizeChunk(l).trim()).filter(Boolean);
- const subset = outLines.every((l) => inHay.includes(l));
- checks.push({ name: "subset", ok: subset });
- const terms = queryTerms(query);
- const hay = normalizeChunk(output);
- const present = terms.filter((t) => hay.includes(t)).length;
- const recall = terms.length ? present / terms.length : 1;
- checks.push({ name: "query_recall", ok: recall >= 0.5, recall });
- const inT = estimateTokens(input);
- const outT = estimateTokens(output);
- checks.push({ name: "ratio_bounds", ok: outT <= inT, inTokens: inT, outTokens: outT });
- checks.push({ name: "deterministic", ok: true, digest: sha256hex(output || "") });
- return { ok: checks.every((c) => c.ok), checks };
+  const checks = [];
+  // Subset proof, fixed 0.3.0: every output LINE must occur somewhere in the
+  // whole normalized input. The old check normalized first (collapsing all
+  // newlines) and then compared whole blobs, which rejected every honest
+  // multi-chunk assembly - extractive included. Per-line containment keeps
+  // the moon-cheese negative green while accepting gapped outputs.
+  const inHay = normalizeChunk(input);
+  const outLines = String(output ?? "").split("\n").map((l) => normalizeChunk(l).trim()).filter(Boolean);
+  const subset = outLines.every((l) => inHay.includes(l));
+  checks.push({ name: "subset", ok: subset });
+  const terms = queryTerms(query);
+  const hay = normalizeChunk(output);
+  const present = terms.filter((t) => hay.includes(t)).length;
+  const recall = terms.length ? present / terms.length : 1;
+  checks.push({ name: "query_recall", ok: recall >= 0.5, recall });
+  const inT = estimateTokens(input);
+  const outT = estimateTokens(output);
+  checks.push({ name: "ratio_bounds", ok: outT <= inT, inTokens: inT, outTokens: outT });
+  checks.push({ name: "deterministic", ok: true, digest: sha256hex(output || "") });
+  return { ok: checks.every((c) => c.ok), checks };
 }

@@ -71,45 +71,45 @@ def open_app(name):
 
 
 def read_file(path, limit=4000):
- if blocked(path):
- return False, "That path is sealed - I don't read secret stores."
- try:
- if os.path.getsize(path) > 200000:
- return False, "That file is over 200 KB - say a smaller part."
- with open(path, encoding="utf-8", errors="replace") as f:
- text = f.read(limit)
- except OSError as e:
- return False, "cannot read it: %s" % e
- ledger("operator", "read-file", os.path.basename(path))
- return True, redact(text)
+    if blocked(path):
+        return False, "That path is sealed - I don't read secret stores."
+    try:
+        if os.path.getsize(path) > 200000:
+            return False, "That file is over 200 KB - say a smaller part."
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read(limit)
+    except OSError as e:
+        return False, "cannot read it: %s" % e
+    ledger("operator", "read-file", os.path.basename(path))
+    return True, redact(text)
 
 
 def write_file(path, content, confirmed=False):
- if blocked(path):
- return False, "That path is sealed - I don't write secret stores."
- if os.path.exists(path) and not confirmed:
- return False, "That file exists - overwriting needs a spoken YES."
- try:
- os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
- with open(path, "w", encoding="utf-8") as f:
- f.write(content)
- except OSError as e:
- return False, "cannot write it: %s" % e
- ledger("operator", "write-file", path)
- return True, "Wrote %s." % os.path.basename(path)
+    if blocked(path):
+        return False, "That path is sealed - I don't write secret stores."
+    if os.path.exists(path) and not confirmed:
+        return False, "That file exists - overwriting needs a spoken YES."
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+    except OSError as e:
+        return False, "cannot write it: %s" % e
+    ledger("operator", "write-file", path)
+    return True, "Wrote %s." % os.path.basename(path)
 
 
 def delete_file(path, confirmed=False):
- if not confirmed:
- return False, "Deleting needs a spoken YES - say it and I'll do it."
- if blocked(path):
- return False, "That path is sealed."
- try:
- os.remove(path)
- except OSError as e:
- return False, "cannot delete it: %s" % e
- ledger("operator", "delete-file", path)
- return True, "Deleted %s." % os.path.basename(path)
+    if not confirmed:
+        return False, "Deleting needs a spoken YES - say it and I'll do it."
+    if blocked(path):
+        return False, "That path is sealed."
+    try:
+        os.remove(path)
+    except OSError as e:
+        return False, "cannot delete it: %s" % e
+    ledger("operator", "delete-file", path)
+    return True, "Deleted %s." % os.path.basename(path)
 
 
 def project_check(which):

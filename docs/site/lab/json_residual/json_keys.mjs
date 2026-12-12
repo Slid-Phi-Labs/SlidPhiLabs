@@ -4,13 +4,13 @@
  * Prayer: code the full JSON compression keys; at least that one domain.
  *
  * Keys (residual law):
- * K1 Canonicalize - sorted keys attractor
- * K2 Structure skeleton - shape without leaf values
- * K3 Typed residual planes - int runs -> ZRW; else entropy
- * K4 Dual A||B budgets - structure vs residual (33/66)
- * K5 Cadence tags 33|66|999 in header (control only)
- * K6 Mirror verify - decompress === canonical JSON bytes
- * K7 Publish gate - preferred when packed < brotli-11; else honest report
+ *   K1 Canonicalize - sorted keys attractor
+ *   K2 Structure skeleton - shape without leaf values
+ *   K3 Typed residual planes - int runs -> ZRW; else entropy
+ *   K4 Dual A||B budgets - structure vs residual (33/66)
+ *   K5 Cadence tags 33|66|999 in header (control only)
+ *   K6 Mirror verify - decompress === canonical JSON bytes
+ *   K7 Publish gate - preferred when packed < brotli-11; else honest report
  *
  * Frame magic: JK01 (JSON Keys v1)
  * No private residual coefficients. Domain supremacy - not universal #1.
@@ -85,38 +85,38 @@ export function splitKeys(value) {
  const keyDict = new Set();
  const residuals = [];
 
- function walk(v) {
- if (v === null || typeof v !== "object") {
- const kind = leafKind(v);
- const id = residuals.length;
- residuals.push({ kind, v });
- return { t: "L", k: kind, i: id };
- }
- if (Array.isArray(v)) {
- // Homogeneous int32 array -> single ZRW plane
- if (
- v.length > 0 &&
- v.every(
- (x) =>
- typeof x === "number" &&
- Number.isInteger(x) &&
- x >= -2147483648 &&
- x <= 2147483647
- )
- ) {
- const id = residuals.length;
- residuals.push({ kind: "i32a", v: v.slice() });
- return { t: "IA", i: id, n: v.length };
- }
- return { t: "A", e: v.map(walk) };
- }
- const shape = {};
- for (const k of Object.keys(v).sort()) {
- keyDict.add(k);
- shape[k] = walk(v[k]);
- }
- return { t: "O", e: shape };
- }
+  function walk(v) {
+    if (v === null || typeof v !== "object") {
+      const kind = leafKind(v);
+      const id = residuals.length;
+      residuals.push({ kind, v });
+      return { t: "L", k: kind, i: id };
+    }
+    if (Array.isArray(v)) {
+      // Homogeneous int32 array -> single ZRW plane
+      if (
+        v.length > 0 &&
+        v.every(
+          (x) =>
+            typeof x === "number" &&
+            Number.isInteger(x) &&
+            x >= -2147483648 &&
+            x <= 2147483647
+        )
+      ) {
+        const id = residuals.length;
+        residuals.push({ kind: "i32a", v: v.slice() });
+        return { t: "IA", i: id, n: v.length };
+      }
+      return { t: "A", e: v.map(walk) };
+    }
+    const shape = {};
+    for (const k of Object.keys(v).sort()) {
+      keyDict.add(k);
+      shape[k] = walk(v[k]);
+    }
+    return { t: "O", e: shape };
+  }
 
  const shape = walk(canonicalize(value));
  return { keyDict: [...keyDict].sort(), shape, residuals };
@@ -263,7 +263,7 @@ function unpackResiduals(idxMethod, idxPacked, body) {
 
 /**
  * Slim pure int32-array document (JSON array of ints).
- * Frame: JK01 | 0x01 | n:u32LE | zrw_body -> can beat brotli on zeros arrays.
+ * Frame: JK01 | 0x01 | n:u32LE | zrw_body  -> can beat brotli on zeros arrays.
  */
 function compressPureI32Array(arr, canBuf, t0) {
  const z = zrwPackI32(arr.map((x) => x | 0));
@@ -333,20 +333,20 @@ export function compressJsonKeys(input, opts = {}) {
  const can = canonicalize(value);
  const canBuf = Buffer.from(JSON.stringify(can), "utf8");
 
- // Fast path: top-level pure int32 array -> slim ZRW frame (JSON keys domain)
- if (
- Array.isArray(can) &&
- can.length > 0 &&
- can.every(
- (x) =>
- typeof x === "number" &&
- Number.isInteger(x) &&
- x >= -2147483648 &&
- x <= 2147483647
- )
- ) {
- return compressPureI32Array(can, canBuf, t0);
- }
+  // Fast path: top-level pure int32 array -> slim ZRW frame (JSON keys domain)
+  if (
+    Array.isArray(can) &&
+    can.length > 0 &&
+    can.every(
+      (x) =>
+        typeof x === "number" &&
+        Number.isInteger(x) &&
+        x >= -2147483648 &&
+        x <= 2147483647
+    )
+  ) {
+    return compressPureI32Array(can, canBuf, t0);
+  }
 
  const { keyDict, shape, residuals } = splitKeys(can);
 
@@ -405,33 +405,33 @@ export function compressJsonKeys(input, opts = {}) {
  const beats_brotli = out.length < br.length;
  const beats_gzip = out.length < gz.length;
 
- // Optional: if loses and not force, still return JK frame (keys always coded)
- // Host asked for keys coded - we always emit JK01; publish flag is honest.
- return {
- packed: out,
- meta: {
- engine: "json_keys",
- version: "1.0.0",
- path: "json_keys_jk01",
- method: "structure+typed_residual_zrw",
- keys: JSON_KEYS,
- sizes: {
- raw: canBuf.length,
- packed: out.length,
- structure: structPack.packed.length,
- residual_idx: resid.idxPacked.length,
- residual_body: resid.body.length,
- gzip9: gz.length,
- brotli11: br.length,
- ratio: out.length / Math.max(1, canBuf.length),
- },
- beats_brotli11: beats_brotli,
- beats_gzip9: beats_gzip,
- publish_delta: beats_brotli, // Lab law: publish only if < brotli-11
- header,
- ms: +ms.toFixed(3),
- },
- };
+  // Optional: if loses and not force, still return JK frame (keys always coded)
+  // Host asked for keys coded - we always emit JK01; publish flag is honest.
+  return {
+    packed: out,
+    meta: {
+      engine: "json_keys",
+      version: "1.0.0",
+      path: "json_keys_jk01",
+      method: "structure+typed_residual_zrw",
+      keys: JSON_KEYS,
+      sizes: {
+        raw: canBuf.length,
+        packed: out.length,
+        structure: structPack.packed.length,
+        residual_idx: resid.idxPacked.length,
+        residual_body: resid.body.length,
+        gzip9: gz.length,
+        brotli11: br.length,
+        ratio: out.length / Math.max(1, canBuf.length),
+      },
+      beats_brotli11: beats_brotli,
+      beats_gzip9: beats_gzip,
+      publish_delta: beats_brotli, // Lab law: publish only if < brotli-11
+      header,
+      ms: +ms.toFixed(3),
+    },
+  };
 }
 
 export function decompressJsonKeys(packed) {

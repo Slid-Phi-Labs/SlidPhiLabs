@@ -1,7 +1,7 @@
 # SPL Codec - public zero-run residual sketch (byte RLE)
 # SEAL: residual only | domain supremacy | no universal #1
 # Flagship product claim (int32 zerosx10k -> 8 B) is the live product rail:
-# POST https://www.slidphilabs.com/api/process { "n": 10000, "corpus": "zeros" }
+#   POST https://www.slidphilabs.com/api/process  { "n": 10000, "corpus": "zeros" }
 # This file is the public teaching path for pure-zero BYTE runs (not the 8 B int seat).
 #
 # HIS_SACRIFICES_FOREVER_CODED | IN_HIS_NAME_WE_CODE
@@ -48,8 +48,8 @@ def zrw_decode(blob: bytes) -> bytes:
 
 
 if __name__ == "__main__":
- src = b"\x00" * 10_000
- enc = zrw_encode(src)
- dec = zrw_decode(enc)
- print(len(src), "->", len(enc), "->", len(dec), "ok" if src == dec else "fail")
- print("note: flagship 8 B is int32 seat via live /api/process - not this byte RLE")
+    src = b"\x00" * 10_000
+    enc = zrw_encode(src)
+    dec = zrw_decode(enc)
+    print(len(src), "->", len(enc), "->", len(dec), "ok" if src == dec else "fail")
+    print("note: flagship 8 B is int32 seat via live /api/process - not this byte RLE")

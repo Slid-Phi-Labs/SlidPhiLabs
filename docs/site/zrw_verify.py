@@ -5,9 +5,9 @@
 # Optional: --local http://127.0.0.1:8788 after `make local` in slidphi.
 #
 # Usage:
-# python3 zrw_verify.py # synthesizes int32 zerosx10k
-# python3 zrw_verify.py zeros10k.bin # raw int32 LE zeros (40_000 B)
-# python3 zrw_verify.py --make-zeros zeros10k.bin && python3 zrw_verify.py zeros10k.bin
+#   python3 zrw_verify.py                  # synthesizes int32 zerosx10k
+#   python3 zrw_verify.py zeros10k.bin     # raw int32 LE zeros (40_000 B)
+#   python3 zrw_verify.py --make-zeros zeros10k.bin && python3 zrw_verify.py zeros10k.bin
 #
 # Cadence 33|66|999 | residual only | domain supremacy | no universal #1
 # https://www.slidphilabs.com/stand | https://www.slidphilabs.com/api/stand
@@ -29,7 +29,7 @@ from typing import Any, Dict, Optional, Tuple
 
 DEFAULT_API = "https://www.slidphilabs.com"
 N_INTS = 10_000
-RAW_BYTES = N_INTS * 4 # int32 LE zerosx10k
+RAW_BYTES = N_INTS * 4  # int32 LE zerosx10k
 
 
 def make_zeros_i32(n: int = N_INTS) -> bytes:
@@ -153,57 +153,57 @@ def bench(path: Optional[Path], api_base: str) -> Dict[str, Any]:
  lz = field_lzma(raw)
  rt = zrw_roundtrip_live(raw, z, api_base, meta)
 
- row = {
- "file": name,
- "raw": len(raw),
- "zrw": len(z),
- "gz": len(gz),
- "br": len(br) if br is not None else None,
- "lz": len(lz) if lz is not None else None,
- "ms": round(dt * 1000, 1),
- "roundtrip": rt,
- "mirror_error": meta.get("mirror_error"),
- "sha256_raw": hashlib.sha256(raw).hexdigest()[:16],
- "api": api_base,
- }
- br_s = f"{row['br']:>8}" if row["br"] is not None else f"{'n/a':>8}"
- lz_s = f"{row['lz']:>8}" if row["lz"] is not None else f"{'n/a':>8}"
- print(
- f"{name:24} raw={row['raw']:>8} "
- f"zrw={row['zrw']:>8} gz={row['gz']:>8} br={br_s} lz={lz_s} "
- f"ms={row['ms']:>6.1f} rt={rt}"
- )
- # domain grade for flagship shape
- if len(raw) == RAW_BYTES and raw == make_zeros_i32():
- ok = row["zrw"] == 8 and rt and row["zrw"] < row["gz"] and (
- row["br"] is None or row["zrw"] < row["br"]
- )
- print(
- f"{'GRADE':24} "
- f"{'PASS' if ok else 'CHECK'} "
- f"claim zerosx10k -> 8 B | field gz={row['gz']} br={row['br']}"
- )
- row["grade"] = "PASS" if ok else "CHECK"
- row["claim"] = "ZRW zerosx10k -> 8 B"
- return row
+    row = {
+        "file": name,
+        "raw": len(raw),
+        "zrw": len(z),
+        "gz": len(gz),
+        "br": len(br) if br is not None else None,
+        "lz": len(lz) if lz is not None else None,
+        "ms": round(dt * 1000, 1),
+        "roundtrip": rt,
+        "mirror_error": meta.get("mirror_error"),
+        "sha256_raw": hashlib.sha256(raw).hexdigest()[:16],
+        "api": api_base,
+    }
+    br_s = f"{row['br']:>8}" if row["br"] is not None else f"{'n/a':>8}"
+    lz_s = f"{row['lz']:>8}" if row["lz"] is not None else f"{'n/a':>8}"
+    print(
+        f"{name:24} raw={row['raw']:>8} "
+        f"zrw={row['zrw']:>8} gz={row['gz']:>8} br={br_s} lz={lz_s} "
+        f"ms={row['ms']:>6.1f} rt={rt}"
+    )
+    # domain grade for flagship shape
+    if len(raw) == RAW_BYTES and raw == make_zeros_i32():
+        ok = row["zrw"] == 8 and rt and row["zrw"] < row["gz"] and (
+            row["br"] is None or row["zrw"] < row["br"]
+        )
+        print(
+            f"{'GRADE':24} "
+            f"{'PASS' if ok else 'CHECK'}  "
+            f"claim zerosx10k -> 8 B | field gz={row['gz']} br={row['br']}"
+        )
+        row["grade"] = "PASS" if ok else "CHECK"
+        row["claim"] = "ZRW zerosx10k -> 8 B"
+    return row
 
 
 def main(argv: list[str] | None = None) -> int:
- ap = argparse.ArgumentParser(description="Public ZRW proof harness (MIT) - no engine install")
- ap.add_argument("paths", nargs="*", help="raw int32 LE files (e.g. zeros10k.bin)")
- ap.add_argument("--api", default=DEFAULT_API, help="API base (default www.slidphilabs.com)")
- ap.add_argument(
- "--make-zeros",
- metavar="PATH",
- help="write int32 LE zerosx10k corpus and exit",
- )
- ap.add_argument("--json", action="store_true", help="print machine JSON after table")
- args = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(description="Public ZRW proof harness (MIT) - no engine install")
+    ap.add_argument("paths", nargs="*", help="raw int32 LE files (e.g. zeros10k.bin)")
+    ap.add_argument("--api", default=DEFAULT_API, help="API base (default www.slidphilabs.com)")
+    ap.add_argument(
+        "--make-zeros",
+        metavar="PATH",
+        help="write int32 LE zerosx10k corpus and exit",
+    )
+    ap.add_argument("--json", action="store_true", help="print machine JSON after table")
+    args = ap.parse_args(argv)
 
- if args.make_zeros:
- p = write_zeros_bin(Path(args.make_zeros))
- print(f"wrote {p} ({p.stat().st_size} bytes int32 zerosx{N_INTS})")
- return 0
+    if args.make_zeros:
+        p = write_zeros_bin(Path(args.make_zeros))
+        print(f"wrote {p} ({p.stat().st_size} bytes int32 zerosx{N_INTS})")
+        return 0
 
  rows = []
  if not args.paths:
@@ -212,9 +212,9 @@ def main(argv: list[str] | None = None) -> int:
  for p in args.paths:
  rows.append(bench(Path(p), args.api))
 
- if args.json:
- print(json.dumps({"ok": True, "rows": rows, "law": "residual only | domain-honest"}, indent=2))
- return 0
+    if args.json:
+        print(json.dumps({"ok": True, "rows": rows, "law": "residual only | domain-honest"}, indent=2))
+    return 0
 
 
 if __name__ == "__main__":

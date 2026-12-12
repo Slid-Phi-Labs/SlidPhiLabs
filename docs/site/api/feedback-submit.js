@@ -102,47 +102,47 @@ export default async function handler(req, res) {
  return json(res, 400, { error: "That email does not look valid." });
  }
 
- const labels = {
- partner: "PARTNER",
- loi: "LOI",
- investor: "INVESTOR",
- comment: "COMMENT",
- suggestion: "SUGGESTION",
- "donate-note": "DONATE-NOTE",
- };
- const title = `SITE ${labels[kind]} - ${name || email || "anon"} - ${new Date().toISOString().slice(0, 10)}`;
- const note = [
- `kind: ${kind}`,
- name && `name: ${name}`,
- email && `email: ${email}`,
- org && `org: ${org}`,
- website && `website: ${website}`,
- amount && `amount_interest: ${amount}`,
- "",
- message,
- ]
- .filter((x) => x !== false && x !== "")
- .join("\n");
+  const labels = {
+    partner: "PARTNER",
+    loi: "LOI",
+    investor: "INVESTOR",
+    comment: "COMMENT",
+    suggestion: "SUGGESTION",
+    "donate-note": "DONATE-NOTE",
+  };
+  const title = `SITE ${labels[kind]} - ${name || email || "anon"} - ${new Date().toISOString().slice(0, 10)}`;
+  const note = [
+    `kind: ${kind}`,
+    name && `name: ${name}`,
+    email && `email: ${email}`,
+    org && `org: ${org}`,
+    website && `website: ${website}`,
+    amount && `amount_interest: ${amount}`,
+    "",
+    message,
+  ]
+    .filter((x) => x !== false && x !== "")
+    .join("\n");
 
- let notion = { ok: false };
- try {
- notion = await notionCreate(title, note);
- } catch (e) {
- // Still accept - lab can recover from logs if Notion fails
- notion = { ok: false, reason: String(e.message || e) };
- }
+  let notion = { ok: false };
+  try {
+    notion = await notionCreate(title, note);
+  } catch (e) {
+    // Still accept - lab can recover from logs if Notion fails
+    notion = { ok: false, reason: String(e.message || e) };
+  }
 
- return json(res, 200, {
- ok: true,
- kind,
- logged: !!notion.ok,
- message:
- kind === "loi"
- ? "Thanks - we received your LOI interest and will follow up by email."
- : kind === "partner"
- ? "Thanks - partner note received. We will review and reply."
- : kind === "investor"
- ? "Thanks - investor note received. We will follow up if there is a fit."
- : "Thanks - your note is in. We read every one.",
- });
+  return json(res, 200, {
+    ok: true,
+    kind,
+    logged: !!notion.ok,
+    message:
+      kind === "loi"
+        ? "Thanks - we received your LOI interest and will follow up by email."
+        : kind === "partner"
+          ? "Thanks - partner note received. We will review and reply."
+          : kind === "investor"
+            ? "Thanks - investor note received. We will follow up if there is a fit."
+            : "Thanks - your note is in. We read every one.",
+  });
 }

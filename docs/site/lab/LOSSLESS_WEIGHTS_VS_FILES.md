@@ -1,8 +1,8 @@
 # Lossless pack: weights vs files
 
-**Status:** public matrix | outcomes only | no private coefficients 
-**Seal:** 2026-08-09 | Hour-1 R&D execute | idea #1 
-**Surfaces:** OmniWave | CodEX | residual-governance 
+**Status:** public matrix | outcomes only | no private coefficients  
+**Seal:** 2026-08-09 | Hour-1 R&D execute | idea #1  
+**Surfaces:** OmniWave | CodEX | residual-governance  
 **HTML face:** `/weights-vs-files.html`
 
 ---
@@ -45,18 +45,18 @@ Slid Phi Labs already ships a residual story for **files and structured ints**. 
 ## Seat map (CodEX geometry extension)
 
 ```
- residual law
- -
- -
- - -
- FILES lane WEIGHTS lane
- web | struct int | GP checkpoint | int tensor
- brotli / ZRW / OmniWave* residual pack narrative
- - -
- -
- -
- residual-governance (policy)
- suite commerce (bytes moved)
+                    residual law
+                         -
+          -
+          -                             -
+     FILES lane                    WEIGHTS lane
+   web | struct int | GP          checkpoint | int tensor
+   brotli / ZRW / OmniWave*       residual pack narrative
+          -                             -
+          -
+                         -
+              residual-governance (policy)
+              suite commerce (bytes moved)
 ```
 
 \*OmniWave = general-corpus **candidate** engine (lab re-bench vs industry field baseline). Not a public universal crown.
@@ -79,9 +79,9 @@ Slid Phi Labs already ships a residual story for **files and structured ints**. 
 
 **residual-governance** is the commercial stub for **policy + residual discipline**, not a secret codec download:
 
-- Label lanes: lossless vs diagnostic/float 
-- Require exact RT on declared domain 
-- Keep industry pack demoted to baseline 
+- Label lanes: lossless vs diagnostic/float  
+- Require exact RT on declared domain  
+- Keep industry pack demoted to baseline  
 - Audit language for regulated / agent ops buyers who care about "did restore equal source?"
 
 Price surface remains Host Stripe residual-governance SKU; weight narrative does not invent new economics.

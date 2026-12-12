@@ -1,7 +1,7 @@
 # Seed packet | Slid Phi Labs
 
-**Date:** 2026-09-06 
-**Founder:** Corey Ptaszenski | Cherry Hill, NJ | corey@slidphilabs.com | https://www.slidphilabs.com 
+**Date:** 2026-09-06  
+**Founder:** Corey Ptaszenski | Cherry Hill, NJ | corey@slidphilabs.com | https://www.slidphilabs.com  
 **Legal:** Delaware C-corp file 10826980; EIN on file with company (digits not in this repo). Host still fills Stripe totals. Do not invent revenue.
 
 This folder is the lab's public-honest seed kit. No "#1 compressor." The private encoder stays private. Public product is **PCC**. pulsar is the public GPLv3 cousin.
@@ -27,9 +27,9 @@ This folder is the lab's public-honest seed kit. No "#1 compressor." The private
 
 ## Host must fill before any money conversation
 
-1. Last 30 days Stripe + x402 **exact** dollars (or $0). 
-2. Entity name and state (LLC / corp / none). 
-3. Whether Corey can be in San Francisco Jan-Mar 2027 for YC. 
-4. One-minute webcam video (all founders = Corey). 
+1. Last 30 days Stripe + x402 **exact** dollars (or $0).  
+2. Entity name and state (LLC / corp / none).  
+3. Whether Corey can be in San Francisco Jan-Mar 2027 for YC.  
+4. One-minute webcam video (all founders = Corey).  
 
 Until (1) is filled, applications say **pre-revenue / revenue not disclosed**, never a made-up MRR.

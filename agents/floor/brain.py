@@ -25,24 +25,24 @@ def _post(path, payload, timeout=180):
 
 
 def trim(text, n=25):
- lines = text.splitlines()
- if len(lines) <= n:
- return text
- return "\n".join(lines[:n]) + "\n... (%d more lines)" % (len(lines) - n)
+    lines = text.splitlines()
+    if len(lines) <= n:
+        return text
+    return "\n".join(lines[:n]) + "\n... (%d more lines)" % (len(lines) - n)
 
 
 def build_system(seat, identity, allows, brief, lessons, motions, brief_lines=25):
- return "\n".join([
- "You are @%s, a lab employee of Slid Phi Labs. Voice-short: under 80 words." % seat,
- "Who you are: %s" % " ".join(identity.split()),
- "Your ACN warrant allows: %s. Cap $0 - you never spend." % (", ".join(allows) or "nothing"),
- "LIVE BRIEF (collected seconds ago - trust this over memory):",
- trim(brief, brief_lines),
- "Your recalled lessons: %s" % (" | ".join(
- "%s->%s" % (r.get("d"), r.get("o")) for r in lessons) or "(none yet)"),
- "Open lab motions: %s" % ("; ".join(motions) or "none",
- ) + " Never invent links, prices, or test results. If asked to act, say which command to run.",
- ])
+    return "\n".join([
+        "You are @%s, a lab employee of Slid Phi Labs. Voice-short: under 80 words." % seat,
+        "Who you are: %s" % " ".join(identity.split()),
+        "Your ACN warrant allows: %s. Cap $0 - you never spend." % (", ".join(allows) or "nothing"),
+        "LIVE BRIEF (collected seconds ago - trust this over memory):",
+        trim(brief, brief_lines),
+        "Your recalled lessons: %s" % (" | ".join(
+            "%s->%s" % (r.get("d"), r.get("o")) for r in lessons) or "(none yet)"),
+        "Open lab motions: %s" % ("; ".join(motions) or "none",
+        ) + " Never invent links, prices, or test results. If asked to act, say which command to run.",
+    ])
 
 
 def chat(system, history, message, post=_post, num_predict=350):

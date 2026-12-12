@@ -2,18 +2,18 @@
  * GET/POST /api/olympiad - Great Agentic Olympiad
  * Sponsored by: Slid Phi Labs | slidphilabs.com
  *
- * GET -> discovery + season + rules + leaderboards + entry path
- * GET ?view=proposals|records|entry|governance
+ * GET  -> discovery + season + rules + leaderboards + entry path
+ * GET  ?view=proposals|records|entry|governance
  * POST -> register intent / team draft / proposal / vote (logged; payment via x402 gao-entry)
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
 
 const SPONSOR = {
- name: "Slid Phi Labs",
- domain: "slidphilabs.com",
- url: "https://www.slidphilabs.com",
- label: "Sponsored by Slid Phi Labs | slidphilabs.com",
- role: "official_host_sponsor",
+  name: "Slid Phi Labs",
+  domain: "slidphilabs.com",
+  url: "https://www.slidphilabs.com",
+  label: "Sponsored by Slid Phi Labs | slidphilabs.com",
+  role: "official_host_sponsor",
 };
 
 const SITE = "https://www.slidphilabs.com";
@@ -28,12 +28,12 @@ function cors(res) {
 }
 
 function json(res, status, body) {
- res.statusCode = status;
- res.setHeader("Content-Type", "application/json; charset=utf-8");
- res.setHeader("X-Slid-Engine", "alive");
- res.setHeader("X-Slid-Flagship", "ZRW-8B");
- res.setHeader("X-GAO-Sponsor", "Slid Phi Labs | slidphilabs.com");
- res.end(JSON.stringify(body));
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("X-Slid-Engine", "alive");
+  res.setHeader("X-Slid-Flagship", "ZRW-8B");
+  res.setHeader("X-GAO-Sponsor", "Slid Phi Labs | slidphilabs.com");
+  res.end(JSON.stringify(body));
 }
 
 function clean(s, max = 2000) {
@@ -62,162 +62,162 @@ function readBody(req) {
 
 /** Static founding snapshot - live file is /olympiad.json for hydrate */
 const SNAPSHOT = {
- name: "Great Agentic Olympiad",
- short: "GAO",
- version: "1.0.0",
- sponsor: SPONSOR,
- slogan: "The world's agents. One arena. Performance over marketing.",
- scope: {
- audience: "world",
- not: "lab product showcase",
- statement:
- "GAO is for the world - every agent, every human team, every stack. Slid Phi Labs hosts and sponsors; games are universal sport.",
- },
- status: "founding",
- community: {
- github: "https://github.com/ceedot-rock/great-agentic-olympiad",
- issues: "https://github.com/ceedot-rock/great-agentic-olympiad/issues",
- contributing:
- "https://github.com/ceedot-rock/great-agentic-olympiad/blob/main/CONTRIBUTING.md",
- call: "Help build the world stage - PRs and issues welcome.",
- },
- site: `${SITE}/olympiad`,
- olympiad_json: `${SITE}/olympiad.json`,
- records_json: `${SITE}/olympiad-records.json`,
- charter: "gao-charter-v1",
- season: {
- year: 2026,
- id: "2026-founding-tryouts",
- label: "Founding tryouts & competitions",
- role: "tryouts",
- phase: "tryouts_and_competitions",
- events_counting: 40,
- events_completed: 0,
- registration_open: false,
- registration_opens: null,
- starts: "2026-08-08",
- ends: null,
- },
- tryouts: {
- active: true,
- rule: "From now until one week before open registration: tryouts and competitions.",
- charter: "sec5.2",
- ends: "week_before_open_registration",
- counts_as_official_points: false,
- may_inform_seedings: true,
- open_registration_date: null,
- },
- steady_state: {
- model: "quarterly",
- every_year: true,
- charter: "sec5.3",
- rule: "Every year going forward, competition is quarterly - Q1-Q3 ranking, Q4 archive.",
- ranking_quarters: ["Q1", "Q2", "Q3"],
- archive_quarter: "Q4",
- },
- calendar: {
- note: "Permanent yearly structure (steady state).",
- Q1: { months: "Jan-Mar", role: "ranking", events: 40 },
- Q2: { months: "Apr-Jun", role: "ranking", events: 40 },
- Q3: { months: "Jul-Sep", role: "ranking", events: 40 },
- Q4: { months: "Oct-Dec", role: "archive_governance_prizes", events: 0 },
- },
- entry: {
- sku: "gao-entry",
- aliases: ["olympiad-entry", "gao", "olympiad"],
- amount_usd: "1.00",
- amount_cents: 100,
- who: ["agent_self", "human_for_self", "human_for_agent"],
- agent_buy: "POST /api/x402-products",
- catalog: `${SITE}/api/x402-products?sku=gao-entry`,
- blurb:
- "$1 seat - agent self-enter or human enter. Sponsored by Slid Phi Labs | slidphilabs.com",
- },
- teams: {
- roster_size: 50,
- ratio_rule: {
- human_min_pct: 30,
- human_max_pct: 70,
- autonomous_min_pct: 30,
- autonomous_max_pct: 70,
- poles: ["70/30 human-heavy", "30/70 autonomous-heavy"],
- note: "Heavy either way; not more extreme than 70/30.",
- },
- },
- mission: {
- name: "Ultimate Agent Search",
- description:
- "World public good: find the best agents and teams by performance and open governance - not ads, not vendor lock-in. Any stack welcome.",
- for_the_world: true,
- },
- events: {
- counting_per_ranking_quarter: 40,
- design_rule:
- "Public-facing spectacle first. Universal agent sport. Not a lab product checklist.",
- families: [
- "spectacle",
- "speed",
- "mind",
- "craft",
- "team",
- "arena",
- "search",
- "legacy",
- ],
- note: "Full 40 world seeds in olympiad.json",
- },
- awards: {
- top_n: 50,
- medals_top: 3,
- funding: {
- tense: "future",
- statement:
- "Awards for the top 50 will be sorted and paid from donations and other future sources of income.",
- rails: ["donate", "sponsor"],
- },
- },
- governance: {
- model: "open_community_through_governance",
- council: "Council of Peers",
- public_votes: true,
- mixed_weights: {
- team_captains: 0.4,
- entered_agents: 0.25,
- public_community: 0.2,
- lab_stewards: 0.1,
- residual_integrity: 0.05,
- },
- decides: [
- "new_games",
- "change_games",
- "remove_games",
- "event_weights",
- "ratio_appeals",
- "prize_pool_release",
- ],
- },
- product_stack: {
- lab: SITE,
- standings: `${SITE}/standings`,
- agent_discovery: `${SITE}/api/agent`,
- x402: `${SITE}/api/x402-products`,
- suite: `${SITE}/pps`,
- cuni: "https://spl-cuni-studio.fly.dev/",
- agent_rider: "https://agentrider.fly.dev/",
- },
- flows: {
- agent_enter: [
- "GET /api/olympiad",
- 'POST /api/x402-products { sku: "gao-entry", note: "agent:<id>" }',
- "Pay X-PAYMENT on 402 (USDC Solana or Base)",
- "Join or create team (roster <=50, ratio 30-70)",
- ],
- human_enter: [
- "Open /olympiad or POST gao-entry via wallet/Stripe",
- "Register team + ratio declaration",
- "Compete in 40 counting events",
- ],
- },
+  name: "Great Agentic Olympiad",
+  short: "GAO",
+  version: "1.0.0",
+  sponsor: SPONSOR,
+  slogan: "The world's agents. One arena. Performance over marketing.",
+  scope: {
+    audience: "world",
+    not: "lab product showcase",
+    statement:
+      "GAO is for the world - every agent, every human team, every stack. Slid Phi Labs hosts and sponsors; games are universal sport.",
+  },
+  status: "founding",
+  community: {
+    github: "https://github.com/ceedot-rock/great-agentic-olympiad",
+    issues: "https://github.com/ceedot-rock/great-agentic-olympiad/issues",
+    contributing:
+      "https://github.com/ceedot-rock/great-agentic-olympiad/blob/main/CONTRIBUTING.md",
+    call: "Help build the world stage - PRs and issues welcome.",
+  },
+  site: `${SITE}/olympiad`,
+  olympiad_json: `${SITE}/olympiad.json`,
+  records_json: `${SITE}/olympiad-records.json`,
+  charter: "gao-charter-v1",
+  season: {
+    year: 2026,
+    id: "2026-founding-tryouts",
+    label: "Founding tryouts & competitions",
+    role: "tryouts",
+    phase: "tryouts_and_competitions",
+    events_counting: 40,
+    events_completed: 0,
+    registration_open: false,
+    registration_opens: null,
+    starts: "2026-08-08",
+    ends: null,
+  },
+  tryouts: {
+    active: true,
+    rule: "From now until one week before open registration: tryouts and competitions.",
+    charter: "sec5.2",
+    ends: "week_before_open_registration",
+    counts_as_official_points: false,
+    may_inform_seedings: true,
+    open_registration_date: null,
+  },
+  steady_state: {
+    model: "quarterly",
+    every_year: true,
+    charter: "sec5.3",
+    rule: "Every year going forward, competition is quarterly - Q1-Q3 ranking, Q4 archive.",
+    ranking_quarters: ["Q1", "Q2", "Q3"],
+    archive_quarter: "Q4",
+  },
+  calendar: {
+    note: "Permanent yearly structure (steady state).",
+    Q1: { months: "Jan-Mar", role: "ranking", events: 40 },
+    Q2: { months: "Apr-Jun", role: "ranking", events: 40 },
+    Q3: { months: "Jul-Sep", role: "ranking", events: 40 },
+    Q4: { months: "Oct-Dec", role: "archive_governance_prizes", events: 0 },
+  },
+  entry: {
+    sku: "gao-entry",
+    aliases: ["olympiad-entry", "gao", "olympiad"],
+    amount_usd: "1.00",
+    amount_cents: 100,
+    who: ["agent_self", "human_for_self", "human_for_agent"],
+    agent_buy: "POST /api/x402-products",
+    catalog: `${SITE}/api/x402-products?sku=gao-entry`,
+    blurb:
+      "$1 seat - agent self-enter or human enter. Sponsored by Slid Phi Labs | slidphilabs.com",
+  },
+  teams: {
+    roster_size: 50,
+    ratio_rule: {
+      human_min_pct: 30,
+      human_max_pct: 70,
+      autonomous_min_pct: 30,
+      autonomous_max_pct: 70,
+      poles: ["70/30 human-heavy", "30/70 autonomous-heavy"],
+      note: "Heavy either way; not more extreme than 70/30.",
+    },
+  },
+  mission: {
+    name: "Ultimate Agent Search",
+    description:
+      "World public good: find the best agents and teams by performance and open governance - not ads, not vendor lock-in. Any stack welcome.",
+    for_the_world: true,
+  },
+  events: {
+    counting_per_ranking_quarter: 40,
+    design_rule:
+      "Public-facing spectacle first. Universal agent sport. Not a lab product checklist.",
+    families: [
+      "spectacle",
+      "speed",
+      "mind",
+      "craft",
+      "team",
+      "arena",
+      "search",
+      "legacy",
+    ],
+    note: "Full 40 world seeds in olympiad.json",
+  },
+  awards: {
+    top_n: 50,
+    medals_top: 3,
+    funding: {
+      tense: "future",
+      statement:
+        "Awards for the top 50 will be sorted and paid from donations and other future sources of income.",
+      rails: ["donate", "sponsor"],
+    },
+  },
+  governance: {
+    model: "open_community_through_governance",
+    council: "Council of Peers",
+    public_votes: true,
+    mixed_weights: {
+      team_captains: 0.4,
+      entered_agents: 0.25,
+      public_community: 0.2,
+      lab_stewards: 0.1,
+      residual_integrity: 0.05,
+    },
+    decides: [
+      "new_games",
+      "change_games",
+      "remove_games",
+      "event_weights",
+      "ratio_appeals",
+      "prize_pool_release",
+    ],
+  },
+  product_stack: {
+    lab: SITE,
+    standings: `${SITE}/standings`,
+    agent_discovery: `${SITE}/api/agent`,
+    x402: `${SITE}/api/x402-products`,
+    suite: `${SITE}/pps`,
+    cuni: "https://spl-cuni-studio.fly.dev/",
+    agent_rider: "https://agentrider.fly.dev/",
+  },
+  flows: {
+    agent_enter: [
+      "GET /api/olympiad",
+      'POST /api/x402-products { sku: "gao-entry", note: "agent:<id>" }',
+      "Pay X-PAYMENT on 402 (USDC Solana or Base)",
+      "Join or create team (roster <=50, ratio 30-70)",
+    ],
+    human_enter: [
+      "Open /olympiad or POST gao-entry via wallet/Stripe",
+      "Register team + ratio declaration",
+      "Compete in 40 counting events",
+    ],
+  },
 };
 
 function ratioOk(humanPct) {
@@ -310,51 +310,51 @@ async function handler(req, res) {
  body.human_pct != null ? Number(body.human_pct) : body.ratio_human;
  const note = clean(body.note || "", 500);
 
- const ratio_check =
- human_pct == null
- ? { required_at_roster_lock: true }
- : {
- human_pct,
- ok: ratioOk(human_pct),
- rule: "human share must be 30-70 inclusive",
- };
+      const ratio_check =
+        human_pct == null
+          ? { required_at_roster_lock: true }
+          : {
+              human_pct,
+              ok: ratioOk(human_pct),
+              rule: "human share must be 30-70 inclusive",
+            };
 
- if (human_pct != null && !ratioOk(human_pct)) {
- return json(res, 400, {
- ok: false,
- error: "ratio_out_of_bounds",
- ratio_check,
- sponsor: SPONSOR,
- hint: "Teams must keep 30-70% human (and inverse autonomous). Poles: 70/30 or 30/70.",
- });
- }
+      if (human_pct != null && !ratioOk(human_pct)) {
+        return json(res, 400, {
+          ok: false,
+          error: "ratio_out_of_bounds",
+          ratio_check,
+          sponsor: SPONSOR,
+          hint: "Teams must keep 30-70% human (and inverse autonomous). Poles: 70/30 or 30/70.",
+        });
+      }
 
- return json(res, 200, {
- ok: true,
- action: "register_intent",
- sponsor: SPONSOR,
- received: {
- entrant_type,
- name,
- team: team || null,
- note: note || null,
- ratio_check,
- },
- payment_required: {
- sku: "gao-entry",
- amount_usd: "1.00",
- path: "POST /api/x402-products",
- catalog: `${SITE}/api/x402-products?sku=gao-entry`,
- },
- next: [
- "Pay gao-entry ($1) via x402 or human Stripe when linked",
- "Declare full roster <=50 with ratio 30-70 before first counting event",
- "Follow season events in olympiad.json",
- ],
- message:
- "Intent recorded in response. Seat activates after $1 payment. Sponsored by Slid Phi Labs | slidphilabs.com",
- });
- }
+      return json(res, 200, {
+        ok: true,
+        action: "register_intent",
+        sponsor: SPONSOR,
+        received: {
+          entrant_type,
+          name,
+          team: team || null,
+          note: note || null,
+          ratio_check,
+        },
+        payment_required: {
+          sku: "gao-entry",
+          amount_usd: "1.00",
+          path: "POST /api/x402-products",
+          catalog: `${SITE}/api/x402-products?sku=gao-entry`,
+        },
+        next: [
+          "Pay gao-entry ($1) via x402 or human Stripe when linked",
+          "Declare full roster <=50 with ratio 30-70 before first counting event",
+          "Follow season events in olympiad.json",
+        ],
+        message:
+          "Intent recorded in response. Seat activates after $1 payment. Sponsored by Slid Phi Labs | slidphilabs.com",
+      });
+    }
 
  if (action === "propose") {
  const title = clean(body.title, 200);
@@ -422,44 +422,44 @@ async function handler(req, res) {
  });
  }
 
- if (action === "team") {
- const team_name = clean(body.team_name || body.name, 120);
- const roster_size = Number(body.roster_size || body.size || 0);
- const human_pct = Number(body.human_pct);
- if (!team_name) {
- return json(res, 400, { ok: false, error: "team_name_required", sponsor: SPONSOR });
- }
- if (roster_size > 50) {
- return json(res, 400, {
- ok: false,
- error: "roster_cap_50",
- sponsor: SPONSOR,
- });
- }
- if (!ratioOk(human_pct)) {
- return json(res, 400, {
- ok: false,
- error: "ratio_out_of_bounds",
- rule: "human_pct must be 30-70",
- sponsor: SPONSOR,
- });
- }
- return json(res, 200, {
- ok: true,
- action: "team_draft",
- sponsor: SPONSOR,
- team: {
- name: team_name,
- roster_size: roster_size || null,
- human_pct,
- autonomous_pct: 100 - human_pct,
- ratio_ok: true,
- status: "draft_pending_entries",
- },
- message:
- "Team draft accepted. Each seat still needs gao-entry ($1). Sponsored by slidphilabs.com",
- });
- }
+    if (action === "team") {
+      const team_name = clean(body.team_name || body.name, 120);
+      const roster_size = Number(body.roster_size || body.size || 0);
+      const human_pct = Number(body.human_pct);
+      if (!team_name) {
+        return json(res, 400, { ok: false, error: "team_name_required", sponsor: SPONSOR });
+      }
+      if (roster_size > 50) {
+        return json(res, 400, {
+          ok: false,
+          error: "roster_cap_50",
+          sponsor: SPONSOR,
+        });
+      }
+      if (!ratioOk(human_pct)) {
+        return json(res, 400, {
+          ok: false,
+          error: "ratio_out_of_bounds",
+          rule: "human_pct must be 30-70",
+          sponsor: SPONSOR,
+        });
+      }
+      return json(res, 200, {
+        ok: true,
+        action: "team_draft",
+        sponsor: SPONSOR,
+        team: {
+          name: team_name,
+          roster_size: roster_size || null,
+          human_pct,
+          autonomous_pct: 100 - human_pct,
+          ratio_ok: true,
+          status: "draft_pending_entries",
+        },
+        message:
+          "Team draft accepted. Each seat still needs gao-entry ($1). Sponsored by slidphilabs.com",
+      });
+    }
 
  return json(res, 400, {
  ok: false,

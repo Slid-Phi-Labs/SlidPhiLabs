@@ -85,22 +85,22 @@ export function createRest({ root, called = [] } = {}) {
  return { boot, from, hot: map };
 }
 
-export function bootRest(root, called = CALLED) {
- lastRoot = path.resolve(root);
- hot.clear();
- let n = 0;
- let bytes = 0;
- for (const rel of called) {
- const file = path.isAbsolute(rel) ? rel : path.join(lastRoot, rel);
- if (!fs.existsSync(file) || !fs.statSync(file).isFile()) continue;
- const resolved = path.resolve(file);
- const opened = open(cloak(fs.readFileSync(resolved)));
- hot.set(resolved, opened);
- hotGz.set(resolved, zlib.gzipSync(opened, { level: 9 }));
- n += 1;
- bytes += opened.length;
- }
- return { n, bytes };
+export function bootRest(root, called = CALLED, read = fs.readFileSync) {
+  lastRoot = path.resolve(root);
+  hot.clear();
+  let n = 0;
+  let bytes = 0;
+  for (const rel of called) {
+    const file = path.isAbsolute(rel) ? rel : path.join(lastRoot, rel);
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile()) continue;
+    const resolved = path.resolve(file);
+    const opened = open(cloak(read(resolved)));
+    hot.set(resolved, opened);
+    hotGz.set(resolved, zlib.gzipSync(opened, { level: 9 }));
+    n += 1;
+    bytes += opened.length;
+  }
+  return { n, bytes };
 }
 
 export function fromRest(filePath) {

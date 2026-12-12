@@ -30,7 +30,7 @@ import {
 } from "./index.mjs";
 
 function usage() {
- console.log(`
+  console.log(`
 ${SERVICE_NAME} - humans: Stripe | agents: x402
 
 Usage:
@@ -117,36 +117,36 @@ async function main() {
  return;
  }
 
- if (cmd === "buy" || cmd === "x402-buy") {
- const sku = args.sku || args.product || args._[0];
- if (!sku) {
- console.error("--sku required (e.g. chamber-year, gc-year, lab-pass)");
- process.exit(1);
- }
- const opts = {
- sku,
- email: args.email || "",
- note: args.note || "",
- paymentHeader: args.payment,
- devBypass: !!args.devBypass,
- };
- try {
- // no payment -> show requirements
- if (!opts.paymentHeader && !opts.devBypass) {
- console.log(JSON.stringify(await x402ProductRequirements(opts), null, 2));
- return;
- }
- console.log(JSON.stringify(await x402BuyProduct(opts), null, 2));
- } catch (e) {
- if (e.status === 402) {
- console.error("# Payment required - pay accepts[0] then: spl-pps buy --sku " + sku + " --payment <HDR>");
- console.log(JSON.stringify(e.requirements, null, 2));
- process.exit(402 % 256);
- }
- throw e;
- }
- return;
- }
+  if (cmd === "buy" || cmd === "x402-buy") {
+    const sku = args.sku || args.product || args._[0];
+    if (!sku) {
+      console.error("--sku required (e.g. chamber-year, gc-year, lab-pass)");
+      process.exit(1);
+    }
+    const opts = {
+      sku,
+      email: args.email || "",
+      note: args.note || "",
+      paymentHeader: args.payment,
+      devBypass: !!args.devBypass,
+    };
+    try {
+      // no payment -> show requirements
+      if (!opts.paymentHeader && !opts.devBypass) {
+        console.log(JSON.stringify(await x402ProductRequirements(opts), null, 2));
+        return;
+      }
+      console.log(JSON.stringify(await x402BuyProduct(opts), null, 2));
+    } catch (e) {
+      if (e.status === 402) {
+        console.error("# Payment required - pay accepts[0] then: spl-pps buy --sku " + sku + " --payment <HDR>");
+        console.log(JSON.stringify(e.requirements, null, 2));
+        process.exit(402 % 256);
+      }
+      throw e;
+    }
+    return;
+  }
 
  if (cmd === "x402-req" || cmd === "x402-requirements") {
  const file = args.file || args._[0];
@@ -172,37 +172,37 @@ async function main() {
  return;
  }
 
- if (cmd === "x402-job") {
- const file = args.file || args._[0];
- let opts = {
- product: args.product || "auto",
- dataClass: args.dataClass || "unknown",
- op: args.op || "compress",
- bytes: args.bytes || 0,
- email: args.email || "",
- note: args.note || "",
- paymentHeader: args.payment,
- devBypass: !!args.devBypass,
- };
- if (file) {
- const qf = await quoteFile(file, args);
- opts.bytes = qf.bytes;
- opts.fileName = qf.fileName;
- opts.product = args.product || qf.classification.tool || "auto";
- opts.dataClass = args.dataClass || qf.classification.dataClass;
- }
- try {
- console.log(JSON.stringify(await x402SubmitJob(opts), null, 2));
- } catch (e) {
- if (e.status === 402) {
- console.error("# Payment required - pay accepts[0] then retry with --payment");
- console.log(JSON.stringify(e.requirements, null, 2));
- process.exit(402 % 256);
- }
- throw e;
- }
- return;
- }
+  if (cmd === "x402-job") {
+    const file = args.file || args._[0];
+    let opts = {
+      product: args.product || "auto",
+      dataClass: args.dataClass || "unknown",
+      op: args.op || "compress",
+      bytes: args.bytes || 0,
+      email: args.email || "",
+      note: args.note || "",
+      paymentHeader: args.payment,
+      devBypass: !!args.devBypass,
+    };
+    if (file) {
+      const qf = await quoteFile(file, args);
+      opts.bytes = qf.bytes;
+      opts.fileName = qf.fileName;
+      opts.product = args.product || qf.classification.tool || "auto";
+      opts.dataClass = args.dataClass || qf.classification.dataClass;
+    }
+    try {
+      console.log(JSON.stringify(await x402SubmitJob(opts), null, 2));
+    } catch (e) {
+      if (e.status === 402) {
+        console.error("# Payment required - pay accepts[0] then retry with --payment");
+        console.log(JSON.stringify(e.requirements, null, 2));
+        process.exit(402 % 256);
+      }
+      throw e;
+    }
+    return;
+  }
 
  if (cmd === "quote") {
  const file = args.file || args._[0];

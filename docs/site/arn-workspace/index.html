@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ArN Workspace - Agent Rider Network (demo)</title>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header class="topbar">
- <div class="brand"><span class="lantern" aria-hidden="true"></span><strong>ArN Workspace</strong><span class="sub">Agent Rider Network</span></div>
- <div class="demo-badge" role="note">DEMO FIXTURES - local prototype, no live credentials, not deployed</div>
- <div id="health" class="health">connecting...</div>
+  <div class="brand"><span class="lantern" aria-hidden="true"></span><strong>ArN Workspace</strong><span class="sub">Agent Rider Network</span></div>
+  <div class="demo-badge" role="note">DEMO FIXTURES - local prototype, no live credentials, not deployed</div>
+  <div id="health" class="health">connecting...</div>
 </header>
 
 <main class="layout">
@@ -24,30 +24,30 @@
  <ul id="standing" class="notes"></ul>
  </aside>
 
- <!-- Center: mandate canvas + live run timeline -->
- <section class="center" aria-label="Mandate canvas">
- <div class="mandate-head">
- <h1 id="mandate-title">Mandate</h1>
- <span id="mandate-id" class="mono"></span>
- <span id="leg-progress" class="progress" aria-live="polite"></span>
- </div>
- <div class="cols">
- <div class="card"><h3>Orders <span class="aka">requirements</span></h3><ul id="orders" class="notes"></ul></div>
- <div class="card"><h3>Route <span class="aka">plan</span></h3><ol id="route" class="notes"></ol></div>
- </div>
- <div class="card">
- <h3>Legs <span class="aka">tasks - click to toggle (demo mandate)</span></h3>
- <ul id="legs" class="legs"></ul>
- </div>
- <div class="card">
- <h3>Sentries <span class="aka">event triggers</span></h3>
- <ul id="sentries" class="notes"></ul>
- </div>
- <div class="card">
- <h3>Live run timeline</h3>
- <ol id="timeline" class="timeline"></ol>
- </div>
- </section>
+  <!-- Center: mandate canvas + live run timeline -->
+  <section class="center" aria-label="Mandate canvas">
+    <div class="mandate-head">
+      <h1 id="mandate-title">Mandate</h1>
+      <span id="mandate-id" class="mono"></span>
+      <span id="leg-progress" class="progress" aria-live="polite"></span>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Orders <span class="aka">requirements</span></h3><ul id="orders" class="notes"></ul></div>
+      <div class="card"><h3>Route <span class="aka">plan</span></h3><ol id="route" class="notes"></ol></div>
+    </div>
+    <div class="card">
+      <h3>Legs <span class="aka">tasks - click to toggle (demo mandate)</span></h3>
+      <ul id="legs" class="legs"></ul>
+    </div>
+    <div class="card">
+      <h3>Sentries <span class="aka">event triggers</span></h3>
+      <ul id="sentries" class="notes"></ul>
+    </div>
+    <div class="card">
+      <h3>Live run timeline</h3>
+      <ol id="timeline" class="timeline"></ol>
+    </div>
+  </section>
 
  <!-- Right inspector -->
  <aside class="inspector" aria-label="Inspector">
@@ -65,10 +65,10 @@
 
 <!-- Bottom: event / terminal stream -->
 <footer class="terminal" aria-label="Event stream">
- <div class="term-head"><strong>Event stream</strong><span class="aka">terminal - owner decisions + demo actions</span></div>
- <ol id="events" class="events" aria-live="polite"></ol>
+  <div class="term-head"><strong>Event stream</strong><span class="aka">terminal - owner decisions + demo actions</span></div>
+  <ol id="events" class="events" aria-live="polite"></ol>
 </footer>
 
-<script src="/app.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>

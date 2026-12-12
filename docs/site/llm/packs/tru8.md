@@ -6,11 +6,11 @@ Two tiers, enforced in code - not on trust:
 - **Local, free forever:** all-zero input packs to 8 bytes and round-trips
  synchronously. Nothing else runs locally.
 - **Hosted PCC:** any non-zero input goes to the served engine and needs a
- claim token (`spl1....`, 45 days): buy machine-to-machine via x402 -
- `POST https://www.slidphilabs.com/api/x402-products {"sku":"gc-day"}`
- answers 402 with where to pay, retry with `X-PAYMENT`, keep the
- `claim_token` as your API key. Seats: Day $9 (10 GB), Month $49
- (200 GB), Year $490 (2,000 GB). Bad/expired claim -> 401 `invalid_claim`.
+  claim token (`spl1....`, 45 days): buy machine-to-machine via x402 -
+  `POST https://www.slidphilabs.com/api/x402-products {"sku":"gc-day"}`
+  answers 402 with where to pay, retry with `X-PAYMENT`, keep the
+  `claim_token` as your API key. Seats: Day $9 (10 GB), Month $49
+  (200 GB), Year $490 (2,000 GB). Bad/expired claim -> 401 `invalid_claim`.
 
 ```js
 import { compress, decompress } from "@slidphi/tru8";

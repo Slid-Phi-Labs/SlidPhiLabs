@@ -36,10 +36,10 @@ after(() => {
 });
 
 describe("gateway - pricing + challenge + replay", () => {
- it("prices from the canonical catalog", () => {
- assert.equal(priceForSku("chamber-month").amount_cents, 2000);
- assert.equal(priceForSku("no-such-sku"), null);
- });
+  it("prices from the canonical catalog", () => {
+    assert.equal(priceForSku("chamber-month").amount_cents, 2000);
+    assert.equal(priceForSku("no-such-sku"), null);
+  });
 
  it("advertises only configured protocols", () => {
  assert.deepEqual(configuredProtocols(process.env), ["x402"]);
@@ -85,7 +85,7 @@ describe("gateway - pricing + challenge + replay", () => {
 });
 
 describe("gateway - card rails (mpp/acp)", () => {
- const okFetch = async () => ({ ok: true, json: async () => ({ id: "pi_1", status: "succeeded", amount: 2000, amount_received: 2000 }) });
+  const okFetch = async () => ({ ok: true, json: async () => ({ id: "pi_1", status: "succeeded", amount: 2000, amount_received: 2000 }) });
 
  it("fails closed when not configured", async () => {
  const r = await settleStripeRail({ protocol: "mpp", credential: "spt_x", sku: "chamber-month", amount_cents: 2000, nonce: "n", fetchImpl: okFetch });
@@ -111,13 +111,13 @@ describe("gateway - card rails (mpp/acp)", () => {
 });
 
 describe("gateway - ap2 mandates", () => {
- function mandate(claims, keyPair) {
- const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
- const head = enc({ alg: "EdDSA", typ: "JWT" });
- const payload = enc(claims);
- const sig = cryptoSign(null, Buffer.from(`${head}.${payload}`), keyPair.privateKey).toString("base64url");
- return `${head}.${payload}.${sig}`;
- }
+  function mandate(claims, keyPair) {
+    const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+    const head = enc({ alg: "EdDSA", typ: "JWT" });
+    const payload = enc(claims);
+    const sig = cryptoSign(null, Buffer.from(`${head}.${payload}`), keyPair.privateKey).toString("base64url");
+    return `${head}.${payload}.${sig}`;
+  }
 
  it("settles a valid mandate at exact price; rejects below-price and wrong merchant", () => {
  const kp = generateKeyPairSync("ed25519");
@@ -142,18 +142,18 @@ describe("gateway - ap2 mandates", () => {
 });
 
 describe("gateway - x402 solana settle", () => {
- it("verifies exact price once, then replay is refused", async () => {
- const sig = "1".repeat(64);
- const adapters = {
- getTransaction: async () => ({
- transfers: [{ mint: SOLANA_USDC_MAINNET, destination: PAYTO, amount_raw: centsToRaw(2000) }],
- }),
- };
- const first = await settleX402({ signature: sig, sku: "chamber-month", amount_cents: 2000, adapters });
- assert.equal(first.ok, true);
- const replay = await settleX402({ signature: sig, sku: "chamber-month", amount_cents: 2000, adapters });
- assert.equal(replay.reason, "already_used");
- });
+  it("verifies exact price once, then replay is refused", async () => {
+    const sig = "1".repeat(64);
+    const adapters = {
+      getTransaction: async () => ({
+        transfers: [{ mint: SOLANA_USDC_MAINNET, destination: PAYTO, amount_raw: centsToRaw(2000) }],
+      }),
+    };
+    const first = await settleX402({ signature: sig, sku: "chamber-month", amount_cents: 2000, adapters });
+    assert.equal(first.ok, true);
+    const replay = await settleX402({ signature: sig, sku: "chamber-month", amount_cents: 2000, adapters });
+    assert.equal(replay.reason, "already_used");
+  });
 
  it("rejects a wrong-amount transfer", async () => {
  const sig = "2".repeat(64);

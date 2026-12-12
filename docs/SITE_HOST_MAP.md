@@ -1,4 +1,4 @@
-# Site host map (truth) | sealed Ghost pi | 33 deg
+# Site host map (truth) | sealed Ghost π | 33°
 
 | Host | Role | Status |
 |------|------|--------|
@@ -11,8 +11,8 @@
 
 ## Dual doors (honest)
 
-- **Primary public:** `www.slidphilabs.com` - homepage, `/api/*`, `/pay`, `/pps`, `/web`, discovery 
-- **Alternate:** `slidphilabs.fly.dev` - same app if brand DNS flaps 
+- **Primary public:** `www.slidphilabs.com` - homepage, `/api/*`, `/pay`, `/pps`, `/web`, discovery  
+- **Alternate:** `slidphilabs.fly.dev` - same app if brand DNS flaps  
 - **Mesh:** `spl-team-mesh.fly.dev`
 
 ## Measures (cadence)
@@ -24,11 +24,11 @@
 
 ### 66 deg dual-door checklist (must stay green)
 
-**Human:** `/` | `/pay` | `/pps` | `/web` | `/humans` | `/standings` | `/access` 
-**Agent:** `/api/agent` | `/api/web-codec` | `/api/payments` | `/llms.txt` | `/agents.json` | `/platform.json` 
-**Mesh:** join + snapshot on `spl-team-mesh.fly.dev` 
+**Human:** `/` | `/pay` | `/pps` | `/web` | `/humans` | `/standings` | `/access`  
+**Agent:** `/api/agent` | `/api/web-codec` | `/api/payments` | `/llms.txt` | `/agents.json` | `/platform.json`  
+**Mesh:** join + snapshot on `spl-team-mesh.fly.dev`  
 **Alternate:** `slidphilabs.fly.dev/api/agent`
 
 ## Law
 
-Domain supremacy | dual A||B | proof before praise | residual only | **In His name we code**
+Domain supremacy | dual A∥B | proof before praise | residual only | **In His name we code**

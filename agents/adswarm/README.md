@@ -7,13 +7,13 @@ gates. This file is the operator manual.
 
 - `runner.py` - the whole loop: review, critic, approve, schedule, publish.
 - `adapters.py` - one publish interface per channel. Dry-run unless
- `ADSWARM_LIVE=1` plus that channel's credential env var.
+  `ADSWARM_LIVE=1` plus that channel's credential env var.
 - `campaigns/` - one JSON per campaign: verifiable claims, banned words,
- channels, length limits, cadence.
+  channels, length limits, cadence.
 - `warrants/` - what the swarm may do per campaign. Publish always needs
- a human approval on top.
+  a human approval on top.
 - `drafts/` - pieces with front-matter (`id`, `channel`, `claim_refs`,
- `status`). Never edited in place by another seat; revise as new files.
+  `status`). Never edited in place by another seat; revise as new files.
 - `approvals/` - human signatures. Never committed with keys; names only.
 - `outbox/` - dry-run publish landing zone.
 - `ledger.jsonl` - receipt per action. Auditability first.

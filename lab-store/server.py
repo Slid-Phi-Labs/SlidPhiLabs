@@ -170,53 +170,53 @@ def paywall(verb: str, pin: str) -> dict:
 
 
 def deposit_put(source_hash: str, blob: bytes) -> dict:
- """LAB20 #7/#18: a second copy is only a copy if source_hash matches."""
- got = sha256(blob)
- if not source_hash:
- return receipt(
- verb="deposit",
- ok=False,
- source_hash=got,
- pin="lab20-7",
- refuse="replicate without source_hash is a new object",
- retry=False,
- )
- if normalize_hash(source_hash) != got:
- return receipt(
- verb="deposit",
- ok=False,
- source_hash=got,
- pin="lab20-7",
- refuse="hash mismatch - this is a new object",
- retry=False,
- )
- if len(blob) > MAX_DEPOSIT_BYTES:
- return receipt(
- verb="deposit",
- ok=False,
- source_hash=got,
- pin="lab20-7",
- refuse=f"deposit too large (max {MAX_DEPOSIT_BYTES} bytes)",
- retry=False,
- )
- DEPOSIT_DIR.mkdir(parents=True, exist_ok=True)
- dest = DEPOSIT_DIR / got
- fd, tmp_name = tempfile.mkstemp(prefix=f".{got}.", dir=DEPOSIT_DIR)
- try:
- with os.fdopen(fd, "wb") as tmp:
- tmp.write(blob)
- os.replace(tmp_name, dest)
- except BaseException:
- Path(tmp_name).unlink(missing_ok=True)
- raise
- return receipt(
- verb="deposit",
- ok=True,
- source_hash=got,
- pin="lab20-7",
- bytes=len(blob),
- retry=False,
- )
+    """LAB20 #7/#18: a second copy is only a copy if source_hash matches."""
+    got = sha256(blob)
+    if not source_hash:
+        return receipt(
+            verb="deposit",
+            ok=False,
+            source_hash=got,
+            pin="lab20-7",
+            refuse="replicate without source_hash is a new object",
+            retry=False,
+        )
+    if normalize_hash(source_hash) != got:
+        return receipt(
+            verb="deposit",
+            ok=False,
+            source_hash=got,
+            pin="lab20-7",
+            refuse="hash mismatch - this is a new object",
+            retry=False,
+        )
+    if len(blob) > MAX_DEPOSIT_BYTES:
+        return receipt(
+            verb="deposit",
+            ok=False,
+            source_hash=got,
+            pin="lab20-7",
+            refuse=f"deposit too large (max {MAX_DEPOSIT_BYTES} bytes)",
+            retry=False,
+        )
+    DEPOSIT_DIR.mkdir(parents=True, exist_ok=True)
+    dest = DEPOSIT_DIR / got
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{got}.", dir=DEPOSIT_DIR)
+    try:
+        with os.fdopen(fd, "wb") as tmp:
+            tmp.write(blob)
+        os.replace(tmp_name, dest)
+    except BaseException:
+        Path(tmp_name).unlink(missing_ok=True)
+        raise
+    return receipt(
+        verb="deposit",
+        ok=True,
+        source_hash=got,
+        pin="lab20-7",
+        bytes=len(blob),
+        retry=False,
+    )
 
 
 def deposit_get(source_hash: str) -> dict:
@@ -531,169 +531,169 @@ class Handler(BaseHTTPRequestHandler):
  self.send_header("Access-Control-Allow-Headers", "Content-Type, Payment-Signature, X-PAYMENT")
  self.end_headers()
 
- def do_GET(self) -> None: # noqa: N802
- path = urlparse(self.path).path
- if path in ("/", "/health", "/healthz", "/readyz"):
- ready = Path(CUNI).is_file()
- return self._send(
- 200 if path != "/readyz" or ready else 503,
- {
- "ok": True if path != "/readyz" else ready,
- "service": "slidphilabs-agent-store",
- "about": "Slid Phi Labs agent store - nine CuNi calls plus squeeze. Receipt or refuse.",
- "ready": ready,
- "endpoints": {
- "health": ["/", "/health", "/healthz"],
- "ready": "/readyz",
- "verbs": [f"/v1/{name}" for name in PAID_VERBS],
- "deposit": "/v1/deposit",
- "catalog": "/.well-known/ai-products.json",
- "tools": "/mcp/tools.json",
- "receipt_schema": "/receipt.schema.json",
- },
- "store": "slidphilabs-agent-store",
- "verbs": list(PAID_VERBS) + ["deposit"],
- "cuni": Path(CUNI).is_file(),
- "pccx": Path(PCCX).is_file(),
- "pins": {"check": PIN_CHECK, "translate": PIN_BANK, "squeeze": PIN_PCCX, "calls": PIN_CALLS},
- "pay_required": REQUIRE_PAY,
- "pay": PAY_URL,
- },
- )
- if path.startswith("/v1/deposit/"):
- h = path.rsplit("/", 1)[-1]
- rec = deposit_get(h)
- return self._send(200 if rec["ok"] else 404, rec)
- if path in ("/.well-known/ai-products.json", "/ai-products.json"):
- return self._send(200, (ROOT / ".well-known" / "ai-products.json").read_bytes())
- if path in ("/mcp/tools.json", "/tools.json"):
- return self._send(200, (ROOT / "mcp" / "tools.json").read_bytes())
- if path == "/receipt.schema.json":
- return self._send(200, (ROOT / "receipt.schema.json").read_bytes())
- return self._send(404, {"ok": False, "refuse": "not found"})
+    def do_GET(self) -> None:  # noqa: N802
+        path = urlparse(self.path).path
+        if path in ("/", "/health", "/healthz", "/readyz"):
+            ready = Path(CUNI).is_file()
+            return self._send(
+                200 if path != "/readyz" or ready else 503,
+                {
+                    "ok": True if path != "/readyz" else ready,
+                    "service": "slidphilabs-agent-store",
+                    "about": "Slid Phi Labs agent store - nine CuNi calls plus squeeze. Receipt or refuse.",
+                    "ready": ready,
+                    "endpoints": {
+                        "health": ["/", "/health", "/healthz"],
+                        "ready": "/readyz",
+                        "verbs": [f"/v1/{name}" for name in PAID_VERBS],
+                        "deposit": "/v1/deposit",
+                        "catalog": "/.well-known/ai-products.json",
+                        "tools": "/mcp/tools.json",
+                        "receipt_schema": "/receipt.schema.json",
+                    },
+                    "store": "slidphilabs-agent-store",
+                    "verbs": list(PAID_VERBS) + ["deposit"],
+                    "cuni": Path(CUNI).is_file(),
+                    "pccx": Path(PCCX).is_file(),
+                    "pins": {"check": PIN_CHECK, "translate": PIN_BANK, "squeeze": PIN_PCCX, "calls": PIN_CALLS},
+                    "pay_required": REQUIRE_PAY,
+                    "pay": PAY_URL,
+                },
+            )
+        if path.startswith("/v1/deposit/"):
+            h = path.rsplit("/", 1)[-1]
+            rec = deposit_get(h)
+            return self._send(200 if rec["ok"] else 404, rec)
+        if path in ("/.well-known/ai-products.json", "/ai-products.json"):
+            return self._send(200, (ROOT / ".well-known" / "ai-products.json").read_bytes())
+        if path in ("/mcp/tools.json", "/tools.json"):
+            return self._send(200, (ROOT / "mcp" / "tools.json").read_bytes())
+        if path == "/receipt.schema.json":
+            return self._send(200, (ROOT / "receipt.schema.json").read_bytes())
+        return self._send(404, {"ok": False, "refuse": "not found"})
 
- def do_POST(self) -> None: # noqa: N802
- path = urlparse(self.path).path.rstrip("/") or "/"
- try:
- data = read_json(self)
- except PayloadTooLarge as e:
- self.close_connection = True
- return self._send(413, {"ok": False, "refuse": str(e), "retry": False})
- except ValueError as e:
- self.close_connection = True
- return self._send(400, {"ok": False, "refuse": str(e)})
- try:
- verb = path.rsplit("/", 1)[-1]
- if path == f"/v1/{verb}" and verb in PAID_VERBS and REQUIRE_PAY:
- pin = _pin(verb)
- hdr = payment_header(self)
- if not hdr:
- rec = paywall(verb, pin)
- reqs = {"x402Version": rec.get("x402Version") or 1, "accepts": rec.get("accepts") or []}
- b64 = __import__("base64").b64encode(json.dumps(reqs).encode()).decode()
- return self._send(402, rec, extra={"PAYMENT-REQUIRED": b64, "X-PAYMENT-REQUIRED": b64})
- st, paid_body = x402_verify(verb, hdr)
- if st != 200 or not paid_body.get("ok"):
- rec = paywall(verb, pin)
- rec["detail"] = (paid_body.get("error") or paid_body.get("detail") or "payment not verified")[:300]
- return self._send(402, rec)
- # verified - fall through to the verb
- if path == "/v1/deposit":
- if data.get("data_b64") is not None:
- try:
- raw = decode_b64(data.get("data_b64"))
- except PayloadTooLarge as e:
- return self._send(413, receipt(verb="deposit", ok=False, source_hash="", pin="lab20-7", refuse=str(e)))
- except ValueError as e:
- return self._send(400, receipt(verb="deposit", ok=False, source_hash="", pin="lab20-7", refuse=str(e)))
- elif isinstance(data.get("source"), str):
- raw = data["source"].encode("utf-8")
- else:
- return self._send(
- 400,
- receipt(verb="deposit", ok=False, source_hash="", pin="lab20-7", refuse="missing data_b64 or source"),
- )
- rec = deposit_put(str(data.get("source_hash") or ""), raw)
- return self._send(200 if rec["ok"] else 422, rec)
- if path == "/v1/replicate":
- rec = deposit_get(str(data.get("source_hash") or ""))
- return self._send(200 if rec["ok"] else 404, rec)
- if path == "/v1/check":
- source = data.get("source")
- if not isinstance(source, str) or not source.strip():
- return self._send(400, receipt(verb="check", ok=False, source_hash="", pin=PIN_CHECK, refuse="missing source"))
- if len(source) > MAX_SOURCE:
- return self._send(400, receipt(verb="check", ok=False, source_hash="", pin=PIN_CHECK, refuse="source too large"))
- rec = do_check(source)
- return self._send(200 if rec["ok"] else 422, rec)
- if path == "/v1/translate":
- source = data.get("source")
- if not isinstance(source, str) or not source.strip():
- return self._send(400, receipt(verb="translate", ok=False, source_hash="", pin=PIN_BANK, refuse="missing source"))
- if len(source) > MAX_SOURCE:
- return self._send(400, receipt(verb="translate", ok=False, source_hash="", pin=PIN_BANK, refuse="source too large"))
- rec = do_translate(source, str(data.get("from") or "py"), str(data.get("to") or "js"))
- return self._send(200 if rec["ok"] else 422, rec)
- if path == "/v1/squeeze":
- if data.get("data_b64") is not None:
- try:
- raw = decode_b64(data.get("data_b64"))
- except PayloadTooLarge as e:
- return self._send(413, receipt(verb="squeeze", ok=False, source_hash="", pin=PIN_PCCX, refuse=str(e)))
- except ValueError as e:
- return self._send(400, receipt(verb="squeeze", ok=False, source_hash="", pin=PIN_PCCX, refuse=str(e)))
- elif isinstance(data.get("source"), str):
- raw = data["source"].encode("utf-8")
- else:
- return self._send(400, receipt(verb="squeeze", ok=False, source_hash="", pin=PIN_PCCX, refuse="missing data_b64 or source"))
- if len(raw) > MAX_SOURCE:
- return self._send(400, receipt(verb="squeeze", ok=False, source_hash=sha256(raw), pin=PIN_PCCX, refuse="payload too large"))
- rec = do_squeeze(raw)
- return self._send(200 if rec["ok"] else 422, rec)
- if path in ("/v1/money", "/v1/time", "/v1/ship", "/v1/parity"):
- source, err = _need_source(verb, data)
- if err:
- return self._send(400, err)
- seats = {
- "money": MONEY_SEATS,
- "time": TIME_SEATS,
- "ship": SHIP_SEATS,
- "parity": PARITY_SEATS,
- }[verb]
- rec = do_gate(verb, source, seats)
- return self._send(200 if rec["ok"] else 422, rec)
- if path == "/v1/ingest":
- source, err = _need_source("ingest", data)
- if err:
- return self._send(400, err)
- rec = do_ingest(source, str(data.get("from") or "py"))
- return self._send(200 if rec["ok"] else 422, rec)
- if path == "/v1/audit":
- source, err = _need_source("audit", data)
- if err:
- return self._send(400, err)
- rec = do_audit(source, str(data.get("against") or ""), str(data.get("against_ext") or "py"))
- return self._send(200 if rec["ok"] else 422, rec)
- if path == "/v1/chain":
- source, err = _need_source("chain", data)
- if err:
- return self._send(400, err)
- rec = do_chain(source, str(data.get("to") or ""))
- return self._send(200 if rec["ok"] else 422, rec)
- except subprocess.TimeoutExpired:
- return self._send(504, {"ok": False, "refuse": f"timeout after {TIMEOUT}s", "retry": True})
- except FileNotFoundError as e:
- return self._send(503, {"ok": False, "refuse": str(e), "retry": True})
- except Exception as e: # noqa: BLE001
- __import__("sys").stderr.write(f"lab-agent internal error: {e!r}\n")
- return self._send(500, {"ok": False, "refuse": "internal error", "retry": True})
- return self._send(404, {"ok": False, "refuse": "not found"})
+    def do_POST(self) -> None:  # noqa: N802
+        path = urlparse(self.path).path.rstrip("/") or "/"
+        try:
+            data = read_json(self)
+        except PayloadTooLarge as e:
+            self.close_connection = True
+            return self._send(413, {"ok": False, "refuse": str(e), "retry": False})
+        except ValueError as e:
+            self.close_connection = True
+            return self._send(400, {"ok": False, "refuse": str(e)})
+        try:
+            verb = path.rsplit("/", 1)[-1]
+            if path == f"/v1/{verb}" and verb in PAID_VERBS and REQUIRE_PAY:
+                pin = _pin(verb)
+                hdr = payment_header(self)
+                if not hdr:
+                    rec = paywall(verb, pin)
+                    reqs = {"x402Version": rec.get("x402Version") or 1, "accepts": rec.get("accepts") or []}
+                    b64 = __import__("base64").b64encode(json.dumps(reqs).encode()).decode()
+                    return self._send(402, rec, extra={"PAYMENT-REQUIRED": b64, "X-PAYMENT-REQUIRED": b64})
+                st, paid_body = x402_verify(verb, hdr)
+                if st != 200 or not paid_body.get("ok"):
+                    rec = paywall(verb, pin)
+                    rec["detail"] = (paid_body.get("error") or paid_body.get("detail") or "payment not verified")[:300]
+                    return self._send(402, rec)
+                # verified - fall through to the verb
+            if path == "/v1/deposit":
+                if data.get("data_b64") is not None:
+                    try:
+                        raw = decode_b64(data.get("data_b64"))
+                    except PayloadTooLarge as e:
+                        return self._send(413, receipt(verb="deposit", ok=False, source_hash="", pin="lab20-7", refuse=str(e)))
+                    except ValueError as e:
+                        return self._send(400, receipt(verb="deposit", ok=False, source_hash="", pin="lab20-7", refuse=str(e)))
+                elif isinstance(data.get("source"), str):
+                    raw = data["source"].encode("utf-8")
+                else:
+                    return self._send(
+                        400,
+                        receipt(verb="deposit", ok=False, source_hash="", pin="lab20-7", refuse="missing data_b64 or source"),
+                    )
+                rec = deposit_put(str(data.get("source_hash") or ""), raw)
+                return self._send(200 if rec["ok"] else 422, rec)
+            if path == "/v1/replicate":
+                rec = deposit_get(str(data.get("source_hash") or ""))
+                return self._send(200 if rec["ok"] else 404, rec)
+            if path == "/v1/check":
+                source = data.get("source")
+                if not isinstance(source, str) or not source.strip():
+                    return self._send(400, receipt(verb="check", ok=False, source_hash="", pin=PIN_CHECK, refuse="missing source"))
+                if len(source) > MAX_SOURCE:
+                    return self._send(400, receipt(verb="check", ok=False, source_hash="", pin=PIN_CHECK, refuse="source too large"))
+                rec = do_check(source)
+                return self._send(200 if rec["ok"] else 422, rec)
+            if path == "/v1/translate":
+                source = data.get("source")
+                if not isinstance(source, str) or not source.strip():
+                    return self._send(400, receipt(verb="translate", ok=False, source_hash="", pin=PIN_BANK, refuse="missing source"))
+                if len(source) > MAX_SOURCE:
+                    return self._send(400, receipt(verb="translate", ok=False, source_hash="", pin=PIN_BANK, refuse="source too large"))
+                rec = do_translate(source, str(data.get("from") or "py"), str(data.get("to") or "js"))
+                return self._send(200 if rec["ok"] else 422, rec)
+            if path == "/v1/squeeze":
+                if data.get("data_b64") is not None:
+                    try:
+                        raw = decode_b64(data.get("data_b64"))
+                    except PayloadTooLarge as e:
+                        return self._send(413, receipt(verb="squeeze", ok=False, source_hash="", pin=PIN_PCCX, refuse=str(e)))
+                    except ValueError as e:
+                        return self._send(400, receipt(verb="squeeze", ok=False, source_hash="", pin=PIN_PCCX, refuse=str(e)))
+                elif isinstance(data.get("source"), str):
+                    raw = data["source"].encode("utf-8")
+                else:
+                    return self._send(400, receipt(verb="squeeze", ok=False, source_hash="", pin=PIN_PCCX, refuse="missing data_b64 or source"))
+                if len(raw) > MAX_SOURCE:
+                    return self._send(400, receipt(verb="squeeze", ok=False, source_hash=sha256(raw), pin=PIN_PCCX, refuse="payload too large"))
+                rec = do_squeeze(raw)
+                return self._send(200 if rec["ok"] else 422, rec)
+            if path in ("/v1/money", "/v1/time", "/v1/ship", "/v1/parity"):
+                source, err = _need_source(verb, data)
+                if err:
+                    return self._send(400, err)
+                seats = {
+                    "money": MONEY_SEATS,
+                    "time": TIME_SEATS,
+                    "ship": SHIP_SEATS,
+                    "parity": PARITY_SEATS,
+                }[verb]
+                rec = do_gate(verb, source, seats)
+                return self._send(200 if rec["ok"] else 422, rec)
+            if path == "/v1/ingest":
+                source, err = _need_source("ingest", data)
+                if err:
+                    return self._send(400, err)
+                rec = do_ingest(source, str(data.get("from") or "py"))
+                return self._send(200 if rec["ok"] else 422, rec)
+            if path == "/v1/audit":
+                source, err = _need_source("audit", data)
+                if err:
+                    return self._send(400, err)
+                rec = do_audit(source, str(data.get("against") or ""), str(data.get("against_ext") or "py"))
+                return self._send(200 if rec["ok"] else 422, rec)
+            if path == "/v1/chain":
+                source, err = _need_source("chain", data)
+                if err:
+                    return self._send(400, err)
+                rec = do_chain(source, str(data.get("to") or ""))
+                return self._send(200 if rec["ok"] else 422, rec)
+        except subprocess.TimeoutExpired:
+            return self._send(504, {"ok": False, "refuse": f"timeout after {TIMEOUT}s", "retry": True})
+        except FileNotFoundError as e:
+            return self._send(503, {"ok": False, "refuse": str(e), "retry": True})
+        except Exception as e:  # noqa: BLE001
+            __import__("sys").stderr.write(f"lab-agent internal error: {e!r}\n")
+            return self._send(500, {"ok": False, "refuse": "internal error", "retry": True})
+        return self._send(404, {"ok": False, "refuse": "not found"})
 
 
 def main() -> None:
- httpd = ThreadingHTTPServer((HOST, PORT), Handler)
- print(f"lab-agent store -> http://{HOST}:{PORT}/ cuni={Path(CUNI).is_file()} pccx={Path(PCCX).is_file()}")
- httpd.serve_forever()
+    httpd = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"lab-agent store -> http://{HOST}:{PORT}/  cuni={Path(CUNI).is_file()} pccx={Path(PCCX).is_file()}")
+    httpd.serve_forever()
 
 
 if __name__ == "__main__":

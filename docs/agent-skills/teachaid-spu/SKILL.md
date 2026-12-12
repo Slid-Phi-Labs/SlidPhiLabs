@@ -47,7 +47,7 @@ curl -sL https://teachaid.fly.dev/llms-full.txt
 ### Teaching
 - Personal teacher via `POST /api/chat` (modes: meet | explain | continue | ask | check)
 - Not a password-gate game - open materials, mastery at 91-100
-- Curriculum create/append via `POST /api/curriculum` (needs >= ~40 chars of material)
+- Curriculum create/append via `POST /api/curriculum` (needs ≥ ~40 chars of material)
 - Neural TTS via `POST /api/tts`
 - Tracks: foundations | coding101 | college
 

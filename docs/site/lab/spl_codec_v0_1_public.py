@@ -2,7 +2,7 @@
 # https://www.slidphilabs.com/standings
 #
 # Flagship product seat (int32 zerosx10k -> 8 B) is NOT this file:
-# POST /api/process {n:10000, corpus:"zeros"}
+#   POST /api/process {n:10000, corpus:"zeros"}
 #
 # This sketch: sparse residual (exact zeros + non-zero values) + zlib/brotli if present.
 # Cadence 33|66|999 | residual only | no universal #1
@@ -70,41 +70,41 @@ def spl_decode(z: bytes, meta: Dict[str, Any]) -> List[float]:
 
 
 def main() -> None:
- random.seed(33)
- x = [random.gauss(0.0, 1.0) for _ in range(10_000)]
- for i, v in enumerate(x):
- if v < 0.1:
- x[i] = 0.0
- # pack as float32 for full-array baselines
- full = struct.pack("<" + "f" * len(x), *x)
- z, meta = spl_encode(x)
- y = spl_decode(z, meta)
- rt = len(y) == len(x) and all(abs(a - b) < 1e-5 for a, b in zip(x, y))
- gz = len(zlib.compress(full, 9))
- br = len(brotli.compress(full, quality=11)) if brotli else None
- report = {
- "ok": rt,
- "sketch": meta["codec"],
- "compressor": meta["compressor"],
- "nnz": meta["nnz"],
- "zeros": sum(1 for v in x if v == 0.0),
- "spl_packed": len(z),
- "gzip9_full_array": gz,
- "brotli11_full_array": br,
- "delta_vs_gzip": gz - len(z),
- "roundtrip": rt,
- "flagship_int32_zeros": {
- "domain": "structured_int_zeros",
- "claim": "ZRW zerosx10k -> 8 B",
- "field": {"gzip9": 73, "brotli11": 13},
- "verify": "POST https://www.slidphilabs.com/api/process",
- "standings": "https://www.slidphilabs.com/standings#zrw-public-path",
- },
- "law": "residual only | domain-honest | no universal #1",
- }
- print(json.dumps(report, indent=2))
- if not rt:
- raise SystemExit(1)
+    random.seed(33)
+    x = [random.gauss(0.0, 1.0) for _ in range(10_000)]
+    for i, v in enumerate(x):
+        if v < 0.1:
+            x[i] = 0.0
+    # pack as float32 for full-array baselines
+    full = struct.pack("<" + "f" * len(x), *x)
+    z, meta = spl_encode(x)
+    y = spl_decode(z, meta)
+    rt = len(y) == len(x) and all(abs(a - b) < 1e-5 for a, b in zip(x, y))
+    gz = len(zlib.compress(full, 9))
+    br = len(brotli.compress(full, quality=11)) if brotli else None
+    report = {
+        "ok": rt,
+        "sketch": meta["codec"],
+        "compressor": meta["compressor"],
+        "nnz": meta["nnz"],
+        "zeros": sum(1 for v in x if v == 0.0),
+        "spl_packed": len(z),
+        "gzip9_full_array": gz,
+        "brotli11_full_array": br,
+        "delta_vs_gzip": gz - len(z),
+        "roundtrip": rt,
+        "flagship_int32_zeros": {
+            "domain": "structured_int_zeros",
+            "claim": "ZRW zerosx10k -> 8 B",
+            "field": {"gzip9": 73, "brotli11": 13},
+            "verify": "POST https://www.slidphilabs.com/api/process",
+            "standings": "https://www.slidphilabs.com/standings#zrw-public-path",
+        },
+        "law": "residual only | domain-honest | no universal #1",
+    }
+    print(json.dumps(report, indent=2))
+    if not rt:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

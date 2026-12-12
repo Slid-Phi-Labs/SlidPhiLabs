@@ -142,61 +142,61 @@
  return t.toLocaleString("en-US") + " tokens (" + dollars + ")";
  }
 
- async function mountTokenMeter() {
- const cta = header && header.querySelector(".nav-cta");
- if (!cta || cta.querySelector(".spl-token-meter")) return;
- const meter = document.createElement("a");
- meter.className = "spl-token-meter btn";
- meter.href = "/pay?sku=arn-tokens-10k";
- meter.title = "Lab meter tokens - 1 token = $0.01";
- meter.innerHTML = '<span data-spl-token-count>Tokens</span>';
- const buy = document.createElement("a");
- buy.className = "btn btn-primary";
- buy.href = "/pay?sku=arn-tokens-10k";
- buy.textContent = "Buy tokens";
- const claim = document.createElement("a");
- claim.className = "btn";
- claim.href = "/claim";
- claim.title = "Pilot trial SPL-ArN-pilot2026 - $20 tokens once";
- claim.textContent = "Claim $20";
- cta.insertBefore(meter, cta.firstChild);
- if (!cta.querySelector('a[href="/claim"]')) {
- cta.insertBefore(claim, meter.nextSibling);
- }
- if (!cta.querySelector('a[href*="arn-tokens"], a[href="/pay"]')) {
- cta.insertBefore(buy, claim.nextSibling || meter.nextSibling);
- }
- let bal = null;
- try {
- const cached = localStorage.getItem("spl_meter_tokens");
- if (cached != null && cached !== "" && Number.isFinite(Number(cached))) bal = Number(cached);
- } catch { /* ignore */ }
- try {
- const arnTok = localStorage.getItem("arn_token");
- if (arnTok) {
- const r = await fetch("https://spl-arn.fly.dev/api/tokens/balance", {
- headers: { Authorization: "Bearer " + arnTok },
- cache: "no-store",
- });
- if (r.ok) {
- const j = await r.json();
- if (j && (j.meter_unlimited || j.unlimited)) {
- const el = meter.querySelector("[data-spl-token-count]");
- if (el) el.textContent = "inf tokens";
- return;
- }
- if (typeof j.balance === "number") bal = j.balance;
- }
- }
- } catch { /* ignore */ }
- const el = meter.querySelector("[data-spl-token-count]");
- if (!el) return;
- if (bal == null) el.textContent = "Tokens";
- else {
- try { localStorage.setItem("spl_meter_tokens", String(bal)); } catch { /* ignore */ }
- el.textContent = formatTokens(bal);
- }
- }
+  async function mountTokenMeter() {
+    const cta = header && header.querySelector(".nav-cta");
+    if (!cta || cta.querySelector(".spl-token-meter")) return;
+    const meter = document.createElement("a");
+    meter.className = "spl-token-meter btn";
+    meter.href = "/pay?sku=arn-tokens-10k";
+    meter.title = "Lab meter tokens - 1 token = $0.01";
+    meter.innerHTML = '<span data-spl-token-count>Tokens</span>';
+    const buy = document.createElement("a");
+    buy.className = "btn btn-primary";
+    buy.href = "/pay?sku=arn-tokens-10k";
+    buy.textContent = "Buy tokens";
+    const claim = document.createElement("a");
+    claim.className = "btn";
+    claim.href = "/claim";
+    claim.title = "Pilot trial SPL-ArN-pilot2026 - $20 tokens once";
+    claim.textContent = "Claim $20";
+    cta.insertBefore(meter, cta.firstChild);
+    if (!cta.querySelector('a[href="/claim"]')) {
+      cta.insertBefore(claim, meter.nextSibling);
+    }
+    if (!cta.querySelector('a[href*="arn-tokens"], a[href="/pay"]')) {
+      cta.insertBefore(buy, claim.nextSibling || meter.nextSibling);
+    }
+    let bal = null;
+    try {
+      const cached = localStorage.getItem("spl_meter_tokens");
+      if (cached != null && cached !== "" && Number.isFinite(Number(cached))) bal = Number(cached);
+    } catch { /* ignore */ }
+    try {
+      const arnTok = localStorage.getItem("arn_token");
+      if (arnTok) {
+        const r = await fetch("https://spl-arn.fly.dev/api/tokens/balance", {
+          headers: { Authorization: "Bearer " + arnTok },
+          cache: "no-store",
+        });
+        if (r.ok) {
+          const j = await r.json();
+          if (j && (j.meter_unlimited || j.unlimited)) {
+            const el = meter.querySelector("[data-spl-token-count]");
+            if (el) el.textContent = "inf tokens";
+            return;
+          }
+          if (typeof j.balance === "number") bal = j.balance;
+        }
+      }
+    } catch { /* ignore */ }
+    const el = meter.querySelector("[data-spl-token-count]");
+    if (!el) return;
+    if (bal == null) el.textContent = "Tokens";
+    else {
+      try { localStorage.setItem("spl_meter_tokens", String(bal)); } catch { /* ignore */ }
+      el.textContent = formatTokens(bal);
+    }
+  }
 
  if (document.readyState === "loading") {
  document.addEventListener("DOMContentLoaded", () => {

@@ -26,12 +26,12 @@ async function stripe(path, params) {
 }
 
 test("test-mode refund: dispute to receipt to settled ledger entry", async (t) => {
- if (!KEY) {
- t.skip("no STRIPE_TEST_KEY - run with a test-mode key for the live leg");
- return;
- }
- const dir = await mkdtemp(join(tmpdir(), "refundlive-"));
- const A = { dir };
+  if (!KEY) {
+    t.skip("no STRIPE_TEST_KEY - run with a test-mode key for the live leg");
+    return;
+  }
+  const dir = await mkdtemp(join(tmpdir(), "refundlive-"));
+  const A = { dir };
 
  const pi = await stripe("payment_intents", {
  amount: "200",

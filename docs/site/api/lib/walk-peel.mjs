@@ -238,43 +238,43 @@ export function inspectWalkProgram(blob) {
  * Does not seat the hosted crown - that is `lb aware` after Ship refreshes bin/lb.
  */
 export function priceWalkProgram(raw) {
- const vals = parseI32le(raw);
- if (!vals || vals.length < 2) return null;
- const lcg = tryWalkLcgParams(vals);
- if (lcg) {
- return {
- model: "walk_lcg",
- model_id: MODEL_WALK_LCG,
- step: lcg.step,
- seed: lcg.seed,
- aware_bytes: WALK_LCG_HEADER,
- raw_bytes: Buffer.from(raw).length,
- seating: "bin/lb aware (lbr1 main)",
- };
- }
- const d1 = fitWalkConstMag(vals);
- if (d1) {
- // Exact same-sign delta is affine_i32 territory (Rust MDL); do not steal ramps.
- let mixed = false;
- for (let i = 1; i < d1.signs.length; i++) {
- if (d1.signs[i] !== d1.signs[0]) {
- mixed = true;
- break;
- }
- }
- if (!mixed) return null;
- const inner = packWalkD1(d1.start, d1.mag, d1.signs);
- return {
- model: "walk_d1",
- model_id: MODEL_WALK_D1,
- start: Number(d1.start),
- mag: d1.mag,
- aware_bytes: inner.length,
- raw_bytes: Buffer.from(raw).length,
- seating: "bin/lb aware (lbr1 main)",
- };
- }
- return null;
+  const vals = parseI32le(raw);
+  if (!vals || vals.length < 2) return null;
+  const lcg = tryWalkLcgParams(vals);
+  if (lcg) {
+    return {
+      model: "walk_lcg",
+      model_id: MODEL_WALK_LCG,
+      step: lcg.step,
+      seed: lcg.seed,
+      aware_bytes: WALK_LCG_HEADER,
+      raw_bytes: Buffer.from(raw).length,
+      seating: "bin/lb aware (lbr1 main)",
+    };
+  }
+  const d1 = fitWalkConstMag(vals);
+  if (d1) {
+    // Exact same-sign delta is affine_i32 territory (Rust MDL); do not steal ramps.
+    let mixed = false;
+    for (let i = 1; i < d1.signs.length; i++) {
+      if (d1.signs[i] !== d1.signs[0]) {
+        mixed = true;
+        break;
+      }
+    }
+    if (!mixed) return null;
+    const inner = packWalkD1(d1.start, d1.mag, d1.signs);
+    return {
+      model: "walk_d1",
+      model_id: MODEL_WALK_D1,
+      start: Number(d1.start),
+      mag: d1.mag,
+      aware_bytes: inner.length,
+      raw_bytes: Buffer.from(raw).length,
+      seating: "bin/lb aware (lbr1 main)",
+    };
+  }
+  return null;
 }
 
 /** JS decode of walk LBHX (tests / inspect). Hosted restore prefers lb decode. */

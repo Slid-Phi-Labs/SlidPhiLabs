@@ -189,15 +189,15 @@ export function drillWarrior(w, maximId) {
 }
 
 export function drill(g, warriorIndex, maximId) {
- if (g.phase !== "drill" || g.over) return g;
- const w = g.you[warriorIndex];
- if (!w) return g;
- drillWarrior(w, maximId);
- const m = BOOK.find((b) => b.id === maximId);
- g.supply = Math.max(40, g.supply - 4);
- g.log.unshift(`${w.name} drills ${m.name}. "${m.line}"`);
- g.selected = warriorIndex;
- return g;
+  if (g.phase !== "drill" || g.over) return g;
+  const w = g.you[warriorIndex];
+  if (!w) return g;
+  drillWarrior(w, maximId);
+  const m = BOOK.find((b) => b.id === maximId);
+  g.supply = Math.max(40, g.supply - 4);
+  g.log.unshift(`${w.name} drills ${m.name}. "${m.line}"`);
+  g.selected = warriorIndex;
+  return g;
 }
 
 export function deploy(g, slots) {

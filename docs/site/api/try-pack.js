@@ -56,20 +56,20 @@ export default function handler(req, res) {
  return res.end(JSON.stringify({ ok: false, ...g, buy: BUY, hint: "POST /api/try-pack?product=" + product + " to open the 24h box, then download." }));
  }
 
- const files = packOf(product);
- const body = {
- protocol: "splb-ed25519-24h",
- product,
- box_open: g.ok !== false,
- hours_left: g.hours_left,
- credit: "Powered by TRU8 | Slid Phi Labs",
- expires_note: "24 hours from first open. Then buy the seat.",
- buy: BUY,
- files,
- };
- const name = `spl-${product}-24h.json`;
- res.statusCode = 200;
- res.setHeader("Content-Type", "application/json; charset=utf-8");
- res.setHeader("Content-Disposition", `attachment; filename="${name}"`);
- res.end(JSON.stringify(body, null, 2));
+  const files = packOf(product);
+  const body = {
+    protocol: "splb-ed25519-24h",
+    product,
+    box_open: g.ok !== false,
+    hours_left: g.hours_left,
+    credit: "Powered by TRU8 | Slid Phi Labs",
+    expires_note: "24 hours from first open. Then buy the seat.",
+    buy: BUY,
+    files,
+  };
+  const name = `spl-${product}-24h.json`;
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Content-Disposition", `attachment; filename="${name}"`);
+  res.end(JSON.stringify(body, null, 2));
 }

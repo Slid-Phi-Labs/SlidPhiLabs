@@ -20,37 +20,37 @@ function json(res, status, body) {
 }
 
 async function handler(req, res) {
- cors(res);
- if (req.method === "OPTIONS") {
- res.statusCode = 204;
- return res.end();
- }
- if (req.method === "GET") {
- return json(res, 200, {
- service: "residual_mint",
- doors: {
- suite: { free_gb: FREE_GB, then: "$0.25/GB after first 1 GB free once per address (lifetime)", path: SUITE },
- chamber: { trial_h: 24, plans: CHAMBER, path: LICENSE },
- },
- post: { door: "suite|chamber", gb_used: 120.5, user_id: "...", plan: "year" },
- });
- }
- if (req.method !== "POST") return json(res, 405, { ok: false, error: "POST" });
- let body = req.body;
- if (typeof body === "string") {
- try {
- body = JSON.parse(body);
- } catch {
- body = {};
- }
- }
- body = body && typeof body === "object" ? body : {};
- const door = String(body.door || "suite").toLowerCase();
- const userId = String(body.user_id || body.user || "anon").slice(0, 80);
- if (door === "chamber") {
- return json(res, 200, { ok: true, ...gateChamber(userId, body.trial_started_at, body.plan) });
- }
- return json(res, 200, { ok: true, ...gateSuite(body.gb_used ?? body.gb, userId) });
+  cors(res);
+  if (req.method === "OPTIONS") {
+    res.statusCode = 204;
+    return res.end();
+  }
+  if (req.method === "GET") {
+    return json(res, 200, {
+      service: "residual_mint",
+      doors: {
+        suite: { free_gb: FREE_GB, then: "$0.25/GB after first 1 GB free once per address (lifetime)", path: SUITE },
+        chamber: { trial_h: 24, plans: CHAMBER, path: LICENSE },
+      },
+      post: { door: "suite|chamber", gb_used: 120.5, user_id: "...", plan: "year" },
+    });
+  }
+  if (req.method !== "POST") return json(res, 405, { ok: false, error: "POST" });
+  let body = req.body;
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      body = {};
+    }
+  }
+  body = body && typeof body === "object" ? body : {};
+  const door = String(body.door || "suite").toLowerCase();
+  const userId = String(body.user_id || body.user || "anon").slice(0, 80);
+  if (door === "chamber") {
+    return json(res, 200, { ok: true, ...gateChamber(userId, body.trial_started_at, body.plan) });
+  }
+  return json(res, 200, { ok: true, ...gateSuite(body.gb_used ?? body.gb, userId) });
 }
 
 export default withProductBox(handler, 'tru8');

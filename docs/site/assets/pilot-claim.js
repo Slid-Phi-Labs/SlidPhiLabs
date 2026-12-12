@@ -133,21 +133,21 @@
  }
  }
 
- function human(err) {
- const code = (err && (err.error || err.message)) || "";
- const map = {
- account_required: "Enter email + password (min 8) to open an ArN account, or log in on ArN first.",
- email_taken: "That email is already on ArN - enter the same password to claim.",
- promo_already_redeemed: "This account already claimed the $20 pilot trial.",
- promo_unknown: "Unknown code - use SPL-ArN-pilot2026.",
- promo_code_required: "Enter the pilot code.",
- bad_credentials: "Email and password required (password min 8 characters).",
- invalid_login: "Wrong email or password for that ArN account.",
- auth_required: "Sign in to ArN (or register below) to claim.",
- };
- if (map[code]) return map[code];
- return String(code || "Claim failed - try again.");
- }
+  function human(err) {
+    const code = (err && (err.error || err.message)) || "";
+    const map = {
+      account_required: "Enter email + password (min 8) to open an ArN account, or log in on ArN first.",
+      email_taken: "That email is already on ArN - enter the same password to claim.",
+      promo_already_redeemed: "This account already claimed the $20 pilot trial.",
+      promo_unknown: "Unknown code - use SPL-ArN-pilot2026.",
+      promo_code_required: "Enter the pilot code.",
+      bad_credentials: "Email and password required (password min 8 characters).",
+      invalid_login: "Wrong email or password for that ArN account.",
+      auth_required: "Sign in to ArN (or register below) to claim.",
+    };
+    if (map[code]) return map[code];
+    return String(code || "Claim failed - try again.");
+  }
 
  function mount(host) {
  if (!host || host.dataset.pilotClaimMounted) return;
@@ -156,68 +156,75 @@
  const params = new URLSearchParams(location.search);
  const prefill = params.get("code") || params.get("promo") || DEFAULT_CODE;
 
- host.innerHTML = `
- <div class="spl-pilot-claim">
- <p class="spl-kicker">Pilot trial</p>
- <h2 style="margin:.2rem 0 .55rem">Claim $20 of lab meter tokens</h2>
- <p class="lede" style="margin:0 0 .85rem">Working code <code>${DEFAULT_CODE}</code> credits <strong>2,000 tokens ($20)</strong> once per ArN account. 1 token = $0.01. Same ledger as <a href="${ARN}/">ArN OS</a>.</p>
- <form class="pay-form spl-pilot-form" id="pilotClaimForm">
- <label for="pilotCode">Trial code</label>
- <input id="pilotCode" name="code" type="text" value="${prefill}" autocomplete="off" spellcheck="false" required/>
- <label for="pilotEmail">Email <span class="mute">(ArN account)</span></label>
- <input id="pilotEmail" name="email" type="email" placeholder="you@company.com" autocomplete="username" required/>
- <label for="pilotPassword">Password</label>
- <input id="pilotPassword" name="password" type="password" placeholder="min 8 characters" minlength="8" autocomplete="new-password" required/>
- <p class="pay-note">New here? We create your ArN account and credit the trial. Already registered? Same email + password redeems on that account.</p>
- <div class="row" style="gap:.55rem;flex-wrap:wrap;margin-top:12px">
- <button type="submit" class="btn btn-primary" id="pilotClaimBtn">Claim $20 tokens</button>
- <a class="btn" href="${ARN}/">Open ArN desk</a>
- </div>
- </form>
- <div class="pay-msg" id="pilotClaimMsg" hidden></div>
- </div>`;
+    host.innerHTML = `
+      <div class="spl-pilot-claim">
+        <p class="spl-kicker">Pilot trial</p>
+        <h2 style="margin:.2rem 0 .55rem">Claim $20 of lab meter tokens</h2>
+        <p class="lede" style="margin:0 0 .85rem">Working code <code>${DEFAULT_CODE}</code> credits <strong>2,000 tokens ($20)</strong> once per ArN account. 1 token = $0.01. Same ledger as <a href="${ARN}/">ArN OS</a>.</p>
+        <form class="pay-form spl-pilot-form" id="pilotClaimForm">
+          <label for="pilotCode">Trial code</label>
+          <input id="pilotCode" name="code" type="text" value="" autocomplete="off" spellcheck="false" required/>
+          <label for="pilotEmail">Email <span class="mute">(ArN account)</span></label>
+          <input id="pilotEmail" name="email" type="email" placeholder="you@company.com" autocomplete="username" required/>
+          <label for="pilotPassword">Password</label>
+          <input id="pilotPassword" name="password" type="password" placeholder="min 8 characters" minlength="8" autocomplete="new-password" required/>
+          <p class="pay-note">New here? We create your ArN account and credit the trial. Already registered? Same email + password redeems on that account.</p>
+          <div class="row" style="gap:.55rem;flex-wrap:wrap;margin-top:12px">
+            <button type="submit" class="btn btn-primary" id="pilotClaimBtn">Claim $20 tokens</button>
+            <a class="btn" href="${ARN}/">Open ArN desk</a>
+          </div>
+        </form>
+        <div class="pay-msg" id="pilotClaimMsg" hidden></div>
+      </div>`;
 
- const form = $("#pilotClaimForm", host);
- const msg = $("#pilotClaimMsg", host);
- const btn = $("#pilotClaimBtn", host);
+    // P0-2 fix: never interpolate the untrusted ?code=/?promo= value into
+    // innerHTML (attribute breakout -> script execution). The template above
+    // now contains only constants; the prefill is assigned as an input
+    // .value property, which cannot break out of markup.
+    const prefillInput = host.querySelector("#pilotCode");
+    if (prefillInput) prefillInput.value = prefill;
 
- // If already signed into ArN in this browser, password can stay optional.
- let hasArn = false;
- try { hasArn = !!localStorage.getItem("arn_token"); } catch { hasArn = false; }
- if (hasArn) {
- const email = $("#pilotEmail", host);
- const pw = $("#pilotPassword", host);
- if (email) { email.required = false; email.placeholder = "Optional - session already on this browser"; }
- if (pw) { pw.required = false; pw.placeholder = "Optional - session already on this browser"; }
- setMsg(msg, "ArN session found in this browser - click Claim to redeem on that account.", "ok");
- msg.hidden = false;
- }
+    const form = $("#pilotClaimForm", host);
+    const msg = $("#pilotClaimMsg", host);
+    const btn = $("#pilotClaimBtn", host);
 
- form.addEventListener("submit", async (ev) => {
- ev.preventDefault();
- btn.disabled = true;
- msg.hidden = false;
- setMsg(msg, "Claiming...");
- try {
- const out = await claimPilot({
- code: $("#pilotCode", host).value,
- email: $("#pilotEmail", host).value,
- password: $("#pilotPassword", host).value,
- });
- const credited = Number(out.credited || TOKENS);
- const bal = typeof out.balance === "number" ? formatTokens(out.balance) : "updated";
- setMsg(
- msg,
- `Credited +${credited.toLocaleString()} tokens ($20). Balance now ${bal}. Desk: ${ARN}/`,
- "ok"
- );
- } catch (e) {
- setMsg(msg, human(e), "err");
- } finally {
- btn.disabled = false;
- }
- });
- }
+    // If already signed into ArN in this browser, password can stay optional.
+    let hasArn = false;
+    try { hasArn = !!localStorage.getItem("arn_token"); } catch { hasArn = false; }
+    if (hasArn) {
+      const email = $("#pilotEmail", host);
+      const pw = $("#pilotPassword", host);
+      if (email) { email.required = false; email.placeholder = "Optional - session already on this browser"; }
+      if (pw) { pw.required = false; pw.placeholder = "Optional - session already on this browser"; }
+      setMsg(msg, "ArN session found in this browser - click Claim to redeem on that account.", "ok");
+      msg.hidden = false;
+    }
+
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      btn.disabled = true;
+      msg.hidden = false;
+      setMsg(msg, "Claiming...");
+      try {
+        const out = await claimPilot({
+          code: $("#pilotCode", host).value,
+          email: $("#pilotEmail", host).value,
+          password: $("#pilotPassword", host).value,
+        });
+        const credited = Number(out.credited || TOKENS);
+        const bal = typeof out.balance === "number" ? formatTokens(out.balance) : "updated";
+        setMsg(
+          msg,
+          `Credited +${credited.toLocaleString()} tokens ($20). Balance now ${bal}. Desk: ${ARN}/`,
+          "ok"
+        );
+      } catch (e) {
+        setMsg(msg, human(e), "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
 
  function boot() {
  document.querySelectorAll("[data-spl-pilot-claim]").forEach(mount);

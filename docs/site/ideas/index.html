@@ -151,78 +151,78 @@ footer a{color:var(--gold)}
 </head>
 <body>
 <header class="site-nav" role="banner">
- <div class="inner">
- <a class="brand" href="/" aria-label="Slid Phi Labs home">
- <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
- <span>Slid Phi Labs</span>
- </a>
- <nav class="nav-links" aria-label="Primary">
- <a href="/">Home</a>
- <a href="/chamber">Chamber</a>
- <a href="/pcc">PCC</a>
- <a href="/pps">Suite</a>
- <a href="/license">License</a>
- <a href="/about">About</a>
- </nav>
- <div class="nav-cta">
- <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
- <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
- </div>
- </div>
+  <div class="inner">
+    <a class="brand" href="/" aria-label="Slid Phi Labs home">
+      <img class="brand-logo" src="/assets/brand/sp-icon-192.png" width="36" height="36" alt=""/>
+      <span>Slid Phi Labs</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/chamber">Chamber</a>
+      <a href="/pcc">PCC</a>
+      <a href="/pps">Suite</a>
+      <a href="/license">License</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/pay?sku=chamber-year" target="_blank" rel="noopener">Chamber Year | $200</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
 </header>
 
 <header class="hero">
- <div class="wrap">
- <div class="badge">IDEA LAB | PUBLIC REGISTER</div>
- <h1>Idea Lab</h1>
- <p class="lead">
- Every distinct idea this lab pursues - math, products, platforms, commerce, strategy -
- with the <strong style="color:var(--gold)">date first pursued</strong>. 
- </p>
- <div class="stats" id="stats"></div>
- </div>
+  <div class="wrap">
+    <div class="badge">IDEA LAB | PUBLIC REGISTER</div>
+    <h1>Idea Lab</h1>
+    <p class="lead">
+      Every distinct idea this lab pursues - math, products, platforms, commerce, strategy -
+      with the <strong style="color:var(--gold)">date first pursued</strong>. 
+    </p>
+    <div class="stats" id="stats"></div>
+  </div>
 </header>
 
 <main class="wrap">
- <div class="toolbar">
- <input type="search" id="q" placeholder="Search ideas..." aria-label="Search ideas"/>
- <select id="maturity" aria-label="Filter maturity">
- <option value="">All maturity</option>
- <option value="solid">solid</option>
- <option value="partial">partial</option>
- <option value="stub">stub</option>
- </select>
- <select id="sort" aria-label="Sort">
- <option value="pursued-desc">Newest pursued</option>
- <option value="pursued-asc">Oldest pursued</option>
- <option value="id">By number</option>
- <option value="name">By name</option>
- </select>
- </div>
- <div class="chips" id="chips"></div>
- <p class="sort-note" id="sortNote"></p>
- <div class="lab-grid" id="grid"></div>
- <p class="empty" id="empty" hidden>No ideas match.</p>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search ideas..." aria-label="Search ideas"/>
+    <select id="maturity" aria-label="Filter maturity">
+      <option value="">All maturity</option>
+      <option value="solid">solid</option>
+      <option value="partial">partial</option>
+      <option value="stub">stub</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="pursued-desc">Newest pursued</option>
+      <option value="pursued-asc">Oldest pursued</option>
+      <option value="id">By number</option>
+      <option value="name">By name</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="sort-note" id="sortNote"></p>
+  <div class="lab-grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No ideas match.</p>
 </main>
 
 <footer>
- <div class="wrap">
- <p>
- <a href="/">Home</a> |
- <a href="/ideas.json">ideas.json</a> |
- <a href="/api/agent">Agent commerce</a> |
- <a href="https://agentrider.fly.dev/">Agent^Rider</a> |
- <a href="https://spl-cuni-studio.fly.dev/">CuNi Studio</a>
- </p>
- <p style="margin-top:8px">corey@slidphilabs.com | (c) 2026 Slid Phi Labs, Inc</p>
- <p class="note agentic-marketing" style="margin-top:12px;font-size:0.9rem">
- <strong style="color:var(--teal-bright)">Agents:</strong>
- <a href="/api/agent"><code>GET /api/agent</code></a>
- | <a href="/ideas.json">ideas.json</a>
- | <a href="/agents.json">agents.json</a>
- - x402 USDC on Solana or Base mainnet.
- </p>
- </div>
+  <div class="wrap">
+    <p>
+      <a href="/">Home</a> |
+      <a href="/ideas.json">ideas.json</a> |
+      <a href="/api/agent">Agent commerce</a> |
+      <a href="https://agentrider.fly.dev/">Agent^Rider</a> |
+      <a href="https://spl-cuni-studio.fly.dev/">CuNi Studio</a>
+    </p>
+    <p style="margin-top:8px">corey@slidphilabs.com | (c) 2026 Slid Phi Labs, Inc</p>
+    <p class="note agentic-marketing" style="margin-top:12px;font-size:0.9rem">
+      <strong style="color:var(--teal-bright)">Agents:</strong>
+      <a href="/api/agent"><code>GET /api/agent</code></a>
+      | <a href="/ideas.json">ideas.json</a>
+      | <a href="/agents.json">agents.json</a>
+      - x402 USDC on Solana or Base mainnet.
+    </p>
+  </div>
 </footer>
 
 <script>
@@ -273,53 +273,53 @@ const sort = document.getElementById('sort');
 const sortNote = document.getElementById('sortNote');
 
 function fmtDate(iso) {
- if (!iso) return '-';
- const [y,m,d] = iso.split('-').map(Number);
- const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- return `${months[(m||1)-1]} ${d || 1}, ${y}`;
+  if (!iso) return '-';
+  const [y,m,d] = iso.split('-').map(Number);
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${months[(m||1)-1]} ${d || 1}, ${y}`;
 }
 
 function render() {
- const term = (q.value || '').trim().toLowerCase();
- const mat = maturity.value;
- let list = ideas.filter(i => {
- if (activeBucket && i.bucket !== activeBucket) return false;
- if (mat && i.maturity !== mat) return false;
- if (!term) return true;
- const hay = [i.name, i.blurb, i.surface, i.pursued, i.pursued_note, (i.vehicle||[]).join(' '), i.bucket].join(' ').toLowerCase();
- return hay.includes(term);
- });
- const s = sort.value;
- list = list.slice().sort((a,b) => {
- if (s === 'pursued-desc') return (b.pursued||'').localeCompare(a.pursued||'') || a.id - b.id;
- if (s === 'pursued-asc') return (a.pursued||'').localeCompare(b.pursued||'') || a.id - b.id;
- if (s === 'name') return a.name.localeCompare(b.name);
- return a.id - b.id;
- });
- sortNote.textContent = list.length + ' shown | first pursued dates on each card';
- empty.hidden = list.length > 0;
- grid.innerHTML = list.map(i => {
- const links = (i.links || []).map(l =>
- `<a href="${l.href}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l.label}</a>`
- ).join('');
- const vehicles = (i.vehicle || []).map(v => `<span class="tag">${v}</span>`).join('');
- const approx = i.pursued_approx ? ' <span>(approx)</span>' : '';
- return `<article class="idea" data-id="${i.id}">
- <div class="idea-top">
- <h3>${i.name}</h3>
- <span class="idea-id">#${String(i.id).padStart(2,'0')}</span>
- </div>
- <p class="pursued">Pursued ${fmtDate(i.pursued)}${approx}</p>
- <div class="tags">
- <span class="tag bucket-${i.bucket}">${buckets[i.bucket] || i.bucket}</span>
- <span class="tag mat-${i.maturity}">${i.maturity}</span>
- ${vehicles}
- </div>
- <p>${i.blurb}</p>
- <p class="idea-id">${i.surface}</p>
- ${links ? `<div class="idea-links">${links}</div>` : ''}
- </article>`;
- }).join('');
+  const term = (q.value || '').trim().toLowerCase();
+  const mat = maturity.value;
+  let list = ideas.filter(i => {
+    if (activeBucket && i.bucket !== activeBucket) return false;
+    if (mat && i.maturity !== mat) return false;
+    if (!term) return true;
+    const hay = [i.name, i.blurb, i.surface, i.pursued, i.pursued_note, (i.vehicle||[]).join(' '), i.bucket].join(' ').toLowerCase();
+    return hay.includes(term);
+  });
+  const s = sort.value;
+  list = list.slice().sort((a,b) => {
+    if (s === 'pursued-desc') return (b.pursued||'').localeCompare(a.pursued||'') || a.id - b.id;
+    if (s === 'pursued-asc') return (a.pursued||'').localeCompare(b.pursued||'') || a.id - b.id;
+    if (s === 'name') return a.name.localeCompare(b.name);
+    return a.id - b.id;
+  });
+  sortNote.textContent = list.length + ' shown | first pursued dates on each card';
+  empty.hidden = list.length > 0;
+  grid.innerHTML = list.map(i => {
+    const links = (i.links || []).map(l =>
+      `<a href="${l.href}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l.label}</a>`
+    ).join('');
+    const vehicles = (i.vehicle || []).map(v => `<span class="tag">${v}</span>`).join('');
+    const approx = i.pursued_approx ? ' <span>(approx)</span>' : '';
+    return `<article class="idea" data-id="${i.id}">
+      <div class="idea-top">
+        <h3>${i.name}</h3>
+        <span class="idea-id">#${String(i.id).padStart(2,'0')}</span>
+      </div>
+      <p class="pursued">Pursued ${fmtDate(i.pursued)}${approx}</p>
+      <div class="tags">
+        <span class="tag bucket-${i.bucket}">${buckets[i.bucket] || i.bucket}</span>
+        <span class="tag mat-${i.maturity}">${i.maturity}</span>
+        ${vehicles}
+      </div>
+      <p>${i.blurb}</p>
+      <p class="idea-id">${i.surface}</p>
+      ${links ? `<div class="idea-links">${links}</div>` : ''}
+    </article>`;
+  }).join('');
 }
 
 q.addEventListener('input', render);

@@ -1,8 +1,8 @@
 # SBL outreach copy - collab + Solo Builders Guild
 
-From: Corey / Slid Phi Labs. Draft only - do not send until Corey says send. 
-Two asks in one message: (1) collab/partnership light (2) guild interest gauge. 
-Honesty: no live production users yet. No fake counts. No Fly PQ / revenue claims. 
+From: Corey / Slid Phi Labs. Draft only - do not send until Corey says send.  
+Two asks in one message: (1) collab/partnership light (2) guild interest gauge.  
+Honesty: no live production users yet. No fake counts. No Fly PQ / revenue claims.  
 Lead: ArN -> PSI -> Rider -> CuNi when relevant.
 
 Personalize `{first}` (first name token) and `{product}` from the CSV niche/notes.
@@ -33,7 +33,7 @@ Also: interest check for an **SBL Solo Builders Guild** - peer circle for solo A
 
 ## Template C - Email (slightly longer)
 
-**From:** Corey \<corey@slidphilabs.com\> 
+**From:** Corey \<corey@slidphilabs.com\>  
 **Subject:** Solo AI builders - collab + small guild interest
 
 Hi {first},
@@ -44,12 +44,12 @@ We're building ArN OS, PSI (agent thrift / persistent memory), Agent Rider, and 
 
 Separately: I'm gauging interest in starting an **SBL Solo Builders Guild** (working name) - a small peer guild for people who ship AI tools/agents/infra alone or nearly alone. Shared ship reviews, intro swaps, optional shared tools. Explicitly **not** VC pitch theater or a lead-gen Discord.
 
-If the guild sounds useful, reply **GUILD**. 
-If you'd rather talk collab only, just reply with what you're focused on right now. 
+If the guild sounds useful, reply **GUILD**.  
+If you'd rather talk collab only, just reply with what you're focused on right now.  
 If neither - no worries; ignore this.
 
-- Corey 
-Slid Phi Labs | slidphilabs.com 
+- Corey  
+Slid Phi Labs | slidphilabs.com  
 corey@slidphilabs.com
 
 ---

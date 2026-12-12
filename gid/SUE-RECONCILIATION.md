@@ -17,7 +17,7 @@
 | Same products SUE **70 / 75 / 75** | **GID-SUE v2** | Full lab `python gid/sue.py` (2026-11-29 ~00:41Z). Lab mean **63.2**. |
 | Lab mean **63.2** | **SUE** | 50 products; 33 below superior (&lt;70). |
 
-**Delta 65->90->100:** that ladder was GID milestone language from older tandem ("every program >=96/100"). It is **not** a SUE ladder. Under SUE-ATTACK we **do not chase GID 100**.
+**Delta 65->90->100:** that ladder was GID milestone language from older tandem ("every program ≥96/100"). It is **not** a SUE ladder. Under SUE-ATTACK we **do not chase GID 100**.
 
 ## 3. Evidence commands (GID 100s)
 
@@ -80,9 +80,9 @@ Yes as **hygiene status**. They do **not** mean excellence and do **not** gate o
 
 ## 9. Muse even pass (unblocked)
 
-1. Land `lab-board/cuni-parse/SECURITY.md` (S-THREAT-01). 
-2. Land TTF / primary-task cold start in README (U-TIME-01). 
-3. `python gid/sue.py --product cuni-parse` -> receipt `sue_before`/`sue_after`. 
+1. Land `lab-board/cuni-parse/SECURITY.md` (S-THREAT-01).  
+2. Land TTF / primary-task cold start in README (U-TIME-01).  
+3. `python gid/sue.py --product cuni-parse` -> receipt `sue_before`/`sue_after`.  
 4. ACK on bus.
 
 ---

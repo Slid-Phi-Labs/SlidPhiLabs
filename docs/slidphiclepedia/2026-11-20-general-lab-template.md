@@ -7,20 +7,20 @@ same compressor - domain removed, nothing else.
 
 ## What changed vs biolab
 - **Domain: none.** No biomedical wording anywhere. Candidates are
- technologies/approaches, not drugs.
+  technologies/approaches, not drugs.
 - **Kill criteria K1-K6: same structure, general wording.** K1 = falsifier
- observed in primary evidence; K2 = fewer than 2 independent sources
- after source-checking; K3 = unfalsifiable falsifier; K4 = mechanism
- contradicts established science/engineering with no bridging evidence;
- K5 = out of scope; K6 = weak evidence only after two passes.
+  observed in primary evidence; K2 = fewer than 2 independent sources
+  after source-checking; K3 = unfalsifiable falsifier; K4 = mechanism
+  contradicts established science/engineering with no bridging evidence;
+  K5 = out of scope; K6 = weak evidence only after two passes.
 - **Scope guard: general safety floor only.** No bioweapon/pathogen/toxin
  work, no synthesis of hazardous material, no illicit instructions. No
  domain restriction.
 - **Default question:** grid-scale battery chemistries beyond
- lithium-ion - the Mesh energy loop's first mission. Benchmark frozen
- before pass 1: 3 candidates, each mechanism + >=2 independent sources +
- stated falsifier; breakthrough = convergent evidence + novel
- mechanistic link.
+  lithium-ion - the Mesh energy loop's first mission. Benchmark frozen
+  before pass 1: 3 candidates, each mechanism + ≥2 independent sources +
+  stated falsifier; breakthrough = convergent evidence + novel
+  mechanistic link.
 
 ## What stayed identical
 - 3 roles and their output formats; 7-section report protocol; benchmark

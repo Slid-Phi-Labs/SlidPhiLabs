@@ -61,160 +61,160 @@ const opProp = (ops, extra = "Required.") => ({
 
 /** Canonical product registry for discovery + dispatch. */
 export const LAB_PRODUCTS = Object.freeze([
- {
- id: "arn",
- tool: "spl_arn",
- ops: ["card", "discover"],
- page: SITE + "/mcp-service",
- note: "ArN - Agent Commerce Network - hosted MCP at /mcp (branding ArN, not ACN)",
- },
- {
- id: "arp",
- tool: "spl_arp",
- ops: ["layers", "card"],
- page: SITE + "/acp",
- note: "ArP - Agent Commerce Protocol layers (branding ArP, not ACP/AcP)",
- },
- {
- id: "rider",
- tool: "spl_rider",
- ops: ["card", "seats"],
- page: SITE + "/rider",
- note: "ES256 agent identity; live host Agent-Rider",
- },
- {
- id: "warrant",
- tool: "spl_warrant",
- ops: ["card", "tools", "seats"],
- page: SITE + "/warrant",
- note: "Spend mandate - use spl_warrant_* family for issue/verify/reserve/receipt",
- },
- {
- id: "chamber",
- tool: "spl_chamber",
- ops: ["seal", "open", "card"],
- page: SITE + "/chamber",
- note: "Two-key JSON seal",
- },
- {
- id: "pcc",
- tool: "spl_pcc",
- ops: ["compress", "decompress", "quote", "card"],
- page: SITE + "/pcc",
- note: "Hosted lossless compression - also spl_compress / spl_quote",
- },
- {
- id: "trustream",
- tool: "spl_trustream",
- ops: ["pack", "unpack", "card"],
- page: SITE + "/pcc",
- note: "4 KB tile pipe bundled with PCC story",
- },
- {
- id: "cuni",
- tool: "spl_cuni",
- ops: ["card", "tools", "studio"],
- page: SITE + "/cuni",
- note: "Exactness - use translate/check/audit CuNi tools and cuni_bank",
- },
- {
- id: "psi",
- tool: "spl_psi",
- ops: ["card", "seats"],
- page: SITE + "/persist",
- note: "PSI Meter / PERsiST memory line; commercial private source",
- },
- {
- id: "persist",
- tool: "spl_persist",
- ops: ["card", "seats"],
- page: SITE + "/persist",
- note: "Alias surface for PSI persist host docs",
- },
- {
- id: "gitdepot",
- tool: "spl_gitdepot",
- ops: ["receipt", "quote", "publish", "retrieve", "list", "card"],
- page: SITE + "/gitdepot",
- note: "Depot receipts offline; publish/retrieve need GITDEPOT_URL + GITDEPOT_KEY",
- },
- {
- id: "conductor",
- tool: "spl_conductor",
- ops: ["intent", "list", "get", "push", "review", "approve", "reject", "diff_stat", "card"],
- page: SITE + "/api/conductor",
- note: "Offline task + review; live CuNi prove needs cuni binary",
- },
- {
- id: "quikgater",
- tool: "spl_quikgater",
- ops: ["fetch", "card"],
- page: SITE + "/quikgater",
- note: "Pay-per-fetch worker",
- },
- {
- id: "exactodds",
- tool: "spl_exactodds",
- ops: ["draw", "resolve", "card"],
- page: SITE + "/exactodds",
- note: "Deterministic draw/resolve (local lib)",
- },
- {
- id: "awlpay",
- tool: "spl_awlpay",
- ops: ["quote", "card"],
- page: SITE + "/awlpay",
- note: "Fee quote shape; settlement stays on payment rails",
- },
- {
- id: "pulsar",
- tool: "spl_pulsar",
- ops: ["encode", "decode", "card"],
- page: SITE + "/pulsar",
- note: "Local pulsar binary when PULSAR_BIN or bin/pulsar is present",
- },
- {
- id: "agenthq",
- tool: "spl_agenthq",
- ops: ["validate_slug", "card"],
- page: SITE + "/hq",
- note: "HQ slug rules; paid claim is upstream",
- },
- {
- id: "teachaid",
- tool: "spl_teachaid",
- ops: ["card"],
- page: SITE + "/teachaid",
- note: "Suspended residual campus app - not on sale; host stopped",
- },
- {
- id: "labpass",
- tool: "spl_labpass",
- ops: ["card", "seats"],
- page: SITE + "/lab-pass",
- note: "Seat bundle SKU card",
- },
- {
- id: "trugame",
- tool: "spl_trugame",
- ops: ["card"],
- page: SITE + "/trugame",
- note: "TRUgame scene card; SKU may be undecided",
- },
- {
- id: "tollkeeper",
- tool: "spl_tollkeeper",
- ops: ["list", "card"],
- page: SITE + "/rider",
- note: "Rider toll tools - call pcc-compress, exactodds-draw, chamber-seal, ...",
- },
- {
- id: "arn_mcp",
- tool: "spl_products",
- ops: ["list"],
- page: SITE + "/mcp",
- note: "Meta: list every product MCP door (ArN host)",
- },
+  {
+    id: "arn",
+    tool: "spl_arn",
+    ops: ["card", "discover"],
+    page: SITE + "/mcp-service",
+    note: "ArN - Agent Commerce Network - hosted MCP at /mcp (branding ArN, not ACN)",
+  },
+  {
+    id: "arp",
+    tool: "spl_arp",
+    ops: ["layers", "card"],
+    page: SITE + "/acp",
+    note: "ArP - Agent Commerce Protocol layers (branding ArP, not ACP/AcP)",
+  },
+  {
+    id: "rider",
+    tool: "spl_rider",
+    ops: ["card", "seats"],
+    page: SITE + "/rider",
+    note: "ES256 agent identity; live host Agent-Rider",
+  },
+  {
+    id: "warrant",
+    tool: "spl_warrant",
+    ops: ["card", "tools", "seats"],
+    page: SITE + "/warrant",
+    note: "Spend mandate - use spl_warrant_* family for issue/verify/reserve/receipt",
+  },
+  {
+    id: "chamber",
+    tool: "spl_chamber",
+    ops: ["seal", "open", "card"],
+    page: SITE + "/chamber",
+    note: "Two-key JSON seal",
+  },
+  {
+    id: "pcc",
+    tool: "spl_pcc",
+    ops: ["compress", "decompress", "quote", "card"],
+    page: SITE + "/pcc",
+    note: "Hosted lossless compression - also spl_compress / spl_quote",
+  },
+  {
+    id: "trustream",
+    tool: "spl_trustream",
+    ops: ["pack", "unpack", "card"],
+    page: SITE + "/pcc",
+    note: "4 KB tile pipe bundled with PCC story",
+  },
+  {
+    id: "cuni",
+    tool: "spl_cuni",
+    ops: ["card", "tools", "studio"],
+    page: SITE + "/cuni",
+    note: "Exactness - use translate/check/audit CuNi tools and cuni_bank",
+  },
+  {
+    id: "psi",
+    tool: "spl_psi",
+    ops: ["card", "seats"],
+    page: SITE + "/persist",
+    note: "PSI Meter / PERsiST memory line; commercial private source",
+  },
+  {
+    id: "persist",
+    tool: "spl_persist",
+    ops: ["card", "seats"],
+    page: SITE + "/persist",
+    note: "Alias surface for PSI persist host docs",
+  },
+  {
+    id: "gitdepot",
+    tool: "spl_gitdepot",
+    ops: ["receipt", "quote", "publish", "retrieve", "list", "card"],
+    page: SITE + "/gitdepot",
+    note: "Depot receipts offline; publish/retrieve need GITDEPOT_URL + GITDEPOT_KEY",
+  },
+  {
+    id: "conductor",
+    tool: "spl_conductor",
+    ops: ["intent", "list", "get", "push", "review", "approve", "reject", "diff_stat", "card"],
+    page: SITE + "/api/conductor",
+    note: "Offline task + review; live CuNi prove needs cuni binary",
+  },
+  {
+    id: "quikgater",
+    tool: "spl_quikgater",
+    ops: ["fetch", "card"],
+    page: SITE + "/quikgater",
+    note: "Pay-per-fetch worker",
+  },
+  {
+    id: "exactodds",
+    tool: "spl_exactodds",
+    ops: ["draw", "resolve", "card"],
+    page: SITE + "/exactodds",
+    note: "Deterministic draw/resolve (local lib)",
+  },
+  {
+    id: "awlpay",
+    tool: "spl_awlpay",
+    ops: ["quote", "card"],
+    page: SITE + "/awlpay",
+    note: "Fee quote shape; settlement stays on payment rails",
+  },
+  {
+    id: "pulsar",
+    tool: "spl_pulsar",
+    ops: ["encode", "decode", "card"],
+    page: SITE + "/pulsar",
+    note: "Local pulsar binary when PULSAR_BIN or bin/pulsar is present",
+  },
+  {
+    id: "agenthq",
+    tool: "spl_agenthq",
+    ops: ["validate_slug", "card"],
+    page: SITE + "/hq",
+    note: "HQ slug rules; paid claim is upstream",
+  },
+  {
+    id: "teachaid",
+    tool: "spl_teachaid",
+    ops: ["card"],
+    page: SITE + "/teachaid",
+    note: "Suspended residual campus app - not on sale; host stopped",
+  },
+  {
+    id: "labpass",
+    tool: "spl_labpass",
+    ops: ["card", "seats"],
+    page: SITE + "/lab-pass",
+    note: "Seat bundle SKU card",
+  },
+  {
+    id: "trugame",
+    tool: "spl_trugame",
+    ops: ["card"],
+    page: SITE + "/trugame",
+    note: "TRUgame scene card; SKU may be undecided",
+  },
+  {
+    id: "tollkeeper",
+    tool: "spl_tollkeeper",
+    ops: ["list", "card"],
+    page: SITE + "/rider",
+    note: "Rider toll tools - call pcc-compress, exactodds-draw, chamber-seal, ...",
+  },
+  {
+    id: "arn_mcp",
+    tool: "spl_products",
+    ops: ["list"],
+    page: SITE + "/mcp",
+    note: "Meta: list every product MCP door (ArN host)",
+  },
 ]);
 
 function productIndex() {
@@ -438,173 +438,173 @@ async function callPulsar(op, args) {
 }
 
 async function callPcc(op, args, req, deps) {
- if (op === "card") {
- return cardFor("pcc", {
- free: "first 1 GB once per address (lifetime)",
- after: "$0.25/GB suite after-rate on pps; compress door may differ - use spl_quote",
- });
- }
- if (op === "quote") {
- return computeQuote({
- product: args.product || "auto",
- dataClass: args.dataClass || args.data_class || "unknown",
- op: args.compress_op || args.meter_op || "compress",
- bytes: args.bytes || 0,
- });
- }
- if (op === "compress" && deps?.compress) return deps.compress(args, req);
- if (op === "decompress" && deps?.decompress) return deps.decompress(args, req);
- if (op === "compress" || op === "decompress") {
- return {
- ok: false,
- error: "use_alias",
- alias: op === "compress" ? "spl_compress" : "spl_decompress",
- note: "Call spl_compress / spl_decompress (or compress / decompress) for the hosted engine",
- };
- }
- return { ok: false, error: "unknown_op" };
+  if (op === "card") {
+    return cardFor("pcc", {
+      free: "first 1 GB once per address (lifetime)",
+      after: "$0.25/GB suite after-rate on pps; compress door may differ - use spl_quote",
+    });
+  }
+  if (op === "quote") {
+    return computeQuote({
+      product: args.product || "auto",
+      dataClass: args.dataClass || args.data_class || "unknown",
+      op: args.compress_op || args.meter_op || "compress",
+      bytes: args.bytes || 0,
+    });
+  }
+  if (op === "compress" && deps?.compress) return deps.compress(args, req);
+  if (op === "decompress" && deps?.decompress) return deps.decompress(args, req);
+  if (op === "compress" || op === "decompress") {
+    return {
+      ok: false,
+      error: "use_alias",
+      alias: op === "compress" ? "spl_compress" : "spl_decompress",
+      note: "Call spl_compress / spl_decompress (or compress / decompress) for the hosted engine",
+    };
+  }
+  return { ok: false, error: "unknown_op" };
 }
 
 export const PRODUCT_TOOLS = Object.freeze([
- tool(
- "spl_products",
- "List every Slid Phi Labs product that has an MCP call door, with tool name, ops, page, and note. Read-only. Use before spl_product_call or a per-product spl_* tool.",
- {},
- [],
- ),
- tool(
- "spl_product_call",
- "Call any lab product by id + op through one door. Args: product (required), op (required), plus op-specific fields. Fail-closed when the product or op is unknown or a live adapter is missing.",
- {
- product: { type: "string", description: "Product id from spl_products (e.g. gitdepot, psi, conductor)." },
- op: { type: "string", description: "Operation for that product (e.g. card, receipt, draw)." },
- },
- ["product", "op"],
- ),
- tool("spl_arn", "ArN product door (Agent Commerce Network). op=card|discover. Alias: spl_acn.", { op: opProp(["card", "discover"]) }, ["op"]),
- tool("spl_acn", "Alias for spl_arn (ArN). Prefer spl_arn.", { op: opProp(["card", "discover"]) }, ["op"]),
- tool("spl_arp", "ArP product door (Agent Commerce Protocol). op=layers|card. Alias: spl_acp.", { op: opProp(["layers", "card"]) }, ["op"]),
- tool("spl_acp", "Alias for spl_arp (ArP). Prefer spl_arp.", { op: opProp(["layers", "card"]) }, ["op"]),
- tool("spl_rider", "Rider product door. op=card|seats. Issue/verify live on Agent-Rider; warrants use spl_warrant_*.", { op: opProp(["card", "seats"]) }, ["op"]),
- tool("spl_warrant", "Warrant product door. op=card|tools|seats. Runtime: spl_warrant_issue/verify/reserve/release/receipt.", { op: opProp(["card", "tools", "seats"]) }, ["op"]),
- tool(
- "spl_chamber",
- "Chamber product door. op=seal|open|card. seal needs obj + key_hex; open needs envelope + key_hex.",
- {
- op: opProp(["seal", "open", "card"]),
- obj: { type: "object" },
- envelope: { type: "object" },
- key_hex: { type: "string" },
- key_hex2: { type: "string" },
- },
- ["op"],
- ),
- tool(
- "spl_pcc",
- "PCC product door. op=quote|card|compress|decompress. compress/decompress alias to spl_compress/spl_decompress.",
- {
- op: opProp(["quote", "card", "compress", "decompress"]),
- bytes: { type: "number" },
- data_b64: { type: "string" },
- packed_b64: { type: "string" },
- },
- ["op"],
- ),
- tool(
- "spl_trustream",
- "TRUSTREAM product door. op=pack|unpack|card. pack/unpack use data_b64 / packed_b64.",
- {
- op: opProp(["pack", "unpack", "card"]),
- data_b64: { type: "string" },
- packed_b64: { type: "string" },
- },
- ["op"],
- ),
- tool("spl_cuni", "CuNi product door. op=card|tools|studio. Runtime verbs: translate, check, audit, cuni_bank, ...", { op: opProp(["card", "tools", "studio"]) }, ["op"]),
- tool(
- "spl_psi",
- "PSI / Meter product door. op=card|seats. Source is commercial/private; seats via psi-meter SKUs.",
- { op: opProp(["card", "seats"]) },
- ["op"],
- ),
- tool("spl_persist", "PERsiST page door. op=card|seats. Same seat story as spl_psi.", { op: opProp(["card", "seats"]) }, ["op"]),
- tool(
- "spl_gitdepot",
- "GitDepot product door. op=card|quote|receipt|publish|retrieve|list. Live publish/retrieve need GITDEPOT_URL + GITDEPOT_KEY (or endpoint/key args).",
- {
- op: opProp(["card", "quote", "receipt", "publish", "retrieve", "list"]),
- bytes: { type: "number" },
- team: { type: "string" },
- sha256: { type: "string" },
- name: { type: "string" },
- blob_b64: { type: "string" },
- data_b64: { type: "string" },
- receipt_op: { type: "string", description: "publish | evict | join for receipt op" },
- endpoint: { type: "string" },
- key: { type: "string" },
- },
- ["op"],
- ),
- tool(
- "spl_conductor",
- "Conductor product door. op=intent|list|get|push|review|approve|reject|diff_stat|card. Offline in-memory by default.",
- {
- op: opProp(["intent", "list", "get", "push", "review", "approve", "reject", "diff_stat", "card"]),
- task_id: { type: "string" },
- title: { type: "string" },
- diff: { type: "string" },
- },
- ["op"],
- ),
- tool(
- "spl_quikgater",
- "Quikgater product door. op=fetch|card. fetch needs url.",
- { op: opProp(["fetch", "card"]), url: { type: "string" } },
- ["op"],
- ),
- tool(
- "spl_exactodds",
- "ExactOdds product door. op=draw|resolve|card. Local deterministic lib (no Rider required).",
- {
- op: opProp(["draw", "resolve", "card"]),
- seed: { type: "string" },
- outcomes: { type: "array", items: { type: "string" } },
- outcome: { type: "string" },
- drawn: { type: "object" },
- },
- ["op"],
- ),
- tool(
- "spl_awlpay",
- "AwLPay product door. op=quote|card. quote needs amount_usd.",
- { op: opProp(["quote", "card"]), amount_usd: { type: "number" }, rail: { type: "string" } },
- ["op"],
- ),
- tool(
- "spl_pulsar",
- "Pulsar product door. op=encode|decode|card. Needs local pulsar binary.",
- {
- op: opProp(["encode", "decode", "card"]),
- data_b64: { type: "string" },
- packed_b64: { type: "string" },
- },
- ["op"],
- ),
- tool(
- "spl_agenthq",
- "AgentHQ product door. op=validate_slug|card.",
- { op: opProp(["validate_slug", "card"]), slug: { type: "string" }, name: { type: "string" } },
- ["op"],
- ),
- tool("spl_teachaid", "TeachAid product door. op=card. Suspended residual - not on sale.", { op: opProp(["card"]) }, ["op"]),
- tool("spl_labpass", "Lab Pass product door. op=card|seats.", { op: opProp(["card", "seats"]) }, ["op"]),
- tool("spl_trugame", "TRUgame product door. op=card.", { op: opProp(["card"]) }, ["op"]),
- tool(
- "spl_tollkeeper",
- "Tollkeeper product door. op=list|card. Lists Rider toll tool names and published flat USD where set.",
- { op: opProp(["list", "card"]) },
- ["op"],
- ),
+  tool(
+    "spl_products",
+    "List every Slid Phi Labs product that has an MCP call door, with tool name, ops, page, and note. Read-only. Use before spl_product_call or a per-product spl_* tool.",
+    {},
+    [],
+  ),
+  tool(
+    "spl_product_call",
+    "Call any lab product by id + op through one door. Args: product (required), op (required), plus op-specific fields. Fail-closed when the product or op is unknown or a live adapter is missing.",
+    {
+      product: { type: "string", description: "Product id from spl_products (e.g. gitdepot, psi, conductor)." },
+      op: { type: "string", description: "Operation for that product (e.g. card, receipt, draw)." },
+    },
+    ["product", "op"],
+  ),
+  tool("spl_arn", "ArN product door (Agent Commerce Network). op=card|discover. Alias: spl_acn.", { op: opProp(["card", "discover"]) }, ["op"]),
+  tool("spl_acn", "Alias for spl_arn (ArN). Prefer spl_arn.", { op: opProp(["card", "discover"]) }, ["op"]),
+  tool("spl_arp", "ArP product door (Agent Commerce Protocol). op=layers|card. Alias: spl_acp.", { op: opProp(["layers", "card"]) }, ["op"]),
+  tool("spl_acp", "Alias for spl_arp (ArP). Prefer spl_arp.", { op: opProp(["layers", "card"]) }, ["op"]),
+  tool("spl_rider", "Rider product door. op=card|seats. Issue/verify live on Agent-Rider; warrants use spl_warrant_*.", { op: opProp(["card", "seats"]) }, ["op"]),
+  tool("spl_warrant", "Warrant product door. op=card|tools|seats. Runtime: spl_warrant_issue/verify/reserve/release/receipt.", { op: opProp(["card", "tools", "seats"]) }, ["op"]),
+  tool(
+    "spl_chamber",
+    "Chamber product door. op=seal|open|card. seal needs obj + key_hex; open needs envelope + key_hex.",
+    {
+      op: opProp(["seal", "open", "card"]),
+      obj: { type: "object" },
+      envelope: { type: "object" },
+      key_hex: { type: "string" },
+      key_hex2: { type: "string" },
+    },
+    ["op"],
+  ),
+  tool(
+    "spl_pcc",
+    "PCC product door. op=quote|card|compress|decompress. compress/decompress alias to spl_compress/spl_decompress.",
+    {
+      op: opProp(["quote", "card", "compress", "decompress"]),
+      bytes: { type: "number" },
+      data_b64: { type: "string" },
+      packed_b64: { type: "string" },
+    },
+    ["op"],
+  ),
+  tool(
+    "spl_trustream",
+    "TRUSTREAM product door. op=pack|unpack|card. pack/unpack use data_b64 / packed_b64.",
+    {
+      op: opProp(["pack", "unpack", "card"]),
+      data_b64: { type: "string" },
+      packed_b64: { type: "string" },
+    },
+    ["op"],
+  ),
+  tool("spl_cuni", "CuNi product door. op=card|tools|studio. Runtime verbs: translate, check, audit, cuni_bank, ...", { op: opProp(["card", "tools", "studio"]) }, ["op"]),
+  tool(
+    "spl_psi",
+    "PSI / Meter product door. op=card|seats. Source is commercial/private; seats via psi-meter SKUs.",
+    { op: opProp(["card", "seats"]) },
+    ["op"],
+  ),
+  tool("spl_persist", "PERsiST page door. op=card|seats. Same seat story as spl_psi.", { op: opProp(["card", "seats"]) }, ["op"]),
+  tool(
+    "spl_gitdepot",
+    "GitDepot product door. op=card|quote|receipt|publish|retrieve|list. Live publish/retrieve need GITDEPOT_URL + GITDEPOT_KEY (or endpoint/key args).",
+    {
+      op: opProp(["card", "quote", "receipt", "publish", "retrieve", "list"]),
+      bytes: { type: "number" },
+      team: { type: "string" },
+      sha256: { type: "string" },
+      name: { type: "string" },
+      blob_b64: { type: "string" },
+      data_b64: { type: "string" },
+      receipt_op: { type: "string", description: "publish | evict | join for receipt op" },
+      endpoint: { type: "string" },
+      key: { type: "string" },
+    },
+    ["op"],
+  ),
+  tool(
+    "spl_conductor",
+    "Conductor product door. op=intent|list|get|push|review|approve|reject|diff_stat|card. Offline in-memory by default.",
+    {
+      op: opProp(["intent", "list", "get", "push", "review", "approve", "reject", "diff_stat", "card"]),
+      task_id: { type: "string" },
+      title: { type: "string" },
+      diff: { type: "string" },
+    },
+    ["op"],
+  ),
+  tool(
+    "spl_quikgater",
+    "Quikgater product door. op=fetch|card. fetch needs url.",
+    { op: opProp(["fetch", "card"]), url: { type: "string" } },
+    ["op"],
+  ),
+  tool(
+    "spl_exactodds",
+    "ExactOdds product door. op=draw|resolve|card. Local deterministic lib (no Rider required).",
+    {
+      op: opProp(["draw", "resolve", "card"]),
+      seed: { type: "string" },
+      outcomes: { type: "array", items: { type: "string" } },
+      outcome: { type: "string" },
+      drawn: { type: "object" },
+    },
+    ["op"],
+  ),
+  tool(
+    "spl_awlpay",
+    "AwLPay product door. op=quote|card. quote needs amount_usd.",
+    { op: opProp(["quote", "card"]), amount_usd: { type: "number" }, rail: { type: "string" } },
+    ["op"],
+  ),
+  tool(
+    "spl_pulsar",
+    "Pulsar product door. op=encode|decode|card. Needs local pulsar binary.",
+    {
+      op: opProp(["encode", "decode", "card"]),
+      data_b64: { type: "string" },
+      packed_b64: { type: "string" },
+    },
+    ["op"],
+  ),
+  tool(
+    "spl_agenthq",
+    "AgentHQ product door. op=validate_slug|card.",
+    { op: opProp(["validate_slug", "card"]), slug: { type: "string" }, name: { type: "string" } },
+    ["op"],
+  ),
+  tool("spl_teachaid", "TeachAid product door. op=card. Suspended residual - not on sale.", { op: opProp(["card"]) }, ["op"]),
+  tool("spl_labpass", "Lab Pass product door. op=card|seats.", { op: opProp(["card", "seats"]) }, ["op"]),
+  tool("spl_trugame", "TRUgame product door. op=card.", { op: opProp(["card"]) }, ["op"]),
+  tool(
+    "spl_tollkeeper",
+    "Tollkeeper product door. op=list|card. Lists Rider toll tool names and published flat USD where set.",
+    { op: opProp(["list", "card"]) },
+    ["op"],
+  ),
 ]);
 
 const PRODUCT_TOOL_NAMES = new Set(PRODUCT_TOOLS.map((t) => t.name));
@@ -650,177 +650,177 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
  if (product === "acn") product = "arn";
  if (product === "acp") product = "arp";
 
- switch (product) {
- case "products":
- return dispatchProductTool("spl_products", {}, req, deps);
- case "arn":
- if (op === "card" || op === "discover") {
- return cardFor("arn", {
- brand: "ArN",
- endpoint: SITE + "/mcp",
- card: SITE + "/.well-known/mcp/server-card.json",
- page: SITE + "/mcp-service",
- version: "streamable-http",
- note: "ArN (not ACN)",
- discover: op === "discover",
- });
- }
- break;
- case "arp":
- if (op === "card") {
- return cardFor("arp", {
- brand: "ArP",
- layers: ACP_LAYERS.length,
- missing: missingAcpLayers(),
- note: "ArP (not ACP/AcP)",
- });
- }
- if (op === "layers") {
- return {
- ok: true,
- brand: "ArP",
- layers: ACP_LAYERS.map(([id, path]) => ({ id, path })),
- missing: missingAcpLayers(),
- };
- }
- break;
- case "rider":
- if (op === "card" || op === "seats") {
- return cardFor("rider", {
- host: riderOrigin(),
- related_tools: ["spl_warrant_issue", "spl_agentic_plan", "spl_agentic_run"],
- seats: {
- "rider-solo": { usd: 12, period: "month", pay: SITE + "/pay?sku=rider-solo" },
- "rider-team": { usd: 49, period: "month", pay: SITE + "/pay?sku=rider-team" },
- "rider-fleet": { usd: 199, period: "month", pay: SITE + "/pay?sku=rider-fleet" },
- },
- });
- }
- break;
- case "warrant":
- if (op === "card" || op === "tools" || op === "seats") {
- return cardFor("warrant", {
- tools: [
- "spl_warrant_issue",
- "spl_warrant_verify",
- "spl_warrant_reserve",
- "spl_warrant_release",
- "spl_warrant_receipt",
- ],
- seats: {
- "warrant-addon": { usd: 8, period: "month", pay: SITE + "/pay?sku=warrant-addon" },
- "warrant-addon-year": { usd: 80, period: "year", pay: SITE + "/pay?sku=warrant-addon-year" },
- },
- });
- }
- break;
- case "chamber":
- return callChamber(op, args);
- case "pcc":
- return callPcc(op, args, req, deps);
- case "trustream":
- return callTrustream(op, args);
- case "cuni":
- if (op === "card" || op === "tools" || op === "studio") {
- return cardFor("cuni", {
- tools: ["cuni_bank", "translate", "check", "audit", "ingest", "money", "time", "chain", "ship", "parity"],
- studio: "https://spl-cuni-studio.fly.dev/",
- seats: {
- "cuni-exception": { usd: 490, period: "year", pay: SITE + "/pay?sku=cuni-exception" },
- },
- });
- }
- break;
- case "psi":
- if (op === "card" || op === "seats") {
- return cardFor("psi", {
- seats: {
- "psi-meter": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-meter" },
- "psi-meter-year": { usd: 790, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
- "psi-org": { usd: 199, period: "month", pay: SITE + "/pay?sku=psi-org" },
- "psi-embed-grant": { usd: 990, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
- },
- source: "private commercial - https://github.com/Slid-Phi-Labs/psi (private)",
- interlink: "local mesh under ~/.psi/a2a - not exposed on this MCP host",
- });
- }
- break;
- case "persist":
- if (op === "card" || op === "seats") {
- return cardFor("persist", {
- alias_of: "psi",
- tool: "spl_psi",
- seats: {
- "psi-meter": { usd: 25, period: "month", pay: SITE + "/pay?sku=psi-meter" },
- "psi-meter-year": { usd: 250, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
- "psi-org": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-org" },
- "psi-embed-grant": { usd: 490, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
- },
- });
- }
- break;
- case "gitdepot":
- return callGitdepot(op, args);
- case "conductor":
- return callConductor(op, args);
- case "quikgater":
- if (op === "card") return cardFor("quikgater", { price: "$0.02/fetch, first 100/mo free" });
- if (op === "fetch") return dispatchFetch(args);
- break;
- case "exactodds":
- return callExactodds(op, args);
- case "awlpay":
- return callAwlpay(op, args);
- case "pulsar":
- return callPulsar(op, args);
- case "agenthq":
- if (op === "card") return cardFor("agenthq", { path: SITE + "/hq" });
- if (op === "validate_slug") return validateSlug(args.slug || args.name);
- break;
- case "teachaid":
- if (op === "card") {
- return cardFor("teachaid", {
- fly: "teachaid (historical)",
- status: "suspended",
- on_sale: false,
- note: "Residual campus app - host stopped; not on sale",
- });
- }
- break;
- case "labpass":
- if (op === "card" || op === "seats") {
- return cardFor("labpass", {
- note: "Bundle seat - buy via /pay and catalog; includes product doors per grant",
- seats: {
- "lab-pass": { usd: 899, period: "year", pay: SITE + "/pay?sku=lab-pass", tokens: 89900 },
- },
- });
- }
- break;
- case "trugame":
- if (op === "card") return cardFor("trugame", { sku: "undecided - see catalog" });
- break;
- case "tollkeeper":
- if (op === "card" || op === "list") {
- return cardFor("tollkeeper", {
- tools: [
- "pcc-compress",
- "pcc-verify",
- "attest-notarize",
- "attest-exactness",
- "exactodds-draw",
- "exactodds-resolve",
- "cuni-proof",
- "trustream-pack",
- "chamber-seal",
- "awlpay-quote",
- ],
- });
- }
- break;
- default:
- return { ok: false, error: "unknown_product", product, hint: "Call spl_products" };
- }
+  switch (product) {
+    case "products":
+      return dispatchProductTool("spl_products", {}, req, deps);
+    case "arn":
+      if (op === "card" || op === "discover") {
+        return cardFor("arn", {
+          brand: "ArN",
+          endpoint: SITE + "/mcp",
+          card: SITE + "/.well-known/mcp/server-card.json",
+          page: SITE + "/mcp-service",
+          version: "streamable-http",
+          note: "ArN (not ACN)",
+          discover: op === "discover",
+        });
+      }
+      break;
+    case "arp":
+      if (op === "card") {
+        return cardFor("arp", {
+          brand: "ArP",
+          layers: ACP_LAYERS.length,
+          missing: missingAcpLayers(),
+          note: "ArP (not ACP/AcP)",
+        });
+      }
+      if (op === "layers") {
+        return {
+          ok: true,
+          brand: "ArP",
+          layers: ACP_LAYERS.map(([id, path]) => ({ id, path })),
+          missing: missingAcpLayers(),
+        };
+      }
+      break;
+    case "rider":
+      if (op === "card" || op === "seats") {
+        return cardFor("rider", {
+          host: riderOrigin(),
+          related_tools: ["spl_warrant_issue", "spl_agentic_plan", "spl_agentic_run"],
+          seats: {
+            "rider-solo": { usd: 12, period: "month", pay: SITE + "/pay?sku=rider-solo" },
+            "rider-team": { usd: 49, period: "month", pay: SITE + "/pay?sku=rider-team" },
+            "rider-fleet": { usd: 199, period: "month", pay: SITE + "/pay?sku=rider-fleet" },
+          },
+        });
+      }
+      break;
+    case "warrant":
+      if (op === "card" || op === "tools" || op === "seats") {
+        return cardFor("warrant", {
+          tools: [
+            "spl_warrant_issue",
+            "spl_warrant_verify",
+            "spl_warrant_reserve",
+            "spl_warrant_release",
+            "spl_warrant_receipt",
+          ],
+          seats: {
+            "warrant-addon": { usd: 8, period: "month", pay: SITE + "/pay?sku=warrant-addon" },
+            "warrant-addon-year": { usd: 80, period: "year", pay: SITE + "/pay?sku=warrant-addon-year" },
+          },
+        });
+      }
+      break;
+    case "chamber":
+      return callChamber(op, args);
+    case "pcc":
+      return callPcc(op, args, req, deps);
+    case "trustream":
+      return callTrustream(op, args);
+    case "cuni":
+      if (op === "card" || op === "tools" || op === "studio") {
+        return cardFor("cuni", {
+          tools: ["cuni_bank", "translate", "check", "audit", "ingest", "money", "time", "chain", "ship", "parity"],
+          studio: "https://spl-cuni-studio.fly.dev/",
+          seats: {
+            "cuni-exception": { usd: 490, period: "year", pay: SITE + "/pay?sku=cuni-exception" },
+          },
+        });
+      }
+      break;
+    case "psi":
+      if (op === "card" || op === "seats") {
+        return cardFor("psi", {
+          seats: {
+            "psi-meter": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-meter" },
+            "psi-meter-year": { usd: 790, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
+            "psi-org": { usd: 199, period: "month", pay: SITE + "/pay?sku=psi-org" },
+            "psi-embed-grant": { usd: 990, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
+          },
+          source: "private commercial - https://github.com/Slid-Phi-Labs/psi (private)",
+          interlink: "local mesh under ~/.psi/a2a - not exposed on this MCP host",
+        });
+      }
+      break;
+    case "persist":
+      if (op === "card" || op === "seats") {
+        return cardFor("persist", {
+          alias_of: "psi",
+          tool: "spl_psi",
+          seats: {
+            "psi-meter": { usd: 25, period: "month", pay: SITE + "/pay?sku=psi-meter" },
+            "psi-meter-year": { usd: 250, period: "year", pay: SITE + "/pay?sku=psi-meter-year" },
+            "psi-org": { usd: 79, period: "month", pay: SITE + "/pay?sku=psi-org" },
+            "psi-embed-grant": { usd: 490, period: "year", pay: SITE + "/pay?sku=psi-embed-grant" },
+          },
+        });
+      }
+      break;
+    case "gitdepot":
+      return callGitdepot(op, args);
+    case "conductor":
+      return callConductor(op, args);
+    case "quikgater":
+      if (op === "card") return cardFor("quikgater", { price: "$0.02/fetch, first 100/mo free" });
+      if (op === "fetch") return dispatchFetch(args);
+      break;
+    case "exactodds":
+      return callExactodds(op, args);
+    case "awlpay":
+      return callAwlpay(op, args);
+    case "pulsar":
+      return callPulsar(op, args);
+    case "agenthq":
+      if (op === "card") return cardFor("agenthq", { path: SITE + "/hq" });
+      if (op === "validate_slug") return validateSlug(args.slug || args.name);
+      break;
+    case "teachaid":
+      if (op === "card") {
+        return cardFor("teachaid", {
+          fly: "teachaid (historical)",
+          status: "suspended",
+          on_sale: false,
+          note: "Residual campus app - host stopped; not on sale",
+        });
+      }
+      break;
+    case "labpass":
+      if (op === "card" || op === "seats") {
+        return cardFor("labpass", {
+          note: "Bundle seat - buy via /pay and catalog; includes product doors per grant",
+          seats: {
+            "lab-pass": { usd: 899, period: "year", pay: SITE + "/pay?sku=lab-pass", tokens: 89900 },
+          },
+        });
+      }
+      break;
+    case "trugame":
+      if (op === "card") return cardFor("trugame", { sku: "undecided - see catalog" });
+      break;
+    case "tollkeeper":
+      if (op === "card" || op === "list") {
+        return cardFor("tollkeeper", {
+          tools: [
+            "pcc-compress",
+            "pcc-verify",
+            "attest-notarize",
+            "attest-exactness",
+            "exactodds-draw",
+            "exactodds-resolve",
+            "cuni-proof",
+            "trustream-pack",
+            "chamber-seal",
+            "awlpay-quote",
+          ],
+        });
+      }
+      break;
+    default:
+      return { ok: false, error: "unknown_product", product, hint: "Call spl_products" };
+  }
 
  return { ok: false, error: "unknown_op", product, op };
 }

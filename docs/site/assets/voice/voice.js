@@ -27,15 +27,15 @@
  }, 6000);
  }
 
- function paint() {
- if (!btn) return;
- btn.dataset.state = state === "talk" ? "talk" : liveKnown === false ? "down" : "live";
- var label = btn.querySelector("[data-label]");
- if (!label) return;
- if (state === "talk") label.textContent = "Talking - tap to hang up";
- else if (liveKnown === false) label.textContent = "Voice offline";
- else label.textContent = "Talk to the guide";
- }
+  function paint() {
+    if (!btn) return;
+    btn.dataset.state = state === "talk" ? "talk" : liveKnown === false ? "down" : "live";
+    var label = btn.querySelector("[data-label]");
+    if (!label) return;
+    if (state === "talk") label.textContent = "Talking - tap to hang up";
+    else if (liveKnown === false) label.textContent = "Voice offline";
+    else label.textContent = "Talk to the guide";
+  }
 
  async function probe() {
  try {
@@ -60,51 +60,51 @@
  say("Call ended.");
  }
 
- async function join() {
- if (state === "talk") return leave();
- if (liveKnown === false) {
- say("Voice is not claimed yet - the lab is activating LiveKit. Text guide still works.");
- return;
- }
- state = "talk";
- paint();
- say("Joining the voice room...");
- try {
- const tr = await fetch(TOKEN_URL, {
- method: "POST",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify({ room: ROOM }),
- });
- const td = await tr.json().catch(() => ({}));
- if (!tr.ok || !td.ok || !td.token) {
- throw new Error(td.error === "livekit_unconfigured" ? "unconfigured" : "token failed");
- }
- const lk = await import(/* webpackIgnore: true */ LK_CLIENT);
- const R = new lk.Room({ adaptiveStream: true, dynacast: true });
- R.on(lk.RoomEvent.TrackSubscribed, (track) => {
- if (track.kind === lk.Track.Kind.Audio) {
- const el = track.attach();
- el.style.display = "none";
- document.body.appendChild(el);
- }
- });
- R.on(lk.RoomEvent.Disconnected, () => {
- room = null;
- state = "boot";
- paint();
- });
- await R.connect(td.url, td.token);
- await R.localParticipant.setMicrophoneEnabled(true);
- room = R;
- paint();
- say("You are live with the TRU8 guide. Speak your dataset.");
- } catch (e) {
- state = "boot";
- if (String((e && e.message) || e) === "unconfigured") liveKnown = false;
- paint();
- say("Could not join voice. Text guide still works.");
- }
- }
+  async function join() {
+    if (state === "talk") return leave();
+    if (liveKnown === false) {
+      say("Voice is not claimed yet - the lab is activating LiveKit. Text guide still works.");
+      return;
+    }
+    state = "talk";
+    paint();
+    say("Joining the voice room...");
+    try {
+      const tr = await fetch(TOKEN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ room: ROOM }),
+      });
+      const td = await tr.json().catch(() => ({}));
+      if (!tr.ok || !td.ok || !td.token) {
+        throw new Error(td.error === "livekit_unconfigured" ? "unconfigured" : "token failed");
+      }
+      const lk = await import(/* webpackIgnore: true */ LK_CLIENT);
+      const R = new lk.Room({ adaptiveStream: true, dynacast: true });
+      R.on(lk.RoomEvent.TrackSubscribed, (track) => {
+        if (track.kind === lk.Track.Kind.Audio) {
+          const el = track.attach();
+          el.style.display = "none";
+          document.body.appendChild(el);
+        }
+      });
+      R.on(lk.RoomEvent.Disconnected, () => {
+        room = null;
+        state = "boot";
+        paint();
+      });
+      await R.connect(td.url, td.token);
+      await R.localParticipant.setMicrophoneEnabled(true);
+      room = R;
+      paint();
+      say("You are live with the TRU8 guide. Speak your dataset.");
+    } catch (e) {
+      state = "boot";
+      if (String((e && e.message) || e) === "unconfigured") liveKnown = false;
+      paint();
+      say("Could not join voice. Text guide still works.");
+    }
+  }
 
  function mount() {
  if (document.getElementById("tru8VoiceBtn")) return;

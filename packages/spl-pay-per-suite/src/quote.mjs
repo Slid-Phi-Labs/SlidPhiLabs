@@ -27,20 +27,20 @@ export const ALERT_FRACTION = 0.8;
 
 /** Canonical suite rates - MCP, package.json, site, API must match */
 export const SUITE_PRICING = {
- model: "free_1gb_lifetime",
- free_cap_gb: FREE_GB,
- free_window: FREE_WINDOW,
- free_cap_bytes: FREE_BYTES,
- usd_per_gb_after_free: 0.25,
- usd_per_gb_bulk: 0.20,
- pro_usd_per_gb: PRO_CENTS_PER_GB / 100,
- pro_included_gb: PRO_INCLUDED_GB,
- min_paid_usd: 0.25,
- min_paid_cents: MIN_PAID_CENTS,
- window: FREE_WINDOW,
- try_gate: "retired",
- human_one_liner:
- "First 1 GB free once per address (lifetime) | then $0.25/GB | bulk $0.20/GB | min $0.25 | Pro: 100 GB included, then $0.20/GB",
+  model: "free_1gb_lifetime",
+  free_cap_gb: FREE_GB,
+  free_window: FREE_WINDOW,
+  free_cap_bytes: FREE_BYTES,
+  usd_per_gb_after_free: 0.25,
+  usd_per_gb_bulk: 0.20,
+  pro_usd_per_gb: PRO_CENTS_PER_GB / 100,
+  pro_included_gb: PRO_INCLUDED_GB,
+  min_paid_usd: 0.25,
+  min_paid_cents: MIN_PAID_CENTS,
+  window: FREE_WINDOW,
+  try_gate: "retired",
+  human_one_liner:
+    "First 1 GB free once per address (lifetime) | then $0.25/GB | bulk $0.20/GB | min $0.25 | Pro: 100 GB included, then $0.20/GB",
 };
 
 /** Included GB by plan SKU. Pro seats reset monthly; the free cap is lifetime-per-IP. */
@@ -162,45 +162,45 @@ export function computeQuote({
  };
  const plain_free = `Unpaid cap ${FREE_GB} GB / ${FREE_WINDOW_HOURS} h. Then $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB after ${BULK_AFTER_PAID_GB} paid GB). Min $${(MIN_PAID_CENTS / 100).toFixed(2)}. Pro plan: 100 GB included, then $${(PRO_CENTS_PER_GB / 100).toFixed(2)}/GB.`;
 
- if (free) {
- return {
- ok: true, service: "SPL Pay Per Suite", currency: "usd",
- amount_cents: 0, amount_display: "0.00", free: true, tier: "unpaid_cap",
- plain: plain_free,
- message: plain_free,
- breakdown: {
- product: prod, product_add_cents: 0, product_base_cents: 0,
- free_bytes: included, free_gb: FREE_GB, billable_bytes: 0, usage_cents: 0, size_cents: 0,
- data_class: cls, data_multiplier: DATA_MULT[cls],
- op: operation, op_multiplier: OP_MULT[operation] ?? 1.0,
- op_cents_per_gb: rate,
- bytes: b, mb: +(b/1024/1024).toFixed(4), gb: +(b/1024/1024/1024).toFixed(6),
- used_bytes: used, free_left,
- min_cents: 0, min_paid_cents: MIN_PAID_CENTS, max_cents: MAX_CENTS, rates,
- },
- pay_url: STRIPE_PAYMENT_LINK, suite_url: SITE_PPS,
- };
- }
- const usage = usageFeeCents(billable, sku);
- const cents = Math.min(MAX_CENTS, Math.max(MIN_PAID_CENTS, usage));
- return {
- ok: true, service: "SPL Pay Per Suite", currency: "usd",
- amount_cents: cents, amount_display: (cents / 100).toFixed(2),
- free: false, tier: "usage",
- plain: `${plain_free} This job: $${(cents / 100).toFixed(2)}.`,
- message: `Over unpaid ${FREE_GB} GB / ${FREE_WINDOW_HOURS} h - $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB), min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`,
- breakdown: {
- product: prod, product_add_cents: 0, product_base_cents: 0,
- free_bytes: included, free_gb: FREE_GB, billable_bytes: billable, usage_cents: usage, size_cents: usage,
- data_class: cls, data_multiplier: DATA_MULT[cls],
- op: operation, op_multiplier: OP_MULT[operation] ?? 1.0,
- op_cents_per_gb: rate,
- bytes: b, mb: +(b/1024/1024).toFixed(4), gb: +(b/1024/1024/1024).toFixed(6),
- used_bytes: used, free_left,
- min_cents: MIN_PAID_CENTS, min_paid_cents: MIN_PAID_CENTS, max_cents: MAX_CENTS, rates,
- },
- pay_url: STRIPE_PAYMENT_LINK, suite_url: SITE_PPS,
- };
+  if (free) {
+    return {
+      ok: true, service: "SPL Pay Per Suite", currency: "usd",
+      amount_cents: 0, amount_display: "0.00", free: true, tier: "unpaid_cap",
+      plain: plain_free,
+      message: plain_free,
+      breakdown: {
+        product: prod, product_add_cents: 0, product_base_cents: 0,
+        free_bytes: included, free_gb: FREE_GB, billable_bytes: 0, usage_cents: 0, size_cents: 0,
+        data_class: cls, data_multiplier: DATA_MULT[cls],
+        op: operation, op_multiplier: OP_MULT[operation] ?? 1.0,
+        op_cents_per_gb: rate,
+        bytes: b, mb: +(b/1024/1024).toFixed(4), gb: +(b/1024/1024/1024).toFixed(6),
+        used_bytes: used, free_left,
+        min_cents: 0, min_paid_cents: MIN_PAID_CENTS, max_cents: MAX_CENTS, rates,
+      },
+      pay_url: STRIPE_PAYMENT_LINK, suite_url: SITE_PPS,
+    };
+  }
+  const usage = usageFeeCents(billable, sku);
+  const cents = Math.min(MAX_CENTS, Math.max(MIN_PAID_CENTS, usage));
+  return {
+    ok: true, service: "SPL Pay Per Suite", currency: "usd",
+    amount_cents: cents, amount_display: (cents / 100).toFixed(2),
+    free: false, tier: "usage",
+    plain: `${plain_free} This job: $${(cents / 100).toFixed(2)}.`,
+    message: `Over unpaid ${FREE_GB} GB / ${FREE_WINDOW_HOURS} h - $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB), min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`,
+    breakdown: {
+      product: prod, product_add_cents: 0, product_base_cents: 0,
+      free_bytes: included, free_gb: FREE_GB, billable_bytes: billable, usage_cents: usage, size_cents: usage,
+      data_class: cls, data_multiplier: DATA_MULT[cls],
+      op: operation, op_multiplier: OP_MULT[operation] ?? 1.0,
+      op_cents_per_gb: rate,
+      bytes: b, mb: +(b/1024/1024).toFixed(4), gb: +(b/1024/1024/1024).toFixed(6),
+      used_bytes: used, free_left,
+      min_cents: MIN_PAID_CENTS, min_paid_cents: MIN_PAID_CENTS, max_cents: MAX_CENTS, rates,
+    },
+    pay_url: STRIPE_PAYMENT_LINK, suite_url: SITE_PPS,
+  };
 }
 
 export function classifyBytes(buf) {

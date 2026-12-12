@@ -80,16 +80,16 @@ export default async function handler(req, res) {
  return json(res, 405, { ok: false, error: "POST only" });
  }
 
- // Agent license bridge: a valid x402 claim (Bearer spl1....) counts as the
- // seat for metering. Bad/expired claim -> honest 401, never silent free-tier.
- const seat = applyClaimSeat(req);
- if (!seat.ok && seat.tokenPresent) {
- return json(res, 401, claimAuthError(seat.reason));
- }
- // Tool-called only: hosted compression serves tools, not browser uploads.
- if (!toolGate(req, seat).ok) {
- return json(res, 402, toolOnly402());
- }
+  // Agent license bridge: a valid x402 claim (Bearer spl1....) counts as the
+  // seat for metering. Bad/expired claim -> honest 401, never silent free-tier.
+  const seat = applyClaimSeat(req);
+  if (!seat.ok && seat.tokenPresent) {
+    return json(res, 401, claimAuthError(seat.reason));
+  }
+  // Tool-called only: hosted compression serves tools, not browser uploads.
+  if (!toolGate(req, seat).ok) {
+    return json(res, 402, toolOnly402());
+  }
 
  try {
  const body = await readBody(req);

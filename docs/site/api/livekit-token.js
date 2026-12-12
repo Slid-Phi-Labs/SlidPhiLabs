@@ -102,18 +102,18 @@ async function handler(req, res) {
  const apiSecret = process.env.LIVEKIT_API_SECRET || "";
  const configured = Boolean(livekitUrl && apiKey && apiSecret);
 
- if (req.method === "GET") {
- return json(res, 200, {
- ok: true,
- service: "livekit-token",
- endpoint: "POST /api/livekit-token",
- body: { identity: "string", room: "string optional" },
- status: configured ? "live" : "unconfigured",
- note: configured
- ? "Mints voice-agent join tokens."
- : "LiveKit not claimed yet - stub status until LIVEKIT_* env is set.",
- });
- }
+  if (req.method === "GET") {
+    return json(res, 200, {
+      ok: true,
+      service: "livekit-token",
+      endpoint: "POST /api/livekit-token",
+      body: { identity: "string", room: "string optional" },
+      status: configured ? "live" : "unconfigured",
+      note: configured
+        ? "Mints voice-agent join tokens."
+        : "LiveKit not claimed yet - stub status until LIVEKIT_* env is set.",
+    });
+  }
 
  if (req.method !== "POST") {
  return json(res, 405, { ok: false, error: "method_not_allowed" });

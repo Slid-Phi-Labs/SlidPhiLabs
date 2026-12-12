@@ -399,24 +399,24 @@ def score_product(root: Path, entry: dict) -> dict:
  hot_ok = bool(TIMED_HINT.search(hot_blob)) or bool(re.search(r"benchmark|perf_counter", hot_blob, re.I))
  award("E-HOT-01", hot_ok, "timed/benchmark" if hot_ok else "no hot-path measurement")
 
- cost_ok = bool(COST_HINT.search(text + task_blob + hq_html))
- # price book mention for sold products
- if not cost_ok and name in {"agenthq", "rider-api", "psi-persist", "chamber", "warrant", "pcc", "quikgater"}:
- cost_ok = discovery_hit(root, name) # weak - still need cost string
- cost_ok = bool(COST_HINT.search(hq_html + read_text(root / "docs" / "site" / "pricing.html", 100_000)))
- award("E-COST-01", cost_ok, "cost/price stated" if cost_ok else "no cost model")
+    cost_ok = bool(COST_HINT.search(text + task_blob + hq_html))
+    # price book mention for sold products
+    if not cost_ok and name in {"agenthq", "rider-api", "psi-persist", "chamber", "warrant", "pcc", "quikgater"}:
+        cost_ok = discovery_hit(root, name)  # weak - still need cost string
+        cost_ok = bool(COST_HINT.search(hq_html + read_text(root / "docs" / "site" / "pricing.html", 100_000)))
+    award("E-COST-01", cost_ok, "cost/price stated" if cost_ok else "no cost model")
 
- idle_ok = bool(IDLE_HINT.search(text)) or (has_test and "stripe" not in text.lower())
- # stricter: default tests must not require live paid - look for skip live or env gate OR no stripe calls in tests
- if "stripe" in text.lower() or "CUNI_BIN" in text:
- idle_ok = bool(re.search(
- r"no Stripe key|without a service URL|CUNI_BIN|opt-?in|LIVE_|gate|fail closed",
- text,
- re.I,
- ))
- else:
- idle_ok = True # no paid dep mentioned in corpus
- award("E-IDLE-01", idle_ok, "live/paid gated" if idle_ok else "paid/live not gated")
+    idle_ok = bool(IDLE_HINT.search(text)) or (has_test and "stripe" not in text.lower())
+    # stricter: default tests must not require live paid - look for skip live or env gate OR no stripe calls in tests
+    if "stripe" in text.lower() or "CUNI_BIN" in text:
+        idle_ok = bool(re.search(
+            r"no Stripe key|without a service URL|CUNI_BIN|opt-?in|LIVE_|gate|fail closed",
+            text,
+            re.I,
+        ))
+    else:
+        idle_ok = True  # no paid dep mentioned in corpus
+    award("E-IDLE-01", idle_ok, "live/paid gated" if idle_ok else "paid/live not gated")
 
  size_ok = has_lockfile(pdir) or bool(SIZE_HINT.search(text))
  award("E-SIZE-01", size_ok, "deps/lock noted" if size_ok else "no dep/size note")
@@ -435,13 +435,13 @@ def score_product(root: Path, entry: dict) -> dict:
  own_ok = bool(OWN_HINT.search(own_blob))
  award("Q-OWN-01", own_ok, "owner named" if own_ok else "no owner seat")
 
- live_ok = bool(ev_live.strip()) or bool(
- re.search(r"live parity|drift list|production|fly\.|deployed", text + ev_all, re.I)
- )
- # require dated evidence or explicit live.md - soft pass only with evidence file or strong live section
- if not ev_live.strip():
- live_ok = bool(re.search(r"live parity|drift.*\d{4}-\d{2}-\d{2}|production matches", text, re.I))
- award("Q-LIVE-01", live_ok, "live parity evidence" if live_ok else "no live parity evidence")
+    live_ok = bool(ev_live.strip()) or bool(
+        re.search(r"live parity|drift list|production|fly\.|deployed", text + ev_all, re.I)
+    )
+    # require dated evidence or explicit live.md - soft pass only with evidence file or strong live section
+    if not ev_live.strip():
+        live_ok = bool(re.search(r"live parity|drift.*\d{4}-\d{2}-\d{2}|production matches", text, re.I))
+    award("Q-LIVE-01", live_ok, "live parity evidence" if live_ok else "no live parity evidence")
 
  pillar = {p: 0 for p in PILLARS}
  for cid, _label, pil in CHECKS:
@@ -467,41 +467,41 @@ def score_product(root: Path, entry: dict) -> dict:
 
 
 def render_md(rows: list[dict], gid_map: dict[str, int], ts: str) -> str:
- rows_sorted = sorted(rows, key=lambda r: (-r["score"], r["name"]))
- scores = [r["score"] for r in rows_sorted]
- n = len(scores)
- mean = sum(scores) / n if n else 0
- med = sorted(scores)[n // 2] if n else 0
- lines = [
- "# GID-SUE Standings (v2 lab assessment)",
- "",
- f"Last run: {ts} UTC. Scores 1-100 per `SUE.md` (Secure / Usable / Efficient / Superior).",
- "GID column is latest hygiene score from `standings.jsonl` (not blended).",
- "",
- f"Lab SUE: **{n} products**, mean **{mean:.1f}**, median **{med}**, "
- f"{sum(1 for s in scores if s >= 90)} excellence (>=90), "
- f"{sum(1 for s in scores if s >= 70)} credible (>=70), "
- f"{sum(1 for s in scores if s < 70)} below superior bar.",
- "",
- "| Rank | Product | SUE | GID | Band | Secure | Usable | Eff | Sup | Open gaps |",
- "|-----:|---------|----:|----:|------|-------:|-------:|----:|----:|-----------|",
- ]
- for i, r in enumerate(rows_sorted, 1):
- p = r["pillars"]
- gaps = ", ".join(r["open_gaps"][:6])
- if len(r["open_gaps"]) > 6:
- gaps += f" +{len(r['open_gaps']) - 6}"
- gid = gid_map.get(r["name"], "-")
- lines.append(
- f"| {i} | {r['name']} | {r['score']} | {gid} | {r['band']} | "
- f"{p['Secure']} | {p['Usable']} | {p['Efficient']} | {p['Superior']} | {gaps} |"
- )
- lines += [
- "",
- "_Generated by `sue.py`. Score-only; does not change GID. Do not hand-edit; re-run SUE._",
- "",
- ]
- return "\n".join(lines)
+    rows_sorted = sorted(rows, key=lambda r: (-r["score"], r["name"]))
+    scores = [r["score"] for r in rows_sorted]
+    n = len(scores)
+    mean = sum(scores) / n if n else 0
+    med = sorted(scores)[n // 2] if n else 0
+    lines = [
+        "# GID-SUE Standings (v2 lab assessment)",
+        "",
+        f"Last run: {ts} UTC. Scores 1-100 per `SUE.md` (Secure / Usable / Efficient / Superior).",
+        "GID column is latest hygiene score from `standings.jsonl` (not blended).",
+        "",
+        f"Lab SUE: **{n} products**, mean **{mean:.1f}**, median **{med}**, "
+        f"{sum(1 for s in scores if s >= 90)} excellence (>=90), "
+        f"{sum(1 for s in scores if s >= 70)} credible (>=70), "
+        f"{sum(1 for s in scores if s < 70)} below superior bar.",
+        "",
+        "| Rank | Product | SUE | GID | Band | Secure | Usable | Eff | Sup | Open gaps |",
+        "|-----:|---------|----:|----:|------|-------:|-------:|----:|----:|-----------|",
+    ]
+    for i, r in enumerate(rows_sorted, 1):
+        p = r["pillars"]
+        gaps = ", ".join(r["open_gaps"][:6])
+        if len(r["open_gaps"]) > 6:
+            gaps += f" +{len(r['open_gaps']) - 6}"
+        gid = gid_map.get(r["name"], "-")
+        lines.append(
+            f"| {i} | {r['name']} | {r['score']} | {gid} | {r['band']} | "
+            f"{p['Secure']} | {p['Usable']} | {p['Efficient']} | {p['Superior']} | {gaps} |"
+        )
+    lines += [
+        "",
+        "_Generated by `sue.py`. Score-only; does not change GID. Do not hand-edit; re-run SUE._",
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def main() -> int:
@@ -518,19 +518,19 @@ def main() -> int:
  print(f"unknown product: {args.product}", file=sys.stderr)
  return 2
 
- gid_map = latest_gid_scores()
- ts = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
- iso = dt.datetime.now(dt.timezone.utc).isoformat()
- rows = []
- for entry in products:
- rec = score_product(args.root, entry)
- rec["ts"] = iso
- rows.append(rec)
- gaps = ",".join(rec["open_gaps"][:8])
- print(f"{rec['name']:<28} SUE {rec['score']:>3} GID {gid_map.get(rec['name'], '-')!s:>4} "
- f"S{rec['pillars']['Secure']}/U{rec['pillars']['Usable']}/"
- f"E{rec['pillars']['Efficient']}/Q{rec['pillars']['Superior']} gaps={gaps}",
- flush=True)
+    gid_map = latest_gid_scores()
+    ts = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
+    iso = dt.datetime.now(dt.timezone.utc).isoformat()
+    rows = []
+    for entry in products:
+        rec = score_product(args.root, entry)
+        rec["ts"] = iso
+        rows.append(rec)
+        gaps = ",".join(rec["open_gaps"][:8])
+        print(f"{rec['name']:<28} SUE {rec['score']:>3}  GID {gid_map.get(rec['name'], '-')!s:>4}  "
+              f"S{rec['pillars']['Secure']}/U{rec['pillars']['Usable']}/"
+              f"E{rec['pillars']['Efficient']}/Q{rec['pillars']['Superior']}  gaps={gaps}",
+              flush=True)
 
  with OUT_JSONL.open("a", encoding="utf-8") as f:
  for rec in rows:
