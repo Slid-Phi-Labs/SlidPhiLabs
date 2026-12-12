@@ -105,11 +105,16 @@
     tokens: {
       name: "Lab meter tokens",
       plans: [
-        { sku: "arn-tokens-1k", label: "1,000 tokens", sub: "$10 | lab-wide unit of account" },
-        { sku: "arn-tokens-10k", label: "10,000 tokens", sub: "$79 | same as Team seat refill" },
-        { sku: "arn-tokens-100k", label: "100,000 tokens", sub: "$690" },
+        { sku: "arn-tokens-20", label: "2,100 tokens", sub: "$20 | 100 more | 5 percent" },
+        { sku: "arn-tokens-30", label: "3,300 tokens", sub: "$30 | 300 more | 10 percent" },
+        { sku: "arn-tokens-40", label: "4,600 tokens", sub: "$40 | 600 more | 15 percent" },
+        { sku: "arn-tokens-50", label: "6,000 tokens", sub: "$50 | 1,000 more | 20 percent" },
+        { sku: "arn-tokens-60", label: "7,500 tokens", sub: "$60 | 1,500 more | 25 percent" },
+        { sku: "arn-tokens-1k", label: "1,000 tokens", sub: "$10 | base rate" },
+        { sku: "arn-tokens-10k", label: "10,000 tokens", sub: "$79 | 2,100 more than 7,900" },
+        { sku: "arn-tokens-100k", label: "100,000 tokens", sub: "$690 | 31,000 more than 69,000" },
       ],
-      note: "1 token = $0.01. Seats and usage settle in these tokens across ArN and lab engines.",
+      note: "Base rate: 100 tokens per dollar. From $20 to $60 each step adds 5 percent more tokens. Seats and usage still settle in these tokens.",
     },
     arn: {
       name: "ArN Team",
@@ -132,7 +137,7 @@
     "cuni-exception": 49000, "teachaid-student": 600, "teachaid-student-year": 6000,
     "lab-pass": 89900, "pulsar-exception": 49000, "tnssrc-grant": 36900, "tnssrc-bakeoff": 1931,
     consulting: 35000, "acp-certification": 99000, "rider-ops-month": 3700, "rider-ops-year": 36900,
-    "arn-tokens-1k": 1000, "arn-tokens-10k": 7900, "arn-tokens-100k": 69000,
+    "arn-tokens-1k": 1000, "arn-tokens-20": 2000, "arn-tokens-30": 3000, "arn-tokens-40": 4000, "arn-tokens-50": 5000, "arn-tokens-60": 6000, "arn-tokens-10k": 7900, "arn-tokens-100k": 69000,
     "arn-team": 7900, "arn-team-year": 79000,
   };
   const PER = {
@@ -143,7 +148,7 @@
     "cuni-exception": "/yr", "teachaid-student": "/mo", "teachaid-student-year": "/yr", "lab-pass": "/yr",
     "pulsar-exception": "/yr", "tnssrc-grant": "/yr", "tnssrc-bakeoff": "/mo", consulting: "", "acp-certification": "",
     "rider-ops-month": "/mo", "rider-ops-year": "/yr",
-    "arn-tokens-1k": "", "arn-tokens-10k": "", "arn-tokens-100k": "",
+    "arn-tokens-1k": "", "arn-tokens-20": "", "arn-tokens-30": "", "arn-tokens-40": "", "arn-tokens-50": "", "arn-tokens-60": "", "arn-tokens-10k": "", "arn-tokens-100k": "",
     "arn-team": "/mo", "arn-team-year": "/yr",
   };
 

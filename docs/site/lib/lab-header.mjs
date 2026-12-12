@@ -7,17 +7,17 @@ const destinations = [
     ["/contact", "Talk to the lab", "Discuss a validation or integration pilot."],
   ] },
   { url: "/pcc", label: "PCC: Mosaic", links: [
-    ["/pcc", "Lossless compression", "Compress a file and recover its original bytes."],
+    ["/pcc", "PCC: Mosaic", "Compress a file and recover its original bytes."],
     ["/pcc#diner-check", "Inspect a receipt", "See the evidence from a compression run."],
-    ["/explore/trustream/", "TRUSTREAM", "Compress a log as it grows."],
+    ["/explore/trustream/", "TRUSTREAM", "Compress a log as it grows. Included with PCC: Mosaic."],
   ] },
   { url: "https://spl-arn.fly.dev/", label: "Agent Rider Network", links: [
-    ["/explore/arn/", "Explore ArN", "See how mandates, spending limits and receipts fit together."],
+    ["/explore/arn/", "Agent Rider Network", "See how mandates, spending limits and receipts fit together."],
     ["https://spl-arn.fly.dev/", "Open the workspace", "Sign in to work with your agents."],
     ["/explore/hq/", "AgentHQ", "Follow the work while it runs."],
   ] },
   { url: "/persist", label: "PSi", links: [
-    ["/persist", "Memory and metering", "Trace what agents did and what each task cost."],
+    ["/persist", "PSi", "Trace what agents did and what each task cost."],
     ["/pricing", "Plans and pricing", "Compare seats, meters and lab tokens."],
   ] },
   { url: "/explore/slid-llm/", label: "Slid-llm/FAQ chatbox", chat: true },
@@ -39,11 +39,11 @@ export const header = `<header id="lab-mast">
 </header><div id="lab-watermark" aria-hidden="true"></div><div id="lab-frame" aria-hidden="true"></div>`;
 const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <form method="dialog" class="faq-close"><button type="submit" aria-label="Close FAQ">Close</button></form>
-  <h2 id="lab-faq-title">Slid-LLM / FAQ</h2>
+  <h2 id="lab-faq-title">Slid-llm/FAQ chatbox</h2>
   <iframe title="Slid-LLM chatbox" data-chat-src="https://spl-slid-llm-well.fly.dev/#prompt" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <p><a href="https://spl-slid-llm-well.fly.dev/#prompt" target="_blank" rel="noopener">Open chat in its own window</a></p>
   <details><summary>Which account do I use?</summary><p>Use your Agent Rider Network account to access the private chat.</p></details>
-  <details><summary>What does a token cost?</summary><p>One lab token is worth $0.01.</p></details>
+  <details><summary>What does a token cost?</summary><p>The base rate is 100 tokens per dollar. From $20 to $60, each step adds 5 percent: 2,100, 3,300, 4,600, 6,000, then 7,500 tokens. The ladder is on the pricing page.</p></details>
   <p><a href="/explore/slid-llm/#help-title">All Slid-LLM FAQs</a></p>
 </dialog>`;
 const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=editorial-3"><script defer src="/assets/lab-nav.js?v=editorial-3"></script>';

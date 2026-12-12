@@ -19,7 +19,7 @@ pulsar 2.5.0 - free GPLv3 compressor - Silesia 55,745,438 - closed embed $490/yr
 Chamber - two-key JSON - $20/mo | $200/yr - https://www.slidphilabs.com/chamber
 AwLPay - free tier 0.5% per payment, no fixed fee | Pro $39/mo | L33t $799/mo - https://www.slidphilabs.com/awlpay
 ArP - Agent Commerce Protocol - $0 open standard | Conformant $990 once - https://www.slidphilabs.com/acp
-Lab meter tokens - 1 token = $0.01 | packs 1k ($10) | 10k ($79) | 100k ($690) - /pay?sku=arn-tokens-10k
+Lab meter tokens. Base rate 100 per dollar. Ladder: $20 buys 2,100, $30 buys 3,300, $40 buys 4,600, $50 buys 6,000, $60 buys 7,500. https://www.slidphilabs.com/pricing#token-ladder
 Lab Pass - $899/yr (Chamber year + Rider Solo year + PSI Meter seat + Warrant add-on year; parts sum $1,190; PCC is out) - https://www.slidphilabs.com/lab-pass
 TEACHAiD - campus app, suspended / residual - https://www.slidphilabs.com/teachaid
 Silesia board - https://www.slidphilabs.com/silesia.json

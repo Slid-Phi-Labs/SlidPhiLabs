@@ -160,7 +160,7 @@
       <div class="spl-pilot-claim">
         <p class="spl-kicker">Pilot trial</p>
         <h2 style="margin:.2rem 0 .55rem">Claim $20 of lab meter tokens</h2>
-        <p class="lede" style="margin:0 0 .85rem">Working code <code>${DEFAULT_CODE}</code> credits <strong>2,000 tokens ($20)</strong> once per ArN account. 1 token = $0.01. Same ledger as <a href="${ARN}/">ArN OS</a>.</p>
+        <p class="lede" style="margin:0 0 .85rem">Working code <code>${DEFAULT_CODE}</code> credits <strong>2,000 tokens</strong> once per account. That is the base rate. Paid packs from $20 to $60 credit more tokens per dollar. Same ledger as <a href="${ARN}/">Agent Rider Network</a>.</p>
         <form class="pay-form spl-pilot-form" id="pilotClaimForm">
           <label for="pilotCode">Trial code</label>
           <input id="pilotCode" name="code" type="text" value="" autocomplete="off" spellcheck="false" required/>
