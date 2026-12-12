@@ -1,17 +1,21 @@
 /** One header, footer, one logo - every page. */
 (function () {
   const NAV = [
-    ["/products", "Products"],
-    ["/pricing", "Pricing"],
+    ["/pquec", "PqueC"], ["/pcc", "PCC: Mosaic"],
+    ["https://spl-arn.fly.dev/", "Agent Rider Network"], ["/persist", "PSi"],
+    ["/explore/slid-llm/", "Slid-llm/FAQ chatbox"],
+  ];
+  const MORE = [
+    ["/products", "All products"],
     ["/docs", "Docs"],
     ["/wiki", "Wiki"],
     ["/agents", "Agents"],
-  ];
-  const MORE = [
     ["https://spl-arn.fly.dev/", "ArN OS"],
     ["/hq", "AgentHQ"],
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
+    ["/atlas", "ATLAS"],
+    ["/loops", "Measured Loops"],
     ["/tollkeeper", "Tollkeeper"],
     ["/persist", "PSI"],
     ["/chamber", "Chamber"],
@@ -107,7 +111,7 @@
     <div class="inner">
       <div class="spl-foot-brand">
         <img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO_2X} 2x" width="74" height="64" alt="Slid Phi Labs"/>
-        <p>Tools that check. Proof before praise.</p>
+        <p>We are Agentic Ops.</p>
       </div>
       <div>
         <h4>Agents</h4>
@@ -163,11 +167,15 @@
   }
 
   function inject() {
-    if (document.body.classList.contains("spl-chrome")) return;
-    const top = header();
-    document.body.insertAdjacentHTML("afterbegin", top);
+    if (document.body.hasAttribute("data-agentic-landing") || document.body.classList.contains("spl-chrome")) return;
+    const shared = document.getElementById("lab-mast");
+    if (!shared) document.body.insertAdjacentHTML("afterbegin", header());
     if (!document.querySelector("footer.spl-footer")) {
       document.body.insertAdjacentHTML("beforeend", footer());
+    }
+    if (shared) {
+      document.querySelector("footer.spl-footer")?.insertAdjacentHTML("afterbegin",
+        '<nav class="lab-account" aria-label="Lab account"><a href="/products">Product catalog</a><a href="/pricing">Pricing</a><span data-spl-auth></span><a class="spl-token-meter" href="/pay?sku=arn-tokens-10k"><span data-spl-token-count>Lab tokens</span></a><a href="/claim">Claim tokens</a></nav>');
     }
     document.body.classList.add("spl-chrome");
     const BOOK = {

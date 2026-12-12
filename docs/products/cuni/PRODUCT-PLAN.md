@@ -1,14 +1,14 @@
-# Cuni Arms - Product Plan (TRACK PRODUCTS)
+# Cuni Hosted Ops - Product Plan (TRACK PRODUCTS)
 
-Cuni stays embedded in ArN/ArP as the shared exactness layer. The four arms
-ship as SEPARATE products: hosted runs, SLAs, and support. One page per arm.
+Cuni stays embedded in ArN/ArP as the shared exactness layer. The four hosted
+ops ship as SEPARATE products: hosted runs, SLAs, and support. One page per op.
 
 Shared, never forked: the Cuni Exactness Protocol - 37 actions in
 `Agent-Rider-Network/cuni_protocol.py` - and the receipt format
 `cuni-audit-envelope/1` (`accountable-crew/receipts/cuni_envelope.py`).
 Products sell runs of the protocol, never their own copy of it.
 
-Live base for all four arms: `https://rider-x402.fly.dev/api/x402/cuni/<op>`.
+Live base for all four hosted ops: `https://rider-x402.fly.dev/api/x402/cuni/<op>`.
 Priced per call in USDC on Base; humans may pay the same prices via Stripe
 or invoice. Unpaid POSTs return HTTP 402 with payment requirements.
 
@@ -31,10 +31,11 @@ or invoice. Unpaid POSTs return HTTP 402 with payment requirements.
 
 ## 2. cuni-seats - list the seat catalog
 
-- What it does: returns a summary of the 144-seat language catalog
-  (`cuni --list-langs`): the live seat count plus the first 12 seat
-  ids. Per-seat names/extensions stay server-side (`_cuni_langs` in
-  `rider-x402/server.py`); they are not in the response body.
+- What it does: returns a summary of the 53-entry language catalog
+  (`cuni --list-langs` / `cuni check --all`): the live seat count plus
+  the first 12 seat ids. Per-seat names/extensions stay server-side
+  (`_cuni_langs` in `rider-x402/server.py`); they are not in the
+  response body.
 - Endpoint: `POST /api/x402/cuni/seats` (no body needed).
 - Price: 2c per call (`cuni,seats,2` in the sponsors catalog).
 - Proof the buyer gets: `{seat_count, sample (first 12 ids), note}` -
