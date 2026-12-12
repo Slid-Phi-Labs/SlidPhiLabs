@@ -1,6 +1,6 @@
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { generateKeyPairSync, sign as cryptoSign } from "node:crypto";
@@ -22,6 +22,7 @@ const PAYTO = "11111111111111111111111111111111";
 
 before(() => {
   process.env.AUTH_DIR = mkdtempSync(join(tmpdir(), "spl-gw-"));
+  process.env.GW_NONCE_DIR = mkdtempSync(join(tmpdir(), "spl-gw-nonces-"));
   process.env.X402_PAY_TO = PAYTO;
   delete process.env.STRIPE_SECRET_KEY;
   delete process.env.GW_MPP_ENABLED;
@@ -54,6 +55,13 @@ describe("gateway - pricing + challenge + replay", () => {
     assert.equal(r.ok, true);
     delete process.env.STRIPE_RESTRICTED_KEY;
     delete process.env.GW_MPP_ENABLED;
+  });
+
+  it("M4: challenge nonces are stored outside AUTH_DIR (never on the ledger volume)", () => {
+    const ch = issueChallenge({ sku: "chamber-month", amount_cents: 2000 });
+    assert.equal(readdirSync(process.env.GW_NONCE_DIR).length >= 1, true);
+    assert.equal(readdirSync(process.env.AUTH_DIR).length, 0, "no nonce files in the ledger volume dir");
+    assert.equal(consumeChallenge({ nonce: ch.nonce, sku: "chamber-month", amount_cents: 2000 }).ok, true);
   });
 
   it("issues a 402 challenge whose nonce consumes exactly once", () => {

@@ -14,7 +14,9 @@
  * See lib/payment-gateway.mjs for the guardrail order.
  */
 import "./lib/prod-guard.mjs";
+import { createHash } from "node:crypto";
 import { paidCors } from "./lib/cors.mjs";
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
 import {
   GATEWAY_VERSION,
   priceForSku,
@@ -56,6 +58,17 @@ function solanaAdapters(env = process.env) {
     },
   };
 }
+
+/** M4: rate limits (per-instance, in-memory; see rate-limit.mjs).
+ * Challenge issuance is capped per IP so unauthenticated POSTs
+ * cannot fill the nonce store; card-rail attempts are capped per IP
+ * AND per credential hash, so one stolen/tested credential cannot be
+ * hammered from many addresses (card testing). No blanket auth: the
+ * gateway is anonymous by design and the delegated token / mandate /
+ * x402 proof is the credential — see the fix log deviation. */
+const challengeLimiter = createRateLimiter({ limit: 60, windowMs: 60_000 });
+const cardIpLimiter = createRateLimiter({ limit: 10, windowMs: 60_000 });
+const cardCredLimiter = createRateLimiter({ limit: 10, windowMs: 60_000 });
 
 function parseBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
@@ -104,8 +117,33 @@ export default async function handler(req, res) {
   // No credential yet -> unified 402 challenge.
   const protocol = detectProtocol({ headers: req.headers, body });
   if (!protocol) {
-    if (!body.nonce) return json(res, 402, issueChallenge({ sku, amount_cents }));
+    if (!body.nonce) {
+      const rl = challengeLimiter.check(`challenge:${clientIp(req)}`);
+      if (!rl.ok) {
+        return json(res, 429, { ok: false, error: "rate_limited", retry_after_ms: rl.retryAfterMs });
+      }
+      try {
+        return json(res, 402, issueChallenge({ sku, amount_cents }));
+      } catch (e) {
+        if (e && e.code === "nonce_store_full") {
+          return json(res, 429, { ok: false, error: "nonce_store_full" });
+        }
+        throw e;
+      }
+    }
     return json(res, 400, { ok: false, error: "unrecognized_payment_credential" });
+  }
+
+  // M4: card-rail attempts are rate-limited before any policy work or
+  // Stripe call, per IP and per credential hash.
+  if (protocol === "mpp" || protocol === "acp") {
+    const credential = req.headers["payment-credential"] || body.payment_credential || body.delegated_token || "";
+    const credHash = createHash("sha256").update(String(credential)).digest("hex").slice(0, 16);
+    const byIp = cardIpLimiter.check(`card-ip:${clientIp(req)}`);
+    const byCred = cardCredLimiter.check(`card-cred:${credHash}`);
+    if (!byIp.ok || !byCred.ok) {
+      return json(res, 429, { ok: false, error: "rate_limited", retry_after_ms: Math.max(byIp.retryAfterMs, byCred.retryAfterMs) });
+    }
   }
 
   // Guardrail 1: identity + policy before any money moves.

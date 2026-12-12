@@ -31,7 +31,7 @@
  * Nothing fakes settlement: an unconfigured rail is not advertised,
  * and presenting one answers protocol_not_configured.
  */
-import { existsSync, mkdirSync, openSync, closeSync, writeSync, readFileSync, unlinkSync } from "node:fs";
+import { existsSync, mkdirSync, openSync, closeSync, writeSync, readFileSync, unlinkSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createHash, randomBytes, createPublicKey, verify as cryptoVerify } from "node:crypto";
@@ -42,24 +42,52 @@ import { verifyRiderToken, verifyWarrant, reserveWarrant, releaseReservation } f
 
 export const GATEWAY_VERSION = "1.0.0";
 const CHALLENGE_TTL_SEC = 600;
+/** M4: gateway challenge nonces live OUTSIDE the ledger volume.
+ * `rootDir()` used to resolve AUTH_DIR (or /data) — the same volume
+ * holding the spent-tx and sales ledgers — so every unauthenticated
+ * POST wrote a file next to the ledgers. Nonces now live under
+ * GW_NONCE_DIR when set, else the OS tmpdir. AUTH_DIR is never used
+ * for nonces, on any deploy path. */
+const NONCE_CAP_DEFAULT = 10000;
 
-function rootDir(env = process.env) {
-  const d = env.AUTH_DIR || (existsSync("/data") ? "/data" : null);
-  if (d) {
-    try {
-      if (!existsSync(d)) mkdirSync(d, { recursive: true, mode: 0o700 });
-      return d;
-    } catch { /* fall through */ }
+function nonceRoot(env = process.env) {
+  const d = env.GW_NONCE_DIR || join(tmpdir(), "spl-gw-nonces");
+  try {
+    if (!existsSync(d)) mkdirSync(d, { recursive: true, mode: 0o700 });
+    return d;
+  } catch {
+    const fallback = join(tmpdir(), "spl-gw-nonces");
+    if (!existsSync(fallback)) mkdirSync(fallback, { recursive: true, mode: 0o700 });
+    return fallback;
   }
-  const fallback = join(tmpdir(), "spl-payment-gateway");
-  if (!existsSync(fallback)) mkdirSync(fallback, { recursive: true, mode: 0o700 });
-  return fallback;
 }
 
 function nonceDir(env) {
-  const d = join(rootDir(env), "gw-nonces");
-  if (!existsSync(d)) mkdirSync(d, { recursive: true, mode: 0o700 });
-  return d;
+  return nonceRoot(env);
+}
+
+/** Drop nonce files older than the TTL (+60s grace) so the store is
+ * self-healing: an attacker who fills it with stale challenges cannot
+ * block legitimate issuance permanently. Returns entries remaining. */
+export function pruneNonces(env = process.env) {
+  const dir = nonceDir(env);
+  const cutoff = Date.now() - (CHALLENGE_TTL_SEC + 60) * 1000;
+  let kept = 0;
+  let names = [];
+  try { names = readdirSync(dir); } catch { return 0; }
+  for (const name of names) {
+    const file = join(dir, name);
+    try {
+      if (statSync(file).mtimeMs < cutoff) unlinkSync(file);
+      else kept += 1;
+    } catch { /* vanished concurrently */ }
+  }
+  return kept;
+}
+
+export function nonceCap(env = process.env) {
+  const n = Number(env.GW_MAX_NONCES);
+  return Number.isSafeInteger(n) && n > 0 ? n : NONCE_CAP_DEFAULT;
 }
 
 function nonceFile(env, nonce) {
@@ -121,8 +149,17 @@ function acceptsFor({ sku, amount_cents, nonce, env }) {
   return accepts;
 }
 
-/** Issue a single-use 402 challenge. Stores the nonce digest on disk. */
+/** Issue a single-use 402 challenge. Stores the nonce digest on disk.
+ * Throws an Error with code "nonce_store_full" when the (pruned)
+ * nonce store is at its cap, so the handler can answer 429 instead
+ * of writing unboundedly. */
 export function issueChallenge({ sku, amount_cents, env = process.env }) {
+  const kept = pruneNonces(env);
+  if (kept >= nonceCap(env)) {
+    const e = new Error("nonce store full");
+    e.code = "nonce_store_full";
+    throw e;
+  }
   const nonce = randomBytes(16).toString("hex");
   const record = {
     schema: "spl.gateway.challenge.v1",
