@@ -15,6 +15,14 @@ import {
   ANON_INCLUDED_BYTES,
 } from "./usage-meter.mjs";
 import { FREE_BYTES } from "../suite-pricing.js";
+import { signSeat } from "./spl-box-gate.js";
+
+process.env.SPL_SEAT_SECRET = "h5-fake-seat-secret";
+const seatHeaders = () => ({
+  "x-spl-seat": "pcc-pro",
+  "x-spl-seat-id": "seat-1",
+  "x-spl-seat-sig": signSeat("pcc-pro", "seat-1"),
+});
 
 process.env.AUTH_DIR = mkdtempSync(join(tmpdir(), "usage-lifetime-test-"));
 process.env.USAGE_IDENTITY_SECRET = "test-identity-secret";
@@ -78,14 +86,14 @@ test("different IPs are isolated, seats stay monthly", () => {
   addUsage(a.key, 10);
   assert.equal(readUsage(b.key).bytes, 0);
   const seat = identityFromReq({
-    headers: { "x-spl-seat": "pcc-pro", "x-spl-seat-id": "seat-1" },
+    headers: seatHeaders(),
   });
   assert.equal(seat.key, "seat:pcc-pro:seat-1");
   // Seat ledgers stay month-scoped: a fresh month reads zero without any writes.
   const nextMonth = monthKey(new Date(Date.now() + 32 * 86400 * 1000));
   assert.equal(readUsage(seat.key, nextMonth).bytes, 0);
   const snap = meterSnapshot(
-    { headers: { "x-spl-seat": "pcc-pro", "x-spl-seat-id": "seat-1" } },
+    { headers: seatHeaders() },
     0
   );
   assert.equal(snap.window, "calendar_month");

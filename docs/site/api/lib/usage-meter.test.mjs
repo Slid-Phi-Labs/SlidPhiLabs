@@ -20,6 +20,7 @@ import {
   readUsage,
   recordRefusal,
 } from "./usage-meter.mjs";
+import { signSeat } from "./spl-box-gate.js";
 
 test("day and month keys are UTC calendar slices", () => {
   assert.equal(identityDay(new Date("2026-01-15T12:00:00Z")), "2026-01-15");
@@ -58,12 +59,19 @@ test("cleanIp trusts only the proxy-appended last hop", () => {
 });
 
 test("paid seat header wins without touching IP logic", () => {
+  // H5: only an HMAC-signed seat counts — a bare header is ignored.
+  process.env.SPL_SEAT_SECRET = "h5-fake-seat-secret";
   const id = identityFromReq(
-    { headers: { "x-spl-seat": "pcc", "x-spl-seat-id": "abc" } },
+    { headers: { "x-spl-seat": "pcc", "x-spl-seat-id": "abc", "x-spl-seat-sig": signSeat("pcc", "abc") } },
     { secret: "s3cr3t-test", day: "2026-01-15" },
   );
   assert.equal(id.key, "seat:pcc:abc");
   assert.equal(id.via, "seat");
+  const spoofed = identityFromReq(
+    { headers: { "x-spl-seat": "pcc", "x-spl-seat-id": "abc" } },
+    { secret: "s3cr3t-test", day: "2026-01-15" },
+  );
+  assert.notEqual(spoofed.key, "seat:pcc:abc");
 });
 
 test("headerless requests share the anon bucket", () => {

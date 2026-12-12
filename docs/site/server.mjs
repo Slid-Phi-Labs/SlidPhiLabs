@@ -15,6 +15,7 @@ import { sweep, realFs } from "./api/lib/log-rotate.mjs";
 import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
 import { assessDestination, sitePqDecisionAsync, sitePqEnabled } from "./api/lib/pq-sentinels-gate.mjs";
 import { verifyProtectedCredential } from "./api/lib/rider-credential.mjs";
+import { stripSeatHeaders } from "./api/lib/verified-seat.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -445,6 +446,11 @@ async function handleApi(req, res, url) {
     body = raw;
   }
   const query = Object.fromEntries(url.searchParams.entries());
+  // H5: strip incoming seat headers at the boundary. Seats are set only
+  // from a verified claim or HMAC check inside the handlers; a caller
+  // header must never reach them. (Owner-token and box headers are not
+  // seat headers and are left alone.)
+  stripSeatHeaders(req.headers);
   // rawBody: exact request bytes (Stripe webhooks must verify HMAC over these).
   const vercelReq = Object.assign(req, { query, body, rawBody: raw, url: url.pathname + url.search });
   const vercelRes = makeRes(res);

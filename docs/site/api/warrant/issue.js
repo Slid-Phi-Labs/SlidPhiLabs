@@ -1,4 +1,6 @@
 import { issueWarrant, verifyRiderToken, productCard } from "../lib/warrant.mjs";
+import { isWarrantPaidSku, verifiedSeat } from "../lib/verified-seat.mjs";
+import { isOwnerClaim } from "../lib/owner-gratis.mjs";
 
 function cors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -52,7 +54,10 @@ export default async function handler(req, res) {
     rider = v.rider;
   }
 
-  const paid = String(req.headers["x-spl-seat"] || "").startsWith("warrant");
+  // H5: paid only from a VERIFIED seat (valid claim or HMAC-signed
+  // seat), never from a bare X-SPL-Seat header.
+  const seat = verifiedSeat(req);
+  const paid = seat.ok && (isOwnerClaim(seat.payload) || isWarrantPaidSku(seat.sku));
   const out = issueWarrant({
     rider,
     actions: body.actions,

@@ -30,6 +30,7 @@ import { tmpdir } from "node:os";
 import { parseCookies } from "./spl-box-gate.js";
 import { includedBytesForSku, FREE_GB, FREE_WINDOW, CENTS_PER_GB, computeQuote } from "../suite-pricing.js";
 import { seatFromClaimHeader } from "./claim-seat.mjs";
+import { verifiedSeat } from "./verified-seat.mjs";
 import { isOwnerClaim, isOwnerRequest } from "./owner-gratis.mjs";
 
 /** Owner quota: effectively unlimited, but usage is still COUNTED so the
@@ -212,15 +213,17 @@ export function monthKey(d = new Date()) {
 /**
  * Identity for a request. opts (all optional, for tests):
  * { day: "YYYY-MM-DD", secret }.
- * - paid seat header  -> { key: `seat:<sku>:<id>`, via: "seat" }
+ * - verified paid seat (valid x402 claim or HMAC-signed seat) ->
+ *   { key: `seat:<sku>:<id>`, via: "seat" }
  * - verifiable IP     -> { key: `iph:<day>:<hmac32>`, via: "box"|"ip" }
  * - no IP at all      -> { key: "anon", via: "anon" }
+ * H5: a bare X-SPL-Seat header is NEVER a seat. Spoofed headers fall
+ * through to the IP/anon identity.
  */
 export function identityFromReq(req, opts = {}) {
+  const seat = verifiedSeat(req, opts);
+  if (seat.ok) return { key: `seat:${seat.sku}:${seat.seatId}`, sku: seat.sku, via: "seat" };
   const h = (req && req.headers) || {};
-  const sku = String(h["x-spl-seat"] || h["x-spl-sku"] || "").toLowerCase();
-  const id = String(h["x-spl-seat-id"] || "");
-  if (sku && id) return { key: `seat:${sku}:${id}`, sku, via: "seat" };
   const box = parseCookies(req).spl_box || String(h["x-spl-box"] || "");
   const hasBox = String(box).length > 0;
   const ip = cleanIp(req);

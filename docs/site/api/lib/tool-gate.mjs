@@ -5,7 +5,12 @@
  * - a valid x402 claim (spl1....) -> via "claim" (verified, seat stamped)
  * - any other Authorization Bearer token or X-API-Key value -> via "key"
  *   (marks a machine caller: CLI apiKey, SDK, script, agent key; only
- *   claims are cryptographically verified)
+ *   claims are cryptographically verified). H5: via "key" is a caller
+ *   marker ONLY — it never grants a paid seat. Seat/usage identity comes
+ *   solely from a verified claim or HMAC-signed seat (verified-seat.mjs);
+ *   no API-key registry exists in this repo against which an arbitrary
+ *   Bearer value could be verified, so the gate deliberately does not
+ *   treat it as payment proof.
  * - MCP tool calls run in-process and never reach this HTTP check; they
  *   are tools by construction.
  *
