@@ -16,6 +16,7 @@ import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
 import { assessDestination, sitePqDecisionAsync, sitePqEnabled } from "./api/lib/pq-sentinels-gate.mjs";
 import { verifyProtectedCredential } from "./api/lib/rider-credential.mjs";
 import { stripSeatHeaders } from "./api/lib/verified-seat.mjs";
+import { SECURITY_HEADERS, applySecurityHeaders } from "./api/lib/security-headers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -50,15 +51,8 @@ const MIME = {
 };
 
 function trustHeaders() {
-  return {
-    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
-    "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "DENY",
-    "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
-    "Content-Security-Policy":
-      "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.slidphilabs.com https://spl-cuni-studio.fly.dev https://agentrider.fly.dev https://l33tsaas.fly.dev https://teachaid.fly.dev https://tru-8guide-ke36mf81.livekit.cloud wss://tru-8guide-ke36mf81.livekit.cloud https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://spl-arn.fly.dev; frame-src 'self' https://spl-slid-llm-well.fly.dev; frame-ancestors 'none'; base-uri 'self'",
-  };
+  // Single source of truth: api/lib/security-headers.mjs (H8).
+  return { ...SECURITY_HEADERS };
 }
 
 /** Clean URL / rewrite map (mirrors vercel.json essentials) */
@@ -368,6 +362,9 @@ function makeRes(nodeRes) {
         for (const [k, v] of Object.entries(this.headers)) {
           try { nodeRes.setHeader(k, v); } catch { /* */ }
         }
+        // H8: every API response carries the security headers, even
+        // when the handler set none. Handler-set values win.
+        try { applySecurityHeaders(nodeRes); } catch { /* */ }
       }
       if (body === undefined || body === null) nodeRes.end();
       else if (Buffer.isBuffer(body)) nodeRes.end(body);
@@ -460,7 +457,7 @@ async function handleApi(req, res, url) {
   } catch (e) {
     console.error("[api]", url.pathname, e);
     if (!res.headersSent) {
-      res.writeHead(500, { "Content-Type": "application/json" });
+      res.writeHead(500, { "Content-Type": "application/json", ...trustHeaders() });
       res.end(JSON.stringify({ ok: false, error: String(e.message || e) }));
     }
   }
@@ -491,6 +488,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(301, {
         Location: "https://www.slidphilabs.com" + url.pathname + url.search,
         "Cache-Control": "no-store",
+        ...trustHeaders(),
       });
       return res.end();
     }
@@ -499,7 +497,7 @@ const server = http.createServer(async (req, res) => {
       "/cuni-studio/": "https://spl-cuni-studio.fly.dev/",
     };
     if (external[url.pathname]) {
-      res.writeHead(302, { Location: external[url.pathname], "Cache-Control": "no-store" });
+      res.writeHead(302, { Location: external[url.pathname], "Cache-Control": "no-store", ...trustHeaders() });
       return res.end();
     }
     // Product subdomains: <product>.slidphilabs.com/ serves that product's
@@ -530,6 +528,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(301, {
         Location: "https://www.slidphilabs.com" + gone[p0] + url.search,
         "Cache-Control": "public, max-age=3600",
+        ...trustHeaders(),
       });
       return res.end();
     }
@@ -545,6 +544,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(403, {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-store",
+        ...trustHeaders(),
       });
       res.end(JSON.stringify({
         ok: false,
@@ -582,7 +582,7 @@ const server = http.createServer(async (req, res) => {
       if (sitePqEnabled()) {
         const edge = assessDestination(tollDest);
         if (!edge.ok) {
-          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...trustHeaders() });
           res.end(JSON.stringify({ ok: false, error: "egress_blocked", fail_closed: true, module_certificate: null }));
           return;
         }
@@ -596,7 +596,7 @@ const server = http.createServer(async (req, res) => {
           signal: AbortSignal.timeout(90000),
         });
       } catch (err) {
-        res.writeHead(502, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" });
+        res.writeHead(502, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", ...trustHeaders() });
         res.end(JSON.stringify({ ok: false, error: "upstream_unreachable", tool: tollName, detail: String(err.message || err) }));
         return;
       }
@@ -605,6 +605,7 @@ const server = http.createServer(async (req, res) => {
         "Content-Type": up.headers.get("content-type") || "application/json",
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "no-store",
+        ...trustHeaders(),
       };
       for (const name of ["payment-required", "x-payment-required", "payment-response", "x-payment-response"]) {
         const value = up.headers.get(name);
@@ -635,6 +636,7 @@ const server = http.createServer(async (req, res) => {
         "Content-Type": "application/json; charset=utf-8",
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "no-store",
+        ...trustHeaders(),
       });
       res.end(JSON.stringify({
         ok: false,
@@ -653,7 +655,7 @@ const server = http.createServer(async (req, res) => {
       if (sitePqEnabled()) {
         const edge = assessDestination(store);
         if (!edge.ok) {
-          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...trustHeaders() });
           res.end(JSON.stringify({ ok: false, error: "egress_blocked", fail_closed: true, module_certificate: null }));
           return;
         }
@@ -676,6 +678,7 @@ const server = http.createServer(async (req, res) => {
         "Content-Type": up.headers.get("content-type") || "application/json",
         "Access-Control-Allow-Origin": "*",
         ...ncaHeaders(),
+        ...trustHeaders(),
       };
       for (const name of ["payment-required", "x-payment-required", "payment-response", "x-payment-response"]) {
         const value = up.headers.get(name);
@@ -686,7 +689,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (url.pathname === "/api/version" || url.pathname === "/version") {
-      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store", ...trustHeaders() });
       res.end(JSON.stringify({
         app: process.env.FLY_APP_NAME || "spl-slidphilabs",
         git_sha: process.env.GIT_SHA || null,
@@ -718,12 +721,12 @@ const server = http.createServer(async (req, res) => {
         },
         "health", { ok: true }
       );
-      res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders() });
+      res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders(), ...trustHeaders() });
       res.end(JSON.stringify(body));
       return;
     }
     if (url.pathname === "/api/nca" || url.pathname === "/nca") {
-      res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders() });
+      res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders(), ...trustHeaders() });
       res.end(JSON.stringify(ncaReport({ point: "status", app: "slidphilabs" })));
       return;
     }
@@ -780,7 +783,7 @@ const server = http.createServer(async (req, res) => {
   } catch (e) {
     console.error(e);
     if (!res.headersSent) {
-      res.writeHead(500, { "Content-Type": "text/plain" });
+      res.writeHead(500, { "Content-Type": "text/plain", ...trustHeaders() });
       res.end("error");
     }
   }
