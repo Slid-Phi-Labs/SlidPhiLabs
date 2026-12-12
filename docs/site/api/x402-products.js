@@ -18,7 +18,7 @@
  *   X402_ASSET_BASE    Base USDC (default Circle mainnet)
  *   X402_NETWORK       solana-mainnet-beta (default)
  *   SOLANA_RPC_URL, BASE_RPC_URL, X402_DEV_BYPASS
- *   X402_CLAIM_SECRET  optional HMAC for Access claim (falls back to STRIPE_* keys)
+ *   X402_CLAIM_SECRET  required HMAC for Access claim (no fallback; M5)
  */
 
 import "./lib/prod-guard.mjs";

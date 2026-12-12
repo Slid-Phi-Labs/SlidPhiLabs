@@ -48,8 +48,10 @@ export function parseCookies(req) {
   return out;
 }
 
+/** M5: seat signatures use SPL_SEAT_SECRET only — never the claim
+ * secret. A leaked claim secret must not mint seat signatures. */
 function seatSecret() {
-  return process.env.SPL_SEAT_SECRET || process.env.X402_CLAIM_SECRET || "";
+  return process.env.SPL_SEAT_SECRET || "";
 }
 
 export function signSeat(sku, seatId) {

@@ -26,14 +26,16 @@ function dataDir() {
   return d;
 }
 
+/** M5: one required secret per purpose. WARRANT_SECRET only
+ * (>=16 chars); no on-disk generation. Throws when unset/short, so
+ * warrant operations fail closed instead of signing under a
+ * generated secret. Deployments that relied on secret.txt must set
+ * WARRANT_SECRET to the existing disk value (or accept
+ * re-issuance). */
 function secret() {
   const env = (process.env.WARRANT_SECRET || "").trim();
   if (env.length >= 16) return env;
-  const p = path.join(dataDir(), "secret.txt");
-  if (fs.existsSync(p)) return fs.readFileSync(p, "utf8").trim();
-  const s = randomBytes(32).toString("hex");
-  fs.writeFileSync(p, s, { mode: 0o600 });
-  return s;
+  throw new Error("WARRANT_SECRET is not set (16+ characters required); warrant operations are disabled until it is set");
 }
 
 function b64url(buf) {

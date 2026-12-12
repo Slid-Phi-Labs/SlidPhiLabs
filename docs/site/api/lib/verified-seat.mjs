@@ -59,7 +59,7 @@ export function verifiedSeat(req, opts = {}) {
   const sig = readHeader(headers, "x-spl-seat-sig");
   const skuNorm = sku.trim().toLowerCase();
   if (skuNorm && seatId.trim() && sig.trim()) {
-    // signSeat reads SPL_SEAT_SECRET/X402_CLAIM_SECRET from env; an
+    // signSeat reads SPL_SEAT_SECRET only (M5) from env; an
     // opts.seatSecret override exists for tests that cannot set env.
     let want = "";
     if (opts && typeof opts.seatSecret === "string" && opts.seatSecret) {

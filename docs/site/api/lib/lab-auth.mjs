@@ -23,14 +23,16 @@ function dir() {
   return d;
 }
 
+/** M5: one required secret per purpose. AUTH_SECRET only (>=16
+ * chars); no fallback to LICENSE_HMAC_SECRET and no on-disk
+ * generation. Throws when unset/short, so every auth operation
+ * fails closed instead of minting tokens under a generated or
+ * shared secret. Deployments that relied on auth-secret.txt must
+ * set AUTH_SECRET to the existing disk value (or accept re-login). */
 function secret() {
-  const env = (process.env.AUTH_SECRET || process.env.LICENSE_HMAC_SECRET || "").trim();
+  const env = (process.env.AUTH_SECRET || "").trim();
   if (env.length >= 16) return env;
-  const p = path.join(dir(), "auth-secret.txt");
-  if (fs.existsSync(p)) return fs.readFileSync(p, "utf8").trim();
-  const s = randomBytes(32).toString("hex");
-  fs.writeFileSync(p, s, { mode: 0o600 });
-  return s;
+  throw new Error("AUTH_SECRET is not set (16+ characters required); lab auth is disabled until it is set");
 }
 
 function storePath() {
