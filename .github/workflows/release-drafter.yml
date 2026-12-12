@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request_target:
+    # Repo Actions policy 30675 allows this event for this file only.
     types: [opened, reopened, synchronize]
 permissions:
   contents: read
