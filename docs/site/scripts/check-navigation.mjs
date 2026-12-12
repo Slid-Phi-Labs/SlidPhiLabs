@@ -10,10 +10,11 @@ const tmp = process.env.RUNNER_TEMP || tmpdir();
 const profile = await mkdtemp(path.join(tmp, "lab-browser-"));
 const endpoint = "http://127.0.0.1:19845";
 const origin = "http://127.0.0.1:19846";
+const chromeBin = process.env.CHROME_BIN || (process.platform === "win32" ? "msedge" : "google-chrome");
 const site = spawn(process.execPath, [fileURLToPath(new URL("../server.mjs", import.meta.url))], {
   env: { ...process.env, HOST: "127.0.0.1", PORT: "19846", AUTH_DIR: profile }, stdio: "inherit"
 });
-const chrome = spawn(process.env.CHROME_BIN || "google-chrome", [
+const chrome = spawn(chromeBin, [
   "--headless", "--disable-gpu", "--no-first-run", "--remote-debugging-port=19845", "--user-data-dir=" + profile, "about:blank"
 ], { stdio: "ignore" });
 let socket;
@@ -21,7 +22,7 @@ try {
   let target;
   for (let i = 0; i < 60 && !target; i++) {
     try {
-      const targets = await (await fetch(endpoint + "/json/list")).json();
+      const targets = await (await fetch(endpoint + "/json")).json();
       if ((await fetch(origin)).ok) target = targets.find(t => t.type === "page");
     } catch { /* wait for the two local services */ }
     if (!target) await delay(200);
