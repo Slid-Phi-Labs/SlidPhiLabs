@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+  <title>Slid Phi Sentinel Gate | PqueC protection for blue teams</title>
+  <meta name="description" content="Slid Phi Sentinel Gate is PqueC protection as a service for blue teams. TRAFFIC and EDGE hold the door. The red probe is our list. No fee is set. No module certificate."/>
+  <link rel="canonical" href="https://www.slidphilabs.com/sentinel"/>
+  <meta property="og:title" content="Slid Phi Sentinel Gate"/>
+  <meta property="og:url" content="https://www.slidphilabs.com/sentinel"/>
+  <meta property="og:description" content="PqueC protection as a service for blue teams. Run the red probe against the blue gate."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Slid Phi Sentinel Gate?","acceptedAnswer":{"@type":"Answer","text":"Slid Phi Sentinel Gate is PqueC protection as a service for a blue team. TRAFFIC refuses a protected route with no Rider credential. EDGE refuses a metadata or loopback host before a fetch. The red team is the lab probe list. No fee is set. There is no module certificate."}}]}</script>
+</head>
+<body>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">Blue teams | PqueC protection as a service</p>
+    <h1>Slid Phi Sentinel Gate</h1>
+    <p class="lede">A blue team holds the protected doors. The red probe is our list, run on this host.</p>
+    <p>TRAFFIC checks for a Rider credential on the credential doors: warrant, chamber, rider, direct messages, and the other protected prefixes. EDGE checks the host before a proxied fetch. The public meter at /api/compress and the MCP card stay open, and a paid call still answers 402 when payment is missing. PASSPORT and SEAL stay in rider-pq-sentinels. This page does not run ML-DSA or ML-KEM. module_certificate is null. The gate is not a FIPS 140-3 module.</p>
+    <p>No fee is set for a pilot.</p>
+    <p>
+      <button type="button" id="run-red">Run the red team</button>
+      <a href="mailto:corey@slidphilabs.com">Ask for a pilot</a>
+      <a href="/pquec">Read the PqueC brief</a>
+    </p>
+    <div style="overflow-x:auto">
+      <table id="red-blue">
+        <caption>Red probe against the blue gate</caption>
+        <thead>
+          <tr>
+            <th scope="col">Probe</th>
+            <th scope="col">Red</th>
+            <th scope="col">Blue</th>
+            <th scope="col">Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>protected door, no credential</td><td>strike</td><td>hold</td><td>rider_credential_required</td></tr>
+          <tr><td>mcp card stays open</td><td>open</td><td>open</td><td>public</td></tr>
+          <tr><td>compress meter stays open</td><td>open</td><td>open</td><td>public</td></tr>
+          <tr><td>warrant alias, no credential</td><td>strike</td><td>hold</td><td>rider_credential_required</td></tr>
+          <tr><td>metadata host</td><td>strike</td><td>hold</td><td>egress_blocked</td></tr>
+          <tr><td>loopback host</td><td>strike</td><td>hold</td><td>egress_blocked</td></tr>
+          <tr><td>path escape</td><td>strike</td><td>hold</td><td>path_rejected</td></tr>
+          <tr><td>health stays open</td><td>open</td><td>open</td><td>anonymous</td></tr>
+          <tr><td>pay aisle stays open</td><td>open</td><td>open</td><td>public</td></tr>
+          <tr><td>pricing stays open</td><td>open</td><td>open</td><td>public</td></tr>
+          <tr><td>credential opens the door</td><td>open</td><td>open</td><td>traffic_credential_present</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="demo-status" role="status">Baked receipt: 11 probes. Press the button to run them on this host.</p>
+  </main>
+  <script>
+    document.getElementById("run-red").addEventListener("click", async () => {
+      const status = document.getElementById("demo-status");
+      status.textContent = "Running the red probe.";
+      const response = await fetch("/api/sentinel-demo", { headers: { accept: "application/json" } });
+      const report = await response.json();
+      const body = document.querySelector("#red-blue tbody");
+      body.replaceChildren();
+      for (const row of report.rows || []) {
+        const tr = document.createElement("tr");
+        for (const value of [row.name, row.red, row.blue, row.reason]) {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.append(td);
+        }
+        body.append(tr);
+      }
+      status.textContent = report.ok
+        ? "Blue held " + report.held + " of " + report.probes + ". No fee is set. No module certificate."
+        : "The probe did not match the gate.";
+    });
+  </script>
+</body>
+</html>
