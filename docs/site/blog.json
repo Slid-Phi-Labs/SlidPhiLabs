@@ -9,18 +9,19 @@
   },
   "posts": [
     {
-      "id": "2026-12-08-betterloop-pocketledger",
+      "id": "2026-12-08-better-loop",
       "week_of": "2026-12-08",
       "published": "2026-12-08",
-      "title": "Polite Programming - 12 defects, 12 receipts",
-      "slug": "2026-12-08-betterloop-pocketledger",
-      "url": "https://www.slidphilabs.com/blog/2026-12-08-betterloop-pocketledger",
-      "summary": "A deliberately messy public fixture fixed in 12 measured BetterLoop passes: probes 10/10 to 0/10, tests 6 to 29, search 2,115 ms to 0.58 ms - journal and seal committed for anyone to re-run.",
+      "title": "Better_Loop by Slid Phi Labs",
+      "slug": "2026-12-08-better-loop",
+      "url": "https://www.slidphilabs.com/blog/2026-12-08-better-loop",
+      "summary": "Audit -> one fix -> measure -> journal. Seal with receipts. betterment-loop 0.3.1 harness dogfooded on ArN, CuNi, site, outreach. Seat 2,500 tokens ()/mo.",
       "tags": [
-        "betterloop",
-        "demo",
-        "receipts",
-        "agents"
+        "better-loop",
+        "betterment",
+        "lab",
+        "arn",
+        "cuni"
       ]
     },
     {

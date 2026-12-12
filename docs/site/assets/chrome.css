@@ -785,3 +785,63 @@ body.spl-chrome .spl-nav a.spl-buy-cta {
 body.spl-chrome .spl-nav a.spl-buy-cta:hover {
   background: #141413 !important;
 }
+
+/* Agentic Ops visual language, shared by the catalog, tools and documentation. */
+:root {
+  --l-paper: #faf7f1;
+  --l-paper-2: #f3ecdf;
+  --l-card: #fffdf8;
+  --l-ink: #161411;
+  --l-ink-2: #423a30;
+  --l-mut: #625749;
+  --l-hair: #d9d0c2;
+  --l-signal: #75510d;
+  --l-signal-2: #533b10;
+  --l-signal-pale: #faf0d5;
+  --l-gold: #f5c85a;
+  --l-gold-ink: #7a5610;
+  --ops-serif: Georgia, "Times New Roman", serif;
+}
+body.spl-chrome, body.pf { background: #e4d9c6; color: var(--l-ink); }
+.spl-header, .pf-top, .spl-footer { background: var(--l-card); border-color: var(--l-hair); }
+.spl-header .bar, .pf-top .inner { max-width: 100rem; }
+.spl-brand img, .pf-brand img { height: clamp(3.25rem, 5vw, 4.75rem); width: auto; }
+body.spl-chrome .spl-nav a, .spl-drop > summary, .pf-top .pf-nav a {
+  font: 700 .8rem/1.25 Arial, Helvetica, sans-serif;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+main.spl-page, main.pf-wrap {
+  background: var(--l-card);
+  margin-block: .85rem;
+  padding: clamp(1.2rem, 3vw, 2.75rem);
+  box-sizing: border-box;
+}
+body :is(.spl-page, .pf-wrap, .hero, .site-main, .suite-hero) :is(h1, h2, h3),
+body.pf h1, body.pf h2, body.ops-document :is(h1, h2, h3) {
+  font-family: var(--ops-serif);
+  font-weight: 500;
+  -webkit-text-stroke: .025em var(--l-gold-ink);
+  paint-order: stroke fill;
+}
+body.spl-chrome :is(.spl-card, .pf-card), body.pf .pf-card {
+  background: #fff;
+  color: var(--l-ink);
+  border-color: var(--l-hair);
+  border-top: 3px solid var(--l-gold);
+}
+body.spl-chrome .spl-nav a.spl-buy-cta, body.spl-chrome .spl-nav a.spl-claim-cta,
+body.spl-chrome a.spl-btn-gold {
+  background: var(--l-gold) !important;
+  color: var(--l-ink) !important;
+  border-color: var(--l-gold-ink);
+}
+body.spl-chrome .spl-nav a.spl-buy-cta:hover, body.spl-chrome .spl-nav a.spl-claim-cta:hover {
+  background: #e4b440 !important;
+}
+body.ops-document { background: #fffdf8; color: #161411; }
+body.ops-document a { color: #75510d; }
+@media (max-width: 46rem) {
+  main.spl-page, main.pf-wrap { width: 100%; max-width: 100%; padding-inline: 1rem; }
+}
+
