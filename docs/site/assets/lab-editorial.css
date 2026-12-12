@@ -65,3 +65,16 @@
   .lab-edition .field-note,.lab-edition .exact-inner {grid-template-columns:1fr;gap:1.4rem}
 }
 @media(forced-colors:active){.lab-edition .ed-button,.lab-edition .collection {border:1px solid ButtonText}}
+
+.lab-edition .frontispiece, .lab-edition .exactness, .lab-edition .pilot-band {
+  border:1px solid var(--lab-cell-edge);
+}
+.lab-edition .frontispiece { margin-block:clamp(.65rem,1.6vw,1.65rem) 0; }
+.lab-edition .field-note { padding-block:clamp(4rem,8.5vw,8.5rem); }
+.lab-edition .collection { margin-top:clamp(.85rem,1.65vw,1.65rem); background:rgb(255 253 247 / 59%); border:1px solid var(--lab-cell-edge); }
+.lab-edition .collection summary { padding:clamp(1rem,2.3vw,2rem); }
+.lab-edition .collection[open] summary, .lab-edition .collection summary:hover { background:rgb(239 235 224 / 72%); }
+.lab-edition .collection-grid { padding:0 clamp(.85rem,2vw,1.75rem) .8rem; }
+.lab-edition .pilot-band { background:rgb(234 226 209 / 73%); }
+.lab-edition .catalog-heading { padding:1rem 0; }
+.lab-edition .receipt { background:rgb(255 253 247 / 78%); border-color:var(--lab-cell-edge); }

@@ -17,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Check desktop and mobile interactions
+        env:
+          LAB_REVIEW_PREVIEWS: '1'
         run: node docs/site/scripts/check-navigation.mjs
       - name: Save viewport previews
         if: ${{ !cancelled() }}

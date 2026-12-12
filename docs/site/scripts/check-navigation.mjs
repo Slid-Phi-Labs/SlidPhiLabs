@@ -57,6 +57,15 @@ try {
   }
   await send("Network.enable");
   await send("Network.setBlockedURLs", { urls:["https://*"] });
+  async function preview(name, width, height) {
+    const capture = await send("Page.captureScreenshot", { format: "jpeg", quality: 78 });
+    await writeFile(path.join(tmp, "lab-homepage-" + name + ".jpg"), Buffer.from(capture.data, "base64"));
+    if (process.env.LAB_REVIEW_PREVIEWS && width !== 320) {
+      const y = await evaluate("scrollY");
+      const small = await send("Page.captureScreenshot", {format:"jpeg", quality:50, clip:{x:0,y,width,height,scale:Math.min(1, 540 / width)}});
+      console.log("LAB_PREVIEW_" + name + "=" + small.data);
+    }
+  }
   for (const [width, height] of [[1440, 900], [390, 844], [320, 700]]) {
     await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
     await send("Page.navigate", { url:origin + "/?viewport=" + width });
@@ -68,8 +77,7 @@ try {
     assert.ok(ready, "homepage artwork loaded at " + width);
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), "page fits " + width);
     await evaluate("document.fonts.ready.then(() => true)");
-    const capture = await send("Page.captureScreenshot", { format:"jpeg", quality:78 });
-    await writeFile(path.join(tmp, "lab-homepage-" + width + ".jpg"), Buffer.from(capture.data, "base64"));
+    await preview(width, width, height);
     if (width < 928) {
       assert.ok(await evaluate("document.querySelector('#lab-primary').hidden"));
       await evaluate("document.querySelector('#lab-mobile-toggle').click()");
@@ -89,6 +97,18 @@ try {
     await key("Escape", 27);
     await evaluate("document.querySelector('.receipt summary').click();document.querySelector('.collection summary').click()");
     assert.ok(await evaluate("document.querySelector('.receipt').open && document.querySelector('.collection').open"));
+    assert.ok(await evaluate("getComputedStyle(document.getElementById('lab-watermark')).position === 'fixed' && getComputedStyle(document.getElementById('lab-frame')).pointerEvents === 'none'"));
+    await evaluate("document.querySelector('#engines').scrollIntoView();document.activeElement?.blur()");
+    assert.ok(await evaluate("document.querySelector('#lab-watermark').getBoundingClientRect().top === 0"));
+    assert.ok(await evaluate("getComputedStyle(document.querySelector('.plate')).backgroundColor.startsWith('rgba(')"));
+    await preview(width + "-catalog", width, height);
+    await send("Page.navigate", {url:origin + "/explore/arn/"});
+    for (let i=0;i<60;i++) {
+      if (await evaluate("location.pathname === '/explore/arn/' && document.readyState === 'complete' && !!document.querySelector('#lab-watermark')")) break;
+      await delay(100);
+    }
+    assert.ok(await evaluate("getComputedStyle(document.querySelector('.hero')).backgroundColor.startsWith('rgba(')"));
+    await preview(width + "-product", width, height);
     console.log("Verified lab artwork, menu, focus, FAQ, receipt and catalog at " + width + "px.");
   }
 } finally {

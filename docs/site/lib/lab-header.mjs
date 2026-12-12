@@ -36,7 +36,7 @@ export const header = `<header id="lab-mast">
   <a class="lab-home" href="https://www.slidphilabs.com/"><img src="/assets/brand/sp-logo-240.png" width="87" height="76" alt="Slid Phi Labs home"></a>
   <button hidden type="button" id="lab-mobile-toggle" aria-expanded="false" aria-controls="lab-primary">Menu</button>
   <nav id="lab-primary" aria-label="Lab navigation">${destinations.map(navItem).join("\n")}</nav>
-</header>`;
+</header><div id="lab-watermark" aria-hidden="true"></div><div id="lab-frame" aria-hidden="true"></div>`;
 const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <form method="dialog" class="faq-close"><button type="submit" aria-label="Close FAQ">Close</button></form>
   <h2 id="lab-faq-title">Slid-LLM / FAQ</h2>
@@ -46,7 +46,7 @@ const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <details><summary>What does a token cost?</summary><p>One lab token is worth $0.01.</p></details>
   <p><a href="/explore/slid-llm/#help-title">All Slid-LLM FAQs</a></p>
 </dialog>`;
-const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=editorial-1"><script defer src="/assets/lab-nav.js?v=editorial-1"></script>';
+const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=editorial-2"><script defer src="/assets/lab-nav.js?v=editorial-2"></script>';
 
 export function renderLabPage(html) {
   if (!/<body\b/i.test(html) || !/<\/head>/i.test(html) || /<meta\b[^>]*http-equiv=["']refresh/i.test(html)) return html;

@@ -13,7 +13,10 @@ if (chatLink && typeof dialog?.showModal === "function") {
     openChat();
   });
   if (new URLSearchParams(location.search).get("chat") === "1") openChat();
-  dialog.addEventListener("close", () => chatLink.focus());
+  dialog.addEventListener("close", () => {
+    const trigger = chatLink.getClientRects().length ? chatLink : document.getElementById("lab-mobile-toggle");
+    trigger?.focus();
+  });
 }
 
 const mast = document.getElementById("lab-mast");
