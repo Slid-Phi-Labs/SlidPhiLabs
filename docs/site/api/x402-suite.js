@@ -207,79 +207,102 @@ async function solanaRpc(rpc, method, params) {
 }
 
 /**
+ * Net amount (raw base units) of `mint` received by `payTo` in a parsed
+ * Solana transaction. Mirrors `solanaReceivedAmount` in x402-products.js
+ * (the checked verifier); duplicated rather than imported because
+ * importing x402-products pulls its whole handler dependency tree
+ * (access-verify, payments-rails) into this route. Same semantics:
+ * only post-minus-pre token-balance increases to the payee count.
+ */
+function solanaReceivedAmount(tx, { payTo, mint }) {
+  const meta = tx && tx.meta;
+  if (!meta || meta.err) return 0n;
+  const keys = ((tx.transaction && tx.transaction.message && tx.transaction.message.accountKeys) || []).map((k) =>
+    typeof k === "string" ? k : k && k.pubkey
+  );
+  const row = (b) => {
+    const acct = keys[b.accountIndex];
+    const isPayee = b.owner === payTo || acct === payTo;
+    return isPayee && b.mint === mint ? BigInt((b.uiTokenAmount && b.uiTokenAmount.amount) || "0") : 0n;
+  };
+  const pre = (meta.preTokenBalances || []).reduce((a, b) => a + row(b), 0n);
+  const post = (meta.postTokenBalances || []).reduce((a, b) => a + row(b), 0n);
+  return post > pre ? post - pre : 0n;
+}
+
+/**
  * Verify payment proof from x402-client:
  * { x402Version, scheme, network, payload: { serializedTransaction } }
- * Broadcast + confirm, then accept.
+ *
+ * Security fix 2026-12-12 (review finding C2): the old verifier never
+ * inspected the transaction (no recipient/mint/amount check — it
+ * returned the EXPECTED amount as if paid), adopted a client-supplied
+ * signature whenever sendTransaction errored, and "optimistically
+ * accepted" after ~6s without confirmation. Now, mirroring the checked
+ * verifier in x402-products.js: confirmed-or-refused, and the fetched
+ * transaction must move >= maxAmountRequired of the configured mint to
+ * payTo. A client signature adopted after a send error is only ever a
+ * candidate: it still has to confirm AND pass the getTransaction
+ * inspection, so a signature for a nonexistent or wrong-payment tx can
+ * never pass. Never accept an unconfirmed payment.
  */
 async function verifySolanaPayment(proof, expected) {
   const { rpc, payTo, asset } = networkConfig();
   if (!payTo) {
     return { ok: false, reason: "X402_PAY_TO not configured on server" };
   }
+  const need = BigInt(expected.maxAmountRequired || "0");
+  if (need <= 0n) return { ok: false, reason: "no amount required for this quote" };
 
   const ser = proof?.payload?.serializedTransaction || proof?.payload?.transaction;
   const sigOnly = proof?.payload?.signature || proof?.payload?.txSignature;
 
-  if (ser) {
-    // send raw if not already on chain
-    let signature;
+  let signature = null;
+  if (ser && !String(ser).startsWith("0x")) {
     try {
       signature = await solanaRpc(rpc, "sendTransaction", [
         ser,
         { encoding: "base64", preflightCommitment: "confirmed", skipPreflight: false },
       ]);
     } catch (e) {
-      // may already be submitted - try extract signature via simulate or re-throw if no sig
-      const msg = String(e.message || e);
-      if (/already|duplicate|been processed/i.test(msg) && sigOnly) {
-        signature = sigOnly;
-      } else if (sigOnly) {
-        signature = sigOnly;
-      } else {
-        // still try confirm path if client only signed
-        return { ok: false, reason: `sendTransaction failed: ${msg}` };
-      }
+      if (!sigOnly) return { ok: false, reason: `sendTransaction failed: ${String(e.message || e)}` };
+      signature = sigOnly;
     }
-
-    // wait confirm (poll)
-    for (let i = 0; i < 12; i++) {
-      const st = await solanaRpc(rpc, "getSignatureStatuses", [[signature], { searchTransactionHistory: true }]);
-      const v = st?.value?.[0];
-      if (v?.confirmationStatus === "confirmed" || v?.confirmationStatus === "finalized") {
-        if (v.err) return { ok: false, reason: "tx failed on chain", signature };
-        return {
-          ok: true,
-          signature,
-          network: expected.network,
-          amount: expected.maxAmountRequired,
-          payTo,
-          asset,
-        };
-      }
-      await new Promise((r) => setTimeout(r, 500));
-    }
-    // optimistic accept if submitted (agentic latency) - still return signature
-    return {
-      ok: true,
-      signature,
-      network: expected.network,
-      amount: expected.maxAmountRequired,
-      payTo,
-      asset,
-      note: "submitted; confirmation pending",
-    };
+  } else if (sigOnly && !String(sigOnly).startsWith("0x")) {
+    signature = sigOnly;
   }
+  if (!signature) return { ok: false, reason: "no serializedTransaction or signature in payment payload" };
 
-  if (sigOnly) {
-    const st = await solanaRpc(rpc, "getSignatureStatuses", [[sigOnly], { searchTransactionHistory: true }]);
+  let confirmed = false;
+  for (let i = 0; i < 12; i++) {
+    const st = await solanaRpc(rpc, "getSignatureStatuses", [[signature], { searchTransactionHistory: true }]);
     const v = st?.value?.[0];
-    if (v && !v.err && (v.confirmationStatus === "confirmed" || v.confirmationStatus === "finalized")) {
-      return { ok: true, signature: sigOnly, network: expected.network, payTo, asset };
+    if (v?.err) return { ok: false, reason: "tx failed on chain", signature };
+    if (v?.confirmationStatus === "confirmed" || v?.confirmationStatus === "finalized") {
+      confirmed = true;
+      break;
     }
-    return { ok: false, reason: "signature not confirmed", signature: sigOnly };
+    await new Promise((r) => setTimeout(r, 500));
   }
+  if (!confirmed) return { ok: false, reason: "confirmation pending; retry with the same signature", signature };
 
-  return { ok: false, reason: "no serializedTransaction or signature in payment payload" };
+  const tx = await solanaRpc(rpc, "getTransaction", [
+    signature,
+    { encoding: "jsonParsed", commitment: "confirmed", maxSupportedTransactionVersion: 0 },
+  ]);
+  if (!tx) return { ok: false, reason: "tx not found", signature };
+  const paid = solanaReceivedAmount(tx, { payTo, mint: asset });
+  if (paid < need) {
+    return { ok: false, reason: `USDC to payTo insufficient: got ${paid} need ${need}`, signature };
+  }
+  return {
+    ok: true,
+    signature,
+    network: expected.network,
+    amount: paid.toString(),
+    payTo,
+    asset,
+  };
 }
 
 async function notionCreate(title, note) {
