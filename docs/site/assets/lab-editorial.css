@@ -78,3 +78,37 @@
 .lab-edition .pilot-band { background:rgb(234 226 209 / 73%); }
 .lab-edition .catalog-heading { padding:1rem 0; }
 .lab-edition .receipt { background:rgb(255 253 247 / 78%); border-color:var(--lab-cell-edge); }
+
+/* Carry the fixed navy identity and gold edged translucent cells through the homepage. */
+.lab-edition { --ink:#f5f2eb; --dark:#071525; --paper:#0a1d32; --gold:#e6c276; color:#f5f2eb; background:#071525; }
+.lab-edition .frontispiece { background:#071525; }
+.lab-edition .frontispiece::after { background:linear-gradient(90deg,rgba(5,17,31,.98) 0%,rgba(5,17,31,.93) 34%,rgba(5,17,31,.72) 48%,rgba(5,17,31,.12) 75%,rgba(5,17,31,.08) 100%); }
+.lab-edition .front-copy .section-signature,.lab-edition .exactness .section-signature { color:#e5c476; }
+.lab-edition .front-lede { color:#edf2f7; }
+.lab-edition .field-note { color:#f6f3eb;background:rgb(8 27 47 / 63%);border:1px solid rgb(198 164 96 / 54%); }
+.lab-edition .field-copy > p:not(.section-signature),.lab-edition .exact-inner p:not(.section-signature),.lab-edition .pilot-inner p:not(.section-signature) { color:#e0e8ef; }
+.lab-edition .ink-link { color:#e6c57b; }
+.lab-edition .receipt { background:rgb(10 30 51 / 82%);border-color:rgb(203 169 100 / 70%); }
+.lab-edition .receipt summary span,.lab-edition .slip { background:rgb(11 30 50 / 88%);color:#f6f3eb; }
+.lab-edition .slip dt,.lab-edition .slip dd,.lab-edition .slip p { color:#e2e9ef; }
+.lab-edition .exactness { background:rgb(8 24 42 / 82%);border:1px solid rgb(190 158 94 / 55%); }
+.lab-edition .run-output { background:rgb(5 17 31 / 86%);border-color:#b89959;color:#f7f3e8; }
+.lab-edition .run-output dl div { border-color:rgb(194 165 102 / 43%); }
+.lab-edition .catalog { color:#f6f3eb; }
+.lab-edition .catalog-heading .section-signature,.lab-edition .collection summary small { color:#d7e0e9; }
+.lab-edition .collection { background:rgb(8 26 45 / 73%);border-color:rgb(194 165 102 / 54%); }
+.lab-edition .collection summary strong { color:#f6f3eb; }
+.lab-edition .collection[open] summary,.lab-edition .collection summary:hover { background:rgb(26 54 82 / 76%); }
+.lab-edition .collection summary::after { color:#e6c276; }
+.lab-edition .collection-grid .plate { background:rgb(13 34 56 / 84%);border-color:rgb(195 163 97 / 58%);color:#e4ebf1; }
+.lab-edition .collection-grid .plate h3 { color:#f8f5ec; }
+.lab-edition .collection-grid .plate .price a,.lab-edition .collection-grid .plate a { color:#e7c779; }
+.lab-edition .pilot-band { background:rgb(12 33 54 / 88%);color:#f8f4ea;border-color:rgb(197 165 101 / 61%); }
+.lab-edition .pilot-band .section-signature { color:#e5c476; }
+.lab-edition .pilot-actions .ed-button { background:#e6c276;color:#071525; }
+.lab-edition footer { background:rgb(5 17 31 / 93%);color:#f5f2eb;border-color:rgb(194 165 102 / 50%); }
+.lab-edition footer a { color:#e6c276; }
+@media(max-width:45rem) {
+ .lab-edition .frontispiece::after { display:block;background:linear-gradient(0deg,#071525 0%,rgba(7,21,37,.82) 40%,rgba(7,21,37,.08) 100%); }
+ .lab-edition .front-art { mask-image:linear-gradient(#000 72%,transparent); }
+}
