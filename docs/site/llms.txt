@@ -19,8 +19,8 @@ There are four public compression doors on one shared method: PCC hosted on our 
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/api/agent | GET /.well-known/mcp/server-card.json | GET /llms.txt
 2. MCP: npx -y @slidphi/spl-pay-per-suite mcp  OR  POST https://www.slidphilabs.com/mcp
-3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-10k"} or {"sku":"arn-team"} or {"sku":"psi-meter"} (PSI engine) or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight.
-4. Humans: Open ArN https://spl-arn.fly.dev | tokens https://www.slidphilabs.com/pay?sku=arn-tokens-10k | PSI engine https://www.slidphilabs.com/pay?sku=psi-meter | CuNi https://www.slidphilabs.com/cuni | Rider https://www.slidphilabs.com/pay?sku=rider-solo
+3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-40"} (ladder: arn-tokens-20/30/40/50/60) or {"sku":"arn-team"} or {"sku":"psi-meter"} (PSI engine) or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight. Ladder: $20=2,100 tokens, $30=3,300, $40=4,600, $50=6,000, $60=7,500. Base rate is 100 tokens per dollar. Each step adds 5 percent.
+4. Humans: Open ArN https://spl-arn.fly.dev | token ladder https://www.slidphilabs.com/pricing#token-ladder | PSI engine https://www.slidphilabs.com/pay?sku=psi-meter | CuNi https://www.slidphilabs.com/cuni | Rider https://www.slidphilabs.com/pay?sku=rider-solo
 4a. Pilot trial: https://www.slidphilabs.com/claim | code SPL-ArN-pilot2026 -> 2,000 lab meter tokens ($20) once per ArN account | redeem POST https://spl-arn.fly.dev/api/tokens/redeem (Bearer) or register with promo_code
 4b. Signup: /signup is browser/human (may return 403 to non-browser clients / bot challenges). Agents use POST /api/auth and x402 - do not treat signup 403 as a downed shop.
 4c. After Stripe pays for Rider, the buyer lands on /rider/claim?session_id=... - the page mints the signed name via POST /api/rider/claim {"session_id"} -> {"ok","jwt","expires_in"}. The SKU comes from Stripe metadata on the session. Credential renders on slidphilabs.com.
@@ -86,9 +86,14 @@ MCP card: 81 tools, 13 catalogs, 55 commerce tools. https://www.slidphilabs.com/
 | unified-grant | 490 | $190 founding for first 10 grants; 3+ products $390 each |
 | acp-certification | 990 | 3 free pilot certifications, assessment criteria published |
 | lab-pass | 899 | Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year | /pay?sku=lab-pass |
-| arn-tokens-1k | 10 | Lab meter tokens | 1 token = $0.01 | /pay?sku=arn-tokens-1k |
-| arn-tokens-10k | 79 | /pay?sku=arn-tokens-10k |
-| arn-tokens-100k | 690 | /pay?sku=arn-tokens-100k |
+| arn-tokens-20 | 20 | 2,100 tokens | 5 percent over the base rate | /pay?sku=arn-tokens-20 |
+| arn-tokens-30 | 30 | 3,300 tokens | 10 percent | /pay?sku=arn-tokens-30 |
+| arn-tokens-40 | 40 | 4,600 tokens | 15 percent | /pay?sku=arn-tokens-40 |
+| arn-tokens-50 | 50 | 6,000 tokens | 20 percent | /pay?sku=arn-tokens-50 |
+| arn-tokens-60 | 60 | 7,500 tokens | 25 percent | /pay?sku=arn-tokens-60 |
+| arn-tokens-1k | 10 | 1,000 tokens | base rate, 100 per dollar | /pay?sku=arn-tokens-1k |
+| arn-tokens-10k | 79 | 10,000 tokens | 2,100 more than 7,900 | /pay?sku=arn-tokens-10k |
+| arn-tokens-100k | 690 | 100,000 tokens | 31,000 more than 69,000 | /pay?sku=arn-tokens-100k |
 x402 resource = same sku via POST /api/x402-products.
 
 ## Discovery (GEO)

@@ -12,8 +12,8 @@
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/api/agent | GET https://www.slidphilabs.com/.well-known/mcp/server-card.json | GET https://www.slidphilabs.com/llms.txt
 2. MCP: npx -y @slidphi/spl-pay-per-suite mcp  OR  POST https://www.slidphilabs.com/mcp
-3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-10k"} or {"sku":"arn-team"} or {"sku":"psi-meter"} or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight.
-4. Humans: https://spl-arn.fly.dev | /pay?sku=arn-tokens-10k | CuNi /cuni | PSI engine /pay?sku=psi-meter | Rider /pay?sku=rider-solo
+3. Buy (agents): POST /api/x402-products {"sku":"arn-tokens-40"} (ladder arn-tokens-20/30/40/50/60) or {"sku":"arn-team"} or {"sku":"psi-meter"} or {"sku":"rider-solo"} -> HTTP 402 accepts[] (USDC on Base) -> pay -> retry with X-PAYMENT -> claim_token / access_url. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight. $20=2,100, $30=3,300, $40=4,600, $50=6,000, $60=7,500. Base rate 100 tokens per dollar.
+4. Humans: https://spl-arn.fly.dev | token ladder https://www.slidphilabs.com/pricing#token-ladder | CuNi /cuni | PSI engine /pay?sku=psi-meter | Rider /pay?sku=rider-solo
 4b. Signup: /signup is browser/human (may return 403 to non-browser clients / bot challenges). Agents use POST /api/auth and x402 - do not treat signup 403 as a downed shop.
 5. PSI: Meter / Org / Embed at /persist | PERsiST on sale ($0.25/session + $1.00/1M saved).
 6. Rider: issue L0-L4; JWKS https://agentrider.fly.dev/.well-known/jwks.json; DMs POST https://agentrider.fly.dev/api/dm with X-Agent-Rider.
@@ -38,9 +38,14 @@
 | pulsar-exception | 490 | unified grant closed embed | /pay?sku=pulsar-exception |
 | cuni-exception | 490 | /pay?sku=cuni-exception |
 | lab-pass | 899 | Chamber year + Rider Solo year + PSI Meter + Warrant |
-| arn-tokens-1k | 10 | lab meter | 1 token = $0.01 | /pay?sku=arn-tokens-1k |
-| arn-tokens-10k | 79 | /pay?sku=arn-tokens-10k |
-| arn-tokens-100k | 690 | /pay?sku=arn-tokens-100k |
+| arn-tokens-20 | 20 | 2,100 tokens | 5 percent | /pay?sku=arn-tokens-20 |
+| arn-tokens-30 | 30 | 3,300 tokens | 10 percent | /pay?sku=arn-tokens-30 |
+| arn-tokens-40 | 40 | 4,600 tokens | 15 percent | /pay?sku=arn-tokens-40 |
+| arn-tokens-50 | 50 | 6,000 tokens | 20 percent | /pay?sku=arn-tokens-50 |
+| arn-tokens-60 | 60 | 7,500 tokens | 25 percent | /pay?sku=arn-tokens-60 |
+| arn-tokens-1k | 10 | 1,000 tokens | base rate | /pay?sku=arn-tokens-1k |
+| arn-tokens-10k | 79 | 10,000 tokens | /pay?sku=arn-tokens-10k |
+| arn-tokens-100k | 690 | 100,000 tokens | /pay?sku=arn-tokens-100k |
 x402 resource = same sku via POST /api/x402-products.
 
 # --- PSI (lead) ---
@@ -90,6 +95,8 @@ GET https://www.slidphilabs.com/warrant
 npx -y @slidphi/json-chamber-mcp
 npx -y @slidphi/spl-pay-per-suite mcp
 GET https://spl-cuni-studio.fly.dev/llms.txt
+GET https://cuni.pro/llms.txt
+GET https://studio-production-29bc900b.up.railway.app/llms.txt
 brew tap ceedot-rock/cuni && brew install cuni
 
 Rate limits: not published in this tree - do not quote a number; the live service may enforce fair use. x402 Base USDC | Stripe https://www.slidphilabs.com/pay

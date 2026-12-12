@@ -147,12 +147,12 @@
     if (!cta || cta.querySelector(".spl-token-meter")) return;
     const meter = document.createElement("a");
     meter.className = "spl-token-meter btn";
-    meter.href = "/pay?sku=arn-tokens-10k";
-    meter.title = "Lab meter tokens - 1 token = $0.01";
+    meter.href = "/pricing#token-ladder";
+    meter.title = "Token ladder: $20 buys 2,100, up to $60 buys 7,500";
     meter.innerHTML = '<span data-spl-token-count>Tokens</span>';
     const buy = document.createElement("a");
     buy.className = "btn btn-primary";
-    buy.href = "/pay?sku=arn-tokens-10k";
+    buy.href = "/pricing#token-ladder";
     buy.textContent = "Buy tokens";
     const claim = document.createElement("a");
     claim.className = "btn";

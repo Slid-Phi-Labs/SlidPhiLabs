@@ -422,22 +422,60 @@
         "note": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,190; PCC out"
       },
       {
+        "sku": "arn-tokens-20",
+        "usd": 20,
+        "tokens": 2100,
+        "human": "/pay?sku=arn-tokens-20",
+        "note": "2,100 lab meter tokens. 5 percent over the base rate."
+      },
+      {
+        "sku": "arn-tokens-30",
+        "usd": 30,
+        "tokens": 3300,
+        "human": "/pay?sku=arn-tokens-30",
+        "note": "3,300 lab meter tokens. 10 percent over the base rate."
+      },
+      {
+        "sku": "arn-tokens-40",
+        "usd": 40,
+        "tokens": 4600,
+        "human": "/pay?sku=arn-tokens-40",
+        "note": "4,600 lab meter tokens. 15 percent over the base rate."
+      },
+      {
+        "sku": "arn-tokens-50",
+        "usd": 50,
+        "tokens": 6000,
+        "human": "/pay?sku=arn-tokens-50",
+        "note": "6,000 lab meter tokens. 20 percent over the base rate."
+      },
+      {
+        "sku": "arn-tokens-60",
+        "usd": 60,
+        "tokens": 7500,
+        "human": "/pay?sku=arn-tokens-60",
+        "note": "7,500 lab meter tokens. 25 percent over the base rate."
+      },
+      {
         "sku": "arn-tokens-1k",
         "usd": 10,
+        "tokens": 1000,
         "human": "/pay?sku=arn-tokens-1k",
-        "note": "Lab meter tokens | 1 = $0.01 | 1,000 tokens"
+        "note": "1,000 lab meter tokens. Base rate, 100 per dollar."
       },
       {
         "sku": "arn-tokens-10k",
         "usd": 79,
+        "tokens": 10000,
         "human": "/pay?sku=arn-tokens-10k",
-        "note": "10,000 lab meter tokens"
+        "note": "10,000 lab meter tokens. 2,100 more than 7,900."
       },
       {
         "sku": "arn-tokens-100k",
         "usd": 690,
+        "tokens": 100000,
         "human": "/pay?sku=arn-tokens-100k",
-        "note": "100,000 lab meter tokens"
+        "note": "100,000 lab meter tokens. 31,000 more than 69,000."
       }
     ],
     "x402_resource": "same sku via POST /api/x402-products",
@@ -451,25 +489,19 @@
     ]
   },
   "token_packs": {
-    "unit": "1 token = $0.01",
+    "unit": "Base rate 100 tokens per dollar. Ladder adds 5 percent at each step from $20 to $60.",
+    "page": "https://www.slidphilabs.com/pricing#token-ladder",
     "skus": [
-      {
-        "sku": "arn-tokens-1k",
-        "usd": 10,
-        "tokens": 1000
-      },
-      {
-        "sku": "arn-tokens-10k",
-        "usd": 79,
-        "tokens": 10000
-      },
-      {
-        "sku": "arn-tokens-100k",
-        "usd": 690,
-        "tokens": 100000
-      }
+      { "sku": "arn-tokens-20", "usd": 20, "tokens": 2100, "extra_pct": 5 },
+      { "sku": "arn-tokens-30", "usd": 30, "tokens": 3300, "extra_pct": 10 },
+      { "sku": "arn-tokens-40", "usd": 40, "tokens": 4600, "extra_pct": 15 },
+      { "sku": "arn-tokens-50", "usd": 50, "tokens": 6000, "extra_pct": 20 },
+      { "sku": "arn-tokens-60", "usd": 60, "tokens": 7500, "extra_pct": 25 },
+      { "sku": "arn-tokens-1k", "usd": 10, "tokens": 1000, "extra_pct": 0 },
+      { "sku": "arn-tokens-10k", "usd": 79, "tokens": 10000, "extra_pct": 26 },
+      { "sku": "arn-tokens-100k", "usd": 690, "tokens": 100000, "extra_pct": 45 }
     ],
-    "note": "Lab meter tokens for seats and ArN OS spend. Buy via /pay?sku= or POST /api/x402-products."
+    "note": "The button count is the credited count. Buy via /pay?sku= or POST /api/x402-products."
   },
   "lead_order": [
     "arn",

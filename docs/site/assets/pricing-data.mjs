@@ -712,7 +712,7 @@ export const PRICING = {
       "unit_of_account": "ARN meter tokens",
       "peg": {
         "usd_cents_per_token": 1,
-        "plain": "1 token = $0.01 at pack price"
+        "plain": "Base rate: 1 token = $0.01 (100 tokens per dollar). The $20-$60 ladder adds 5, 10, 15, 20, then 25 percent more tokens."
       },
       "plans": {
         "builder": {
@@ -752,24 +752,72 @@ export const PRICING = {
           "tokens": 1000,
           "amount_cents": 1000,
           "usd": 10,
+          "extra_pct": 0,
           "stripe": "https://www.slidphilabs.com/pay?sku=arn-tokens-1k",
-          "plain": "1,000 tokens ($10) - exact peg pack."
+          "plain": "1,000 tokens ($10). The base rate. No extra tokens."
+        },
+        "arn-tokens-20": {
+          "sku": "arn-tokens-20",
+          "tokens": 2100,
+          "amount_cents": 2000,
+          "usd": 20,
+          "extra_pct": 5,
+          "stripe": "https://www.slidphilabs.com/pay?sku=arn-tokens-20",
+          "plain": "2,100 tokens ($20). 100 more than the base rate. First ladder step, 5 percent."
+        },
+        "arn-tokens-30": {
+          "sku": "arn-tokens-30",
+          "tokens": 3300,
+          "amount_cents": 3000,
+          "usd": 30,
+          "extra_pct": 10,
+          "stripe": "https://www.slidphilabs.com/pay?sku=arn-tokens-30",
+          "plain": "3,300 tokens ($30). 300 more than the base rate. 10 percent."
+        },
+        "arn-tokens-40": {
+          "sku": "arn-tokens-40",
+          "tokens": 4600,
+          "amount_cents": 4000,
+          "usd": 40,
+          "extra_pct": 15,
+          "stripe": "https://www.slidphilabs.com/pay?sku=arn-tokens-40",
+          "plain": "4,600 tokens ($40). 600 more than the base rate. 15 percent."
+        },
+        "arn-tokens-50": {
+          "sku": "arn-tokens-50",
+          "tokens": 6000,
+          "amount_cents": 5000,
+          "usd": 50,
+          "extra_pct": 20,
+          "stripe": "https://www.slidphilabs.com/pay?sku=arn-tokens-50",
+          "plain": "6,000 tokens ($50). 1,000 more than the base rate. 20 percent."
+        },
+        "arn-tokens-60": {
+          "sku": "arn-tokens-60",
+          "tokens": 7500,
+          "amount_cents": 6000,
+          "usd": 60,
+          "extra_pct": 25,
+          "stripe": "https://www.slidphilabs.com/pay?sku=arn-tokens-60",
+          "plain": "7,500 tokens ($60). 1,500 more than the base rate. Top of the $20-$60 ladder, 25 percent."
         },
         "arn-tokens-10k": {
           "sku": "arn-tokens-10k",
           "tokens": 10000,
           "amount_cents": 7900,
           "usd": 79,
+          "extra_pct": 26,
           "stripe": "https://www.slidphilabs.com/pay?sku=arn-tokens-10k",
-          "plain": "10,000 tokens ($79) promotional vs exact peg."
+          "plain": "10,000 tokens ($79). 2,100 more than 7,900 at the base rate."
         },
         "arn-tokens-100k": {
           "sku": "arn-tokens-100k",
           "tokens": 100000,
           "amount_cents": 69000,
           "usd": 690,
+          "extra_pct": 45,
           "stripe": "https://www.slidphilabs.com/pay?sku=arn-tokens-100k",
-          "plain": "100,000 tokens ($690) promotional vs exact peg."
+          "plain": "100,000 tokens ($690). 31,000 more than 69,000 at the base rate."
         }
       },
       "note": "Identity seats Rider Solo/Team/Fleet ($12/$49/$199) remain separate on /rider. ArN OS seats/packs are distinct SKUs."
