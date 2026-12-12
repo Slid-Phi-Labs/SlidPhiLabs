@@ -52,20 +52,20 @@ test("M5: claim secret is X402_CLAIM_SECRET only — Stripe/restricted/legacy ke
   delete process.env.X402_CLAIM_SECRET;
 });
 
-test("M5: lab auth fails closed without AUTH_SECRET — no LICENSE fallback, no on-disk generation", () => {
+test("M5: lab auth fails closed without AUTH_SECRET — no LICENSE fallback, no on-disk generation", async () => {
   process.env.LICENSE_HMAC_SECRET = "license-shared-secret-long-enough";
-  assert.throws(() => signup({ email: "a@example.com", password: "password123" }), /AUTH_SECRET/);
+  await assert.rejects(() => signup({ email: "a@example.com", password: "password123" }), /AUTH_SECRET/);
   delete process.env.LICENSE_HMAC_SECRET;
   assert.equal(fs.existsSync(path.join(authDir, "auth-secret.txt")), false, "no secret file may be generated");
 
   process.env.AUTH_SECRET = "short";
-  assert.throws(() => signup({ email: "b@example.com", password: "password123" }), /AUTH_SECRET/);
+  await assert.rejects(() => signup({ email: "b@example.com", password: "password123" }), /AUTH_SECRET/);
   delete process.env.AUTH_SECRET;
 
   process.env.AUTH_SECRET = "test-auth-secret-m5-long-enough";
-  const created = signup({ email: "c@example.com", password: "password123" });
+  const created = await signup({ email: "c@example.com", password: "password123" });
   assert.ok(created.token);
-  assert.equal(login({ email: "c@example.com", password: "password123" }).user.email, "c@example.com");
+  assert.equal((await login({ email: "c@example.com", password: "password123" })).user.email, "c@example.com");
   assert.equal(fs.existsSync(path.join(authDir, "auth-secret.txt")), false);
   delete process.env.AUTH_SECRET;
 });

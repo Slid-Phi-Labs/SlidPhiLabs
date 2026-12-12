@@ -414,10 +414,10 @@ async function callTool(name, args = {}, req) {
     };
   }
   if (name === "spl_signup") {
-    return signup({ email: args.email, password: args.password, name: args.name });
+    return await signup({ email: args.email, password: args.password, name: args.name });
   }
   if (name === "spl_agent_key") {
-    return issueAgentKey({ name: args.name || "agent" });
+    return await issueAgentKey({ name: args.name || "agent" });
   }
   if (name === "spl_catalog") {
     const r = await fetch(SITE + "/api/x402-products", { signal: AbortSignal.timeout(12000) });
