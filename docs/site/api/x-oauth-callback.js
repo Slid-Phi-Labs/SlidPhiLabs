@@ -194,8 +194,9 @@ export default async function handler(req, res) {
   const clientId = process.env.X_CLIENT_ID || process.env.X_OAUTH2_CLIENT_ID;
   const clientSecret =
     process.env.X_CLIENT_SECRET || process.env.X_OAUTH2_CLIENT_SECRET;
-  const cookieSecret =
-    process.env.X_OAUTH_COOKIE_SECRET || clientSecret || "slid-phi-oauth-dev";
+  // L6: state is verified ONLY under X_OAUTH_COOKIE_SECRET — no fallback
+  // to the client secret and no hard-coded default (see x-oauth-start.js).
+  const cookieSecret = process.env.X_OAUTH_COOKIE_SECRET || "";
   const autoPost = String(process.env.X_AUTO_POST || "1") !== "0";
   const redir = redirectUri(req);
 
@@ -238,6 +239,15 @@ export default async function handler(req, res) {
       500,
       "Server misconfigured",
       `<p>X_CLIENT_ID / X_CLIENT_SECRET missing on Vercel.</p>`,
+      false
+    );
+  }
+
+  if (!cookieSecret) {
+    return page(
+      500,
+      "Server misconfigured",
+      `<p>X_OAUTH_COOKIE_SECRET missing on the server. Logins are unavailable until it is set.</p>`,
       false
     );
   }
