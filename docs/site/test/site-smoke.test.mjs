@@ -32,7 +32,7 @@ test("homepage introduces ArN, includes the sample receipt and links the catalog
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const home = readFileSync(join(site, "index.html"), "utf8");
   assert.match(home, /We are <span>Agentic Ops<\/span>/);
-  assert.match(home, /<details class="receipt">/);
+  assert.match(home, /<details class="receipt"(?:\s[^>]*)?>/);
   assert.match(home, /id="pricing"/);
   for (const slug of ["atlas", "loops", "explore/arn", "explore/cuni", "explore/slid-llm"]) {
     assert.ok(home.includes('href="/' + slug + '/"'), slug);
