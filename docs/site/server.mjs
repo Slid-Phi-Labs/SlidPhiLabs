@@ -19,6 +19,7 @@ import { stripSeatHeaders } from "./api/lib/verified-seat.mjs";
 import { SECURITY_HEADERS, applySecurityHeaders } from "./api/lib/security-headers.mjs";
 import { isAllowedApiRoute } from "./api/lib/api-route-allowlist.mjs";
 import { readCappedBuffer, readCappedResponse } from "./api/lib/resource-limits.mjs";
+import { isPublicStaticPath, isDeniedStaticBasename } from "./api/lib/static-allowlist.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -245,6 +246,14 @@ function safeJoin(root, rel) {
 }
 
 function sendFile(res, filePath, req) {
+  // M10 defense-in-depth: a denied basename is never served, even if a
+  // caller resolved it through a rewrite. (resolveStatic enforces the
+  // full allowlist; this is the last gate before bytes leave the box.)
+  if (isDeniedStaticBasename(filePath)) {
+    res.writeHead(404, { "Content-Type": "application/json", ...trustHeaders() });
+    res.end(JSON.stringify({ ok: false, error: "not_found" }));
+    return;
+  }
   const ext = path.extname(filePath).toLowerCase();
   const base = path.basename(filePath);
   let type = MIME[ext] || "application/octet-stream";
@@ -477,16 +486,22 @@ async function handleApi(req, res, url) {
 function resolveStatic(pathname) {
   let p = pathname.split("?")[0];
   if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
-  if (REWRITES[p] || REWRITES[p + "/"]) p = REWRITES[p] || REWRITES[p + "/"];
+  // M10: REWRITES targets are intentional publications (e.g. /codex.json
+  // -> /lab/DIVINE_CODEX.json); only the `lab` segment may be bypassed
+  // by a rewrite, and never the basename deny. Every resolved file is
+  // gated by the static allowlist before it is served.
+  const viaRewrite = Boolean(REWRITES[p] || REWRITES[p + "/"]);
+  if (viaRewrite) p = REWRITES[p] || REWRITES[p + "/"];
+  const allowed = (file) => file && isPublicStaticPath(path.relative(ROOT, file), { viaRewrite });
   let file = safeJoin(ROOT, p === "/" ? "index.html" : p.replace(/^\//, ""));
-  if (file && fs.existsSync(file) && fs.statSync(file).isFile()) return file;
+  if (file && fs.existsSync(file) && fs.statSync(file).isFile()) return allowed(file) ? file : null;
   if (file && fs.existsSync(file) && fs.statSync(file).isDirectory()) {
     const idx = path.join(file, "index.html");
-    if (fs.existsSync(idx)) return idx;
+    if (fs.existsSync(idx)) return allowed(idx) ? idx : null;
   }
   if (!p.endsWith(".html") && !p.includes(".")) {
     const html = safeJoin(ROOT, p.replace(/^\//, "") + ".html");
-    if (html && fs.existsSync(html)) return html;
+    if (html && fs.existsSync(html)) return allowed(html) ? html : null;
   }
   return null;
 }
