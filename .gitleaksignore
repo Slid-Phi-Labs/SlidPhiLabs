@@ -1,0 +1,45 @@
+# Gitleaks fingerprints allowlisted Dec 13, 2026 (Corey approved all 37).
+# Triage: 35 false positives (test fixtures, env var names, parameter
+# names, the audited-checks Stripe probe string), 1 public-by-design
+# Cloudflare beacon token (claim.html), and 1 REAL finding:
+# infra/terraform/modules/rds/main.tf @ 70866b7 — literal DB password
+# in public history. Allowlisted here only so CI stays meaningful;
+# treat that password as compromised if it was ever used anywhere.
+# Rotation/rewrite decision remains Corey's (H10-adjacent).
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:.github/workflows/audited-checks.yml:stripe-access-token:60
+9ac9f23f6615a7dc1ff833a7f70c32c02d4252e8:docs/lab-ledger/evidence/S064-failclosed-adapters.json:generic-api-key:17
+9ac9f23f6615a7dc1ff833a7f70c32c02d4252e8:docs/lab-ledger/evidence/S064-failclosed-adapters.json:generic-api-key:18
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/lab-ledger/evidence/S064-failclosed-adapters.json:generic-api-key:17
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/lab-ledger/evidence/S064-failclosed-adapters.json:generic-api-key:18
+83d1358647ff92b50c8dead7a9fe1297ea914e21:docs/site/agents.json:generic-api-key:30
+6bcac832d6d2c4eec2c3c58912ffdee04c3de8c1:docs/site/api/agentic-commerce-drop.test.mjs:generic-api-key:34
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/site/api/agentic-commerce-drop.test.mjs:generic-api-key:34
+6bcac832d6d2c4eec2c3c58912ffdee04c3de8c1:docs/site/api/lib/agentic-commerce-drop.mjs:generic-api-key:43
+6bcac832d6d2c4eec2c3c58912ffdee04c3de8c1:docs/site/api/lib/agentic-commerce-drop.mjs:generic-api-key:48
+6bcac832d6d2c4eec2c3c58912ffdee04c3de8c1:docs/site/api/lib/agentic-commerce-drop.mjs:generic-api-key:110
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/site/api/lib/agentic-commerce-drop.mjs:generic-api-key:43
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/site/api/lib/agentic-commerce-drop.mjs:generic-api-key:48
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/site/api/lib/agentic-commerce-drop.mjs:generic-api-key:112
+af79498ae770c59e4820e15268a28dc1ae00b0f7:docs/site/api/lib/cap-exception.test.mjs:generic-api-key:5
+e1852583a305bea7d325cc168941ff4ed0051db4:docs/site/api/lib/cap-exception.test.mjs:generic-api-key:5
+32cdb0c0050ccc26fd29d198b0ff31b2cc2d9387:docs/site/api/lib/one.test.mjs:generic-api-key:10
+4c3c2dab32ba91f6b76cbcf8286f40cda8703ca5:docs/site/api/lib/product-mcp.mjs:generic-api-key:343
+4c3c2dab32ba91f6b76cbcf8286f40cda8703ca5:docs/site/api/lib/product-mcp.mjs:generic-api-key:351
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/site/api/lib/product-mcp.mjs:generic-api-key:343
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/site/api/lib/product-mcp.mjs:generic-api-key:351
+af79498ae770c59e4820e15268a28dc1ae00b0f7:docs/site/api/lib/trajectory.test.mjs:generic-api-key:5
+af79498ae770c59e4820e15268a28dc1ae00b0f7:docs/site/api/lib/trajectory.test.mjs:generic-api-key:26
+cb9bd18ccaa18c3315acb100b3f9e82cb9785ddf:docs/site/api/lib/trajectory.test.mjs:generic-api-key:26
+e1852583a305bea7d325cc168941ff4ed0051db4:docs/site/api/lib/trajectory.test.mjs:generic-api-key:5
+e1852583a305bea7d325cc168941ff4ed0051db4:docs/site/api/lib/trajectory.test.mjs:generic-api-key:26
+d5eaa76e57992a0ee06932e2c8ae78c5e76bf7fa:docs/site/api/livekit-token.js:generic-api-key:7
+df281ae39cde6c8696d88e68a487a183d550fc22:docs/site/api/livekit-token.js:generic-api-key:7
+c8d7f3dedc352f7ba54fa6c9a3bb47b32d465be8:docs/site/api/security-fixes-2026-11.test.mjs:generic-api-key:12
+3bbddaa7a2c39bdcf30861e089c8458d9dec12fd:docs/site/api/security-review-c2.test.mjs:generic-api-key:19
+3bbddaa7a2c39bdcf30861e089c8458d9dec12fd:docs/site/api/security-review-m3.test.mjs:generic-api-key:22
+3bbddaa7a2c39bdcf30861e089c8458d9dec12fd:docs/site/api/security-review-m8.test.mjs:generic-api-key:149
+9ac9f23f6615a7dc1ff833a7f70c32c02d4252e8:docs/site/claim.html:generic-api-key:49
+9ac9f23f6615a7dc1ff833a7f70c32c02d4252e8:docs/site/pricing.html:generic-api-key:219
+9ac9f23f6615a7dc1ff833a7f70c32c02d4252e8:docs/site/products.html:generic-api-key:190
+2cab4b160f39538b8a38a0f7367768cfff3580b2:docs/slidphiclepedia/pulls.jsonl:sourcegraph-access-token:1031
+70866b794a4c13d10e2d6456aa40f73af86b2bf6:infra/terraform/modules/rds/main.tf:hashicorp-tf-password:10
