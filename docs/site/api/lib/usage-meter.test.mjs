@@ -80,16 +80,19 @@ test("headerless requests share the anon bucket", () => {
   assert.equal(id.via, "anon");
 });
 
-test("IP identity is deterministic, day-scoped, and PII-free", () => {
+test("IP identity is deterministic, persistent (L7: no day reset), and PII-free", () => {
   const req = { headers: { "x-forwarded-for": "203.0.113.7" } };
   const opts = { secret: "s3cr3t-test", day: "2026-01-15" };
   const a = identityFromReq(req, opts);
   const b = identityFromReq(req, opts);
   assert.equal(a.key, b.key);
   assert.equal(a.via, "ip");
-  assert.ok(a.key.startsWith(`${IPHM_PREFIX}2026-01-15:`));
-  assert.match(a.key, /^iph:\d{4}-\d{2}-\d{2}:[0-9a-f]{32}$/);
+  assert.match(a.key, /^iph:[0-9a-f]{32}$/);
   assert.ok(!a.key.includes("203.0.113.7"));
+  // L7: the same IP on a different day maps to the SAME key — the free
+  // allowance no longer resets at midnight.
+  const otherDay = identityFromReq(req, { secret: "s3cr3t-test", day: "2026-01-16" });
+  assert.equal(otherDay.key, a.key);
   const rotated = identityFromReq(req, { secret: "other", day: "2026-01-15" });
   assert.notEqual(rotated.key, a.key);
 });
