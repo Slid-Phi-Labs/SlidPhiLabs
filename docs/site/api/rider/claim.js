@@ -24,6 +24,7 @@ import fs from "node:fs";
 import { lookupBySession, hasAccess } from "../lib/stripe-subscriptions.mjs";
 import path from "node:path";
 import { cleanIp } from "../lib/usage-meter.mjs";
+import { readCappedBuffer } from "../lib/resource-limits.mjs";
 
 const DATA_DIR = process.env.AUTH_DIR || "/data";
 const CLAIMS_FILE = path.join(DATA_DIR, "rider-claims.json");
@@ -78,20 +79,13 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-function readJson(req) {
-  return new Promise((resolve, reject) => {
-    if (req.body != null && typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
-      resolve(req.body);
-      return;
-    }
-    const chunks = [];
-    req.on("data", (c) => chunks.push(c));
-    req.on("end", () => {
-      try { resolve(JSON.parse(Buffer.concat(chunks).toString("utf8"))); }
-      catch (e) { reject(e); }
-    });
-    req.on("error", reject);
-  });
+async function readJson(req) {
+  if (req.body != null && typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
+    return req.body;
+  }
+  // M8: capped body read (1 MB — { session_id, sku } only).
+  const buf = await readCappedBuffer(req, 1024 * 1024);
+  return JSON.parse(buf.toString("utf8"));
 }
 
 const RIDER_HOST = "https://agentrider.fly.dev";
@@ -108,7 +102,10 @@ export default async function handler(req, res) {
 
   let body;
   try { body = await readJson(req); }
-  catch { return json(res, 400, { ok: false, error: "bad_json" }); }
+  catch (e) {
+    if (e && e.code === "body_too_large") return json(res, 413, { ok: false, error: "body_too_large", limit: e.limit });
+    return json(res, 400, { ok: false, error: "bad_json" });
+  }
 
   const sessionId = String(body.session_id || "").trim();
   if (!sessionId) return json(res, 400, { ok: false, error: "session_id_required" });

@@ -2,7 +2,8 @@
  * Hosted engines on this machine: pulsar, PCC.
  */
 import { execFile } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { withChildSlot, readCappedFile } from "./resource-limits.mjs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
@@ -29,14 +30,14 @@ async function withTemp(raw, fn) {
 export async function lbEncode(raw, { timeoutMs = 45_000 } = {}) {
   return withTemp(raw, async (inn, out) => {
     try {
-      await execFileP(lbBin(), ["encode", inn, out], {
+      await withChildSlot(() => execFileP(lbBin(), ["encode", inn, out], {
         timeout: timeoutMs,
         maxBuffer: 16 * 1024 * 1024,
-      });
-      return await readFile(out);
+      }));
+      return await readCappedFile(out);
     } catch (e) {
       const msg = String(e.stderr || e.message || e);
-      if (/expand-or-fail|ENOENT/i.test(msg)) return null;
+      if (/expand-or-fail|ENOENT|child_output_too_large/i.test(msg)) return null;
       if (e.killed || e.signal === "SIGTERM") return null;
       throw e;
     }
@@ -46,14 +47,14 @@ export async function lbEncode(raw, { timeoutMs = 45_000 } = {}) {
 export async function lbAware(raw, { timeoutMs = 45_000 } = {}) {
   return withTemp(raw, async (inn, out) => {
     try {
-      await execFileP(lbBin(), ["aware", inn, out], {
+      await withChildSlot(() => execFileP(lbBin(), ["aware", inn, out], {
         timeout: timeoutMs,
         maxBuffer: 16 * 1024 * 1024,
-      });
-      return await readFile(out);
+      }));
+      return await readCappedFile(out);
     } catch (e) {
       const msg = String(e.stderr || e.message || e);
-      if (/expand-or-fail|ENOENT/i.test(msg)) return null;
+      if (/expand-or-fail|ENOENT|child_output_too_large/i.test(msg)) return null;
       if (e.killed || e.signal === "SIGTERM") return null;
       throw e;
     }
@@ -63,14 +64,14 @@ export async function lbAware(raw, { timeoutMs = 45_000 } = {}) {
 export async function lbDecode(blob, { timeoutMs = 45_000 } = {}) {
   return withTemp(blob, async (inn, out) => {
     try {
-      await execFileP(lbBin(), ["decode", inn, out], {
+      await withChildSlot(() => execFileP(lbBin(), ["decode", inn, out], {
         timeout: timeoutMs,
         maxBuffer: 16 * 1024 * 1024,
-      });
-      return readFile(out);
+      }));
+      return readCappedFile(out);
     } catch (e) {
       const msg = String(e.stderr || e.message || e);
-      if (/expand-or-fail|ENOENT/i.test(msg)) return null;
+      if (/expand-or-fail|ENOENT|child_output_too_large/i.test(msg)) return null;
       if (e.killed || e.signal === "SIGTERM") return null;
       throw e;
     }

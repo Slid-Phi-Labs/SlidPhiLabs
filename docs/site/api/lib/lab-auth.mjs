@@ -2,9 +2,12 @@
  * One lab account for every public product.
  * Email + password. scrypt hash. HMAC JWT. File store ( /data if mounted ).
  */
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 import fs from "node:fs";
 import path from "node:path";
+
+const scryptAsync = promisify(scryptCb);
 
 const ORIGINS = [
   "https://www.slidphilabs.com",
@@ -23,14 +26,16 @@ function dir() {
   return d;
 }
 
+/** M5: one required secret per purpose. AUTH_SECRET only (>=16
+ * chars); no fallback to LICENSE_HMAC_SECRET and no on-disk
+ * generation. Throws when unset/short, so every auth operation
+ * fails closed instead of minting tokens under a generated or
+ * shared secret. Deployments that relied on auth-secret.txt must
+ * set AUTH_SECRET to the existing disk value (or accept re-login). */
 function secret() {
-  const env = (process.env.AUTH_SECRET || process.env.LICENSE_HMAC_SECRET || "").trim();
+  const env = (process.env.AUTH_SECRET || "").trim();
   if (env.length >= 16) return env;
-  const p = path.join(dir(), "auth-secret.txt");
-  if (fs.existsSync(p)) return fs.readFileSync(p, "utf8").trim();
-  const s = randomBytes(32).toString("hex");
-  fs.writeFileSync(p, s, { mode: 0o600 });
-  return s;
+  throw new Error("AUTH_SECRET is not set (16+ characters required); lab auth is disabled until it is set");
 }
 
 function storePath() {
@@ -57,14 +62,17 @@ function b64url(buf) {
     .replace(/\//g, "_");
 }
 
-function hashPass(password, salt) {
+/** M7: async scrypt — the blocking scryptSync ran on every login/
+ * signup attempt on the event loop. Same parameters (32-byte key),
+ * off the hot path via the thread pool. */
+async function hashPass(password, salt) {
   const s = salt || randomBytes(16).toString("hex");
-  const h = scryptSync(password, s, 32).toString("hex");
+  const h = (await scryptAsync(password, s, 32)).toString("hex");
   return { salt: s, hash: h };
 }
 
-function checkPass(password, salt, hash) {
-  const got = scryptSync(password, salt, 32);
+async function checkPass(password, salt, hash) {
+  const got = await scryptAsync(password, salt, 32);
   const want = Buffer.from(hash, "hex");
   return got.length === want.length && timingSafeEqual(got, want);
 }
@@ -105,6 +113,10 @@ export function signToken(user) {
       sub: user.id,
       email: user.email,
       name: user.name,
+      // M7: token version — bumped on password change and revocation,
+      // so outstanding tokens can be killed. Tokens minted before M7
+      // carry no tv and read as version 0.
+      tv: user.token_version || 0,
       exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30,
     })
   );
@@ -120,13 +132,19 @@ export function readToken(tok) {
   try {
     const body = JSON.parse(Buffer.from(p, "base64url").toString("utf8"));
     if (body.exp && body.exp < Math.floor(Date.now() / 1000)) return null;
+    // M7: a token whose version no longer matches the account's was
+    // revoked by a password change or an explicit revoke.
+    const db = load();
+    const user = db.users.find((u) => u.id === body.sub || u.email === body.email);
+    if (!user) return null;
+    if ((body.tv || 0) !== (user.token_version || 0)) return null;
     return body;
   } catch {
     return null;
   }
 }
 
-export function signup({ email, password, name }) {
+export async function signup({ email, password, name }) {
   const e = String(email || "")
     .trim()
     .toLowerCase();
@@ -136,7 +154,7 @@ export function signup({ email, password, name }) {
   if (pw.length < 8) return { error: "password_min_8", status: 400 };
   const db = load();
   if (db.users.some((u) => u.email === e)) return { error: "email_taken", status: 409 };
-  const { salt, hash } = hashPass(pw);
+  const { salt, hash } = await hashPass(pw);
   const user = {
     id: randomBytes(8).toString("hex"),
     email: e,
@@ -150,22 +168,22 @@ export function signup({ email, password, name }) {
   return { user: publicUser(user), token: signToken(user) };
 }
 
-export function login({ email, password }) {
+export async function login({ email, password }) {
   const e = String(email || "")
     .trim()
     .toLowerCase();
   const pw = String(password || "");
   const db = load();
   const user = db.users.find((u) => u.email === e);
-  if (!user || !checkPass(pw, user.salt, user.hash)) return { error: "bad_login", status: 401 };
+  if (!user || !(await checkPass(pw, user.salt, user.hash))) return { error: "bad_login", status: 401 };
   return { user: publicUser(user), token: signToken(user) };
 }
 
-export function issueAgentKey({ name } = {}) {
+export async function issueAgentKey({ name } = {}) {
   const n = String(name || "agent").trim().slice(0, 80) || "agent";
   const id = randomBytes(8).toString("hex");
   const apiKey = "spl_ag_" + randomBytes(20).toString("hex");
-  const { salt, hash } = hashPass(apiKey);
+  const { salt, hash } = await hashPass(apiKey);
   const user = {
     id,
     email: `agent-${id}@agents.slidphilabs.com`,
@@ -187,7 +205,7 @@ export function issueAgentKey({ name } = {}) {
   };
 }
 
-export function changePassword({ email, old_password, new_password, token }) {
+export async function changePassword({ email, old_password, new_password, token }) {
   const pw = String(new_password || "");
   if (pw.length < 8) return { error: "password_min_8", status: 400 };
   const db = load();
@@ -199,17 +217,35 @@ export function changePassword({ email, old_password, new_password, token }) {
   if (!user) {
     const e = String(email || "").trim().toLowerCase();
     user = db.users.find((u) => u.email === e);
-    if (!user || !checkPass(String(old_password || ""), user.salt, user.hash)) {
-      return { error: "bad_login", status: 401 };
-    }
-  } else if (old_password && !checkPass(String(old_password), user.salt, user.hash)) {
+  }
+  // M7: the current password is ALWAYS required — a valid token
+  // alone no longer changes the password (a stolen token must not
+  // lock the owner out of their own account).
+  if (!user || !old_password || !(await checkPass(String(old_password), user.salt, user.hash))) {
     return { error: "bad_login", status: 401 };
   }
-  const { salt, hash } = hashPass(pw);
+  const { salt, hash } = await hashPass(pw);
   user.salt = salt;
   user.hash = hash;
+  // M7: password change revokes every outstanding token.
+  user.token_version = (user.token_version || 0) + 1;
   save(db);
   return { user: publicUser(user), token: signToken(user) };
+}
+
+/** M7: revoke every outstanding token for the Bearer-token holder
+ * (logout). Bumps the account's token version; pre-existing tokens
+ * then fail the version check in readToken. */
+export function revokeTokens(header) {
+  const t = String(header || "").replace(/^Bearer\s+/i, "").trim();
+  const body = readToken(t);
+  if (!body) return { ok: false, error: "need_login", status: 401 };
+  const db = load();
+  const user = db.users.find((u) => u.id === body.sub || u.email === body.email);
+  if (!user) return { ok: false, error: "need_login", status: 401 };
+  user.token_version = (user.token_version || 0) + 1;
+  save(db);
+  return { ok: true, user: publicUser(user) };
 }
 
 export function meFromAuth(header) {

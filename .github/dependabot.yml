@@ -45,3 +45,28 @@ updates:
       codeql:
         patterns:
           - "github/codeql-action"
+  # L10 (security review Dec 12, 2026): Python + Rust coverage. Each
+  # directory below holds a real manifest at its root (requirements.txt
+  # and/or pyproject.toml; Cargo.toml + Cargo.lock). The gid/sca/fixtures
+  # Cargo.toml is test-fixture data for the SCA scanner, not a shipped
+  # package, and is deliberately NOT covered.
+  - package-ecosystem: pip
+    directory: /packages/slid-llm
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /packages/spl-lab-calls
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /packages/trugame-v0.4
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /docs/site/voice-agent
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /lab-board/cuni-parse
+    schedule:
+      interval: weekly

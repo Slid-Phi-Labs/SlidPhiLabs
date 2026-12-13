@@ -1,4 +1,6 @@
 import { fileReceipt } from "../lib/warrant.mjs";
+import { isWarrantPaidSku, verifiedSeat } from "../lib/verified-seat.mjs";
+import { isOwnerClaim } from "../lib/owner-gratis.mjs";
 
 function cors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -29,7 +31,10 @@ export default function handler(req, res) {
   }
   body = body || {};
   const token = String(req.headers["x-agent-warrant"] || body.warrant || body.token || "").trim();
-  const paid = String(req.headers["x-spl-seat"] || "").startsWith("warrant");
+  // H5: paid only from a VERIFIED seat (valid claim or HMAC-signed
+  // seat), never from a bare X-SPL-Seat header.
+  const seat = verifiedSeat(req);
+  const paid = seat.ok && (isOwnerClaim(seat.payload) || isWarrantPaidSku(seat.sku));
   const out = fileReceipt({
     token,
     action: body.action,

@@ -4,6 +4,11 @@
  * Env: NOTION_TOKEN, optional NOTION_GROK_NOTES_DB (default Notes for Grok id)
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
+import { readCappedBuffer } from "./lib/resource-limits.mjs";
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
+
+/** M9: Notion page creation — 10/hour per IP. No captcha exists in-repo (see fix log). */
+const formLimiter = createRateLimiter({ limit: 10, windowMs: 3_600_000 });
 
 import { randomBytes } from "node:crypto";
 
@@ -106,11 +111,18 @@ async function handler(req, res) {
   if (req.method !== "POST") {
     return json(res, 405, { error: "POST only" });
   }
+  const rl = formLimiter.check(clientIp(req));
+  if (!rl.ok) return json(res, 429, { error: "rate_limited", retry_after_ms: rl.retryAfterMs });
 
   try {
-    const chunks = [];
-    for await (const c of req) chunks.push(c);
-    const raw = Buffer.concat(chunks).toString("utf8") || "{}";
+    // M8: capped body read (1 MB — a small form, not a bulk upload).
+    let raw;
+    try {
+      raw = (await readCappedBuffer(req, 1024 * 1024)).toString("utf8") || "{}";
+    } catch (e) {
+      if (e && e.code === "body_too_large") return json(res, 413, { error: "body_too_large", limit: e.limit });
+      throw e;
+    }
     const body = JSON.parse(raw);
 
     const name = String(body.name || "").trim().slice(0, 80);

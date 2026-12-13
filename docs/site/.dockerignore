@@ -16,5 +16,10 @@ assets/intro
 lab/*.log
 lab/*.jsonl
 **/*.tgz
+# H9: keep tests out of the image. The route loader refuses to import
+# them, and the image must not contain them at all.
+**/*.test.js
+**/*.test.mjs
+test/
 # Python LiveKit agent + .venv — not served by the site (browser voice is assets/voice/)
 voice-agent/

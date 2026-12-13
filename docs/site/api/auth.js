@@ -2,7 +2,8 @@
  * POST { action: "signup"|"login", email, password, name? }
  * GET  Authorization: Bearer  -> { user }
  */
-import { cors, signup, login, meFromAuth, issueAgentKey, changePassword, loadUsers, saveUsers, signToken, publicUser } from "./lib/lab-auth.mjs";
+import { cors, signup, login, meFromAuth, issueAgentKey, changePassword, revokeTokens, loadUsers, saveUsers, signToken, publicUser } from "./lib/lab-auth.mjs";
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
 import {
   beginChallenge,
   publicKeyCredentialCreationOptions,
@@ -18,6 +19,16 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+/** M7: per-IP, per-action rate limits on credential attempts
+ * (10/min each). GET /me is token verification only and unmetered. */
+const authLimiters = {
+  login: createRateLimiter({ limit: 10, windowMs: 60_000 }),
+  signup: createRateLimiter({ limit: 10, windowMs: 60_000 }),
+  agent_key: createRateLimiter({ limit: 10, windowMs: 60_000 }),
+  change_password: createRateLimiter({ limit: 10, windowMs: 60_000 }),
+  passkey_login_finish: createRateLimiter({ limit: 10, windowMs: 60_000 }),
+};
+
 export default async function handler(req, res) {
   cors(req, res);
   if (req.method === "OPTIONS") {
@@ -25,8 +36,9 @@ export default async function handler(req, res) {
     return res.end();
   }
   if (req.method === "GET") {
-    const q = (req.query && req.query.token) || "";
-    const user = meFromAuth(req.headers.authorization || (q ? "Bearer " + q : ""));
+    // M7: tokens are accepted in the Authorization header ONLY.
+    // ?token= put bearer tokens in URLs (logs, referrers, history).
+    const user = meFromAuth(req.headers.authorization || "");
     if (!user) return json(res, 401, { ok: false, error: "need_login" });
     return json(res, 200, { ok: true, user });
   }
@@ -41,14 +53,19 @@ export default async function handler(req, res) {
   }
   body = body || {};
   const action = String(body.action || "login");
+  const limiter = authLimiters[action];
+  if (limiter) {
+    const rl = limiter.check(`${action}:${clientIp(req)}`);
+    if (!rl.ok) return json(res, 429, { ok: false, error: "rate_limited", retry_after_ms: rl.retryAfterMs });
+  }
   try {
     if (action === "signup") {
-      const out = signup(body);
+      const out = await signup(body);
       if (out.error) return json(res, out.status || 400, { ok: false, error: out.error });
       return json(res, 201, { ok: true, ...out });
     }
     if (action === "agent_key") {
-      const out = issueAgentKey({ name: body.name });
+      const out = await issueAgentKey({ name: body.name });
       return json(res, 201, { ok: true, ...out });
     }
     if (action === "passkey_register_begin") {
@@ -106,7 +123,7 @@ export default async function handler(req, res) {
     }
     if (action === "change_password") {
       const auth = String(req.headers.authorization || "");
-      const out = changePassword({
+      const out = await changePassword({
         email: body.email,
         old_password: body.old_password,
         new_password: body.new_password,
@@ -115,7 +132,12 @@ export default async function handler(req, res) {
       if (out.error) return json(res, out.status || 400, { ok: false, error: out.error });
       return json(res, 200, { ok: true, ...out });
     }
-    const out = login(body);
+    if (action === "revoke" || action === "logout") {
+      const out = revokeTokens(req.headers.authorization || "");
+      if (!out.ok) return json(res, out.status || 401, { ok: false, error: out.error });
+      return json(res, 200, { ok: true, user: out.user });
+    }
+    const out = await login(body);
     if (out.error) return json(res, out.status || 401, { ok: false, error: out.error });
     return json(res, 200, { ok: true, ...out });
   } catch (e) {

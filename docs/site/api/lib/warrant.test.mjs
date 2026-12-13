@@ -181,10 +181,10 @@ test("pre-spend cap: verify with usd + reserve/settle/release", async () => {
   assert.equal(twice.ok, false);
   assert.equal(twice.reason, "reservation_settled");
 
-  // Release refunds an unsettled reservation.
+  // Release refunds an unsettled reservation (M6: token required).
   const rsv3 = reserveWarrant({ token: issued.token, host: "www.slidphilabs.com", action: "invoke", usd: 0.3 });
   assert.equal(rsv3.ok, true);
-  const rel = releaseReservation(rsv3.reservation.id);
+  const rel = releaseReservation(rsv3.reservation.id, { token: issued.token });
   assert.equal(rel.ok, true);
   assert.equal(rel.warrant.remaining_usd, 0.3);
   assert.equal(rel.warrant.reserved_usd, 0);

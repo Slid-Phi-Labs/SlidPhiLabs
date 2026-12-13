@@ -148,7 +148,7 @@ export function createGovernedDispatcher(deps = {}) {
     catch (e) { dispatchError = text((e && e.message) || e) || "dispatch_failed"; }
 
     if (dispatchError) {
-      if (reservationId) { try { releaseReservation(reservationId); } catch { /* release is best-effort; error stays visible below */ } }
+      if (reservationId) { try { releaseReservation(reservationId, { internal: true }); } catch { /* release is best-effort; error stays visible below */ } }
       const outcome = fileOutcome({ tool, task_id, run_id, agent_id, verdict: "error", input: args, output: dispatchError });
       const trajectory = fileTrajectory({ tool, task_id, agent_id, input_digest, output_digest: digestValue(dispatchError), receipt_id: outcome.receipt && outcome.receipt.id, seal: args.seal_trajectory === true });
       return { ok: false, dispatched: true, error: dispatchError, decision, outcome, trajectory, reservation_id: reservationId, reservation_released: !!reservationId };

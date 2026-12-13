@@ -7,7 +7,9 @@
  *
  * One-time sales: checkout.session.completed (mode=payment) records the sale
  * to the local ledger, deduped by order id (access-verify also records on
- * redirect-back).
+ * redirect-back). H7: checkout.session.async_payment_succeeded records
+ * the sale for ACH/bank-debit checkouts (their completed event is unpaid);
+ * checkout.session.async_payment_failed is acked and records nothing.
  *
  * Subscriptions (0.2.0): checkout.session.completed (mode=subscription),
  * invoice.paid, invoice.payment_failed, customer.subscription.updated and
@@ -21,6 +23,7 @@
  * so one endpoint can accept both the old and the new signing secret during
  * a rotation.
  */
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   verifyStripeSignature,
   extractStripeSale,
@@ -88,9 +91,11 @@ export default async function handler(req, res) {
   }
 
   const obj = (event && event.data && event.data.object) || {};
+  const isSessionEvent =
+    event && (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded");
   const isSubEvent =
     event && SUB_EVENTS.includes(event.type) &&
-    !(event.type === "checkout.session.completed" && obj.mode !== "subscription");
+    !(isSessionEvent && obj.mode !== "subscription");
   if (isSubEvent) {
     try {
       const out = await handleSubscriptionEvent(event);
@@ -102,7 +107,8 @@ export default async function handler(req, res) {
       });
     } catch (e) {
       // 5xx so Stripe retries; the book is never half-written (atomic rename).
-      return json(res, 500, { ok: false, error: String((e && e.message) || "subs_book_error") });
+      // L3: book error text stays server-side; Stripe only needs the 5xx.
+      return json(res, 500, { ok: false, error: "subs_book_error", request_id: logInternal(req, "stripe-webhook", e) });
     }
   }
 

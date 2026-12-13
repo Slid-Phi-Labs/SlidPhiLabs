@@ -16,13 +16,23 @@
  *   X402_DEV_BYPASS      if "1", accept X-PAYMENT-DEV: ok for dry-run (staging only)
  *   NOTION_TOKEN         optional job log
  */
+import { randomBytes } from "node:crypto";
 import "./lib/prod-guard.mjs";
 import { computeQuote } from "./suite-pricing.js";
 import { paidCors } from "./lib/cors.mjs";
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   consumePaymentTx,
   alreadyUsedResponse,
 } from "./lib/x402-spent-ledger.mjs";
+import {
+  issuePaymentReference,
+  verifyPaymentReference,
+  referenceFromProof,
+  txContainsMemo,
+  txInputContainsReference,
+  consumePaymentReference,
+} from "./lib/x402-reference.mjs";
 
 const DB = (
   process.env.NOTION_GROK_NOTES_DB ||
@@ -112,7 +122,7 @@ function centsToRawAmount(cents, decimals) {
   return whole.toString();
 }
 
-function buildAccepts(quote) {
+function buildAccepts(quote, { email } = {}) {
   const sol = networkConfig();
   const base = baseConfig();
   const extra = {
@@ -121,6 +131,16 @@ function buildAccepts(quote) {
     quote: quote.breakdown,
     service: "SPL Pay Per Suite",
     human_checkout: "https://www.slidphilabs.com/pps",
+  };
+  // M3: per-challenge signed references, one per rail (see x402-reference.mjs).
+  const refFor = (network) => {
+    const issued = issuePaymentReference({
+      resource: "spl-pay-per-suite",
+      amount_cents: quote.amount_cents,
+      network,
+      email,
+    });
+    return issued.ok ? issued.token : null;
   };
   const accepts = [];
   if (sol.enabled || sol.payTo) {
@@ -133,7 +153,7 @@ function buildAccepts(quote) {
       resource: "spl-pay-per-suite",
       description: `SPL Pay Per Suite | $${quote.amount_display} | Solana USDC`,
       mimeType: "application/json",
-      extra: { ...extra, chain: "solana" },
+      extra: { ...extra, chain: "solana", reference: refFor(sol.network) },
     });
   }
   if (base.enabled) {
@@ -146,7 +166,7 @@ function buildAccepts(quote) {
       resource: "spl-pay-per-suite",
       description: `SPL Pay Per Suite | $${quote.amount_display} | Base USDC`,
       mimeType: "application/json",
-      extra: { ...extra, chain: "base", eip3009: true },
+      extra: { ...extra, chain: "base", eip3009: true, reference: refFor(base.network) },
     });
   }
   if (!accepts.length) {
@@ -207,79 +227,128 @@ async function solanaRpc(rpc, method, params) {
 }
 
 /**
+ * Net amount (raw base units) of `mint` received by `payTo` in a parsed
+ * Solana transaction. Mirrors `solanaReceivedAmount` in x402-products.js
+ * (the checked verifier); duplicated rather than imported because
+ * importing x402-products pulls its whole handler dependency tree
+ * (access-verify, payments-rails) into this route. Same semantics:
+ * only post-minus-pre token-balance increases to the payee count.
+ */
+function solanaReceivedAmount(tx, { payTo, mint }) {
+  const meta = tx && tx.meta;
+  if (!meta || meta.err) return 0n;
+  const keys = ((tx.transaction && tx.transaction.message && tx.transaction.message.accountKeys) || []).map((k) =>
+    typeof k === "string" ? k : k && k.pubkey
+  );
+  const row = (b) => {
+    const acct = keys[b.accountIndex];
+    const isPayee = b.owner === payTo || acct === payTo;
+    return isPayee && b.mint === mint ? BigInt((b.uiTokenAmount && b.uiTokenAmount.amount) || "0") : 0n;
+  };
+  const pre = (meta.preTokenBalances || []).reduce((a, b) => a + row(b), 0n);
+  const post = (meta.postTokenBalances || []).reduce((a, b) => a + row(b), 0n);
+  return post > pre ? post - pre : 0n;
+}
+
+/**
  * Verify payment proof from x402-client:
  * { x402Version, scheme, network, payload: { serializedTransaction } }
- * Broadcast + confirm, then accept.
+ *
+ * Security fix 2026-12-12 (review finding C2): the old verifier never
+ * inspected the transaction (no recipient/mint/amount check — it
+ * returned the EXPECTED amount as if paid), adopted a client-supplied
+ * signature whenever sendTransaction errored, and "optimistically
+ * accepted" after ~6s without confirmation. Now, mirroring the checked
+ * verifier in x402-products.js: confirmed-or-refused, and the fetched
+ * transaction must move >= maxAmountRequired of the configured mint to
+ * payTo. A client signature adopted after a send error is only ever a
+ * candidate: it still has to confirm AND pass the getTransaction
+ * inspection, so a signature for a nonexistent or wrong-payment tx can
+ * never pass. Never accept an unconfirmed payment.
  */
-async function verifySolanaPayment(proof, expected) {
+async function verifySolanaPayment(proof, expected, { email } = {}) {
   const { rpc, payTo, asset } = networkConfig();
   if (!payTo) {
     return { ok: false, reason: "X402_PAY_TO not configured on server" };
   }
+  const need = BigInt(expected.maxAmountRequired || "0");
+  if (need <= 0n) return { ok: false, reason: "no amount required for this quote" };
 
   const ser = proof?.payload?.serializedTransaction || proof?.payload?.transaction;
   const sigOnly = proof?.payload?.signature || proof?.payload?.txSignature;
 
-  if (ser) {
-    // send raw if not already on chain
-    let signature;
+  let signature = null;
+  let needReference = false;
+  if (ser && !String(ser).startsWith("0x")) {
     try {
       signature = await solanaRpc(rpc, "sendTransaction", [
         ser,
         { encoding: "base64", preflightCommitment: "confirmed", skipPreflight: false },
       ]);
     } catch (e) {
-      // may already be submitted - try extract signature via simulate or re-throw if no sig
-      const msg = String(e.message || e);
-      if (/already|duplicate|been processed/i.test(msg) && sigOnly) {
-        signature = sigOnly;
-      } else if (sigOnly) {
-        signature = sigOnly;
-      } else {
-        // still try confirm path if client only signed
-        return { ok: false, reason: `sendTransaction failed: ${msg}` };
+      // L3: RPC error text stays server-side; the client gets the stable reason code.
+      if (!sigOnly) {
+        console.error("[x402-suite] sendTransaction failed:", String((e && e.message) || e));
+        return { ok: false, reason: "send_transaction_failed" };
       }
+      signature = sigOnly;
+      needReference = true;
     }
+  } else if (sigOnly && !String(sigOnly).startsWith("0x")) {
+    signature = sigOnly;
+    needReference = true;
+  }
+  if (!signature) return { ok: false, reason: "no serializedTransaction or signature in payment payload" };
 
-    // wait confirm (poll)
-    for (let i = 0; i < 12; i++) {
-      const st = await solanaRpc(rpc, "getSignatureStatuses", [[signature], { searchTransactionHistory: true }]);
-      const v = st?.value?.[0];
-      if (v?.confirmationStatus === "confirmed" || v?.confirmationStatus === "finalized") {
-        if (v.err) return { ok: false, reason: "tx failed on chain", signature };
-        return {
-          ok: true,
-          signature,
-          network: expected.network,
-          amount: expected.maxAmountRequired,
-          payTo,
-          asset,
-        };
-      }
-      await new Promise((r) => setTimeout(r, 500));
-    }
-    // optimistic accept if submitted (agentic latency) - still return signature
-    return {
-      ok: true,
-      signature,
+  // M3: signature-only proofs must carry a signed per-challenge
+  // reference whose id appears in a memo (see x402-products.js).
+  let verifiedRef = null;
+  if (needReference) {
+    const refToken = referenceFromProof(proof);
+    if (!refToken) return { ok: false, reason: "payment_reference_required", signature };
+    verifiedRef = verifyPaymentReference(refToken, {
+      resource: expected.resource,
+      amount_cents: Number(expected.extra?.amount_cents) || 0,
       network: expected.network,
-      amount: expected.maxAmountRequired,
-      payTo,
-      asset,
-      note: "submitted; confirmation pending",
-    };
+      email,
+    });
+    if (!verifiedRef.ok) return { ok: false, reason: verifiedRef.reason, signature };
   }
 
-  if (sigOnly) {
-    const st = await solanaRpc(rpc, "getSignatureStatuses", [[sigOnly], { searchTransactionHistory: true }]);
+  let confirmed = false;
+  for (let i = 0; i < 12; i++) {
+    const st = await solanaRpc(rpc, "getSignatureStatuses", [[signature], { searchTransactionHistory: true }]);
     const v = st?.value?.[0];
-    if (v && !v.err && (v.confirmationStatus === "confirmed" || v.confirmationStatus === "finalized")) {
-      return { ok: true, signature: sigOnly, network: expected.network, payTo, asset };
+    if (v?.err) return { ok: false, reason: "tx failed on chain", signature };
+    if (v?.confirmationStatus === "confirmed" || v?.confirmationStatus === "finalized") {
+      confirmed = true;
+      break;
     }
-    return { ok: false, reason: "signature not confirmed", signature: sigOnly };
+    await new Promise((r) => setTimeout(r, 500));
   }
+  if (!confirmed) return { ok: false, reason: "confirmation pending; retry with the same signature", signature };
 
-  return { ok: false, reason: "no serializedTransaction or signature in payment payload" };
+  const tx = await solanaRpc(rpc, "getTransaction", [
+    signature,
+    { encoding: "jsonParsed", commitment: "confirmed", maxSupportedTransactionVersion: 0 },
+  ]);
+  if (!tx) return { ok: false, reason: "tx not found", signature };
+  const paid = solanaReceivedAmount(tx, { payTo, mint: asset });
+  if (paid < need) {
+    return { ok: false, reason: `USDC to payTo insufficient: got ${paid} need ${need}`, signature };
+  }
+  if (verifiedRef && !txContainsMemo(tx, verifiedRef.payload.ref)) {
+    return { ok: false, reason: "payment_reference_missing_from_tx", signature };
+  }
+  return {
+    ok: true,
+    signature,
+    network: expected.network,
+    amount: paid.toString(),
+    payTo,
+    asset,
+    referenceRef: verifiedRef ? verifiedRef.payload.ref : null,
+  };
 }
 
 async function notionCreate(title, note) {
@@ -312,7 +381,8 @@ function jobId() {
     "X402-" +
     Date.now().toString(36).toUpperCase() +
     "-" +
-    Math.random().toString(36).slice(2, 8).toUpperCase()
+    // L2: CSPRNG suffix (L2).
+    randomBytes(4).toString("hex").toUpperCase()
   );
 }
 
@@ -386,7 +456,7 @@ async function ethRpc(rpc, method, params) {
   return data.result;
 }
 
-async function verifyBasePayment(proof, expected) {
+async function verifyBasePayment(proof, expected, { email } = {}) {
   const base = baseConfig();
   if (!base.payTo) return { ok: false, reason: "X402_PAY_TO_BASE not configured" };
   const asset = (expected.asset || base.asset).toLowerCase();
@@ -404,6 +474,17 @@ async function verifyBasePayment(proof, expected) {
   if (!txHash || !String(txHash).startsWith("0x")) {
     return { ok: false, reason: "Base requires payload.transaction tx hash" };
   }
+  // M3: signed per-challenge reference required; its id must appear in
+  // the transaction input data (EIP-3009 nonce).
+  const refToken = referenceFromProof(proof);
+  if (!refToken) return { ok: false, reason: "payment_reference_required", signature: txHash };
+  const verifiedRef = verifyPaymentReference(refToken, {
+    resource: expected.resource,
+    amount_cents: Number(expected.extra?.amount_cents) || 0,
+    network: expected.network,
+    email,
+  });
+  if (!verifiedRef.ok) return { ok: false, reason: verifiedRef.reason, signature: txHash };
   let receipt = null;
   for (let i = 0; i < 8; i++) {
     receipt = await ethRpc(base.rpc, "eth_getTransactionReceipt", [txHash]);
@@ -423,7 +504,11 @@ async function verifyBasePayment(proof, expected) {
   if (paid < need) {
     return { ok: false, reason: `USDC to payTo insufficient: ${paid} < ${need}`, signature: txHash };
   }
-  return { ok: true, signature: txHash, network: BASE_NETWORK, payTo: base.payTo, asset: base.asset };
+  const tx = await ethRpc(base.rpc, "eth_getTransactionByHash", [txHash]).catch(() => null);
+  if (!tx || !txInputContainsReference(tx, verifiedRef.payload.ref)) {
+    return { ok: false, reason: "payment_reference_not_in_tx", signature: txHash };
+  }
+  return { ok: true, signature: txHash, network: BASE_NETWORK, payTo: base.payTo, asset: base.asset, referenceRef: verifiedRef.payload.ref };
 }
 
 function selectAccept(proof, requirements) {
@@ -448,11 +533,11 @@ function selectAccept(proof, requirements) {
   return accepts[0];
 }
 
-async function verifyPayment(proof, requirements) {
+async function verifyPayment(proof, requirements, { email } = {}) {
   const expected = selectAccept(proof, requirements);
   if (!expected) return { ok: false, reason: "no accepts" };
-  if (isBaseNetwork(expected.network)) return verifyBasePayment(proof, expected);
-  return verifySolanaPayment(proof, expected);
+  if (isBaseNetwork(expected.network)) return verifyBasePayment(proof, expected, { email });
+  return verifySolanaPayment(proof, expected, { email });
 }
 
 export default async function handler(req, res) {
@@ -484,7 +569,7 @@ export default async function handler(req, res) {
   const tool = clean(body.tool || product, 40);
 
   const quote = computeQuote({ product, dataClass, op, bytes });
-  const requirements = buildAccepts(quote);
+  const requirements = buildAccepts(quote, { email });
   const accept0 = requirements.accepts?.[0];
   // Either rail is enough to take payment: Solana (X402_PAY_TO) or Base (X402_PAY_TO_BASE).
   const payTo = networkConfig().payTo || (baseConfig().enabled ? baseConfig().payTo : "");
@@ -534,12 +619,12 @@ export default async function handler(req, res) {
       return json(res, 400, { error: "Invalid X-PAYMENT header (expected base64 JSON proof)" });
     }
     try {
-      paymentResult = await verifyPayment(proof, requirements);
+      paymentResult = await verifyPayment(proof, requirements, { email });
     } catch (e) {
       return json(res, 402, {
         ...requirements,
         error: "Payment verification failed",
-        detail: String(e.message || e).slice(0, 300),
+        request_id: logInternal(req, "x402-suite", e),
       });
     }
     if (!paymentResult.ok) {
@@ -563,6 +648,15 @@ export default async function handler(req, res) {
   }
 
   const id = jobId();
+  // M3: consume the per-challenge reference exactly once, before granting.
+  if (paymentResult.referenceRef) {
+    const refSpent = consumePaymentReference(paymentResult.referenceRef, {
+      endpoint: "x402-suite", network: paymentResult.network || null,
+    });
+    if (!refSpent.ok) {
+      return json(res, 409, { ...requirements, error: "Payment already used", reason: refSpent.reason });
+    }
+  }
   const spent = consumePaymentTx(paymentResult.signature, {
     endpoint: "x402-suite",
     ref: id,

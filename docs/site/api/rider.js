@@ -27,6 +27,15 @@ import { existsSync } from "node:fs";
 import { logInternal } from "./lib/http-fail.mjs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { requireAdminToken } from "./lib/admin-auth.mjs";
+import { isOwnerAgent, isOwnerRequest } from "./lib/owner-gratis.mjs";
+import {
+  fetchRiderJwks,
+  jwksFromEnv,
+  riderJwtConfig,
+  riderTokenFromHeaders,
+  verifyRiderJwt,
+} from "./lib/rider-jwt.mjs";
 import {
   issueStandingRider,
   verifyStandingRider,
@@ -76,6 +85,52 @@ const WRITE = new Set([
   "post-stake",
   "slash-stake",
 ]);
+
+function targetRiderId(action, input) {
+  const id = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
+  if (action === "issue-sub") return id(input.parent_rider);
+  if (action === "rotate-key") return id(input.rider_id) || id(input.receipt && input.receipt.next_rider);
+  if (action === "issue-standing") return null;
+  return id(input.rider_id) || id(input.receipt && input.receipt.rider_id);
+}
+
+/**
+ * H4 per-action authorization for WRITE actions. READ actions stay open
+ * (verification lookups and pure calculators). A write is allowed by:
+ *   - the admin token (OPS_ADMIN_TOKEN), or the owner token, or
+ *   - a verified Rider JWT whose subject is the target rider (or the
+ *     owner agent), except slash-stake, which is admin/owner only
+ *     (a rider cannot slash its own or another rider's stake).
+ * Fails closed (503) when neither an admin token nor a verifiable JWT
+ * configuration exists. Returns { ok } or { ok:false, status, error }.
+ */
+async function authorizeWrite(req, input, action) {
+  if (requireAdminToken(req).ok) return { ok: true, via: "admin" };
+  if (isOwnerRequest(req)) return { ok: true, via: "owner" };
+  if (action === "slash-stake") {
+    const admin = requireAdminToken(req);
+    return { ok: false, status: admin.status || 401, error: admin.error || "unauthorized" };
+  }
+  const token = riderTokenFromHeaders(req.headers);
+  if (!token) return { ok: false, status: 401, error: "rider_credential_required" };
+  const cfg = riderJwtConfig();
+  let jwks = jwksFromEnv();
+  if (!jwks) {
+    const fetched = await fetchRiderJwks({ url: cfg.jwksUrl });
+    if (!fetched.ok) return { ok: false, status: 503, error: "rider_jwks_unavailable" };
+    jwks = fetched.jwks;
+  }
+  const v = verifyRiderJwt(token, { jwks, audience: cfg.audience, issuer: cfg.issuer });
+  if (!v.ok) {
+    const unconfigured = ["audience_unconfigured", "issuer_unconfigured", "rider_jwks_unconfigured"].includes(v.reason);
+    return { ok: false, status: unconfigured ? 503 : 401, error: v.reason };
+  }
+  const target = targetRiderId(action, input);
+  if (target && v.agentId !== target && !isOwnerAgent(v.agentId)) {
+    return { ok: false, status: 403, error: "rider_subject_mismatch" };
+  }
+  return { ok: true, via: "rider", agentId: v.agentId };
+}
 
 function makeMemFs() {
   const files = new Map();
@@ -218,6 +273,13 @@ export default async function handler(req, res) {
       READ.has(action) ? "method_not_allowed" : "unknown_action");
   }
   if (!isGet && !isPost) return fail(res, 405, "method_not_allowed");
+
+  // H4: write actions require admin/owner token or a verified Rider JWT
+  // bound to the target rider (slash-stake: admin/owner only).
+  if (WRITE.has(action)) {
+    const auth = await authorizeWrite(req, input, action);
+    if (!auth.ok) return fail(res, auth.status || 401, auth.error);
+  }
 
   const RIDER_ACTIONS = new Set([
     "issue-standing", "verify-standing", "revoke-standing",

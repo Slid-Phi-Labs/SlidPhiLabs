@@ -19,7 +19,7 @@
  * holders of the shared secret only - it is not a public-key signature
  * and is not verifiable by third parties.
  */
-import { createHash, createHmac } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
@@ -47,6 +47,17 @@ export function digestEnvelope({ from_rider, to_rider, offer, nonce }, hashFn) {
   });
   if (typeof hashFn === "function") return hashFn(body);
   return createHash("sha256").update(body).digest("hex");
+}
+
+/** L1: timing-safe HMAC compare, same pattern as admin-auth.mjs /
+ * verified-seat.mjs. timingSafeEqual throws on unequal lengths, so a
+ * length mismatch is a plain refusal, never an exception. The digest
+ * compare above stays a plain `!==`: the digest is public/recomputable
+ * (see the module note), so it is not a secret comparison. */
+function safeEqual(a, b) {
+  const ab = Buffer.from(String(a));
+  const bb = Buffer.from(String(b));
+  return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
 /** HMAC-SHA256 hex of the envelope digest under the sender's secret. */
@@ -222,7 +233,7 @@ export function createMessenger({ store: storeAdapter, storePath, fs, hashFn, ke
       if (useKeys) {
         const secret = secretFor(keys, clean.from_rider);
         if (!secret) return { ok: false, reason: "unknown_rider", rider_id: clean.from_rider };
-        if (envelope.sig !== signDigest(expect, secret)) {
+        if (!safeEqual(envelope.sig, signDigest(expect, secret))) {
           return { ok: false, reason: "bad_signature" };
         }
       }

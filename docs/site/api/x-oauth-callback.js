@@ -3,6 +3,7 @@
  * Exchange code using signed state (no cookie required) -> post amp thread.
  */
 import crypto from "crypto";
+import { applySecurityHeaders, escapeHtml } from "./lib/security-headers.mjs";
 
 const TOKEN_URL = "https://api.twitter.com/2/oauth2/token";
 const ME_URL = "https://api.twitter.com/2/users/me";
@@ -80,7 +81,7 @@ function unsign(token, secret) {
 
 function html(title, body, ok) {
   return `<!DOCTYPE html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>${title}</title>
+<title>${escapeHtml(title)}</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#050b16;color:#eef4fb;padding:40px 20px;max-width:42rem;margin:0 auto;line-height:1.5}
 h1{color:${ok ? "#3ecf8e" : "#ff8a7a"};font-size:1.35rem}
@@ -88,7 +89,7 @@ a{color:#5ef0df}pre{font-family:ui-monospace,monospace;font-size:.78rem;color:#5
 .box{background:#0c1524;border:1px solid rgba(61,214,198,.25);border-radius:12px;padding:14px;margin:12px 0}
 .muted{color:#8fa3b8}
 </style></head><body>
-<h1>${title}</h1>
+<h1>${escapeHtml(title)}</h1>
 ${body}
 <p class="muted"><a href="/api/x-oauth-start">Try again</a> | <a href="/">Home</a> | <a href="https://x.com/slidphilabs">@slidphilabs</a></p>
 </body></html>`;
@@ -184,6 +185,7 @@ async function postTweet(access, text, replyTo) {
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  applySecurityHeaders(res);
   if (req.method !== "GET") {
     res.statusCode = 405;
     return res.end("method_not_allowed");
@@ -192,8 +194,9 @@ export default async function handler(req, res) {
   const clientId = process.env.X_CLIENT_ID || process.env.X_OAUTH2_CLIENT_ID;
   const clientSecret =
     process.env.X_CLIENT_SECRET || process.env.X_OAUTH2_CLIENT_SECRET;
-  const cookieSecret =
-    process.env.X_OAUTH_COOKIE_SECRET || clientSecret || "slid-phi-oauth-dev";
+  // L6: state is verified ONLY under X_OAUTH_COOKIE_SECRET — no fallback
+  // to the client secret and no hard-coded default (see x-oauth-start.js).
+  const cookieSecret = process.env.X_OAUTH_COOKIE_SECRET || "";
   const autoPost = String(process.env.X_AUTO_POST || "1") !== "0";
   const redir = redirectUri(req);
 
@@ -205,6 +208,8 @@ export default async function handler(req, res) {
   const page = (status, title, body, ok) => {
     res.statusCode = status;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
+    // H8: every response carries the security headers (CSP included).
+    applySecurityHeaders(res);
     return res.end(html(title, body, ok));
   };
 
@@ -212,9 +217,9 @@ export default async function handler(req, res) {
     return page(
       400,
       "X denied access",
-      `<div class="box"><p><strong>${oauthErr}</strong></p><p class="muted">${oauthDesc || ""}</p></div>
+      `<div class="box"><p><strong>${escapeHtml(oauthErr)}</strong></p><p class="muted">${escapeHtml(oauthDesc || "")}</p></div>
        <p>Portal must allow Read and write + callback:</p>
-       <pre class="box">${redir}</pre>`,
+       <pre class="box">${escapeHtml(redir)}</pre>`,
       false
     );
   }
@@ -234,6 +239,15 @@ export default async function handler(req, res) {
       500,
       "Server misconfigured",
       `<p>X_CLIENT_ID / X_CLIENT_SECRET missing on Vercel.</p>`,
+      false
+    );
+  }
+
+  if (!cookieSecret) {
+    return page(
+      500,
+      "Server misconfigured",
+      `<p>X_OAUTH_COOKIE_SECRET missing on the server. Logins are unavailable until it is set.</p>`,
       false
     );
   }
@@ -271,9 +285,9 @@ export default async function handler(req, res) {
     return page(
       400,
       "Token exchange failed",
-      `<pre class="box">${String(e.message || e).slice(0, 900)}</pre>
+      `<pre class="box">${escapeHtml(String(e.message || e).slice(0, 900))}</pre>
        <p class="muted">Common: callback URI in portal must be <strong>exactly</strong>:</p>
-       <pre class="box">${redir}</pre>
+       <pre class="box">${escapeHtml(redir)}</pre>
        <p><a href="/api/x-oauth-start">Try again</a> (codes are one-shot).</p>`,
       false
     );
@@ -304,7 +318,7 @@ export default async function handler(req, res) {
   const links = ids
     .map(
       (id, i) =>
-        `<li><a target="_blank" rel="noopener" href="https://x.com/${user.username || "i"}/status/${id}">Post ${i + 1} -></a></li>`
+        `<li><a target="_blank" rel="noopener" href="https://x.com/${escapeHtml(user.username || "i")}/status/${escapeHtml(id)}">Post ${i + 1} -></a></li>`
     )
     .join("");
 
@@ -333,7 +347,7 @@ export default async function handler(req, res) {
     200,
     `Connected @${user.username} - post failed`,
     `<p>Auth worked. Auto-post did not finish.</p>
-     ${postError ? `<pre class="box">${postError}</pre>` : ""}
+     ${postError ? `<pre class="box">${escapeHtml(postError)}</pre>` : ""}
      <p class="muted">Often: Free tier / pay-per-use not enabled for create tweet, or missing tweet.write.</p>
      <p class="muted">Token pack (paste to engineer):</p>
      <pre class="box" style="max-height:8rem;overflow:auto">${pack}</pre>`,

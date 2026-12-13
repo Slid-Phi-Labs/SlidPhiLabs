@@ -6,6 +6,7 @@
  * Returns: packed_b64, meta, keys, publish_delta
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
+import { readCappedBody as readBody } from "./lib/resource-limits.mjs";
 import { usageGate, recordMeteredBytes } from "./lib/usage-meter.mjs";
 import { paidCors } from "./lib/cors.mjs";
 
@@ -29,22 +30,6 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    if (req.body != null && !Buffer.isBuffer(req.body) && typeof req.body === "object") {
-      resolve({ kind: "json", value: req.body });
-      return;
-    }
-    if (Buffer.isBuffer(req.body)) {
-      resolve({ kind: "bin", value: req.body });
-      return;
-    }
-    const chunks = [];
-    req.on("data", (c) => chunks.push(c));
-    req.on("end", () => resolve({ kind: "bin", value: Buffer.concat(chunks) }));
-    req.on("error", reject);
-  });
-}
 
 function parseInput(body) {
   if (body.kind === "json") {
@@ -122,6 +107,7 @@ async function handler(req, res) {
       at: new Date().toISOString(),
     });
   } catch (e) {
+    if (e && e.code === "body_too_large") return json(res, 413, { ok: false, error: "body_too_large", limit: e.limit });
     return json(res, 400, { ok: false, error: String(e.message || e) });
   }
 }

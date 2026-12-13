@@ -9,6 +9,10 @@
  * - no Smart Box, no residual coeffs, no living shard names
  */
 import { createHash, randomUUID } from "node:crypto";
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
+
+/** M9: Notion logging on POST — 10/hour per IP. GET verification is unmetered. */
+const formLimiter = createRateLimiter({ limit: 10, windowMs: 3_600_000 });
 
 const SEED_BYTES = 33;
 const TOKEN_PREFIX = "SPL-JOIN-";
@@ -152,12 +156,16 @@ async function optionalNotionLog({ name, intent, token, enrollment_id }) {
       }),
     });
     if (!r.ok) {
+      // L3: the Notion error body (upstream text) stays server-side.
       const t = await r.text().catch(() => "");
-      return { logged: false, reason: `notion_${r.status}`, detail: t.slice(0, 120) };
+      console.error("[join-work] notion log failed:", r.status, t.slice(0, 200));
+      return { logged: false, reason: `notion_${r.status}` };
     }
     return { logged: true };
   } catch (e) {
-    return { logged: false, reason: String(e.message || e) };
+    // L3: fetch error text stays server-side.
+    console.error("[join-work] notion log error:", String((e && e.message) || e));
+    return { logged: false, reason: "notion_unreachable" };
   }
 }
 
@@ -190,6 +198,8 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     return json(res, 405, { ok: false, error: "method_not_allowed", try: "POST /api/join-work" });
   }
+  const rl = formLimiter.check(clientIp(req));
+  if (!rl.ok) return json(res, 429, { ok: false, error: "rate_limited", retry_after_ms: rl.retryAfterMs });
 
   let body;
   try {

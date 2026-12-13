@@ -8,6 +8,7 @@
 import { withProductBox } from "./lib/spl-box-gate.js";
 import { usageGate, recordMeteredBytes } from "./lib/usage-meter.mjs";
 import { runBenchhaus, BENCHHAUS_VERSION } from "./lib/benchhaus.mjs";
+import { logInternal } from "./lib/http-fail.mjs";
 
 const MAX_SPEC_BYTES = 64 * 1024;
 
@@ -65,7 +66,7 @@ async function handler(req, res) {
   try {
     card = runBenchhaus(spec);
   } catch (e) {
-    return json(res, 500, { ok: false, error: "eval_failed", detail: String((e && e.message) || e).slice(0, 200) });
+    return json(res, 500, { ok: false, error: "eval_failed", request_id: logInternal(req, "eval-card", e) });
   }
   if (!card || card.ok !== true) {
     return json(res, 422, { ok: false, error: (card && (card.reason || card.error)) || "eval_refused", card });

@@ -12,6 +12,10 @@ jobs:
       - name: Install mcp-publisher
         run: |
           curl -fsSL -o pub.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.7/mcp-publisher_linux_amd64.tar.gz
+          # M11: verify the downloaded tool before executing it. SHA-256 of
+          # the v1.8.7 linux_amd64 tarball, confirmed against the release
+          # asset digest and a direct download (7,679,419 bytes) Dec 12, 2026.
+          echo "00b21004149a4ce66f0782508ae4a2bce67d1bea395a8da0bd8028159fb59579  pub.tgz" | sha256sum -c -
           tar xzf pub.tgz
           ./mcp-publisher --help >/dev/null
       - name: Publish suite MCP server

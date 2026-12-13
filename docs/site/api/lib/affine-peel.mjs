@@ -13,7 +13,7 @@
  *   affine_i32 (model_id=3): model_id | start:i64 | step:i64 | flag
  *     | [zlib-9(i32 LE residuals) if flag==0]
  */
-import { inflateSync } from "node:zlib";
+import { inflateCapped } from "./resource-limits.mjs";
 
 export const MODEL_AFFINE_I32 = 3;
 export const KIND_POLY = 4;
@@ -36,7 +36,8 @@ export function emitI32le(vals) {
 }
 
 function unzlib(bytes) {
-  return inflateSync(Buffer.from(bytes));
+  // M8: capped inflate — an unauthenticated compressed payload must not expand unboundedly.
+  return inflateCapped(Buffer.from(bytes));
 }
 
 /** Exact affine: start + i*step (wrapping i64->i32). Returns null if any residual. */

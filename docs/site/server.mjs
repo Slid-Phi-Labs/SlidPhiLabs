@@ -13,7 +13,14 @@ import { readSiteFile } from "./lib/lab-header.mjs";
 import { bootRest, fromRest, fromRestGzip } from "./lib/phi_rest.mjs";
 import { sweep, realFs } from "./api/lib/log-rotate.mjs";
 import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
-import { assessDestination, sitePqDecision, sitePqEnabled } from "./api/lib/pq-sentinels-gate.mjs";
+import { assessDestination, sitePqDecisionAsync, sitePqEnabled } from "./api/lib/pq-sentinels-gate.mjs";
+import { verifyProtectedCredential } from "./api/lib/rider-credential.mjs";
+import { stripSeatHeaders } from "./api/lib/verified-seat.mjs";
+import { SECURITY_HEADERS, applySecurityHeaders } from "./api/lib/security-headers.mjs";
+import { logInternal } from "./api/lib/http-fail.mjs";
+import { isAllowedApiRoute } from "./api/lib/api-route-allowlist.mjs";
+import { readCappedBuffer, readCappedResponse } from "./api/lib/resource-limits.mjs";
+import { isPublicStaticPath, isDeniedStaticBasename } from "./api/lib/static-allowlist.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -48,15 +55,8 @@ const MIME = {
 };
 
 function trustHeaders() {
-  return {
-    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
-    "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "DENY",
-    "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
-    "Content-Security-Policy":
-      "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.slidphilabs.com https://spl-cuni-studio.fly.dev https://agentrider.fly.dev https://l33tsaas.fly.dev https://teachaid.fly.dev https://tru-8guide-ke36mf81.livekit.cloud wss://tru-8guide-ke36mf81.livekit.cloud https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://spl-arn.fly.dev; frame-src 'self' https://spl-slid-llm-well.fly.dev; frame-ancestors 'none'; base-uri 'self'",
-  };
+  // Single source of truth: api/lib/security-headers.mjs (H8).
+  return { ...SECURITY_HEADERS };
 }
 
 /** Clean URL / rewrite map (mirrors vercel.json essentials) */
@@ -247,6 +247,14 @@ function safeJoin(root, rel) {
 }
 
 function sendFile(res, filePath, req) {
+  // M10 defense-in-depth: a denied basename is never served, even if a
+  // caller resolved it through a rewrite. (resolveStatic enforces the
+  // full allowlist; this is the last gate before bytes leave the box.)
+  if (isDeniedStaticBasename(filePath)) {
+    res.writeHead(404, { "Content-Type": "application/json", ...trustHeaders() });
+    res.end(JSON.stringify({ ok: false, error: "not_found" }));
+    return;
+  }
   const ext = path.extname(filePath).toLowerCase();
   const base = path.basename(filePath);
   let type = MIME[ext] || "application/octet-stream";
@@ -366,6 +374,9 @@ function makeRes(nodeRes) {
         for (const [k, v] of Object.entries(this.headers)) {
           try { nodeRes.setHeader(k, v); } catch { /* */ }
         }
+        // H8: every API response carries the security headers, even
+        // when the handler set none. Handler-set values win.
+        try { applySecurityHeaders(nodeRes); } catch { /* */ }
       }
       if (body === undefined || body === null) nodeRes.end();
       else if (Buffer.isBuffer(body)) nodeRes.end(body);
@@ -394,16 +405,25 @@ const handlerCache = new Map();
 async function loadApiHandler(apiPath) {
   let rel = apiPath.replace(/^\/api\/?/, "");
   if (!rel) return null;
+  // H9: explicit route allowlist, checked BEFORE any import. Test files,
+  // lib helpers, dotfiles, and traversal segments are never loaded —
+  // importing a test file executed its tests inside the live server.
+  if (!isAllowedApiRoute(rel)) return null;
+  const apiRoot = path.join(ROOT, "api");
   const candidates = [
     path.join(ROOT, "api", rel + ".js"),
     path.join(ROOT, "api", rel, "index.js"),
   ];
   for (const c of candidates) {
-    if (fs.existsSync(c) && c.startsWith(path.join(ROOT, "api"))) {
+    if (fs.existsSync(c) && c.startsWith(apiRoot + path.sep)) {
       const key = c;
       if (!handlerCache.has(key)) {
         const mod = await import(pathToFileURL(c).href + `?t=${Date.now()}`);
-        handlerCache.set(key, mod.default || mod.handler);
+        const h = mod.default || mod.handler;
+        // Only a function export is a route. Anything else (a pure
+        // module that happens to sit under api/) is not loadable as
+        // a handler and is never cached as one.
+        handlerCache.set(key, typeof h === "function" ? h : null);
       }
       return handlerCache.get(key);
     }
@@ -444,6 +464,11 @@ async function handleApi(req, res, url) {
     body = raw;
   }
   const query = Object.fromEntries(url.searchParams.entries());
+  // H5: strip incoming seat headers at the boundary. Seats are set only
+  // from a verified claim or HMAC check inside the handlers; a caller
+  // header must never reach them. (Owner-token and box headers are not
+  // seat headers and are left alone.)
+  stripSeatHeaders(req.headers);
   // rawBody: exact request bytes (Stripe webhooks must verify HMAC over these).
   const vercelReq = Object.assign(req, { query, body, rawBody: raw, url: url.pathname + url.search });
   const vercelRes = makeRes(res);
@@ -451,10 +476,12 @@ async function handleApi(req, res, url) {
     await handler(vercelReq, vercelRes);
     if (!res.writableEnded && !res.headersSent) vercelRes.end();
   } catch (e) {
-    console.error("[api]", url.pathname, e);
+    // L3: generic client error; the exception (which may carry absolute
+    // paths) goes to the server log only, keyed by request_id.
+    const request_id = logInternal(req, url.pathname, e);
     if (!res.headersSent) {
-      res.writeHead(500, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ ok: false, error: String(e.message || e) }));
+      res.writeHead(500, { "Content-Type": "application/json", ...trustHeaders() });
+      res.end(JSON.stringify({ ok: false, error: "internal", request_id }));
     }
   }
 }
@@ -462,16 +489,22 @@ async function handleApi(req, res, url) {
 function resolveStatic(pathname) {
   let p = pathname.split("?")[0];
   if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
-  if (REWRITES[p] || REWRITES[p + "/"]) p = REWRITES[p] || REWRITES[p + "/"];
+  // M10: REWRITES targets are intentional publications (e.g. /codex.json
+  // -> /lab/DIVINE_CODEX.json); only the `lab` segment may be bypassed
+  // by a rewrite, and never the basename deny. Every resolved file is
+  // gated by the static allowlist before it is served.
+  const viaRewrite = Boolean(REWRITES[p] || REWRITES[p + "/"]);
+  if (viaRewrite) p = REWRITES[p] || REWRITES[p + "/"];
+  const allowed = (file) => file && isPublicStaticPath(path.relative(ROOT, file), { viaRewrite });
   let file = safeJoin(ROOT, p === "/" ? "index.html" : p.replace(/^\//, ""));
-  if (file && fs.existsSync(file) && fs.statSync(file).isFile()) return file;
+  if (file && fs.existsSync(file) && fs.statSync(file).isFile()) return allowed(file) ? file : null;
   if (file && fs.existsSync(file) && fs.statSync(file).isDirectory()) {
     const idx = path.join(file, "index.html");
-    if (fs.existsSync(idx)) return idx;
+    if (fs.existsSync(idx)) return allowed(idx) ? idx : null;
   }
   if (!p.endsWith(".html") && !p.includes(".")) {
     const html = safeJoin(ROOT, p.replace(/^\//, "") + ".html");
-    if (html && fs.existsSync(html)) return html;
+    if (html && fs.existsSync(html)) return allowed(html) ? html : null;
   }
   return null;
 }
@@ -484,6 +517,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(301, {
         Location: "https://www.slidphilabs.com" + url.pathname + url.search,
         "Cache-Control": "no-store",
+        ...trustHeaders(),
       });
       return res.end();
     }
@@ -492,7 +526,7 @@ const server = http.createServer(async (req, res) => {
       "/cuni-studio/": "https://spl-cuni-studio.fly.dev/",
     };
     if (external[url.pathname]) {
-      res.writeHead(302, { Location: external[url.pathname], "Cache-Control": "no-store" });
+      res.writeHead(302, { Location: external[url.pathname], "Cache-Control": "no-store", ...trustHeaders() });
       return res.end();
     }
     // Product subdomains: <product>.slidphilabs.com/ serves that product's
@@ -523,17 +557,23 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(301, {
         Location: "https://www.slidphilabs.com" + gone[p0] + url.search,
         "Cache-Control": "public, max-age=3600",
+        ...trustHeaders(),
       });
       return res.end();
     }
-    const pq = sitePqDecision({
+    // H4: protected paths require a VERIFIED credential (owner token,
+    // valid x402 claim, or verified Rider JWT) — a non-empty header
+    // alone no longer opens them.
+    const pq = await sitePqDecisionAsync({
       path: url.pathname,
       headers: req.headers,
+      verifyCredential: (headers) => verifyProtectedCredential(headers),
     });
     if (pq && pq.ok === false) {
       res.writeHead(403, {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-store",
+        ...trustHeaders(),
       });
       res.end(JSON.stringify({
         ok: false,
@@ -551,9 +591,19 @@ const server = http.createServer(async (req, res) => {
     }
     const tollName = url.pathname.startsWith("/v1/") ? url.pathname.slice(4) : "";
     if (TOLL_TOOLS.includes(tollName)) {
-      const chunks = [];
-      for await (const c of req) chunks.push(c);
-      const raw = Buffer.concat(chunks);
+      // M8: capped request read (the outer 32 MB guard) — the old
+      // code buffered the whole stream with no limit.
+      let raw;
+      try {
+        raw = await readCappedBuffer(req);
+      } catch (e) {
+        if (e && e.code === "body_too_large") {
+          res.writeHead(413, { "Content-Type": "application/json", ...trustHeaders() });
+          res.end(JSON.stringify({ ok: false, error: "body_too_large", limit: e.limit }));
+          return;
+        }
+        throw e;
+      }
       const hopIn = {};
       for (const name of [
         "content-type",
@@ -571,7 +621,7 @@ const server = http.createServer(async (req, res) => {
       if (sitePqEnabled()) {
         const edge = assessDestination(tollDest);
         if (!edge.ok) {
-          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...trustHeaders() });
           res.end(JSON.stringify({ ok: false, error: "egress_blocked", fail_closed: true, module_certificate: null }));
           return;
         }
@@ -585,21 +635,27 @@ const server = http.createServer(async (req, res) => {
           signal: AbortSignal.timeout(90000),
         });
       } catch (err) {
-        res.writeHead(502, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" });
+        res.writeHead(502, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", ...trustHeaders() });
         res.end(JSON.stringify({ ok: false, error: "upstream_unreachable", tool: tollName, detail: String(err.message || err) }));
         return;
       }
-      const buf = Buffer.from(await up.arrayBuffer());
+      // M8: capped upstream response — abort past the cap instead
+      // of buffering an unbounded arrayBuffer().
+      const cappedUp = await readCappedResponse(up, MAX_BODY_BYTES);
+      const buf = cappedUp.ok
+        ? cappedUp.body
+        : Buffer.from(JSON.stringify({ ok: false, error: "payload_too_large", limit: cappedUp.limit }));
       const hop = {
         "Content-Type": up.headers.get("content-type") || "application/json",
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "no-store",
+        ...trustHeaders(),
       };
       for (const name of ["payment-required", "x-payment-required", "payment-response", "x-payment-response"]) {
         const value = up.headers.get(name);
         if (value) hop[name] = value;
       }
-      res.writeHead(up.status, hop);
+      res.writeHead(cappedUp.ok ? up.status : 413, hop);
       res.end(buf);
       return;
     }
@@ -624,6 +680,7 @@ const server = http.createServer(async (req, res) => {
         "Content-Type": "application/json; charset=utf-8",
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "no-store",
+        ...trustHeaders(),
       });
       res.end(JSON.stringify({
         ok: false,
@@ -642,14 +699,24 @@ const server = http.createServer(async (req, res) => {
       if (sitePqEnabled()) {
         const edge = assessDestination(store);
         if (!edge.ok) {
-          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.writeHead(403, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...trustHeaders() });
           res.end(JSON.stringify({ ok: false, error: "egress_blocked", fail_closed: true, module_certificate: null }));
           return;
         }
       }
-      const chunks = [];
-      for await (const c of req) chunks.push(c);
-      const raw = Buffer.concat(chunks);
+      // M8: capped request read + capped upstream response (see the
+      // toll branch above for the same guards).
+      let raw;
+      try {
+        raw = await readCappedBuffer(req);
+      } catch (e) {
+        if (e && e.code === "body_too_large") {
+          res.writeHead(413, { "Content-Type": "application/json", ...trustHeaders() });
+          res.end(JSON.stringify({ ok: false, error: "body_too_large", limit: e.limit }));
+          return;
+        }
+        throw e;
+      }
       const up = await fetch(store + url.pathname, {
         method: req.method,
         headers: {
@@ -660,22 +727,26 @@ const server = http.createServer(async (req, res) => {
         body: req.method === "POST" ? raw : undefined,
         signal: AbortSignal.timeout(90000),
       });
-      const buf = Buffer.from(await up.arrayBuffer());
+      const cappedUp = await readCappedResponse(up, MAX_BODY_BYTES);
+      const buf = cappedUp.ok
+        ? cappedUp.body
+        : Buffer.from(JSON.stringify({ ok: false, error: "payload_too_large", limit: cappedUp.limit }));
       const hop = {
         "Content-Type": up.headers.get("content-type") || "application/json",
         "Access-Control-Allow-Origin": "*",
         ...ncaHeaders(),
+        ...trustHeaders(),
       };
       for (const name of ["payment-required", "x-payment-required", "payment-response", "x-payment-response"]) {
         const value = up.headers.get(name);
         if (value) hop[name] = value;
       }
-      res.writeHead(up.status, hop);
+      res.writeHead(cappedUp.ok ? up.status : 413, hop);
       res.end(buf);
       return;
     }
     if (url.pathname === "/api/version" || url.pathname === "/version") {
-      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store", ...trustHeaders() });
       res.end(JSON.stringify({
         app: process.env.FLY_APP_NAME || "spl-slidphilabs",
         git_sha: process.env.GIT_SHA || null,
@@ -707,12 +778,12 @@ const server = http.createServer(async (req, res) => {
         },
         "health", { ok: true }
       );
-      res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders() });
+      res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders(), ...trustHeaders() });
       res.end(JSON.stringify(body));
       return;
     }
     if (url.pathname === "/api/nca" || url.pathname === "/nca") {
-      res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders() });
+      res.writeHead(200, { "Content-Type": "application/json", ...ncaHeaders(), ...trustHeaders() });
       res.end(JSON.stringify(ncaReport({ point: "status", app: "slidphilabs" })));
       return;
     }
@@ -769,7 +840,7 @@ const server = http.createServer(async (req, res) => {
   } catch (e) {
     console.error(e);
     if (!res.headersSent) {
-      res.writeHead(500, { "Content-Type": "text/plain" });
+      res.writeHead(500, { "Content-Type": "text/plain", ...trustHeaders() });
       res.end("error");
     }
   }

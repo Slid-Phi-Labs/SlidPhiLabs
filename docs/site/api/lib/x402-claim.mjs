@@ -3,7 +3,11 @@
  * spl1.<base64url(payload)>.<base64url(hmac-sha256)>
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
- * Secret: X402_CLAIM_SECRET || STRIPE_SECRET_KEY || STRIPE_RESTRICTED_KEY
+ * Secret: X402_CLAIM_SECRET ONLY — no fallback to any other key
+ * (M5, security review Dec 12, 2026). Claims were previously signed
+ * with the Stripe secret key when X402_CLAIM_SECRET was unset; a
+ * leaked Stripe key must never double as the claim-signing key.
+ * When unset, sign/verify fail closed (claim_secret_missing).
  * TTL: X402_CLAIM_TTL_SEC seconds (default 45 days), read at sign time so
  * operators can tune it without a redeploy. Deterministic apart from iat;
  * offline, no network. Fail-closed envelopes throughout.
@@ -20,14 +24,9 @@ export function claimTtlSec(env = process.env) {
   return Number.isSafeInteger(n) && n > 0 ? n : DEFAULT_TTL_SEC;
 }
 
+/** One required secret per purpose (M5): X402_CLAIM_SECRET only. */
 export function claimSecret() {
-  return (
-    process.env.X402_CLAIM_SECRET ||
-    process.env.STRIPE_SECRET_KEY ||
-    process.env.STRIPE_RESTRICTED_KEY ||
-    process.env.CLAIM_HMAC_SECRET ||
-    ""
-  );
+  return process.env.X402_CLAIM_SECRET || "";
 }
 
 function b64url(buf) {

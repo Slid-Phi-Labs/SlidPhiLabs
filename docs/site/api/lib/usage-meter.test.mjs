@@ -20,6 +20,7 @@ import {
   readUsage,
   recordRefusal,
 } from "./usage-meter.mjs";
+import { signSeat } from "./spl-box-gate.js";
 
 test("day and month keys are UTC calendar slices", () => {
   assert.equal(identityDay(new Date("2026-01-15T12:00:00Z")), "2026-01-15");
@@ -58,12 +59,19 @@ test("cleanIp trusts only the proxy-appended last hop", () => {
 });
 
 test("paid seat header wins without touching IP logic", () => {
+  // H5: only an HMAC-signed seat counts — a bare header is ignored.
+  process.env.SPL_SEAT_SECRET = "h5-fake-seat-secret";
   const id = identityFromReq(
-    { headers: { "x-spl-seat": "pcc", "x-spl-seat-id": "abc" } },
+    { headers: { "x-spl-seat": "pcc", "x-spl-seat-id": "abc", "x-spl-seat-sig": signSeat("pcc", "abc") } },
     { secret: "s3cr3t-test", day: "2026-01-15" },
   );
   assert.equal(id.key, "seat:pcc:abc");
   assert.equal(id.via, "seat");
+  const spoofed = identityFromReq(
+    { headers: { "x-spl-seat": "pcc", "x-spl-seat-id": "abc" } },
+    { secret: "s3cr3t-test", day: "2026-01-15" },
+  );
+  assert.notEqual(spoofed.key, "seat:pcc:abc");
 });
 
 test("headerless requests share the anon bucket", () => {
@@ -72,16 +80,19 @@ test("headerless requests share the anon bucket", () => {
   assert.equal(id.via, "anon");
 });
 
-test("IP identity is deterministic, day-scoped, and PII-free", () => {
+test("IP identity is deterministic, persistent (L7: no day reset), and PII-free", () => {
   const req = { headers: { "x-forwarded-for": "203.0.113.7" } };
   const opts = { secret: "s3cr3t-test", day: "2026-01-15" };
   const a = identityFromReq(req, opts);
   const b = identityFromReq(req, opts);
   assert.equal(a.key, b.key);
   assert.equal(a.via, "ip");
-  assert.ok(a.key.startsWith(`${IPHM_PREFIX}2026-01-15:`));
-  assert.match(a.key, /^iph:\d{4}-\d{2}-\d{2}:[0-9a-f]{32}$/);
+  assert.match(a.key, /^iph:[0-9a-f]{32}$/);
   assert.ok(!a.key.includes("203.0.113.7"));
+  // L7: the same IP on a different day maps to the SAME key — the free
+  // allowance no longer resets at midnight.
+  const otherDay = identityFromReq(req, { secret: "s3cr3t-test", day: "2026-01-16" });
+  assert.equal(otherDay.key, a.key);
   const rotated = identityFromReq(req, { secret: "other", day: "2026-01-15" });
   assert.notEqual(rotated.key, a.key);
 });

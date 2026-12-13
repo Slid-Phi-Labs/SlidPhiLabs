@@ -4,6 +4,7 @@
  * GET returns the server card.
  */
 import { signup, login, issueAgentKey } from "./lib/lab-auth.mjs";
+import { logInternal } from "./lib/http-fail.mjs";
 import { catalogTools, dispatchCatalog } from "./lib/mcp-catalogs.mjs";
 import { computeQuote } from "./suite-pricing.js";
 import { issueWarrant, verifyWarrant, fileReceipt, reserveWarrant, releaseReservation, revokeWarrant, productCard as warrantCard } from "./lib/warrant.mjs";
@@ -211,6 +212,7 @@ export const COMMERCE = [
       type: "object",
       properties: {
         reservation_id: { type: "string", description: "Reservation id returned by spl_warrant_reserve. Required." },
+        warrant: { type: "string", description: "Warrant token the reservation was made against. Required — the reservation id alone cannot release a hold." },
       },
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
@@ -413,10 +415,10 @@ async function callTool(name, args = {}, req) {
     };
   }
   if (name === "spl_signup") {
-    return signup({ email: args.email, password: args.password, name: args.name });
+    return await signup({ email: args.email, password: args.password, name: args.name });
   }
   if (name === "spl_agent_key") {
-    return issueAgentKey({ name: args.name || "agent" });
+    return await issueAgentKey({ name: args.name || "agent" });
   }
   if (name === "spl_catalog") {
     const r = await fetch(SITE + "/api/x402-products", { signal: AbortSignal.timeout(12000) });
@@ -461,7 +463,7 @@ async function callTool(name, args = {}, req) {
     return reserveWarrant({ token: args.warrant, host: args.host, action: args.action, usd: args.usd, idempotency_key: args.idempotency_key });
   }
   if (name === "spl_warrant_release") {
-    return releaseReservation(args.reservation_id || args.reservation);
+    return releaseReservation(args.reservation_id || args.reservation, { token: args.warrant });
   }
   if (name === "spl_warrant_receipt") {
     return fileReceipt({
@@ -510,7 +512,10 @@ async function handleRpc(msg, req) {
         structuredContent: result,
       });
     } catch (e) {
-      return err(id, -32000, e.message || String(e));
+      // L3: tool error text (which may carry paths/upstream messages)
+      // stays server-side; the JSON-RPC client gets a stable code.
+      logInternal(req, "mcp", e);
+      return err(id, -32000, "internal_error");
     }
   }
   if (method === "ping") return ok(id, {});

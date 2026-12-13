@@ -2,6 +2,7 @@
  * POST /api/decompress - inverse of /api/compress (SPLS / pulsar / zeros / legacy SPL1).
  */
 import { decode as splDecode, MAGIC as SPL_MAGIC } from "./lib/spl-codec.mjs";
+import { readCappedBody as readBody } from "./lib/resource-limits.mjs";
 import { paidCors } from "./lib/cors.mjs";
 import { decodeFrame, MAGIC as SPLS } from "./lib/specialist.mjs";
 import { looksPulsar } from "./lib/pulsar-host.mjs";
@@ -23,22 +24,6 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    if (req.body != null && !Buffer.isBuffer(req.body) && typeof req.body === "object") {
-      resolve({ kind: "json", value: req.body });
-      return;
-    }
-    if (Buffer.isBuffer(req.body)) {
-      resolve({ kind: "bin", value: req.body });
-      return;
-    }
-    const chunks = [];
-    req.on("data", (c) => chunks.push(c));
-    req.on("end", () => resolve({ kind: "bin", value: Buffer.concat(chunks) }));
-    req.on("error", reject);
-  });
-}
 
 async function decodeAny(packed) {
   const p = Buffer.from(packed);
@@ -118,6 +103,7 @@ export default async function handler(req, res) {
       at: new Date().toISOString(),
     });
   } catch (e) {
+    if (e && e.code === "body_too_large") return json(res, 413, { ok: false, error: "body_too_large", limit: e.limit });
     const error = String(e.message || e);
     if (error === "pcc_archive") {
       return json(res, 400, { ok: false, error, hint: "POST /api/unarchive", ext: ".pcc" });

@@ -3,6 +3,7 @@
  * PPP checkout - POST /api/ppp-checkout
  * First 1 GB free once per address (lifetime). Then $0.25/GB (bulk $0.20/GB), min $0.25 -> Stripe Checkout.
  */
+import { randomBytes } from "node:crypto";
 import { computeQuote } from "./suite-pricing.js";
 
 const PPP_PAYMENT_LINK =
@@ -47,7 +48,11 @@ async function createCheckoutSession({ amountCents, quote, email, origin }) {
       email,
       origin,
       metadata: {
-        product: quote.breakdown.product,
+        // M1: the metered product is server-side, never client-chosen.
+        // The client-supplied `product` only labels the quote; writing it
+        // into Stripe metadata let access-verify grant that SKU for a
+        // metered (50-cent) payment. Metadata always says "ppp".
+        product: "ppp",
         op: quote.breakdown.op,
         data_class: quote.breakdown.data_class,
         bytes: String(quote.breakdown.bytes),
@@ -89,7 +94,7 @@ async function createCheckoutSession({ amountCents, quote, email, origin }) {
     "afterpay_clearpay",
   ].forEach((m, i) => params.set(`payment_method_types[${i}]`, m));
   params.set("metadata[sku]", "ppp");
-  params.set("metadata[product]", quote.breakdown.product);
+  params.set("metadata[product]", "ppp"); // M1: server-side meter product, never client-chosen
   params.set("metadata[op]", quote.breakdown.op);
   params.set("metadata[data_class]", quote.breakdown.data_class);
   params.set("metadata[bytes]", String(quote.breakdown.bytes));
@@ -144,11 +149,9 @@ export default async function handler(req, res) {
 
   // Free showcase - no Stripe
   if (quote.free || quote.amount_cents === 0) {
-    const token =
-      "free_" +
-      Date.now().toString(36) +
-      "_" +
-      Math.random().toString(36).slice(2, 10);
+    // L2: free-access token from a CSPRNG, not a non-cryptographic PRNG (the token is
+    // carried in an access URL, so guessing it must be infeasible).
+    const token = "free_" + randomBytes(16).toString("hex");
     return json(res, 200, {
       ok: true,
       mode: "free_showcase",

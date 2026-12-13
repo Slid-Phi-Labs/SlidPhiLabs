@@ -3,9 +3,14 @@
  * SPL Pay Per Suite job intake - after payment, customer submits project metadata (+ optional small sample).
  * Logs to Notion Notes when NOTION_TOKEN is set. Does not run private engines.
  */
+import { randomBytes } from "node:crypto";
 import { withProductBox } from "./lib/spl-box-gate.js";
 
 import { siosJob } from "./lib/sios-cell.mjs";
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
+
+/** M9: Notion page creation — 10/hour per IP. No captcha exists in-repo (see fix log). */
+const formLimiter = createRateLimiter({ limit: 10, windowMs: 3_600_000 });
 
 const DB = (
   process.env.NOTION_GROK_NOTES_DB ||
@@ -40,7 +45,8 @@ function jobId() {
     "PPP-" +
     Date.now().toString(36).toUpperCase() +
     "-" +
-    Math.random().toString(36).slice(2, 8).toUpperCase()
+    // L2: CSPRNG suffix (L2).
+    randomBytes(4).toString("hex").toUpperCase()
   );
 }
 
@@ -81,6 +87,8 @@ async function handler(req, res) {
   if (req.method !== "POST") {
     return json(res, 405, { error: "Method not allowed" });
   }
+  const rl = formLimiter.check(clientIp(req));
+  if (!rl.ok) return json(res, 429, { error: "rate_limited", retry_after_ms: rl.retryAfterMs });
 
   let body = req.body;
   if (typeof body === "string") {

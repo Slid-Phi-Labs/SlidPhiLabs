@@ -5,6 +5,9 @@ on:
       confirm:
         description: 'Type UNPUBLISH to confirm'
         required: true
+permissions:
+  contents: read
+
 jobs:
   unpublish:
     if: github.event.inputs.confirm == 'UNPUBLISH'

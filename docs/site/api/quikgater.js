@@ -14,7 +14,10 @@ export async function ping(url, init) {
     const r = await fetch(url, { ...init, signal: ac.signal, redirect: "manual" });
     return { ok: r.status < 500, status: r.status };
   } catch (e) {
-    return { ok: false, error: String(e.message || e) };
+    // L3: fetch error text (host/path detail) stays server-side; the
+    // public status page reports only reachability.
+    console.error("[quikgater] ping failed:", url, String((e && e.message) || e));
+    return { ok: false, error: "unreachable" };
   } finally {
     clearTimeout(t);
   }

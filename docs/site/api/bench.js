@@ -13,6 +13,7 @@ import { withProductBox } from "./lib/spl-box-gate.js";
 import { usageGate, recordMeteredBytes } from "./lib/usage-meter.mjs";
 import { logInternal } from "./lib/http-fail.mjs";
 import { paidCors } from "./lib/cors.mjs";
+import { readCappedBuffer } from "./lib/resource-limits.mjs";
 
 import zlib from "zlib";
 import fs from "fs";
@@ -445,17 +446,23 @@ async function handler(req, res) {
     return res.end(JSON.stringify({ error: "GET or POST" }));
   }
 
-  // Parse JSON body for POST if needed
+  // Parse JSON body for POST if needed (M8: capped at 1 MB — bench
+  // options are small JSON; an unbounded read is not needed).
   if (
     req.method === "POST" &&
     !req.body &&
     (req.headers["content-type"] || "").includes("json")
   ) {
-    const chunks = [];
-    for await (const c of req) chunks.push(c);
     try {
-      req.body = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
-    } catch {
+      const raw = await readCappedBuffer(req, 1024 * 1024);
+      req.body = JSON.parse(raw.toString("utf8") || "{}");
+    } catch (e) {
+      if (e && e.code === "body_too_large") {
+        res.statusCode = 413;
+        res.setHeader("content-type", "application/json");
+        res.end(JSON.stringify({ ok: false, error: "body_too_large", limit: e.limit }));
+        return;
+      }
       req.body = {};
     }
   }

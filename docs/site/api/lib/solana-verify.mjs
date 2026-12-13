@@ -134,7 +134,9 @@ export async function verifyReceipt({ signature, expected } = {}, adapters = {})
   try {
     tx = await adapters.getTransaction(sig);
   } catch (e) {
-    return fail("verifier_failed", { detail: String((e && e.message) || e) });
+    // L3: RPC error text is logged server-side only.
+    console.error("[solana-verify] getTransaction failed:", String((e && e.message) || e));
+    return fail("verifier_failed", { detail: "upstream_rpc_error" });
   }
   if (!tx || typeof tx !== "object") return fail("tx_not_found", { signature: sig });
   if (tx.err != null && tx.err !== undefined) return fail("tx_failed", { signature: sig });
@@ -184,7 +186,9 @@ export function verifyReceiptSync({ signature, expected } = {}, adapters = {}) {
   try {
     tx = adapters.getTransactionSync(sig);
   } catch (e) {
-    return fail("verifier_failed", { detail: String((e && e.message) || e) });
+    // L3: RPC error text is logged server-side only.
+    console.error("[solana-verify] getTransactionSync failed:", String((e && e.message) || e));
+    return fail("verifier_failed", { detail: "upstream_rpc_error" });
   }
   if (!tx || typeof tx !== "object") return fail("tx_not_found", { signature: sig });
   const transfers = extractTransfers(tx);

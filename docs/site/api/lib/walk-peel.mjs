@@ -15,7 +15,8 @@
  *
  * LCG uses 32-bit mul (Math.imul) - plain JS `*` is NOT bit-exact on fixtures.
  */
-import { deflateSync, inflateSync } from "node:zlib";
+import { deflateSync } from "node:zlib";
+import { inflateCapped } from "./resource-limits.mjs";
 
 export const MODEL_WALK_D1 = 5;
 export const MODEL_WALK_LCG = 6;
@@ -58,7 +59,8 @@ function zlib9(bytes) {
 }
 
 function unzlib(bytes) {
-  return inflateSync(Buffer.from(bytes));
+  // M8: capped inflate — an unauthenticated compressed payload must not expand unboundedly.
+  return inflateCapped(Buffer.from(bytes));
 }
 
 function bitpackSigns(signs) {

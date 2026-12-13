@@ -2,7 +2,8 @@
  * TG8 pack - same frame as packages/trugame (MAGIC TG8\\x01).
  * Node zlib residual; bit-exact within this packer.
  */
-import { deflateSync, inflateSync } from "node:zlib";
+import { deflateSync } from "node:zlib";
+import { inflateCapped, decompressCapBytes } from "../resource-limits.mjs";
 
 export const MAGIC = new Uint8Array([0x54, 0x47, 0x38, 0x01]); // TG8\x01
 const T_ZERO = 0x00;
@@ -65,7 +66,7 @@ export function tg8Decompress(blob) {
     u8[1] === MAGIC[1] &&
     u8[2] === MAGIC[2] &&
     u8[3] === MAGIC[3];
-  if (!isMagic) return inflateSync(u8);
+  if (!isMagic) return inflateCapped(u8); // M8: capped inflate
   const flags = u8[4];
   const packedLen = readU32le(u8, 9);
   const payload = u8.subarray(13, 13 + packedLen);
@@ -73,12 +74,14 @@ export function tg8Decompress(blob) {
   const chunks = [];
   if (flags & 0x01) {
     if (payload[off] !== T_ZERO) throw new Error("bad T_ZERO");
-    chunks.push(new Uint8Array(readU32le(payload, off + 1)));
+    const zeroLen = readU32le(payload, off + 1);
+    if (zeroLen > decompressCapBytes()) throw new Error("decompress_output_too_large"); // M8: declared-length allocation guard
+    chunks.push(new Uint8Array(zeroLen));
     off += 8;
   }
   if (flags & 0x02) {
     const body = payload.subarray(off);
-    if (body.length) chunks.push(inflateSync(body));
+    if (body.length) chunks.push(inflateCapped(body));
   } else {
     chunks.push(payload.subarray(off));
   }

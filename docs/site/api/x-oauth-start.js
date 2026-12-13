@@ -42,15 +42,17 @@ export default async function handler(req, res) {
   }
 
   const clientId = process.env.X_CLIENT_ID || process.env.X_OAUTH2_CLIENT_ID;
-  const cookieSecret =
-    process.env.X_OAUTH_COOKIE_SECRET ||
-    process.env.X_CLIENT_SECRET ||
-    "slid-phi-oauth-dev";
+  // L6: the state-signing secret comes from X_OAUTH_COOKIE_SECRET ONLY.
+  // The old fallbacks (the client secret, then the hard-coded
+  // "slid-phi-oauth-dev" string) are removed — fail closed when unset,
+  // never invent a default. A leaked client secret must not forge state,
+  // and a hard-coded secret is public knowledge in a public repo.
+  const cookieSecret = process.env.X_OAUTH_COOKIE_SECRET || "";
 
-  if (!clientId) {
+  if (!clientId || !cookieSecret) {
     res.statusCode = 500;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
-    logInternal(req, "x-oauth-start", new Error("X_CLIENT_ID missing"));
+    logInternal(req, "x-oauth-start", new Error(!clientId ? "X_CLIENT_ID missing" : "X_OAUTH_COOKIE_SECRET missing"));
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     return res.end(JSON.stringify({ ok: false, error: "oauth_unavailable" }));
   }

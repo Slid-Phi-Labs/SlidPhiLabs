@@ -8,6 +8,7 @@
  * trialing or past_due AND access_until is still in the future.
  *
  *   checkout.session.completed (mode=subscription) -> grant (provisional, one interval)
+ *   checkout.session.async_payment_succeeded (mode=subscription) -> same grant (H7: ACH)
  *   invoice.paid                                   -> extend access to the paid period end
  *   invoice.payment_failed                         -> past_due, access runs to the paid period end
  *   customer.subscription.updated                  -> status + period end; ended states revoke
@@ -25,6 +26,7 @@ import { dirname } from "node:path";
 export const STRIPE_SUBS_VERSION = "0.1.0";
 export const SUB_EVENTS = [
   "checkout.session.completed",
+  "checkout.session.async_payment_succeeded",
   "invoice.paid",
   "invoice.payment_failed",
   "customer.subscription.updated",
@@ -138,7 +140,7 @@ export function applyStripeEvent(book, event, { nowSec = Math.floor(Date.now() /
   const o = (event.data && event.data.object) || {};
   let out = { changed: false, action: "ignored" };
 
-  if (event.type === "checkout.session.completed") {
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     if (o.mode !== "subscription") return { changed: false, action: "not_subscription" };
     const subId = idOf(o.subscription);
     if (!subId) return { changed: false, action: "no_subscription" };

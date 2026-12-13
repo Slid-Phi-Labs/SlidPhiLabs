@@ -18,9 +18,10 @@
  *   X402_ASSET_BASE    Base USDC (default Circle mainnet)
  *   X402_NETWORK       solana-mainnet-beta (default)
  *   SOLANA_RPC_URL, BASE_RPC_URL, X402_DEV_BYPASS
- *   X402_CLAIM_SECRET  optional HMAC for Access claim (falls back to STRIPE_* keys)
+ *   X402_CLAIM_SECRET  required HMAC for Access claim (no fallback; M5)
  */
 
+import { randomBytes } from "node:crypto";
 import "./lib/prod-guard.mjs";
 import { signClaim } from "./lib/x402-claim.mjs";
 import { paidCors } from "./lib/cors.mjs";
@@ -30,9 +31,18 @@ import {
   alreadyUsedResponse,
 } from "./lib/x402-spent-ledger.mjs";
 import {
+  issuePaymentReference,
+  verifyPaymentReference,
+  referenceFromProof,
+  txContainsMemo,
+  txInputContainsReference,
+  consumePaymentReference,
+} from "./lib/x402-reference.mjs";
+import {
   buildDeliverable,
   normalizeSku as accessNormalizeSku,
 } from "./access-verify.js";
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   PRODUCT_CATALOG as CATALOG,
   SKU_ALIASES as ALIASES,
@@ -186,10 +196,22 @@ function publicProduct(sku) {
   return out;
 }
 
-function buildAccepts(sku) {
+function buildAccepts(sku, { email } = {}) {
   const p = CATALOG[sku];
   const sol = solanaConfig();
   const base = baseConfig();
+  // M3: each accept carries its own signed per-challenge reference,
+  // bound to resource + amount + network + buyer email. The payer
+  // must carry the reference id on chain (memo / EIP-3009 nonce).
+  const refFor = (network) => {
+    const issued = issuePaymentReference({
+      resource: `spl-product:${sku}`,
+      amount_cents: p.amount_cents,
+      network,
+      email,
+    });
+    return issued.ok ? issued.token : null;
+  };
   const extra = {
     sku,
     name: p.name,
@@ -212,7 +234,7 @@ function buildAccepts(sku) {
       resource: `spl-product:${sku}`,
       description: `${p.name} | $${(p.amount_cents / 100).toFixed(2)} | Solana USDC | Slid Phi Labs`,
       mimeType: "application/json",
-      extra: { ...extra, chain: "solana" },
+      extra: { ...extra, chain: "solana", reference: refFor(sol.network) },
     });
   }
   if (base.enabled) {
@@ -225,7 +247,7 @@ function buildAccepts(sku) {
       resource: `spl-product:${sku}`,
       description: `${p.name} | $${(p.amount_cents / 100).toFixed(2)} | Base USDC | Slid Phi Labs`,
       mimeType: "application/json",
-      extra: { ...extra, chain: "base", eip3009: true },
+      extra: { ...extra, chain: "base", eip3009: true, reference: refFor(base.network) },
     });
   }
   if (!accepts.length) {
@@ -304,11 +326,17 @@ export function solanaReceivedAmount(tx, { payTo, mint }) {
   return post > pre ? post - pre : 0n;
 }
 
-async function verifySolanaPayment(proof, expected) {
+async function verifySolanaPayment(proof, expected, { email } = {}) {
   // Security fix 2026-11-22: the old verifier accepted ANY confirmed
   // signature (never checked recipient, mint or amount) and returned ok
   // while confirmation was still pending. Now: confirmed-or-refused, and the
   // transaction must move >= maxAmountRequired of the USDC mint to payTo.
+  // M3: a signature-only proof (the server did not broadcast it) must
+  // carry a signed per-challenge reference whose id appears in a memo
+  // instruction — otherwise anyone watching the chain could resubmit
+  // another buyer's transfer. A serialized transaction the server
+  // broadcasts itself needs no reference: it is not public before
+  // broadcast, so there is nothing to front-run.
   const { rpc, payTo, asset } = solanaConfig();
   if (!payTo) return { ok: false, reason: "X402_PAY_TO not configured" };
   const need = BigInt(expected.maxAmountRequired || "0");
@@ -318,20 +346,43 @@ async function verifySolanaPayment(proof, expected) {
   const sigOnly = proof?.payload?.signature || proof?.payload?.txSignature;
 
   let signature = null;
+  let broadcastByServer = false;
+  let needReference = false;
   if (ser && !String(ser).startsWith("0x")) {
     try {
       signature = await solanaRpc(rpc, "sendTransaction", [
         ser,
         { encoding: "base64", preflightCommitment: "confirmed", skipPreflight: false },
       ]);
+      broadcastByServer = true;
     } catch (e) {
-      if (!sigOnly) return { ok: false, reason: `sendTransaction failed: ${String(e.message || e)}` };
+      // L3: RPC error text is logged server-side only; the client gets the stable reason code.
+      if (!sigOnly) {
+        console.error("[x402-products] sendTransaction failed:", String((e && e.message) || e));
+        return { ok: false, reason: "send_transaction_failed" };
+      }
       signature = sigOnly;
+      needReference = true;
     }
   } else if (sigOnly && !String(sigOnly).startsWith("0x")) {
     signature = sigOnly;
+    needReference = true;
   }
   if (!signature) return { ok: false, reason: "no serializedTransaction or signature in payment payload" };
+
+  let verifiedRef = null;
+  if (needReference) {
+    const refToken = referenceFromProof(proof);
+    if (!refToken) return { ok: false, reason: "payment_reference_required", signature };
+    verifiedRef = verifyPaymentReference(refToken, {
+      resource: expected.resource,
+      amount_cents: Number(expected.extra?.amount_cents) || 0,
+      network: expected.network,
+      email,
+    });
+    if (!verifiedRef.ok) return { ok: false, reason: verifiedRef.reason, signature };
+  }
+  void broadcastByServer;
 
   let confirmed = false;
   for (let i = 0; i < 12; i++) {
@@ -355,7 +406,11 @@ async function verifySolanaPayment(proof, expected) {
   if (paid < need) {
     return { ok: false, reason: `USDC to payTo insufficient: got ${paid} need ${need}`, signature };
   }
-  return { ok: true, signature, network: expected.network, payTo, asset, amount: paid.toString() };
+  // M3: the memo must carry the reference id presented in the proof.
+  if (verifiedRef && !txContainsMemo(tx, verifiedRef.payload.ref)) {
+    return { ok: false, reason: "payment_reference_missing_from_tx", signature };
+  }
+  return { ok: true, signature, network: expected.network, payTo, asset, amount: paid.toString(), referenceRef: verifiedRef ? verifiedRef.payload.ref : null };
 }
 
 function padAddressTopic(addr) {
@@ -376,14 +431,21 @@ async function ethRpc(rpc, method, params) {
   return data.result;
 }
 
-async function verifyBasePayment(proof, expected) {
+async function verifyBasePayment(proof, expected, { email } = {}) {
   const base = baseConfig();
   if (!base.payTo) return { ok: false, reason: "X402_PAY_TO_BASE not configured" };
   const asset = (expected.asset || base.asset).toLowerCase();
   const payTo = (expected.payTo || base.payTo).toLowerCase();
   const need = BigInt(expected.maxAmountRequired || "0");
 
-  const txHashes = [];
+  // Security fix 2026-12-12 (review finding C3): exactly ONE tx hash
+  // is accepted, lowercased before anything keys on it. The old code
+  // collected a LIST of hashes, verified the SUM across them, and
+  // recorded `seenReceipts.join(",")` as the spent key — so changing
+  // the case or order of the same hashes produced a fresh key and the
+  // same payment bought unlimited orders. A list (or a duplicate) is
+  // now refused outright, before any receipt is read or spent.
+  const candidates = [];
   const single =
     proof?.payload?.transaction ||
     proof?.payload?.txHash ||
@@ -393,61 +455,76 @@ async function verifyBasePayment(proof, expected) {
     String(proof.payload.signature).length === 66
       ? proof.payload.signature
       : null);
-  if (single) txHashes.push(single);
+  if (single) candidates.push(single);
   const multi = proof?.payload?.transactions;
   if (Array.isArray(multi)) {
     for (const t of multi) {
-      if (typeof t === "string" && t.startsWith("0x") && !txHashes.includes(t)) {
-        txHashes.push(t);
-      }
+      if (typeof t === "string" && t.startsWith("0x")) candidates.push(t);
     }
   }
-
-  if (!txHashes.length) {
+  if (candidates.length !== 1) {
     return {
       ok: false,
-      reason:
-        "Base payment requires on-chain tx hash in payload.transaction (USDC transfer or transferWithAuthorization receipt)",
+      reason: `Base payment requires exactly one tx hash (got ${candidates.length})`,
     };
   }
-
-  let paid = 0n;
-  const seenReceipts = [];
-  for (const txHash of txHashes) {
-    let receipt = null;
-    for (let i = 0; i < 8; i++) {
-      receipt = await ethRpc(base.rpc, "eth_getTransactionReceipt", [txHash]);
-      if (receipt && receipt.status) break;
-      await new Promise((r) => setTimeout(r, 750));
-    }
-    if (!receipt) return { ok: false, reason: "tx not found on Base", signature: txHash };
-    if (receipt.status !== "0x1") return { ok: false, reason: "tx failed on Base", signature: txHash };
-    seenReceipts.push(txHash);
-
-    const toTopic = padAddressTopic(payTo);
-    const logs = receipt.logs || [];
-    for (const log of logs) {
-      if (String(log.address || "").toLowerCase() !== asset) continue;
-      if (!log.topics || log.topics[0]?.toLowerCase() !== TRANSFER_TOPIC) continue;
-      if ((log.topics[2] || "").toLowerCase() !== toTopic) continue;
-      paid += BigInt(log.data || "0x0");
-    }
+  const txHash = String(candidates[0]).toLowerCase();
+  if (!/^0x[0-9a-f]{64}$/.test(txHash)) {
+    return { ok: false, reason: "malformed Base tx hash", signature: txHash };
   }
-  const signature = seenReceipts.join(",");
+
+  // M3: Base transfers are public once broadcast, so a hash alone is
+  // front-runnable. The proof must carry a signed per-challenge
+  // reference, and the transaction's input data must carry its id
+  // (EIP-3009 nonce). A plain transfer with no reference in its input
+  // is refused — use transferWithAuthorization with nonce=reference,
+  // or the Solana rail.
+  const refToken = referenceFromProof(proof);
+  if (!refToken) return { ok: false, reason: "payment_reference_required", signature: txHash };
+  const verifiedRef = verifyPaymentReference(refToken, {
+    resource: expected.resource,
+    amount_cents: Number(expected.extra?.amount_cents) || 0,
+    network: expected.network,
+    email,
+  });
+  if (!verifiedRef.ok) return { ok: false, reason: verifiedRef.reason, signature: txHash };
+
+  let receipt = null;
+  for (let i = 0; i < 8; i++) {
+    receipt = await ethRpc(base.rpc, "eth_getTransactionReceipt", [txHash]);
+    if (receipt && receipt.status) break;
+    await new Promise((r) => setTimeout(r, 750));
+  }
+  if (!receipt) return { ok: false, reason: "tx not found on Base", signature: txHash };
+  if (receipt.status !== "0x1") return { ok: false, reason: "tx failed on Base", signature: txHash };
+
+  const toTopic = padAddressTopic(payTo);
+  let paid = 0n;
+  for (const log of receipt.logs || []) {
+    if (String(log.address || "").toLowerCase() !== asset) continue;
+    if (!log.topics || log.topics[0]?.toLowerCase() !== TRANSFER_TOPIC) continue;
+    if ((log.topics[2] || "").toLowerCase() !== toTopic) continue;
+    paid += BigInt(log.data || "0x0");
+  }
   if (paid < need) {
     return {
       ok: false,
       reason: `USDC Transfer to payTo insufficient: got ${paid} need ${need}`,
-      signature,
+      signature: txHash,
     };
+  }
+  const tx = await ethRpc(base.rpc, "eth_getTransactionByHash", [txHash]).catch(() => null);
+  if (!tx || !txInputContainsReference(tx, verifiedRef.payload.ref)) {
+    return { ok: false, reason: "payment_reference_not_in_tx", signature: txHash };
   }
   return {
     ok: true,
-    signature,
+    signature: txHash,
     network: BASE_NETWORK,
     payTo: base.payTo,
     asset: base.asset,
     amount: paid.toString(),
+    referenceRef: verifiedRef.payload.ref,
   };
 }
 
@@ -478,11 +555,11 @@ function selectAccept(proof, requirements) {
   return accepts[0];
 }
 
-async function verifyPayment(proof, requirements) {
+async function verifyPayment(proof, requirements, { email } = {}) {
   const expected = selectAccept(proof, requirements);
   if (!expected) return { ok: false, reason: "no accepts" };
-  if (isBaseNetwork(expected.network)) return verifyBasePayment(proof, expected);
-  return verifySolanaPayment(proof, expected);
+  if (isBaseNetwork(expected.network)) return verifyBasePayment(proof, expected, { email });
+  return verifySolanaPayment(proof, expected, { email });
 }
 
 async function notionCreate(title, note) {
@@ -520,7 +597,8 @@ function orderId(sku) {
     "-" +
     Date.now().toString(36).toUpperCase() +
     "-" +
-    Math.random().toString(36).slice(2, 6).toUpperCase()
+    // L2: CSPRNG suffix (L2) (order ids are claim/spent-ledger refs).
+    randomBytes(4).toString("hex").toUpperCase()
   );
 }
 
@@ -684,7 +762,7 @@ export default async function handler(req, res) {
   // SKU. Gratis stays RECORDED (owner flag + gratis marker + ops log).
   const ownerOrder = isOwnerRequest(req);
   const p = CATALOG[sku];
-  const requirements = buildAccepts(sku);
+  const requirements = buildAccepts(sku, { email });
   const accept0 = requirements.accepts[0];
 
   const devHdr = req.headers["x-payment-dev"] || req.headers["X-PAYMENT-DEV"];
@@ -718,12 +796,12 @@ export default async function handler(req, res) {
     const proof = decodePayment(paymentHdr);
     if (!proof) return json(res, 400, { error: "Invalid X-PAYMENT header" });
     try {
-      paymentResult = await verifyPayment(proof, requirements);
+      paymentResult = await verifyPayment(proof, requirements, { email });
     } catch (e) {
       return json(res, 402, {
         ...requirements,
         error: "Payment verification failed",
-        detail: String(e.message || e).slice(0, 300),
+        request_id: logInternal(req, "x402-products", e),
       });
     }
     if (!paymentResult.ok) {
@@ -732,6 +810,17 @@ export default async function handler(req, res) {
         error: "Payment not accepted",
         detail: paymentResult.reason,
       });
+    }
+  }
+
+  // M3: consume the per-challenge reference exactly once, before the
+  // spent-tx ledger and before granting anything.
+  if (!ownerOrder && paymentResult.referenceRef) {
+    const refSpent = consumePaymentReference(paymentResult.referenceRef, {
+      endpoint: "x402-products", sku, network: paymentResult.network || null,
+    });
+    if (!refSpent.ok) {
+      return json(res, 409, { ...requirements, error: "Payment already used", reason: refSpent.reason });
     }
   }
 

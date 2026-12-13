@@ -18,10 +18,14 @@
  */
 
 import { verifyClaim } from "./lib/x402-claim.mjs";
-import { PRODUCT_CATALOG } from "./lib/payments-rails.js";
+import {
+  PRODUCT_CATALOG,
+  resolveSku,
+} from "./lib/payments-rails.js";
 import { reportPurchase } from "./lib/ga4.mjs";
 import { recordSale, hasOrderId } from "./lib/sales-ledger.mjs";
 import { paidCors } from "./lib/cors.mjs";
+import { signAccessLink, verifyAccessLink } from "./lib/access-link.mjs";
 import { lookupBySession, lookupBySub, hasAccess, publicView } from "./lib/stripe-subscriptions.mjs";
 
 const FULFILL_EMAIL = "corey@slidphilabs.com";
@@ -579,13 +583,22 @@ function packageMailto(product, sessionId, email) {
  * 2026-11-22). Compares Stripe's amount_subtotal (pre-discount, so promo
  * codes still work) when given, else amount_total. A $0 subscription is
  * allowed only when the SKU came from server-set session metadata (trials).
- * Pure; exported for tests.
+ * M1 (security review Dec 12, 2026): a SKU with NO catalog price — no
+ * catalog entry, a retired entry (amount_cents 0), or a not-for-sale
+ * entry — NEVER passes. Before M1, `!p || need <= 0` returned ok:true,
+ * so a client-chosen retired SKU (e.g. gc-year, amount_cents 0 in the
+ * catalog) granted a year seat for a 50-cent metered payment: the
+ * ppp-checkout metadata carried the client-chosen product, and
+ * access-verify granted it from SEATS without any price. Pure; exported
+ * for tests.
  */
 export function skuPriceCheck({ sku, amountTotal, amountSubtotal, mode, fromMetadata } = {}) {
   if (!sku) return { ok: true };
   const p = PRODUCT_CATALOG[sku];
   const need = p && Number(p.amount_cents);
-  if (!p || !Number.isFinite(need) || need <= 0) return { ok: true };
+  if (!p || p.retired || p.sell === false || !Number.isFinite(need) || need <= 0) {
+    return { ok: false, reason: "sku_not_priced", sku };
+  }
   const got = Number(amountSubtotal ?? amountTotal);
   if (mode === "subscription" && fromMetadata && got === 0) return { ok: true, trial: true };
   if (!Number.isFinite(got) || got < need) {
@@ -1042,6 +1055,9 @@ export default async function handler(req, res) {
 
   const sessionId = String(q(req, "session") || q(req, "session_id") || "").trim();
   const claimTok = String(q(req, "claim") || q(req, "x402_claim") || q(req, "token") || "").trim();
+  // C1: short-lived signed access link (see lib/access-link.mjs). A bare
+  // session id is not a secret, so it no longer unlocks the buyer's email.
+  const accessTok = String(q(req, "access") || "").trim();
   // ?product= / ?sku= are no longer read: the SKU must come from signed or
   // Stripe-side data (security fix 2026-11-22).
 
@@ -1143,8 +1159,14 @@ export default async function handler(req, res) {
       });
     }
 
-    let paid =
-      body.payment_status === "paid" || body.status === "complete";
+    // H7: paid ONLY when Stripe says payment_status is "paid". A
+    // completed Checkout session is NOT paid by itself: ACH / bank-debit
+    // sessions complete as "unpaid" and can fail days later. The async
+    // payment outcome arrives via checkout.session.async_payment_succeeded
+    // / _failed webhook events (see stripe-webhook.js), never via this
+    // session lookup. The subscription branch below overrides `paid`
+    // from the webhook-fed access book when a record exists (C1).
+    let paid = body.payment_status === "paid";
     // Subscriptions: the webhook-fed access book is the source of truth once
     // it knows this subscription (renewals extend it, cancels revoke it).
     let subscription = null;
@@ -1158,7 +1180,11 @@ export default async function handler(req, res) {
       }
       if (rec) {
         subscription = publicView(rec);
-        if (!hasAccess(rec)) paid = false;
+        // The access book overrides the session lookup when it knows
+        // this subscription: it grants while access is live (including
+        // past_due within the paid period) and revokes on cancel/end,
+        // regardless of what this one session lookup says (C1/H7).
+        paid = hasAccess(rec);
       } else {
         subscription = { sub_id: subId || null, status: paid ? "active" : "incomplete", access: paid, access_until: null, pending_webhook: true };
       }
@@ -1166,8 +1192,26 @@ export default async function handler(req, res) {
     }
     const amountTotal = body.amount_total;
     const currency = body.currency;
-    const email =
-      body.customer_details?.email || body.customer_email || null;
+    // C1: a bare `cs_...` id proves only that the caller saw the id (it
+    // travels in success URLs, referrers and logs). The buyer's email is
+    // returned only to a holder of a server-minted signed access link
+    // bound to this session id; bare-session callers get the deliverable
+    // with the email redacted, plus a freshly minted short-lived link.
+    let signedLink = false;
+    if (accessTok) {
+      const v = verifyAccessLink(accessTok, body.id);
+      if (!v.ok) {
+        return res.status(401).json({
+          ok: false,
+          error: "access_link_invalid",
+          message: "Signed access link invalid or expired. Return via the checkout success page or email PACKAGE ACCESS.",
+        });
+      }
+      signedLink = true;
+    }
+    const email = signedLink
+      ? body.customer_details?.email || body.customer_email || null
+      : null;
     // Security fix 2026-11-22: never take the SKU from the query string, and
     // never grant a catalog SKU for less than its price. client_reference_id
     // can be set by the buyer on Stripe payment links, so it is only a hint.
@@ -1184,6 +1228,24 @@ export default async function handler(req, res) {
       fromMetadata: !!metaSku,
     });
     if (!priceGate.ok) sku = "";
+    // M1: retired SKUs carry amount_cents 0 in the catalog and can never
+    // pass the price check above — but the catalog names a live successor
+    // for them (gc-year -> pcc-pro-year, chamber-day -> chamber-month).
+    // A legacy buyer who paid the successor's price keeps the successor
+    // seat; a 50-cent payment still grants nothing.
+    if (!sku && productHint) {
+      const alias = resolveSku(productHint);
+      if (alias && alias !== productHint) {
+        const aliasGate = skuPriceCheck({
+          sku: alias,
+          amountTotal,
+          amountSubtotal: body.amount_subtotal,
+          mode: body.mode,
+          fromMetadata: !!metaSku,
+        });
+        if (aliasGate.ok) sku = alias;
+      }
+    }
     if (!sku && paid && amountTotal === 900) sku = "try-gate";
     if (!sku && paid && amountTotal === 2900) sku = "sponsor";
     if (!sku && paid && amountTotal === 1250) sku = "chamber-day";
@@ -1233,6 +1295,17 @@ export default async function handler(req, res) {
         });
       }
     }
+    // Mint a short-lived signed access link after Stripe verification, so
+    // the buyer can re-fetch the full (email-bearing) response without
+    // re-presenting the bare session id. Fails closed (omitted) when
+    // ACCESS_LINK_SECRET is unset — the redacted response still works.
+    let accessLink = null;
+    if (paid && !signedLink) {
+      const minted = signAccessLink(body.id);
+      if (minted.ok) {
+        accessLink = { token: minted.token, expires_at: minted.expires_at };
+      }
+    }
     return res.status(200).json({
       ok: true,
       paid,
@@ -1247,6 +1320,7 @@ export default async function handler(req, res) {
       mode: body.mode,
       subscription,
       deliverable,
+      ...(accessLink ? { access_token: accessLink.token, access_expires_at: accessLink.expires_at } : {}),
     });
   } catch (e) {
     console.error("access-verify", e.message || e);

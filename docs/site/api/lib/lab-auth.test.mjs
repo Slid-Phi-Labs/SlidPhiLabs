@@ -19,49 +19,49 @@ const AUTH_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "spl-lab-auth-"));
 process.env.AUTH_DIR = AUTH_DIR;
 process.env.AUTH_SECRET = "test-auth-secret-0123456789abcdef";
 
-test("happy: signup -> login -> meFromAuth roundtrip", () => {
-  const s = signup({ email: "Ada@Example.com", password: "correct-horse-01", name: "Ada" });
+test("happy: signup -> login -> meFromAuth roundtrip", async () => {
+  const s = await signup({ email: "Ada@Example.com", password: "correct-horse-01", name: "Ada" });
   assert.ok(s.user);
   assert.equal(s.user.email, "ada@example.com");
   assert.equal(s.user.name, "Ada");
   assert.ok(s.token);
   assert.equal(s.user.salt, undefined);
   assert.equal(s.user.hash, undefined);
-  const l = login({ email: "ada@example.com", password: "correct-horse-01" });
+  const l = await login({ email: "ada@example.com", password: "correct-horse-01" });
   assert.ok(l.user);
   assert.ok(l.token);
   const me = meFromAuth(`Bearer ${l.token}`);
   assert.equal(me.email, "ada@example.com");
 });
 
-test("happy: scrypt password check is timing-safe (wrong pw, same length or not)", () => {
-  const bad1 = login({ email: "ada@example.com", password: "wrong-password-zz" });
+test("happy: scrypt password check is timing-safe (wrong pw, same length or not)", async () => {
+  const bad1 = await login({ email: "ada@example.com", password: "wrong-password-zz" });
   assert.equal(bad1.error, "bad_login");
   assert.equal(bad1.status, 401);
-  const bad2 = login({ email: "ada@example.com", password: "x" });
+  const bad2 = await login({ email: "ada@example.com", password: "x" });
   assert.equal(bad2.error, "bad_login");
   assert.equal(bad2.status, 401);
-  const bad3 = login({ email: "nobody@example.com", password: "correct-horse-01" });
+  const bad3 = await login({ email: "nobody@example.com", password: "correct-horse-01" });
   assert.equal(bad3.error, "bad_login");
 });
 
-test("error: signup validation envelope", () => {
-  assert.deepEqual(signup({ email: "not-an-email", password: "long-enough-01" }), {
+test("error: signup validation envelope", async () => {
+  assert.deepEqual(await signup({ email: "not-an-email", password: "long-enough-01" }), {
     error: "bad_email",
     status: 400,
   });
-  assert.deepEqual(signup({ email: "new@example.com", password: "short" }), {
+  assert.deepEqual(await signup({ email: "new@example.com", password: "short" }), {
     error: "password_min_8",
     status: 400,
   });
-  assert.deepEqual(signup({ email: "ADA@example.com", password: "another-long-01" }), {
+  assert.deepEqual(await signup({ email: "ADA@example.com", password: "another-long-01" }), {
     error: "email_taken",
     status: 409,
   });
 });
 
-test("error: HMAC token paths - tampered sig and garbage fail closed", () => {
-  const l = login({ email: "ada@example.com", password: "correct-horse-01" });
+test("error: HMAC token paths - tampered sig and garbage fail closed", async () => {
+  const l = await login({ email: "ada@example.com", password: "correct-horse-01" });
   const parts = l.token.split(".");
   assert.equal(parts.length, 3);
   const badSig = `${parts[0]}.${parts[1]}.${parts[2].slice(0, -1)}${parts[2].endsWith("A") ? "B" : "A"}`;
@@ -73,43 +73,43 @@ test("error: HMAC token paths - tampered sig and garbage fail closed", () => {
   assert.equal(meFromAuth(""), null);
 });
 
-test("happy: changePassword via old password, then via token", () => {
-  const c1 = changePassword({
+test("happy: changePassword via old password, then via token + old password (M7)", async () => {
+  const c1 = await changePassword({
     email: "ada@example.com",
     old_password: "correct-horse-01",
     new_password: "new-password-02",
   });
   assert.ok(c1.user);
-  assert.equal(login({ email: "ada@example.com", password: "correct-horse-01" }).error, "bad_login");
-  assert.ok(login({ email: "ada@example.com", password: "new-password-02" }).user);
-  const c2 = changePassword({ token: c1.token, new_password: "third-password-03" });
+  assert.equal((await login({ email: "ada@example.com", password: "correct-horse-01" })).error, "bad_login");
+  assert.ok((await login({ email: "ada@example.com", password: "new-password-02" })).user);
+  const c2 = await changePassword({ token: c1.token, old_password: "new-password-02", new_password: "third-password-03" });
   assert.ok(c2.user);
-  assert.ok(login({ email: "ada@example.com", password: "third-password-03" }).user);
+  assert.ok((await login({ email: "ada@example.com", password: "third-password-03" })).user);
 });
 
-test("error: changePassword rejects short pw and bad credentials", () => {
-  assert.deepEqual(changePassword({ email: "ada@example.com", old_password: "nope", new_password: "x" }), {
+test("error: changePassword rejects short pw and bad credentials", async () => {
+  assert.deepEqual(await changePassword({ email: "ada@example.com", old_password: "nope", new_password: "x" }), {
     error: "password_min_8",
     status: 400,
   });
   assert.deepEqual(
-    changePassword({ email: "ada@example.com", old_password: "wrong-old-pw", new_password: "long-enough-99" }),
+    await changePassword({ email: "ada@example.com", old_password: "wrong-old-pw", new_password: "long-enough-99" }),
     { error: "bad_login", status: 401 }
   );
 });
 
-test("happy: issueAgentKey mints a usable key identity", () => {
-  const k = issueAgentKey({ name: "ci-agent" });
+test("happy: issueAgentKey mints a usable key identity", async () => {
+  const k = await issueAgentKey({ name: "ci-agent" });
   assert.ok(k.api_key.startsWith("spl_ag_"));
   assert.ok(k.user.email.endsWith("@agents.slidphilabs.com"));
   assert.match(k.note, /Authorization: Bearer/);
   // The key works as the account password at login.
-  const l = login({ email: k.user.email, password: k.api_key });
+  const l = await login({ email: k.user.email, password: k.api_key });
   assert.ok(l.user);
 });
 
-test("publicUser exposes doors, never secrets", () => {
-  const l = login({ email: "ada@example.com", password: "third-password-03" });
+test("publicUser exposes doors, never secrets", async () => {
+  const l = await login({ email: "ada@example.com", password: "third-password-03" });
   const pub = publicUser({ ...l.user, salt: "s", hash: "h", passkeys: [{ id: "p1" }] });
   assert.equal(pub.salt, undefined);
   assert.equal(pub.hash, undefined);

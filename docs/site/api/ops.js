@@ -21,6 +21,8 @@ import { buildAuditPack } from "./lib/audit-export.mjs";
 import { createLedgerReaders } from "./lib/ledger-readers.mjs";
 import { rollupUsage } from "./lib/usage-analytics.mjs";
 import { createHealthChecker } from "./lib/network-health.mjs";
+import { paidCors } from "./lib/cors.mjs";
+import { requireAdminToken } from "./lib/admin-auth.mjs";
 
 const READ = new Set([
   "feed-tail",
@@ -38,10 +40,10 @@ const feed = createOpsFeed();
 const readers = createLedgerReaders();
 const health = createHealthChecker();
 
-function cors(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+function cors(req, res) {
+  // C1: no wildcard origin — operator route, allowlisted origins only,
+  // and the admin-token headers must be CORS-permitted for browser use.
+  paidCors(req, res, "GET, POST, OPTIONS", "Content-Type, Authorization, X-Ops-Admin-Token");
 }
 
 function send(res, status, body) {
@@ -119,11 +121,17 @@ function ledgerView(input) {
 }
 
 export default async function handler(req, res) {
-  cors(res);
+  cors(req, res);
   if (req.method === "OPTIONS") {
     res.statusCode = 204;
     return res.end();
   }
+  // C1 (security review Dec 12, 2026): every action on this route
+  // returns operator data (sales ledger incl. Stripe session ids,
+  // audit pack, usage, feed). Admin token required; fail closed when
+  // OPS_ADMIN_TOKEN is unset. No in-repo browser caller exists.
+  const auth = requireAdminToken(req);
+  if (!auth.ok) return fail(res, auth.status, auth.error);
   const input = readInput(req);
   if (input.__badJson) return fail(res, 400, "invalid_json");
   const action = String(input.action || "").trim();

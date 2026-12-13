@@ -6,12 +6,18 @@
  *
  * Identity binding (anti-spoofing): the X-Forwarded-For / X-Real-IP header
  * is client-controlled, so the raw IP is NEVER used as a storage key or
- * filename. The IP identity is HMAC-SHA256(server_secret, "<day>|<ip>")
- * truncated to 32 hex chars, scoped to the current UTC day:
- *   key = `iph:<YYYY-MM-DD>:<hmac32>`
- * The raw IP never touches disk (no PII in usage filenames) and bucket
- * names are unguessable without the secret, so one tenant cannot read or
- * pollute another tenant's bucket by guessing filenames.
+ * filename. The IP identity is HMAC-SHA256(server_secret, "<ip>")
+ * truncated to 32 hex chars, with NO date in the input:
+ *   key = `iph:<hmac32>`
+ * L7 (Dec 12, 2026): the key used to be day-scoped (`<day>|<ip>`), so the
+ * 1 GB free allowance silently reset every UTC midnight and could be
+ * re-harvested daily — contradicting the documented lifetime allowance
+ * ("1 GB free once per address (lifetime)") and the storage layout,
+ * which already filed IP buckets under `usage/lifetime/`. The key is now
+ * persistent: usage accumulates for the life of the bucket file. The raw
+ * IP never touches disk (no PII in usage filenames) and bucket names are
+ * unguessable without the secret, so one tenant cannot read or pollute
+ * another tenant's bucket by guessing filenames.
  *
  * Server secret: USAGE_IDENTITY_SECRET env. When unset, the fallback is a
  * deterministic per-process salt (`weak-process:<pid>:<ppid>`) - DOCUMENTED
@@ -22,6 +28,10 @@
  * Day-scoping means IP buckets are per-day: abuse of a bucket expires with
  * the day. Requests with no IP at all share a single low "anon" bucket
  * (ANON_INCLUDED_BYTES) so headerless abuse cannot draw the full free tier.
+ * L7: the sentence above is stale history — IP buckets are NO LONGER
+ * day-scoped (see the identity-binding note). The anon bucket was never
+ * day-scoped (its `anon` key files under `usage/lifetime/`), so it is
+ * unchanged.
  */
 import { createHmac } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -30,6 +40,7 @@ import { tmpdir } from "node:os";
 import { parseCookies } from "./spl-box-gate.js";
 import { includedBytesForSku, FREE_GB, FREE_WINDOW, CENTS_PER_GB, computeQuote } from "../suite-pricing.js";
 import { seatFromClaimHeader } from "./claim-seat.mjs";
+import { verifiedSeat } from "./verified-seat.mjs";
 import { isOwnerClaim, isOwnerRequest } from "./owner-gratis.mjs";
 
 /** Owner quota: effectively unlimited, but usage is still COUNTED so the
@@ -211,26 +222,28 @@ export function monthKey(d = new Date()) {
 
 /**
  * Identity for a request. opts (all optional, for tests):
- * { day: "YYYY-MM-DD", secret }.
- * - paid seat header  -> { key: `seat:<sku>:<id>`, via: "seat" }
- * - verifiable IP     -> { key: `iph:<day>:<hmac32>`, via: "box"|"ip" }
+ * { secret }. The legacy `day` opt is accepted and ignored for keying:
+ * L7 removed day-scoping, so the same IP maps to the same key on every
+ * day (the returned `day` field is informational only).
+ * - verified paid seat (valid x402 claim or HMAC-signed seat) ->
+ *   { key: `seat:<sku>:<id>`, via: "seat" }
+ * - verifiable IP     -> { key: `iph:<hmac32>`, via: "box"|"ip" }
  * - no IP at all      -> { key: "anon", via: "anon" }
+ * H5: a bare X-SPL-Seat header is NEVER a seat. Spoofed headers fall
+ * through to the IP/anon identity.
  */
 export function identityFromReq(req, opts = {}) {
+  const seat = verifiedSeat(req, opts);
+  if (seat.ok) return { key: `seat:${seat.sku}:${seat.seatId}`, sku: seat.sku, via: "seat" };
   const h = (req && req.headers) || {};
-  const sku = String(h["x-spl-seat"] || h["x-spl-sku"] || "").toLowerCase();
-  const id = String(h["x-spl-seat-id"] || "");
-  if (sku && id) return { key: `seat:${sku}:${id}`, sku, via: "seat" };
   const box = parseCookies(req).spl_box || String(h["x-spl-box"] || "");
   const hasBox = String(box).length > 0;
   const ip = cleanIp(req);
   if (!ip) return { key: ANON_KEY, sku: "", via: "anon" };
-  const day =
-    opts && typeof opts.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(opts.day)
-      ? opts.day
-      : identityDay(opts && opts.now instanceof Date ? opts.now : new Date());
-  const tag = hmac32(identitySecretOf(opts), `${day}|${ip}`);
-  return { key: `${IPHM_PREFIX}${day}:${tag}`, sku: "", via: hasBox ? "box" : "ip", day };
+  const day = identityDay(opts && opts.now instanceof Date ? opts.now : new Date());
+  // L7: no day in the HMAC input or the key — the allowance is lifetime.
+  const tag = hmac32(identitySecretOf(opts), `${ip}`);
+  return { key: `${IPHM_PREFIX}${tag}`, sku: "", via: hasBox ? "box" : "ip", day };
 }
 
 function pathFor(key, month) {
@@ -320,7 +333,7 @@ export function meterSnapshot(req, extraBytes = 0) {
     identity: owner ? "owner" : id.key.startsWith("seat:") ? "paid" : id.via === "box" ? "try" : "anon",
     sku: id.sku || null,
     month: used.month,
-    window: id.key.startsWith("seat:") ? "calendar_month" : id.key === ANON_KEY ? FREE_WINDOW : "daily",
+    window: id.key.startsWith("seat:") ? "calendar_month" : FREE_WINDOW,
     used_bytes: used.bytes,
     jobs: used.jobs,
     refusals: used.refusals,

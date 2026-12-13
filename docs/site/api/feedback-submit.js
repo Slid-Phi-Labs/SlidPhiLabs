@@ -14,6 +14,11 @@ const DB = (
 const NOTION_VERSION = "2022-06-28";
 const ALLOWED = new Set(["partner", "loi", "investor", "comment", "suggestion", "donate-note"]);
 
+import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
+
+/** M9: Notion page creation costs money/ops attention — 10/hour per IP. No captcha exists in-repo (see fix log). */
+const formLimiter = createRateLimiter({ limit: 10, windowMs: 3_600_000 });
+
 function cors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -69,6 +74,8 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     return json(res, 405, { error: "Method not allowed" });
   }
+  const rl = formLimiter.check(clientIp(req));
+  if (!rl.ok) return json(res, 429, { error: "rate_limited", retry_after_ms: rl.retryAfterMs });
 
   let body = req.body;
   if (typeof body === "string") {
