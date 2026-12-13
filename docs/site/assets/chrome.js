@@ -10,17 +10,17 @@
     ["/docs", "Docs"],
     ["/wiki", "Wiki"],
     ["/agents", "Agents"],
-    ["https://spl-arn.fly.dev/", "ArN OS"],
+    ["https://spl-arn.fly.dev/", "Agent Rider Network"],
     ["/hq", "AgentHQ"],
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
     ["/atlas", "ATLAS"],
     ["/loops", "Measured Loops"],
     ["/tollkeeper", "Tollkeeper"],
-    ["/persist", "PSI"],
+    ["/persist", "PSi"],
     ["/chamber", "Chamber"],
     ["/cuni", "CuNi"],
-    ["/pcc", "PCC"],
+    ["/pcc", "PCC: Mosaic"],
     ["/trustream", "TRUSTREAM"],
     ["/awlpay", "AwLPay"],
     ["/quikgater", "Quikgater"],
@@ -59,7 +59,7 @@
           <span>Slid Phi Labs</span>
         </a>
         <button class="spl-nav-toggle" type="button" aria-expanded="false" aria-controls="spl-nav" aria-label="Menu"></button>
-        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A-Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pay?sku=arn-tokens-10k" title="Lab meter tokens - 1 token = $0.01"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-claim-cta" href="/claim" title="Pilot trial SPL-ArN-pilot2026 - $20 tokens once">Claim $20</a><a class="spl-buy-cta" href="/pay?sku=arn-tokens-10k">Buy tokens</a></nav>
+        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A-Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pricing#token-ladder" title="Token ladder: $20 buys 2,100, up to $60 buys 7,500"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-claim-cta" href="/claim" title="Pilot trial SPL-ArN-pilot2026 - $20 tokens once">Claim $20</a><a class="spl-buy-cta" href="/pricing#token-ladder">Buy tokens</a></nav>
       </div>
     </header>`;
   }
@@ -115,19 +115,19 @@
       </div>
       <div>
         <h4>Agents</h4>
-        <a href="https://spl-arn.fly.dev/">ArN OS</a>
+        <a href="https://spl-arn.fly.dev/">Agent Rider Network</a>
         <a href="/hq">AgentHQ</a>
         <a href="/rider">Agent-Rider</a>
         <a href="/warrant">Warrant</a>
         <a href="/tollkeeper">Tollkeeper</a>
-        <a href="/persist">PSI</a>
+        <a href="/persist">PSi</a>
         <a href="/chamber">Chamber</a>
         <a href="/awlpay">AwLPay</a>
       </div>
       <div>
         <h4>Exact</h4>
         <a href="/cuni">CuNi</a>
-        <a href="/pcc">PCC</a>
+        <a href="/pcc">PCC: Mosaic</a>
         <a href="/trustream">TRUSTREAM</a>
         <a href="/bench">Bench</a>
         <a href="/pulsar">pulsar (OSS demo)</a>
@@ -175,7 +175,7 @@
     }
     if (shared) {
       document.querySelector("footer.spl-footer")?.insertAdjacentHTML("afterbegin",
-        '<nav class="lab-account" aria-label="Lab account"><a href="/products">Product catalog</a><a href="/pricing">Pricing</a><span data-spl-auth></span><a class="spl-token-meter" href="/pay?sku=arn-tokens-10k"><span data-spl-token-count>Lab tokens</span></a><a href="/claim">Claim tokens</a></nav>');
+        '<nav class="lab-account" aria-label="Lab account"><a href="/products">Product catalog</a><a href="/pricing">Pricing</a><span data-spl-auth></span><a class="spl-token-meter" href="/pricing#token-ladder"><span data-spl-token-count>Lab tokens</span></a><a href="/claim">Claim tokens</a></nav>');
     }
     document.body.classList.add("spl-chrome");
     const BOOK = {

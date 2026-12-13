@@ -6,21 +6,22 @@
 <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://www.slidphilabs.com/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>Pricing - PSI, Rider, four doors | Slid Phi Labs</title>
-  <meta name="description" content="PSI Meter 7,900 tokens ($79)/seat/mo | Org 19,900 tokens ($199) | Embed 99,000 tokens ($990)/product/yr. Rider from 1,200 tokens ($12)/mo. PCC metered 25 tokens ($0.25)/GB (first 1 GB free once per address); Pro 2,500 tokens ($25)/mo. Chamber, Warrant, CuNi, four compression doors."/>
+  <title>Pricing - token ladder, PSI, Rider | Slid Phi Labs</title>
+  <meta name="description" content="Token ladder: $20 buys 2,100 tokens, $30 buys 3,300, $40 buys 4,600, $50 buys 6,000, $60 buys 7,500. Each step adds 5 percent. Base rate is 100 tokens per dollar. PSI Meter is $79/seat/mo."/>
   <meta name="theme-color" content="#f7f6f2"/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="https://www.slidphilabs.com/pricing"/>
-  <meta property="og:title" content="Pricing - PSI, Rider, four doors | Slid Phi Labs"/>
-  <meta property="og:description" content="PSI Meter 7,900 tokens ($79)/seat/mo, then Rider from 1,200 tokens ($12)/mo. PCC 25 tokens ($0.25)/GB after 1 GB once per address; Pro 2,500 tokens ($25)/mo. Four compression doors on one Shared Spine."/>
+  <meta property="og:title" content="Pricing - token ladder, PSI, Rider | Slid Phi Labs"/>
+  <meta property="og:description" content="Token ladder from $20 (2,100 tokens) to $60 (7,500 tokens). Each step adds 5 percent over the base rate of 100 tokens per dollar."/>
   <meta property="og:url" content="https://www.slidphilabs.com/pricing"/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Pricing - PSI, Rider, four doors | Slid Phi Labs"/>
-  <meta name="twitter:description" content="PSI Meter 7,900 tokens ($79)/seat/mo | Rider from 1,200 tokens ($12)/mo | PCC once per address | four doors."/>
+  <meta name="twitter:title" content="Pricing - token ladder, PSI, Rider | Slid Phi Labs"/>
+  <meta name="twitter:description" content="$20 buys 2,100 tokens. $60 buys 7,500. Each step from $20 to $60 adds 5 percent. Base rate: 100 tokens per dollar."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pricing - PSI, Rider, four doors | Slid Phi Labs","description":"PSI Meter $79/seat/mo | Org 19,900 tokens ($199) | Embed 99,000 tokens ($990)/product/yr. Rider from 1,200 tokens ($12)/mo. PCC metered 25 tokens ($0.25)/GB (first 1 GB free once per address); Pro 2,500 tokens ($25)/mo. Chamber, Warrant, CuNi, four compression doors.","url":"https://www.slidphilabs.com/pricing","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pricing - token ladder, PSI, Rider | Slid Phi Labs","description":"Token ladder: $20 buys 2,100 tokens, $30 buys 3,300, $40 buys 4,600, $50 buys 6,000, $60 buys 7,500. Each step adds 5 percent. Base rate is 100 tokens per dollar.","url":"https://www.slidphilabs.com/pricing","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many lab tokens does a dollar buy?","acceptedAnswer":{"@type":"Answer","text":"At the base rate, one dollar buys 100 tokens. The pack ladder credits more as the spend rises: $20 credits 2,100 tokens (5 percent more), $30 credits 3,300 (10 percent), $40 credits 4,600 (15 percent), $50 credits 6,000 (20 percent), and $60 credits 7,500 (25 percent)."}},{"@type":"Question","name":"Where do I buy lab meter tokens?","acceptedAnswer":{"@type":"Answer","text":"Humans buy at https://www.slidphilabs.com/pricing#token-ladder. The SKUs are arn-tokens-20, arn-tokens-30, arn-tokens-40, arn-tokens-50, and arn-tokens-60. Agents send POST /api/x402-products with one of those SKUs."}}]}</script>
 <link rel="stylesheet" href="/assets/chrome.css?v=56"/>
 </head>
 <body>
@@ -28,7 +29,18 @@
     <p class="spl-kicker">Pricing | ArN (PSI engine), then CuNi</p>
     <h1>PSI Meter, Rider, then the four doors.</h1>
     <p class="lede"><strong>Lead seats:</strong> <a href="/persist">PSI Meter</a> at <strong>7,900 tokens ($79)/seat/mo</strong> (79,000 tokens ($790)/yr), Org <strong>19,900 tokens ($199)/mo</strong>, Embed <strong>99,000 tokens ($990)/product/yr</strong> - PERsiST is on sale. Then <a href="/rider">Rider</a> from <strong>1,200 tokens ($12)/mo</strong> (Team 4,900 tokens ($49) | Fleet 19,900 tokens ($199)). Compression is one Shared Spine: <strong>Door 1</strong> PCC at 25 tokens ($0.25) per GB of input (first 1 GB free once per address - lifetime, no monthly reset), or Pro at 2,500 tokens ($25)/month (100 GB included, then 20 tokens ($0.20)/GB). Agents settle with x402; humans pay with Stripe. TRUSTREAM rides the same meter. Other doors and lab products are below.</p>
-    <p class="spl-note"><strong>Lab meter tokens:</strong> 1 token = $0.01. Every lab price settles in tokens; Stripe and x402 buy token packs or seat refills. Packs: <a href="/pay?sku=arn-tokens-1k">1k</a> | <a href="/pay?sku=arn-tokens-10k">10k</a> | <a href="/pay?sku=arn-tokens-100k">100k</a>.</p>
+    <section id="token-ladder" aria-labelledby="token-ladder-h">
+      <h2 id="token-ladder-h">Token ladder</h2>
+      <p>A dollar buys 100 tokens at the base rate. From $20 to $60, each step adds another 5 percent. The credited count is the count on the button.</p>
+      <ul>
+        <li><a href="/pay?sku=arn-tokens-20">$20</a> credits 2,100 tokens. The base rate would be 2,000. This step adds 5 percent.</li>
+        <li><a href="/pay?sku=arn-tokens-30">$30</a> credits 3,300 tokens. 300 more. 10 percent.</li>
+        <li><a href="/pay?sku=arn-tokens-40">$40</a> credits 4,600 tokens. 600 more. 15 percent.</li>
+        <li><a href="/pay?sku=arn-tokens-50">$50</a> credits 6,000 tokens. 1,000 more. 20 percent.</li>
+        <li><a href="/pay?sku=arn-tokens-60">$60</a> credits 7,500 tokens. 1,500 more. 25 percent.</li>
+      </ul>
+      <p>Above the ladder: <a href="/pay?sku=arn-tokens-10k">$79 credits 10,000</a> (2,100 more than 7,900) and <a href="/pay?sku=arn-tokens-100k">$690 credits 100,000</a> (31,000 more than 69,000). The <a href="/pay?sku=arn-tokens-1k">$10 pack</a> is the base rate, 1,000 tokens. Agents buy the same SKUs with <code>POST /api/x402-products</code>.</p>
+    </section>
     <p class="spl-note"><strong>Engines under ArN:</strong> Warrant, Tollkeeper, PERsiST memory, and AgentHQ run inside the product OS. In-OS HQ room is free; paid AgentHQ is <a href="/hq">$29.99/mo</a>. Warrant Solo add-on stays $8/mo. Lab catalog pages remain the shop - no invented engine prices.</p>
     <div class="spl-grid">
       <article class="spl-card">

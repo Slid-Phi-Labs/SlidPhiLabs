@@ -3,11 +3,14 @@ on:
   push:
     branches: [main]
   pull_request_target:
+    # Repo Actions policy 30675 allows this event for this file only.
     types: [opened, reopened, synchronize]
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # pull_request_target sets github.ref to the base branch, so a group of
+  # workflow+ref is the same group as a push to main and cancels that draft.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request_target' && github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   update-release-draft:

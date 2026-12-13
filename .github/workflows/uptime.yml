@@ -41,7 +41,7 @@ jobs:
           check "https://www.slidphilabs.com/api/health" "site-readiness" '.ok == true'
           check "https://www.slidphilabs.com/api/ops?action=health" "site-ops" '.ok == true'
           check "https://spl-arn.fly.dev/healthz" "arn" '.ok == true'
-          check "https://spl-cuni-studio.fly.dev/health" "cuni-studio" '.ok == true'
+          check "https://spl-cuni-studio.fly.dev/api/health" "cuni-studio" '.ok == true'
           check "https://agentrider.fly.dev/.well-known/jwks.json" "rider-identity" '.keys | type == "array" and length > 0'
           check "https://www.slidphilabs.com/pay?sku=psi-meter" "checkout-page" ""
           echo "fail=$fail" >> "$GITHUB_OUTPUT"
