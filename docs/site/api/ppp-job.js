@@ -3,6 +3,7 @@
  * SPL Pay Per Suite job intake - after payment, customer submits project metadata (+ optional small sample).
  * Logs to Notion Notes when NOTION_TOKEN is set. Does not run private engines.
  */
+import { randomBytes } from "node:crypto";
 import { withProductBox } from "./lib/spl-box-gate.js";
 
 import { siosJob } from "./lib/sios-cell.mjs";
@@ -44,7 +45,8 @@ function jobId() {
     "PPP-" +
     Date.now().toString(36).toUpperCase() +
     "-" +
-    Math.random().toString(36).slice(2, 8).toUpperCase()
+    // L2: CSPRNG suffix (L2).
+    randomBytes(4).toString("hex").toUpperCase()
   );
 }
 

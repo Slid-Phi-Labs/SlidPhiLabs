@@ -21,6 +21,7 @@
  *   X402_CLAIM_SECRET  required HMAC for Access claim (no fallback; M5)
  */
 
+import { randomBytes } from "node:crypto";
 import "./lib/prod-guard.mjs";
 import { signClaim } from "./lib/x402-claim.mjs";
 import { paidCors } from "./lib/cors.mjs";
@@ -591,7 +592,8 @@ function orderId(sku) {
     "-" +
     Date.now().toString(36).toUpperCase() +
     "-" +
-    Math.random().toString(36).slice(2, 6).toUpperCase()
+    // L2: CSPRNG suffix (L2) (order ids are claim/spent-ledger refs).
+    randomBytes(4).toString("hex").toUpperCase()
   );
 }
 

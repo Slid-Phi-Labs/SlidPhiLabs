@@ -16,6 +16,7 @@
  *   X402_DEV_BYPASS      if "1", accept X-PAYMENT-DEV: ok for dry-run (staging only)
  *   NOTION_TOKEN         optional job log
  */
+import { randomBytes } from "node:crypto";
 import "./lib/prod-guard.mjs";
 import { computeQuote } from "./suite-pricing.js";
 import { paidCors } from "./lib/cors.mjs";
@@ -375,7 +376,8 @@ function jobId() {
     "X402-" +
     Date.now().toString(36).toUpperCase() +
     "-" +
-    Math.random().toString(36).slice(2, 8).toUpperCase()
+    // L2: CSPRNG suffix (L2).
+    randomBytes(4).toString("hex").toUpperCase()
   );
 }
 

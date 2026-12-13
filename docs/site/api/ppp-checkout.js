@@ -3,6 +3,7 @@
  * PPP checkout - POST /api/ppp-checkout
  * First 1 GB free once per address (lifetime). Then $0.25/GB (bulk $0.20/GB), min $0.25 -> Stripe Checkout.
  */
+import { randomBytes } from "node:crypto";
 import { computeQuote } from "./suite-pricing.js";
 
 const PPP_PAYMENT_LINK =
@@ -148,11 +149,9 @@ export default async function handler(req, res) {
 
   // Free showcase - no Stripe
   if (quote.free || quote.amount_cents === 0) {
-    const token =
-      "free_" +
-      Date.now().toString(36) +
-      "_" +
-      Math.random().toString(36).slice(2, 10);
+    // L2: free-access token from a CSPRNG, not a non-cryptographic PRNG (the token is
+    // carried in an access URL, so guessing it must be infeasible).
+    const token = "free_" + randomBytes(16).toString("hex");
     return json(res, 200, {
       ok: true,
       mode: "free_showcase",
