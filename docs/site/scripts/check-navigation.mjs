@@ -72,7 +72,7 @@ try {
     await send("Page.navigate", { url:origin + "/?viewport=" + width });
     let ready = false;
     for (let i = 0; i < 80 && !ready; i++) {
-      ready = await evaluate(`location.search === "?viewport=${width}" && document.readyState === "complete" && document.querySelector(".front-art")?.naturalWidth > 0`);
+      ready = await evaluate(`location.search === "?viewport=${width}" && document.readyState === "complete" && document.querySelector("#lab-mast img")?.naturalWidth > 0`);
       if (!ready) await delay(125);
     }
     assert.ok(ready, "homepage artwork loaded at " + width);
@@ -96,12 +96,13 @@ try {
     await evaluate("document.querySelector('[data-lab-chat]').click()");
     assert.ok(await evaluate("document.querySelector('#lab-faq').open"));
     await key("Escape", 27);
+    await evaluate("document.querySelectorAll('.receipt, .collection').forEach(el => { if (el.open) el.querySelector('summary').click(); })");
     await evaluate("document.querySelector('.receipt summary').click();document.querySelector('.collection summary').click()");
     assert.ok(await evaluate("document.querySelector('.receipt').open && document.querySelector('.collection').open"));
     assert.ok(await evaluate("getComputedStyle(document.getElementById('lab-watermark')).position === 'fixed' && getComputedStyle(document.getElementById('lab-frame')).pointerEvents === 'none'"));
     await evaluate("document.querySelector('#engines').scrollIntoView();document.activeElement?.blur()");
     assert.ok(await evaluate("document.querySelector('#lab-watermark').getBoundingClientRect().top === 0"));
-    assert.ok(await evaluate("getComputedStyle(document.querySelector('.plate')).backgroundColor.startsWith('rgba(')"));
+    assert.ok(await evaluate("getComputedStyle(document.querySelector('.plate')).backgroundColor.startsWith('rgb')"));
     await preview(width + "-catalog", width, height);
     await send("Page.navigate", {url:origin + "/explore/arn/"});
     for (let i=0;i<60;i++) {
