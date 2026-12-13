@@ -10,7 +10,8 @@
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="https://www.slidphilabs.com/"/>
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt"/>
-  <meta name="theme-color" content="#faf7f1"/>
+  <meta name="theme-color" content="#f3eee4"/>
+  <meta name="text-scale" content="scale"/>
   <link rel="stylesheet" href="/assets/agentic-home.css"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Slid Phi Labs"/>
@@ -110,7 +111,7 @@
  }
  </script>
   <script defer src="/assets/chrome.js?v=agentic-ops"></script>
-  <link rel="stylesheet" href="/assets/lab-editorial.css?v=1">
+  <link rel="stylesheet" href="/assets/lab-editorial.css?v=2">
 </head>
 <body class="lab-edition" data-agentic-landing>
   <a class="skip" href="#main">Skip to content</a>
@@ -120,13 +121,17 @@
   </header>
   <main id="main">
     <section class="frontispiece" aria-labelledby="headline">
-      <img class="front-art" src="/assets/intro/shot2-finger.jpg" width="1280" height="720" alt="" fetchpriority="high">
       <div class="front-copy">
-        <p class="section-signature">Slid Phi Labs <span aria-hidden="true">/</span> Cherry Hill, NJ</p>
+        <p class="section-signature">Slid Phi Labs</p>
         <h1 id="headline">We are <span>Agentic Ops</span></h1>
         <p class="front-lede">Give an agent a job, set what it can spend, and see exactly what it did. Agent Rider Network puts those decisions in your hands.</p>
-        <div class="front-actions"><a class="ed-button" href="/explore/arn/">Explore Agent Rider Network</a><a class="ed-link" href="#field-note">Inspect a receipt</a></div>
+        <div class="front-actions"><a class="ed-button" href="/explore/arn/">Explore Agent Rider Network</a><a class="ink-link" href="#field-note">Inspect a receipt</a></div>
       </div>
+      <ol class="front-index">
+        <li><a href="#agentic-title"><span>01</span> Agentic products</a></li>
+        <li><a href="#security-title"><span>02</span> Security and verification</a></li>
+        <li><a href="#compress-title"><span>03</span> Impressive Compression</a></li>
+      </ol>
     </section>
     <section class="field-note ed-width" id="field-note" aria-labelledby="field-title">
       <div class="field-copy">
@@ -146,7 +151,7 @@
     </div></section>
     <section class="catalog ed-width" id="engines" aria-labelledby="catalog-title">
       <div class="catalog-heading"><div><p class="section-signature">Products and pricing</p><h2 id="catalog-title">Explore the lab.</h2></div><a class="ink-link" href="/products">Full product catalog</a></div>
-      <details class="collection"><summary><span><strong>Agentic products</strong><small>Run agents, pay for tools, and track their work.</small></span></summary><div class="collection-grid"><article class="plate">
+      <details class="collection" id="agentic-title" open><summary><span><strong>Agentic products</strong><small>Run agents, pay for tools, and track their work.</small></span></summary><div class="collection-grid"><article class="plate">
               <p class="note">Product OS</p>
               <h3>Agent Rider Network</h3>
               <p>The control system for a team of AI agents. Accounts, a token balance, and a record of every action. Solo is 1,200 tokens ($12) a month. Team is 4,900 tokens ($49). Fleet is 19,900 tokens ($199). The operating plan is 7,900 tokens ($79) a month.</p>
@@ -188,7 +193,7 @@
               <p>Talk to the lab's own language model on your computer, under the same account and the same rules as ArN.</p>
               <p class="price"><a href="/explore/slid-llm/">Open the private chat</a></p>
             </article></div></details>
-<details class="collection"><summary><span><strong>Security and verification</strong><small>Set boundaries and check the results.</small></span></summary><div class="collection-grid"><article class="plate"><h3>PqueC</h3><p>Explore the lab's post-quantum suite and its open call for validation and integration partners.</p><p class="price"><a href="/pquec">Read the partnership brief</a></p></article><article class="plate">
+<details class="collection" id="security-title" open><summary><span><strong>Security and verification</strong><small>Set boundaries and check the results.</small></span></summary><div class="collection-grid"><article class="plate"><h3>PqueC</h3><p>Explore the lab's post-quantum suite and its open call for validation and integration partners.</p><p class="price"><a href="/pquec">Read the partnership brief</a></p></article><article class="plate">
               <p class="note">Exactness</p>
               <h3>CuNi</h3>
               <p>The safety check. Run one program in more than one language. If the answers disagree, CuNi refuses the result. The studio is free. A hosted check is 5 tokens ($0.05) after the first 100 checks in a month.</p>
@@ -206,7 +211,7 @@
               <p>Lock a JSON file so it takes two keys to open. 2,000 tokens ($20) a month, or 20,000 tokens ($200) a year. Try it for 24 hours. Opening a lock you already hold is free.</p>
               <p class="price"><a href="/pay?sku=chamber-month">Buy the lock, 2,000 tokens ($20) a month</a></p>
             </article></div></details>
-<details class="collection" id="compress-title"><summary><span><strong>Impressive Compression</strong><small>Shrink files and streams while preserving the original data.</small></span></summary><div class="collection-grid"><article class="plate">
+<details class="collection" id="compress-title" open><summary><span><strong>Impressive Compression</strong><small>Shrink files and streams while preserving the original data.</small></span></summary><div class="collection-grid"><article class="plate">
           <p class="note">Lossless</p>
           <h3>PCC: Mosaic</h3>
           <p>Shrink a file and unpack it back to the same bytes. 25 tokens ($0.25) per GB after the first 1 GB, once per address. Pro is 2,500 tokens ($25) a month and includes 100 GB.</p>
