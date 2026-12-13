@@ -10,6 +10,12 @@ RUN chmod +x /app/bin/pulsar /app/bin/lb \
  && yes '<bill>smoke test</bill>' | head -4000 > /tmp/t \
  && /app/bin/pulsar encode /tmp/t -o /tmp/t.pulsar && /app/bin/pulsar decode /tmp/t.pulsar -o /tmp/t.out && cmp /tmp/t /tmp/t.out \
  && /app/bin/lb encode /tmp/t /tmp/t.lb && /app/bin/lb decode /tmp/t.lb /tmp/t.lb.out && cmp /tmp/t /tmp/t.lb.out
+# M11: never run as root. The node:26 image ships a `node` user; /app
+# is chowned so it can read its own tree. Runtime writes go to /tmp and
+# to AUTH_DIR (Fly volume) — the volume must be owned by node too; see
+# the fix log (owner step) before this image serves the Fly deploy.
+RUN chown -R node:node /app
+USER node
 ENV LB_BIN=/app/bin/lb
 ENV NODE_ENV=production
 ENV PORT=8080

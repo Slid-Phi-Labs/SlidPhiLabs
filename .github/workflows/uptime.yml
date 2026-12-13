@@ -8,9 +8,18 @@ on:
     - cron: "7 * * * *"
   workflow_dispatch:
 
+# M11: least privilege. Only the probe job files issues; the canonical
+# job needs nothing (job-level permissions replace, not merge, the
+# top-level block, so probe repeats contents:read).
+permissions:
+  contents: read
+
 jobs:
   probe:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - name: Probe health surfaces
         id: probe
