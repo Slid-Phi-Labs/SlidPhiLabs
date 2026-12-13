@@ -1,6 +1,7 @@
 /**
  * TruGame rental - $3.99 / 7-day black box. Then buy or it dies.
  */
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   createStripeCheckoutSession,
   PRODUCT_CATALOG,
@@ -103,7 +104,8 @@ export default async function handler(req, res) {
       });
       return json(res, 200, { ok: true, url: session.url, sku });
     } catch (e) {
-      return json(res, 503, { ok: false, error: e.code || "checkout", message: e.message, buy: BUY });
+      // L3: Stripe/upstream error text stays server-side.
+      return json(res, 503, { ok: false, error: "checkout_unavailable", request_id: logInternal(req, "rent-game", e), buy: BUY });
     }
   }
 

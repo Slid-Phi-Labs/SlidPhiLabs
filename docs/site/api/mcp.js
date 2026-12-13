@@ -4,6 +4,7 @@
  * GET returns the server card.
  */
 import { signup, login, issueAgentKey } from "./lib/lab-auth.mjs";
+import { logInternal } from "./lib/http-fail.mjs";
 import { catalogTools, dispatchCatalog } from "./lib/mcp-catalogs.mjs";
 import { computeQuote } from "./suite-pricing.js";
 import { issueWarrant, verifyWarrant, fileReceipt, reserveWarrant, releaseReservation, revokeWarrant, productCard as warrantCard } from "./lib/warrant.mjs";
@@ -511,7 +512,10 @@ async function handleRpc(msg, req) {
         structuredContent: result,
       });
     } catch (e) {
-      return err(id, -32000, e.message || String(e));
+      // L3: tool error text (which may carry paths/upstream messages)
+      // stays server-side; the JSON-RPC client gets a stable code.
+      logInternal(req, "mcp", e);
+      return err(id, -32000, "internal_error");
     }
   }
   if (method === "ping") return ok(id, {});

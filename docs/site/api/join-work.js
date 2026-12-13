@@ -156,12 +156,16 @@ async function optionalNotionLog({ name, intent, token, enrollment_id }) {
       }),
     });
     if (!r.ok) {
+      // L3: the Notion error body (upstream text) stays server-side.
       const t = await r.text().catch(() => "");
-      return { logged: false, reason: `notion_${r.status}`, detail: t.slice(0, 120) };
+      console.error("[join-work] notion log failed:", r.status, t.slice(0, 200));
+      return { logged: false, reason: `notion_${r.status}` };
     }
     return { logged: true };
   } catch (e) {
-    return { logged: false, reason: String(e.message || e) };
+    // L3: fetch error text stays server-side.
+    console.error("[join-work] notion log error:", String((e && e.message) || e));
+    return { logged: false, reason: "notion_unreachable" };
   }
 }
 

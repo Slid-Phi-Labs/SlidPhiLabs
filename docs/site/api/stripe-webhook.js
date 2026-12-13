@@ -23,6 +23,7 @@
  * so one endpoint can accept both the old and the new signing secret during
  * a rotation.
  */
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   verifyStripeSignature,
   extractStripeSale,
@@ -106,7 +107,8 @@ export default async function handler(req, res) {
       });
     } catch (e) {
       // 5xx so Stripe retries; the book is never half-written (atomic rename).
-      return json(res, 500, { ok: false, error: String((e && e.message) || "subs_book_error") });
+      // L3: book error text stays server-side; Stripe only needs the 5xx.
+      return json(res, 500, { ok: false, error: "subs_book_error", request_id: logInternal(req, "stripe-webhook", e) });
     }
   }
 

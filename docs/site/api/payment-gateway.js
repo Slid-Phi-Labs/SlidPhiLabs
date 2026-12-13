@@ -17,6 +17,7 @@ import "./lib/prod-guard.mjs";
 import { createHash } from "node:crypto";
 import { paidCors } from "./lib/cors.mjs";
 import { createRateLimiter, clientIp } from "./lib/rate-limit.mjs";
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   GATEWAY_VERSION,
   priceForSku,
@@ -173,7 +174,8 @@ export default async function handler(req, res) {
     }
   } catch (e) {
     releasePolicy(policy.reservation);
-    return json(res, 502, { ok: false, error: "settle_failed", detail: String((e && e.message) || e) });
+    // L3: upstream settle error text stays server-side.
+    return json(res, 502, { ok: false, error: "settle_failed", request_id: logInternal(req, "payment-gateway", e) });
   }
 
   if (!settled.ok) {

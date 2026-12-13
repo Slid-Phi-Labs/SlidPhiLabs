@@ -17,6 +17,7 @@ import { assessDestination, sitePqDecisionAsync, sitePqEnabled } from "./api/lib
 import { verifyProtectedCredential } from "./api/lib/rider-credential.mjs";
 import { stripSeatHeaders } from "./api/lib/verified-seat.mjs";
 import { SECURITY_HEADERS, applySecurityHeaders } from "./api/lib/security-headers.mjs";
+import { logInternal } from "./api/lib/http-fail.mjs";
 import { isAllowedApiRoute } from "./api/lib/api-route-allowlist.mjs";
 import { readCappedBuffer, readCappedResponse } from "./api/lib/resource-limits.mjs";
 import { isPublicStaticPath, isDeniedStaticBasename } from "./api/lib/static-allowlist.mjs";
@@ -475,10 +476,12 @@ async function handleApi(req, res, url) {
     await handler(vercelReq, vercelRes);
     if (!res.writableEnded && !res.headersSent) vercelRes.end();
   } catch (e) {
-    console.error("[api]", url.pathname, e);
+    // L3: generic client error; the exception (which may carry absolute
+    // paths) goes to the server log only, keyed by request_id.
+    const request_id = logInternal(req, url.pathname, e);
     if (!res.headersSent) {
       res.writeHead(500, { "Content-Type": "application/json", ...trustHeaders() });
-      res.end(JSON.stringify({ ok: false, error: String(e.message || e) }));
+      res.end(JSON.stringify({ ok: false, error: "internal", request_id }));
     }
   }
 }

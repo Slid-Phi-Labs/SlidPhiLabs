@@ -20,6 +20,7 @@ import { randomBytes } from "node:crypto";
 import "./lib/prod-guard.mjs";
 import { computeQuote } from "./suite-pricing.js";
 import { paidCors } from "./lib/cors.mjs";
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   consumePaymentTx,
   alreadyUsedResponse,
@@ -285,7 +286,11 @@ async function verifySolanaPayment(proof, expected, { email } = {}) {
         { encoding: "base64", preflightCommitment: "confirmed", skipPreflight: false },
       ]);
     } catch (e) {
-      if (!sigOnly) return { ok: false, reason: `sendTransaction failed: ${String(e.message || e)}` };
+      // L3: RPC error text stays server-side; the client gets the stable reason code.
+      if (!sigOnly) {
+        console.error("[x402-suite] sendTransaction failed:", String((e && e.message) || e));
+        return { ok: false, reason: "send_transaction_failed" };
+      }
       signature = sigOnly;
       needReference = true;
     }
@@ -619,7 +624,7 @@ export default async function handler(req, res) {
       return json(res, 402, {
         ...requirements,
         error: "Payment verification failed",
-        detail: String(e.message || e).slice(0, 300),
+        request_id: logInternal(req, "x402-suite", e),
       });
     }
     if (!paymentResult.ok) {

@@ -301,7 +301,9 @@ export async function settleStripeRail({ protocol, credential, sku, amount_cents
     });
     data = await res.json().catch(() => ({}));
   } catch (e) {
-    return { ok: false, reason: "stripe_unreachable", detail: String((e && e.message) || e) };
+    // L3: fetch error text (may carry paths) is logged server-side only.
+    console.error("[payment-gateway] stripe settle unreachable:", String((e && e.message) || e));
+    return { ok: false, reason: "stripe_unreachable" };
   }
   if (!res.ok || !data || data.status !== "succeeded") {
     return { ok: false, reason: (data && data.last_payment_error && data.last_payment_error.code) || "stripe_not_succeeded", detail: data && data.status };
@@ -322,7 +324,7 @@ export async function settleX402({ signature, sku, amount_cents, env = process.e
     },
     adapters
   );
-  if (!v.ok) return { ok: false, reason: v.error || "x402_verify_failed", detail: v.detail };
+  if (!v.ok) return { ok: false, reason: v.error || "x402_verify_failed" };
   const spent = consumePaymentTx(signature, { endpoint: "/api/payment-gateway", sku, network: "solana" });
   if (!spent.ok) return { ok: false, reason: "already_used" };
   return { ok: true, settled_id: signature, amount_cents };

@@ -3,6 +3,7 @@
  * GET  /api/payments?sku=...     -> one product + all rails for that amount
  * POST /api/payments           -> same as checkout (compat)
  */
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   buildPaymentsMatrix,
   resolveSku,
@@ -206,16 +207,20 @@ export default async function handler(req, res) {
         payment_link_fallback: payment_link,
       });
     } catch (e) {
+      // L3: Stripe/upstream error text stays server-side; the client gets
+      // the stable code + request_id, never the upstream message.
+      const request_id = logInternal(req, "payments", e);
       if (payment_link) {
         return json(res, 200, {
           ok: true,
           mode: "payment_link_fallback",
           url: payment_link,
-          warning: e.message,
+          warning: "checkout_failed",
+          request_id,
           sku,
         });
       }
-      return json(res, 502, { error: e.message, code: e.code || "checkout_failed" });
+      return json(res, 502, { error: "checkout_failed", code: "checkout_failed", request_id });
     }
   }
 

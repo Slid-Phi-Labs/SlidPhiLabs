@@ -42,6 +42,7 @@ import {
   buildDeliverable,
   normalizeSku as accessNormalizeSku,
 } from "./access-verify.js";
+import { logInternal } from "./lib/http-fail.mjs";
 import {
   PRODUCT_CATALOG as CATALOG,
   SKU_ALIASES as ALIASES,
@@ -355,7 +356,11 @@ async function verifySolanaPayment(proof, expected, { email } = {}) {
       ]);
       broadcastByServer = true;
     } catch (e) {
-      if (!sigOnly) return { ok: false, reason: `sendTransaction failed: ${String(e.message || e)}` };
+      // L3: RPC error text is logged server-side only; the client gets the stable reason code.
+      if (!sigOnly) {
+        console.error("[x402-products] sendTransaction failed:", String((e && e.message) || e));
+        return { ok: false, reason: "send_transaction_failed" };
+      }
       signature = sigOnly;
       needReference = true;
     }
@@ -796,7 +801,7 @@ export default async function handler(req, res) {
       return json(res, 402, {
         ...requirements,
         error: "Payment verification failed",
-        detail: String(e.message || e).slice(0, 300),
+        request_id: logInternal(req, "x402-products", e),
       });
     }
     if (!paymentResult.ok) {
