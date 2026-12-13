@@ -1,4 +1,5 @@
-# Secret scanning with gitleaks (L9, security review Dec 12, 2026).
+# Secret scanning with the gitleaks CLI (L9, security review Dec 12, 2026;
+# CLI swap Dec 13, 2026).
 #
 # The previous CI secret scan was a grep for a handful of patterns in
 # audited-checks.yml. That grep stays as defense-in-depth, but gitleaks
@@ -9,14 +10,16 @@
 # cannot be enabled from this repo — it is an owner step (see the fix
 # log). This workflow does not claim it.
 #
-# Pins: both actions are SHA-pinned (comments keep the human tag).
-# - actions/checkout@v4: 11d5960a... (verified in the M11 fix).
-# - gitleaks/gitleaks-action@v3: e0c47f4f... (GitHub API, refs/tags/v3,
-#   object type commit, verified Dec 12, 2026).
-# GITLEAKS_CONFIG points at the repo's dotfile config explicitly: the
-# action auto-detects only `gitleaks.toml` at the root, not `.gitleaks.toml`.
-# GITLEAKS_LICENSE is required for organization-owned repositories; it is
-# an owner step to create that secret (see the fix log).
+# Why the CLI and not gitleaks/gitleaks-action: the action requires a
+# paid/license-key secret (GITLEAKS_LICENSE) for organization-owned
+# repositories and exits before scanning without one (verified in run
+# 49077252006, Dec 13, 2026). The gitleaks CLI itself is open source
+# and needs no license. The binary is version-pinned and its sha256 is
+# verified against the release checksums before it runs:
+# - gitleaks v8.30.1 linux_x64 tarball sha256
+#   551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+#   (gitleaks_8.30.1_checksums.txt, read Dec 13, 2026).
+# - actions/checkout@v4 SHA-pinned: 11d5960a... (verified in the M11 fix).
 name: gitleaks
 
 on:
@@ -28,7 +31,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   scan:
@@ -39,8 +41,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
-          GITLEAKS_CONFIG: .gitleaks.toml
+      - name: Install gitleaks CLI (pinned, checksum-verified)
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks version
+      - name: Scan full history
+        run: /tmp/gitleaks detect --source . --config .gitleaks.toml --redact --exit-code 1
