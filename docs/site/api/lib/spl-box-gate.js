@@ -3,7 +3,7 @@
  * First use opens 24 hours. Then a paid seat (Lab Pass / product year).
  * Tamper-evident cookie: started timestamp must not go backwards.
  */
-import { createHmac, randomBytes } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const BOX_MS = 24 * 3600 * 1000;
 export const PROTOCOL = "splb-ed25519-24h";
@@ -54,6 +54,15 @@ function seatSecret() {
   return process.env.SPL_SEAT_SECRET || "";
 }
 
+/** L1: timing-safe compare, same pattern as admin-auth.mjs / verified-seat.mjs
+ * (timingSafeEqual throws on unequal lengths, so the length check comes
+ * first and a length mismatch is a plain refusal, never an exception). */
+function safeEqual(a, b) {
+  const ab = Buffer.from(a);
+  const bb = Buffer.from(b);
+  return ab.length === bb.length && timingSafeEqual(ab, bb);
+}
+
 export function signSeat(sku, seatId) {
   const secret = seatSecret();
   if (!secret) return "";
@@ -71,7 +80,7 @@ export function seatOk(req) {
   const secret = seatSecret();
   if (!secret) return { ok: false };
   const want = signSeat(sku, id);
-  if (sig.length === 64 && sig === want) return { ok: true, sku, id };
+  if (safeEqual(sig, want)) return { ok: true, sku, id };
   return { ok: false };
 }
 
