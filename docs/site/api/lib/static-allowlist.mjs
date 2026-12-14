@@ -15,7 +15,9 @@
  *     lab-users.json, server.mjs, Dockerfile, fly.toml, plus .env*,
  *     *.secret, *.pem, *.key — regardless of location or rewrite.
  *  3. No dot-segment (`.git`, `.vercel`, `.env`, ...) except the
- *     first segment `.well-known` (standard public metadata dir).
+ *     first segment `.well-known` (standard public metadata dir) and
+ *     `mcp/.well-known` (path-scoped metadata for the /mcp endpoint;
+ *     Glama reads its ownership claim from /mcp/.well-known/glama.json).
  *  4. Denied first segments: api, scripts, test, bin, data, lib,
  *     node_modules, .git, voice-agent, .vercel. The segment `lab` is
  *     denied too, EXCEPT when the path arrived via an explicit
@@ -73,9 +75,11 @@ export function checkPublicStaticPath(relPath, { viaRewrite = false } = {}) {
   if (lower.startsWith(".env") || lower.endsWith(".secret") || lower.endsWith(".pem") || lower.endsWith(".key")) {
     return deny("secret_basename");
   }
-  // 3. Dot-segments, except a leading .well-known.
+  // 3. Dot-segments, except a leading .well-known or mcp/.well-known.
+  const wellKnownAt = (i) =>
+    segments[i] === ".well-known" && (i === 0 || (i === 1 && segments[0] === "mcp"));
   for (let i = 0; i < segments.length; i++) {
-    if (segments[i].startsWith(".") && !(i === 0 && segments[i] === ".well-known")) {
+    if (segments[i].startsWith(".") && !wellKnownAt(i)) {
       return deny("dot_segment");
     }
   }
