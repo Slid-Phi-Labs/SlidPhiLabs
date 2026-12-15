@@ -23,7 +23,8 @@ class PagesOnlyTests(unittest.TestCase):
         self.assertEqual(guide.mode, "pages")
         reply = guide.reply("How much does PCC cost?")
         self.assertEqual(reply["mode"], "pages")
-        self.assertIn("free for 24 hours", reply["answer"])
+        self.assertIn("free 24-hour try", reply["answer"])
+        self.assertIn("opens Chamber", reply["answer"])
         self.assertNotIn("$", reply["answer"])  # hosted compression was removed; no PCC price is quoted
         self.assertTrue(reply["sources"])
 

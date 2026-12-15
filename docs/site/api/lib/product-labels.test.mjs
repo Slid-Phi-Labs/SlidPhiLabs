@@ -30,14 +30,9 @@ test("no Suite Pro label anywhere in published text", () => {
 });
 
 test("PCC Pro is not sold as a compression plan", () => {
-  for (const f of ["pricing.html", "pay.html", "pps.html"]) {
+  for (const f of ["pricing.html", "pay.html"]) {
     assert.doesNotMatch(readFileSync(join(site, f), "utf8"), /PCC Pro/, `${f} must not sell PCC Pro`);
   }
 });
 
-test("lead product page shows measured values, no 0.0 placeholder", () => {
-  const html = readFileSync(join(site, "tru8.html"), "utf8");
-  assert.ok(!/>0\.0</.test(html), "0.0 placeholder score");
-  assert.ok(!/score[^<]{0,40}TBD/i.test(html), "TBD score");
-  assert.match(html, /1 000 000 zeros|8 B/, "flagship measured value present");
-});
+// tru8.html was retired in the truth rebuild (it redirects to /pcc/mosaic).

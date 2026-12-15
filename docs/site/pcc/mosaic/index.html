@@ -1,142 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
-<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>PCC: Mosaic | Lossless file compression | Slid Phi Labs</title>
-  <meta name="description" content="PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller."/>
-  <link rel="canonical" href="https://www.slidphilabs.com/pcc/mosaic"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:site_name" content="Slid Phi Labs"/>
-  <meta property="og:title" content="PCC: Mosaic | Lossless file compression"/>
-  <meta property="og:description" content="PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller."/>
-  <meta property="og:url" content="https://www.slidphilabs.com/pcc/mosaic"/>
-  <meta property="og:image" content="https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="PCC: Mosaic | Lossless file compression"/>
-  <meta name="twitter:description" content="PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller."/>
-  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"/>
-  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.slidphilabs.com/pcc/mosaic#page","name":"PCC: Mosaic | Slid Phi Labs","description":"PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller.","url":"https://www.slidphilabs.com/pcc/mosaic","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"primaryImageOfPage":"https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Slid Phi Labs","item":"https://www.slidphilabs.com/"},{"@type":"ListItem","position":2,"name":"PCC","item":"https://www.slidphilabs.com/pcc"},{"@type":"ListItem","position":3,"name":"PCC: Mosaic","item":"https://www.slidphilabs.com/pcc/mosaic"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is PCC: Mosaic?","acceptedAnswer":{"@type":"Answer","text":"PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller."}},{"@type":"Question","name":"How do I know my file comes back exactly the same?","acceptedAnswer":{"@type":"Answer","text":"PCC: Mosaic only keeps a result if it is smaller and it decodes back to an identical file. It checks that with a SHA-256 fingerprint, which is a short code that changes if even one byte is different."}},{"@type":"Question","name":"What if my file can't be made smaller?","acceptedAnswer":{"@type":"Answer","text":"Then it is stored as-is. Files never come back bigger than they went in."}},{"@type":"Question","name":"How do I use it?","acceptedAnswer":{"@type":"Answer","text":"From npm or through MCP. TRUSTREAM, the log compressor, is part of PCC: Mosaic."}},{"@type":"Question","name":"What is TRUSTREAM?","acceptedAnswer":{"@type":"Answer","text":"TRUSTREAM is our log compressor, and it is part of PCC: Mosaic."}}]}]}</script>
-  <link rel="stylesheet" href="/assets/voice/voice.css?v=50"/>
-<link rel="stylesheet" href="/assets/chrome.css?v=54"/>
-<link rel="stylesheet" href="/assets/mosaic.css?v=1"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="spl-build" content="truth">
+<title>PCC: Mosaic | Lossless compression | Slid Phi Labs</title>
+<meta name="description" content="PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Want to try it on your data? Email us.">
+<link rel="canonical" href="https://www.slidphilabs.com/pcc/mosaic"/>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slid Phi Labs">
+<meta property="og:title" content="PCC: Mosaic | Lossless compression | Slid Phi Labs">
+<meta property="og:description" content="PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Want to try it on your data? Email us.">
+<meta property="og:url" content="https://www.slidphilabs.com/pcc/mosaic">
+<meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111013">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png">
+<link rel="preload" href="/assets/fonts/plex/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sp-site.css?v=1"><script defer src="/assets/sp-site.js?v=1"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.slidphilabs.com/#org","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/","email":"corey@slidphilabs.com","logo":"https://www.slidphilabs.com/assets/brand/sp-logo-240.png"},{"@type":"WebPage","@id":"https://www.slidphilabs.com/pcc/mosaic","url":"https://www.slidphilabs.com/pcc/mosaic","name":"PCC: Mosaic | Lossless compression | Slid Phi Labs","description":"PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Want to try it on your data? Email us.","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does lossless mean?","acceptedAnswer":{"@type":"Answer","text":"It means nothing is thrown away. When you restore a file, you get back the exact bytes that went in."}},{"@type":"Question","name":"What if my file can't be made smaller?","acceptedAnswer":{"@type":"Answer","text":"Then it's stored as-is. Nothing comes back bigger than it went in."}},{"@type":"Question","name":"Do you have numbers for logs?","acceptedAnswer":{"@type":"Answer","text":"Not yet. We haven't published a test on real logs, so we don't quote a savings number for them."}}]}]}</script>
 </head>
-<body>
-  <main class="spl-page mz" id="main">
-
-    <section class="mz-hero" aria-labelledby="mz-h1">
-      <div class="mz-hero-copy">
-        <nav class="mz-crumbs" aria-label="Breadcrumb"><a href="/pcc">PCC</a><span aria-hidden="true">/</span><span aria-current="page">Mosaic</span></nav>
-        <p class="mz-kicker">Lossless compression from Slid Phi Labs</p>
-        <h1 id="mz-h1">PCC: Mosaic</h1>
-        <p class="mz-promise">Your files come back exactly as they went in, just smaller.</p>
-        <p class="mz-sub">PCC: Mosaic is a lossless compression codec from Slid Phi Labs. It keeps the smallest copy it can make. Restore it later and every byte matches the original. If it can't make a file smaller, it leaves the file alone, so nothing ever comes back bigger.</p>
-        <p class="mz-actions">
-          <a class="mz-btn mz-btn-primary" href="/pcc#what-pcc">Get started</a>
-        </p>
-      </div>
-      <div class="mz-hero-art"><svg class="mz-art" viewBox="0 0 434 234" role="presentation" aria-hidden="true" focusable="false"><rect x="0" y="0" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.26"/><rect x="40" y="0" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.12"/><rect x="80" y="0" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.59"/><rect x="120" y="0" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.23"/><rect x="160" y="0" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.59"/><rect x="200" y="0" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.64"/><rect x="240" y="0" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.46"/><rect x="280" y="0" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.22"/><rect x="320" y="0" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.37"/><rect x="360" y="0" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.56"/><rect x="400" y="0" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.79"/><rect x="0" y="40" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.18"/><rect x="40" y="40" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.76"/><rect x="80" y="40" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.61"/><rect x="120" y="40" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.82"/><rect x="160" y="40" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.15"/><rect x="200" y="40" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.65"/><rect x="240" y="40" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.14"/><rect x="280" y="40" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.14"/><rect x="320" y="40" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.72"/><rect x="360" y="40" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.75"/><rect x="400" y="40" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.13"/><rect x="0" y="80" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.58"/><rect x="40" y="80" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.12"/><rect x="80" y="80" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.57"/><rect x="120" y="80" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.15"/><rect x="160" y="80" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.77"/><rect x="200" y="80" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.11"/><rect x="240" y="80" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.14"/><rect x="280" y="80" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.16"/><rect x="320" y="80" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.19"/><rect x="360" y="80" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.45"/><rect x="400" y="80" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.69"/><rect x="0" y="120" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.74"/><rect x="40" y="120" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.58"/><rect x="80" y="120" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.22"/><rect x="120" y="120" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.67"/><rect x="160" y="120" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.46"/><rect x="200" y="120" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.51"/><rect x="240" y="120" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.16"/><rect x="280" y="120" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.74"/><rect x="320" y="120" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.24"/><rect x="360" y="120" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.16"/><rect x="400" y="120" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.10"/><rect x="0" y="160" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.62"/><rect x="40" y="160" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.41"/><rect x="80" y="160" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.20"/><rect x="120" y="160" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.26"/><rect x="160" y="160" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.82"/><rect x="200" y="160" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.82"/><rect x="240" y="160" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.47"/><rect x="280" y="160" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.13"/><rect x="320" y="160" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.08"/><rect x="360" y="160" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.45"/><rect x="400" y="160" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.57"/><rect x="0" y="200" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.46"/><rect x="40" y="200" width="34" height="34" rx="6" fill="#5fd4c4" fill-opacity="0.62"/><rect x="80" y="200" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.26"/><rect x="120" y="200" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.18"/><rect x="160" y="200" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.26"/><rect x="200" y="200" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.76"/><rect x="240" y="200" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.26"/><rect x="280" y="200" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.27"/><rect x="320" y="200" width="34" height="34" rx="6" fill="#e2c174" fill-opacity="0.66"/><rect x="360" y="200" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.12"/><rect x="400" y="200" width="34" height="34" rx="6" fill="#9fb6cc" fill-opacity="0.19"/></svg></div>
-    </section>
-
-    <ul class="mz-proof" aria-label="The short version">
-      <li><strong>Byte for byte</strong><span>What you restore is exactly what went in.</span></li>
-      <li><strong>Never bigger</strong><span>If nothing shrinks a file, it is stored as-is.</span></li>
-      <li><strong>Checked</strong><span>A result is kept only if it decodes back to an identical file.</span></li>
-    </ul>
-
-    <section class="mz-sec" id="how" aria-labelledby="how-h">
-      <p class="mz-kicker">How it works</p>
-      <h2 id="how-h">Three things happen to every file</h2>
-      <p class="mz-lede">You don't have to do any of them yourself. Here is what goes on behind the scenes.</p>
-      <ol class="mz-steps">
-        <li><span class="mz-num" aria-hidden="true">1</span><h3>It tries your file several ways</h3><p>Different files shrink in different ways, so PCC: Mosaic doesn't bet on a single method. It tries each file several ways.</p></li>
-        <li><span class="mz-num" aria-hidden="true">2</span><h3>It keeps the smallest copy, and checks it</h3><p>A result is only kept if it is smaller and decodes back to an identical file. The check is a SHA-256 fingerprint, a short code that changes if even one byte is different. Think of it as a tamper-proof seal.</p></li>
-        <li><span class="mz-num" aria-hidden="true">3</span><h3>It never makes a file bigger</h3><p>If nothing shrinks the file, it is stored as-is. You get back a file that is smaller, or the same size you sent. Never larger.</p></li>
-      </ol>
-    </section>
-
-    <section class="mz-sec" id="receipt" aria-labelledby="receipt-h">
-      <p class="mz-kicker">A real receipt</p>
-      <h2 id="receipt-h">51.2&nbsp;MB in, 16.7&nbsp;MB out, every byte back</h2>
-      <p class="mz-lede">This is one run, shown to scale. The compressed copy is about a third the size of the original, and it restores to exactly the file that went in.</p>
-      <figure class="mz-receipt" role="group" aria-label="Before and after sizes for one file">
-        <div class="mz-row">
-          <div class="mz-row-head"><span>Original file</span><b>51.2&nbsp;MB</b></div>
-          <div class="mz-track"><div class="mz-fill mz-fill-before" style="--w:100%"></div></div>
-        </div>
-        <div class="mz-row">
-          <div class="mz-row-head"><span>After PCC: Mosaic</span><b>16.7&nbsp;MB</b></div>
-          <div class="mz-track"><div class="mz-fill mz-fill-after" style="--w:32.6%"></div></div>
-        </div>
-        <figcaption><span class="mz-chip">Every byte back: yes</span><span class="mz-chip">Checked with a SHA-256 fingerprint</span></figcaption>
-      </figure>
-    </section>
-
-    <section class="mz-sec" id="use" aria-labelledby="use-h">
-      <p class="mz-kicker">Ways to use it</p>
-      <h2 id="use-h">Use it the way you already work</h2>
-      <p class="mz-lede">The same codec, with npm and MCP clients. MCP is the plug-in standard that AI assistants use to call outside tools.</p>
-      <div class="mz-grid mz-grid-use">
-        <article class="mz-card">
-          <h3>From npm</h3>
-          <p>Add the package and call compress() and decompress() from your own code.</p>
-          <div class="mz-code"><div class="mz-code-bar"><span>Terminal</span><button type="button" class="mz-copy" data-copy>Copy</button></div><pre tabindex="0"><code>npm install @slidphi/spl-pay-per-suite</code></pre></div>
-          <p class="mz-more"><a href="/npm">See the npm packages</a></p>
-        </article>
-        <article class="mz-card">
-          <h3>Through MCP</h3>
-          <p>In Claude, Cursor or VS Code, add a connector and paste this address.</p>
-          <div class="mz-code"><div class="mz-code-bar"><span>MCP config</span><button type="button" class="mz-copy" data-copy>Copy</button></div><pre tabindex="0"><code>{
-  "mcpServers": {
-    "slid-phi-labs": {
-      "url": "https://www.slidphilabs.com/mcp"
-    }
-  }
-}</code></pre></div>
-          <p class="mz-more"><a href="/mcp-service">See the MCP setup</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section class="mz-sec mz-included" id="included" aria-labelledby="included-h">
-      <div>
-        <p class="mz-kicker">What's included</p>
-        <h2 id="included-h">TRUSTREAM is part of it</h2>
-        <p class="mz-lede">TRUSTREAM is our log compressor. It's part of PCC: Mosaic, so you can shrink your files and your logs in one place.</p>
-      </div>
-      <p class="mz-actions"><a class="mz-btn mz-btn-line" href="/trustream">Meet TRUSTREAM</a></p>
-    </section>
-
-
-    <section class="mz-sec" id="faq" aria-labelledby="faq-h">
-      <p class="mz-kicker">Questions</p>
-      <h2 id="faq-h">Quick answers</h2>
-      <div class="mz-faq">
-        <details class="mz-q"><summary>What is PCC: Mosaic?</summary><p>PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller.</p></details>
-        <details class="mz-q"><summary>How do I know my file comes back exactly the same?</summary><p>PCC: Mosaic only keeps a result if it is smaller and it decodes back to an identical file. It checks that with a SHA-256 fingerprint, which is a short code that changes if even one byte is different.</p></details>
-        <details class="mz-q"><summary>What if my file can't be made smaller?</summary><p>Then it is stored as-is. Files never come back bigger than they went in.</p></details>
-        <details class="mz-q"><summary>How do I use it?</summary><p>From npm or through MCP. TRUSTREAM, the log compressor, is part of PCC: Mosaic.</p></details>
-        <details class="mz-q"><summary>What is TRUSTREAM?</summary><p>TRUSTREAM is our log compressor, and it is part of PCC: Mosaic.</p></details>
-      </div>
-    </section>
-
-    <section class="mz-cta" aria-labelledby="cta-h">
-      <h2 id="cta-h">Ready to make something smaller?</h2>
-      <p>Lossless compression codec and research from Slid Phi Labs.</p>
-      <p class="mz-actions">
-        <a class="mz-btn mz-btn-primary" href="/pcc">About PCC: Mosaic</a>
-      </p>
-    </section>
-
-  </main>
-  <script src="/assets/chrome.js?v=54" defer></script>
-  <script src="/assets/mosaic.js?v=1" defer></script>
-  <script src="/assets/voice/voice.js?v=1" defer></script>
+<body class="sp-body sp-page-mosaic">
+<a class="sp-skip" href="#main">Skip to content</a><header class="sp-header" id="sp-header"><div class="sp-wrap sp-header-row"><a class="sp-brand" href="/" aria-label="Slid Phi Labs home"><img src="/assets/brand/sp-icon-48.png" width="36" height="36" alt=""><span>Slid Phi Labs</span></a><button type="button" class="sp-menu-toggle" aria-expanded="false" aria-controls="sp-nav">Menu</button><nav class="sp-nav" id="sp-nav" aria-label="Main"><a href="/pcc/mosaic" aria-current="page">Mosaic</a><a href="/telemetry">Telemetry</a><a href="/cuni">CuNi and Chamber</a><a href="/pricing">Pricing</a><a href="/about">About</a><span class="sp-nav-actions"><a class="sp-btn sp-btn-ghost sp-btn-sm" href="/explore/slid-llm/" data-guide>Ask the guide</a><a class="sp-btn sp-btn-sm" href="/box">Try Chamber free</a></span></nav></div></header>
+<main id="main">
+<section class="sp-hero"><div class="sp-wrap"><p class="sp-kicker">Main product</p><h1>PCC: Mosaic</h1><p class="sp-lede">A lossless compressor. Your files come back exactly as they went in, just smaller.</p><p class="sp-actions"><a class="sp-btn" href="mailto:corey@slidphilabs.com">Email us to try it on your data</a><a class="sp-btn sp-btn-ghost" href="/box">Free try (opens Chamber)</a></p></div></section>
+<section class="sp-section"><div class="sp-wrap"><h2>How it works</h2><p class="sp-intro">PCC tries each file several ways and keeps only a result that decodes back to the identical file. If nothing makes the file smaller, it is stored as-is.</p><ol class="sp-steps"><li><h3>It tries your file several ways</h3><p>Different files shrink in different ways, so Mosaic doesn&#39;t bet on one method.</p></li><li><h3>It keeps a result only if it checks out</h3><p>A result is kept only if it decodes back to the identical file.</p></li><li><h3>It never makes a file bigger</h3><p>If nothing makes the file smaller, the file is stored as-is.</p></li></ol></div></section>
+<section class="sp-section"><div class="sp-wrap"><div class="sp-receipt"><div><h2>A real receipt</h2><p class="sp-intro">One run on one test file. We publish the receipt as it came out.</p><dl><div><dt>File in</dt><dd>51,220,480 bytes (51.2 MB)</dd></div><div><dt>File out</dt><dd>16,708,129 bytes (16.7 MB)</dd></div><div><dt>Every byte back</dt><dd>yes</dd></div><div><dt>Receipt date</dt><dd>2026-09-18</dd></div></dl><p class="sp-actions"><a class="sp-btn sp-btn-ghost" href="/receipts/pcc-diner-dial-a-mozilla.json">Open the raw receipt</a></p></div><div class="sp-bars" aria-hidden="true"><div class="sp-bar"><span class="sp-bar-label">Original</span><span class="sp-bar-fill" style="width:100%"></span></div><div class="sp-bar"><span class="sp-bar-label">After Mosaic</span><span class="sp-bar-fill sp-bar-gold" style="width:32.6%"></span></div><p class="sp-bar-note">Shown to scale</p></div></div></div></section>
+<section class="sp-section"><div class="sp-wrap sp-prose"><h2>For logs that are still being written</h2><p>TRUSTREAM is the part of Mosaic built for live logs. It works through a log in 4 KiB tiles as the log grows. <a href="/telemetry">Read about telemetry</a>.</p></div></section>
+<section class="sp-section"><div class="sp-wrap sp-prose"><h2>How to get it</h2><p>Hosted compression is retired. Mosaic isn&#39;t offered as a hosted service or an npm package right now.</p><p>Want to try it on your data? Email <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a>. The free <a href="/box">24-hour try</a> opens Chamber for now, not Mosaic.</p><p>Public source for the PCC tools is on <a href="https://github.com/Slid-Phi-Labs/lbr1" rel="noopener">GitHub</a>, under AGPL-3.0-or-later, or a commercial license.</p></div></section>
+<section class="sp-section"><div class="sp-wrap sp-prose"><h2>Questions</h2><div class="sp-faq"><details><summary>What does lossless mean?</summary><p>It means nothing is thrown away. When you restore a file, you get back the exact bytes that went in.</p></details><details><summary>What if my file can&#39;t be made smaller?</summary><p>Then it&#39;s stored as-is. Nothing comes back bigger than it went in.</p></details><details><summary>Do you have numbers for logs?</summary><p>Not yet. We haven&#39;t published a test on real logs, so we don&#39;t quote a savings number for them.</p></details></div></div></section>
+</main>
+<footer class="sp-footer"><div class="sp-wrap"><div class="sp-footer-grid"><div class="sp-footer-brand"><img src="/assets/brand/sp-logo-120.png" width="120" height="105" alt="Slid Phi Labs"><p>Lossless compression for files and logs.</p><p><a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a></p></div><div><h2>Products</h2><ul><li><a href="/pcc/mosaic">PCC: Mosaic</a></li><li><a href="/telemetry">Telemetry</a></li><li><a href="/cuni">CuNi and Chamber</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/box">Free try</a></li></ul></div><div><h2>The lab</h2><ul><li><a href="/about">About</a></li><li><a href="/about#contact">Contact</a></li><li><a href="/projects">Other lab projects</a></li><li><a href="/sources">Sources</a></li><li><a href="/explore/slid-llm/">Ask the guide</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund-policy">Refunds</a></li></ul></div></div><p class="sp-footer-note"><a href="/sources">Every number on this site links to its source.</a></p></div></footer>
+<dialog class="sp-dialog" id="sp-guide" aria-labelledby="sp-guide-title"><div class="sp-dialog-head"><h2 id="sp-guide-title">Ask the guide</h2><form method="dialog"><button type="submit" class="sp-dialog-close">Close</button></form></div><p class="sp-dialog-intro">Questions about Mosaic, CuNi or Chamber? The guide is free, and you don&#39;t need to sign in.</p><iframe class="sp-guide-frame" title="Slid Phi Labs product guide" data-src="https://spl-slid-llm-well.fly.dev/" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="sp-chat-links"><a href="https://spl-slid-llm-well.fly.dev/" rel="noopener" target="_blank">Open the guide in its own window</a> <a href="https://llm-well.52-206-165-222.sslip.io/" rel="noopener" target="_blank">Guide not loading? Try the backup copy.</a></p></dialog>
 </body>
 </html>

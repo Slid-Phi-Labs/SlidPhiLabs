@@ -1,188 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://www.slidphilabs.com/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
-<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>Pricing - token ladder, PSI, Rider | Slid Phi Labs</title>
-  <meta name="description" content="Token ladder: $20 buys 2,100 tokens, $30 buys 3,300, $40 buys 4,600, $50 buys 6,000, $60 buys 7,500. Each step adds 5 percent. Base rate is 100 tokens per dollar. PSI Meter is $79/seat/mo."/>
-  <meta name="theme-color" content="#f7f6f2"/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://www.slidphilabs.com/pricing"/>
-  <meta property="og:title" content="Pricing - token ladder, PSI, Rider | Slid Phi Labs"/>
-  <meta property="og:description" content="Token ladder from $20 (2,100 tokens) to $60 (7,500 tokens). Each step adds 5 percent over the base rate of 100 tokens per dollar."/>
-  <meta property="og:url" content="https://www.slidphilabs.com/pricing"/>
-  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Pricing - token ladder, PSI, Rider | Slid Phi Labs"/>
-  <meta name="twitter:description" content="$20 buys 2,100 tokens. $60 buys 7,500. Each step from $20 to $60 adds 5 percent. Base rate: 100 tokens per dollar."/>
-  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pricing - token ladder, PSI, Rider | Slid Phi Labs","description":"Token ladder: $20 buys 2,100 tokens, $30 buys 3,300, $40 buys 4,600, $50 buys 6,000, $60 buys 7,500. Each step adds 5 percent. Base rate is 100 tokens per dollar.","url":"https://www.slidphilabs.com/pricing","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many lab tokens does a dollar buy?","acceptedAnswer":{"@type":"Answer","text":"At the base rate, one dollar buys 100 tokens. The pack ladder credits more as the spend rises: $20 credits 2,100 tokens (5 percent more), $30 credits 3,300 (10 percent), $40 credits 4,600 (15 percent), $50 credits 6,000 (20 percent), and $60 credits 7,500 (25 percent)."}},{"@type":"Question","name":"Where do I buy lab meter tokens?","acceptedAnswer":{"@type":"Answer","text":"Humans buy at https://www.slidphilabs.com/pricing#token-ladder. The SKUs are arn-tokens-20, arn-tokens-30, arn-tokens-40, arn-tokens-50, and arn-tokens-60. Agents send POST /api/x402-products with one of those SKUs."}}]}</script>
-<link rel="stylesheet" href="/assets/chrome.css?v=56"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="spl-build" content="truth">
+<title>Pricing | Slid Phi Labs</title>
+<meta name="description" content="The free 24-hour try opens Chamber. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is free. Chamber is $9 a month or $99 a year. Every price links to its source.">
+<link rel="canonical" href="https://www.slidphilabs.com/pricing"/>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slid Phi Labs">
+<meta property="og:title" content="Pricing | Slid Phi Labs">
+<meta property="og:description" content="The free 24-hour try opens Chamber. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is free. Chamber is $9 a month or $99 a year. Every price links to its source.">
+<meta property="og:url" content="https://www.slidphilabs.com/pricing">
+<meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111013">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png">
+<link rel="preload" href="/assets/fonts/plex/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sp-site.css?v=1"><script defer src="/assets/sp-site.js?v=1"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.slidphilabs.com/#org","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/","email":"corey@slidphilabs.com","logo":"https://www.slidphilabs.com/assets/brand/sp-logo-240.png"},{"@type":"WebPage","@id":"https://www.slidphilabs.com/pricing","url":"https://www.slidphilabs.com/pricing","name":"Pricing | Slid Phi Labs","description":"The free 24-hour try opens Chamber. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is free. Chamber is $9 a month or $99 a year. Every price links to its source.","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"}},{"@type":"Product","name":"Chamber","description":"Opening a sealed file takes both keys and costs nothing extra.","brand":{"@id":"https://www.slidphilabs.com/#org"},"offers":[{"@type":"Offer","price":"9","priceCurrency":"USD","url":"https://www.slidphilabs.com/pricing","description":"$9 a month"},{"@type":"Offer","price":"99","priceCurrency":"USD","url":"https://www.slidphilabs.com/pricing","description":"$99 a year"}]},{"@type":"Product","name":"CuNi","description":"A closed-app license for CuNi.","brand":{"@id":"https://www.slidphilabs.com/#org"},"offers":[{"@type":"Offer","price":"490","priceCurrency":"USD","url":"https://www.slidphilabs.com/pricing","description":"$490 a year"}]}]}</script>
 </head>
-<body>
-  <main class="spl-page" id="main">
-    <p class="spl-kicker">Pricing | ArN (PSI engine), then CuNi</p>
-    <h1>PSI Meter, Rider, then the four doors.</h1>
-    <p class="lede"><strong>Lead seats:</strong> <a href="/persist">PSI Meter</a> at <strong>7,900 tokens ($79)/seat/mo</strong> (79,000 tokens ($790)/yr), Org <strong>19,900 tokens ($199)/mo</strong>, Embed <strong>99,000 tokens ($990)/product/yr</strong> - PERsiST is on sale. Then <a href="/rider">Rider</a> from <strong>1,200 tokens ($12)/mo</strong> (Team 4,900 tokens ($49) | Fleet 19,900 tokens ($199)). Compression is one Shared Spine: <strong>Door 1</strong> PCC: Mosaic, a lossless compression codec from the lab. TRUSTREAM is part of PCC: Mosaic. Other doors and lab products are below.</p>
-    <section id="token-ladder" aria-labelledby="token-ladder-h">
-      <h2 id="token-ladder-h">Token ladder</h2>
-      <p>A dollar buys 100 tokens at the base rate. From $20 to $60, each step adds another 5 percent. The credited count is the count on the button.</p>
-      <ul>
-        <li><a href="/pay?sku=arn-tokens-20">$20</a> credits 2,100 tokens. The base rate would be 2,000. This step adds 5 percent.</li>
-        <li><a href="/pay?sku=arn-tokens-30">$30</a> credits 3,300 tokens. 300 more. 10 percent.</li>
-        <li><a href="/pay?sku=arn-tokens-40">$40</a> credits 4,600 tokens. 600 more. 15 percent.</li>
-        <li><a href="/pay?sku=arn-tokens-50">$50</a> credits 6,000 tokens. 1,000 more. 20 percent.</li>
-        <li><a href="/pay?sku=arn-tokens-60">$60</a> credits 7,500 tokens. 1,500 more. 25 percent.</li>
-      </ul>
-      <p>Above the ladder: <a href="/pay?sku=arn-tokens-10k">$79 credits 10,000</a> (2,100 more than 7,900) and <a href="/pay?sku=arn-tokens-100k">$690 credits 100,000</a> (31,000 more than 69,000). The <a href="/pay?sku=arn-tokens-1k">$10 pack</a> is the base rate, 1,000 tokens. Agents buy the same SKUs with <code>POST /api/x402-products</code>.</p>
-    </section>
-    <p class="spl-note"><strong>Engines under ArN:</strong> Warrant, Tollkeeper, PERsiST memory, and AgentHQ run inside the product OS. In-OS HQ room is free; paid AgentHQ is <a href="/hq">$29.99/mo</a>. Warrant Solo add-on stays $8/mo. Lab catalog pages remain the shop - no invented engine prices.</p>
-    <div class="spl-grid">
-<article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="TNSSRC logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">Door 2 | local engine</p>
-  <details>
-    <summary><strong>TNSSRC</strong> | TriNeural Shared Spine Row Compression. Local <code>npcc</code> + closed grant. TNSSRC 0.1.0 only. AGPL $0.</summary>
-    <p>TNSSRC runs on your machine. Closed grant $369/yr (SKU <code>tnssrc-grant</code>) covers TNSSRC 0.1.0 only. Founding $190 for the first 10 grants; 3+ products $390 each. Written grant, human-fulfilled, one product + one year per grant, renewal at the then-current schedule price.</p>
-    <p><a href="/wiki/tnssrc">Full SlidWiki booklet</a> | <a href="/pay?sku=tnssrc-grant">Open TNSSRC</a></p>
-  </details>
-  <p class="spl-price">$369 / yr grant | founding $190 (first 10) | 3+ $390</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="TRUSTREAM logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">Door 3 | live pipe</p>
-  <details>
-    <summary><strong>TRUSTREAM</strong> | Same spine, 4 KiB tiles: ZERO -> MATH -> PHRASE -> STORE. Part of PCC: Mosaic.</summary>
-    <p>TRUSTREAM cuts a live log into 4 KiB tiles. Quiet tiles shrink. The original stream comes back.</p>
-    <p><a href="/wiki/trustream">Full SlidWiki booklet</a> | <a href="/trustream">Open TRUSTREAM</a></p>
-  </details>
-  <p class="spl-price">Included with PCC</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="pulsar logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">Door 4 | free demo</p>
-  <details>
-    <summary><strong>pulsar</strong> | Free GPLv3 binary you run on your own machine. Not PCC. Not TNSSRC. Proof that invert exists without a seat.</summary>
-    <p>pulsar 2.5.0 ships as a Linux binary and source. Closed embed is 49,000 tokens ($490)/product/year via the unified grant (SKU <code>pulsar-exception</code>; founding $190 for the first 10 grants; 3+ products $390 each).</p>
-    <p><a href="/wiki/pulsar">Full SlidWiki booklet</a> | <a href="/pulsar">Open pulsar</a></p>
-  </details>
-  <p class="spl-price">$0 | closed embed $490 / yr (unified grant)</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="The usual cloud bill logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">Versus others</p>
-  <details>
-    <summary><strong>The usual cloud bill</strong> | A price table against media platforms and sending the original uncompressed.</summary>
-    <p><a href="/compare">Open The usual cloud bill</a></p>
-  </details>
-  <p class="spl-price">See the table</p>
-</article>
-    </div>
-    <h2>Also from the lab</h2>
-    <div class="spl-grid">
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="Chamber logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">JSON secrets</p>
-  <details>
-    <summary><strong>Chamber</strong> | Lock a JSON secret. Opening it later takes both keys, not another payment.</summary>
-    <p>Chamber seals JSON with AES-256-GCM and a two-of-two split. Opening takes both shares. The ciphertext stays with you.</p>
-    <p><a href="/wiki/chamber">Full SlidWiki booklet</a> | <a href="/chamber">Open Chamber</a></p>
-  </details>
-  <p class="spl-price">$20 / mo | $200 / yr</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="AgentHQ logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">AI agents | home</p>
-  <details>
-    <summary><strong>AgentHQ</strong> | ArN engine | Claim <code>/hq/&lt;name&gt;</code> for a Stripe-gated hosted dashboard. Settings + PSI control after activate. $29.99/mo, cancel anytime. Free in-OS HQ room inside ArN is separate.</summary>
-    <p>Creation fails closed if the name is taken or Stripe is down. Checkout uses Price <code>price_1UfxcLLehTFD59CGBhLOr1Cl</code> (lookup <code>spl_hq_month</code>) from <code>stripe-prices.json</code>. Day-to-day room: <a href="https://spl-arn.fly.dev/">ArN OS</a>.</p>
-    <p><a href="/hq">Open AgentHQ</a> | <a href="/products">Products</a></p>
-  </details>
-  <p class="spl-price">$29.99 / mo</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="Agent Rider Network logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">AI agents | who</p>
-  <details>
-    <summary><strong>Agent Rider Network</strong> | Prove which agent acted. Solo 1,200 tokens ($12)/mo (1 identity, 500 verifications/month) | Team 4,900 tokens ($49)/mo (10 identities, 5,000 verifications/month, Warrant included) | Fleet 19,900 tokens ($199)/mo (100 identities, 50,000 verifications/month, Warrant + fleet watch included). Annual: Solo $120/yr | Team 49,000 tokens ($490)/yr | Fleet $1,990/yr (two months free). Overage $0.025 per verification, customer-set monthly cap (default 2x plan price), alert at 80%. Free: 1 identity, 100 verifications/month, no L3/L4 attestation.</summary>
-    <p>Rider registers an agent and mints a short ES256 credential. Any peer checks that signature against the public keys, then checks the public revocation list.</p>
-    <p>Merchant Gate, for merchants issuing riders with a merchant key, is a separate plan billed on agentrider.fly.dev: free for 7 days, then $11.99/mo.</p>
-    <p><a href="/wiki/agent-rider">Full SlidWiki booklet</a> | <a href="https://spl-arn.fly.dev/">Open ArN OS</a> | <a href="/rider">Seats page</a></p>
-  </details>
-  <p class="spl-price">$12 - $199 / mo | $120 - $1,990 / yr</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="PSI Meter logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">Spend | meter</p>
-  <details>
-    <summary><strong>PSI Meter</strong> | Every model call tagged: hours, memories, dollars, tokens, carbon, time. Plus the 23-rule cut plan. 7,900 tokens ($79)/seat/month, 500 sessions + 50M tokens saved/mo included. PERsiST usage: 25 tokens ($0.25)/session + 100 tokens ($1.00) per 1M tokens saved; free 5,000 folded tokens/day.</summary>
-    <p>psi boots a persistent working runtime. A doctor gate checks the wiring, every boot lands in the observatory log, retrieval scores past notes, and a savings meter counts avoided tokens. PSI Meter is 7,900 tokens ($79)/seat/month | 79,000 tokens ($790)/seat/year. PSI Embed (shipped code) is a unified grant, 99,000 tokens ($990)/product/year.</p>
-    <p><a href="/wiki/psi">Full SlidWiki booklet</a> | <a href="/pay?sku=psi-meter">Open PSI Meter</a></p>
-  </details>
-  <p class="spl-price">$79 / seat / month</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="PSI Org logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">Spend | teams</p>
-  <details>
-    <summary><strong>PSI Org</strong> | Team seats, quarterly audits, enforced caps and cache discipline. First audit free.</summary>
-    <p>psi Org seats a team on psi under one bill. Each teammate gets a licensed seat; the crew shares the observatory habit. Per-seat pricing is on /pricing.</p>
-    <p><a href="/wiki/psi-org">Full SlidWiki booklet</a> | <a href="/pay?sku=psi-org">Open PSI Org</a></p>
-  </details>
-  <p class="spl-price">19,900 tokens ($199) / month</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="Warrant logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">AI agents | what</p>
-  <details>
-    <summary><strong>Warrant</strong> | ArN engine | Mandate and receipts for that Rider. $8/mo add-on to Solo ($80/yr); included in Team and Fleet; no standalone SKU.</summary>
-    <p>Warrant binds hosts, actions, spend, calls, and an expiry to a Rider. After the job, a receipt files what ran. Add-on to Rider Solo; included in Team and Fleet. No standalone SKU. Also a first-party engine under ArN.</p>
-    <p><a href="/wiki/warrant">Full SlidWiki booklet</a> | <a href="/warrant">Open Warrant</a> | <a href="https://spl-arn.fly.dev/">ArN OS</a></p>
-  </details>
-  <p class="spl-price">$8 / mo Solo add-on ($80 / yr) | included in Team/Fleet | no standalone SKU</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="CuNi logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">Language</p>
-  <details>
-    <summary><strong>CuNi</strong> | 53 targets. Same stdout or refuse. Native seats: Python, Go, JS, TS, C, C++, Rust. Playground is free.</summary>
-    <p>CuNi 0.10.2 checks one source across 53 targets. Python, Go, and JavaScript must print the same stdout. A seat that would drift refuses.</p>
-    <p><a href="/wiki/cuni">Full SlidWiki booklet</a> | <a href="/cuni">Open CuNi</a></p>
-  </details>
-  <p class="spl-price">Studio $0 | closed-app $490 / yr</p>
-</article>
-      <article class="spl-card">
-  <img src="/assets/brand/sp-icon-192.png" width="48" height="48" alt="Lab Pass logo" loading="lazy" decoding="async">
-  <p class="spl-kicker">Bundle</p>
-  <details>
-    <summary><strong>Lab Pass</strong> | Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year). PCC/compression is out. No monthly version.</summary>
-    <p>Lab Pass bundles one year: Chamber, Rider Solo, a PSI Meter seat, and the Warrant add-on. Parts sum $1,190; the bundle is $899 (24% off). PCC/compression is out of the bundle.</p>
-    <p><a href="/wiki/lab-pass">Full SlidWiki booklet</a> | <a href="/lab-pass">Open Lab Pass</a></p>
-  </details>
-  <p class="spl-price">$899 / yr</p>
-</article>
-    </div>
-    <p class="spl-note">Consulting is $175 an hour, 2 hours minimum, scoped before the work starts. Open-source support is $199 a year per public library. Email <a href="/cdn-cgi/l/email-protection#debdb1acbba79eadb2b7baaeb6b7b2bfbcadf0bdb1b3"><span class="__cf_email__" data-cfemail="680b071a0d11281b04010c18000104090a1b460b0705">[email&#160;protected]</span></a>.</p>
-    <p class="spl-note">Every meter states its free allowance, a customer-set cap, and an alert at 80% of cap/allowance. Cap defaults are stated per meter where they apply (Rider 2x plan price, Quikgater $10).</p>
-  <p class="spl-note"><span>(c) 2026 Slid Phi Labs, Inc. All rights reserved.</span></p>
+<body class="sp-body sp-page-pricing">
+<a class="sp-skip" href="#main">Skip to content</a><header class="sp-header" id="sp-header"><div class="sp-wrap sp-header-row"><a class="sp-brand" href="/" aria-label="Slid Phi Labs home"><img src="/assets/brand/sp-icon-48.png" width="36" height="36" alt=""><span>Slid Phi Labs</span></a><button type="button" class="sp-menu-toggle" aria-expanded="false" aria-controls="sp-nav">Menu</button><nav class="sp-nav" id="sp-nav" aria-label="Main"><a href="/pcc/mosaic">Mosaic</a><a href="/telemetry">Telemetry</a><a href="/cuni">CuNi and Chamber</a><a href="/pricing" aria-current="page">Pricing</a><a href="/about">About</a><span class="sp-nav-actions"><a class="sp-btn sp-btn-ghost sp-btn-sm" href="/explore/slid-llm/" data-guide>Ask the guide</a><a class="sp-btn sp-btn-sm" href="/box">Try Chamber free</a></span></nav></div></header>
+<main id="main">
+<section class="sp-hero"><div class="sp-wrap"><p class="sp-kicker">Pricing</p><h1>Start free. Pay when it earns it.</h1><p class="sp-lede">Every price on this page comes from our price file, and each one links to its source. The free 24-hour try opens Chamber.</p></div></section>
+<section class="sp-section"><div class="sp-wrap"><div class="sp-prices"><div class="sp-price sp-price-featured"><p class="sp-badge">Start here</p><h2>PCC: Mosaic</h2><p class="sp-price-amount">Email us to try it</p><p>Want to try it on your data? Email us. The free 24-hour try opens Chamber for now, not Mosaic.</p><p class="sp-actions"><a class="sp-btn" href="mailto:corey@slidphilabs.com">Email us</a><a class="sp-btn sp-btn-ghost" href="/box">Start the free try</a></p></div><div class="sp-price"><h2>CuNi</h2><p class="sp-price-amount">Studio is free</p><p>Open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year.</p><p class="sp-actions"><a class="sp-btn" href="https://spl-cuni-studio.fly.dev/" rel="noopener">Open CuNi Studio</a><a class="sp-btn sp-btn-ghost" href="mailto:corey@slidphilabs.com">Ask about a license</a></p></div><div class="sp-price"><h2>Chamber</h2><p class="sp-price-amount">$9 a month or $99 a year</p><p>Try it free for 24 hours first. Opening a sealed file takes both keys and costs nothing extra. To buy it, email us.</p><p class="sp-actions"><a class="sp-btn" href="/box">Start the free try</a><a class="sp-btn sp-btn-ghost" href="mailto:corey@slidphilabs.com">Email to buy</a></p></div></div></div></section>
+<section class="sp-section"><div class="sp-wrap sp-prose"><h2>Everything else</h2><p>Our older projects have their own pages. See <a href="/projects">other lab projects</a>.</p><p>To buy Chamber, email <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a>. Questions about a bill go to the same address, and a person reads it.</p></div></section>
+<section class="sp-section"><div class="sp-wrap"><aside class="sp-notice"><h2>Agent payments</h2><p>402 OK; live settle via XPay in flight</p></aside></div></section>
 </main>
-<footer class="site-footer wrap" role="contentinfo" style="padding:32px 16px;font-size:14px;opacity:.85;text-align:center;line-height:1.9">
-  <nav aria-label="Legal and support">
-    <a href="/terms">Terms</a> &middot;
-    <a href="/privacy">Privacy</a> &middot;
-    <a href="/refund-policy">Refunds</a> &middot;
-    <a href="/dpa">DPA</a> &middot;
-    <a href="/.well-known/security.txt">Security</a> &middot;
-    <a href="/status">Status</a> &middot;
-    <a href="/contact">Contact</a>
-  </nav>
-  <p style="margin:8px 0 0">&copy; 2026 Slid Phi Labs</p>
-</footer>
-  <script src="/assets/chrome.js?v=56" defer></script>
+<footer class="sp-footer"><div class="sp-wrap"><div class="sp-footer-grid"><div class="sp-footer-brand"><img src="/assets/brand/sp-logo-120.png" width="120" height="105" alt="Slid Phi Labs"><p>Lossless compression for files and logs.</p><p><a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a></p></div><div><h2>Products</h2><ul><li><a href="/pcc/mosaic">PCC: Mosaic</a></li><li><a href="/telemetry">Telemetry</a></li><li><a href="/cuni">CuNi and Chamber</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/box">Free try</a></li></ul></div><div><h2>The lab</h2><ul><li><a href="/about">About</a></li><li><a href="/about#contact">Contact</a></li><li><a href="/projects">Other lab projects</a></li><li><a href="/sources">Sources</a></li><li><a href="/explore/slid-llm/">Ask the guide</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund-policy">Refunds</a></li></ul></div></div><p class="sp-footer-note"><a href="/sources">Every number on this site links to its source.</a></p></div></footer>
+<dialog class="sp-dialog" id="sp-guide" aria-labelledby="sp-guide-title"><div class="sp-dialog-head"><h2 id="sp-guide-title">Ask the guide</h2><form method="dialog"><button type="submit" class="sp-dialog-close">Close</button></form></div><p class="sp-dialog-intro">Questions about Mosaic, CuNi or Chamber? The guide is free, and you don&#39;t need to sign in.</p><iframe class="sp-guide-frame" title="Slid Phi Labs product guide" data-src="https://spl-slid-llm-well.fly.dev/" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="sp-chat-links"><a href="https://spl-slid-llm-well.fly.dev/" rel="noopener" target="_blank">Open the guide in its own window</a> <a href="https://llm-well.52-206-165-222.sslip.io/" rel="noopener" target="_blank">Guide not loading? Try the backup copy.</a></p></dialog>
 </body>
 </html>

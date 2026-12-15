@@ -17,7 +17,7 @@ SYSTEM_PROMPT = (
     "(SKU psi-meter / psi-meter-year); includes 500 sessions + 50M tokens saved/mo. "
     "PSI Org: 19,900 tokens ($199)/month. PSI Embed: 99,000 tokens ($990)/product/year. "
     "Lab Pass: 89,900 tokens ($899)/year "
-    "(Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts ~$1,190). "
+    "(Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts ~$1,089). "
     "PERsiST usage on sale: 25 tokens ($0.25)/session + 100 tokens ($1.00) per 1M tokens saved; "
     "free 5,000 folded tokens/day. No separate PERsiST seat SKU. "
     "ArN packs: arn-tokens-1k = 1,000 tokens ($10); arn-tokens-10k = 7,900 tokens ($79); "

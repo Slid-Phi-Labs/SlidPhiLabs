@@ -29,7 +29,7 @@ function publicRoutes() {
     .sort();
 }
 
-test("betterment x100 keeps one hundred public pages off the sentinel door", () => {
+test("every open public page stays off the sentinel door", () => {
   const prev = process.env.SITE_PQ_SENTINELS;
   process.env.SITE_PQ_SENTINELS = "1";
   try {
@@ -38,10 +38,10 @@ test("betterment x100 keeps one hundred public pages off the sentinel door", () 
       if (ANONYMOUS_PATHS.has(folded)) return false;
       return !PROTECTED_PREFIXES.some((prefix) => folded === prefix || folded.startsWith(`${prefix}/`));
     });
-    assert.ok(routes.length >= 100, `site has ${routes.length} open html routes`);
-    const locked = routes.slice(0, 100);
-    assert.equal(locked.length, 100);
-    for (const route of locked) {
+    // The truth rebuild cut the site to a lean set of pages; every one of
+    // them (not a fixed hundred) must stay public.
+    assert.ok(routes.length >= 10, `site has ${routes.length} open html routes`);
+    for (const route of routes) {
       const decision = sitePqDecision({ path: route, headers: {} });
       assert.equal(decision.ok, true, route);
       assert.equal(decision.reason, "public", route);

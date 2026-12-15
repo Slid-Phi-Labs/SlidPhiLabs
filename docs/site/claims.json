@@ -76,18 +76,18 @@
     },
     {
       "id": "math.chamber_month",
-      "text": "pricing math chamber_month = 20",
+      "text": "pricing math chamber_month = 9",
       "label": "measured",
       "source": "pricing.json:math.chamber_month",
-      "value": 20,
+      "value": 9,
       "updated": "2026-12-07"
     },
     {
       "id": "math.chamber_year",
-      "text": "pricing math chamber_year = 200",
+      "text": "pricing math chamber_year = 99",
       "label": "measured",
       "source": "pricing.json:math.chamber_year",
-      "value": 200,
+      "value": 99,
       "updated": "2026-12-07"
     },
     {
@@ -244,10 +244,10 @@
     },
     {
       "id": "math.lab_pass_parts_sum",
-      "text": "pricing math lab_pass_parts_sum = 1190",
+      "text": "pricing math lab_pass_parts_sum = 1089",
       "label": "measured",
       "source": "pricing.json:math.lab_pass_parts_sum",
-      "value": 1190,
+      "value": 1089,
       "updated": "2026-12-07"
     },
     {
@@ -744,7 +744,8 @@
       "label": "measured",
       "source": "pricing.json:measured.aware_xz1_retired",
       "value": 47752368,
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "status": "retired; withdrawn 2026-11-26"
     },
     {
       "id": "measured.bzip29",
@@ -768,7 +769,8 @@
       "label": "measured",
       "source": "pricing.json:measured.champ",
       "value": 50541135,
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "status": "withdrawn 2026-11-26"
     },
     {
       "id": "measured.gzip9",
@@ -800,7 +802,8 @@
       "label": "measured",
       "source": "pricing.json:measured.pcc",
       "value": 51498645,
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "status": "withdrawn 2026-11-26"
     },
     {
       "id": "measured.pulsar",
@@ -808,7 +811,8 @@
       "label": "measured",
       "source": "pricing.json:measured.pulsar",
       "value": 55745438,
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "status": "withdrawn 2026-11-26"
     },
     {
       "id": "measured.silesia_raw",

@@ -102,7 +102,7 @@ export default async function handler(req, res) {
       security_txt: "https://www.slidphilabs.com/.well-known/security.txt",
     },
     one_liner:
-      "CuNi $0. Chamber cloak $20/mo | $200/yr. Rider Solo $12-Fleet $199. Lab Pass $899. GET /api/agent.",
+      "CuNi $0. Chamber cloak $9/mo | $99/yr. Rider Solo $12-Fleet $199. Lab Pass $899. GET /api/agent.",
   };
 
   res.statusCode = 200;

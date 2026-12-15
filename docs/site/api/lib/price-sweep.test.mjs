@@ -31,10 +31,11 @@ test("suite meter constants match pricing.json suite", () => {
 // ---- text level: published surfaces carry the same numbers ----
 
 const cases = [
-  ["pricing.html", /\$369\s*\/\s*yr grant/, "TNSSRC grant 369"],
-  ["pricing.html", /founding \$190/, "TNSSRC founding 190"],
-  ["pay.html", /Chamber \$20\/mo/, "pay chamber month"],
-  ["pay.html", /\$200\/yr/, "pay chamber year"],
+  ["pricing.html", new RegExp("\\$" + pricing.products.chamber.plans.month.usd + " a month"), "pricing chamber month"],
+  ["pricing.html", new RegExp("\\$" + pricing.products.chamber.plans.year.usd + " a year"), "pricing chamber year"],
+  ["pricing.html", new RegExp("\\$" + pricing.products.cuni.exception.usd + " a year"), "pricing cuni closed-app"],
+  ["pay.html", /Chamber \$9\/mo/, "pay chamber month"],
+  ["pay.html", /\$99\/yr/, "pay chamber year"],
   ["pay.html", /Rider Solo \$12/, "pay rider solo"],
   ["pay.html", /Team \$49/, "pay rider team"],
   ["pay.html", /Fleet \$199/, "pay rider fleet"],
@@ -69,13 +70,8 @@ test("spl-pay-per-suite copy carries no per-GB meter (LAB50 step 41)", () => {
     "stale 2 GB / 8c / 100 GB free / 6.9 GB / 5c copy must not return");
 });
 
-test("mcp-service page carries current prices", () => {
-  const page = text("mcp-service.html");
-  assert.match(page, /Chamber \$20\/mo | \$200\/yr/);
-  assert.match(page, /Lab Pass \$899\/yr/);
-  assert.ok(!page.includes("2 GB/month") && !page.includes("8c") && !page.includes("100 GB free"),
-    "stale meter copy must not return");
-});
+// mcp-service.html was retired in the truth rebuild; the built pricing page
+// is checked above and proven against pricing.json by scripts/check-truth.mjs.
 
 test("openapi carries no rogue price", () => {
   const spec = text("openapi.yaml");

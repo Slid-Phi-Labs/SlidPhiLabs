@@ -1,105 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
-<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
-  <title>Try for 24 hours - then buy or it stops | Slid Phi Labs</title>
-  <meta name="description" content="Start a 24-hour try of Chamber or PCC in this page. CuNi Studio is free. Agent-Rider is a team seat. After 24 hours the try stops unless you buy."/>
-  <meta name="theme-color" content="#f7f6f2"/>
-  <meta name="robots" content="index,follow"/>
-  <meta name="agentic" content="true"/>
-  <link rel="canonical" href="https://www.slidphilabs.com/box"/>
-  <link rel="alternate" type="application/json" href="https://www.slidphilabs.com/api/agent"/>
-  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:site_name" content="Slid Phi Labs"/>
-  <meta property="og:title" content="Try 24 hours - Slid Phi Labs"/>
-  <meta property="og:description" content="A day on Chamber or PCC. Then a seat, or it stops."/>
-  <meta property="og:url" content="https://www.slidphilabs.com/box"/>
-  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Try 24 hours - Slid Phi Labs"/>
-  <meta name="twitter:description" content="Chamber and PCC: one day, then a seat."/>
-  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
-  <style>
-    .box-status { margin:16px 0 0; padding:14px 16px; border:1px solid var(--line); border-radius:8px; background:var(--white); max-width:40rem; }
-    .box-status strong { color:var(--ink); }
-    .box-status.ok { border-color:#d6d4cc; }
-    .box-status.err { border-color:#d6d4cc; }
-  </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Try for 24 hours - then buy or it stops | Slid Phi Labs","description":"Start a 24-hour try of Chamber or PCC in this page. CuNi Studio is free. Agent-Rider is a team seat. After 24 hours the try stops unless you buy.","url":"https://www.slidphilabs.com/box","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
-<link rel="stylesheet" href="/assets/chrome.css?v=54"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="spl-build" content="truth">
+<title>Try Chamber free for 24 hours | Slid Phi Labs</title>
+<meta name="description" content="Start a free 24-hour try of Chamber in your browser. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is always free.">
+<link rel="canonical" href="https://www.slidphilabs.com/box"/>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slid Phi Labs">
+<meta property="og:title" content="Try Chamber free for 24 hours | Slid Phi Labs">
+<meta property="og:description" content="Start a free 24-hour try of Chamber in your browser. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is always free.">
+<meta property="og:url" content="https://www.slidphilabs.com/box">
+<meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111013">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png">
+<link rel="preload" href="/assets/fonts/plex/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sp-site.css?v=1"><script defer src="/assets/sp-site.js?v=1"></script>
+<script defer src="/assets/sp-box.js?v=1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.slidphilabs.com/#org","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/","email":"corey@slidphilabs.com","logo":"https://www.slidphilabs.com/assets/brand/sp-logo-240.png"},{"@type":"WebPage","@id":"https://www.slidphilabs.com/box","url":"https://www.slidphilabs.com/box","name":"Try Chamber free for 24 hours | Slid Phi Labs","description":"Start a free 24-hour try of Chamber in your browser. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is always free.","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"}}]}</script>
 </head>
-<body>
-  <main class="spl-page" id="main">
-    <p class="spl-kicker">Evaluate</p>
-    <h1>Try PCC or Chamber for 24 hours</h1>
-    <p class="lede">Start the try on this page. That opens a one-day window in your browser. PCC: Mosaic is a lossless compression codec from the lab. Chamber is the two-key JSON lock. After 24 hours it stops unless you buy a seat. CuNi Studio is free and does not need a trial. Agent-Rider is a team seat, not a 24-hour box.</p>
-    <p class="spl-actions">
-      <button type="button" class="spl-btn spl-btn-dark" id="startTry">Start 24-hour try</button>
-      <a class="spl-btn spl-btn-line" href="/pricing">Prices</a>
-      <a class="spl-btn spl-btn-line" href="/pay">Buy a seat</a>
-    </p>
-    <div id="boxStatus" class="box-status" hidden></div>
-    <div class="spl-grid">
-      <a class="spl-card" href="/pcc">
-        <p class="spl-kicker">Compressor</p>
-        <h3>PCC</h3>
-        <p>Lossless compression codec from the lab. Restore every byte. Engine stays in the lab.</p>
-      </a>
-      <a class="spl-card" href="/chamber">
-        <p class="spl-kicker">JSON seal</p>
-        <h3>Chamber</h3>
-        <p>Two-key protocol. License $20/mo | $200/yr. Opening a sealed secret is keys, not another charge.</p>
-      </a>
-      <a class="spl-card" href="/rider">
-        <p class="spl-kicker">Identity</p>
-        <h3>Agent-Rider</h3>
-        <p>Signed agent credentials L0-L4. No 24-hour try - Solo $12/mo | Team $49/mo | Fleet $199/mo.</p>
-      </a>
-      <a class="spl-card" href="/cuni">
-        <p class="spl-kicker">Language</p>
-        <h3>CuNi</h3>
-        <p>Playground is free. Closed-app exception $490 / year per product.</p>
-      </a>
-    </div>
-    <p class="spl-note">This page talks to <code>/api/box</code> for you. You should not have to read JSON. Lab Pass $899 is Chamber year + Rider Solo year + PSI Meter seat + Warrant add-on year. Parts sum $1,190. PCC is out.</p>
-  </main>
-<script>
-(async () => {
-  const out = document.getElementById("boxStatus");
-  const btn = document.getElementById("startTry");
-  function show(html, ok) {
-    out.hidden = false;
-    out.className = "box-status " + (ok ? "ok" : "err");
-    out.innerHTML = html;
-  }
-  function paint(d, startedNow) {
-    if (!d) return;
-    if (d.door === "gated" || d.box_open === false) {
-      show("The 24-hour window is closed. Buy a seat on <a href=\"/pay\">/pay</a>, or email corey@slidphilabs.com.", false);
-      return;
-    }
-    const hours = d.hours_left == null ? 24 : d.hours_left;
-    const lead = startedNow ? "Try started." : "Try is open.";
-    show("<strong>" + lead + "</strong> About " + Number(hours).toFixed(1) + " hours left. Next: open <a href=\"/chamber\">Chamber</a> or <a href=\"/pcc\">PCC</a>. After the day, <a href=\"/pay\">buy a seat</a>.", true);
-  }
-  async function ping(start) {
-    try {
-      const r = await fetch("/api/box", { method: start ? "POST" : "GET", credentials: "same-origin" });
-      const d = await r.json();
-      paint(d, start && d.ok);
-    } catch (e) {
-      show("Could not reach the try door. Refresh, or email corey@slidphilabs.com.", false);
-    }
-  }
-  btn.addEventListener("click", () => ping(true));
-  await ping(false);
-})();
-</script>
-  <script src="/assets/chrome.js?v=54" defer></script>
+<body class="sp-body sp-page-box">
+<a class="sp-skip" href="#main">Skip to content</a><header class="sp-header" id="sp-header"><div class="sp-wrap sp-header-row"><a class="sp-brand" href="/" aria-label="Slid Phi Labs home"><img src="/assets/brand/sp-icon-48.png" width="36" height="36" alt=""><span>Slid Phi Labs</span></a><button type="button" class="sp-menu-toggle" aria-expanded="false" aria-controls="sp-nav">Menu</button><nav class="sp-nav" id="sp-nav" aria-label="Main"><a href="/pcc/mosaic">Mosaic</a><a href="/telemetry">Telemetry</a><a href="/cuni">CuNi and Chamber</a><a href="/pricing">Pricing</a><a href="/about">About</a><span class="sp-nav-actions"><a class="sp-btn sp-btn-ghost sp-btn-sm" href="/explore/slid-llm/" data-guide>Ask the guide</a><a class="sp-btn sp-btn-sm" href="/box">Try Chamber free</a></span></nav></div></header>
+<main id="main">
+<section class="sp-hero"><div class="sp-wrap"><p class="sp-kicker">Free try</p><h1>Try Chamber free for 24 hours</h1><p class="sp-lede">Start the try on this page. It opens a one-day window in this browser for Chamber only, for now. Want to try PCC: Mosaic on your data? Email <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a>. CuNi Studio is always free and doesn&#39;t need a try.</p></div></section>
+<section class="sp-section"><div class="sp-wrap"><div class="sp-try"><button type="button" class="sp-btn" id="sp-try-start">Start the free try</button><div id="sp-try-status" class="sp-try-status" role="status" aria-live="polite" hidden></div><script type="application/json" id="sp-try-copy">{"start":"Start the free try","started":"Your Chamber try has started.","open":"Your Chamber try is open.","left":"About {hours} hours left.","next":"Want to try Mosaic on your own data? Email corey@slidphilabs.com.","closed":"Your free day is over. To keep going with Chamber, or to try Mosaic on your data, email corey@slidphilabs.com.","error":"We couldn't reach the try right now. Refresh the page, or email corey@slidphilabs.com."}</script></div></div></section>
+<section class="sp-section"><div class="sp-wrap"><div class="sp-grid"><a class="sp-card" href="/pcc/mosaic"><h3>PCC: Mosaic</h3><p>A lossless compressor. Want to try it on your data? Email us.</p><span class="sp-more">How Mosaic works</span></a><a class="sp-card" href="/cuni#chamber"><h3>Chamber</h3><p>Locks a JSON secret with two keys. After the try it&#39;s $9 a month or $99 a year. To buy it, email us.</p><span class="sp-more">About Chamber</span></a></div></div></section>
+</main>
+<footer class="sp-footer"><div class="sp-wrap"><div class="sp-footer-grid"><div class="sp-footer-brand"><img src="/assets/brand/sp-logo-120.png" width="120" height="105" alt="Slid Phi Labs"><p>Lossless compression for files and logs.</p><p><a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a></p></div><div><h2>Products</h2><ul><li><a href="/pcc/mosaic">PCC: Mosaic</a></li><li><a href="/telemetry">Telemetry</a></li><li><a href="/cuni">CuNi and Chamber</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/box">Free try</a></li></ul></div><div><h2>The lab</h2><ul><li><a href="/about">About</a></li><li><a href="/about#contact">Contact</a></li><li><a href="/projects">Other lab projects</a></li><li><a href="/sources">Sources</a></li><li><a href="/explore/slid-llm/">Ask the guide</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund-policy">Refunds</a></li></ul></div></div><p class="sp-footer-note"><a href="/sources">Every number on this site links to its source.</a></p></div></footer>
+<dialog class="sp-dialog" id="sp-guide" aria-labelledby="sp-guide-title"><div class="sp-dialog-head"><h2 id="sp-guide-title">Ask the guide</h2><form method="dialog"><button type="submit" class="sp-dialog-close">Close</button></form></div><p class="sp-dialog-intro">Questions about Mosaic, CuNi or Chamber? The guide is free, and you don&#39;t need to sign in.</p><iframe class="sp-guide-frame" title="Slid Phi Labs product guide" data-src="https://spl-slid-llm-well.fly.dev/" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="sp-chat-links"><a href="https://spl-slid-llm-well.fly.dev/" rel="noopener" target="_blank">Open the guide in its own window</a> <a href="https://llm-well.52-206-165-222.sslip.io/" rel="noopener" target="_blank">Guide not loading? Try the backup copy.</a></p></dialog>
 </body>
 </html>

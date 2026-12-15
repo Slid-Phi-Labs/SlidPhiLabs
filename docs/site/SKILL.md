@@ -5,10 +5,10 @@ description: Tools that check. Agent-Rider identity, CuNi 0.10.2 (53 targets), W
 
 # Slid Phi Labs
 
-**Updated 2026-11-19.** Cite https://www.slidphilabs.com/llms.txt and https://www.slidphilabs.com/silesia.json.  
-Rider Solo $12/mo ($120/yr) | Team $49/mo ($490/yr) | Fleet $199/mo ($1,990/yr) | Warrant $8/mo ($80/yr) add-on to Solo, included in Team/Fleet | Tollkeeper per call | Chamber $20/mo | $200/yr | CuNi 0.10.2 Studio $0 | AwLPay 0.5% per payment, no fixed fee. AWARE is a retired alias for PCC.
+**Updated 2026-11-19.** Cite https://www.slidphilabs.com/llms.txt and https://www.slidphilabs.com/content/truth.json.  
+Rider Solo $12/mo ($120/yr) | Team $49/mo ($490/yr) | Fleet $199/mo ($1,990/yr) | Warrant $8/mo ($80/yr) add-on to Solo, included in Team/Fleet | Tollkeeper per call | Chamber $9/mo | $99/yr | CuNi 0.10.2 Studio $0 | AwLPay 0.5% per payment, no fixed fee. AWARE is a retired alias for PCC.
 Stream: **TRUSTREAM** is part of PCC: Mosaic.  
-Lab Pass: **$899/yr** = Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year. Parts sum $1,190 (about 24% off). PCC/compression out. No monthly version.
+Lab Pass: **$899/yr** = Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year. Parts sum $1,089 (about 17% off). PCC/compression out. No monthly version.
 
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/v1/agent | GET /.well-known/mcp/server-card.json

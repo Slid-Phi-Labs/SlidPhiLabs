@@ -1,73 +1,70 @@
-/** Sitemap + internal-link tests (LAB50 step 44). Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
+/** Sitemap + internal-link tests (LAB50 step 44, rebuilt for the truth site). Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
- * The sitemap must cover every page and name no dead page; same-site links
- * must resolve to a file. Regenerate with docs/site/scripts/sitemap.mjs.
+ * sitemap.xml is built from content/truth.json: every built page plus the
+ * kept pages marked for the sitemap. It names no dead or retired page, and
+ * same-site links on every page resolve to a file, a route, or a 301.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { loadTruth, sitemapPaths } from "../../scripts/build-site.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const BASE = "https://www.slidphilabs.com";
+const truth = loadTruth();
 const sm = readFileSync(join(site, "sitemap.xml"), "utf8");
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-const pages = readdirSync(site).filter((f) => f.endsWith(".html"));
+const redirects = JSON.parse(readFileSync(join(site, "lib", "site-redirects.json"), "utf8"));
+const serverSrc = readFileSync(join(site, "server.mjs"), "utf8");
 
 function resolves(slug) {
   if (slug === "") return existsSync(join(site, "index.html"));
-  return existsSync(join(site, `${slug}.html`))
+  return existsSync(join(site, slug + ".html"))
     || existsSync(join(site, slug, "index.html"))
     || existsSync(join(site, slug));
 }
 
-test("sitemap covers public pages and omits the hidden lab pages", () => {
-  // These pages have source files, but the public server returns 404.
-  const hiddenPages = new Set(["drverified.html", "ideas.html"]);
-  const missing = pages
-    .filter((file) => !hiddenPages.has(file))
-    .map((f) => (f === "index.html" ? `${BASE}/` : `${BASE}/${f.slice(0, -5)}`))
-    .filter((u) => !locs.includes(u));
-  assert.deepEqual(missing, []);
-  for (const file of hiddenPages) {
-    assert.ok(!locs.includes(`${BASE}/${file.slice(0, -5)}`));
-  }
+function htmlFiles() {
+  const out = execFileSync("git", ["ls-files", "*.html"], { cwd: site, encoding: "utf8" }).split("\n").filter(Boolean);
+  for (const p of truth.pages) if (!out.includes(p.file)) out.push(p.file);
+  return out.filter((f) => existsSync(join(site, f)));
+}
+
+test("sitemap lists exactly the truth pages and kept public pages", () => {
+  const want = sitemapPaths(truth).map((p) => BASE + (p === "/" ? "/" : p));
+  assert.deepEqual(locs, want);
   assert.equal(new Set(locs).size, locs.length);
+  for (const p of truth.pages) assert.ok(locs.includes(BASE + (p.path === "/" ? "/" : p.path)), p.path);
 });
 
-test("every sitemap page URL resolves to a file", () => {
-  const dead = locs
-    .filter((u) => u.startsWith(BASE))
-    .map((u) => u.slice(BASE.length).replace(/^\//, "").replace(/\/$/, ""))
-    .filter((s) => !s.startsWith("blog/") && !s.startsWith(".well-known/"))
-    .filter((s) => !resolves(s));
-  assert.deepEqual(dead, []);
+test("every sitemap URL resolves to a file and none is retired", () => {
+  for (const u of locs) {
+    const path = u.slice(BASE.length) || "/";
+    const key = path.replace(/\/$/, "") || "/";
+    assert.ok(!redirects[key], "retired path in sitemap: " + path);
+    assert.ok(resolves(path.replace(/^\//, "").replace(/\/$/, "")), "dead sitemap entry: " + path);
+  }
 });
 
 test("same-site links resolve", () => {
-  // Live non-file routes: vercel rewrites plus server.mjs route tables.
-  // Every entry here must be provable in routing config, or the test fails.
   const vercel = JSON.parse(readFileSync(join(site, "vercel.json"), "utf8"));
-  const rewriteSrc = new Set(
-    (vercel.rewrites || []).map((r) => String(r.source || "").replace(/\/$/, "")));
-  const serverSrc = readFileSync(join(site, "server.mjs"), "utf8");
-  const ROUTES = ["/stand", "/codex/history", "/the-word", "/acn", "/gitdepot"];
-  for (const r of ROUTES) {
-    assert.ok(rewriteSrc.has(r) || rewriteSrc.has(r + "/") || serverSrc.includes(`"${r}"`),
-      `${r} allowlisted but missing from routing config`);
-  }
+  const rewriteSrc = new Set((vercel.rewrites || []).map((r) => String(r.source || "").replace(/\/$/, "")));
   const broken = [];
-  for (const f of pages) {
+  for (const f of htmlFiles()) {
     const html = readFileSync(join(site, f), "utf8");
     for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
       const path = m[1];
+      if (path.startsWith("//")) continue;
       if (/^\/(api|mcp|v1)(\/|$)/.test(path)) continue; // live routes, not files
       if (/\.[a-z0-9]+$/i.test(path) && !/\.(html?|txt|json|xml|css|js|png|jpg|svg|webmanifest|md)$/i.test(path)) continue;
+      const key = path.replace(/\/$/, "") || "/";
+      if (redirects[key] || serverSrc.includes('"' + key + '"') || rewriteSrc.has(key)) continue; // a live 301 or route
       const slug = path.replace(/^\//, "").replace(/\/$/, "").replace(/\.html?$/, "");
-      if (rewriteSrc.has(path) || ROUTES.includes(path)) continue;
-      if (!resolves(slug)) broken.push(`${f} -> ${path}`);
+      if (!resolves(slug)) broken.push(f + " -> " + path);
     }
   }
-  assert.deepEqual(broken.slice(0, 20), [], `${broken.length} broken internal links`);
+  assert.deepEqual(broken.slice(0, 30), [], broken.length + " broken internal links");
 });

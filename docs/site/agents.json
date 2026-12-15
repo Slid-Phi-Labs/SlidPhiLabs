@@ -112,7 +112,7 @@
       "role": "compression",
       "url": "https://www.slidphilabs.com/pcc",
       "price": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
-      "note": "Door 1 onto the Shared Spine. PCC = lossless compressor only. AWARE is a retired alias. 51,498,645 Silesia bytes, 12/12 DECODE_OK."
+      "note": "Door 1 onto the Shared Spine. PCC = lossless compressor only. AWARE is a retired alias."
     },
     {
       "id": "quikgater",
@@ -136,7 +136,7 @@
       "role": "compression",
       "url": "https://www.slidphilabs.com/pcc",
       "price": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
-      "note": "Door 1 onto the Shared Spine. lossless compressor only (not payment). 51,498,645 Silesia bytes, 12/12 DECODE_OK."
+      "note": "Door 1 onto the Shared Spine. lossless compressor only (not payment)."
     },
     {
       "id": "pulsar",
@@ -144,7 +144,7 @@
       "role": "compression",
       "url": "https://www.slidphilabs.com/pulsar",
       "price": "Free GPLv3 binary; closed embed $490/yr via unified grant (SKU pulsar-exception)",
-      "note": "Door 4. Free lossless binary demo you run on your own machine. 55,745,438 Silesia bytes, 12/12 DECODE_OK."
+      "note": "Door 4. Free lossless binary demo you run on your own machine."
     },
     {
       "id": "tnssrc",
@@ -152,7 +152,7 @@
       "role": "compression",
       "url": "https://www.slidphilabs.com/silesia",
       "price": "AGPL $0 | closed grant $369/yr (SKU tnssrc-grant; TNSSRC 0.1.0 only; founding $190 first 10; 3+ products $390 each)",
-      "note": "Door 2. TriNeural Shared Spine Row Compression. Local npcc. 43,724,575 Silesia bytes, 12/12 decode+SHA-256."
+      "note": "Door 2. TriNeural Shared Spine Row Compression. Local npcc."
     },
     {
       "id": "trustream",
@@ -386,7 +386,7 @@
         "sku": "lab-pass",
         "usd": 899,
         "human": "/pay?sku=lab-pass",
-        "note": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,190; PCC out"
+        "note": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,089; PCC out"
       },
       {
         "sku": "arn-tokens-20",

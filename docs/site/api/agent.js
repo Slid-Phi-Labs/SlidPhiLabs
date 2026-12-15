@@ -29,8 +29,8 @@ const AUTH = {
 const STANDING = [
   { sku: "cuni-studio", name: "CuNi Studio", usd: "0", kind: "exactness", blurb: "Write once. CLI v0.10.2, 53 targets. Same stdout or refuse. Matching gate: py/go/js." },
   { sku: "cuni-exception", name: "CuNi | closed-app grant", usd: "490", kind: "exception", blurb: "Unified grant $490/app/year: ship CuNi inside one closed product for one year. Not the compressor." },
-  { sku: "chamber-month", name: "Chamber | monthly cloak license", usd: "20", kind: "chamber", blurb: "License to seal new JSON for 30 days. 24-hour try. Open already-sealed blobs with both keys; opening is free forever." },
-  { sku: "chamber-year", name: "Chamber | annual cloak license", usd: "200", kind: "chamber", blurb: "License to seal new JSON for a year. Stored secrets do not expire." },
+  { sku: "chamber-month", name: "Chamber | monthly cloak license", usd: "9", kind: "chamber", blurb: "License to seal new JSON for 30 days. 24-hour try. Open already-sealed blobs with both keys; opening is free forever." },
+  { sku: "chamber-year", name: "Chamber | annual cloak license", usd: "99", kind: "chamber", blurb: "License to seal new JSON for a year. Stored secrets do not expire." },
   { sku: "psi-meter", name: "PSI | Meter seat", usd: "79", kind: "psi", blurb: "Lead memory/meter seat. $79/seat/month or $790/year. Includes 500 sessions + 50M tokens saved/mo. PERsiST usage $0.25/session + $1.00 per 1M tokens saved beyond included; free 5,000 folded tokens/day." },
   { sku: "psi-meter-year", name: "PSI | Meter seat | annual", usd: "790", kind: "psi", blurb: "Year of PSI Meter. Same included sessions + tokens saved as monthly." },
   { sku: "psi-org", name: "PSI | Org", usd: "199", kind: "psi", blurb: "PSI Org seat at $199/month. Spend log + org controls." },
@@ -52,7 +52,7 @@ const STANDING = [
   { sku: "rider-ops-year", name: "Rider Ops | annual fleet watch", usd: "369", kind: "rider-ops", blurb: "Year of fleet watch. Needs a Rider seat." },
   { sku: "warrant-addon", name: "Warrant | add-on to Rider Solo | monthly", usd: "8", kind: "warrant", blurb: "Signed mandate + receipts for a Rider. Add-on to Solo; included in Team and Fleet. Not identity. Pair X-Agent-Rider with X-Agent-Warrant." },
   { sku: "warrant-addon-year", name: "Warrant | add-on to Rider Solo | annual", usd: "80", kind: "warrant", blurb: "Year of mandates and receipts. Add-on to Solo; included in Team and Fleet. Needs a Rider token." },
-  { sku: "lab-pass", name: "Lab Pass | annual", usd: "899", kind: "seat", blurb: "Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year). Parts sum $1,190; bundle $899. PCC/compression out. No monthly version." },
+  { sku: "lab-pass", name: "Lab Pass | annual", usd: "899", kind: "seat", blurb: "Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year). Parts sum $1,089; bundle $899. PCC/compression out. No monthly version." },
   { sku: "quikgater", name: "Quikgater | pay-per-fact fetch", usd: "usage", kind: "usage", blurb: "$0.02 per fetch; first 100 fetches/month free; customer-set monthly cap (default $10), alert at 80%. Not a seat. Unpaid URL -> HTTP 402. Worker: quikgater-worker.ceedotrock.workers.dev" },
   { sku: "oss-support", name: "OSS support", usd: "199.00", kind: "support-oss", blurb: OSS_BLURB },
   { sku: "consulting", name: "Consulting", usd: "350.00", kind: "service", blurb: "$175/hour, 2-hour minimum, scoped SOW." },
@@ -175,7 +175,7 @@ export default async function handler(req, res) {
       "Public encode/decode compression leader on named domains (standings + RT). Pivot: Great Agentic Olympiad (gaming) + residual governance / agent security.",
     tagline: "Best encode & decode - gaming & security next.",
     flagship:
-      "Tools that check. Official Silesia 12: TNSSRC 43,724,575 | PCC pcc-0.12.1 51,498,645 | pulsar 55,745,438 | champ 50,541,135. Cite silesia.json. TRU8 zeros specialist is POST /api/specialist.",
+      "Tools that check. PCC: Mosaic is a lossless compressor. Current public facts, each with its proof: https://www.slidphilabs.com/content/truth.json. TRU8 zeros specialist is POST /api/specialist.",
     pivot: {
       gaming: {
         name: "Great Agentic Olympiad",

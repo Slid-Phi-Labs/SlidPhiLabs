@@ -26,18 +26,12 @@ SITE = "https://www.slidphilabs.com"
 ROOT = next(p for p in HERE.parents if (p / "docs" / "site" / "llms.txt").is_file())
 DOCS = ROOT / "docs" / "site"
 
-PAGES = [
-    ("pcc/mosaic/index.html", "/pcc/mosaic", "PCC: Mosaic"),
-    ("pps/index.html", "/pps", "PCC: Mosaic summary"),
-    ("box.html", "/box", "Try PCC or Chamber for 24 hours"),
-    ("trustream.html", "/trustream", "TRUSTREAM, the log compressor"),
-    ("cuni.html", "/cuni", "CuNi"),
-    ("chamber.html", "/chamber", "Chamber"),
-    ("lab-pass.html", "/lab-pass", "Lab Pass"),
-    ("contact.html", "/contact", "Contact"),
-]
+# The rebuilt site (2026-12-15) is built from docs/site/content/truth.json.
+# Read the page list from it, so the guide follows the site.
+TRUTH = json.loads((DOCS / "content" / "truth.json").read_text(encoding="utf-8"))
+PAGES = [(page["file"], page["path"], page["title"].split(" | ")[0]) for page in TRUTH["pages"]]
 BLOCKS = {"h1", "h2", "h3", "h4", "p", "li", "summary", "dt", "dd", "figcaption", "blockquote"}
-SKIP = {"script", "style", "svg", "head", "nav", "header", "footer", "noscript", "template"}
+SKIP = {"script", "style", "svg", "head", "nav", "header", "footer", "noscript", "template", "dialog"}
 MAX_CHUNK = 650
 # Lab shorthand, other products, and sales talk the guide should not repeat.
 QUALITY_DROP = re.compile(

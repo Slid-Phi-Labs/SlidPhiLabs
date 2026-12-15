@@ -16,7 +16,9 @@
       "body": "CuNi CLI v0.10.0 checks 53 targets. Matching gate: Python, Go, and JavaScript. PCC board stamp 51,498,645. TNSSRC 43,724,575. Cite silesia.json. AwLPay free tier is 0.5% per payment, no fixed fee. Tollkeeper meters ten live tools. Current prices live in pricing.json.",
       "href": "https://www.slidphilabs.com/llms.txt",
       "href_label": "llms.txt",
-      "tags": ["catalog", "cuni", "silesia", "awlpay"]
+      "tags": ["catalog", "cuni", "silesia", "awlpay"],
+      "status": "withdrawn 2026-11-26",
+      "status_note": "The Silesia totals in this update were withdrawn on 2026-11-26 and are not a current claim. They are kept here as history only."
     },
     {
       "id": "u-catalog-six-2026-09-12",
@@ -82,7 +84,7 @@
       "date": "2026-09-02",
       "type": "product",
       "title": "Lab catalog: CuNi, Chamber, Rider, PCC",
-      "body": "Public seats: CuNi Studio $0, hosted calls $0.05 to $1.00, Chamber $20/$200, Rider Solo $12 / Team $49 / Fleet $199, Lab Pass $899, Warrant $8/$80, Quikgater $0.02 per fetch.",
+      "body": "Public seats: CuNi Studio $0, hosted calls $0.05 to $1.00, Chamber $9/$99, Rider Solo $12 / Team $49 / Fleet $199, Lab Pass $899, Warrant $8/$80, Quikgater $0.02 per fetch.",
       "href": "https://www.slidphilabs.com/products",
       "href_label": "Products",
       "tags": [
@@ -111,7 +113,7 @@
       "date": "2026-08-14",
       "type": "product",
       "title": "Chamber cloak + PCC compressor",
-      "body": "Chamber $20/mo | $200/yr. SoT pricing.json.",
+      "body": "Chamber $9/mo | $99/yr. SoT pricing.json.",
       "href": "https://www.slidphilabs.com/license",
       "href_label": "Prices",
       "tags": [

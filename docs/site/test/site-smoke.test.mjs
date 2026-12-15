@@ -17,37 +17,35 @@ test("unknown paths and tools are refused without network", () => {
   assert.equal(aliasTool("bogus-tool"), null);
 });
 
-test("new flagship destinations are routed and discoverable", () => {
+test("the truth-built pages are routed and in the sitemap", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const server = readFileSync(join(site, "server.mjs"), "utf8");
   const sitemap = readFileSync(join(site, "sitemap.xml"), "utf8");
-  for (const slug of ["atlas", "loops"]) {
-    assert.equal(existsSync(join(site, slug, "index.html")), true, slug);
-    assert.match(server, new RegExp(`"/${slug}": "/${slug}/index.html"`));
-    assert.match(sitemap, new RegExp(`https://www\\.slidphilabs\\.com/${slug}</loc>`));
+  for (const [path, file] of [["/telemetry", "telemetry.html"], ["/projects", "projects.html"], ["/cuni", "cuni.html"], ["/pricing", "pricing.html"]]) {
+    assert.equal(existsSync(join(site, file)), true, file);
+    assert.match(sitemap, new RegExp("https://www\\.slidphilabs\\.com" + path + "</loc>"));
   }
 });
 
-test("homepage introduces ArN, includes the sample receipt and links the catalog", () => {
+test("homepage leads with Mosaic, shows the receipt and links the free try", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const home = readFileSync(join(site, "index.html"), "utf8");
-  assert.match(home, /We are <span>Agentic Ops<\/span>/);
-  assert.match(home, /<details class="receipt"(?:\s[^>]*)?>/);
-  assert.match(home, /id="pricing"/);
-  for (const slug of ["atlas", "loops", "explore/arn", "explore/cuni", "explore/slid-llm"]) {
-    assert.ok(home.includes('href="/' + slug + '/"'), slug);
-    assert.ok(existsSync(join(site, slug, "index.html")), slug);
-  }
+  assert.match(home, /<meta name="spl-build" content="truth">/);
+  assert.match(home, /Mosaic/);
+  assert.match(home, /16,708,129/);
+  for (const href of ["/box", "/pcc/mosaic", "/cuni", "/pricing"]) assert.ok(home.includes('href="' + href + '"'), href);
+  assert.doesNotMatch(home, /Agentic Ops/);
 });
 
-test("lab navigation and FAQ are present before JavaScript runs", () => {
+test("site navigation and the guide are present before JavaScript runs", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
-  for (const route of ["index.html", "explore/cuni/index.html", "pquec/index.html", "pay.html", "wiki/index.html", "subs/psi/index.html"]) {
+  for (const route of ["index.html", "pricing.html", "pquec/index.html", "pay.html", "explore/arn/index.html", "subs/psi/index.html"]) {
     const page = renderLabPage(readFileSync(join(site, route), "utf8"));
-    const mast = page.match(/<header id="lab-mast">([\s\S]*?)<\/header>/)[1];
-    const labels = [...mast.matchAll(/<a class="lab-destination" [^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
-    assert.deepEqual(labels, ["PqueC", "PCC: Mosaic", "Agent Rider Network", "PSi", "Slid-llm/FAQ chatbox"]);
-    assert.match(page, /<dialog id="lab-faq"/);
+    const nav = page.match(/<nav class="sp-nav" id="sp-nav"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(nav, route + " has the site nav");
+    const labels = [...nav[1].matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+    assert.deepEqual(labels.slice(0, 5), ["Mosaic", "Telemetry", "CuNi and Chamber", "Pricing", "About"], route);
+    assert.match(page, /<dialog class="sp-dialog" id="sp-guide"/, route);
+    assert.equal((page.match(/id="sp-header"/g) || []).length, 1, route + " has one header");
   }
 });
 
@@ -61,10 +59,11 @@ test("PCC: Mosaic page is routed, redirected, linked and discoverable", () => {
   assert.match(server, /"\/mosaic": "\/pcc\/mosaic"/);
   const page = read("pcc/mosaic/index.html");
   assert.match(page, /<link rel="canonical" href="https:\/\/www\.slidphilabs\.com\/pcc\/mosaic"\/>/);
-  assert.match(page, /chrome\.js/);
   assert.match(page, /"@type":"FAQPage"/);
   assert.doesNotMatch(page, /silesia|x402|tollkeeper|scout|sniper|43\.72/i);
-  assert.ok(read("pcc.html").includes('href="/pcc/mosaic"'));
+  assert.ok(read("index.html").includes('href="/pcc/mosaic"'));
+  const redirects = JSON.parse(read("lib/site-redirects.json"));
+  assert.equal(redirects["/pcc"], "/pcc/mosaic");
   const base = "https://www.slidphilabs.com";
   const paths = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((m) => new URL(m[1].trim()))
@@ -72,7 +71,7 @@ test("PCC: Mosaic page is routed, redirected, linked and discoverable", () => {
     .map((u) => u.pathname);
   assert.ok(paths.includes("/pcc/mosaic"));
   assert.ok(!paths.includes("/pcc-mosaic") && !paths.includes("/pcc-mosaic.html"));
-  const llmsPaths = (read("llms.txt").match(/https?:\/\/[^\s<>()"'|`]+/g) || [])
+  const llmsPaths = (read("llms.txt").match(/https?:\/\/[^\s<>()"'|]+/g) || [])
     .map((raw) => { try { return new URL(raw.replace(/[.,;:]+$/, "")); } catch { return null; } })
     .filter((u) => u && u.origin === base)
     .map((u) => u.pathname);

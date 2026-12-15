@@ -109,7 +109,9 @@
         "pcc",
         "pulsar",
         "rankings"
-      ]
+      ],
+      "status": "withdrawn 2026-11-26",
+      "status_note": "Silesia totals for PCC, pulsar and champ were withdrawn on 2026-11-26 and are not a current claim. They are kept here as history only."
     },
     {
       "id": "2026-09-09-hosted-dual-license",
@@ -138,7 +140,9 @@
         "pulsar",
         "release",
         "silesia"
-      ]
+      ],
+      "status": "withdrawn 2026-11-26",
+      "status_note": "Silesia totals for PCC, pulsar and champ were withdrawn on 2026-11-26 and are not a current claim. They are kept here as history only."
     },
     {
       "id": "2026-08-07-why-8b-matters",

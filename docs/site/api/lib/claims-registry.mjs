@@ -34,15 +34,19 @@ export function buildClaims(pricing) {
     });
   }
   const measured = isObj(pricing.measured) ? pricing.measured : {};
+  const measuredStatus = isObj(pricing.measured_status) ? pricing.measured_status : {};
   for (const [key, value] of Object.entries(measured)) {
-    claims.push({
+    const claim = {
       id: `measured.${key}`,
       text: `measured ${key} = ${value}`,
       label: "measured",
       source: `pricing.json:measured.${key}`,
       value,
       updated,
-    });
+    };
+    // A withdrawn figure stays in the registry as history, marked withdrawn.
+    if (typeof measuredStatus[key] === "string") claim.status = measuredStatus[key];
+    claims.push(claim);
   }
   const products = isObj(pricing.products) ? pricing.products : {};
   for (const [key, product] of Object.entries(products)) {
