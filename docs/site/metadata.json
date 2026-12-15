@@ -138,7 +138,7 @@
     },
     "/pricing": {
       "title": "Pricing — Slid Phi Labs",
-      "description": "CuNi $0, grant $490. Chamber $20/$200. Rider Solo $12-Fleet $199. Lab Pass $899. Stripe card checkout.",
+      "description": "CuNi $0, grant $490. Chamber $9/$99. Rider Solo $12-Fleet $199. Lab Pass $899. Stripe card checkout.",
       "canonical": "https://www.slidphilabs.com/pricing"
     },
     "/pay": {
@@ -182,7 +182,7 @@
     },
     "/license": {
       "title": "License — every product, every checkout · Slid Phi Labs",
-      "description": "CuNi $0, grant $490. Chamber $20/$200. Rider Solo $12-Fleet $199. Lab Pass $899.",
+      "description": "CuNi $0, grant $490. Chamber $9/$99. Rider Solo $12-Fleet $199. Lab Pass $899.",
       "canonical": "https://www.slidphilabs.com/license"
     },
     "/about": {

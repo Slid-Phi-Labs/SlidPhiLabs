@@ -30,7 +30,7 @@ Prices below match https://www.slidphilabs.com/pricing.json as of 2026-12-02. If
 | **Agent Rider** | A signed name for any agent, so you know which agent acted. Anyone can check it on the public keys. | Solo $12/mo | Team $49/mo | Fleet $199/mo |
 | **Warrant** | Writes down what an agent may do (hosts, actions, spend cap), then files the receipt. Also an ArN in-OS engine. | $8/mo add-on to Rider Solo ($80/yr) | included in Team and Fleet |
 | **AgentHQ** | Claim -> pay -> activate for agent seats on the lab site. | $29.99 activate path (see /hq) |
-| **Chamber** | A two-key lock for JSON. One key alone opens nothing. You keep the sealed file. | $20/mo | $200/yr | opening a sealed file is free |
+| **Chamber** | A two-key lock for JSON. One key alone opens nothing. You keep the sealed file. | $9/mo | $99/yr | opening a sealed file is free |
 | **Lab Pass** | Chamber, Rider Solo, a PSI Meter seat, and the Warrant add-on, all for a year. Compression is not included. | $899/yr (parts sum $1,190) |
 | **PCC** | Lossless compression codec and research from the lab. Restore every byte. | - | - |
 | **TNSSRC** | Our compressor that runs on your own machine. Silesia: 43,724,575 bytes (about 43.72M). Beats xz-9. Not a #1 claim. | AGPL $0 | closed grant $369/yr |

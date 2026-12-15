@@ -3,43 +3,43 @@
   "id": "home-0",
   "title": "Slid Phi Labs",
   "url": "https://www.slidphilabs.com/",
-  "text": "Smaller files. Every byte back. We build PCC: Mosaic, a lossless compressor for files and logs. What you restore is exactly what went in. Try it free for 24 hoursHow Mosaic works A lossless compressor. It keeps the smallest copy that restores to the exact original, byte for byte. Logs, traces and metrics pile up fast, and you often have to keep them. Mosaic keeps them exact. CuNi is a programming language that gives the same output on every target, or refuses. Chamber locks a JSON secret with two keys. This is a single run on one test file, with the receipt published as it came out. 51,220,480 bytes (51.2 MB) 16,708,129 bytes (16.7 MB)"
+  "text": "Smaller files. Every byte back. We build PCC: Mosaic, a lossless compressor for files and logs. What you restore is exactly what went in. Want to try it on your data? Email corey@slidphilabs.com. Email us to try MosaicHow Mosaic worksTry Chamber free for 24 hours A lossless compressor. It keeps the smallest copy that restores to the exact original, byte for byte. Logs, traces and metrics pile up fast, and you often have to keep them. Mosaic keeps them exact. CuNi is a programming language that gives the same output on every target, or refuses. Chamber locks a JSON secret with two keys, and its free 24-hour try is open now."
  },
  {
   "id": "home-1",
   "title": "Slid Phi Labs",
   "url": "https://www.slidphilabs.com/",
-  "text": "Every number here has a source This whole site is built from one file of facts. Each fact points to its proof: a public page, a file in our code, or a command you can run. See the sourcesAsk the guide"
+  "text": "This is a single run on one test file, with the receipt published as it came out. 51,220,480 bytes (51.2 MB) 16,708,129 bytes (16.7 MB) Every number here has a source This whole site is built from one file of facts. Each fact points to its proof: a public page, a file in our code, or a command you can run. See the sourcesAsk the guide"
  },
  {
   "id": "pcc-mosaic-0",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "A lossless compressor. Your files come back exactly as they went in, just smaller. Try it free for 24 hoursEmail us PCC tries each file several ways and keeps only a result that decodes back to the identical file. If nothing makes the file smaller, it is stored as-is. It tries your file several ways Different files shrink in different ways, so Mosaic doesn't bet on one method. It keeps a result only if it checks out A result is kept only if it decodes back to the identical file. It never makes a file bigger If nothing makes the file smaller, the file is stored as-is. One run on one test file. We publish the receipt as it came out."
+  "text": "A lossless compressor. Your files come back exactly as they went in, just smaller. Email us to try it on your dataFree try (opens Chamber) PCC tries each file several ways and keeps only a result that decodes back to the identical file. If nothing makes the file smaller, it is stored as-is. It tries your file several ways Different files shrink in different ways, so Mosaic doesn't bet on one method. It keeps a result only if it checks out A result is kept only if it decodes back to the identical file. It never makes a file bigger If nothing makes the file smaller, the file is stored as-is."
  },
  {
   "id": "pcc-mosaic-1",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "51,220,480 bytes (51.2 MB) 16,708,129 bytes (16.7 MB) For logs that are still being written TRUSTREAM is the part of Mosaic built for live logs. It works through a log in 4 KiB tiles as the log grows. Read about telemetry. Hosted compression is retired. Mosaic isn't offered as a hosted service or an npm package right now. Start the free 24-hour try, or email corey@slidphilabs.com to talk about running Mosaic on your own data. Public source for the PCC tools is on GitHub, under AGPL-3.0-or-later, or a commercial license. It means nothing is thrown away. When you restore a file, you get back the exact bytes that went in."
+  "text": "One run on one test file. We publish the receipt as it came out. 51,220,480 bytes (51.2 MB) 16,708,129 bytes (16.7 MB) For logs that are still being written TRUSTREAM is the part of Mosaic built for live logs. It works through a log in 4 KiB tiles as the log grows. Read about telemetry. Hosted compression is retired. Mosaic isn't offered as a hosted service or an npm package right now. Want to try it on your data? Email corey@slidphilabs.com. The free 24-hour try opens Chamber for now, not Mosaic. Public source for the PCC tools is on GitHub, under AGPL-3.0-or-later, or a commercial license."
  },
  {
   "id": "pcc-mosaic-2",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "What if my file can't be made smaller? Then it's stored as-is. Nothing comes back bigger than it went in. Do you have numbers for logs? Not yet. We haven't published a test on real logs, so we don't quote a savings number for them."
+  "text": "It means nothing is thrown away. When you restore a file, you get back the exact bytes that went in. What if my file can't be made smaller? Then it's stored as-is. Nothing comes back bigger than it went in. Do you have numbers for logs? Not yet. We haven't published a test on real logs, so we don't quote a savings number for them."
  },
  {
   "id": "telemetry-0",
   "title": "Telemetry",
   "url": "https://www.slidphilabs.com/telemetry",
-  "text": "Logs, traces and metrics are the notes your systems write about themselves. They pile up fast, and you usually have to keep them. Try it free for 24 hoursHow Mosaic works Why lossless matters for logs When you compress a log with PCC: Mosaic, you get back the exact log. Not a summary and not a sample. That matters when a log is evidence: an outage review, an audit, or a billing question. TRUSTREAM is the part of Mosaic for logs that are still being written. It works in 4 KiB tiles as the log grows, and playback gives you the original bytes in order. What we haven't proven yet"
+  "text": "Logs, traces and metrics are the notes your systems write about themselves. They pile up fast, and you usually have to keep them. Email us to try it on your logsHow Mosaic works Why lossless matters for logs When you compress a log with PCC: Mosaic, you get back the exact log. Not a summary and not a sample. That matters when a log is evidence: an outage review, an audit, or a billing question. TRUSTREAM is the part of Mosaic for logs that are still being written. It works in 4 KiB tiles as the log grows, and playback gives you the original bytes in order. What we haven't proven yet"
  },
  {
   "id": "telemetry-1",
   "title": "Telemetry",
   "url": "https://www.slidphilabs.com/telemetry",
-  "text": "We haven't published a test on real production logs yet, so we don't quote a savings number for logs. When we have one, it will go here with its receipt. Want to see it on your own logs? Email corey@slidphilabs.com and tell us what you're keeping. Start the free tryEmail us"
+  "text": "We haven't published a test on real production logs yet, so we don't quote a savings number for logs. When we have one, it will go here with its receipt. Want to see it on your own logs? Email corey@slidphilabs.com and tell us what you're keeping. Email usFree try (opens Chamber)"
  },
  {
   "id": "cuni-0",
@@ -51,13 +51,13 @@
   "id": "cuni-1",
   "title": "CuNi and Chamber",
   "url": "https://www.slidphilabs.com/cuni",
-  "text": "Checks another implementation against your rule and gives you a signed receipt. The dec type does decimal math without floating point. The current release is 0.10.2. CuNi Studio is free to use in your browser. CuNi is open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Chamber locks a JSON secret with two keys, and you keep the file. Opening a sealed file takes both keys and costs nothing extra. It costs $20 a month or $200 a year, and you can try it free for 24 hours. It also runs as a tool for AI assistants. Source on GitHub."
+  "text": "Checks another implementation against your rule and gives you a signed receipt. The dec type does decimal math without floating point. The current release is 0.10.2. CuNi Studio is free to use in your browser. CuNi is open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Chamber locks a JSON secret with two keys, and you keep the file. Opening a sealed file takes both keys and costs nothing extra. It costs $9 a month or $99 a year, and you can try it free for 24 hours. To buy it, email corey@slidphilabs.com. It also runs as a tool for AI assistants. Source on GitHub."
  },
  {
   "id": "pricing-0",
   "title": "Pricing",
   "url": "https://www.slidphilabs.com/pricing",
-  "text": "Start free. Pay when it earns it. Every price on this page comes from our price file, and each one links to its source. Start the try in your browser. To keep going after the try, or to run Mosaic on your own data, email us. Start the free tryEmail us Open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Open CuNi StudioAsk about a license $20 a month or $200 a year Try it free for 24 hours first. Opening a sealed file takes both keys and costs nothing extra. Our older projects have their own pages. See other lab projects."
+  "text": "Start free. Pay when it earns it. Every price on this page comes from our price file, and each one links to its source. The free 24-hour try opens Chamber. Want to try it on your data? Email us. The free 24-hour try opens Chamber for now, not Mosaic. Email usStart the free try Open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Open CuNi StudioAsk about a license Try it free for 24 hours first. Opening a sealed file takes both keys and costs nothing extra. To buy it, email us. Start the free tryEmail to buy Our older projects have their own pages. See other lab projects."
  },
  {
   "id": "pricing-1",
@@ -69,13 +69,13 @@
   "id": "projects-0",
   "title": "Other lab projects",
   "url": "https://www.slidphilabs.com/projects",
-  "text": "These are earlier things we built. Our focus now is PCC: Mosaic and CuNi. Questions about any of them go to corey@slidphilabs.com. Gives an AI agent a signed name, so a receipt shows which agent did the work. Set a spending limit, run an agent, and inspect its receipts. Watch the agents while they work. A price for each tool an agent calls. Signed hand-offs from one agent to the next. A campus app with a teacher that cites the textbook. When a web page asks to be paid first, Quikgater handles the pay step. The lab's shared depot for a team's build files. Invite only. A marketplace for builders and agents."
+  "text": "These are earlier things we built, and they're for sale. Our focus now is PCC: Mosaic and CuNi. If one looks useful to you, email corey@slidphilabs.com and we can talk about you buying it. Gives an AI agent a signed name, so a receipt shows which agent did the work. Set a spending limit, run an agent, and inspect its receipts. Watch the agents while they work. A price for each tool an agent calls. Signed hand-offs from one agent to the next. A campus app with a teacher that cites the textbook. When a web page asks to be paid first, Quikgater handles the pay step. The lab's shared depot for a team's build files. Invite only."
  },
  {
   "id": "projects-1",
   "title": "Other lab projects",
   "url": "https://www.slidphilabs.com/projects",
-  "text": "Odds math that gives the same answer everywhere it runs. A work network for gig workers in India, with signed skills and escrowed gigs. A one-year bundle of lab seats."
+  "text": "A marketplace for builders and agents. Odds math that gives the same answer everywhere it runs. A work network for gig workers in India, with signed skills and escrowed gigs. A one-year bundle of lab seats. They're for sale. Email corey@slidphilabs.com and tell us which one, and we'll talk it over."
  },
  {
   "id": "about-0",
@@ -97,9 +97,9 @@
  },
  {
   "id": "box-0",
-  "title": "Try PCC: Mosaic free for {{try.hours}} hours",
+  "title": "Try {{try.opens}} free for {{try.hours}} hours",
   "url": "https://www.slidphilabs.com/box",
-  "text": "Start the try on this page. It opens a one-day window in this browser for PCC: Mosaic and Chamber. CuNi Studio is always free and doesn't need a try. A lossless compressor. To see it on your own files or logs, email us during the try. Locks a JSON secret with two keys. After the try it's $20 a month or $200 a year."
+  "text": "Try Chamber free for 24 hours Start the try on this page. It opens a one-day window in this browser for Chamber only, for now. Want to try PCC: Mosaic on your data? Email corey@slidphilabs.com. CuNi Studio is always free and doesn't need a try. A lossless compressor. Want to try it on your data? Email us. Locks a JSON secret with two keys. After the try it's $9 a month or $99 a year. To buy it, email us."
  },
  {
   "id": "privacy-0",

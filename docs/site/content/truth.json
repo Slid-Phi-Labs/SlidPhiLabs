@@ -435,46 +435,48 @@
       ]
     },
     "chamber.month": {
-      "value": "$20 a month",
+      "value": "$9 a month",
       "proof": [
         {
           "type": "repo-json",
           "path": "docs/site/pricing.json",
           "pointer": "/products/chamber/plans/month/usd",
-          "equals": 20
+          "equals": 9
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/json-chamber-mcp",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/json-chamber-mcp/main/README.md",
+          "contains": "Chamber month | cloak license | $9"
+        },
+        {
+          "type": "owner",
+          "by": "Corey Tasz",
+          "on": "2026-12-15",
+          "said": "The Chamber price is $9 a month or $99 a year."
         }
       ]
     },
     "chamber.year": {
-      "value": "$200 a year",
+      "value": "$99 a year",
       "proof": [
         {
           "type": "repo-json",
           "path": "docs/site/pricing.json",
           "pointer": "/products/chamber/plans/year/usd",
-          "equals": 200
-        }
-      ]
-    },
-    "chamber.buy_month": {
-      "value": "/pay?sku=chamber-month",
-      "proof": [
+          "equals": 99
+        },
         {
-          "type": "repo-json",
-          "path": "docs/site/pricing.json",
-          "pointer": "/products/chamber/plans/month/stripe",
-          "equals": "https://www.slidphilabs.com/pay?sku=chamber-month"
-        }
-      ]
-    },
-    "chamber.buy_year": {
-      "value": "/pay?sku=chamber-year",
-      "proof": [
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/json-chamber-mcp",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/json-chamber-mcp/main/README.md",
+          "contains": "Chamber year | cloak license | $99"
+        },
         {
-          "type": "repo-json",
-          "path": "docs/site/pricing.json",
-          "pointer": "/products/chamber/plans/year/stripe",
-          "equals": "https://www.slidphilabs.com/pay?sku=chamber-year"
+          "type": "owner",
+          "by": "Corey Tasz",
+          "on": "2026-12-15",
+          "said": "The Chamber price is $9 a month or $99 a year."
         }
       ]
     },
@@ -695,6 +697,28 @@
           "contains": "\"/box\": \"/box.html\""
         }
       ]
+    },
+    "try.opens": {
+      "value": "Chamber",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Tasz",
+          "on": "2026-12-15",
+          "said": "The free 24-hour /box try gives: Only Chamber for now."
+        }
+      ]
+    },
+    "projects.status": {
+      "value": "for sale",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Tasz",
+          "on": "2026-12-15",
+          "said": "The Other lab projects page should say they're for sale."
+        }
+      ]
     }
   },
   "projects": [
@@ -909,7 +933,7 @@
       }
     ],
     "guide_button": "Ask the guide",
-    "try_button": "Try free",
+    "try_button": "Try Chamber free",
     "footer": {
       "tagline": "Lossless compression for files and logs.",
       "honesty": "Every number on this site links to its source.",
@@ -993,11 +1017,11 @@
     },
     "box": {
       "start": "Start the free try",
-      "started": "Your try has started.",
-      "open": "Your try is open.",
+      "started": "Your {{chamber.name}} try has started.",
+      "open": "Your {{chamber.name}} try is open.",
       "left": "About {hours} hours left.",
-      "next": "Want to see Mosaic on your own data? Email {{contact.email}}.",
-      "closed": "Your free day is over. To keep going with Mosaic, email {{contact.email}}. For Chamber, see the pricing page.",
+      "next": "Want to try Mosaic on your own data? Email {{contact.email}}.",
+      "closed": "Your free day is over. To keep going with {{chamber.name}}, or to try Mosaic on your data, email {{contact.email}}.",
       "error": "We couldn't reach the try right now. Refresh the page, or email {{contact.email}}."
     },
     "receipt": {
@@ -1015,7 +1039,8 @@
         "repo-file": "File in our code",
         "repo-json": "Value in our code",
         "derived": "Worked out from",
-        "command": "Command you can run"
+        "command": "Command you can run",
+        "owner": "Confirmed by Corey"
       },
       "note": "Proof links to our own code point at the public repository.",
       "file": "Download the whole source file."
@@ -1037,7 +1062,7 @@
       "full": "Full list: {{site.url}}/llms.txt",
       "discovery": "Discovery: {{site.url}}{{api.discovery}}",
       "products": "Products",
-      "free_try": "Free try: {{site.url}}{{try.path}}",
+      "free_try": "Free try (opens {{try.opens}}): {{site.url}}{{try.path}}",
       "agents_title": "agents.txt for {{lab.name}}",
       "ai_line": "See {{site.url}}/llms.txt for every public fact and its proof.",
       "team": "Team",
@@ -1053,22 +1078,27 @@
       "file": "index.html",
       "nav": "",
       "title": "Slid Phi Labs | Lossless compression for files and logs",
-      "description": "Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product.",
+      "description": "Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product, and Chamber has a free {{try.hours}}-hour try.",
       "sections": [
         {
           "type": "hero",
           "kicker": "{{lab.name}}",
           "title": "Smaller files. Every byte back.",
-          "lede": "We build {{mosaic.name}}, a {{mosaic.kind}} for files and logs. What you restore is exactly what went in.",
+          "lede": "We build {{mosaic.name}}, a {{mosaic.kind}} for files and logs. What you restore is exactly what went in. Want to try it on your data? Email [{{contact.email}}](mailto:{{contact.email}}).",
           "actions": [
             {
-              "label": "Try it free for {{try.hours}} hours",
-              "href": "/box",
+              "label": "Email us to try Mosaic",
+              "href": "mailto:{{contact.email}}",
               "style": "primary"
             },
             {
               "label": "How Mosaic works",
               "href": "/pcc/mosaic",
+              "style": "ghost"
+            },
+            {
+              "label": "Try {{try.opens}} free for {{try.hours}} hours",
+              "href": "/box",
               "style": "ghost"
             }
           ]
@@ -1094,7 +1124,7 @@
             {
               "kicker": "Second product",
               "title": "{{cuni.name}} and {{chamber.name}}",
-              "body": "{{cuni.name}} is a programming language that gives the same output on every target, or refuses. {{chamber.name}} locks a JSON secret with two keys.",
+              "body": "{{cuni.name}} is a programming language that gives the same output on every target, or refuses. {{chamber.name}} locks a JSON secret with two keys, and its free {{try.hours}}-hour try is open now.",
               "href": "/cuni",
               "cta": "Meet CuNi"
             }
@@ -1153,7 +1183,7 @@
       "file": "pcc/mosaic/index.html",
       "nav": "mosaic",
       "title": "PCC: Mosaic | Lossless compression | Slid Phi Labs",
-      "description": "PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Try it free for a day.",
+      "description": "PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Want to try it on your data? Email us.",
       "sections": [
         {
           "type": "hero",
@@ -1162,13 +1192,13 @@
           "lede": "A {{mosaic.kind}}. Your files come back exactly as they went in, just smaller.",
           "actions": [
             {
-              "label": "Try it free for {{try.hours}} hours",
-              "href": "/box",
+              "label": "Email us to try it on your data",
+              "href": "mailto:{{contact.email}}",
               "style": "primary"
             },
             {
-              "label": "Email us",
-              "href": "mailto:{{contact.email}}",
+              "label": "Free try (opens {{try.opens}})",
+              "href": "/box",
               "style": "ghost"
             }
           ]
@@ -1232,7 +1262,7 @@
           "title": "How to get it",
           "paragraphs": [
             "{{hosted.retired}} Mosaic isn't offered as a hosted service or an npm package right now.",
-            "Start the free [{{try.hours}}-hour try](/box), or email [{{contact.email}}](mailto:{{contact.email}}) to talk about running Mosaic on your own data.",
+            "Want to try it on your data? Email [{{contact.email}}](mailto:{{contact.email}}). The free [{{try.hours}}-hour try](/box) opens {{try.opens}} for now, not Mosaic.",
             "Public source for the PCC tools is on [GitHub]({{pcc.source_url}}), under {{pcc.license}}."
           ]
         },
@@ -1271,8 +1301,8 @@
           "lede": "Logs, traces and metrics are the notes your systems write about themselves. They pile up fast, and you usually have to keep them.",
           "actions": [
             {
-              "label": "Try it free for {{try.hours}} hours",
-              "href": "/box",
+              "label": "Email us to try it on your logs",
+              "href": "mailto:{{contact.email}}",
               "style": "primary"
             },
             {
@@ -1308,13 +1338,13 @@
           "body": "Email [{{contact.email}}](mailto:{{contact.email}}) and tell us what you're keeping.",
           "actions": [
             {
-              "label": "Start the free try",
-              "href": "/box",
+              "label": "Email us",
+              "href": "mailto:{{contact.email}}",
               "style": "primary"
             },
             {
-              "label": "Email us",
-              "href": "mailto:{{contact.email}}",
+              "label": "Free try (opens {{try.opens}})",
+              "href": "/box",
               "style": "ghost"
             }
           ]
@@ -1392,7 +1422,7 @@
           "title": "{{chamber.name}}",
           "paragraphs": [
             "{{chamber.name}} locks a JSON secret with two keys, and you keep the file. {{chamber.open_rule}}",
-            "It costs {{chamber.month}} or {{chamber.year}}, and you can try it free for {{try.hours}} hours. It also runs as a tool for AI assistants. [Source on GitHub]({{chamber.source_url}})."
+            "It costs {{chamber.month}} or {{chamber.year}}, and you can try it free for {{try.hours}} hours. To buy it, email [{{contact.email}}](mailto:{{contact.email}}). It also runs as a tool for AI assistants. [Source on GitHub]({{chamber.source_url}})."
           ],
           "code": "{{chamber.mcp}}"
         }
@@ -1404,30 +1434,30 @@
       "file": "pricing.html",
       "nav": "pricing",
       "title": "Pricing | Slid Phi Labs",
-      "description": "Try PCC: Mosaic free for {{try.hours}} hours. CuNi Studio is {{cuni.studio_price}}. Chamber is {{chamber.month}} or {{chamber.year}}. Every price links to its source.",
+      "description": "The free {{try.hours}}-hour try opens {{try.opens}}. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is {{cuni.studio_price}}. Chamber is {{chamber.month}} or {{chamber.year}}. Every price links to its source.",
       "sections": [
         {
           "type": "hero",
           "kicker": "Pricing",
           "title": "Start free. Pay when it earns it.",
-          "lede": "Every price on this page comes from our price file, and each one links to its source."
+          "lede": "Every price on this page comes from our price file, and each one links to its source. The free {{try.hours}}-hour try opens {{try.opens}}."
         },
         {
           "type": "price",
           "items": [
             {
               "name": "{{mosaic.name}}",
-              "price": "Free for {{try.hours}} hours",
-              "body": "Start the try in your browser. To keep going after the try, or to run Mosaic on your own data, email us.",
+              "price": "Email us to try it",
+              "body": "Want to try it on your data? Email us. The free {{try.hours}}-hour try opens {{try.opens}} for now, not Mosaic.",
               "actions": [
-                {
-                  "label": "Start the free try",
-                  "href": "/box",
-                  "style": "primary"
-                },
                 {
                   "label": "Email us",
                   "href": "mailto:{{contact.email}}",
+                  "style": "primary"
+                },
+                {
+                  "label": "Start the free try",
+                  "href": "/box",
                   "style": "ghost"
                 }
               ],
@@ -1453,16 +1483,16 @@
             {
               "name": "{{chamber.name}}",
               "price": "{{chamber.month}} or {{chamber.year}}",
-              "body": "Try it free for {{try.hours}} hours first. {{chamber.open_rule}}",
+              "body": "Try it free for {{try.hours}} hours first. {{chamber.open_rule}} To buy it, email us.",
               "actions": [
                 {
-                  "label": "Buy monthly",
-                  "href": "{{chamber.buy_month}}",
+                  "label": "Start the free try",
+                  "href": "/box",
                   "style": "primary"
                 },
                 {
-                  "label": "Buy yearly",
-                  "href": "{{chamber.buy_year}}",
+                  "label": "Email to buy",
+                  "href": "mailto:{{contact.email}}",
                   "style": "ghost"
                 }
               ]
@@ -1490,16 +1520,28 @@
       "file": "projects.html",
       "nav": "",
       "title": "Other lab projects | Slid Phi Labs",
-      "description": "Earlier projects from Slid Phi Labs. Our focus now is PCC: Mosaic and CuNi.",
+      "description": "Earlier projects from Slid Phi Labs, all {{projects.status}}. Email us to talk about buying one.",
       "sections": [
         {
           "type": "hero",
           "kicker": "The lab",
           "title": "Other lab projects",
-          "lede": "These are earlier things we built. Our focus now is {{mosaic.name}} and {{cuni.name}}. Questions about any of them go to [{{contact.email}}](mailto:{{contact.email}})."
+          "lede": "These are earlier things we built, and they're {{projects.status}}. Our focus now is {{mosaic.name}} and {{cuni.name}}. If one looks useful to you, email [{{contact.email}}](mailto:{{contact.email}}) and we can talk about you buying it."
         },
         {
           "type": "projects"
+        },
+        {
+          "type": "cta",
+          "title": "Want one of these?",
+          "body": "They're {{projects.status}}. Email [{{contact.email}}](mailto:{{contact.email}}) and tell us which one, and we'll talk it over.",
+          "actions": [
+            {
+              "label": "Email us",
+              "href": "mailto:{{contact.email}}",
+              "style": "primary"
+            }
+          ]
         }
       ]
     },
@@ -1586,14 +1628,14 @@
       "path": "/box",
       "file": "box.html",
       "nav": "",
-      "title": "Try PCC: Mosaic free for {{try.hours}} hours | Slid Phi Labs",
-      "description": "Start a free {{try.hours}}-hour try of PCC: Mosaic or Chamber in your browser. CuNi Studio is always {{cuni.studio_price}}.",
+      "title": "Try {{try.opens}} free for {{try.hours}} hours | Slid Phi Labs",
+      "description": "Start a free {{try.hours}}-hour try of {{try.opens}} in your browser. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is always {{cuni.studio_price}}.",
       "sections": [
         {
           "type": "hero",
           "kicker": "Free try",
-          "title": "Try it free for {{try.hours}} hours",
-          "lede": "Start the try on this page. It opens a one-day window in this browser for {{mosaic.name}} and {{chamber.name}}. {{cuni.name}} Studio is always {{cuni.studio_price}} and doesn't need a try."
+          "title": "Try {{try.opens}} free for {{try.hours}} hours",
+          "lede": "Start the try on this page. It opens a one-day window in this browser for {{try.opens}} only, for now. Want to try {{mosaic.name}} on your data? Email [{{contact.email}}](mailto:{{contact.email}}). {{cuni.name}} Studio is always {{cuni.studio_price}} and doesn't need a try."
         },
         {
           "type": "box"
@@ -1603,13 +1645,13 @@
           "items": [
             {
               "title": "{{mosaic.name}}",
-              "body": "A {{mosaic.kind}}. To see it on your own files or logs, email us during the try.",
+              "body": "A {{mosaic.kind}}. Want to try it on your data? Email us.",
               "href": "/pcc/mosaic",
               "cta": "How Mosaic works"
             },
             {
               "title": "{{chamber.name}}",
-              "body": "Locks a JSON secret with two keys. After the try it's {{chamber.month}} or {{chamber.year}}.",
+              "body": "Locks a JSON secret with two keys. After the try it's {{chamber.month}} or {{chamber.year}}. To buy it, email us.",
               "href": "/cuni#chamber",
               "cta": "About Chamber"
             }
@@ -1849,6 +1891,10 @@
     {
       "pattern": "Silesia stamp|Official Silesia",
       "why": "Silesia totals withdrawn"
+    },
+    {
+      "pattern": "\\$20 a month|\\$200 a year|Chamber \\$20\\b",
+      "why": "old Chamber price; Corey confirmed $9 a month or $99 a year on 2026-12-15"
     }
   ],
   "locked": {

@@ -15,7 +15,7 @@ pulsar is GPL-3.0-or-later, or SKU `pulsar-exception` at **$490/year** for one c
 
 PCC: Mosaic is a lossless compression codec and research from Slid Phi Labs. Source is dual-licensed.
 
-Chamber ($20/month | $200/year; 24-hour try; opening already-sealed blobs free forever; sealing not metered), Agent-Rider (Solo $12/month, 1 identity, 500 verifications/month | Team $49/month, 10 identities, 5,000 verifications/month, Warrant included | Fleet $199/month, 100 identities, 50,000 verifications/month, Warrant + fleet watch included; overage $0.025 per verification, customer-set monthly cap default 2x plan price, alert at 80%), and Lab Pass ($899/year: Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,190; PCC/compression out; no monthly version) are paid product seats. CuNi's playground is free; shipping CuNi in a closed app is $490/app/year (SKU `cuni-exception`).
+Chamber ($9/month | $99/year; 24-hour try; opening already-sealed blobs free forever; sealing not metered), Agent-Rider (Solo $12/month, 1 identity, 500 verifications/month | Team $49/month, 10 identities, 5,000 verifications/month, Warrant included | Fleet $199/month, 100 identities, 50,000 verifications/month, Warrant + fleet watch included; overage $0.025 per verification, customer-set monthly cap default 2x plan price, alert at 80%), and Lab Pass ($899/year: Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,089; PCC/compression out; no monthly version) are paid product seats. CuNi's playground is free; shipping CuNi in a closed app is $490/app/year (SKU `cuni-exception`).
 
 The production engine is private. A $199 OSS-support SKU is help, not a license, unless the invoice says otherwise.
 
@@ -52,13 +52,13 @@ Without a matching invoice, you do not receive PCC encoder source, the Chamber k
 
 | Product | SKU | Price |
 |---|---|---|
-| Lab Pass year | `lab-pass` | $899 (Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts $1,190; PCC out) |
+| Lab Pass year | `lab-pass` | $899 (Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts $1,089; PCC out) |
 | PSI Meter | `psi-meter` / `psi-meter-year` | $79 / month | $790 / year |
 | PSI Org | `psi-org` | $199 / month |
 | PSI Embed | `psi-embed-grant` | $990 / product / year |
 | PERsiST session | `persist-session` | $0.25 / session |
 | PERsiST tokens saved | `persist-saved-1m` | $1.00 / 1,000,000 tokens saved |
-| Chamber month / year | `chamber-month` / `chamber-year` | $20 / $200 |
+| Chamber month / year | `chamber-month` / `chamber-year` | $9/$99 |
 | Agent-Rider Solo / Team / Fleet | `rider-solo` / `rider-team` / `rider-fleet` | $12 / $49 / $199 per month |
 | Warrant add-on | `warrant-addon` | $8 / month to Solo ($80/year); included in Team and Fleet |
 

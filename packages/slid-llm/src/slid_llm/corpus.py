@@ -87,7 +87,7 @@ def priced_lab_qas() -> list[dict]:
         _qa(
             "What is Lab Pass?",
             "Lab Pass is 89,900 tokens ($899)/year - Chamber year + Rider Solo year + "
-            "PSI Meter 1 seat year + Warrant add-on year. Parts sum about $1,190 (~25% off). "
+            "PSI Meter 1 seat year + Warrant add-on year. Parts sum about $1,089 (~17% off). "
             "PCC/compression is out. No monthly Lab Pass.",
         ),
         _qa(

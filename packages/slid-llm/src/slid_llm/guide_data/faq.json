@@ -5,7 +5,7 @@
   "q": "What does Slid Phi Labs do? Who are you? What is this company?",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
   "keywords": "slid phi labs company lab about what do you do who focus products overview cherry hill founder corey main flagship lead biggest primary which product your main one products",
-  "a": "Slid Phi Labs is a small lab in Cherry Hill, New Jersey. Right now we are focused on data compression, especially for logs, metrics and other machine-written records (often called telemetry) that pile up and cost money to store.\n\nOur main product is PCC: Mosaic. It makes a file smaller and gives back every byte exactly as it went in.\n\nOur second product is CuNi, a tool that checks a program gives the same result in every language. Chamber, a two-key lock for sensitive data, goes with it.\n\nWe have built some other projects over the years. Ask me and I will mention them. Want to start with PCC: Mosaic, or with CuNi?"
+  "a": "Slid Phi Labs is a small lab in Cherry Hill, New Jersey. Right now we are focused on data compression, especially for logs, metrics and other machine-written records (often called telemetry) that pile up and cost money to store.\n\nOur main product is PCC: Mosaic. It makes a file smaller and gives back every byte exactly as it went in.\n\nOur second product is CuNi, a tool that checks a program gives the same result in every language. Chamber, a two-key lock for sensitive data, goes with it, and it has a free 24-hour try.\n\nWe have built some other projects over the years, and they are for sale. Ask me and I will mention them. Want to start with PCC: Mosaic, or with CuNi?"
  },
  {
   "id": "what-is-pcc",
@@ -29,7 +29,7 @@
   "q": "How much does PCC cost? What is the price of compression? Is PCC free? How much does Mosaic cost?",
   "url": "https://www.slidphilabs.com/pricing",
   "keywords": "price pricing cost how much pay per megabyte mb free trial cheap dollars charge compress verify gb gigabyte 1gb terabyte volume bulk",
-  "a": "You can try PCC: Mosaic free for 24 hours at https://www.slidphilabs.com/box, so you can test it on your own files.\n\nI don't have a price for PCC: Mosaic that I can quote you right now. For pricing, email corey@slidphilabs.com and you'll get a straight answer."
+  "a": "I don't have a price for PCC: Mosaic that I can quote you right now. To try it on your own data, email corey@slidphilabs.com and you'll get a straight answer.\n\nThe free 24-hour try at https://www.slidphilabs.com/box opens Chamber for now, not Mosaic."
  },
  {
   "id": "pricing-overview",
@@ -37,7 +37,7 @@
   "q": "What are your prices? Pricing overview. How much does everything cost? What are the plans?",
   "url": "https://www.slidphilabs.com/pricing",
   "keywords": "pricing prices price plans cost costs how much overview all products plan cheap expensive",
-  "a": "Here are the main prices:\n\nPCC: Mosaic: free 24-hour try at https://www.slidphilabs.com/box. For pricing, email corey@slidphilabs.com.\n\nCuNi: Studio is free. Hosted checks are $0.05 each (the first 100 a month are free). Using CuNi in a closed-source app is $490 per app per year.\n\nChamber: $20 a month or $200 a year.\n\nLab Pass: $899 a year (it does not include PCC: Mosaic).\n\nPayments are still being switched on, so for anything beyond the free try, email corey@slidphilabs.com."
+  "a": "Here are the main prices:\n\nPCC: Mosaic: email corey@slidphilabs.com to try it on your data and for pricing.\n\nCuNi: Studio is free. Hosted checks are $0.05 each (the first 100 a month are free). Using CuNi in a closed-source app is $490 per app per year.\n\nChamber: $9 a month or $99 a year. To buy it, email corey@slidphilabs.com. The free 24-hour try opens Chamber.\n\nLab Pass: $899 a year (it does not include PCC: Mosaic).\n\nPayments are still being switched on, so for anything beyond the free try, email corey@slidphilabs.com."
  },
  {
   "id": "try",
@@ -45,15 +45,15 @@
   "q": "How do I try it? How do I get started? Where do I start? Can I test it? Is there a demo? /box /pps",
   "url": "https://www.slidphilabs.com/box",
   "keywords": "try trial demo start get started test box pps install npm mcp use how to sample free 24 hour",
-  "a": "The easiest way to start is the free 24-hour try: open https://www.slidphilabs.com/box and press Start. It gives you a one-day window in your browser to try PCC: Mosaic (and Chamber). CuNi Studio is free and needs no trial.\n\nThe short summary page is https://www.slidphilabs.com/pps and the full one is https://www.slidphilabs.com/pcc/mosaic. If you want to use it from your own code or an AI assistant, email corey@slidphilabs.com and we'll point you to the right setup."
+  "a": "The free 24-hour try opens Chamber, for now. Open https://www.slidphilabs.com/box and press Start, and you get a one-day window in your browser to try it. CuNi Studio is free and needs no trial.\n\nIf you want to try PCC: Mosaic on your own data, email corey@slidphilabs.com. The full page on it is https://www.slidphilabs.com/pcc/mosaic. If you want to use anything from your own code or an AI assistant, email us and we'll point you to the right setup."
  },
  {
   "id": "logs",
   "title": "Logs and telemetry",
   "q": "Can it compress my logs? Does it work on logs, telemetry, metrics or event streams? How much will I save on my logs?",
-  "url": "https://www.slidphilabs.com/trustream",
+  "url": "https://www.slidphilabs.com/telemetry",
   "keywords": "logs log telemetry metrics event events stream streams trustream observability monitoring storage bill ratio savings compress my logs",
-  "a": "Possibly, but I can't promise a number. TRUSTREAM is our log compressor, and it is part of PCC: Mosaic. It cuts a live log into small 4 KiB pieces. Quiet pieces shrink, busy pieces are left alone so the stream never gets bigger, and the original stream comes back exactly.\n\nWhat we have not done is publish results on real logs, metrics or event streams.\n\nThe honest way to find out is to try a sample of your own logs in the free 24-hour try at https://www.slidphilabs.com/box, and you can read how it works at https://www.slidphilabs.com/pcc/mosaic. If you would like help running one, email corey@slidphilabs.com."
+  "a": "Possibly, but I can't promise a number. TRUSTREAM is our log compressor, and it is part of PCC: Mosaic. It cuts a live log into small 4 KiB pieces. Quiet pieces shrink, busy pieces are left alone so the stream never gets bigger, and the original stream comes back exactly.\n\nWhat we have not done is publish results on real logs, metrics or event streams.\n\nThe honest way to find out is to try a sample of your own logs. Email corey@slidphilabs.com to set that up, and you can read how it works at https://www.slidphilabs.com/pcc/mosaic."
  },
  {
   "id": "telemetry-explained",
@@ -69,13 +69,13 @@
   "q": "How does it compare to zip, gzip, zstd or xz? Is it the best compressor? What about the Silesia benchmark? What are your benchmark numbers? TNSSRC",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
   "keywords": "compare comparison benchmark benchmarks silesia tnssrc best fastest beats zstd gzip xz zip brotli ratio record number results proof",
-  "a": "I don't have a comparison I can stand behind right now, so I won't give you one. A benchmark total we published earlier was withdrawn on November 26 while we test it again, and we are not quoting it or any number built on it.\n\nWhat I can say is how it works and how it checks itself: every result is kept only if it is smaller and restores exactly. The best way to judge it is to try it on your own files at https://www.slidphilabs.com/box."
+  "a": "I don't have a comparison I can stand behind right now, so I won't give you one. A benchmark total we published earlier was withdrawn on November 26 while we test it again, and we are not quoting it or any number built on it.\n\nWhat I can say is how it works and how it checks itself: every result is kept only if it is smaller and restores exactly. The best way to judge it is to try it on your own files. Email corey@slidphilabs.com to set that up."
  },
  {
   "id": "speed-privacy",
   "title": "Speed, privacy and limits",
   "q": "How fast is it? Do you keep my files? Is my data private? What size files can it handle? Is it secure?",
-  "url": "https://www.slidphilabs.com/contact",
+  "url": "https://www.slidphilabs.com/about",
   "keywords": "fast speed slow performance private privacy keep store data secure security size limit throughput retention",
   "a": "I don't have reliable numbers on speed, file-size limits or how long files are kept, and I don't want to guess about something this important. Please email corey@slidphilabs.com and you'll get a straight answer from the person who built it."
  },
@@ -99,25 +99,25 @@
   "id": "chamber",
   "title": "What Chamber is and costs",
   "q": "What is Chamber? How much does Chamber cost? JSON lock two keys sealed secrets",
-  "url": "https://www.slidphilabs.com/chamber",
+  "url": "https://www.slidphilabs.com/cuni",
   "keywords": "chamber seal lock json secret keys two key encrypt price cost month year",
-  "a": "Chamber locks a piece of JSON, a common data format, so that opening it later takes two keys. It is $20 a month or $200 a year. There is a 24-hour try at https://www.slidphilabs.com/box. Opening something that is already sealed is free forever, and sealing is not metered."
+  "a": "Chamber locks a piece of JSON, a common data format, so that opening it later takes two keys. It is $9 a month or $99 a year. There is a free 24-hour try at https://www.slidphilabs.com/box, and it opens Chamber. To buy it, email corey@slidphilabs.com. Opening something that is already sealed is free forever, and sealing is not metered."
  },
  {
   "id": "lab-pass",
   "title": "Lab Pass",
   "q": "What is Lab Pass? Is there a bundle?",
-  "url": "https://www.slidphilabs.com/lab-pass",
+  "url": "https://www.slidphilabs.com/projects",
   "keywords": "lab pass bundle package yearly all",
-  "a": "Lab Pass is $899 a year. It bundles Chamber for a year, Rider Solo for a year, one seat of PSI Meter for a year and the Warrant add-on for a year. Those parts add up to $1,190 on their own. PCC: Mosaic and compression are not part of it."
+  "a": "Lab Pass is $899 a year. It bundles Chamber for a year, Rider Solo for a year, one seat of PSI Meter for a year and the Warrant add-on for a year. Those parts add up to $1,089 on their own. PCC: Mosaic and compression are not part of it."
  },
  {
   "id": "other-projects",
   "title": "Other lab projects",
   "q": "What other products do you have? Tell me about Agent Rider, AwLPay, Tollkeeper, TEACHAiD, Quikgater, GitDepot. What else have you built?",
-  "url": "https://www.slidphilabs.com/products",
+  "url": "https://www.slidphilabs.com/projects",
   "keywords": "other products projects agent rider awlpay tollkeeper teachaid quikgater gitdepot arn psi warrant else built portfolio",
-  "a": "Over the years the lab has built other projects too, including Agent Rider (signed identity for AI agents), AwLPay (payment quotes), Tollkeeper (a pay-per-use meter), TEACHAiD (a study helper that follows a textbook), Quikgater (pay-per-fact web fetching) and GitDepot (shared file storage for teams).\n\nThey are not our focus right now. If one of them interests you, email corey@slidphilabs.com."
+  "a": "Over the years the lab has built other projects too, including Agent Rider (signed identity for AI agents), AwLPay (payment quotes), Tollkeeper (a pay-per-use meter), TEACHAiD (a study helper that follows a textbook), Quikgater (pay-per-fact web fetching) and GitDepot (shared file storage for teams).\n\nThey are for sale. They are not our focus right now. If one of them interests you, email corey@slidphilabs.com and we can talk about you buying it."
  },
  {
   "id": "payments",
@@ -125,15 +125,15 @@
   "q": "Can I pay? How do I buy? Is checkout live? x402 payments Stripe",
   "url": "https://www.slidphilabs.com/box",
   "keywords": "pay payment buy purchase checkout live settle x402 xpay stripe card usdc order",
-  "a": "Here is where live payments stand: 402 OK; live settle via XPay in flight.\n\nIn plain words, the payment request works, but real money settlement is still being switched on. The free 24-hour try at https://www.slidphilabs.com/box works now, and for anything else, email corey@slidphilabs.com."
+  "a": "Here is where live payments stand: 402 OK; live settle via XPay in flight.\n\nIn plain words, the payment request works, but real money settlement is still being switched on. The free 24-hour try at https://www.slidphilabs.com/box works now (it opens Chamber), and for anything else, email corey@slidphilabs.com."
  },
  {
   "id": "contact",
   "title": "Contact",
   "q": "How do I contact you? Who do I email? Talk to a human. Where are you based?",
-  "url": "https://www.slidphilabs.com/contact",
+  "url": "https://www.slidphilabs.com/about",
   "keywords": "contact email human person talk reach support sales phone address location cherry hill new jersey corey located location where are you based",
-  "a": "Email corey@slidphilabs.com. The lab is in Cherry Hill, New Jersey. The contact page is https://www.slidphilabs.com/contact."
+  "a": "Email corey@slidphilabs.com. The lab is in Cherry Hill, New Jersey. The About page is https://www.slidphilabs.com/about."
  },
  {
   "id": "about-guide",

@@ -68,11 +68,11 @@ const EXPECT = [
   ["pricing.html", "2x plan price", "Rider cap wording"],
   // index.html - homepage cards (tokenized)
   ["index.html", "1,200 tokens ($12)", "Rider Solo card"],
-  ["index.html", "$20/mo | $200/yr", "Chamber card"],
-  ["index.html", "parts sum $1,190", "Lab Pass card"],
+  ["index.html", "$9/mo | $99/yr", "Chamber card"],
+  ["index.html", "parts sum $1,089", "Lab Pass card"],
   ["index.html", "check $0.05", "CuNi calls"],
   // chamber.html
-  ["chamber.html", "$20/mo | $200/yr", "Chamber price"],
+  ["chamber.html", "$9/mo | $99/yr", "Chamber price"],
   ["chamber.html", "24-hour try", "Chamber try"],
   ["chamber.html", "free forever", "Chamber open policy"],
   // rider.html (tokenized)
@@ -86,7 +86,7 @@ const EXPECT = [
   ["warrant.html", "$8/month add-on to Rider Solo ($80/year)", "Warrant add-on"],
   // lab-pass.html - composition verbatim from the live page
   ["lab-pass.html", "Lab Pass $899/year: Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year)", "Lab Pass composition"],
-  ["lab-pass.html", "Parts sum $1,190; the bundle is $899 (about 24% off)", "Lab Pass parts sum"],
+  ["lab-pass.html", "Parts sum $1,089; the bundle is $899 (about 17% off)", "Lab Pass parts sum"],
   // tollkeeper.html - Toll 5 at the ruled $0.05; attest-exactness tool excluded too
   ["tollkeeper.html", "$0.005 <span class=\"spl-note\">per check | 100/mo free</span>", "Toll 1 identity"],
   ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per lookup | listing free</span>", "Toll 2 lookup"],
@@ -118,12 +118,12 @@ for (const [page, needle, label] of EXPECT) expect(page, needle, label);
 // ---------------------------------------------------------------- 2. pricing.json math + disputed
 const pricing = JSON.parse(read("pricing.json"));
 const MATH_EXPECT = {
-  chamber_month: 20, chamber_year: 200,
+  chamber_month: 9, chamber_year: 99,
   rider_solo: 12, rider_team: 49, rider_fleet: 199,
   rider_solo_year: 120, rider_team_year: 490, rider_fleet_year: 1990,
   rider_ops_month: 37, rider_ops_year: 369,
   warrant_addon: 8, warrant_addon_year: 80,
-  lab_pass_year: 899, lab_pass_parts_sum: 1190,
+  lab_pass_year: 899, lab_pass_parts_sum: 1089,
   quikgater_fetch: 0.02,
   cuni_check: 0.05, cuni_translate: 0.1, cuni_ingest: 0.1, cuni_money: 0.25,
   cuni_time: 0.25, cuni_parity: 0.25, cuni_chain: 0.5, cuni_ship: 0.5,

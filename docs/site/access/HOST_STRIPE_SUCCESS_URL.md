@@ -23,10 +23,10 @@ Aliases: `truchamber-*` -> `tru8-*`.
 
 | Old | Why |
 |-----|-----|
-| json-chamber (forever license) | Undercuts every paid tier - retired; current Chamber is $20/mo | $200/yr |
+| json-chamber (forever license) | Undercuts every paid tier - retired; current Chamber is $9/mo | $99/yr |
 | mashed TruChamber (one-time) | Split into Chamber + TRU8 ladders - retired; current Chamber is $20/mo | $200/yr |
 | month $90 | Inverts vs yearly |
-| v3 links `28E5kE...` / `4gMaEY...` / `8x200k8...` | Old TruChamber links - retired; current Chamber is $20/mo | $200/yr |
+| v3 links `28E5kE...` / `4gMaEY...` / `8x200k8...` | Old TruChamber links - retired; current Chamber is $9/mo | $99/yr |
 
 ## Env
 

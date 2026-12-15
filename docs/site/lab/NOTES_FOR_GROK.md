@@ -22,7 +22,7 @@ Public product is **PCC**. AWARE is a retired alias. Combined GC 1.19.2 is a pri
 
 Lab Pass: **$668/yr**. Not $1088.
 PCC: Mosaic is a lossless compression codec and research from Slid Phi Labs.
-Chamber $20/$200. Rider Solo $12, Team $49, Fleet $199. Warrant $8/$80. CuNi Studio $0. Closed-app grant $490/yr.
+Chamber $9/$99. Rider Solo $12, Team $49, Fleet $199. Warrant $8/$80. CuNi Studio $0. Closed-app grant $490/yr.
 
 ## Measured (do not invent)
 

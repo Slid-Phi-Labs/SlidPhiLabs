@@ -163,3 +163,57 @@ test("agent discovery and MCP catalogs keep their shape and quote no withdrawn f
   const pulsar = CATALOGS.find((c) => c.id === "pulsar").entries.map((e) => e.id);
   assert.deepEqual(pulsar, ["cousin", "exception", "silesia"]);
 });
+
+test("Chamber is $9 a month or $99 a year, in pricing.json, the facts and the built pages", () => {
+  const t = loadTruth();
+  const pricing = JSON.parse(readFileSync(join(site, "pricing.json"), "utf8"));
+  assert.equal(pricing.products.chamber.plans.month.usd, 9);
+  assert.equal(pricing.products.chamber.plans.year.usd, 99);
+  assert.equal(pricing.math.lab_pass_parts_sum, 99 + 12 * 10 + 790 + 80);
+  assert.equal(t.facts["chamber.month"].value, "$9 a month");
+  assert.equal(t.facts["chamber.year"].value, "$99 a year");
+  const types = t.facts["chamber.month"].proof.map((p) => p.type);
+  assert.ok(types.includes("repo-json") && types.includes("url") && types.includes("owner"), types.join());
+  const files = buildAll(t);
+  assert.match(files["pricing.html"], /\$9 a month/);
+  assert.match(files["pricing.html"], /\$99 a year/);
+  assert.match(files["pricing.html"], /"price":\s*"9(\.00)?"|"price":\s*9\b/);
+  for (const [name, body] of Object.entries(files)) assert.doesNotMatch(body, /\$20 a month|\$200 a year/, name);
+});
+
+test("an owner proof needs who, when and what was said", () => {
+  const t = clone(loadTruth());
+  delete t.facts["try.opens"].proof[0].on;
+  assert.ok(checkTruth({ truth: t, files: buildAll(t) }).some((p) => p.includes("try.opens") && p.includes("owner proof needs")));
+});
+
+test("the free try opens Chamber everywhere it is described", () => {
+  const t = loadTruth();
+  assert.equal(t.facts["try.opens"].value, "Chamber");
+  const files = buildAll(t);
+  for (const f of ["index.html", "pricing.html", "pcc/mosaic/index.html", "box.html"]) {
+    const text = pageText(files[f]).all.join(" ");
+    assert.match(text, /opens Chamber|Chamber free|Try Chamber/, f);
+  }
+  assert.match(pageText(files["pcc/mosaic/index.html"]).all.join(" "), /Want to try it on your data\? Email corey@slidphilabs\.com/);
+});
+
+test("no page offers a Stripe checkout for Chamber, which has no live price", () => {
+  const t = loadTruth();
+  const files = buildAll(t);
+  for (const [name, body] of Object.entries(files)) assert.doesNotMatch(body, /\/pay\?sku=chamber/, name);
+  for (const f of t.kept.files) {
+    const body = readFileSync(join(site, f), "utf8");
+    assert.doesNotMatch(body, /\/pay\?sku=chamber/, f);
+  }
+});
+
+test("the projects page says the projects are for sale and gives no price", () => {
+  const t = loadTruth();
+  const files = buildAll(t);
+  const page = t.pages.find((p) => p.id === "projects");
+  const text = pageText(files[page.file]).all.join(" ");
+  assert.match(text, /for sale/);
+  assert.match(text, /corey@slidphilabs\.com/);
+  assert.doesNotMatch(text, /\$\s?\d/);
+});

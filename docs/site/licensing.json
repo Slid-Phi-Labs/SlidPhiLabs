@@ -167,7 +167,7 @@
       "pay": "https://www.slidphilabs.com/pay?sku=cuni-exception"
     },
     "unified-grant": { "usd": 490, "period": "year", "plain": "Unified closed-use grant: $490/product/year; founding $190 for the first 10 grants; 3+ products $390 each. Written grant, human-fulfilled, one product + one year per grant, renewal at then-current schedule price. Build-named: TNSSRC grants cover 0.1.0 only.", "pay": "https://www.slidphilabs.com/pay?sku=unified-grant" },
-    "lab-pass": { "usd": 899, "plain": "One year of Chamber + Rider Solo + PSI Meter 1 seat + Warrant add-on for $899 (parts $1,190). PCC/compression out.", "pay": "https://www.slidphilabs.com/pay?sku=lab-pass", "includes": ["chamber", "rider-solo", "psi-meter", "warrant-addon"], "excludes": ["pcc"] },
+    "lab-pass": { "usd": 899, "plain": "One year of Chamber + Rider Solo + PSI Meter 1 seat + Warrant add-on for $899 (parts $1,089). PCC/compression out.", "pay": "https://www.slidphilabs.com/pay?sku=lab-pass", "includes": ["chamber", "rider-solo", "psi-meter", "warrant-addon"], "excludes": ["pcc"] },
     "oss-support": {
       "usd": 199,
       "plain": "$199 for help with an already-public GPLv3 library.",

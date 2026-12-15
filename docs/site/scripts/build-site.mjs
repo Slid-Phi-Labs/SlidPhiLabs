@@ -169,6 +169,7 @@ const SECTION = {
       }
       if (p.type === "derived") return kind + "<code>" + esc(p.from) + "</code>";
       if (p.type === "command") return kind + "<code>" + esc(p.run) + "</code>";
+      if (p.type === "owner") return kind + "<span>" + esc(p.said) + "</span> <span>" + esc(p.by) + "</span> <span>" + esc(p.on) + "</span>";
       return kind;
     };
     const rows = Object.entries(t.facts).filter(([, f]) => f.published !== false).map(([id, f]) =>
@@ -315,7 +316,7 @@ export function renderLlms(t, full = false) {
   for (const [id, f] of Object.entries(t.facts)) {
     if (f.published === false) continue;
     const p = (f.proof && f.proof[0]) || {};
-    const where = p.type === "url" ? p.url : p.type === "derived" ? P(d.from) + " " + p.from : (p.path ? t.meta.repo + "/blob/main/" + p.path : "");
+    const where = p.type === "owner" ? "confirmed by " + p.by + " on " + p.on : p.type === "url" ? p.url : p.type === "derived" ? P(d.from) + " " + p.from : (p.path ? t.meta.repo + "/blob/main/" + p.path : "");
     L.push("- " + id + ": " + f.value + " (" + P(d.proof) + ": " + where + ")");
   }
   L.push("", "## " + P(d.projects));

@@ -76,18 +76,18 @@
     },
     {
       "id": "math.chamber_month",
-      "text": "pricing math chamber_month = 20",
+      "text": "pricing math chamber_month = 9",
       "label": "measured",
       "source": "pricing.json:math.chamber_month",
-      "value": 20,
+      "value": 9,
       "updated": "2026-12-07"
     },
     {
       "id": "math.chamber_year",
-      "text": "pricing math chamber_year = 200",
+      "text": "pricing math chamber_year = 99",
       "label": "measured",
       "source": "pricing.json:math.chamber_year",
-      "value": 200,
+      "value": 99,
       "updated": "2026-12-07"
     },
     {
@@ -244,10 +244,10 @@
     },
     {
       "id": "math.lab_pass_parts_sum",
-      "text": "pricing math lab_pass_parts_sum = 1190",
+      "text": "pricing math lab_pass_parts_sum = 1089",
       "label": "measured",
       "source": "pricing.json:math.lab_pass_parts_sum",
-      "value": 1190,
+      "value": 1089,
       "updated": "2026-12-07"
     },
     {

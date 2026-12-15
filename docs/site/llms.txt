@@ -1,22 +1,22 @@
 # Slid Phi Labs
 
-> Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product.
+> Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product, and Chamber has a free 24-hour try.
 
 Built from https://www.slidphilabs.com/content/truth.json. Every fact links to its proof at https://www.slidphilabs.com/sources.
 Contact: corey@slidphilabs.com
 Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 
 ## Pages
-- [Slid Phi Labs | Lossless compression for files and logs](https://www.slidphilabs.com/): Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product.
-- [PCC: Mosaic | Lossless compression | Slid Phi Labs](https://www.slidphilabs.com/pcc/mosaic): PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Try it free for a day.
+- [Slid Phi Labs | Lossless compression for files and logs](https://www.slidphilabs.com/): Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product, and Chamber has a free 24-hour try.
+- [PCC: Mosaic | Lossless compression | Slid Phi Labs](https://www.slidphilabs.com/pcc/mosaic): PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Want to try it on your data? Email us.
 - [Telemetry | PCC: Mosaic | Slid Phi Labs](https://www.slidphilabs.com/telemetry): Logs, traces and metrics pile up fast. PCC: Mosaic is lossless, so a compressed log restores to the exact original. No savings claims until we test real logs.
 - [CuNi and Chamber | Slid Phi Labs](https://www.slidphilabs.com/cuni): CuNi is a programming language: one program behaves exactly the same on every target it builds for, or it refuses to build. Chamber locks a JSON secret with two keys.
-- [Pricing | Slid Phi Labs](https://www.slidphilabs.com/pricing): Try PCC: Mosaic free for 24 hours. CuNi Studio is free. Chamber is $20 a month or $200 a year. Every price links to its source.
-- [Other lab projects | Slid Phi Labs](https://www.slidphilabs.com/projects): Earlier projects from Slid Phi Labs. Our focus now is PCC: Mosaic and CuNi.
+- [Pricing | Slid Phi Labs](https://www.slidphilabs.com/pricing): The free 24-hour try opens Chamber. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is free. Chamber is $9 a month or $99 a year. Every price links to its source.
+- [Other lab projects | Slid Phi Labs](https://www.slidphilabs.com/projects): Earlier projects from Slid Phi Labs, all for sale. Email us to talk about buying one.
 - [About | Slid Phi Labs](https://www.slidphilabs.com/about): Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression and telemetry, with CuNi as our second product.
 - [Sources | Slid Phi Labs](https://www.slidphilabs.com/sources): Every number and claim on the Slid Phi Labs site, and where each one comes from.
 - [Ask the guide | Slid Phi Labs](https://www.slidphilabs.com/explore/slid-llm/): The Slid Phi Labs product guide answers questions about PCC: Mosaic, CuNi and Chamber. It's free and needs no sign-in.
-- [Try PCC: Mosaic free for 24 hours | Slid Phi Labs](https://www.slidphilabs.com/box): Start a free 24-hour try of PCC: Mosaic or Chamber in your browser. CuNi Studio is always free.
+- [Try Chamber free for 24 hours | Slid Phi Labs](https://www.slidphilabs.com/box): Start a free 24-hour try of Chamber in your browser. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is always free.
 - [Privacy | Slid Phi Labs](https://www.slidphilabs.com/privacy): What Slid Phi Labs collects, what we never see, and how to get your records deleted.
 - [Terms | Slid Phi Labs](https://www.slidphilabs.com/terms): The terms that cover the metered APIs, playgrounds, and products on the Slid Phi Labs site.
 - [Refund policy | Slid Phi Labs](https://www.slidphilabs.com/refund-policy): How refunds work for payments made through the Slid Phi Labs x402 endpoints.
@@ -60,10 +60,8 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - cuni.closed_price: $490 a year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - chamber.name: Chamber (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - chamber.open_rule: Opening a sealed file takes both keys and costs nothing extra. (proof: https://github.com/Slid-Phi-Labs/json-chamber-mcp)
-- chamber.month: $20 a month (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
-- chamber.year: $200 a year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
-- chamber.buy_month: /pay?sku=chamber-month (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
-- chamber.buy_year: /pay?sku=chamber-year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- chamber.month: $9 a month (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- chamber.year: $99 a year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - chamber.mcp: npx -y json-chamber-mcp (proof: https://www.npmjs.com/package/json-chamber-mcp)
 - chamber.source_url: https://github.com/Slid-Phi-Labs/json-chamber-mcp (proof: https://github.com/Slid-Phi-Labs/json-chamber-mcp)
 - tnssrc.name: TNSSRC 0.1.0 (proof: https://mattmahoney.net/dc/silesia.html)
@@ -82,6 +80,8 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - api.discovery: /api/agent (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/api/agent.js)
 - try.api: /api/box (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/api/box.js)
 - try.path: /box (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/server.mjs)
+- try.opens: Chamber (proof: confirmed by Corey Tasz on 2026-12-15)
+- projects.status: for sale (proof: confirmed by Corey Tasz on 2026-12-15)
 
 ## Other lab projects
 - Agent Rider: Gives an AI agent a signed name, so a receipt shows which agent did the work. https://www.slidphilabs.com/explore/rider/

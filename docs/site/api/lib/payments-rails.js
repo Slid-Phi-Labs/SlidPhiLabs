@@ -554,7 +554,7 @@ export const PRODUCT_CATALOG = {
     stripe: "https://www.slidphilabs.com/pay?sku=lab-pass",
     kind: "seat",
     list: true,
-    blurb: "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year. No compression. Parts $1,190; bundle $899.",
+    blurb: "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year. No compression. Parts $1,089; bundle $899.",
   },
   "tnssrc-grant": {
     name: "TNSSRC closed grant, one year",

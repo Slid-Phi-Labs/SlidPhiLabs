@@ -81,7 +81,7 @@ The homepage no longer carries the full shipped ledger (it carries the four line
 | **AwLPay** | Any token, any chain, converted through checkable value - or refused. x402 rails. Tron | BTC | Lightning | XLM | BSC |
 | **Quikgater** | Pay for the page. Receive the page. - $0.02/fetch for agents; unpaid -> HTTP 402; 100 free/mo |
 | **TEACHAiD** | Campus app with a personal teacher that cites the textbook. Suspended | not on sale | residual (host stopped) |
-| **Chamber** | Two-key JSON seal. One share is useless; every envelope carries its custody stamp. $20/mo | $200/yr | 33/33 tests green - per `pricing.json` |
+| **Chamber** | Two-key JSON seal. One share is useless; every envelope carries its custody stamp. $9/mo | $99/yr | 33/33 tests green - per `pricing.json` |
 
 ---
 

@@ -45,7 +45,7 @@ Free lossless compressor you run on your own machine (Linux binary and
 source). Closed-product embed: $490/year.
 
 ALSO ON THE CATALOG
-  Chamber     two-key JSON seal                 $20/month | $200/year
+  Chamber     two-key JSON seal                 $9/month | $99/year
   Agent-Rider signed agent identity             Solo $12/mo | Team $49/mo | Fleet $199/mo
   Warrant     mandate + receipts on a Rider     $8/month | $80/year on Solo; included in Team and Fleet
   CuNi        write once; Python/Go/JS match    studio $0 | hosted calls $0.05 to $1.00 | exception $490/year

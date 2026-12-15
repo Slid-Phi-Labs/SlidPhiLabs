@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 import { SITE, loadTruth, buildAll, plain, BUILD_MARK, sitemapPaths } from "./build-site.mjs";
 
 const REPO = join(SITE, "..", "..");
-const PROOF_TYPES = new Set(["url", "repo-file", "repo-json", "derived", "command"]);
+const PROOF_TYPES = new Set(["url", "repo-file", "repo-json", "derived", "command", "owner"]);
 const COPY_SKIP_KEYS = new Set(["href", "path", "file", "id", "nav", "type", "style", "featured"]);
 const NUM = /\d+(?:[.,]\d+)*/g;
 
@@ -66,6 +66,10 @@ function checkProof(t, owner, p, problems) {
       const have = owner.startsWith("fact ") ? t.facts[owner.slice(5)].value : null;
       if (have !== want) problems.push(owner + ": should be " + want + " (from " + p.from + ")");
     } else problems.push(owner + ": unknown derivation rule " + p.rule);
+  } else if (p.type === "owner") {
+    // A statement the owner made in his own words, with the date. Cannot be
+    // fetched; it is shown on /sources as exactly that.
+    if (!p.by || !p.said || !/^\d{4}-\d{2}-\d{2}$/.test(p.on || "")) problems.push(owner + ": owner proof needs by, on (YYYY-MM-DD) and said");
   } else if (p.type === "command") {
     if (!p.run || !p.expect) problems.push(owner + ": command proof needs run and expect");
   }

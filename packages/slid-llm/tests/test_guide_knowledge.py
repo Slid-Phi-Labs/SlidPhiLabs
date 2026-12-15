@@ -60,8 +60,31 @@ class KnowledgeTests(unittest.TestCase):
         self.assertNotIn("5.3", text)
         self.assertNotIn("Wikipedia", text)
         self.assertIn("not done is publish results on real logs", text)
-        self.assertIn("https://www.slidphilabs.com/box", text)
+        self.assertIn("corey@slidphilabs.com", text)
         self.assertIn("https://www.slidphilabs.com/pcc/mosaic", text)
+
+    def test_free_try_opens_chamber_and_chamber_is_9_and_99(self):
+        for key in ("try", "pcc-price", "pricing-overview", "chamber", "payments"):
+            with self.subTest(entry=key):
+                self.assertIn("Chamber", self.faq(key))
+        self.assertIn("$9 a month or $99 a year", self.faq("chamber"))
+        self.assertIn("$9 a month or $99 a year", self.faq("pricing-overview"))
+        for key in ("pricing-overview", "chamber"):
+            self.assertNotIn("$20 a month", self.faq(key))
+            self.assertNotIn("$200 a year", self.faq(key))
+
+    def test_other_projects_are_for_sale(self):
+        text = self.faq("other-projects")
+        self.assertIn("for sale", text)
+        self.assertIn("corey@slidphilabs.com", text)
+
+    def test_no_link_points_at_a_retired_page(self):
+        import re
+        retired = ("/pps", "/chamber", "/trustream", "/contact", "/lab-pass", "/products")
+        for e in knowledge.load().entries:
+            for path in re.findall(r"slidphilabs\.com(/[a-z0-9/_-]*)", e.text + " " + (getattr(e, "url", "") or "")):
+                with self.subTest(entry=e.id, path=path):
+                    self.assertNotIn(path.rstrip("/"), retired)
 
     def test_unpublished_enwik8_figure_is_nowhere_in_the_knowledge(self):
         import re
