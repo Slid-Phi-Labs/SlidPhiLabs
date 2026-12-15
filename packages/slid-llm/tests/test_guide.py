@@ -23,7 +23,8 @@ class PagesOnlyTests(unittest.TestCase):
         self.assertEqual(guide.mode, "pages")
         reply = guide.reply("How much does PCC cost?")
         self.assertEqual(reply["mode"], "pages")
-        self.assertIn("$0.01 per megabyte", reply["answer"])
+        self.assertIn("free for 24 hours", reply["answer"])
+        self.assertNotIn("$", reply["answer"])  # hosted compression was removed; no PCC price is quoted
         self.assertTrue(reply["sources"])
 
     def test_empty_and_long_messages_are_refused_kindly(self):
@@ -54,7 +55,7 @@ class ModelPathTests(unittest.TestCase):
         def fake(config, messages, max_tokens=350, temperature=0.2):
             seen["messages"] = messages
             seen["max_tokens"] = max_tokens
-            return "PCC: Mosaic costs $0.01 per megabyte for hosted use. You can try it free for 24 hours at https://www.slidphilabs.com/box.", 120
+            return "You can try PCC: Mosaic free for 24 hours at https://www.slidphilabs.com/box.", 120
 
         with mock.patch.object(guide_module, "complete", fake):
             reply = guide.reply("How much does PCC cost?", [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "hello"}])
@@ -62,7 +63,7 @@ class ModelPathTests(unittest.TestCase):
         system = seen["messages"][0]["content"]
         self.assertTrue(system.startswith(SYSTEM_PROMPT))
         self.assertIn("FACTS:", system)
-        self.assertIn("$0.01 per megabyte", system)
+        self.assertIn("free for 24 hours", system)
         self.assertNotIn("sk-test-secret-key", repr(seen["messages"]))
         self.assertEqual(seen["messages"][-1], {"role": "user", "content": "How much does PCC cost?"})
         self.assertEqual(seen["max_tokens"], guide_module.MAX_ANSWER_TOKENS)
@@ -88,6 +89,14 @@ class ModelPathTests(unittest.TestCase):
                 reply = self._fallback(bad)
                 self.assertEqual(reply["mode"], "pages")
                 self.assertIn("can't promise", reply["answer"])
+
+    def test_unpublished_enwik8_figure_never_gets_through(self):
+        for bad in ("Our early test made a Wikipedia file about 5.3 times smaller.", "On enwik8 it shrank a lot."):
+            with self.subTest(bad=bad):
+                reply = self._fallback(bad)
+                self.assertEqual(reply["mode"], "pages")
+                self.assertNotIn("5.3", reply["answer"])
+        self.assertNotIn("Wikipedia", SYSTEM_PROMPT)
 
     def test_invented_prices_never_get_through(self):
         reply = self._fallback("PCC costs $5 per megabyte.")

@@ -56,8 +56,22 @@ class KnowledgeTests(unittest.TestCase):
     def test_logs_answer_makes_no_savings_promise(self):
         text = self.faq("logs")
         self.assertIn("can't promise", text)
-        self.assertIn("5.3 times", text)  # the single early test, named as such
-        self.assertIn("single 100 MB file of Wikipedia text", text)
+        # The unpublished enwik8/Wikipedia figure must not appear anywhere in the guide.
+        self.assertNotIn("5.3", text)
+        self.assertNotIn("Wikipedia", text)
+        self.assertIn("not done is publish results on real logs", text)
+        self.assertIn("https://www.slidphilabs.com/box", text)
+        self.assertIn("https://www.slidphilabs.com/pcc/mosaic", text)
+
+    def test_unpublished_enwik8_figure_is_nowhere_in_the_knowledge(self):
+        import re
+        for entry in knowledge.load().entries:
+            with self.subTest(entry=entry.id):
+                self.assertNotRegex(entry.text, r"5\.3\s*(?:x|times)")
+                self.assertNotRegex(entry.text, r"enwik")
+        for question in ("enwik8 results", "wikipedia compression ratio", "how much smaller does it make wikipedia"):
+            answer = knowledge.pages_answer(question)[0]
+            self.assertNotIn("5.3", answer, question)
 
     def test_payment_line_is_verbatim(self):
         self.assertIn("402 OK; live settle via XPay in flight", self.faq("payments"))
@@ -77,9 +91,13 @@ class KnowledgeTests(unittest.TestCase):
     @unittest.skipIf(ROOT is None, "needs the SlidPhiLabs repo checkout")
     def test_prices_match_pricing_json(self):
         math = json.loads((ROOT / "docs" / "site" / "pricing.json").read_text(encoding="utf-8"))["math"]
-        pcc = self.faq("pcc-price")
-        self.assertIn(money(math["tollkeeper_pcc_compress"]) + " per megabyte", pcc)
-        self.assertIn(money(math["tollkeeper_pcc_verify"]), pcc)
+        # Hosted compression billing was removed on 2026-12-15 (#242, #243), so the guide quotes no PCC price.
+        for faq_id in ("pcc-price", "pricing-overview", "try"):
+            text = self.faq(faq_id)
+            self.assertNotIn(money(math["tollkeeper_pcc_compress"]), text, faq_id)
+            self.assertNotIn("per megabyte", text, faq_id)
+            self.assertNotIn("hosted version", text.lower(), faq_id)
+        self.assertNotIn("compress()", self.faq("try"))
         cuni = self.faq("cuni-price")
         for key in ("cuni_check", "cuni_translate", "cuni_money", "cuni_chain", "cuni_audit", "cuni_exception_year"):
             self.assertIn(money(math[key]), cuni, key)
@@ -90,7 +108,7 @@ class KnowledgeTests(unittest.TestCase):
         self.assertIn(money(math["lab_pass_year"]), lab)
         self.assertIn(f"${math['lab_pass_parts_sum']:,}", lab)
         overview = self.faq("pricing-overview")
-        for key in ("tollkeeper_pcc_compress", "cuni_check", "chamber_month", "chamber_year", "lab_pass_year", "cuni_exception_year"):
+        for key in ("cuni_check", "chamber_month", "chamber_year", "lab_pass_year", "cuni_exception_year"):
             self.assertIn(money(math[key]), overview, key)
 
     @unittest.skipIf(ROOT is None, "needs the SlidPhiLabs repo checkout")

@@ -29,7 +29,7 @@
   "q": "How much does PCC cost? What is the price of compression? Is PCC free? How much does Mosaic cost?",
   "url": "https://www.slidphilabs.com/pricing",
   "keywords": "price pricing cost how much pay per megabyte mb free trial cheap dollars charge compress verify gb gigabyte 1gb terabyte volume bulk",
-  "a": "For the hosted version, pay-per-use compression is $0.01 per megabyte, with a minimum of $0.001 per call. Checking a result is $0.02 per call.\n\nThere is also a free 24-hour try at https://www.slidphilabs.com/box, so you can test it on your own files before you pay anything.\n\nPayments are still being switched on, and the wording of the free allowance is not settled across our pages, so I won't quote one. For a quote on bigger volumes, email corey@slidphilabs.com."
+  "a": "You can try PCC: Mosaic free for 24 hours at https://www.slidphilabs.com/box, so you can test it on your own files.\n\nI don't have a price for PCC: Mosaic that I can quote you right now. For pricing, email corey@slidphilabs.com and you'll get a straight answer."
  },
  {
   "id": "pricing-overview",
@@ -37,7 +37,7 @@
   "q": "What are your prices? Pricing overview. How much does everything cost? What are the plans?",
   "url": "https://www.slidphilabs.com/pricing",
   "keywords": "pricing prices price plans cost costs how much overview all products plan cheap expensive",
-  "a": "Here are the main prices:\n\nPCC: Mosaic (hosted, pay-per-use): $0.01 per megabyte compressed, minimum $0.001 per call; checking a result is $0.02. Free 24-hour try at https://www.slidphilabs.com/box.\n\nCuNi: Studio is free. Hosted checks are $0.05 each (the first 100 a month are free). Using CuNi in a closed-source app is $490 per app per year.\n\nChamber: $20 a month or $200 a year.\n\nLab Pass: $899 a year (it does not include PCC: Mosaic).\n\nPayments are still being switched on, so for anything beyond the free try, email corey@slidphilabs.com."
+  "a": "Here are the main prices:\n\nPCC: Mosaic: free 24-hour try at https://www.slidphilabs.com/box. For pricing, email corey@slidphilabs.com.\n\nCuNi: Studio is free. Hosted checks are $0.05 each (the first 100 a month are free). Using CuNi in a closed-source app is $490 per app per year.\n\nChamber: $20 a month or $200 a year.\n\nLab Pass: $899 a year (it does not include PCC: Mosaic).\n\nPayments are still being switched on, so for anything beyond the free try, email corey@slidphilabs.com."
  },
  {
   "id": "try",
@@ -45,7 +45,7 @@
   "q": "How do I try it? How do I get started? Where do I start? Can I test it? Is there a demo? /box /pps",
   "url": "https://www.slidphilabs.com/box",
   "keywords": "try trial demo start get started test box pps install npm mcp use how to sample free 24 hour",
-  "a": "There are three easy ways to start:\n\n1. Free 24-hour try: open https://www.slidphilabs.com/box and press Start. It gives you a one-day window in your browser to try PCC: Mosaic (and Chamber). CuNi Studio is free and needs no trial.\n2. In your own code: npm install @slidphi/spl-pay-per-suite, then call compress() and decompress().\n3. In an AI assistant such as Claude, Cursor or VS Code: add a connector and paste https://www.slidphilabs.com/mcp.\n\nThe short summary page is https://www.slidphilabs.com/pps and the full one is https://www.slidphilabs.com/pcc/mosaic."
+  "a": "The easiest way to start is the free 24-hour try: open https://www.slidphilabs.com/box and press Start. It gives you a one-day window in your browser to try PCC: Mosaic (and Chamber). CuNi Studio is free and needs no trial.\n\nThe short summary page is https://www.slidphilabs.com/pps and the full one is https://www.slidphilabs.com/pcc/mosaic. If you want to use it from your own code or an AI assistant, email corey@slidphilabs.com and we'll point you to the right setup."
  },
  {
   "id": "logs",
@@ -53,7 +53,7 @@
   "q": "Can it compress my logs? Does it work on logs, telemetry, metrics or event streams? How much will I save on my logs?",
   "url": "https://www.slidphilabs.com/trustream",
   "keywords": "logs log telemetry metrics event events stream streams trustream observability monitoring storage bill ratio savings compress my logs",
-  "a": "Possibly, but I can't promise a number. TRUSTREAM is our log compressor, and it is part of PCC: Mosaic. It cuts a live log into small 4 KiB pieces. Quiet pieces shrink, busy pieces are left alone so the stream never gets bigger, and the original stream comes back exactly.\n\nWhat we have not done is publish results on real logs, metrics or event streams. The one early test of Mosaic we can point to so far was a single 100 MB file of Wikipedia text, which came out about 5.3 times smaller and restored byte for byte. Text from an encyclopedia tells you very little about your logs.\n\nThe honest way to find out is to try a sample of your own logs at https://www.slidphilabs.com/box. If you would like help running one, email corey@slidphilabs.com."
+  "a": "Possibly, but I can't promise a number. TRUSTREAM is our log compressor, and it is part of PCC: Mosaic. It cuts a live log into small 4 KiB pieces. Quiet pieces shrink, busy pieces are left alone so the stream never gets bigger, and the original stream comes back exactly.\n\nWhat we have not done is publish results on real logs, metrics or event streams.\n\nThe honest way to find out is to try a sample of your own logs in the free 24-hour try at https://www.slidphilabs.com/box, and you can read how it works at https://www.slidphilabs.com/pcc/mosaic. If you would like help running one, email corey@slidphilabs.com."
  },
  {
   "id": "telemetry-explained",

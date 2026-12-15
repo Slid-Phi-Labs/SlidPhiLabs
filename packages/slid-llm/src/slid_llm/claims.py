@@ -19,7 +19,8 @@ BANNED_SOURCE = re.compile(
 # Things a model answer must not contain.
 BANNED_ANSWER = re.compile(
     r"43[,.]?724|43\.72|51[,.]?498|world record|best (?:compressor )?in the world"
-    r"|beats? (?:xz|zstd|gzip|brotli|bzip2|zpaq)|#1\b|number one",
+    r"|beats? (?:xz|zstd|gzip|brotli|bzip2|zpaq)|#1\b|number one"
+    r"|5\.3\s?(?:x|times)|enwik|wikipedia",
     re.I,
 )
 
