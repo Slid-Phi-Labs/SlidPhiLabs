@@ -94,7 +94,9 @@ test("enwik8 numbers stay off until a public receipt exists", () => {
 test("retired pages redirect to the closest new page", () => {
   const r = JSON.parse(readFileSync(join(site, "lib", "site-redirects.json"), "utf8"));
   assert.equal(r["/pcc"], "/pcc/mosaic");
-  assert.equal(r["/rider"], "/projects");
+  assert.equal(r["/rider"], "/store");
+  assert.equal(r["/projects"], "/store");
+  assert.equal(r["/projects.html"], "/store");
   assert.equal(r["/chamber"], "/cuni#chamber");
   assert.equal(r["/trustream"], "/telemetry");
   assert.equal(r["/contact"], "/about#contact");
@@ -208,12 +210,29 @@ test("no page offers a Stripe checkout for Chamber, which has no live price", ()
   }
 });
 
-test("the projects page says the projects are for sale and gives no price", () => {
+test("the Store page says the programs are for sale and gives no price", () => {
   const t = loadTruth();
   const files = buildAll(t);
-  const page = t.pages.find((p) => p.id === "projects");
+  const page = t.pages.find((p) => p.id === "store");
   const text = pageText(files[page.file]).all.join(" ");
   assert.match(text, /for sale/);
   assert.match(text, /corey@slidphilabs\.com/);
   assert.doesNotMatch(text, /\$\s?\d/);
+  assert.match(text, /Need something that doesn't exist yet\? Tell us what you need and we'll build it\./);
+});
+
+test("every built page footer carries #ImpressiveCompression and @slidphilabs linked to X", () => {
+  const t = loadTruth();
+  const files = buildAll(t);
+  for (const p of t.pages) {
+    const html = files[p.file];
+    const foot = html.slice(html.indexOf('<footer class="sp-footer"'));
+    assert.match(foot, /<a href="https:\/\/x\.com\/slidphilabs" rel="noopener">#ImpressiveCompression<\/a>/, p.path);
+    assert.match(foot, /<a href="https:\/\/x\.com\/slidphilabs" rel="noopener">@slidphilabs<\/a>/, p.path);
+  }
+});
+
+test("the menu is Mosaic, Telemetry, Inference, CuNi, Store, Pricing, About", () => {
+  const t = loadTruth();
+  assert.deepEqual(t.ui.nav.map((n) => n.label.replace("{{cuni.name}}", "CuNi")), ["Mosaic", "Telemetry", "Inference", "CuNi", "Store", "Pricing", "About"]);
 });

@@ -20,7 +20,7 @@ test("unknown paths and tools are refused without network", () => {
 test("the truth-built pages are routed and in the sitemap", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const sitemap = readFileSync(join(site, "sitemap.xml"), "utf8");
-  for (const [path, file] of [["/telemetry", "telemetry.html"], ["/projects", "projects.html"], ["/cuni", "cuni.html"], ["/pricing", "pricing.html"]]) {
+  for (const [path, file] of [["/telemetry", "telemetry.html"], ["/store", "store.html"], ["/inference", "inference.html"], ["/cuni", "cuni.html"], ["/pricing", "pricing.html"]]) {
     assert.equal(existsSync(join(site, file)), true, file);
     assert.match(sitemap, new RegExp("https://www\\.slidphilabs\\.com" + path + "</loc>"));
   }
@@ -43,7 +43,7 @@ test("site navigation and the guide are present before JavaScript runs", () => {
     const nav = page.match(/<nav class="sp-nav" id="sp-nav"[^>]*>([\s\S]*?)<\/nav>/);
     assert.ok(nav, route + " has the site nav");
     const labels = [...nav[1].matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
-    assert.deepEqual(labels.slice(0, 5), ["Mosaic", "Telemetry", "CuNi and Chamber", "Pricing", "About"], route);
+    assert.deepEqual(labels.slice(0, 7), ["Mosaic", "Telemetry", "Inference", "CuNi", "Store", "Pricing", "About"], route);
     assert.match(page, /<dialog class="sp-dialog" id="sp-guide"/, route);
     assert.equal((page.match(/id="sp-header"/g) || []).length, 1, route + " has one header");
   }

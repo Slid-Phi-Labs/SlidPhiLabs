@@ -108,6 +108,7 @@ const SECTION = {
     }).join("");
     return '<section class="sp-section"' + (s.id ? ' id="' + esc(s.id) + '"' : "") + '><div class="sp-wrap">' +
       (s.title ? "<h2>" + rich(t, s.title) + "</h2>" : "") +
+      (s.intro ? '<p class="sp-intro">' + rich(t, s.intro) + "</p>" : "") +
       '<div class="sp-grid">' + items + "</div></div></section>";
   },
   steps(t, s) {
@@ -137,7 +138,7 @@ const SECTION = {
     return '<section class="sp-section"><div class="sp-wrap"><aside class="sp-notice"><h2>' + rich(t, s.title) + "</h2><p>" + rich(t, s.text) + "</p></aside></div></section>";
   },
   cta(t, s) {
-    return '<section class="sp-section"><div class="sp-wrap"><div class="sp-cta"><h2>' + rich(t, s.title) + "</h2><p>" + rich(t, s.body) + "</p>" + actions(t, s.actions) + "</div></div></section>";
+    return '<section class="sp-section"' + (s.id ? ' id="' + esc(s.id) + '"' : "") + '>' + '<div class="sp-wrap"><div class="sp-cta"><h2>' + rich(t, s.title) + "</h2><p>" + rich(t, s.body) + "</p>" + actions(t, s.actions) + "</div></div></section>";
   },
   faq(t, s) {
     const items = s.items.map((q) => "<details><summary>" + rich(t, q.q) + "</summary><p>" + rich(t, q.a) + "</p></details>").join("");
@@ -150,13 +151,15 @@ const SECTION = {
     return '<section class="sp-section"><div class="sp-wrap"><div class="sp-prices">' + items + "</div></div></section>";
   },
   projects(t) {
+    const st = t.ui.store || {};
     const items = t.projects.map((p) => {
-      const inner = "<h3>" + esc(p.name) + "</h3><p>" + esc(p.line) + "</p>";
-      return p.href
-        ? '<a class="sp-card sp-card-plain" href="' + esc(p.href) + '"' + linkAttrs(p.href) + ">" + inner + "</a>"
-        : '<div class="sp-card sp-card-plain">' + inner + "</div>";
-    }).join("");
-    return '<section class="sp-section"><div class="sp-wrap"><div class="sp-grid">' + items + "</div></div></section>";
+      const live = p.href
+        ? '<p class="sp-store-live"><a href="' + esc(p.href) + '"' + linkAttrs(p.href) + '>' + esc(plain(t, st.live || '')) + '</a></p>'
+        : '<p class="sp-store-live">' + esc(plain(t, st.no_page || '')) + '</p>';
+      const get = st.get_text ? '<p class="sp-store-get"><strong>' + esc(plain(t, st.get || '')) + '</strong> ' + rich(t, st.get_text) + '</p>' : '';
+      return '<div class="sp-card sp-card-plain sp-store-card"><h3>' + esc(p.name) + '</h3><p>' + esc(p.line) + '</p>' + live + get + '</div>';
+    }).join('');
+    return '<section class="sp-section"><div class="sp-wrap"><div class="sp-grid">' + items + '</div></div></section>';
   },
   sources(t) {
     const kinds = t.ui.sources.kinds;
@@ -241,7 +244,9 @@ export function footerHtml(t) {
   return '<footer class="sp-footer"><div class="sp-wrap"><div class="sp-footer-grid"><div class="sp-footer-brand">' +
     '<img src="/assets/brand/sp-logo-120.png" width="120" height="105" alt="' + esc(plain(t, t.ui.brand)) + '">' +
     "<p>" + esc(plain(t, t.ui.footer.tagline)) + '</p><p><a href="mailto:' + esc(email) + '">' + esc(email) + "</a></p></div>" + groups + "</div>" +
-    '<p class="sp-footer-note"><a href="/sources">' + esc(plain(t, t.ui.footer.honesty)) + "</a></p></div></footer>";
+    '<p class="sp-footer-note"><a href="/sources">' + esc(plain(t, t.ui.footer.honesty)) + "</a></p>" +
+    (t.ui.footer.social_hashtag ? '<p class="sp-footer-social"><a href="' + esc(subst(t, "{{contact.x_url}}")).trim() + '" rel="noopener">' + esc(plain(t, t.ui.footer.social_hashtag)) + '</a> <a href="' + esc(subst(t, "{{contact.x_url}}")) + '" rel="noopener">' + esc(plain(t, t.ui.footer.social_handle)) + "</a></p>" : "") +
+    "</div></footer>";
 }
 
 export const SHELL_ASSETS = '<link rel="stylesheet" href="/assets/sp-site.css?v=' + ASSET_V + '"><script defer src="/assets/sp-site.js?v=' + ASSET_V + '"><\/script>';
@@ -320,7 +325,7 @@ export function renderLlms(t, full = false) {
     L.push("- " + id + ": " + f.value + " (" + P(d.proof) + ": " + where + ")");
   }
   L.push("", "## " + P(d.projects));
-  for (const p of t.projects) L.push("- " + p.name + ": " + p.line + (p.href ? " " + absHref(t, p.href) : ""));
+  for (const p of t.projects) L.push("- " + p.name + ": " + p.line + (p.href ? " " + absHref(t, p.href) : "") + (t.ui.store && t.ui.store.get_text ? " " + P(t.ui.store.get_text) : ""));
   L.push("", "## " + P(d.payments), P("{{payments.locked_line}}"));
   if (full) {
     L.push("", "## " + P(d.page_text));
@@ -349,7 +354,7 @@ export function renderAgents(t) {
   const d = t.ui.discovery;
   const P = (s) => plain(t, s);
   const L = ["# " + P(d.agents_title), "# " + P(d.built_from), "", P(d.site), P(d.sources), P(d.full), P(d.discovery), P(d.guide), P(d.contact), "", "## " + P(d.products)];
-  for (const id of ["mosaic", "telemetry", "cuni", "pricing"]) {
+  for (const id of ["mosaic", "telemetry", "inference", "cuni", "store", "pricing"]) {
     const p = t.pages.find((x) => x.id === id);
     L.push("- " + P(p.title) + ": " + pageUrl(t, p) + " - " + P(p.description));
   }
@@ -392,6 +397,7 @@ export function renderShellModule(t) {
     "export const BUILD_MARK = " + JSON.stringify(BUILD_MARK) + ";\n" +
     "export const header = " + JSON.stringify(headerHtml(t)) + ";\n" +
     "export const dialog = " + JSON.stringify(dialogHtml(t)) + ";\n" +
+    "export const footer = " + JSON.stringify(footerHtml(t)) + ";\n" +
     "export const assets = " + JSON.stringify(SHELL_ASSETS) + ";\n";
 }
 

@@ -3,13 +3,25 @@
   "id": "home-0",
   "title": "Slid Phi Labs",
   "url": "https://www.slidphilabs.com/",
-  "text": "Smaller files. Every byte back. We build PCC: Mosaic, a lossless compressor for files and logs. What you restore is exactly what went in. Want to try it on your data? Email corey@slidphilabs.com. Email us to try MosaicHow Mosaic worksTry Chamber free for 24 hours A lossless compressor. It keeps the smallest copy that restores to the exact original, byte for byte. Logs, traces and metrics pile up fast, and you often have to keep them. Mosaic keeps them exact. CuNi is a programming language that gives the same output on every target, or refuses. Chamber locks a JSON secret with two keys, and its free 24-hour try is open now."
+  "text": "Smaller files. Every byte back. We build PCC: Mosaic, a lossless compressor for files and logs. What you restore is exactly what went in. Telemetry and inference are part of the same story. Want to try it on your data? Email corey@slidphilabs.com. Email us to try MosaicHow Mosaic worksTry Chamber free for 24 hours A lossless compressor. It keeps the smallest copy that restores to the exact original, byte for byte. Logs, traces, metrics and events are what Mosaic is aimed at. You often have to keep them, and Mosaic keeps them exact."
  },
  {
   "id": "home-1",
   "title": "Slid Phi Labs",
   "url": "https://www.slidphilabs.com/",
-  "text": "This is a single run on one test file, with the receipt published as it came out. 51,220,480 bytes (51.2 MB) 16,708,129 bytes (16.7 MB) Every number here has a source This whole site is built from one file of facts. Each fact points to its proof: a public page, a file in our code, or a command you can run. See the sourcesAsk the guide"
+  "text": "Running a model is inference. We are working on how it connects to compression and telemetry, starting with keeping model data exact. See everything CuNi can do How compression, telemetry and inference connect Telemetry is the stream of logs, metrics and events your systems write. Compression is how you keep that stream without losing any of it. PCC: Mosaic is lossless, so a stored log comes back exactly as it was written."
+ },
+ {
+  "id": "home-2",
+  "title": "Slid Phi Labs",
+  "url": "https://www.slidphilabs.com/",
+  "text": "Inference is when a model runs and gives an answer. Models are made of data too, and so are the logs of what they did. Our view is that data you rely on should come back exact, and that is the thread that ties the three together. Read about telemetry · Read about inference This is a single run on one test file, with the receipt published as it came out. 51,220,480 bytes (51.2 MB) 16,708,129 bytes (16.7 MB) Every number here has a source This whole site is built from one file of facts. Each fact points to its proof: a public page, a file in our code, or a command you can run. See the sourcesAsk the guide Need something that doesn't exist yet?"
+ },
+ {
+  "id": "home-3",
+  "title": "Slid Phi Labs",
+  "url": "https://www.slidphilabs.com/",
+  "text": "Need something that doesn't exist yet? Tell us what you need and we'll build it. Email corey@slidphilabs.com. You can also see the programs and apps we already built in the App & Program Store."
  },
  {
   "id": "pcc-mosaic-0",
@@ -33,31 +45,67 @@
   "id": "telemetry-0",
   "title": "Telemetry",
   "url": "https://www.slidphilabs.com/telemetry",
-  "text": "Logs, traces and metrics are the notes your systems write about themselves. They pile up fast, and you usually have to keep them. Email us to try it on your logsHow Mosaic works Why lossless matters for logs When you compress a log with PCC: Mosaic, you get back the exact log. Not a summary and not a sample. That matters when a log is evidence: an outage review, an audit, or a billing question. TRUSTREAM is the part of Mosaic for logs that are still being written. It works in 4 KiB tiles as the log grows, and playback gives you the original bytes in order. What we haven't proven yet"
+  "text": "Logs, traces and metrics are the notes your systems write about themselves. They pile up fast, and you usually have to keep them. Email us to try it on your logsHow Mosaic works Why lossless matters for logs When you compress a log with PCC: Mosaic, you get back the exact log. Not a summary and not a sample. That matters when a log is evidence: an outage review, an audit, or a billing question. Telemetry is part of one story with compression and inference. See how they connect. TRUSTREAM is the part of Mosaic for logs that are still being written. It works in 4 KiB tiles as the log grows, and playback gives you the original bytes in order."
  },
  {
   "id": "telemetry-1",
   "title": "Telemetry",
   "url": "https://www.slidphilabs.com/telemetry",
-  "text": "We haven't published a test on real production logs yet, so we don't quote a savings number for logs. When we have one, it will go here with its receipt. Want to see it on your own logs? Email corey@slidphilabs.com and tell us what you're keeping. Email usFree try (opens Chamber)"
+  "text": "What we haven't proven yet We haven't published a test on real production logs yet, so we don't quote a savings number for logs. When we have one, it will go here with its receipt. Want to see it on your own logs? Email corey@slidphilabs.com and tell us what you're keeping. Email usFree try (opens Chamber)"
+ },
+ {
+  "id": "inference-0",
+  "title": "Inference",
+  "url": "https://www.slidphilabs.com/inference",
+  "text": "Inference is when a trained model runs and gives an answer. It sits next to compression and telemetry in our work, because all three deal with data you need to trust. Telemetry is the record of what systems did: logs, metrics and events. Compression keeps that record smaller, and PCC: Mosaic keeps it exact, so what you restore is what went in. Inference adds model data to that picture. A model is stored as data, and the systems that run it write telemetry of their own. If that data comes back changed, the answers can change too. That is why we treat keeping data exact as the common thread. Read about telemetry · See how Mosaic works"
+ },
+ {
+  "id": "inference-1",
+  "title": "Inference",
+  "url": "https://www.slidphilabs.com/inference",
+  "text": "CuNi has a public proof for a small scoring step shaped like the heart of an inference pass: one scoring kernel, written once in CuNi, runs bit-identical on Python, Rust and C. The proof uses integer arithmetic only, because results with decimals can differ between languages in ways nobody can fully rule out. See the proof. PSI is our inference tool for agents. It gives an agent memory that carries over between sessions, so it does not start blank every time. Open the PSI page. What we haven't proven yet"
+ },
+ {
+  "id": "inference-2",
+  "title": "Inference",
+  "url": "https://www.slidphilabs.com/inference",
+  "text": "We haven't published a test of Mosaic on model files or model memory, so we don't quote any numbers for inference. When we have a tested result, it will go here with its receipt. Working on inference and want to talk? Email corey@slidphilabs.com and tell us what you are running."
  },
  {
   "id": "cuni-0",
   "title": "CuNi and Chamber",
   "url": "https://www.slidphilabs.com/cuni",
-  "text": "A programming language with one rule: one program either behaves exactly the same on every target it builds for, or it refuses to build. Open CuNi StudioSource on GitHub A program written in Python and the same program rewritten in JavaScript are rarely quite the same. Small differences creep in, like how numbers round. Most days nobody notices. Then money is on the line, and a rounding difference becomes a real loss. CuNi treats a difference as a failed build instead of something to paper over. Write one program and build it for every target in the catalog. Builds and runs every target and checks that the output matches, or refuses."
+  "text": "A programming language with one rule: one program either behaves exactly the same on every target it builds for, or it refuses to build. Open CuNi StudioSource on GitHub A program written in Python and the same program rewritten in JavaScript are rarely quite the same. Small differences creep in, like how numbers round. Most days nobody notices. Then money is on the line, and a rounding difference becomes a real loss. CuNi treats a difference as a failed build instead of something to paper over. Builds and runs every target and checks that the output matches, byte for byte, or refuses. Runs a CuNi program directly."
  },
  {
   "id": "cuni-1",
   "title": "CuNi and Chamber",
   "url": "https://www.slidphilabs.com/cuni",
-  "text": "Checks another implementation against your rule and gives you a signed receipt. The dec type does decimal math without floating point. The current release is 0.10.2. CuNi Studio is free to use in your browser. CuNi is open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Chamber locks a JSON secret with two keys, and you keep the file. Opening a sealed file takes both keys and costs nothing extra. It costs $9 a month or $99 a year, and you can try it free for 24 hours. To buy it, email corey@slidphilabs.com. It also runs as a tool for AI assistants. Source on GitHub."
+  "text": "Checks another implementation against your rule and gives you a signed receipt: pass or refuse. The dec type does decimal math without floating point, so money does not drift. The time type keeps time as whole seconds, in UTC only. The same source emits contracts for six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence, plus Solana and Solidity. One contract that becomes a Go server plus Python, JavaScript and Go clients that agree with it. Build for Java, and for SQL checked against a real SQLite database. Built-in tools for JSON, time, strings and SHA-256 hashing, each specified byte for byte."
+ },
+ {
+  "id": "cuni-2",
+  "title": "CuNi and Chamber",
+  "url": "https://www.slidphilabs.com/cuni",
+  "text": "cuni-transparency keeps an append-only log of signed exactness receipts. A free playground in your browser that runs the exactness check, with Agent mode, Notelog and Critic Book. Each of these is a working example with a check you can run yourself. One escrow transfer rule, identical on every chain target before anything deploys. One reference digest and a small signature check, with three independent implementations in agreement. A small scoring step like the one inside inference, giving the same result on Python, Rust and C. See inference. One thermostat control rule, identical in C and Rust, or nothing ships."
+ },
+ {
+  "id": "cuni-3",
+  "title": "CuNi and Chamber",
+  "url": "https://www.slidphilabs.com/cuni",
+  "text": "One escrow rule compiled into a Solana program, with its logic checked against the other targets. CuNi versions of PCC compression rules that encode and decode, checked across the catalog. The current release is 0.10.2. CuNi Studio is free to use in your browser. CuNi is open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Chamber is part of CuNi. It locks a JSON secret with two keys, and you keep the file. Opening a sealed file takes both keys and costs nothing extra. It can seal and open JSON, key leases you can revoke, and reads checked against a transparency log."
+ },
+ {
+  "id": "cuni-4",
+  "title": "CuNi and Chamber",
+  "url": "https://www.slidphilabs.com/cuni",
+  "text": "It costs $9 a month or $99 a year, and you can try it free for 24 hours. To buy it, email corey@slidphilabs.com. It also runs as a tool for AI assistants. Source on GitHub."
  },
  {
   "id": "pricing-0",
   "title": "Pricing",
   "url": "https://www.slidphilabs.com/pricing",
-  "text": "Start free. Pay when it earns it. Every price on this page comes from our price file, and each one links to its source. The free 24-hour try opens Chamber. Want to try it on your data? Email us. The free 24-hour try opens Chamber for now, not Mosaic. Email usStart the free try Open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Open CuNi StudioAsk about a license Try it free for 24 hours first. Opening a sealed file takes both keys and costs nothing extra. To buy it, email us. Start the free tryEmail to buy Our older projects have their own pages. See other lab projects."
+  "text": "Start free. Pay when it earns it. Every price on this page comes from our price file, and each one links to its source. The free 24-hour try opens Chamber. Want to try it on your data? Email us. The free 24-hour try opens Chamber for now, not Mosaic. Email usStart the free try Open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Open CuNi StudioAsk about a license Try it free for 24 hours first. Opening a sealed file takes both keys and costs nothing extra. To buy it, email us. Start the free tryEmail to buy Our older projects have their own pages. See the App & Program Store."
  },
  {
   "id": "pricing-1",
@@ -66,22 +114,28 @@
   "text": "To buy Chamber, email corey@slidphilabs.com. Questions about a bill go to the same address, and a person reads it. 402 OK; live settle via XPay in flight"
  },
  {
-  "id": "projects-0",
-  "title": "Other lab projects",
-  "url": "https://www.slidphilabs.com/projects",
-  "text": "These are earlier things we built, and they're for sale. Our focus now is PCC: Mosaic and CuNi. If one looks useful to you, email corey@slidphilabs.com and we can talk about you buying it. Gives an AI agent a signed name, so a receipt shows which agent did the work. Set a spending limit, run an agent, and inspect its receipts. Watch the agents while they work. A price for each tool an agent calls. Signed hand-offs from one agent to the next. A campus app with a teacher that cites the textbook. When a web page asks to be paid first, Quikgater handles the pay step. The lab's shared depot for a team's build files. Invite only."
+  "id": "store-0",
+  "title": "App & Program Store",
+  "url": "https://www.slidphilabs.com/store",
+  "text": "Programs and apps for sale These are programs and apps we built that aren't our main focus now. They're for sale. You can buy one outright, license it, or take it over. Email corey@slidphilabs.com for a price. Gives an AI agent a signed name, so a receipt shows which agent did the work. How to get it Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price. Set a spending limit, run an agent, and inspect its receipts. Watch the agents while they work. A price for each tool an agent calls. Signed hand-offs from one agent to the next. A campus app with a teacher that cites the textbook."
  },
  {
-  "id": "projects-1",
-  "title": "Other lab projects",
-  "url": "https://www.slidphilabs.com/projects",
-  "text": "A marketplace for builders and agents. Odds math that gives the same answer everywhere it runs. A work network for gig workers in India, with signed skills and escrowed gigs. A one-year bundle of lab seats. They're for sale. Email corey@slidphilabs.com and tell us which one, and we'll talk it over."
+  "id": "store-1",
+  "title": "App & Program Store",
+  "url": "https://www.slidphilabs.com/store",
+  "text": "When a web page asks to be paid first, Quikgater handles the pay step. The lab's shared depot for a team's build files. Invite only. A marketplace for builders and agents. Odds math that gives the same answer everywhere it runs. A work network for gig workers in India, with signed skills and escrowed gigs. A one-year bundle of lab seats. Talk to the lab's own language model on your computer, under the same account and the same rules as ArN. The lab's post-quantum suite, with an open call for validation and integration partners. Need something that doesn't exist yet?"
+ },
+ {
+  "id": "store-2",
+  "title": "App & Program Store",
+  "url": "https://www.slidphilabs.com/store",
+  "text": "Need something that doesn't exist yet? Tell us what you need and we'll build it. Tell us what it should do, and we'll talk it through with you. Email corey@slidphilabs.com."
  },
  {
   "id": "about-0",
   "title": "About",
   "url": "https://www.slidphilabs.com/about",
-  "text": "A small lab that shows its work Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression and telemetry, with CuNi as our second product. Email corey@slidphilabs.com. A person reads every message. pulsar is a free compressor you can run on your own machine. Its source is public under GPL-3.0-or-later. How we keep this site honest Every number and claim on this site comes from one source file. Each entry points to its proof. If we can't prove something, it doesn't go on the site. See the sources."
+  "text": "A small lab that shows its work Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression, telemetry and inference, with CuNi as our second product. Email corey@slidphilabs.com. A person reads every message. pulsar is a free compressor you can run on your own machine. Its source is public under GPL-3.0-or-later. How we keep this site honest Every number and claim on this site comes from one source file. Each entry points to its proof. If we can't prove something, it doesn't go on the site. See the sources."
  },
  {
   "id": "sources-0",

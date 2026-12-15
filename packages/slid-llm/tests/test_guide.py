@@ -64,7 +64,7 @@ class ModelPathTests(unittest.TestCase):
         system = seen["messages"][0]["content"]
         self.assertTrue(system.startswith(SYSTEM_PROMPT))
         self.assertIn("FACTS:", system)
-        self.assertIn("free for 24 hours", system)
+        self.assertIn("24-hour try", system)  # the site now says "free 24-hour try"
         self.assertNotIn("sk-test-secret-key", repr(seen["messages"]))
         self.assertEqual(seen["messages"][-1], {"role": "user", "content": "How much does PCC cost?"})
         self.assertEqual(seen["max_tokens"], guide_module.MAX_ANSWER_TOKENS)

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { extname } from "node:path";
-import { BUILD_MARK, header as shellHeader, dialog as shellDialog, assets as shellAssets } from "./site-shell.mjs";
+import { BUILD_MARK, header as shellHeader, dialog as shellDialog, footer as shellFooter, assets as shellAssets } from "./site-shell.mjs";
 
 // The shared header now comes from content/truth.json through
 // scripts/build-site.mjs (lib/site-shell.mjs is generated). Pages built
@@ -16,7 +16,10 @@ export function renderLabPage(html) {
   const branded = landing.test(html)
     ? html.replace(landing, () => shellHeader)
     : html.replace(/<body\b[^>]*>/i, (tag) => tag + "\n" + shellHeader);
-  return branded.replace(/<\/head>/i, shellAssets + "</head>").replace(/<\/body>/i, shellDialog + "\n</body>");
+  // Kept pages also get the shared footer (with #ImpressiveCompression and @slidphilabs),
+  // unless the page already carries it.
+  const withFooter = branded.includes('class="sp-footer"') ? branded : branded.replace(/<\/body>/i, shellFooter + "\n</body>");
+  return withFooter.replace(/<\/head>/i, shellAssets + "</head>").replace(/<\/body>/i, shellDialog + "\n</body>");
 }
 
 export function readSiteFile(file) {
