@@ -16,12 +16,8 @@ test("published card tools equal live tools/list", () => {
     TOOLS.map((t) => t.name).sort());
 });
 
-test("published counts match the live server", () => {
-  const html = readFileSync(join(site, "mcp-service.html"), "utf8");
-  assert.ok(html.includes(`<strong>${TOOLS.length} tools</strong>`), "tool count");
-  assert.ok(html.includes(`<strong>${CATALOGS.length} catalogs</strong>`), "catalog count");
-  assert.ok(html.includes(`<strong>${COMMERCE.length} commerce tools</strong>`), "commerce count");
-});
+// The mcp-service page was retired in the truth rebuild (it now redirects to
+// /about). The published card above is the live count surface.
 
 test("catalog tools are deterministic across calls", () => {
   const a = catalogTools().map((t) => t.name);

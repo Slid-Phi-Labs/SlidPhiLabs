@@ -1,28 +1,7 @@
-Team: Slid Phi Labs
-From: Cherry Hill, NJ, US
+/* Team */
+Corey Ptaszenski
 Contact: corey@slidphilabs.com
-Site: https://www.slidphilabs.com
-Updated: 2026-12-03
-Lead order: ArN (powered by PSI thrift engine), then CuNi. Engines/catalog under ArN.
+From: Cherry Hill, New Jersey
 
-ArN - product OS powered by PSI - https://spl-arn.fly.dev | Team $79/mo | packs arn-tokens-* | https://spl-arn.fly.dev/llms.txt
-PSI - thrift engine under ArN - Meter $79/seat/mo | $790/seat/yr | Org $199/mo | Embed $990/product/yr - https://www.slidphilabs.com/persist
-ArN - product OS (workspaces, mandates, meter tokens, MCP/OAuth, Outcome Bonds) - https://spl-arn.fly.dev | https://spl-arn.fly.dev/llms.txt
-Agent-Rider - signed agent name - Solo $12/mo | Team $49/mo | Fleet $199/mo - https://www.slidphilabs.com/rider | https://agentrider.fly.dev
-CuNi - CLI v0.10.2, 53 targets, same stdout or refuse - Studio $0 | hosted calls $0.05 to $1.00 | closed-app exception $490/yr - https://www.slidphilabs.com/cuni
-Warrant - signed mandate and receipt - $8/mo | $80/yr on Solo, included in Team and Fleet - https://www.slidphilabs.com/warrant
-Tollkeeper - ten live metered tools on Rider - https://www.slidphilabs.com/tollkeeper
-PCC: Mosaic - lossless compression codec and research from Slid Phi Labs - board stamp 51,498,645 - https://www.slidphilabs.com/pcc
-TNSSRC - local compressor - Silesia 43,724,575 - https://www.slidphilabs.com/silesia
-TRUSTREAM - live log pipe, part of PCC: Mosaic - https://www.slidphilabs.com/trustream
-pulsar 2.5.0 - free GPLv3 compressor - Silesia 55,745,438 - closed embed $490/yr via unified grant (SKU pulsar-exception) - https://www.slidphilabs.com/pulsar
-Chamber - two-key JSON - $20/mo | $200/yr - https://www.slidphilabs.com/chamber
-AwLPay - free tier 0.5% per payment, no fixed fee | Pro $39/mo | L33t $799/mo - https://www.slidphilabs.com/awlpay
-ArP - Agent Commerce Protocol - $0 open standard | Conformant $990 once - https://www.slidphilabs.com/acp
-Lab meter tokens. Base rate 100 per dollar. Ladder: $20 buys 2,100, $30 buys 3,300, $40 buys 4,600, $50 buys 6,000, $60 buys 7,500. https://www.slidphilabs.com/pricing#token-ladder
-Lab Pass - $899/yr (Chamber year + Rider Solo year + PSI Meter seat + Warrant add-on year; parts sum $1,190; PCC is out) - https://www.slidphilabs.com/lab-pass
-TEACHAiD - campus app, suspended / residual - https://www.slidphilabs.com/teachaid
-Silesia board - https://www.slidphilabs.com/silesia.json
-Prices - https://www.slidphilabs.com/pricing.json
-Agents - https://www.slidphilabs.com/llms.txt
-MCP - https://www.slidphilabs.com/mcp
+/* Site */
+Built from https://www.slidphilabs.com/content/truth.json. Every fact links to its proof at https://www.slidphilabs.com/sources.

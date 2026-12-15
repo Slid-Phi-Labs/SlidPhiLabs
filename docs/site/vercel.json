@@ -19,110 +19,6 @@
       "destination": "/cuni.html"
     },
     {
-      "source": "/rider",
-      "destination": "/rider.html"
-    },
-    {
-      "source": "/rider/",
-      "destination": "/rider.html"
-    },
-    {
-      "source": "/agentrider",
-      "destination": "/rider.html"
-    },
-    {
-      "source": "/press",
-      "destination": "/press.html"
-    },
-    {
-      "source": "/press/",
-      "destination": "/press.html"
-    },
-    {
-      "source": "/news",
-      "destination": "/press.html"
-    },
-    {
-      "source": "/newsroom",
-      "destination": "/press.html"
-    },
-    {
-      "source": "/press-kit",
-      "destination": "/press-kit/index.html"
-    },
-    {
-      "source": "/press-kit/",
-      "destination": "/press-kit/index.html"
-    },
-    {
-      "source": "/pilots",
-      "destination": "/pilots.html"
-    },
-    {
-      "source": "/pilots/",
-      "destination": "/pilots.html"
-    },
-    {
-      "source": "/pulsar",
-      "destination": "/pulsar.html"
-    },
-    {
-      "source": "/pulsar/",
-      "destination": "/pulsar.html"
-    },
-    {
-      "source": "/aware",
-      "destination": "/pcc.html"
-    },
-    {
-      "source": "/trustream",
-      "destination": "/trustream.html"
-    },
-    {
-      "source": "/trustream/",
-      "destination": "/trustream.html"
-    },
-    {
-      "source": "/agent-logs",
-      "destination": "/trustream.html"
-    },
-    {
-      "source": "/agent-logs/",
-      "destination": "/trustream.html"
-    },
-    {
-      "source": "/chamber",
-      "destination": "/chamber.html"
-    },
-    {
-      "source": "/chamber/",
-      "destination": "/chamber.html"
-    },
-    {
-      "source": "/products",
-      "destination": "/products.html"
-    },
-    {
-      "source": "/products/",
-      "destination": "/products.html"
-    },
-    {
-      "source": "/l33tsaas",
-      "destination": "/l33tsaas.html"
-    },
-    {
-      "source": "/l33tsaas/",
-      "destination": "/l33tsaas.html"
-    },
-    {
-      "source": "/saas",
-      "destination": "/l33tsaas.html"
-    },
-    {
-      "source": "/saas/",
-      "destination": "/l33tsaas.html"
-    },
-    {
       "source": "/signup",
       "destination": "/signup.html"
     },
@@ -155,30 +51,6 @@
       "destination": "/box.html"
     },
     {
-      "source": "/sios",
-      "destination": "/sios.html"
-    },
-    {
-      "source": "/sios/",
-      "destination": "/sios.html"
-    },
-    {
-      "source": "/si-os",
-      "destination": "/sios.html"
-    },
-    {
-      "source": "/synthetic",
-      "destination": "/sios.html"
-    },
-    {
-      "source": "/stand/",
-      "destination": "/standings.html"
-    },
-    {
-      "source": "/stand",
-      "destination": "/standings.html"
-    },
-    {
       "source": "/x-oauth/callback",
       "destination": "/x-oauth/callback/index.html"
     },
@@ -195,54 +67,6 @@
       "destination": "/access/index.html"
     },
     {
-      "source": "/demos",
-      "destination": "/demos/index.html"
-    },
-    {
-      "source": "/demos/",
-      "destination": "/demos/index.html"
-    },
-    {
-      "source": "/bench",
-      "destination": "/bench/index.html"
-    },
-    {
-      "source": "/bench/",
-      "destination": "/bench/index.html"
-    },
-    {
-      "source": "/pps",
-      "destination": "/pps/index.html"
-    },
-    {
-      "source": "/pps/",
-      "destination": "/pps/index.html"
-    },
-    {
-      "source": "/humans",
-      "destination": "/humans/index.html"
-    },
-    {
-      "source": "/humans/",
-      "destination": "/humans/index.html"
-    },
-    {
-      "source": "/convert",
-      "destination": "/convert.html"
-    },
-    {
-      "source": "/convert/",
-      "destination": "/convert.html"
-    },
-    {
-      "source": "/freemium",
-      "destination": "/convert.html"
-    },
-    {
-      "source": "/freemium/",
-      "destination": "/convert.html"
-    },
-    {
       "source": "/join",
       "destination": "/join.html"
     },
@@ -257,134 +81,6 @@
     {
       "source": "/join-the-work/",
       "destination": "/join.html"
-    },
-    {
-      "source": "/agents",
-      "destination": "/agents/index.html"
-    },
-    {
-      "source": "/agents/",
-      "destination": "/agents/index.html"
-    },
-    {
-      "source": "/olympiad",
-      "destination": "/olympiad.html"
-    },
-    {
-      "source": "/olympiad/",
-      "destination": "/olympiad.html"
-    },
-    {
-      "source": "/toys",
-      "destination": "/toys.html"
-    },
-    {
-      "source": "/toys/",
-      "destination": "/toys.html"
-    },
-    {
-      "source": "/updates",
-      "destination": "/updates/index.html"
-    },
-    {
-      "source": "/updates/",
-      "destination": "/updates/index.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog/index.html"
-    },
-    {
-      "source": "/blog/",
-      "destination": "/blog/index.html"
-    },
-    {
-      "source": "/blog/2026-09-09-hosted-dual-license",
-      "destination": "/blog/2026-09-09-hosted-dual-license.html"
-    },
-    {
-      "source": "/blog/2026-09-09-hosted-dual-license/",
-      "destination": "/blog/2026-09-09-hosted-dual-license.html"
-    },
-    {
-      "source": "/blog/2026-09-05-pulsar-250",
-      "destination": "/blog/2026-09-05-pulsar-250.html"
-    },
-    {
-      "source": "/blog/2026-09-05-pulsar-250/",
-      "destination": "/blog/2026-09-05-pulsar-250.html"
-    },
-    {
-      "source": "/blog/2026-08-07-why-8b-matters",
-      "destination": "/blog/2026-08-07-why-8b-matters.html"
-    },
-    {
-      "source": "/blog/2026-08-07-why-8b-matters/",
-      "destination": "/blog/2026-08-07-why-8b-matters.html"
-    },
-    {
-      "source": "/blog/2026-08-07-two-doors-one-lab",
-      "destination": "/blog/2026-08-07-two-doors-one-lab.html"
-    },
-    {
-      "source": "/blog/2026-08-07-two-doors-one-lab/",
-      "destination": "/blog/2026-08-07-two-doors-one-lab.html"
-    },
-    {
-      "source": "/blog/2026-08-04-www-only-public-door",
-      "destination": "/blog/2026-08-04-www-only-public-door.html"
-    },
-    {
-      "source": "/blog/2026-08-04-www-only-public-door/",
-      "destination": "/blog/2026-08-04-www-only-public-door.html"
-    },
-    {
-      "source": "/blog/2026-08-03-proprietary-try-gate-access",
-      "destination": "/blog/2026-08-03-proprietary-try-gate-access.html"
-    },
-    {
-      "source": "/blog/2026-08-03-proprietary-try-gate-access/",
-      "destination": "/blog/2026-08-03-proprietary-try-gate-access.html"
-    },
-    {
-      "source": "/blog/2026-08-07-access-try-gate-loop",
-      "destination": "/blog/2026-08-07-access-try-gate-loop.html"
-    },
-    {
-      "source": "/blog/2026-08-07-access-try-gate-loop/",
-      "destination": "/blog/2026-08-07-access-try-gate-loop.html"
-    },
-    {
-      "source": "/blog/2026-08-07-freemium-suite-retires-try-gate",
-      "destination": "/blog/2026-08-07-freemium-suite-retires-try-gate.html"
-    },
-    {
-      "source": "/blog/2026-08-07-freemium-suite-retires-try-gate/",
-      "destination": "/blog/2026-08-07-freemium-suite-retires-try-gate.html"
-    },
-    {
-      "source": "/archive",
-      "destination": "/archive.html"
-    },
-    {
-      "source": "/archive/",
-      "destination": "/archive.html"
-    },
-    {
-      "source": "/blog/2026-09-17-agents-talk-rider-delivers",
-      "destination": "/blog/2026-09-17-agents-talk-rider-delivers.html"
-    },
-    {
-      "source": "/blog/2026-09-17-agents-talk-rider-delivers/",
-      "destination": "/blog/2026-09-17-agents-talk-rider-delivers.html"
-    },
-    {
-      "source": "/pcc",
-      "destination": "/pcc.html"
-    },
-    {
-      "source": "/pcc/",
-      "destination": "/pcc.html"
     },
     {
       "source": "/hq",
@@ -408,22 +104,22 @@
     },
     {
       "source": "/gc",
-      "destination": "/pcc",
+      "destination": "/pcc/mosaic",
       "permanent": true
     },
     {
       "source": "/gc/",
-      "destination": "/pcc",
+      "destination": "/pcc/mosaic",
       "permanent": true
     },
     {
       "source": "/aware",
-      "destination": "/pcc",
+      "destination": "/pcc/mosaic",
       "permanent": true
     },
     {
       "source": "/aware/",
-      "destination": "/pcc",
+      "destination": "/pcc/mosaic",
       "permanent": true
     },
     {
@@ -450,7 +146,7 @@
     },
     {
       "source": "/try.html",
-      "destination": "/pps",
+      "destination": "/box",
       "permanent": true
     },
     {
@@ -460,22 +156,1302 @@
     },
     {
       "source": "/demos.html",
-      "destination": "/demos",
+      "destination": "/pcc/mosaic",
       "permanent": true
     },
     {
       "source": "/pps.html",
-      "destination": "/pps",
+      "destination": "/pcc/mosaic",
       "permanent": true
     },
     {
       "source": "/try",
-      "destination": "/pps",
+      "destination": "/box",
       "permanent": true
     },
     {
       "source": "/try/",
-      "destination": "/pps",
+      "destination": "/box",
+      "permanent": true
+    },
+    {
+      "source": "/acn",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/acn-protocol",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/acn-protocol/index.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/agent-logs",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/agent-rider",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/agent-warrant",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/agentrider",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/agents",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/agents.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/agents/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/aos-ring",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/aos-ring.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/archive",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/archive.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/atlas",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/atlas/index.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/awlpay",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/awlpay.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/bench",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/bench.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/bench/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-03-proprietary-try-gate-access",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-03-proprietary-try-gate-access.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-04-www-only-public-door",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-04-www-only-public-door.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-07-access-try-gate-loop",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-07-access-try-gate-loop.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-07-freemium-suite-retires-try-gate",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-07-freemium-suite-retires-try-gate.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-07-two-doors-one-lab",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-07-two-doors-one-lab.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-07-why-8b-matters",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-08-07-why-8b-matters.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-05-pulsar-250",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-05-pulsar-250.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-09-hosted-dual-license",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-09-hosted-dual-license.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-09-silesia-pcc",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-09-silesia-pcc.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-17-agents-talk-rider-delivers",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-17-agents-talk-rider-delivers.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-17-pcc-beats-xz-weights",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-17-pcc-beats-xz-weights.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-21-abb-infinitus-rack-heat",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-09-21-abb-infinitus-rack-heat.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-10-28-grid-thesis",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-10-28-grid-thesis.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-10-28-psi-fifth",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-10-28-psi-fifth.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-12-07-pq-quad-sentinels",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-12-07-pq-quad-sentinels.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-12-07-warrant-attenuation",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-12-07-warrant-attenuation.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-12-08-better-loop",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-12-08-better-loop.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/chamber",
+      "destination": "/cuni#chamber",
+      "permanent": true
+    },
+    {
+      "source": "/chamber.html",
+      "destination": "/cuni#chamber",
+      "permanent": true
+    },
+    {
+      "source": "/codec",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/codex.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/compare",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/compare.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/compression-savings",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/compression-savings-estimates",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/compression-savings-estimates.html",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/conductor",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/conductor.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/consulting",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/consulting.html",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/about#contact",
+      "permanent": true
+    },
+    {
+      "source": "/convert",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/convert.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-agent-policy",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-agent-policy.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-audit-source",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-audit-source.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-codecs",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-codecs.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-consensus",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-consensus.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-deterministic-builds",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-deterministic-builds.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-ffi-boundaries",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-ffi-boundaries.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-money",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-money.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-silent-rules",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-silent-rules.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-stack-spine",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/cuni-stack-spine.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/datacenters",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/datacenters.html",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/datacenters/index.html",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/demos",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/demos/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/docs",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/docs.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/drverified",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/drverified.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/duos",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/duos.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/duos/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/duosurface",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/exactodds",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/exactodds-paper",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/exactodds-paper.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/exactodds.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/explore/cuni",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/explore/cuni/index.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/explore/trustream",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/explore/trustream/index.html",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/fetchgate",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/gate",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/gc.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/gc/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/humans",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/humans.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/humans/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ideas",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/ideas.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/ideas/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/intertwine",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/intertwine.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/l33tsaas",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/l33tsaas.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/lab-pass",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/lab-pass.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/ledger",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/ledger.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/licensing",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/licensing.html",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/loops",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/loops/index.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/mcp-service",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/mcp-service.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/newsroom",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/npm",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/npm.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/olympiad",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/olympiad.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/olympiad/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/pcc",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/pcc.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/phone",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/phone.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/pilots",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/pilots.html",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/pps",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/pps/desk",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/pps/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/press",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/press-kit",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/press-kit/index.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/press.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/proof",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/proof.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/pulsar",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/pulsar.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/quikgater",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/quikgater.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/railway",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/railway.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/rankings",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/rcrc",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/rcrc.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/rider",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/rider.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/saas",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/si-os",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/silesia",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/silesia.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/sios",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/sios.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/specialist",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/specialist.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/specialists",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/stand",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/stand.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/standings",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/standings.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/standings/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/suite",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/suite.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/synthetic",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/teachaid",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/teachaid.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/tnssrc",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/tnssrc.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/tollkeeper",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/tollkeeper.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/toys",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/toys.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/toys/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/tru8",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/tru8.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/trustream",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/trustream.html",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/try/index.html",
+      "destination": "/box",
+      "permanent": true
+    },
+    {
+      "source": "/updates",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/updates.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/updates/index.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/vs",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/warrant",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/warrant.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/web",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/web.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/web/index.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/weights-vs-files",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/weights-vs-files.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/agent-rider",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/agent-rider.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/aos-ring",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/aos-ring.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/awlpay",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/awlpay.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/chamber",
+      "destination": "/cuni#chamber",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/chamber.html",
+      "destination": "/cuni#chamber",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/cuni",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/cuni.html",
+      "destination": "/cuni",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/exactodds",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/exactodds.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/index.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/lab-pass",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/lab-pass.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/packages",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/packages.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/pcc",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/pcc.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/psi",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/psi-org",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/psi-org.html",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/psi.html",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/pulsar",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/pulsar.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/quikgater",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/quikgater.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/tnssrc",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/tnssrc.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/tollkeeper",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/tollkeeper.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/tru8",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/tru8.html",
+      "destination": "/pcc/mosaic",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/trustream",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/trustream.html",
+      "destination": "/telemetry",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/warrant",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/warrant.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/x402",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/x402.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/x402",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/x402.html",
+      "destination": "/projects",
       "permanent": true
     }
   ],

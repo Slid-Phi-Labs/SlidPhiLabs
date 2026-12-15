@@ -10,6 +10,7 @@ import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { attachNca, ncaBindApp, ncaHeaders, ncaReport } from "./lib/nca_infra.mjs";
 import { readSiteFile } from "./lib/lab-header.mjs";
+const SITE_REDIRECTS = JSON.parse(fs.readFileSync(new URL("./lib/site-redirects.json", import.meta.url), "utf8"));
 import { bootRest, fromRest, fromRestGzip } from "./lib/phi_rest.mjs";
 import { sweep, realFs } from "./api/lib/log-rotate.mjs";
 import { siteRewrite, TOLL_TOOLS, tollUrl } from "./api/lib/call-doors.mjs";
@@ -533,7 +534,7 @@ const server = http.createServer(async (req, res) => {
     // homepage (subs/<product>/index.html). API, MCP, healthz, and every
     // other path behave exactly as on www.
     const SUBS = { acp: 1, agentrider: 1, cuni: 1, gitdepot: 1, pcc: 1, psi: 1, persist: 1 };
-    const SUB_HOME = { persist: "/persist.html" };
+    const SUB_HOME = { persist: "/persist.html", pcc: "/pcc/mosaic/index.html", cuni: "/cuni.html" };
     const sub = host.endsWith(".slidphilabs.com")
       ? host.slice(0, -".slidphilabs.com".length)
       : "";
@@ -554,9 +555,13 @@ const server = http.createServer(async (req, res) => {
       "/receipts/gc-diner-dialA-mozilla.json": "/receipts/pcc-diner-dial-a-mozilla.json",
       "/receipts/pcc-diner-dialA-mozilla.json": "/receipts/pcc-diner-dial-a-mozilla.json",
     };
-    if (gone[p0]) {
+    // Pages retired by the truth rebuild (content/truth.json -> lib/site-redirects.json)
+    // move permanently to the closest new page. They win over the older table.
+    const moved = SITE_REDIRECTS[p0] || gone[p0];
+    if (moved) {
+      const [movedPath, movedHash] = moved.split("#");
       res.writeHead(301, {
-        Location: "https://www.slidphilabs.com" + gone[p0] + url.search,
+        Location: "https://www.slidphilabs.com" + movedPath + url.search + (movedHash ? "#" + movedHash : ""),
         "Cache-Control": "public, max-age=3600",
         ...trustHeaders(),
       });

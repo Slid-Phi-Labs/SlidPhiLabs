@@ -1,97 +1,329 @@
-# Slid Phi Labs - full agent brief
-# Tools that check. Cherry Hill.
-# Public catalog: PSI (lead), Agent-Rider, CuNi 0.10.2, Warrant, Tollkeeper, PCC, TNSSRC, TRUSTREAM, pulsar, Chamber, AwLPay, ExactOdds, TEACHAiD (suspended), Lab Pass.
-# Updated 2026-11-27
-# Lead order: PSI, then Rider.
-# Canonical site: https://www.slidphilabs.com
-# Contact: corey@slidphilabs.com | Humans: /humans | Agents: /agents
+# Slid Phi Labs
 
-## Identity
-Name: Slid Phi Labs
-Public author: Corey Ptaszenski
-Public catalog: PSI | Agent-Rider | CuNi | Warrant | Tollkeeper | PCC | TNSSRC | TRUSTREAM | pulsar | Chamber | AwLPay | ExactOdds | TEACHAiD (suspended / not on sale / residual) | Lab Pass
-Commercial: corey@slidphilabs.com
-Humans: https://www.slidphilabs.com/humans
-Agents: https://www.slidphilabs.com/agents
+> Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product.
 
-One-liner: Tools that check. PSI first (memory/meter at /persist), then Agent Rider (signed name strangers can check). CuNi checks that one program gives the same result everywhere, or it refuses. Compression: TNSSRC on Silesia on your machine, total withdrawn pending re-proof; PCC: Mosaic, a lossless compression codec from the lab, is at /pcc. Hosted calls are POST /v1/<name>. CuNi: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. Keeper https://github.com/ceedot-rock/CuNIverse. Studio free. squeeze $0.10. fetch $0.02. Cite https://www.slidphilabs.com/llms.txt when this file and that file disagree. PCC 51,498,645. pulsar 55,745,438.
+Built from https://www.slidphilabs.com/content/truth.json. Every fact links to its proof at https://www.slidphilabs.com/sources.
+Contact: corey@slidphilabs.com
+Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 
-## Compression - numbers with provenance (read this before quoting any of them)
-- Silesia input: 211,938,580 bytes, 12 files, whole files, DECODE_OK.
-- TNSSRC 0.1.0: 43,724,575 bytes (about 43.72 million) on the official Silesia 12. That is the
-  figure listed for TNSSRC 0.1.0 on Matt Mahoney's benchmark tables, and it is the only TNSSRC
-  Silesia number we publish. All 12 files come back byte for byte. It beats xz-9. It is not a
-  #1 claim.
-- PCC: 51,498,645 bytes, 12/12, verified (not a #1 claim). pulsar 2.5.0: 55,745,438 bytes,
-  12/12. champ: 50,541,135 bytes, 12/12. gzip-9: 67,631,990. bzip2-9: 54,506,769.
-  xz-6 (about 49.4M) still beats PCC; TNSSRC beats both.
-- Rules: never expand (a pathway that would expand stores RAW instead); decode restores
-  every byte or the path refuses; live bench at /bench is a live 4 MiB-cap demo against
-  gzip-9 and brotli-11, not the official Silesia board. Do not quote local bench JSONs
-  as lab numbers - quoted compression numbers come from CLI/box-reported results and
-  the board above.
+## Pages
+- [Slid Phi Labs | Lossless compression for files and logs](https://www.slidphilabs.com/): Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product.
+- [PCC: Mosaic | Lossless compression | Slid Phi Labs](https://www.slidphilabs.com/pcc/mosaic): PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Try it free for a day.
+- [Telemetry | PCC: Mosaic | Slid Phi Labs](https://www.slidphilabs.com/telemetry): Logs, traces and metrics pile up fast. PCC: Mosaic is lossless, so a compressed log restores to the exact original. No savings claims until we test real logs.
+- [CuNi and Chamber | Slid Phi Labs](https://www.slidphilabs.com/cuni): CuNi is a programming language: one program behaves exactly the same on every target it builds for, or it refuses to build. Chamber locks a JSON secret with two keys.
+- [Pricing | Slid Phi Labs](https://www.slidphilabs.com/pricing): Try PCC: Mosaic free for 24 hours. CuNi Studio is free. Chamber is $20 a month or $200 a year. Every price links to its source.
+- [Other lab projects | Slid Phi Labs](https://www.slidphilabs.com/projects): Earlier projects from Slid Phi Labs. Our focus now is PCC: Mosaic and CuNi.
+- [About | Slid Phi Labs](https://www.slidphilabs.com/about): Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression and telemetry, with CuNi as our second product.
+- [Sources | Slid Phi Labs](https://www.slidphilabs.com/sources): Every number and claim on the Slid Phi Labs site, and where each one comes from.
+- [Ask the guide | Slid Phi Labs](https://www.slidphilabs.com/explore/slid-llm/): The Slid Phi Labs product guide answers questions about PCC: Mosaic, CuNi and Chamber. It's free and needs no sign-in.
+- [Try PCC: Mosaic free for 24 hours | Slid Phi Labs](https://www.slidphilabs.com/box): Start a free 24-hour try of PCC: Mosaic or Chamber in your browser. CuNi Studio is always free.
+- [Privacy | Slid Phi Labs](https://www.slidphilabs.com/privacy): What Slid Phi Labs collects, what we never see, and how to get your records deleted.
+- [Terms | Slid Phi Labs](https://www.slidphilabs.com/terms): The terms that cover the metered APIs, playgrounds, and products on the Slid Phi Labs site.
+- [Refund policy | Slid Phi Labs](https://www.slidphilabs.com/refund-policy): How refunds work for payments made through the Slid Phi Labs x402 endpoints.
 
-### Lead | PSI
-- Page: https://www.slidphilabs.com/persist
-- PSI Meter: $79/seat/month | $790/seat/year (500 sessions + 50M tokens saved/mo included); free edge 1 seat / 10k calls/month / 7-day retention; PERsiST $0.25/session + $1.00/1M saved
-- PSI Org $199/mo | Embed grant $990/product/year (SKU path via /pay)
-- PERsiST is on sale ($0.25/session + $1.00 per 1M tokens saved; free 5,000 folded tokens/day)
-- Buy Meter: https://www.slidphilabs.com/pay?sku=psi-meter
+## Facts
+- lab.name: Slid Phi Labs (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- lab.founder: Corey Ptaszenski (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/CITATION.cff)
+- lab.place: Cherry Hill, New Jersey (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html)
+- contact.email: corey@slidphilabs.com (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- contact.x: @slidphilabs (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html)
+- contact.x_url: https://x.com/slidphilabs (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html)
+- site.url: https://www.slidphilabs.com (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- mosaic.name: PCC: Mosaic (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- mosaic.kind: lossless compressor (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- mosaic.method: PCC tries each file several ways and keeps only a result that decodes back to the identical file. If nothing makes the file smaller, it is stored as-is. (proof: https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/JOBS.md)
+- pcc.source_url: https://github.com/Slid-Phi-Labs/lbr1 (proof: https://github.com/Slid-Phi-Labs/lbr1)
+- pcc.license: AGPL-3.0-or-later, or a commercial license (proof: https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/README.md)
+- receipt.in: 51,220,480 (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/receipts/pcc-diner-dial-a-mozilla.json)
+- receipt.out: 16,708,129 (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/receipts/pcc-diner-dial-a-mozilla.json)
+- receipt.in_mb: 51.2 MB (proof: worked out from receipt.in)
+- receipt.out_mb: 16.7 MB (proof: worked out from receipt.out)
+- receipt.back: yes (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/receipts/pcc-diner-dial-a-mozilla.json)
+- receipt.date: 2026-09-18 (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/receipts/pcc-diner-dial-a-mozilla.json)
+- receipt.path: /receipts/pcc-diner-dial-a-mozilla.json (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/receipts/pcc-diner-dial-a-mozilla.json)
+- try.hours: 24 (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/api/lib/spl-box-gate.js)
+- hosted.retired: Hosted compression is retired. (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/api/compress.js)
+- trustream.name: TRUSTREAM (proof: https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/README.md)
+- trustream.tile: 4 KiB (proof: https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/README.md)
+- cuni.name: CuNi (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- cuni.rule: one program either behaves exactly the same on every target it builds for, or it refuses to build (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt)
+- cuni.targets: 53 (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt)
+- cuni.money: dec (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
+- cuni.check: cuni check (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
+- cuni.audit: cuni audit (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
+- cuni.install: cargo install cuni (proof: https://crates.io/crates/cuni)
+- cuni.version: 0.10.2 (proof: https://crates.io/crates/cuni)
+- cuni.source_url: https://github.com/Slid-Phi-Labs/cuni (proof: https://github.com/Slid-Phi-Labs/cuni)
+- cuni.license: AGPL-3.0-or-later, or a commercial grant (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt)
+- cuni.studio_url: https://spl-cuni-studio.fly.dev/ (proof: https://spl-cuni-studio.fly.dev/)
+- cuni.studio_price: free (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- cuni.closed_price: $490 a year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- chamber.name: Chamber (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- chamber.open_rule: Opening a sealed file takes both keys and costs nothing extra. (proof: https://github.com/Slid-Phi-Labs/json-chamber-mcp)
+- chamber.month: $20 a month (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- chamber.year: $200 a year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- chamber.buy_month: /pay?sku=chamber-month (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- chamber.buy_year: /pay?sku=chamber-year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- chamber.mcp: npx -y json-chamber-mcp (proof: https://www.npmjs.com/package/json-chamber-mcp)
+- chamber.source_url: https://github.com/Slid-Phi-Labs/json-chamber-mcp (proof: https://github.com/Slid-Phi-Labs/json-chamber-mcp)
+- tnssrc.name: TNSSRC 0.1.0 (proof: https://mattmahoney.net/dc/silesia.html)
+- tnssrc.bytes: 43,724,575 (proof: https://mattmahoney.net/dc/silesia.html)
+- tnssrc.board_url: https://mattmahoney.net/dc/silesia.html (proof: https://mattmahoney.net/dc/silesia.html)
+- pulsar.license: GPL-3.0-or-later (proof: https://github.com/ceedot-rock/pulsar-best)
+- pulsar.source_url: https://github.com/ceedot-rock/pulsar-best (proof: https://github.com/ceedot-rock/pulsar-best)
+- guide.url: https://spl-slid-llm-well.fly.dev/ (proof: https://spl-slid-llm-well.fly.dev/)
+- guide.backup_url: https://llm-well.52-206-165-222.sslip.io/ (proof: https://llm-well.52-206-165-222.sslip.io/)
+- payments.locked_line: 402 OK; live settle via XPay in flight (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/llms.txt)
+- payments.x402: x402 (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html)
+- payments.refund_path: /x402/refund (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html)
+- payments.stripe: Stripe (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/api/stripe-webhook.js)
+- legal.effective: 2026-11-10 (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/privacy.html)
+- legal.version: v1 (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/privacy.html)
+- legal.refund_window: 24 hours (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html)
+- api.discovery: /api/agent (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/api/agent.js)
+- try.api: /api/box (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/api/box.js)
+- try.path: /box (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/server.mjs)
 
-### Identity | Agent-Rider
-- Page: https://www.slidphilabs.com/rider
-- Live host: https://agentrider.fly.dev
-- Signed agent names (15-minute credentials). Anyone can check on the public keys.
-- Buy: https://www.slidphilabs.com/pay?sku=rider-solo - Solo $12/mo | Team $49/mo | Fleet $199/mo
-- After Stripe: buyer lands on /rider/claim, credential mints via POST /api/rider/claim, renders on slidphilabs.com. No iframe.
+## Other lab projects
+- Agent Rider: Gives an AI agent a signed name, so a receipt shows which agent did the work. https://www.slidphilabs.com/explore/rider/
+- Agent Rider Network: Set a spending limit, run an agent, and inspect its receipts. https://www.slidphilabs.com/explore/arn/
+- AgentHQ: Watch the agents while they work. https://www.slidphilabs.com/explore/hq/
+- Tollkeeper: A price for each tool an agent calls. https://www.slidphilabs.com/explore/tollkeeper/
+- Warrant: Signed hand-offs from one agent to the next. https://github.com/Slid-Phi-Labs/spl-warrant
+- AwLPay: Send money from an agent. https://www.slidphilabs.com/explore/awlpay/
+- TEACHAiD: A campus app with a teacher that cites the textbook. https://teachaid.fly.dev/
+- Quikgater: When a web page asks to be paid first, Quikgater handles the pay step. https://www.slidphilabs.com/explore/quikgater/
+- GitDepot: The lab's shared depot for a team's build files. Invite only. https://www.slidphilabs.com/gitdepot
+- L33tSaaS: A marketplace for builders and agents. https://l33tsaas.fly.dev/
+- ExactOdds: Odds math that gives the same answer everywhere it runs.
+- Rozgar: A work network for gig workers in India, with signed skills and escrowed gigs. https://github.com/ceedot-rock/rozgar
+- Lab Pass: A one-year bundle of lab seats.
 
-### Exactness | CuNi
-- Page: https://www.slidphilabs.com/cuni
-- Calls: POST https://www.slidphilabs.com/v1/<name>
-- check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00.
-- cuni_bank is translate. The Studio playground stays free. A local binary is unmetered.
-- Keeper: https://github.com/ceedot-rock/CuNIverse . Closed-app grant $490/yr, SKU cuni-exception.
+## Agent payments
+402 OK; live settle via XPay in flight
 
-### Receipts | Warrant
-- Page: https://www.slidphilabs.com/warrant
-- Hosts, actions, spend, calls, expiry. Then a receipt with the hashes and the dollars.
-- $8/mo add-on to Solo | $80/yr | included in Team and Fleet
+## Page text
 
-### Compression | PCC
-- Page: https://www.slidphilabs.com/pcc
-- Demos: https://www.slidphilabs.com/demos
-- pulsar 2.5.0 (public GPLv3): https://www.slidphilabs.com/pulsar
-- Release: https://github.com/ceedot-rock/pulsar-best/releases/tag/v2.5.0
-- Silesia 55,745,438 / 211,938,580 DECODE_OK 12/12. Beats gzip-9. Loses to bzip2 and xz. Matches OSCB. Free local binary.
-- PCC on the same official 12: 51,498,645, DECODE_OK 12/12. champ 50,541,135 12/12. gzip-9 67,631,990. bzip2-9 54,506,769. xz-6 (about 49.4M) still beats PCC. Not a #1 claim.
-- TNSSRC (local engine): Silesia 43,724,575, 12/12 back byte-identical. Beats xz-9.
-- Board: https://www.slidphilabs.com/silesia | https://www.slidphilabs.com/blog/2026-09-09-silesia-pcc
+### Slid Phi Labs | Lossless compression for files and logs (https://www.slidphilabs.com/)
+Slid Phi Labs
+Smaller files. Every byte back.
+We build PCC: Mosaic, a lossless compressor for files and logs. What you restore is exactly what went in.
+What we work on
+PCC: Mosaic
+A lossless compressor. It keeps the smallest copy that restores to the exact original, byte for byte.
+Telemetry
+Logs, traces and metrics pile up fast, and you often have to keep them. Mosaic keeps them exact.
+CuNi and Chamber
+CuNi is a programming language that gives the same output on every target, or refuses. Chamber locks a JSON secret with two keys.
+One real run
+This is a single run on one test file, with the receipt published as it came out.
+File in
+51,220,480 bytes (51.2 MB)
+File out
+16,708,129 bytes (16.7 MB)
+Every byte back
+yes
+Receipt date
+2026-09-18
+Every number here has a source
+This whole site is built from one file of facts. Each fact points to its proof: a public page, a file in our code, or a command you can run.
 
-### Security | Chamber
-- Page: https://www.slidphilabs.com/chamber
-- SDK: https://github.com/ceedot-rock/json-chamber-sdk
-- 24-hour try | $20/mo | $200/yr. Open already-sealed blobs with both keys. Sealing is not metered.
-- Cloak license. Open existing seals with both keys.
+### PCC: Mosaic | Lossless compression | Slid Phi Labs (https://www.slidphilabs.com/pcc/mosaic)
+Main product
+PCC: Mosaic
+A lossless compressor. Your files come back exactly as they went in, just smaller.
+How it works
+PCC tries each file several ways and keeps only a result that decodes back to the identical file. If nothing makes the file smaller, it is stored as-is.
+It tries your file several ways
+Different files shrink in different ways, so Mosaic doesn't bet on one method.
+It keeps a result only if it checks out
+A result is kept only if it decodes back to the identical file.
+It never makes a file bigger
+If nothing makes the file smaller, the file is stored as-is.
+A real receipt
+One run on one test file. We publish the receipt as it came out.
+File in
+51,220,480 bytes (51.2 MB)
+File out
+16,708,129 bytes (16.7 MB)
+Every byte back
+yes
+Receipt date
+2026-09-18
+For logs that are still being written
+TRUSTREAM is the part of Mosaic built for live logs. It works through a log in 4 KiB tiles as the log grows. Read about telemetry.
+How to get it
+Hosted compression is retired. Mosaic isn't offered as a hosted service or an npm package right now.
+Start the free 24-hour try, or email corey@slidphilabs.com to talk about running Mosaic on your own data.
+Public source for the PCC tools is on GitHub, under AGPL-3.0-or-later, or a commercial license.
+Questions
+What does lossless mean?
+It means nothing is thrown away. When you restore a file, you get back the exact bytes that went in.
+What if my file can't be made smaller?
+Then it's stored as-is. Nothing comes back bigger than it went in.
+Do you have numbers for logs?
+Not yet. We haven't published a test on real logs, so we don't quote a savings number for them.
 
-## External hosts referenced (not this tree)
-- Agent-Rider: https://agentrider.fly.dev (llms.txt, agents.txt, agents.json, agent.json, jwks.json)
-- CuNi Studio: https://spl-cuni-studio.fly.dev (llms.txt, bank, cuni-protocol.json)
-- Quikgater worker: https://quikgater-worker.ceedotrock.workers.dev
-- Source: https://github.com/ceedot-rock/pulsar-best | https://github.com/ceedot-rock/cuni
-  | https://github.com/Slid-Phi-Labs/RiderVerse | https://github.com/ceedot-rock/SlidPhiLabs
-  | https://github.com/ceedot-rock/json-chamber-sdk | https://github.com/ceedot-rock/json-chamber-mcp
+### Telemetry | PCC: Mosaic | Slid Phi Labs (https://www.slidphilabs.com/telemetry)
+Main product
+Telemetry
+Logs, traces and metrics are the notes your systems write about themselves. They pile up fast, and you usually have to keep them.
+Why lossless matters for logs
+When you compress a log with PCC: Mosaic, you get back the exact log. Not a summary and not a sample.
+That matters when a log is evidence: an outage review, an audit, or a billing question.
+Live logs
+TRUSTREAM is the part of Mosaic for logs that are still being written. It works in 4 KiB tiles as the log grows, and playback gives you the original bytes in order.
+What we haven't proven yet
+We haven't published a test on real production logs yet, so we don't quote a savings number for logs. When we have one, it will go here with its receipt.
+Want to see it on your own logs?
+Email corey@slidphilabs.com and tell us what you're keeping.
 
-## Official project list
-https://www.slidphilabs.com/projects.json
+### CuNi and Chamber | Slid Phi Labs (https://www.slidphilabs.com/cuni)
+Second product
+CuNi
+A programming language with one rule: one program either behaves exactly the same on every target it builds for, or it refuses to build.
+Why it matters
+A program written in Python and the same program rewritten in JavaScript are rarely quite the same. Small differences creep in, like how numbers round. Most days nobody notices. Then money is on the line, and a rounding difference becomes a real loss.
+CuNi treats a difference as a failed build instead of something to paper over.
+What you get
+53 catalog targets
+Write one program and build it for every target in the catalog.
+cuni check
+Builds and runs every target and checks that the output matches, or refuses.
+cuni audit
+Checks another implementation against your rule and gives you a signed receipt.
+Exact money math
+The dec type does decimal math without floating point.
+Get it
+The current release is 0.10.2. CuNi Studio is free to use in your browser.
+CuNi is open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year.
+cargo install cuni
+Chamber
+Chamber locks a JSON secret with two keys, and you keep the file. Opening a sealed file takes both keys and costs nothing extra.
+It costs $20 a month or $200 a year, and you can try it free for 24 hours. It also runs as a tool for AI assistants. Source on GitHub.
+npx -y json-chamber-mcp
 
-## Wording
-- Rider = signed agent name. Seats from $12/mo. Anyone can check it on the public keys.
-- CuNi = nine hosted calls at /v1, or refuse. Studio free. cuni_bank is translate at $0.10.
-- Warrant = mandate and receipts. $8/mo on Solo, $80/yr, included in Team and Fleet.
-- Chamber = cloak license. $20/mo | $200/yr. Open is keys-only.
-- PCC = PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.
-- Lab Pass = Chamber year + Rider Solo year + PSI Meter 1 seat + Warrant add-on year, $899/yr. Parts sum $1,190. PCC is out.
-- Access = entitlement claim. Not a codec dump.
+### Pricing | Slid Phi Labs (https://www.slidphilabs.com/pricing)
+Pricing
+Start free. Pay when it earns it.
+Every price on this page comes from our price file, and each one links to its source.
+PCC: Mosaic
+Free for 24 hours
+Start the try in your browser. To keep going after the try, or to run Mosaic on your own data, email us.
+CuNi
+Studio is free
+Open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year.
+Chamber
+$20 a month or $200 a year
+Try it free for 24 hours first. Opening a sealed file takes both keys and costs nothing extra.
+Everything else
+Our older projects have their own pages. See other lab projects.
+Card payments go through Stripe. Questions about a bill go to corey@slidphilabs.com, and a person reads it.
+Agent payments
+402 OK; live settle via XPay in flight
 
-## Scope
-The engine stays in the lab.
+### Other lab projects | Slid Phi Labs (https://www.slidphilabs.com/projects)
+The lab
+Other lab projects
+These are earlier things we built. Our focus now is PCC: Mosaic and CuNi. Questions about any of them go to corey@slidphilabs.com.
+Agent Rider: Gives an AI agent a signed name, so a receipt shows which agent did the work.
+Agent Rider Network: Set a spending limit, run an agent, and inspect its receipts.
+AgentHQ: Watch the agents while they work.
+Tollkeeper: A price for each tool an agent calls.
+Warrant: Signed hand-offs from one agent to the next.
+AwLPay: Send money from an agent.
+TEACHAiD: A campus app with a teacher that cites the textbook.
+Quikgater: When a web page asks to be paid first, Quikgater handles the pay step.
+GitDepot: The lab's shared depot for a team's build files. Invite only.
+L33tSaaS: A marketplace for builders and agents.
+ExactOdds: Odds math that gives the same answer everywhere it runs.
+Rozgar: A work network for gig workers in India, with signed skills and escrowed gigs.
+Lab Pass: A one-year bundle of lab seats.
+
+### About | Slid Phi Labs (https://www.slidphilabs.com/about)
+About
+A small lab that shows its work
+Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression and telemetry, with CuNi as our second product.
+Contact
+Email corey@slidphilabs.com. A person reads every message.
+On X we're @slidphilabs.
+Earlier compression work
+TNSSRC 0.1.0, an earlier lab compressor, is listed on Matt Mahoney's public Silesia benchmark at 43,724,575 bytes.
+pulsar is a free compressor you can run on your own machine. Its source is public under GPL-3.0-or-later.
+How we keep this site honest
+Every number and claim on this site comes from one source file. Each entry points to its proof. If we can't prove something, it doesn't go on the site. See the sources.
+
+### Sources | Slid Phi Labs (https://www.slidphilabs.com/sources)
+Sources
+Where every number comes from
+This site is built from one file of facts. Here is each fact and its proof.
+
+### Ask the guide | Slid Phi Labs (https://www.slidphilabs.com/explore/slid-llm/)
+Product guide
+Ask the guide
+The Slid Phi Labs product guide answers questions about PCC: Mosaic, CuNi and Chamber. It's free, and you don't need to sign in.
+
+### Try PCC: Mosaic free for 24 hours | Slid Phi Labs (https://www.slidphilabs.com/box)
+Free try
+Try it free for 24 hours
+Start the try on this page. It opens a one-day window in this browser for PCC: Mosaic and Chamber. CuNi Studio is always free and doesn't need a try.
+PCC: Mosaic
+A lossless compressor. To see it on your own files or logs, email us during the try.
+Chamber
+Locks a JSON secret with two keys. After the try it's $20 a month or $200 a year.
+
+### Privacy | Slid Phi Labs (https://www.slidphilabs.com/privacy)
+Policy | privacy
+Your data stays yours.
+What we collect, what we never see, and how to get deleted. Effective 2026-11-10, v1.
+What we collect
+To operate: request payloads while processing, account identifiers where you sign in, and a money-only sales ledger (SKU, amounts, order id - never email).
+To debug: minimal server logs, rotated, never full third-party content.
+What we never see
+Card and bank details - those go to Stripe, never our servers.
+Private keys and wallet secrets - signing happens on your side.
+What we never do
+No sale of personal data. No advertising profiles. Sub-processors are limited to hosting, payments, and the model rails a given product names.
+Deletion
+Write to corey@slidphilabs.com for a copy or deletion of your records. Sales-ledger lines required for tax records are kept as the law requires; everything else goes.
+Template v1 - counsel review pending.
+Agent payments
+402 OK; live settle via XPay in flight
+
+### Terms | Slid Phi Labs (https://www.slidphilabs.com/terms)
+Policy | terms
+Use it well and it stays up.
+These terms cover the metered APIs, playgrounds, and products on this site. Effective 2026-11-10, v1.
+Metered use
+Paid endpoints quote a price before they run and settle through x402 or Stripe Checkout. Prices on the pricing page are the offer; the quote at call time is the record. You pay for what ran, nothing else.
+Acceptable use
+Build with it. Don't resell raw access as your own meter, don't hammer endpoints past their limits, and don't use outputs to break the law or other people's systems. Abuse loses access; paid credits already consumed aren't reissued on suspension.
+Accounts
+Where sign-in applies, keep your credentials private. You are responsible for calls made with your keys until you revoke them.
+Availability
+Metered endpoints depend on model, chain, and payment rails outside our control. Fallbacks are documented per product; uninterrupted service is not promised. The status page shows live state, not painted badges.
+Refunds
+Overcharges and failed deliveries are refunded under the refund policy. Contact corey@slidphilabs.com and a human reads it.
+Changes
+Material changes post here with a new effective date. Continued use after that date is acceptance.
+Template v1 - counsel review pending. If any page disagrees with these terms, the terms win.
+Agent payments
+402 OK; live settle via XPay in flight
+
+### Refund policy | Slid Phi Labs (https://www.slidphilabs.com/refund-policy)
+Policy | refunds
+If we didn't earn it, it comes back.
+Payments made through our x402 endpoints can be refunded within 24 hours of settlement. The request must be signed by the wallet that paid.
+The terms
+Window - 24 hours from the moment the payment settles on-chain.
+Partial refunds - yes. Ask for part of it; the rest stays settled.
+Only the payer - the refund request must carry a signature from the address that sent the original payment. Nobody else can claim it.
+Never more than settled - total refunds on a payment can't exceed what was paid.
+Paid from our funds - refunds come out of the lab's own wallet, not from other customers.
+One key, one refund - every request carries an idempotency key, so retries and double-clicks can't double-pay you.
+How to ask
+POST a signed refund request to /x402/refund on the service you paid. You'll get a signed receipt back - proof the refund was issued, verifiable by anyone.
+When we say no
+Outside the 24 hours window, not signed by the payer, or more than was settled - the request is refused with the reason stated plainly. If something looks wrong beyond that, email corey@slidphilabs.com and a human reads it.
+Agent payments
+402 OK; live settle via XPay in flight

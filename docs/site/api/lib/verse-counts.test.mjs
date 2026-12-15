@@ -1,28 +1,23 @@
-/** Verse/board count consistency (LAB50 step 45). Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
+/** Board-count tests (LAB50 step 45, rebuilt for the truth site). Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  *
- * One ledger: silesia.json totals. Every published surface must carry the
- * same four stamps, and the phantom 45,813,567 must not appear anywhere.
+ * silesia.json still records the old board, but the Silesia totals were
+ * withdrawn on 2026-11-26 (pricing.json). The built site must not show the
+ * withdrawn PCC, pulsar or champ totals; the only Silesia figure it may show
+ * is the TNSSRC 0.1.0 total, which is on the public benchmark page.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildAll, loadTruth } from "../../scripts/build-site.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const text = (rel) => readFileSync(join(site, rel), "utf8");
 const ledger = JSON.parse(text("silesia.json"));
+const pricing = JSON.parse(text("pricing.json"));
 
-const STAMPS = {
-  tnssrc: "43,724,575",
-  pcc: "51,498,645",
-  pulsar: "55,745,438",
-};
-// champ is a third-party reference row: required only where the full board
-// is cited, not on every product surface.
-const CHAMP_SURFACES = ["silesia.html", "api/agent.js"];
-
-test("ledger holds all four board stamps", () => {
+test("ledger still holds the old board stamps", () => {
   assert.equal(ledger.totals.tnssrc.packed_bytes, 43724575);
   assert.equal(ledger.totals.pcc.packed_bytes, 51498645);
   assert.equal(ledger.totals.pulsar.packed_bytes, 55745438);
@@ -30,29 +25,22 @@ test("ledger holds all four board stamps", () => {
   for (const [engine, t] of Object.entries(ledger.totals)) {
     if (typeof t.packed_bytes === "number") assert.equal(t.decode_ok, 12, engine);
   }
+  assert.match(pricing.products.tnssrc.silesia_status, /withdrawn 2026-11-26/);
 });
 
-const SURFACES = [
-  "about.html",
-  "archive.html",
-  "silesia.html",
-  "agents.json",
-  "agents.txt",
-  "ai.txt",
-  "humans.txt",
-  "api/agent.js",
-];
+test("withdrawn totals stay off every built surface", () => {
+  for (const rel of Object.keys(buildAll())) {
+    const body = text(rel);
+    for (const stamp of ["51,498,645", "55,745,438", "50,541,135", "51498645", "55745438", "50541135"]) {
+      assert.ok(!body.includes(stamp), rel + " shows withdrawn total " + stamp);
+    }
+  }
+});
 
-for (const [engine, stamp] of Object.entries(STAMPS)) {
-  test(`stamp ${engine} ${stamp} on every surface`, () => {
-    const missing = SURFACES.filter((f) => !text(f).includes(stamp));
-    assert.deepEqual(missing, [], `${engine} stamp missing from: ${missing.join(",")}`);
-  });
-}
-
-test("champ 50,541,135 where the full board is cited", () => {
-  const missing = CHAMP_SURFACES.filter((f) => !text(f).includes("50,541,135"));
-  assert.deepEqual(missing, []);
+test("TNSSRC shows only the locked figure", () => {
+  const truth = loadTruth();
+  assert.equal(truth.facts["tnssrc.bytes"].value, "43,724,575");
+  assert.ok(text("about.html").includes("43,724,575"));
 });
 
 test("phantom 45,813,567 appears nowhere", () => {

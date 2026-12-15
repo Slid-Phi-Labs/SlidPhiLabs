@@ -1,11 +1,14 @@
-name: Browser check for lab navigation
+name: Browser check for site navigation
 on:
   pull_request:
     paths:
       - 'docs/site/index.html'
-      - 'docs/site/assets/lab-*.css'
-      - 'docs/site/assets/lab-nav.js'
+      - 'docs/site/content/truth.json'
+      - 'docs/site/assets/sp-*.css'
+      - 'docs/site/assets/sp-*.js'
       - 'docs/site/lib/lab-header.mjs'
+      - 'docs/site/lib/site-shell.mjs'
+      - 'docs/site/scripts/build-site.mjs'
       - 'docs/site/scripts/check-navigation.mjs'
       - '.github/workflows/site-navigation.yml'
 permissions:
@@ -13,16 +16,16 @@ permissions:
 jobs:
   navigation:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Check desktop and mobile interactions
+      - name: Check every page on desktop and mobile
         env:
-          LAB_REVIEW_PREVIEWS: '1'
+          SHOTS_DIR: ${{ runner.temp }}/site-shots
         run: node docs/site/scripts/check-navigation.mjs
-      - name: Save viewport previews
+      - name: Save page screenshots
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: lab-homepage-previews
-          path: ${{ runner.temp }}/lab-homepage-*.jpg
+          name: site-page-screenshots
+          path: ${{ runner.temp }}/site-shots/*.png

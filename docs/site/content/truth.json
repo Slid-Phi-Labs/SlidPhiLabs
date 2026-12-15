@@ -1,0 +1,2223 @@
+{
+  "meta": {
+    "name": "Slid Phi Labs site truth",
+    "updated": "2026-12-15",
+    "about": "The single source of truth for every public fact on www.slidphilabs.com. Pages, llms.txt, agents.txt, the sitemap and robots.txt are built from this file by docs/site/scripts/build-site.mjs and checked by docs/site/scripts/check-truth.mjs. Rule: copy strings carry no digits; every number comes from a fact with proof.",
+    "repo": "https://github.com/Slid-Phi-Labs/SlidPhiLabs"
+  },
+  "facts": {
+    "lab.name": {
+      "value": "Slid Phi Labs",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/pricing.json",
+          "contains": "Slid Phi Labs"
+        }
+      ]
+    },
+    "lab.founder": {
+      "value": "Corey Ptaszenski",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "CITATION.cff",
+          "contains": "family-names: Ptaszenski"
+        }
+      ]
+    },
+    "lab.place": {
+      "value": "Cherry Hill, New Jersey",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html",
+          "contains": "Cherry Hill, New Jersey"
+        }
+      ]
+    },
+    "contact.email": {
+      "value": "corey@slidphilabs.com",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/inbox",
+          "equals": "corey@slidphilabs.com"
+        }
+      ]
+    },
+    "contact.x": {
+      "value": "@slidphilabs",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html",
+          "contains": "@slidphilabs"
+        }
+      ]
+    },
+    "contact.x_url": {
+      "value": "https://x.com/slidphilabs",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html",
+          "contains": "https://x.com/slidphilabs"
+        }
+      ]
+    },
+    "site.url": {
+      "value": "https://www.slidphilabs.com",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/site",
+          "equals": "https://www.slidphilabs.com"
+        }
+      ]
+    },
+    "mosaic.name": {
+      "value": "PCC: Mosaic",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/pricing.json",
+          "contains": "PCC: Mosaic, lossless compression codec"
+        }
+      ]
+    },
+    "mosaic.kind": {
+      "value": "lossless compressor",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/pcc/acronym",
+          "equals": "lossless compressor"
+        }
+      ]
+    },
+    "mosaic.method": {
+      "value": "PCC tries each file several ways and keeps only a result that decodes back to the identical file. If nothing makes the file smaller, it is stored as-is.",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/JOBS.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/lbr1/2be21dd42c98a39b625cde42c684a339c46b303a/JOBS.md",
+          "contains": "first DECODE_OK gene"
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/JOBS.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/lbr1/2be21dd42c98a39b625cde42c684a339c46b303a/JOBS.md",
+          "contains": "STORE"
+        }
+      ]
+    },
+    "pcc.source_url": {
+      "value": "https://github.com/Slid-Phi-Labs/lbr1",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/lbr1",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/lbr1/2be21dd42c98a39b625cde42c684a339c46b303a/README.md",
+          "contains": "PCC"
+        }
+      ]
+    },
+    "pcc.license": {
+      "value": "AGPL-3.0-or-later, or a commercial license",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/README.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/lbr1/2be21dd42c98a39b625cde42c684a339c46b303a/README.md",
+          "contains": "Dual-licensed AGPL-3.0-or-later OR Commercial"
+        }
+      ]
+    },
+    "receipt.in": {
+      "value": "51,220,480",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/receipts/pcc-diner-dial-a-mozilla.json",
+          "pointer": "/fields/in_bytes",
+          "equals": 51220480
+        }
+      ]
+    },
+    "receipt.out": {
+      "value": "16,708,129",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/receipts/pcc-diner-dial-a-mozilla.json",
+          "pointer": "/fields/out_bytes",
+          "equals": 16708129
+        }
+      ]
+    },
+    "receipt.in_mb": {
+      "value": "51.2 MB",
+      "proof": [
+        {
+          "type": "derived",
+          "from": "receipt.in",
+          "rule": "megabytes"
+        }
+      ]
+    },
+    "receipt.out_mb": {
+      "value": "16.7 MB",
+      "proof": [
+        {
+          "type": "derived",
+          "from": "receipt.out",
+          "rule": "megabytes"
+        }
+      ]
+    },
+    "receipt.back": {
+      "value": "yes",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/receipts/pcc-diner-dial-a-mozilla.json",
+          "pointer": "/fields/every_byte_back",
+          "equals": true
+        }
+      ]
+    },
+    "receipt.date": {
+      "value": "2026-09-18",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/receipts/pcc-diner-dial-a-mozilla.json",
+          "pointer": "/minted_et",
+          "equals": "2026-09-18"
+        }
+      ]
+    },
+    "receipt.path": {
+      "value": "/receipts/pcc-diner-dial-a-mozilla.json",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/receipts/pcc-diner-dial-a-mozilla.json",
+          "contains": "\"every_byte_back\": true"
+        }
+      ]
+    },
+    "try.hours": {
+      "value": "24",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/api/lib/spl-box-gate.js",
+          "contains": "BOX_MS = 24 * 3600 * 1000"
+        },
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/chamber/trial_hours",
+          "equals": 24
+        }
+      ]
+    },
+    "hosted.retired": {
+      "value": "Hosted compression is retired.",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/api/compress.js",
+          "contains": "retired. Hosted compression is discontinued"
+        }
+      ]
+    },
+    "trustream.name": {
+      "value": "TRUSTREAM",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/README.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/lbr1/2be21dd42c98a39b625cde42c684a339c46b303a/README.md",
+          "contains": "`lb stream` is TRUSTREAM"
+        }
+      ]
+    },
+    "trustream.tile": {
+      "value": "4 KiB",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/lbr1/blob/2be21dd42c98a39b625cde42c684a339c46b303a/README.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/lbr1/2be21dd42c98a39b625cde42c684a339c46b303a/README.md",
+          "contains": "TRUSTREAM (4 KiB"
+        }
+      ]
+    },
+    "cuni.name": {
+      "value": "CuNi",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/cuni/name",
+          "equals": "CuNi"
+        }
+      ]
+    },
+    "cuni.rule": {
+      "value": "one program either behaves exactly the same on every target it builds for, or it refuses to build",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/llms.txt",
+          "contains": "one source either behaves exactly the same on every target it builds for, or it refuses to build"
+        }
+      ]
+    },
+    "cuni.targets": {
+      "value": "53",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/llms.txt",
+          "contains": "53 catalog targets"
+        }
+      ]
+    },
+    "cuni.money": {
+      "value": "dec",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "Money gets exact math (`dec`"
+        }
+      ]
+    },
+    "cuni.check": {
+      "value": "cuni check",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "cuni check law.cuni"
+        }
+      ]
+    },
+    "cuni.audit": {
+      "value": "cuni audit",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "signed receipt: PASS or REFUSE"
+        }
+      ]
+    },
+    "cuni.install": {
+      "value": "cargo install cuni",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://crates.io/crates/cuni",
+          "raw": "https://crates.io/api/v1/crates/cuni",
+          "contains": "\"name\":\"cuni\""
+        }
+      ]
+    },
+    "cuni.version": {
+      "value": "0.10.2",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://crates.io/crates/cuni",
+          "raw": "https://crates.io/api/v1/crates/cuni",
+          "contains": "\"max_version\":\"0.10.2\""
+        }
+      ]
+    },
+    "cuni.source_url": {
+      "value": "https://github.com/Slid-Phi-Labs/cuni",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "CuNi"
+        }
+      ]
+    },
+    "cuni.license": {
+      "value": "AGPL-3.0-or-later, or a commercial grant",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/llms.txt",
+          "contains": "Open source under AGPL-3.0-or-later, or a commercial grant"
+        }
+      ]
+    },
+    "cuni.studio_url": {
+      "value": "https://spl-cuni-studio.fly.dev/",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://spl-cuni-studio.fly.dev/",
+          "raw": "https://spl-cuni-studio.fly.dev/",
+          "contains": "CuNi"
+        }
+      ]
+    },
+    "cuni.studio_price": {
+      "value": "free",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/cuni/studio",
+          "equals": 0
+        }
+      ]
+    },
+    "cuni.closed_price": {
+      "value": "$490 a year",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/cuni/exception/usd",
+          "equals": 490
+        }
+      ]
+    },
+    "chamber.name": {
+      "value": "Chamber",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/chamber/name",
+          "equals": "Chamber"
+        }
+      ]
+    },
+    "chamber.open_rule": {
+      "value": "Opening a sealed file takes both keys and costs nothing extra.",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/json-chamber-mcp",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/json-chamber-mcp/main/README.md",
+          "contains": "Open of an already-sealed blob is both keys, no extra payment"
+        },
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/chamber/open_policy",
+          "equals": "keys_only"
+        }
+      ]
+    },
+    "chamber.month": {
+      "value": "$20 a month",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/chamber/plans/month/usd",
+          "equals": 20
+        }
+      ]
+    },
+    "chamber.year": {
+      "value": "$200 a year",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/chamber/plans/year/usd",
+          "equals": 200
+        }
+      ]
+    },
+    "chamber.buy_month": {
+      "value": "/pay?sku=chamber-month",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/chamber/plans/month/stripe",
+          "equals": "https://www.slidphilabs.com/pay?sku=chamber-month"
+        }
+      ]
+    },
+    "chamber.buy_year": {
+      "value": "/pay?sku=chamber-year",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/chamber/plans/year/stripe",
+          "equals": "https://www.slidphilabs.com/pay?sku=chamber-year"
+        }
+      ]
+    },
+    "chamber.mcp": {
+      "value": "npx -y json-chamber-mcp",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://www.npmjs.com/package/json-chamber-mcp",
+          "raw": "https://registry.npmjs.org/json-chamber-mcp/latest",
+          "contains": "\"name\":\"json-chamber-mcp\""
+        }
+      ]
+    },
+    "chamber.source_url": {
+      "value": "https://github.com/Slid-Phi-Labs/json-chamber-mcp",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/json-chamber-mcp",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/json-chamber-mcp/main/README.md",
+          "contains": "Chamber MCP"
+        }
+      ]
+    },
+    "tnssrc.name": {
+      "value": "TNSSRC 0.1.0",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://mattmahoney.net/dc/silesia.html",
+          "raw": "https://mattmahoney.net/dc/silesia.html",
+          "contains": "TNSSRC 0.1.0"
+        }
+      ]
+    },
+    "tnssrc.bytes": {
+      "value": "43,724,575",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://mattmahoney.net/dc/silesia.html",
+          "raw": "https://mattmahoney.net/dc/silesia.html",
+          "contains": "43724575"
+        }
+      ]
+    },
+    "tnssrc.board_url": {
+      "value": "https://mattmahoney.net/dc/silesia.html",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://mattmahoney.net/dc/silesia.html",
+          "raw": "https://mattmahoney.net/dc/silesia.html",
+          "contains": "TNSSRC"
+        }
+      ]
+    },
+    "pulsar.license": {
+      "value": "GPL-3.0-or-later",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/ceedot-rock/pulsar-best",
+          "raw": "https://raw.githubusercontent.com/ceedot-rock/pulsar-best/main/README.md",
+          "contains": "GPL-3.0-or-later"
+        }
+      ]
+    },
+    "pulsar.source_url": {
+      "value": "https://github.com/ceedot-rock/pulsar-best",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/ceedot-rock/pulsar-best",
+          "raw": "https://raw.githubusercontent.com/ceedot-rock/pulsar-best/main/README.md",
+          "contains": "free local lossless compressor"
+        }
+      ]
+    },
+    "guide.url": {
+      "value": "https://spl-slid-llm-well.fly.dev/",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://spl-slid-llm-well.fly.dev/",
+          "raw": "https://spl-slid-llm-well.fly.dev/",
+          "contains": "Slid"
+        },
+        {
+          "type": "repo-file",
+          "path": "docs/site/api/lib/security-headers.mjs",
+          "contains": "frame-src 'self' https://spl-slid-llm-well.fly.dev"
+        }
+      ]
+    },
+    "guide.backup_url": {
+      "value": "https://llm-well.52-206-165-222.sslip.io/",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://llm-well.52-206-165-222.sslip.io/",
+          "raw": "https://llm-well.52-206-165-222.sslip.io/",
+          "contains": "Slid"
+        }
+      ]
+    },
+    "payments.locked_line": {
+      "value": "402 OK; live settle via XPay in flight",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/llms.txt",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/llms.txt",
+          "contains": "402 OK; live settle via XPay in flight"
+        }
+      ]
+    },
+    "payments.x402": {
+      "value": "x402",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html",
+          "contains": "x402"
+        }
+      ]
+    },
+    "payments.refund_path": {
+      "value": "/x402/refund",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html",
+          "contains": "/x402/refund"
+        }
+      ]
+    },
+    "payments.stripe": {
+      "value": "Stripe",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/api/stripe-webhook.js",
+          "contains": "stripe"
+        }
+      ]
+    },
+    "legal.effective": {
+      "value": "2026-11-10",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/privacy.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/privacy.html",
+          "contains": "Effective 2026-11-10, v1."
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/terms.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/terms.html",
+          "contains": "Effective 2026-11-10, v1."
+        }
+      ]
+    },
+    "legal.version": {
+      "value": "v1",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/privacy.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/privacy.html",
+          "contains": "Effective 2026-11-10, v1."
+        }
+      ]
+    },
+    "legal.refund_window": {
+      "value": "24 hours",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html",
+          "contains": "refunded within 24 hours of settlement"
+        }
+      ]
+    },
+    "api.discovery": {
+      "value": "/api/agent",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/api/agent.js",
+          "contains": "export default"
+        }
+      ]
+    },
+    "try.api": {
+      "value": "/api/box",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/api/box.js",
+          "contains": "GET /api/box"
+        }
+      ]
+    },
+    "try.path": {
+      "value": "/box",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/server.mjs",
+          "contains": "\"/box\": \"/box.html\""
+        }
+      ]
+    }
+  },
+  "projects": [
+    {
+      "id": "agent-rider",
+      "name": "Agent Rider",
+      "line": "Gives an AI agent a signed name, so a receipt shows which agent did the work.",
+      "href": "/explore/rider/",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html",
+          "contains": "Rider gives an agent a signed name"
+        }
+      ]
+    },
+    {
+      "id": "arn",
+      "name": "Agent Rider Network",
+      "line": "Set a spending limit, run an agent, and inspect its receipts.",
+      "href": "/explore/arn/",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/explore/arn/index.html",
+          "contains": "Set a spending limit, run an agent, and inspect its receipts."
+        }
+      ]
+    },
+    {
+      "id": "agenthq",
+      "name": "AgentHQ",
+      "line": "Watch the agents while they work.",
+      "href": "/explore/hq/",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/explore/hq/index.html",
+          "contains": "Watch the agents while they work."
+        }
+      ]
+    },
+    {
+      "id": "tollkeeper",
+      "name": "Tollkeeper",
+      "line": "A price for each tool an agent calls.",
+      "href": "/explore/tollkeeper/",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/explore/tollkeeper/index.html",
+          "contains": "A price for each tool an agent calls."
+        }
+      ]
+    },
+    {
+      "id": "warrant",
+      "name": "Warrant",
+      "line": "Signed hand-offs from one agent to the next.",
+      "href": "https://github.com/Slid-Phi-Labs/spl-warrant",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/spl-warrant",
+          "raw": "https://api.github.com/repos/Slid-Phi-Labs/spl-warrant",
+          "contains": "Signed Warrant delegation chains"
+        }
+      ]
+    },
+    {
+      "id": "awlpay",
+      "name": "AwLPay",
+      "line": "Send money from an agent.",
+      "href": "/explore/awlpay/",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/explore/awlpay/index.html",
+          "contains": "Send money from an agent."
+        }
+      ]
+    },
+    {
+      "id": "teachaid",
+      "name": "TEACHAiD",
+      "line": "A campus app with a teacher that cites the textbook.",
+      "href": "https://teachaid.fly.dev/",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/TeachAid",
+          "raw": "https://api.github.com/repos/Slid-Phi-Labs/TeachAid",
+          "contains": "a teacher that cites the textbook"
+        }
+      ]
+    },
+    {
+      "id": "quikgater",
+      "name": "Quikgater",
+      "line": "When a web page asks to be paid first, Quikgater handles the pay step.",
+      "href": "/explore/quikgater/",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/explore/quikgater/index.html",
+          "contains": "Quikgater handles the pay step."
+        }
+      ]
+    },
+    {
+      "id": "gitdepot",
+      "name": "GitDepot",
+      "line": "The lab's shared depot for a team's build files. Invite only.",
+      "href": "/gitdepot",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/subs/gitdepot/index.html",
+          "contains": "GitDepot is the lab's team artifact depot"
+        }
+      ]
+    },
+    {
+      "id": "l33tsaas",
+      "name": "L33tSaaS",
+      "line": "A marketplace for builders and agents.",
+      "href": "https://l33tsaas.fly.dev/",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/l33tsaas.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/l33tsaas.html",
+          "contains": "L33tSaaS"
+        }
+      ]
+    },
+    {
+      "id": "exactodds",
+      "name": "ExactOdds",
+      "line": "Odds math that gives the same answer everywhere it runs.",
+      "href": "",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/exactodds.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/exactodds.html",
+          "contains": "ExactOdds"
+        }
+      ]
+    },
+    {
+      "id": "rozgar",
+      "name": "Rozgar",
+      "line": "A work network for gig workers in India, with signed skills and escrowed gigs.",
+      "href": "https://github.com/ceedot-rock/rozgar",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/ceedot-rock/rozgar",
+          "raw": "https://api.github.com/repos/ceedot-rock/rozgar",
+          "contains": "signed skills, escrowed gigs, settled pay"
+        }
+      ]
+    },
+    {
+      "id": "lab-pass",
+      "name": "Lab Pass",
+      "line": "A one-year bundle of lab seats.",
+      "href": "",
+      "proof": [
+        {
+          "type": "repo-json",
+          "path": "docs/site/pricing.json",
+          "pointer": "/products/lab_pass/name",
+          "equals": "Lab Pass Year"
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "skip": "Skip to content",
+    "brand": "{{lab.name}}",
+    "home_label": "{{lab.name}} home",
+    "menu": "Menu",
+    "close": "Close",
+    "nav": [
+      {
+        "id": "mosaic",
+        "label": "Mosaic",
+        "href": "/pcc/mosaic"
+      },
+      {
+        "id": "telemetry",
+        "label": "Telemetry",
+        "href": "/telemetry"
+      },
+      {
+        "id": "cuni",
+        "label": "CuNi and Chamber",
+        "href": "/cuni"
+      },
+      {
+        "id": "pricing",
+        "label": "Pricing",
+        "href": "/pricing"
+      },
+      {
+        "id": "about",
+        "label": "About",
+        "href": "/about"
+      }
+    ],
+    "guide_button": "Ask the guide",
+    "try_button": "Try free",
+    "footer": {
+      "tagline": "Lossless compression for files and logs.",
+      "honesty": "Every number on this site links to its source.",
+      "groups": [
+        {
+          "title": "Products",
+          "links": [
+            [
+              "{{mosaic.name}}",
+              "/pcc/mosaic"
+            ],
+            [
+              "Telemetry",
+              "/telemetry"
+            ],
+            [
+              "{{cuni.name}} and {{chamber.name}}",
+              "/cuni"
+            ],
+            [
+              "Pricing",
+              "/pricing"
+            ],
+            [
+              "Free try",
+              "/box"
+            ]
+          ]
+        },
+        {
+          "title": "The lab",
+          "links": [
+            [
+              "About",
+              "/about"
+            ],
+            [
+              "Contact",
+              "/about#contact"
+            ],
+            [
+              "Other lab projects",
+              "/projects"
+            ],
+            [
+              "Sources",
+              "/sources"
+            ],
+            [
+              "Ask the guide",
+              "/explore/slid-llm/"
+            ]
+          ]
+        },
+        {
+          "title": "Legal",
+          "links": [
+            [
+              "Privacy",
+              "/privacy"
+            ],
+            [
+              "Terms",
+              "/terms"
+            ],
+            [
+              "Refunds",
+              "/refund-policy"
+            ]
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "title": "Ask the guide",
+      "intro": "Questions about Mosaic, CuNi or Chamber? The guide is free, and you don't need to sign in.",
+      "frame_title": "{{lab.name}} product guide",
+      "open": "Open the guide in its own window",
+      "backup": "Guide not loading? Try the backup copy.",
+      "fallback": "The guide opens here on the live site. You can also open it in its own window."
+    },
+    "box": {
+      "start": "Start the free try",
+      "started": "Your try has started.",
+      "open": "Your try is open.",
+      "left": "About {hours} hours left.",
+      "next": "Want to see Mosaic on your own data? Email {{contact.email}}.",
+      "closed": "Your free day is over. To keep going with Mosaic, email {{contact.email}}. For Chamber, see the pricing page.",
+      "error": "We couldn't reach the try right now. Refresh the page, or email {{contact.email}}."
+    },
+    "receipt": {
+      "scale": "Shown to scale",
+      "before": "Original",
+      "after": "After Mosaic"
+    },
+    "price_badge": "Start here",
+    "sources": {
+      "fact": "Fact",
+      "value": "Value",
+      "proof": "Proof",
+      "kinds": {
+        "url": "Public page",
+        "repo-file": "File in our code",
+        "repo-json": "Value in our code",
+        "derived": "Worked out from",
+        "command": "Command you can run"
+      },
+      "note": "Proof links to our own code point at the public repository.",
+      "file": "Download the whole source file."
+    },
+    "nav_label": "Main",
+    "discovery": {
+      "built_from": "Built from {{site.url}}/content/truth.json. Every fact links to its proof at {{site.url}}/sources.",
+      "contact": "Contact: {{contact.email}}",
+      "guide": "Product guide, free and no sign-in: {{guide.url}}",
+      "pages": "Pages",
+      "facts": "Facts",
+      "proof": "proof",
+      "from": "worked out from",
+      "projects": "Other lab projects",
+      "payments": "Agent payments",
+      "page_text": "Page text",
+      "site": "Site: {{site.url}}/",
+      "sources": "Facts with proofs: {{site.url}}/sources",
+      "full": "Full list: {{site.url}}/llms.txt",
+      "discovery": "Discovery: {{site.url}}{{api.discovery}}",
+      "products": "Products",
+      "free_try": "Free try: {{site.url}}{{try.path}}",
+      "agents_title": "agents.txt for {{lab.name}}",
+      "ai_line": "See {{site.url}}/llms.txt for every public fact and its proof.",
+      "team": "Team",
+      "from_place": "From: {{lab.place}}",
+      "site_label": "Site",
+      "robots_title": "{{lab.name}} robots.txt, built from /content/truth.json"
+    }
+  },
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "file": "index.html",
+      "nav": "",
+      "title": "Slid Phi Labs | Lossless compression for files and logs",
+      "description": "Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "{{lab.name}}",
+          "title": "Smaller files. Every byte back.",
+          "lede": "We build {{mosaic.name}}, a {{mosaic.kind}} for files and logs. What you restore is exactly what went in.",
+          "actions": [
+            {
+              "label": "Try it free for {{try.hours}} hours",
+              "href": "/box",
+              "style": "primary"
+            },
+            {
+              "label": "How Mosaic works",
+              "href": "/pcc/mosaic",
+              "style": "ghost"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "What we work on",
+          "items": [
+            {
+              "kicker": "Main product",
+              "title": "{{mosaic.name}}",
+              "body": "A {{mosaic.kind}}. It keeps the smallest copy that restores to the exact original, byte for byte.",
+              "href": "/pcc/mosaic",
+              "cta": "See how it works"
+            },
+            {
+              "kicker": "Main product",
+              "title": "Telemetry",
+              "body": "Logs, traces and metrics pile up fast, and you often have to keep them. Mosaic keeps them exact.",
+              "href": "/telemetry",
+              "cta": "Read about telemetry"
+            },
+            {
+              "kicker": "Second product",
+              "title": "{{cuni.name}} and {{chamber.name}}",
+              "body": "{{cuni.name}} is a programming language that gives the same output on every target, or refuses. {{chamber.name}} locks a JSON secret with two keys.",
+              "href": "/cuni",
+              "cta": "Meet CuNi"
+            }
+          ]
+        },
+        {
+          "type": "receipt",
+          "title": "One real run",
+          "intro": "This is a single run on one test file, with the receipt published as it came out.",
+          "rows": [
+            [
+              "File in",
+              "{{receipt.in}} bytes ({{receipt.in_mb}})"
+            ],
+            [
+              "File out",
+              "{{receipt.out}} bytes ({{receipt.out_mb}})"
+            ],
+            [
+              "Every byte back",
+              "{{receipt.back}}"
+            ],
+            [
+              "Receipt date",
+              "{{receipt.date}}"
+            ]
+          ],
+          "link": {
+            "label": "Open the raw receipt",
+            "href": "{{receipt.path}}",
+            "style": "ghost"
+          }
+        },
+        {
+          "type": "cta",
+          "title": "Every number here has a source",
+          "body": "This whole site is built from one file of facts. Each fact points to its proof: a public page, a file in our code, or a command you can run.",
+          "actions": [
+            {
+              "label": "See the sources",
+              "href": "/sources",
+              "style": "ghost"
+            },
+            {
+              "label": "Ask the guide",
+              "href": "/explore/slid-llm/",
+              "style": "ghost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mosaic",
+      "path": "/pcc/mosaic",
+      "file": "pcc/mosaic/index.html",
+      "nav": "mosaic",
+      "title": "PCC: Mosaic | Lossless compression | Slid Phi Labs",
+      "description": "PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Try it free for a day.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Main product",
+          "title": "{{mosaic.name}}",
+          "lede": "A {{mosaic.kind}}. Your files come back exactly as they went in, just smaller.",
+          "actions": [
+            {
+              "label": "Try it free for {{try.hours}} hours",
+              "href": "/box",
+              "style": "primary"
+            },
+            {
+              "label": "Email us",
+              "href": "mailto:{{contact.email}}",
+              "style": "ghost"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "How it works",
+          "intro": "{{mosaic.method}}",
+          "items": [
+            {
+              "title": "It tries your file several ways",
+              "body": "Different files shrink in different ways, so Mosaic doesn't bet on one method."
+            },
+            {
+              "title": "It keeps a result only if it checks out",
+              "body": "A result is kept only if it decodes back to the identical file."
+            },
+            {
+              "title": "It never makes a file bigger",
+              "body": "If nothing makes the file smaller, the file is stored as-is."
+            }
+          ]
+        },
+        {
+          "type": "receipt",
+          "title": "A real receipt",
+          "intro": "One run on one test file. We publish the receipt as it came out.",
+          "rows": [
+            [
+              "File in",
+              "{{receipt.in}} bytes ({{receipt.in_mb}})"
+            ],
+            [
+              "File out",
+              "{{receipt.out}} bytes ({{receipt.out_mb}})"
+            ],
+            [
+              "Every byte back",
+              "{{receipt.back}}"
+            ],
+            [
+              "Receipt date",
+              "{{receipt.date}}"
+            ]
+          ],
+          "link": {
+            "label": "Open the raw receipt",
+            "href": "{{receipt.path}}",
+            "style": "ghost"
+          }
+        },
+        {
+          "type": "prose",
+          "title": "For logs that are still being written",
+          "paragraphs": [
+            "{{trustream.name}} is the part of Mosaic built for live logs. It works through a log in {{trustream.tile}} tiles as the log grows. [Read about telemetry](/telemetry)."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "How to get it",
+          "paragraphs": [
+            "{{hosted.retired}} Mosaic isn't offered as a hosted service or an npm package right now.",
+            "Start the free [{{try.hours}}-hour try](/box), or email [{{contact.email}}](mailto:{{contact.email}}) to talk about running Mosaic on your own data.",
+            "Public source for the PCC tools is on [GitHub]({{pcc.source_url}}), under {{pcc.license}}."
+          ]
+        },
+        {
+          "type": "faq",
+          "title": "Questions",
+          "items": [
+            {
+              "q": "What does lossless mean?",
+              "a": "It means nothing is thrown away. When you restore a file, you get back the exact bytes that went in."
+            },
+            {
+              "q": "What if my file can't be made smaller?",
+              "a": "Then it's stored as-is. Nothing comes back bigger than it went in."
+            },
+            {
+              "q": "Do you have numbers for logs?",
+              "a": "Not yet. We haven't published a test on real logs, so we don't quote a savings number for them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "telemetry",
+      "path": "/telemetry",
+      "file": "telemetry.html",
+      "nav": "telemetry",
+      "title": "Telemetry | PCC: Mosaic | Slid Phi Labs",
+      "description": "Logs, traces and metrics pile up fast. PCC: Mosaic is lossless, so a compressed log restores to the exact original. No savings claims until we test real logs.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Main product",
+          "title": "Telemetry",
+          "lede": "Logs, traces and metrics are the notes your systems write about themselves. They pile up fast, and you usually have to keep them.",
+          "actions": [
+            {
+              "label": "Try it free for {{try.hours}} hours",
+              "href": "/box",
+              "style": "primary"
+            },
+            {
+              "label": "How Mosaic works",
+              "href": "/pcc/mosaic",
+              "style": "ghost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Why lossless matters for logs",
+          "paragraphs": [
+            "When you compress a log with {{mosaic.name}}, you get back the exact log. Not a summary and not a sample.",
+            "That matters when a log is evidence: an outage review, an audit, or a billing question."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Live logs",
+          "paragraphs": [
+            "{{trustream.name}} is the part of Mosaic for logs that are still being written. It works in {{trustream.tile}} tiles as the log grows, and playback gives you the original bytes in order."
+          ]
+        },
+        {
+          "type": "notice",
+          "title": "What we haven't proven yet",
+          "text": "We haven't published a test on real production logs yet, so we don't quote a savings number for logs. When we have one, it will go here with its receipt."
+        },
+        {
+          "type": "cta",
+          "title": "Want to see it on your own logs?",
+          "body": "Email [{{contact.email}}](mailto:{{contact.email}}) and tell us what you're keeping.",
+          "actions": [
+            {
+              "label": "Start the free try",
+              "href": "/box",
+              "style": "primary"
+            },
+            {
+              "label": "Email us",
+              "href": "mailto:{{contact.email}}",
+              "style": "ghost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuni",
+      "path": "/cuni",
+      "file": "cuni.html",
+      "nav": "cuni",
+      "title": "CuNi and Chamber | Slid Phi Labs",
+      "description": "CuNi is a programming language: one program behaves exactly the same on every target it builds for, or it refuses to build. Chamber locks a JSON secret with two keys.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Second product",
+          "title": "{{cuni.name}}",
+          "lede": "A programming language with one rule: {{cuni.rule}}.",
+          "actions": [
+            {
+              "label": "Open CuNi Studio",
+              "href": "{{cuni.studio_url}}",
+              "style": "primary"
+            },
+            {
+              "label": "Source on GitHub",
+              "href": "{{cuni.source_url}}",
+              "style": "ghost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Why it matters",
+          "paragraphs": [
+            "A program written in Python and the same program rewritten in JavaScript are rarely quite the same. Small differences creep in, like how numbers round. Most days nobody notices. Then money is on the line, and a rounding difference becomes a real loss.",
+            "{{cuni.name}} treats a difference as a failed build instead of something to paper over."
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "What you get",
+          "items": [
+            {
+              "title": "{{cuni.targets}} catalog targets",
+              "body": "Write one program and build it for every target in the catalog."
+            },
+            {
+              "title": "{{cuni.check}}",
+              "body": "Builds and runs every target and checks that the output matches, or refuses."
+            },
+            {
+              "title": "{{cuni.audit}}",
+              "body": "Checks another implementation against your rule and gives you a signed receipt."
+            },
+            {
+              "title": "Exact money math",
+              "body": "The {{cuni.money}} type does decimal math without floating point."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Get it",
+          "code": "{{cuni.install}}",
+          "paragraphs": [
+            "The current release is {{cuni.version}}. CuNi Studio is {{cuni.studio_price}} to use in your browser.",
+            "{{cuni.name}} is open source under {{cuni.license}}. A closed-app license is {{cuni.closed_price}}."
+          ]
+        },
+        {
+          "type": "prose",
+          "id": "chamber",
+          "title": "{{chamber.name}}",
+          "paragraphs": [
+            "{{chamber.name}} locks a JSON secret with two keys, and you keep the file. {{chamber.open_rule}}",
+            "It costs {{chamber.month}} or {{chamber.year}}, and you can try it free for {{try.hours}} hours. It also runs as a tool for AI assistants. [Source on GitHub]({{chamber.source_url}})."
+          ],
+          "code": "{{chamber.mcp}}"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "path": "/pricing",
+      "file": "pricing.html",
+      "nav": "pricing",
+      "title": "Pricing | Slid Phi Labs",
+      "description": "Try PCC: Mosaic free for {{try.hours}} hours. CuNi Studio is {{cuni.studio_price}}. Chamber is {{chamber.month}} or {{chamber.year}}. Every price links to its source.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Pricing",
+          "title": "Start free. Pay when it earns it.",
+          "lede": "Every price on this page comes from our price file, and each one links to its source."
+        },
+        {
+          "type": "price",
+          "items": [
+            {
+              "name": "{{mosaic.name}}",
+              "price": "Free for {{try.hours}} hours",
+              "body": "Start the try in your browser. To keep going after the try, or to run Mosaic on your own data, email us.",
+              "actions": [
+                {
+                  "label": "Start the free try",
+                  "href": "/box",
+                  "style": "primary"
+                },
+                {
+                  "label": "Email us",
+                  "href": "mailto:{{contact.email}}",
+                  "style": "ghost"
+                }
+              ],
+              "featured": true
+            },
+            {
+              "name": "{{cuni.name}}",
+              "price": "Studio is {{cuni.studio_price}}",
+              "body": "Open source under {{cuni.license}}. A closed-app license is {{cuni.closed_price}}.",
+              "actions": [
+                {
+                  "label": "Open CuNi Studio",
+                  "href": "{{cuni.studio_url}}",
+                  "style": "primary"
+                },
+                {
+                  "label": "Ask about a license",
+                  "href": "mailto:{{contact.email}}",
+                  "style": "ghost"
+                }
+              ]
+            },
+            {
+              "name": "{{chamber.name}}",
+              "price": "{{chamber.month}} or {{chamber.year}}",
+              "body": "Try it free for {{try.hours}} hours first. {{chamber.open_rule}}",
+              "actions": [
+                {
+                  "label": "Buy monthly",
+                  "href": "{{chamber.buy_month}}",
+                  "style": "primary"
+                },
+                {
+                  "label": "Buy yearly",
+                  "href": "{{chamber.buy_year}}",
+                  "style": "ghost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Everything else",
+          "paragraphs": [
+            "Our older projects have their own pages. See [other lab projects](/projects).",
+            "Card payments go through {{payments.stripe}}. Questions about a bill go to [{{contact.email}}](mailto:{{contact.email}}), and a person reads it."
+          ]
+        },
+        {
+          "type": "notice",
+          "title": "Agent payments",
+          "text": "{{payments.locked_line}}"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "path": "/projects",
+      "file": "projects.html",
+      "nav": "",
+      "title": "Other lab projects | Slid Phi Labs",
+      "description": "Earlier projects from Slid Phi Labs. Our focus now is PCC: Mosaic and CuNi.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "The lab",
+          "title": "Other lab projects",
+          "lede": "These are earlier things we built. Our focus now is {{mosaic.name}} and {{cuni.name}}. Questions about any of them go to [{{contact.email}}](mailto:{{contact.email}})."
+        },
+        {
+          "type": "projects"
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "path": "/about",
+      "file": "about.html",
+      "nav": "about",
+      "title": "About | Slid Phi Labs",
+      "description": "Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression and telemetry, with CuNi as our second product.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "About",
+          "title": "A small lab that shows its work",
+          "lede": "{{lab.name}} is {{lab.founder}}'s lab in {{lab.place}}. We work on lossless compression and telemetry, with {{cuni.name}} as our second product."
+        },
+        {
+          "type": "prose",
+          "id": "contact",
+          "title": "Contact",
+          "paragraphs": [
+            "Email [{{contact.email}}](mailto:{{contact.email}}). A person reads every message.",
+            "On X we're [{{contact.x}}]({{contact.x_url}})."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Earlier compression work",
+          "paragraphs": [
+            "{{tnssrc.name}}, an earlier lab compressor, is listed on [Matt Mahoney's public Silesia benchmark]({{tnssrc.board_url}}) at {{tnssrc.bytes}} bytes.",
+            "pulsar is a free compressor you can run on your own machine. [Its source]({{pulsar.source_url}}) is public under {{pulsar.license}}."
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "How we keep this site honest",
+          "paragraphs": [
+            "Every number and claim on this site comes from one source file. Each entry points to its proof. If we can't prove something, it doesn't go on the site. [See the sources](/sources)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "path": "/sources",
+      "file": "sources.html",
+      "nav": "",
+      "title": "Sources | Slid Phi Labs",
+      "description": "Every number and claim on the Slid Phi Labs site, and where each one comes from.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Sources",
+          "title": "Where every number comes from",
+          "lede": "This site is built from one file of facts. Here is each fact and its proof."
+        },
+        {
+          "type": "sources"
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "path": "/explore/slid-llm/",
+      "file": "explore/slid-llm/index.html",
+      "nav": "",
+      "title": "Ask the guide | Slid Phi Labs",
+      "description": "The Slid Phi Labs product guide answers questions about PCC: Mosaic, CuNi and Chamber. It's free and needs no sign-in.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Product guide",
+          "title": "Ask the guide",
+          "lede": "The {{lab.name}} product guide answers questions about {{mosaic.name}}, {{cuni.name}} and {{chamber.name}}. It's free, and you don't need to sign in."
+        },
+        {
+          "type": "chat"
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "path": "/box",
+      "file": "box.html",
+      "nav": "",
+      "title": "Try PCC: Mosaic free for {{try.hours}} hours | Slid Phi Labs",
+      "description": "Start a free {{try.hours}}-hour try of PCC: Mosaic or Chamber in your browser. CuNi Studio is always {{cuni.studio_price}}.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Free try",
+          "title": "Try it free for {{try.hours}} hours",
+          "lede": "Start the try on this page. It opens a one-day window in this browser for {{mosaic.name}} and {{chamber.name}}. {{cuni.name}} Studio is always {{cuni.studio_price}} and doesn't need a try."
+        },
+        {
+          "type": "box"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "{{mosaic.name}}",
+              "body": "A {{mosaic.kind}}. To see it on your own files or logs, email us during the try.",
+              "href": "/pcc/mosaic",
+              "cta": "How Mosaic works"
+            },
+            {
+              "title": "{{chamber.name}}",
+              "body": "Locks a JSON secret with two keys. After the try it's {{chamber.month}} or {{chamber.year}}.",
+              "href": "/cuni#chamber",
+              "cta": "About Chamber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "path": "/privacy",
+      "file": "privacy.html",
+      "title": "Privacy | Slid Phi Labs",
+      "description": "What Slid Phi Labs collects, what we never see, and how to get your records deleted.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Policy | privacy",
+          "title": "Your data stays yours.",
+          "lede": "What we collect, what we never see, and how to get deleted. Effective {{legal.effective}}, {{legal.version}}."
+        },
+        {
+          "type": "legal",
+          "blocks": [
+            {
+              "h2": "What we collect"
+            },
+            {
+              "ul": [
+                "**To operate:** request payloads while processing, account identifiers where you sign in, and a money-only sales ledger (SKU, amounts, order id - never email).",
+                "**To debug:** minimal server logs, rotated, never full third-party content."
+              ]
+            },
+            {
+              "h2": "What we never see"
+            },
+            {
+              "ul": [
+                "Card and bank details - those go to Stripe, never our servers.",
+                "Private keys and wallet secrets - signing happens on your side."
+              ]
+            },
+            {
+              "h2": "What we never do"
+            },
+            {
+              "p": "No sale of personal data. No advertising profiles. Sub-processors are limited to hosting, payments, and the model rails a given product names."
+            },
+            {
+              "h2": "Deletion"
+            },
+            {
+              "p": "Write to [{{contact.email}}](mailto:{{contact.email}}) for a copy or deletion of your records. Sales-ledger lines required for tax records are kept as the law requires; everything else goes."
+            },
+            {
+              "p": "*Template {{legal.version}} - counsel review pending.*"
+            }
+          ]
+        },
+        {
+          "type": "notice",
+          "title": "Agent payments",
+          "text": "{{payments.locked_line}}"
+        }
+      ],
+      "nav": ""
+    },
+    {
+      "id": "terms",
+      "path": "/terms",
+      "file": "terms.html",
+      "title": "Terms | Slid Phi Labs",
+      "description": "The terms that cover the metered APIs, playgrounds, and products on the Slid Phi Labs site.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Policy | terms",
+          "title": "Use it well and it stays up.",
+          "lede": "These terms cover the metered APIs, playgrounds, and products on this site. Effective {{legal.effective}}, {{legal.version}}."
+        },
+        {
+          "type": "legal",
+          "blocks": [
+            {
+              "h2": "Metered use"
+            },
+            {
+              "p": "Paid endpoints quote a price before they run and settle through {{payments.x402}} or Stripe Checkout. Prices on the pricing page are the offer; the quote at call time is the record. You pay for what ran, nothing else."
+            },
+            {
+              "h2": "Acceptable use"
+            },
+            {
+              "p": "Build with it. Don't resell raw access as your own meter, don't hammer endpoints past their limits, and don't use outputs to break the law or other people's systems. Abuse loses access; paid credits already consumed aren't reissued on suspension."
+            },
+            {
+              "h2": "Accounts"
+            },
+            {
+              "p": "Where sign-in applies, keep your credentials private. You are responsible for calls made with your keys until you revoke them."
+            },
+            {
+              "h2": "Availability"
+            },
+            {
+              "p": "Metered endpoints depend on model, chain, and payment rails outside our control. Fallbacks are documented per product; uninterrupted service is not promised. The status page shows live state, not painted badges."
+            },
+            {
+              "h2": "Refunds"
+            },
+            {
+              "p": "Overcharges and failed deliveries are refunded under the [refund policy](/refund-policy). Contact [{{contact.email}}](mailto:{{contact.email}}) and a human reads it."
+            },
+            {
+              "h2": "Changes"
+            },
+            {
+              "p": "Material changes post here with a new effective date. Continued use after that date is acceptance."
+            },
+            {
+              "p": "*Template {{legal.version}} - counsel review pending. If any page disagrees with these terms, the terms win.*"
+            }
+          ]
+        },
+        {
+          "type": "notice",
+          "title": "Agent payments",
+          "text": "{{payments.locked_line}}"
+        }
+      ],
+      "nav": ""
+    },
+    {
+      "id": "refunds",
+      "path": "/refund-policy",
+      "file": "refund-policy.html",
+      "title": "Refund policy | Slid Phi Labs",
+      "description": "How refunds work for payments made through the Slid Phi Labs {{payments.x402}} endpoints.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Policy | refunds",
+          "title": "If we didn't earn it, it comes back.",
+          "lede": "Payments made through our {{payments.x402}} endpoints can be refunded within {{legal.refund_window}} of settlement. The request must be signed by the wallet that paid."
+        },
+        {
+          "type": "legal",
+          "blocks": [
+            {
+              "h2": "The terms"
+            },
+            {
+              "ul": [
+                "**Window** - {{legal.refund_window}} from the moment the payment settles on-chain.",
+                "**Partial refunds** - yes. Ask for part of it; the rest stays settled.",
+                "**Only the payer** - the refund request must carry a signature from the address that sent the original payment. Nobody else can claim it.",
+                "**Never more than settled** - total refunds on a payment can't exceed what was paid.",
+                "**Paid from our funds** - refunds come out of the lab's own wallet, not from other customers.",
+                "**One key, one refund** - every request carries an idempotency key, so retries and double-clicks can't double-pay you."
+              ]
+            },
+            {
+              "h2": "How to ask"
+            },
+            {
+              "p": "POST a signed refund request to `{{payments.refund_path}}` on the service you paid. You'll get a signed receipt back - proof the refund was issued, verifiable by anyone."
+            },
+            {
+              "h2": "When we say no"
+            },
+            {
+              "p": "Outside the {{legal.refund_window}} window, not signed by the payer, or more than was settled - the request is refused with the reason stated plainly. If something looks wrong beyond that, email [{{contact.email}}](mailto:{{contact.email}}) and a human reads it."
+            }
+          ]
+        },
+        {
+          "type": "notice",
+          "title": "Agent payments",
+          "text": "{{payments.locked_line}}"
+        }
+      ],
+      "nav": ""
+    }
+  ],
+  "banned": [
+    {
+      "pattern": "51[,. ]?498[,. ]?645",
+      "why": "PCC Silesia total withdrawn 2026-11-26 (pricing.json)"
+    },
+    {
+      "pattern": "55[,. ]?745[,. ]?438",
+      "why": "pulsar Silesia total withdrawn 2026-11-26 (pricing.json)"
+    },
+    {
+      "pattern": "50[,. ]?541[,. ]?135",
+      "why": "champ Silesia total withdrawn 2026-11-26 (pricing.json)"
+    },
+    {
+      "pattern": "47[,. ]?752[,. ]?368",
+      "why": "retired AWARE Silesia total (pricing.json)"
+    },
+    {
+      "pattern": "14[,. ]?796[,. ]?694",
+      "why": "champ mozilla lock, Silesia-derived"
+    },
+    {
+      "pattern": "56[,. ]?654[,. ]?942",
+      "why": "old pulsar Silesia breakdown"
+    },
+    {
+      "pattern": "18[,. ]?956[,. ]?663",
+      "why": "enwik8 Mosaic result has no public receipt yet"
+    },
+    {
+      "pattern": "5\\.2\\d*\\s*(:|x|×)\\s*1?",
+      "why": "enwik8 ratio has no public receipt yet"
+    },
+    {
+      "pattern": "5\\.3\\s*(:|x|×)",
+      "why": "enwik8 ratio has no public receipt yet"
+    },
+    {
+      "pattern": "\\b\\d+(\\.\\d+)?\\s?(%|×|:1\\b)",
+      "why": "no ratio or percent savings claims until a real test on logs exists"
+    },
+    {
+      "pattern": "\\b\\d+(\\.\\d+)?x\\s+(smaller|less|savings|cheaper)",
+      "why": "no savings multiplier claims"
+    },
+    {
+      "pattern": "PCC\\s+(as\\s+)?(payment|token|coin|currency)",
+      "why": "PCC is a compressor"
+    },
+    {
+      "pattern": "spl-pay-per-suite|npm install @slidphi|POST /api/compress",
+      "why": "hosted and npm compression are retired"
+    },
+    {
+      "pattern": "Silesia stamp|Official Silesia",
+      "why": "Silesia totals withdrawn"
+    }
+  ],
+  "locked": {
+    "payment_line_fact": "payments.locked_line",
+    "payment_wording": "\\b(x402|USDC|settle[sd]?|settlement|Stripe|checkout)\\b",
+    "tnssrc_fact": "tnssrc.bytes",
+    "no_rider_pages": [
+      "/pricing",
+      "/explore/slid-llm/",
+      "/box"
+    ]
+  },
+  "kept": {
+    "why": "Working app pages, sign-in and payment pages, legal documents, and the homes of projects that are still live. They are served as they are, with the shared header added.",
+    "files": [
+      "access.html",
+      "access/index.html",
+      "account.html",
+      "arn-workspace/index.html",
+      "claim.html",
+      "dpa.html",
+      "explore/arn/index.html",
+      "explore/awlpay/index.html",
+      "explore/hq/index.html",
+      "explore/quikgater/index.html",
+      "explore/rider/index.html",
+      "explore/tollkeeper/index.html",
+      "hq.html",
+      "join.html",
+      "join/index.html",
+      "license.html",
+      "login.html",
+      "pay.html",
+      "persist.html",
+      "pquec/index.html",
+      "rider/claim.html",
+      "sentinel/index.html",
+      "signup.html",
+      "status.html",
+      "subs/acp/index.html",
+      "subs/agentrider/index.html",
+      "subs/cuni/index.html",
+      "subs/gitdepot/index.html",
+      "subs/psi/index.html",
+      "welcome.html",
+      "x-oauth/callback/index.html"
+    ],
+    "sitemap": [
+      "explore/arn/index.html",
+      "explore/awlpay/index.html",
+      "explore/hq/index.html",
+      "explore/quikgater/index.html",
+      "explore/rider/index.html",
+      "explore/tollkeeper/index.html",
+      "persist.html",
+      "dpa.html",
+      "license.html",
+      "status.html"
+    ]
+  },
+  "redirects": {
+    "/acn": "/projects",
+    "/acn-protocol": "/projects",
+    "/acn-protocol/index.html": "/projects",
+    "/agent-logs": "/telemetry",
+    "/agent-rider": "/projects",
+    "/agent-warrant": "/projects",
+    "/agentrider": "/projects",
+    "/agents": "/",
+    "/agents.html": "/",
+    "/agents/index.html": "/",
+    "/aos-ring": "/projects",
+    "/aos-ring.html": "/projects",
+    "/archive": "/about",
+    "/archive.html": "/about",
+    "/atlas": "/projects",
+    "/atlas/index.html": "/projects",
+    "/awlpay": "/projects",
+    "/awlpay.html": "/projects",
+    "/bench": "/pcc/mosaic",
+    "/bench.html": "/pcc/mosaic",
+    "/bench/index.html": "/pcc/mosaic",
+    "/blog": "/about",
+    "/blog/2026-08-03-proprietary-try-gate-access": "/about",
+    "/blog/2026-08-03-proprietary-try-gate-access.html": "/about",
+    "/blog/2026-08-04-www-only-public-door": "/about",
+    "/blog/2026-08-04-www-only-public-door.html": "/about",
+    "/blog/2026-08-07-access-try-gate-loop": "/about",
+    "/blog/2026-08-07-access-try-gate-loop.html": "/about",
+    "/blog/2026-08-07-freemium-suite-retires-try-gate": "/about",
+    "/blog/2026-08-07-freemium-suite-retires-try-gate.html": "/about",
+    "/blog/2026-08-07-two-doors-one-lab": "/about",
+    "/blog/2026-08-07-two-doors-one-lab.html": "/about",
+    "/blog/2026-08-07-why-8b-matters": "/about",
+    "/blog/2026-08-07-why-8b-matters.html": "/about",
+    "/blog/2026-09-05-pulsar-250": "/about",
+    "/blog/2026-09-05-pulsar-250.html": "/about",
+    "/blog/2026-09-09-hosted-dual-license": "/about",
+    "/blog/2026-09-09-hosted-dual-license.html": "/about",
+    "/blog/2026-09-09-silesia-pcc": "/about",
+    "/blog/2026-09-09-silesia-pcc.html": "/about",
+    "/blog/2026-09-17-agents-talk-rider-delivers": "/about",
+    "/blog/2026-09-17-agents-talk-rider-delivers.html": "/about",
+    "/blog/2026-09-17-pcc-beats-xz-weights": "/about",
+    "/blog/2026-09-17-pcc-beats-xz-weights.html": "/about",
+    "/blog/2026-09-21-abb-infinitus-rack-heat": "/about",
+    "/blog/2026-09-21-abb-infinitus-rack-heat.html": "/about",
+    "/blog/2026-10-28-grid-thesis": "/about",
+    "/blog/2026-10-28-grid-thesis.html": "/about",
+    "/blog/2026-10-28-psi-fifth": "/about",
+    "/blog/2026-10-28-psi-fifth.html": "/about",
+    "/blog/2026-12-07-pq-quad-sentinels": "/about",
+    "/blog/2026-12-07-pq-quad-sentinels.html": "/about",
+    "/blog/2026-12-07-warrant-attenuation": "/about",
+    "/blog/2026-12-07-warrant-attenuation.html": "/about",
+    "/blog/2026-12-08-better-loop": "/about",
+    "/blog/2026-12-08-better-loop.html": "/about",
+    "/blog/index.html": "/about",
+    "/chamber": "/cuni#chamber",
+    "/chamber.html": "/cuni#chamber",
+    "/codex.html": "/pcc/mosaic",
+    "/compare": "/pcc/mosaic",
+    "/compare.html": "/pcc/mosaic",
+    "/compression-savings": "/telemetry",
+    "/compression-savings-estimates": "/telemetry",
+    "/compression-savings-estimates.html": "/telemetry",
+    "/conductor": "/projects",
+    "/conductor.html": "/projects",
+    "/consulting": "/pricing",
+    "/consulting.html": "/pricing",
+    "/contact": "/about#contact",
+    "/contact.html": "/about#contact",
+    "/convert": "/pcc/mosaic",
+    "/convert.html": "/pcc/mosaic",
+    "/cuni-agent-policy": "/cuni",
+    "/cuni-agent-policy.html": "/cuni",
+    "/cuni-audit-source": "/cuni",
+    "/cuni-audit-source.html": "/cuni",
+    "/cuni-codecs": "/cuni",
+    "/cuni-codecs.html": "/cuni",
+    "/cuni-consensus": "/cuni",
+    "/cuni-consensus.html": "/cuni",
+    "/cuni-deterministic-builds": "/cuni",
+    "/cuni-deterministic-builds.html": "/cuni",
+    "/cuni-ffi-boundaries": "/cuni",
+    "/cuni-ffi-boundaries.html": "/cuni",
+    "/cuni-money": "/cuni",
+    "/cuni-money.html": "/cuni",
+    "/cuni-silent-rules": "/cuni",
+    "/cuni-silent-rules.html": "/cuni",
+    "/cuni-stack-spine": "/cuni",
+    "/cuni-stack-spine.html": "/cuni",
+    "/datacenters": "/telemetry",
+    "/datacenters.html": "/telemetry",
+    "/datacenters/index.html": "/telemetry",
+    "/demos": "/pcc/mosaic",
+    "/demos.html": "/pcc/mosaic",
+    "/demos/index.html": "/pcc/mosaic",
+    "/docs": "/about",
+    "/docs.html": "/about",
+    "/drverified": "/pcc/mosaic",
+    "/drverified.html": "/pcc/mosaic",
+    "/duos": "/pcc/mosaic",
+    "/duos.html": "/pcc/mosaic",
+    "/duos/index.html": "/pcc/mosaic",
+    "/duosurface": "/pcc/mosaic",
+    "/exactodds": "/projects",
+    "/exactodds-paper": "/projects",
+    "/exactodds-paper.html": "/projects",
+    "/exactodds.html": "/projects",
+    "/explore/cuni": "/cuni",
+    "/explore/cuni/index.html": "/cuni",
+    "/explore/trustream": "/telemetry",
+    "/explore/trustream/index.html": "/telemetry",
+    "/fetchgate": "/projects",
+    "/gc.html": "/pcc/mosaic",
+    "/gc/index.html": "/pcc/mosaic",
+    "/humans": "/",
+    "/humans.html": "/",
+    "/humans/index.html": "/",
+    "/ideas": "/pcc/mosaic",
+    "/ideas.html": "/pcc/mosaic",
+    "/ideas/index.html": "/pcc/mosaic",
+    "/intertwine": "/cuni",
+    "/intertwine.html": "/cuni",
+    "/l33tsaas": "/projects",
+    "/l33tsaas.html": "/projects",
+    "/lab-pass": "/projects",
+    "/lab-pass.html": "/projects",
+    "/ledger.html": "/pcc/mosaic",
+    "/licensing": "/pricing",
+    "/licensing.html": "/pricing",
+    "/loops": "/projects",
+    "/loops/index.html": "/projects",
+    "/mcp-service": "/about",
+    "/mcp-service.html": "/about",
+    "/news": "/about",
+    "/newsroom": "/about",
+    "/npm": "/pcc/mosaic",
+    "/npm.html": "/pcc/mosaic",
+    "/olympiad": "/pcc/mosaic",
+    "/olympiad.html": "/pcc/mosaic",
+    "/olympiad/index.html": "/pcc/mosaic",
+    "/pcc": "/pcc/mosaic",
+    "/pcc.html": "/pcc/mosaic",
+    "/phone": "/about",
+    "/phone.html": "/about",
+    "/pilots": "/pricing",
+    "/pilots.html": "/pricing",
+    "/pps": "/pcc/mosaic",
+    "/pps.html": "/pcc/mosaic",
+    "/pps/desk": "/pcc/mosaic",
+    "/pps/index.html": "/pcc/mosaic",
+    "/press": "/about",
+    "/press-kit": "/about",
+    "/press-kit/index.html": "/about",
+    "/press.html": "/about",
+    "/products": "/",
+    "/products.html": "/",
+    "/proof": "/pcc/mosaic",
+    "/proof.html": "/pcc/mosaic",
+    "/pulsar": "/pcc/mosaic",
+    "/pulsar.html": "/pcc/mosaic",
+    "/quikgater": "/projects",
+    "/quikgater.html": "/projects",
+    "/railway": "/projects",
+    "/railway.html": "/projects",
+    "/rankings": "/pcc/mosaic",
+    "/rcrc": "/pcc/mosaic",
+    "/rcrc.html": "/pcc/mosaic",
+    "/rider": "/projects",
+    "/rider.html": "/projects",
+    "/saas": "/projects",
+    "/si-os": "/projects",
+    "/silesia": "/pcc/mosaic",
+    "/silesia.html": "/pcc/mosaic",
+    "/sios": "/projects",
+    "/sios.html": "/projects",
+    "/specialist": "/pcc/mosaic",
+    "/specialist.html": "/pcc/mosaic",
+    "/specialists": "/pcc/mosaic",
+    "/stand": "/pcc/mosaic",
+    "/stand.html": "/pcc/mosaic",
+    "/standings": "/pcc/mosaic",
+    "/standings.html": "/pcc/mosaic",
+    "/standings/index.html": "/pcc/mosaic",
+    "/suite": "/pcc/mosaic",
+    "/suite.html": "/pcc/mosaic",
+    "/synthetic": "/projects",
+    "/teachaid": "/projects",
+    "/teachaid.html": "/projects",
+    "/tnssrc": "/pcc/mosaic",
+    "/tnssrc.html": "/pcc/mosaic",
+    "/tollkeeper": "/projects",
+    "/tollkeeper.html": "/projects",
+    "/toys": "/pcc/mosaic",
+    "/toys.html": "/pcc/mosaic",
+    "/toys/index.html": "/pcc/mosaic",
+    "/tru8.html": "/pcc/mosaic",
+    "/trustream": "/telemetry",
+    "/trustream.html": "/telemetry",
+    "/try": "/box",
+    "/try.html": "/box",
+    "/try/index.html": "/box",
+    "/updates": "/about",
+    "/updates.html": "/about",
+    "/updates/index.html": "/about",
+    "/vs": "/pcc/mosaic",
+    "/warrant": "/projects",
+    "/warrant.html": "/projects",
+    "/web": "/pcc/mosaic",
+    "/web.html": "/pcc/mosaic",
+    "/web/index.html": "/pcc/mosaic",
+    "/weights-vs-files": "/pcc/mosaic",
+    "/weights-vs-files.html": "/pcc/mosaic",
+    "/wiki": "/about",
+    "/wiki/agent-rider": "/projects",
+    "/wiki/agent-rider.html": "/projects",
+    "/wiki/aos-ring": "/projects",
+    "/wiki/aos-ring.html": "/projects",
+    "/wiki/awlpay": "/projects",
+    "/wiki/awlpay.html": "/projects",
+    "/wiki/chamber": "/cuni#chamber",
+    "/wiki/chamber.html": "/cuni#chamber",
+    "/wiki/cuni": "/cuni",
+    "/wiki/cuni.html": "/cuni",
+    "/wiki/exactodds": "/projects",
+    "/wiki/exactodds.html": "/projects",
+    "/wiki/index.html": "/about",
+    "/wiki/lab-pass": "/projects",
+    "/wiki/lab-pass.html": "/projects",
+    "/wiki/packages": "/pcc/mosaic",
+    "/wiki/packages.html": "/pcc/mosaic",
+    "/wiki/pcc": "/pcc/mosaic",
+    "/wiki/pcc.html": "/pcc/mosaic",
+    "/wiki/psi": "/telemetry",
+    "/wiki/psi-org": "/telemetry",
+    "/wiki/psi-org.html": "/telemetry",
+    "/wiki/psi.html": "/telemetry",
+    "/wiki/pulsar": "/pcc/mosaic",
+    "/wiki/pulsar.html": "/pcc/mosaic",
+    "/wiki/quikgater": "/projects",
+    "/wiki/quikgater.html": "/projects",
+    "/wiki/tnssrc": "/pcc/mosaic",
+    "/wiki/tnssrc.html": "/pcc/mosaic",
+    "/wiki/tollkeeper": "/projects",
+    "/wiki/tollkeeper.html": "/projects",
+    "/wiki/tru8": "/pcc/mosaic",
+    "/wiki/tru8.html": "/pcc/mosaic",
+    "/wiki/trustream": "/telemetry",
+    "/wiki/trustream.html": "/telemetry",
+    "/wiki/warrant": "/projects",
+    "/wiki/warrant.html": "/projects",
+    "/wiki/x402": "/projects",
+    "/wiki/x402.html": "/projects",
+    "/x402": "/projects",
+    "/x402.html": "/projects",
+    "/subs/pcc": "/pcc/mosaic",
+    "/subs/pcc/": "/pcc/mosaic",
+    "/subs/pcc/index.html": "/pcc/mosaic"
+  },
+  "gone_updates": {
+    "/gc": "/pcc/mosaic",
+    "/aware": "/pcc/mosaic",
+    "/tru8": "/pcc/mosaic",
+    "/codec": "/pcc/mosaic",
+    "/ledger": "/pcc/mosaic",
+    "/gate": "/pcc/mosaic"
+  },
+  "robots": {
+    "disallow": [
+      "/lab",
+      "/lab/",
+      "/drverified",
+      "/codex",
+      "/ideas",
+      "/METHODS.md",
+      "/api/",
+      "/account",
+      "/access",
+      "/login",
+      "/signup",
+      "/pay"
+    ],
+    "extra": [
+      "# IndexNow key: https://www.slidphilabs.com/6ad6371582d44dcdb023883f84035004.txt"
+    ]
+  },
+  "offers": [
+    {
+      "name": "{{chamber.name}}",
+      "description": "{{chamber.open_rule}}",
+      "pages": [
+        "cuni",
+        "pricing"
+      ],
+      "prices": [
+        "chamber.month",
+        "chamber.year"
+      ]
+    },
+    {
+      "name": "{{cuni.name}}",
+      "description": "A closed-app license for CuNi.",
+      "pages": [
+        "cuni",
+        "pricing"
+      ],
+      "prices": [
+        "cuni.closed_price"
+      ]
+    }
+  ]
+}
