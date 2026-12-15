@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slid Phi Labs guide</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --paper: #f7f6f2; --paper-2: #efede6; --card: #ffffff; --ink: #141413; --ink-2: #3d3d39; --mut: #5c5c57;
+    --hair: #d6d4cc; --signal: #0f766e; --signal-2: #115e59; --signal-pale: #e6f4f1; --gold: #f5c85a; --bad: #b42318;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); display: flex; flex-direction: column; font-size: 16px; line-height: 1.5; }
+  header { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border-bottom: 2px solid var(--ink); background: var(--paper); }
+  header img { height: 36px; width: auto; }
+  header h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+  header p { margin: 0; color: var(--mut); font-size: .85rem; }
+  #log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .75rem; }
+  .msg { max-width: 42rem; padding: .7rem .9rem; border: 1px solid var(--hair); background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg.you { align-self: flex-end; background: var(--ink); color: #fff; border-color: var(--ink); }
+  .msg.bot { align-self: flex-start; border-left: 3px solid var(--signal); }
+  .note { font-size: .85rem; color: var(--ink-2); background: var(--paper-2); padding: .4rem .6rem; margin-top: .5rem; white-space: normal; }
+  .src { font-size: .85rem; margin-top: .5rem; white-space: normal; color: var(--mut); }
+  .src a { color: var(--signal-2); }
+  .msg.err { border-left-color: var(--bad); }
+  #chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0 1rem .75rem; }
+  #chips button { font: inherit; font-size: .9rem; padding: .35rem .7rem; border: 1px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
+  #chips button:hover { background: var(--signal-pale); }
+  form { display: flex; gap: .5rem; padding: .75rem 1rem; border-top: 1px solid var(--hair); background: var(--paper-2); }
+  textarea { flex: 1; font: inherit; padding: .55rem .65rem; border: 1px solid var(--ink); background: var(--card); color: var(--ink); resize: none; min-height: 2.9rem; max-height: 8rem; }
+  button.send { font: inherit; font-weight: 600; padding: 0 1.1rem; border: 1px solid var(--ink); background: var(--ink); color: var(--gold); cursor: pointer; }
+  button.send:disabled { opacity: .5; cursor: default; }
+  #count { font-size: .75rem; color: var(--mut); padding: 0 1rem .5rem; background: var(--paper-2); text-align: right; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="/static/sp-logo.png" alt="Slid Phi Labs" width="36" height="36">
+  <div><h1>Slid Phi Labs guide</h1><p>Ask about our products. No sign-in needed.</p></div>
+</header>
+<main id="log" aria-live="polite" aria-label="Conversation"></main>
+<div id="chips" aria-label="Questions to try"></div>
+<form id="desk" autocomplete="off">
+  <label for="prompt" hidden>Your question</label>
+  <textarea id="prompt" name="prompt" rows="1" maxlength="__MAX_CHARS__" placeholder="Ask a question, like “How much does PCC cost?”" required></textarea>
+  <button class="send" type="submit">Send</button>
+</form>
+<div id="count"><span id="n">0</span> / __MAX_CHARS__</div>
+<script>
+  const log = document.getElementById("log"), form = document.getElementById("desk"), box = document.getElementById("prompt");
+  const send = form.querySelector("button"), chips = document.getElementById("chips"), counter = document.getElementById("n");
+  const history = [];
+  const starters = ["What does Slid Phi Labs do?", "How much does PCC cost?", "Can it compress my logs?", "How do I try it?", "What is CuNi?"];
+
+  function add(kind, text) {
+    const el = document.createElement("div");
+    el.className = "msg " + kind;
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+  function sources(el, list) {
+    if (!list || !list.length) return;
+    const p = document.createElement("div");
+    p.className = "src";
+    p.append("More: ");
+    list.forEach((s, i) => {
+      if (!/^https:\/\/(www\.)?slidphilabs\.com\//.test(s.url)) return;
+      if (i) p.append(" · ");
+      const a = document.createElement("a");
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = s.title;
+      p.append(a);
+    });
+    el.appendChild(p);
+  }
+  async function ask(text) {
+    text = text.trim();
+    if (!text) return;
+    add("you", text);
+    box.value = ""; counter.textContent = "0"; send.disabled = true;
+    const wait = add("bot", "Thinking…");
+    try {
+      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, history: history.slice(-6) }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { wait.textContent = data.message || "Something went wrong on my side. Please try again in a moment."; wait.classList.add("err"); return; }
+      wait.textContent = data.answer;
+      if (data.notice) { const n = document.createElement("div"); n.className = "note"; n.textContent = data.notice; wait.appendChild(n); }
+      sources(wait, data.sources);
+      history.push({ role: "user", content: text }, { role: "assistant", content: data.answer });
+    } catch (e) {
+      wait.textContent = "I couldn't reach the server. Please check your connection and try again."; wait.classList.add("err");
+    } finally { send.disabled = false; box.focus(); log.scrollTop = log.scrollHeight; }
+  }
+  starters.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.textContent = q; b.onclick = () => ask(q); chips.appendChild(b); });
+  form.addEventListener("submit", e => { e.preventDefault(); ask(box.value); });
+  box.addEventListener("input", () => { counter.textContent = box.value.length; });
+  box.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  add("bot", "Hi! I'm the Slid Phi Labs guide. I can explain what our products do, what they cost and how to try them. What would you like to know?");
+  if (location.hash === "#prompt") box.focus();
+</script>
+</body>
+</html>
