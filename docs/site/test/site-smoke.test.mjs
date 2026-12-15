@@ -50,3 +50,19 @@ test("lab navigation and FAQ are present before JavaScript runs", () => {
     assert.match(page, /<dialog id="lab-faq"/);
   }
 });
+
+test("PCC: Mosaic page is routed, redirected, linked and discoverable", () => {
+  const site = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const read = (f) => readFileSync(join(site, f), "utf8");
+  const server = read("server.mjs");
+  assert.match(server, /"\/pcc\/mosaic": "\/pcc-mosaic\.html"/);
+  assert.match(server, /"\/mosaic": "\/pcc\/mosaic"/);
+  const page = read("pcc-mosaic.html");
+  assert.match(page, /<link rel="canonical" href="https:\/\/www\.slidphilabs\.com\/pcc\/mosaic"\/>/);
+  assert.match(page, /chrome\.js/);
+  assert.match(page, /"@type":"FAQPage"/);
+  assert.doesNotMatch(page, /silesia|x402|tollkeeper|scout|sniper|43\.72/i);
+  assert.ok(read("pcc.html").includes('href="/pcc/mosaic"'));
+  assert.ok(read("sitemap.xml").includes("https://www.slidphilabs.com/pcc/mosaic</loc>"));
+  assert.ok(read("llms.txt").includes("https://www.slidphilabs.com/pcc/mosaic"));
+});

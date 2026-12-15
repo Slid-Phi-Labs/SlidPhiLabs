@@ -186,6 +186,8 @@ const REWRITES = {
   "/rankings": "/silesia.html",
   "/pcc": "/pcc.html",
   "/pcc/": "/pcc.html",
+  "/pcc/mosaic": "/pcc-mosaic.html",
+  "/pcc/mosaic/": "/pcc-mosaic.html",
   "/press": "/press.html",
   "/press/": "/press.html",
   "/news": "/press.html",
@@ -542,6 +544,7 @@ const server = http.createServer(async (req, res) => {
     }
     const p0 = url.pathname.replace(/\/$/, "") || "/";
     const gone = {
+      "/mosaic": "/pcc/mosaic", // short link for the PCC: Mosaic page
       "/gc": "/pcc",
       "/aware": "/pcc",
       "/tru8": "/specialist",
