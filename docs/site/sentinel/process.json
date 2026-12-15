@@ -6,7 +6,7 @@
   "not": ["FIPS 140-3", "signature verification", "DNS resolution on EDGE"],
   "duplicate": [
     "GET /healthz and require pq_sentinels true, pq_enforced TRAFFIC and EDGE, module_certificate null",
-    "POST /api/compress with a tiny JSON body and no key. Require 402 and error tool_called_only",
+    "POST /api/compress with a tiny JSON body. Require 410 and error gone",
     "POST /api/pcc with no credential. Require 403 and error rider_credential_required",
     "GET /mcp and GET /pay. Require 200",
     "GET /api/sentinel-demo. Require ok true and held equal to probes",

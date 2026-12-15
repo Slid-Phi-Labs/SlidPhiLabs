@@ -4,7 +4,7 @@
   "updated": "2026-11-14",
   "site": "https://www.slidphilabs.com",
   "lead_product": "rider",
-  "cash_product": "pcc-pro-year",
+  "cash_product": "chamber-month",
   "one_liner": "Tools that check. Rider Solo $12-Fleet $199. CuNi 0.10.2, 53 targets, Studio $0. Warrant $8/$80 add-on. Tollkeeper meters ten live tools. PCC: Mosaic, lossless compression codec (board 51,498,645). TNSSRC 0.1.0. Chamber $20/$200. AwLPay 0.5% with no fixed fee. Stripe / x402.",
   "protocols": [
     "x402"
@@ -12,7 +12,6 @@
   "discovery": "https://www.slidphilabs.com/api/agent",
   "catalog": "https://www.slidphilabs.com/api/x402-products",
   "buy": "POST https://www.slidphilabs.com/api/x402-products",
-  "suite": "POST https://www.slidphilabs.com/api/x402-suite",
   "human_stripe": "https://www.slidphilabs.com/pay",
   "mcp": "https://www.slidphilabs.com/mcp",
   "mcp_registry": "io.github.ceedot-rock/slid-phi-labs",
@@ -44,11 +43,6 @@
     },
     "pcc": {
       "name": "PCC",
-      "meter_usd_per_gb": 0.25,
-      "free_gb_once_per_address": 1,
-      "free_window": "lifetime",
-      "pro_month": 25,
-      "pro_year": 250,
       "url": "https://www.slidphilabs.com/pcc"
     },
     "trustream": {
@@ -65,14 +59,6 @@
       "addon_month": 8,
       "addon_year": 80,
       "url": "https://www.slidphilabs.com/warrant"
-    },
-    "suite": {
-      "unpaid_gb": 1,
-      "window": "lifetime",
-      "usd_per_gb": 0.25,
-      "cap_default_usd": 25,
-      "alert_at_pct": 80,
-      "url": "https://www.slidphilabs.com/pps"
     },
     "gitdepot": {
       "seat_month": 15,
@@ -105,15 +91,6 @@
       "year": 495,
       "url": "https://www.slidphilabs.com/lab-pass"
     }
-  },
-  "suite_pricing": {
-    "free_cap_gb": 1,
-    "window": "lifetime",
-    "usd_per_gb_after_free": 0.25,
-    "min_paid_usd": 1,
-    "cap_default_usd": 25,
-    "alert_at_pct": 80,
-    "suite_url": "https://www.slidphilabs.com/pps"
   },
   "x402_access_autoclaim": true
 }

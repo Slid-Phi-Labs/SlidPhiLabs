@@ -14,14 +14,11 @@ export const CATALOGS = [
       { id: "pulsar-exception", name: "pulsar closed-embed grant", price: "$490/yr", note: "Pay $490/year to embed pulsar in one closed product for one year. pulsar source stays GPLv3.", url: SITE + "/pay?sku=pulsar-exception", related: ["license", "pulsar"] },
       { id: "chamber-month", name: "Chamber month", price: "$20/mo", note: "Two-key JSON seal. License to seal new secrets. Open existing seals with both keys, no extra payment.", url: SITE + "/chamber", related: ["chamber", "box"] },
       { id: "chamber-year", name: "Chamber year", price: "$200/yr", note: "Two-key JSON seal. License to seal new secrets for a year. Open existing seals with both keys.", url: SITE + "/pay?sku=chamber-year", related: ["chamber"] },
-      { id: "pcc-pro", name: "PCC Pro", price: "see /pcc", note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.", url: SITE + "/pcc", related: ["pcc"] },
-      { id: "pcc-pro-year", name: "PCC Pro year", price: "see /pcc", note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.", url: SITE + "/pcc", related: ["pcc", "pulsar"] },
       { id: "rider-solo", name: "Rider Solo", price: "$12/mo", note: "Signed identity for AI agents. 1 identity, 500 verifications/month.", url: "https://agentrider.fly.dev/", related: ["rider"] },
       { id: "rider-team", name: "Rider Team", price: "$49/mo", note: "Signed identity for AI agents. 10 identities, 5,000 verifications/month.", url: "https://agentrider.fly.dev/", related: ["rider"] },
       { id: "rider-fleet", name: "Rider Fleet", price: "$199/mo", note: "Signed identity for AI agents. 100 identities, 50,000 verifications/month.", url: "https://agentrider.fly.dev/", related: ["rider"] },
       { id: "rider-ops-month", name: "Rider Ops month", price: "$37/mo", note: "Fleet watch when a signed agent goes quiet. Needs a Rider seat.", url: SITE + "/pay?sku=rider-ops-month", related: ["rider"] },
       { id: "rider-ops-year", name: "Rider Ops year", price: "$369/yr", note: "Fleet watch when a signed agent goes quiet. Needs a Rider seat.", url: SITE + "/pay?sku=rider-ops-year", related: ["rider"] },
-      { id: "suite", name: "PCC: Mosaic", price: "research", note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.", url: SITE + "/pps", related: ["pcc", "rail"] },
       { id: "lab-pass", name: "Lab Pass", price: "$899/yr", note: "One year of Chamber + Rider Solo + PSI Meter seat + Warrant add-on for $899 (parts $1,190). No compression.", url: SITE + "/lab-pass", related: ["chamber", "pcc"] },
       { id: "consulting", name: "Consulting", price: "$350", note: "Two hours of lab time, $175/hour, 2-hour minimum.", url: SITE + "/pay?sku=consulting", related: ["sku"] },
       { id: "oss-support", name: "OSS support", price: "$199", note: "Help with an already-public GPLv3 library.", url: SITE + "/pay?sku=oss-support", related: ["npm"] },
@@ -79,7 +76,6 @@ export const CATALOGS = [
     entries: [
       { id: "engine", name: "PCC", note: "Lossless compression codec, tool-called only (MCP/API key, never browser uploads). Files and live 4 KiB pipe. Board stamp 51,498,645. Paid access, no source.", url: SITE + "/pcc" },
       { id: "stream", name: "PCC stream", note: "4 KiB ZERO+STORE pipe for agent logs / SIEM. Part of PCC: Mosaic.", url: SITE + "/trustream" },
-      { id: "meter", name: "Suite meter", note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.", url: SITE + "/pps" },
     ],
   },
   {
@@ -120,7 +116,7 @@ export const CATALOGS = [
     title: "npm / public packages",
     entries: [
       { id: "slid-phi", name: "slid-phi", note: "HTTP client + discovery stub. No compressor engine.", url: "https://www.npmjs.com/package/slid-phi" },
-      { id: "spl-pay-per-suite", name: "spl-pay-per-suite", note: "Quote helper for PCC jobs.", url: "https://www.npmjs.com/package/spl-pay-per-suite" },
+      { id: "spl-pay-per-suite", name: "spl-pay-per-suite", note: "CuNi calls and MCP client.", url: "https://www.npmjs.com/package/spl-pay-per-suite" },
       { id: "shard-zip", name: "shard-zip", note: "Public GPLv3 zip helper on npm.", url: "https://www.npmjs.com/package/shard-zip" },
       { id: "shard-tsdb", name: "shard-tsdb", note: "Public GPLv3 time-series helper on npm.", url: "https://www.npmjs.com/package/shard-tsdb" },
       { id: "pulsar", name: "pulsar 2.5.0", note: "cargo/git GPLv3. Free to build; $490/yr to embed closed.", url: SITE + "/pulsar" },
@@ -174,7 +170,7 @@ export function getCatalog(id, entryId) {
  * `examples` are real entry ids from the catalog above.
  */
 const CATALOG_COPY = {
-  sku: { about: "Chamber, Rider seats, Lab Pass, consulting, and OSS support", examples: "pcc-pro, chamber-month, rider-team" },
+  sku: { about: "Chamber, Rider seats, Lab Pass, consulting, and OSS support", examples: "chamber-month, rider-team, lab-pass" },
   license: { about: "public licenses (GPLv3, AGPL), access seats, and closed-app exceptions", examples: "gplv3, seat, exception" },
   surface: { about: "where to use lab products - the public site, CuNi Studio, Agent-Rider, TeachAid, and this MCP server", examples: "rider, studio, mcp" },
   cuni: { about: "CuNi exactness - the law, the check gate, the spend-control example, and CuNi Bank", examples: "bank, law, check" },

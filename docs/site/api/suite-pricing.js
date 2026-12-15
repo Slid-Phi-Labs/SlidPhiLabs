@@ -1,14 +1,13 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * Suite free edge (canonical, 2026-12-02): first 1 GB free once per
- * address (lifetime, no monthly reset) - same story as the PCC meter -
- * then $0.25/GB, bulk $0.20/GB after 100 paid GB, min $0.25.
- * Pro plan $25/month includes 100 GB, then $0.20/GB.
- * Customer-set monthly spend cap (default $25 pay-as-you-go), alert at
- * 80% of the cap and of the included allowance.
+ * Input-byte meter for the lab's non-compression suites (BenchHaus eval
+ * cards, agentic runs, sandbox estimates). First 1 GB free once per
+ * address (lifetime, no monthly reset), then $0.25/GB, bulk $0.20/GB
+ * after 100 paid GB, min $0.25. Customer-set monthly spend cap (default
+ * $25), alert at 80% of the cap.
  * No op-differentiated tiers: the meter prices input bytes, not the
- * operation. Lab Pass carries NO included GB (compression is out of the
- * bundle); retired gc-* SKUs fall back to the unpaid free cap.
+ * operation. Slid Phi Labs does not offer hosted compression, and there is
+ * no compression plan, seat, or SKU on this meter.
  */
 export const FREE_GB = 1;
 export const FREE_WINDOW_HOURS = null;
@@ -17,20 +16,16 @@ export const FREE_WINDOW = "lifetime-per-address";
 export const CENTS_PER_GB = 25;
 export const BULK_CENTS_PER_GB = 20;
 export const BULK_AFTER_PAID_GB = 100;
-export const PRO_CENTS_PER_GB = 20;
-export const PRO_INCLUDED_GB = 100;
 export const MIN_PAID_CENTS = 25;
 export const MAX_BYTES = 1024 * 1024 * 1024 * 1024;
 export const MAX_CENTS = 1_000_000;
 export const DEFAULT_CAP_CENTS = 2500;
 export const ALERT_FRACTION = 0.8;
 
-/** Included GB by plan SKU. Pro seats reset monthly; the free cap is lifetime-per-IP. Lab Pass and retired SKUs: free cap only. */
+/** Included GB by SKU. The free cap is lifetime-per-IP; every SKU draws the same cap. */
 export const INCLUDED_GB = Object.freeze({
   "": FREE_GB,
   env: FREE_GB,
-  "pcc-pro": PRO_INCLUDED_GB,
-  "pcc-pro-year": PRO_INCLUDED_GB,
   suite: FREE_GB,
 });
 
@@ -40,20 +35,14 @@ export function includedBytesForSku(sku) {
   return Math.round(gb * 1024 * 1024 * 1024);
 }
 
-export function rateCentsPerGbForSku(sku) {
-  const k = String(sku || "").toLowerCase();
-  if (k === "pcc-pro" || k === "pcc-pro-year") return PRO_CENTS_PER_GB;
+export function rateCentsPerGbForSku() {
   return CENTS_PER_GB;
 }
 
-export function usageFeeCents(billableBytes, sku = "") {
+export function usageFeeCents(billableBytes) {
   const b = Math.max(0, Number(billableBytes) || 0);
   if (b <= 0) return 0;
   const gb = b / (1024 * 1024 * 1024);
-  const k = String(sku || "").toLowerCase();
-  if (k === "pcc-pro" || k === "pcc-pro-year") {
-    return Math.round(gb * PRO_CENTS_PER_GB);
-  }
   if (gb <= BULK_AFTER_PAID_GB) return Math.round(gb * CENTS_PER_GB);
   return Math.round(
     BULK_AFTER_PAID_GB * CENTS_PER_GB + (gb - BULK_AFTER_PAID_GB) * BULK_CENTS_PER_GB,
@@ -87,7 +76,7 @@ export function computeQuote({
   const used = Math.max(0, Number(used_bytes) || 0);
   const operation = typeof op === "string" && op ? op : "compress";
   const included = includedBytesForSku(sku);
-  const rate = rateCentsPerGbForSku(sku);
+  const rate = rateCentsPerGbForSku();
   const free_left = Math.max(0, included - used);
   const billable = Math.max(0, b - free_left);
   const free = billable <= 0;
@@ -97,7 +86,6 @@ export function computeQuote({
     included_gb: included / (1024 * 1024 * 1024),
     usd_per_gb: CENTS_PER_GB / 100,
     usd_per_gb_bulk: BULK_CENTS_PER_GB / 100,
-    pro_usd_per_gb: PRO_CENTS_PER_GB / 100,
     applied_usd_per_gb: rate / 100,
     min_paid_usd: MIN_PAID_CENTS / 100,
     window: FREE_WINDOW,
@@ -105,7 +93,7 @@ export function computeQuote({
     alert_fraction: ALERT_FRACTION,
     alert_at_cents: Math.round(DEFAULT_CAP_CENTS * ALERT_FRACTION),
   };
-  const plain_free = `First ${FREE_GB} GB free once per address (lifetime, no monthly reset). Then $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB after ${BULK_AFTER_PAID_GB} paid GB). Min $${(MIN_PAID_CENTS / 100).toFixed(2)}. Pro plan: 100 GB included, then $${(PRO_CENTS_PER_GB / 100).toFixed(2)}/GB.`;
+  const plain_free = `First ${FREE_GB} GB free once per address (lifetime, no monthly reset). Then $${(CENTS_PER_GB / 100).toFixed(2)}/GB (bulk $${(BULK_CENTS_PER_GB / 100).toFixed(2)}/GB after ${BULK_AFTER_PAID_GB} paid GB). Min $${(MIN_PAID_CENTS / 100).toFixed(2)}.`;
   if (free) {
     return {
       ok: true,
@@ -131,7 +119,7 @@ export function computeQuote({
       },
     };
   }
-  const usage = usageFeeCents(billable, sku);
+  const usage = usageFeeCents(billable);
   const cents = Math.min(MAX_CENTS, Math.max(MIN_PAID_CENTS, usage));
   return {
     ok: true,
@@ -161,6 +149,6 @@ export function computeQuote({
 export const PRICING_EXAMPLES = [
   { gb: 1, label: "1 GB", approx: "$0" },
   { gb: 10, label: "10 GB", approx: "quote" },
-  { gb: 20, label: "20 GB on Pro", approx: "quote" },
-  { gb: 120, label: "120 GB on Pro", approx: "quote" },
+  { gb: 20, label: "20 GB", approx: "quote" },
+  { gb: 120, label: "120 GB", approx: "quote" },
 ];

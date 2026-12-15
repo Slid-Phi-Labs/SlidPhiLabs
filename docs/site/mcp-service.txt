@@ -8,8 +8,7 @@ Transport: Streamable HTTP | authentication optional.
 Rate limits are not published in this tree - do not quote a per-minute or per-hour number.
 
 Hosted tools on /mcp (from api/mcp.js in this tree):
-  spl_discover, spl_lab_auth, spl_signup, spl_agent_key, spl_catalog, spl_quote,
-  spl_compress, spl_decompress, spl_zip, spl_unzip,
+  spl_discover, spl_lab_auth, spl_signup, spl_agent_key, spl_catalog,
   spl_warrant_issue, spl_warrant_verify, spl_warrant_receipt, spl_warrant_reserve,
   spl_warrant_release, cuni_bank.
 Catalog lookup tools on /mcp (from api/lib/mcp-catalogs.mjs):

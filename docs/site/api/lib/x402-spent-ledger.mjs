@@ -2,7 +2,7 @@
  * Global x402 spent-tx ledger (consume-once).
  *
  * Same Solana signature / Base txHash cannot mint a second order or suite job
- * across /api/x402-products and /api/x402-suite. Durable on the Fly volume
+ * across /api/x402-products and /api/payment-gateway. Durable on the Fly volume
  * (AUTH_DIR=/data) via exclusive-create files - one file per spent proof.
  *
  * Skip keys: empty, "dev-bypass" (X402_DEV_BYPASS rail).
@@ -136,7 +136,7 @@ export function alreadyUsedResponse(prior, requirements = null) {
     error: "Payment already used",
     reason: "already_used",
     detail:
-      "This txHash/signature was already consumed on an earlier x402 call (global ledger across /api/x402-products and /api/x402-suite).",
+      "This txHash/signature was already consumed on an earlier x402 call (global ledger across /api/x402-products and /api/payment-gateway).",
     prior: prior
       ? {
           endpoint: prior.endpoint || null,

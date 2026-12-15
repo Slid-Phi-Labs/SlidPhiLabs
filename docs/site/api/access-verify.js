@@ -285,28 +285,6 @@ const SEATS = {
     includes: ["Chamber", "Rider Solo", "PSI Meter 1 seat", "Warrant add-on"],
     does_not_include: ["PCC / compression", "Agent-Rider", "engine source"],
   },
-  "pcc-pro": {
-    name: "PCC Pro | monthly",
-    list_usd: 25,
-    unit: "calendar month",
-    valid_days: 30,
-    amount_cents: 2500,
-    product: "pcc",
-    stack: "pcc",
-    includes: ["PCC: Mosaic, lossless compression codec and research from Slid Phi Labs."],
-    does_not_include: ["engine source", "Chamber", "Agent-Rider"],
-  },
-  "pcc-pro-year": {
-    name: "PCC Pro | 12 months prepaid",
-    list_usd: 250,
-    unit: "calendar year",
-    valid_days: 365,
-    amount_cents: 25000,
-    product: "pcc",
-    stack: "pcc",
-    includes: ["PCC: Mosaic, lossless compression codec and research from Slid Phi Labs."],
-    does_not_include: ["engine source", "Chamber", "Agent-Rider"],
-  },
   "psi-meter": {
     name: "PSI Meter, monthly spend log",
     list_usd: 79,
@@ -936,8 +914,8 @@ export function buildDeliverable({ paid, sku, sessionId, email, amountTotal, cur
         {
           n: 2,
           title: "PCC: Mosaic",
-          href: "/pay?sku=pcc-pro",
-          detail: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
+          href: "/pcc",
+          detail: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. Ships as a local codec.",
         },
       ],
       next: "Download entitlement JSON, then consider a TRU8 or Chamber plan.",
@@ -1230,7 +1208,7 @@ export default async function handler(req, res) {
     if (!priceGate.ok) sku = "";
     // M1: retired SKUs carry amount_cents 0 in the catalog and can never
     // pass the price check above — but the catalog names a live successor
-    // for them (gc-year -> pcc-pro-year, chamber-day -> chamber-month).
+    // for them (chamber-day -> chamber-month).
     // A legacy buyer who paid the successor's price keeps the successor
     // seat; a 50-cent payment still grants nothing.
     if (!sku && productHint) {

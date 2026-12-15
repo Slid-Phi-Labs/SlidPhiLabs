@@ -6,15 +6,10 @@
 import { signup, login, issueAgentKey } from "./lib/lab-auth.mjs";
 import { logInternal } from "./lib/http-fail.mjs";
 import { catalogTools, dispatchCatalog } from "./lib/mcp-catalogs.mjs";
-import { computeQuote } from "./suite-pricing.js";
 import { issueWarrant, verifyWarrant, fileReceipt, reserveWarrant, releaseReservation, revokeWarrant, productCard as warrantCard } from "./lib/warrant.mjs";
 import { AGENTIC_TOOLS, dispatchAgentic } from "./lib/agentic-platform.mjs";
 import { searchTavily } from "./lib/tavily.mjs";
-import { encodeHosted, decodeFrame } from "./lib/specialist.mjs";
-import { runHostedEncode } from "./lib/hosted-job.mjs";
 import { sealEnvelope, openEnvelope } from "./lib/chamber-seal.mjs";
-import { packArchive, crc32 } from "./lib/pccz.mjs";
-import { unpackMembers } from "./archive.js";
 import { CUNI_TOOLS, cuniVerb, dispatchCuni } from "./lib/cuni-calls.mjs";
 import {
   CALL_TOOLS,
@@ -78,73 +73,6 @@ export const COMMERCE = [
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   },
   { name: "spl_catalog", description: "List the standing SKUs agents can buy via x402 (live product list from /v1/x402-products; pay Solana or Base USDC, retry with X-PAYMENT). Read-only; returns current prices and payment rails. Takes no arguments. Use for live purchase options; use sku_search and sku_get for the catalog's price notes and links.", annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true } },
-  {
-    name: "spl_compress",
-    description: "Compress bytes with PCC and sibling codecs. Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation - nothing is stored. A paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
-    inputSchema: {
-      type: "object",
-      properties: { data_b64: { type: "string", description: "Base64-encoded bytes to compress. Must be valid base64." } },
-      required: ["data_b64"],
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
-  },
-  {
-    name: "spl_decompress",
-    description: "Restore bytes packed by spl_compress. Accepts the base64 packed output; returns the original bytes as base64 plus their length. Read-only computation - nothing is stored. Use only on output from spl_compress; use spl_unzip for .pcc archives.",
-    inputSchema: {
-      type: "object",
-      properties: { packed_b64: { type: "string", description: "Base64-encoded packed bytes previously returned by spl_compress." } },
-      required: ["packed_b64"],
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
-  },
-  {
-    name: "spl_zip",
-    description: "Pack files into a .pcc archive (the lab's zip). Each file is compressed with PCC; returns the archive as base64 plus packed size and member count. Read-only computation - nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        files: {
-          type: "array",
-          description: "Files to pack. Each item: path (archive path), data_b64 (base64 file bytes; omit for directories), dir (true for a directory entry).",
-          items: {
-            type: "object",
-            properties: {
-              path: { type: "string", description: "Path inside the archive, e.g. notes/readme.txt." },
-              data_b64: { type: "string", description: "Base64-encoded file bytes. Omit for directory entries." },
-              dir: { type: "boolean", description: "True when this entry is a directory (no bytes). Defaults to false." },
-            },
-          },
-        },
-      },
-      required: ["files"],
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
-  },
-  {
-    name: "spl_unzip",
-    description: "Restore files from a .pcc archive made by spl_zip. Accepts the archive as base64; returns each file with path and base64 bytes plus the member count. Read-only computation - nothing is stored. Use only on .pcc archives; use spl_decompress for single blobs from spl_compress.",
-    inputSchema: {
-      type: "object",
-      properties: { packed_b64: { type: "string", description: "Base64-encoded .pcc archive previously returned by spl_zip." } },
-      required: ["packed_b64"],
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
-  },
-  {
-    name: "spl_quote",
-    description: "Quote a PCC job before running it: price in USD for the given byte count, product, and operation. Read-only and free; returns the quote without charging or reserving anything. Use before spl_compress on large inputs; use spl_catalog for standing SKUs.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        bytes: { type: "number", description: "Payload bytes." },
-        product: { type: "string", description: "Product to price: auto, zrw, blackjack, shard-zip, shard-tsdb, or slid-phi. Defaults to auto." },
-        op: { type: "string", description: "Operation: compress, decompress, or roundtrip. Defaults to compress." },
-        dataClass: { type: "string", description: "Data class of the payload (e.g. text, logs, json) when known; used to pick the best product. Defaults to unknown." },
-      },
-    },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-  },
   {
     name: "spl_research",
     description:
@@ -338,46 +266,6 @@ async function callTool(name, args = {}, req) {
   }
   if (name === "open") return openEnvelope(args.envelope, { keyHex: String(args.key_hex || args.keyHex || "") });
   if (name === "warrant_revoke") return revokeWarrant(String(args.warrant || args.token || ""));
-  if (name === "spl_compress") {
-    const raw = Buffer.from(String(args.data_b64 || ""), "base64");
-    const job = await runHostedEncode(req || { headers: {} }, raw);
-    return { status: job.status, ...job.body };
-  }
-  if (name === "spl_decompress") {
-    const packed = Buffer.from(String(args.packed_b64 || ""), "base64");
-    const raw = await decodeFrame(packed);
-    return { ok: true, raw_b64: raw.toString("base64"), raw_bytes: raw.length };
-  }
-  if (name === "spl_zip") {
-    const files = Array.isArray(args.files) ? args.files : [];
-    const entries = [];
-    for (const f of files) {
-      const dir = Boolean(f.dir);
-      const raw = dir ? Buffer.alloc(0) : Buffer.from(String(f.data_b64 || ""), "base64");
-      let packed = raw;
-      let stored = true;
-      if (!dir && raw.length) {
-        const j = await encodeHosted(raw);
-        packed = Buffer.from(j.packed_b64, "base64");
-        stored = false;
-      }
-      entries.push({
-        name: f.path || f.name,
-        packed,
-        rawLen: raw.length,
-        crc32: crc32(raw),
-        stored,
-        dir,
-      });
-    }
-    const archive = packArchive(entries);
-    return { ok: true, ext: ".pcc", packed_b64: archive.toString("base64"), packed_bytes: archive.length, members: entries.length };
-  }
-  if (name === "spl_unzip") {
-    const packed = Buffer.from(String(args.packed_b64 || ""), "base64");
-    const files = await unpackMembers(packed);
-    return { ok: true, ext: ".pcc", files, members: files.length };
-  }
   if (cuniVerb(name)) {
     return dispatchCuni(name, args);
   }
@@ -385,7 +273,7 @@ async function callTool(name, args = {}, req) {
     const products = await dispatchProductTool("spl_products", {});
     return {
       lead_product: "arn",
-      cash_product: "pcc-pro",
+      cash_product: "chamber-month",
       lead_order: ["arn", "cuni"],
       arn: "https://spl-arn.fly.dev/",
       studio: "https://spl-cuni-studio.fly.dev/",
@@ -423,14 +311,6 @@ async function callTool(name, args = {}, req) {
   if (name === "spl_catalog") {
     const r = await fetch(SITE + "/api/x402-products", { signal: AbortSignal.timeout(12000) });
     return r.json();
-  }
-  if (name === "spl_quote") {
-    return computeQuote({
-      product: args.product || "auto",
-      dataClass: args.dataClass || args.data_class || "unknown",
-      op: args.op || "compress",
-      bytes: args.bytes || 0,
-    });
   }
   if (name === "spl_research") {
     return searchTavily({
@@ -481,10 +361,7 @@ async function callTool(name, args = {}, req) {
     return dispatchAgentic(name, args);
   }
   if (isProductTool(name)) {
-    return dispatchProductTool(name, args, req, {
-      compress: (a, r) => callTool("spl_compress", a, r),
-      decompress: (a, r) => callTool("spl_decompress", a, r),
-    });
+    return dispatchProductTool(name, args, req);
   }
   throw new Error("Unknown tool: " + name);
 }

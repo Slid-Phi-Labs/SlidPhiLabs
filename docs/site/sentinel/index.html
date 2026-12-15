@@ -56,7 +56,7 @@
     <p>The measured record is <a href="/sentinel/process.json">/sentinel/process.json</a>. Run the same checks on the host you are copying. A step that does not match is a failed process.</p>
     <ol>
       <li>GET /healthz. Require pq_sentinels true, TRAFFIC and EDGE, and module_certificate null.</li>
-      <li>POST /api/compress with a tiny body and no key. Require 402 tool_called_only. A 403 on this path means the meter was closed. That failed deploy 49019657881.</li>
+      <li>POST /api/compress with a tiny body. Require 410 gone. A 403 on this path means a credential door was placed on a public path. That failed deploy 49019657881.</li>
       <li>POST /api/pcc with no credential. Require 403 rider_credential_required.</li>
       <li>GET /mcp and GET /pay. Require 200.</li>
       <li>GET /api/sentinel-demo. Require ok true and held equal to probes.</li>
@@ -73,7 +73,7 @@
         </thead>
         <tbody>
           <tr><td>Smoke on www and on spl-slidphilabs.fly.dev</td><td>pass</td></tr>
-          <tr><td>POST /api/compress</td><td>402 tool_called_only</td></tr>
+          <tr><td>POST /api/compress</td><td>410 gone</td></tr>
           <tr><td>POST /api/pcc with no credential</td><td>403</td></tr>
           <tr><td>GET /mcp and GET /pay</td><td>200</td></tr>
           <tr><td>Red probe, 11 of 11</td><td>pass</td></tr>

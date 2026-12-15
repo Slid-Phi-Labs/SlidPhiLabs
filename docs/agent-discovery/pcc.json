@@ -1,13 +1,9 @@
 {
   "id": "pcc",
   "name": "PCC",
-  "job": "Lossless compress / decompress codec and research.",
+  "job": "Lossless compression codec and research. Ships as a local codec.",
   "human": "https://www.slidphilabs.com/pcc",
-  "api": {
-    "compress": "POST https://www.slidphilabs.com/api/compress",
-    "decompress": "POST https://www.slidphilabs.com/api/decompress"
-  },
-  "mcp_tool": "spl_compress",
-  "price": { "day_usd": 9, "month_usd": 49, "year_usd": 490, "first_gb_free": 2, "then_per_gb_usd": 0.08 },
-  "agent": { "pay": "x402 sku on /api/x402-products" }
+  "agent": {
+    "pay": "x402 sku on /api/x402-products"
+  }
 }

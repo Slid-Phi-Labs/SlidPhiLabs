@@ -37,7 +37,7 @@ Prices below match https://www.slidphilabs.com/pricing.json as of 2026-12-02. If
 | **TRUSTREAM** | The same compression, for live logs and streams. | Part of PCC: Mosaic |
 | **pulsar** | Free GPLv3 compressor you run yourself (binary and source). | Free | $490/yr to embed in a closed product |
 
-The free gigabyte for compression is once per address, for life. It does not reset each month. Compare plans: https://www.slidphilabs.com/compare
+Compare plans: https://www.slidphilabs.com/compare
 
 ## npm
 

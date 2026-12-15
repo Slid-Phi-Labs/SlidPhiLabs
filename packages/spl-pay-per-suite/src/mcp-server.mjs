@@ -3,14 +3,12 @@
  * SPL Pay Per Suite - MCP server (stdio JSON-RPC / tools-list style)
  *
  * Tools:
- *   spl_pps_quote
- *   spl_pps_checkout
- *   spl_pps_submit_job
- *   spl_pps_classify
+ *   cuni_bank and the CuNi tools
+ *   spl_lab_auth
  *   spl_pps_info
  *   spl_pps_x402_info
- *   spl_pps_x402_requirements
- *   spl_pps_x402_submit
+ *   spl_pps_x402_catalog
+ *   spl_pps_x402_buy
  *
  * Env:
  *   SPL_PPS_API, SPL_PPS_SITE, SPL_PPS_PAYMENT_LINK, X402_DEV_BYPASS
@@ -27,36 +25,17 @@ import {
   dispatchPublic,
 } from "./call-doors.mjs";
 import {
-  computeQuote,
-  classifyBytes,
-  createCheckout,
-  submitJob,
-  quoteRemote,
   agentDiscovery,
   x402Catalog,
-  x402ProductRequirements,
   x402BuyProduct,
-  x402Requirements,
-  x402SubmitJob,
-  X402_SUITE_URL,
   X402_PRODUCTS_URL,
   SERVICE_NAME,
   SITE_PPS,
   STRIPE_PAYMENT_LINK,
-  compress,
-  decompress,
-  zip,
-  unzip,
-  PRODUCT_BASE,
-  DATA_MULT,
-  OP_MULT,
-  FREE_BYTES,
-  MIN_PAID_CENTS,
-  SUITE_PRICING,
 } from "./index.mjs";
 
 const SUITE_LINE =
-  "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.";
+  "Slid Phi Labs: CuNi, Agent^Rider, Quikgater, and licenses. PCC ships as a local codec.";
 
 const TOOLS = [
   {
@@ -76,25 +55,6 @@ const TOOLS = [
   ...CUNI_TOOLS,
   ...CALL_TOOLS,
   {
-    name: "spl_compress",
-    description:
-      "Lossless compression with PCC. Every dual-licensed pathway. Args: data_b64. Returns packed_b64.",
-    inputSchema: {
-      type: "object",
-      properties: { data_b64: { type: "string", description: "Base64 of the file to shrink" } },
-      required: ["data_b64"],
-    },
-  },
-  {
-    name: "spl_decompress",
-    description: "Restore a file packed by spl_compress. Args: packed_b64. Returns raw_b64.",
-    inputSchema: {
-      type: "object",
-      properties: { packed_b64: { type: "string" } },
-      required: ["packed_b64"],
-    },
-  },
-  {
     name: "spl_lab_auth",
     description:
       "One lab account for every Slid Phi product. POST https://www.slidphilabs.com/api/auth {action:signup|login,email,password,name}. Then open CuNi, Rider, Chamber with the token. Humans: /signup /login /account.",
@@ -105,32 +65,32 @@ const TOOLS = [
     description:
       "SPL Pay Per Suite overview: " +
       SUITE_LINE +
-      " Stripe (humans) + x402 (agents). Seats: Chamber $20/$200 | PCC Pro $25/$250 | Rider Solo $12 Team $49 Fleet $199 | Lab Pass $899 | consulting $350.",
+      " Stripe (humans) + x402 (agents). Seats: Chamber $20/$200 | Rider Solo $12 Team $49 Fleet $199 | Lab Pass $899 | consulting $350.",
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "spl_pps_x402_info",
     description:
-      "Agentic commerce discovery: standing product catalog + PCC jobs, headers, flow. Stripe remains for humans.",
+      "Agentic commerce discovery: standing product catalog, headers, flow. Stripe remains for humans.",
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "spl_pps_x402_catalog",
     description:
-      "List standing Slid Phi Labs seats agents can buy via x402 (Chamber, PCC, Rider, Lab Pass, consulting). Suite jobs are separate.",
+      "List standing Slid Phi Labs seats agents can buy via x402 (Chamber, Rider, Lab Pass, consulting).",
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "spl_pps_x402_buy",
     description:
-      "Buy a standing license product via x402. Without paymentHeader -> returns 402 requirements. With paymentHeader (or devBypass) -> order_id + access_url. Not for suite jobs - use spl_pps_x402_submit.",
+      "Buy a standing license product via x402. Without paymentHeader -> returns 402 requirements. With paymentHeader (or devBypass) -> order_id + access_url.",
     inputSchema: {
       type: "object",
       properties: {
         sku: {
           type: "string",
           description:
-            "any catalog SKU: PCC Pro $25/mo $250/yr, Rider Solo $12 Team $49 Fleet $199, Lab Pass $899, TNSSRC grant $369, unified grant $490, consulting $350 (see spl_pps_x402_catalog)",
+            "any catalog SKU: Rider Solo $12 Team $49 Fleet $199, Lab Pass $899, TNSSRC grant $369, unified grant $490, consulting $350 (see spl_pps_x402_catalog)",
         },
         email: { type: "string" },
         note: { type: "string" },
@@ -138,124 +98,6 @@ const TOOLS = [
         devBypass: { type: "boolean" },
       },
       required: ["sku"],
-    },
-  },
-  {
-    name: "spl_pps_x402_requirements",
-    description:
-      "Probe POST /api/x402-suite. Payment, when required, answers 402 with accepts[].",
-    inputSchema: {
-      type: "object",
-      properties: {
-        product: { type: "string" },
-        dataClass: { type: "string" },
-        op: { type: "string" },
-        bytes: {
-          type: "number",
-          description: "Payload bytes",
-        },
-        email: { type: "string" },
-        note: { type: "string" },
-      },
-    },
-  },
-  {
-    name: "spl_pps_x402_submit",
-    description:
-      "Submit a suite job via x402. If payment is required, pass paymentHeader after paying, or devBypass for staging.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        product: { type: "string" },
-        dataClass: { type: "string" },
-        op: { type: "string" },
-        bytes: { type: "number" },
-        email: { type: "string" },
-        note: { type: "string" },
-        fileName: { type: "string" },
-        paymentHeader: {
-          type: "string",
-          description: "Base64 X-PAYMENT proof (only if payment is required)",
-        },
-        devBypass: { type: "boolean", description: "Staging only if server allows" },
-      },
-    },
-  },
-  {
-    name: "spl_pps_quote",
-    description:
-      "Instant quote for a PCC job. Inputs: product, dataClass, op, bytes.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        product: {
-          type: "string",
-          description: "auto | zrw | cddg-split | blackjack | shard-zip | shard-tsdb | slid-phi",
-        },
-        dataClass: {
-          type: "string",
-          description:
-            "zeros | ramp | walk | mixed_ints | timeseries | json_series | binary | unknown",
-        },
-        op: { type: "string", description: "compress | decompress | roundtrip" },
-        bytes: {
-          type: "number",
-          description: "Payload size in bytes",
-        },
-        remote: { type: "boolean", description: "If true, use live site API" },
-      },
-    },
-  },
-  {
-    name: "spl_pps_checkout",
-    description:
-      "Checkout for a suite quote. Returns Stripe Checkout URL when payment is due.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        product: { type: "string" },
-        dataClass: { type: "string" },
-        op: { type: "string" },
-        bytes: { type: "number" },
-        email: { type: "string" },
-      },
-    },
-  },
-  {
-    name: "spl_pps_submit_job",
-    description:
-      "Submit a Pay Per Suite job. Lab runs best tool and emails results. Requires email.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        email: { type: "string" },
-        product: { type: "string" },
-        dataClass: { type: "string" },
-        op: { type: "string" },
-        bytes: { type: "number" },
-        amount_display: { type: "string" },
-        tool: { type: "string" },
-        fileName: { type: "string" },
-        paidConfirm: { type: "boolean" },
-        note: { type: "string" },
-        sampleHint: { type: "string" },
-      },
-      required: ["email"],
-    },
-  },
-  {
-    name: "spl_pps_classify",
-    description:
-      "Classify a base64 sample (first few KB) into a data class and recommended tool. No proprietary encode.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        sample_base64: {
-          type: "string",
-          description: "Base64 of file head (≤8KB recommended)",
-        },
-      },
-      required: ["sample_base64"],
     },
   },
 ];
@@ -287,42 +129,6 @@ async function callTool(name, args = {}) {
     case "ship":
     case "parity":
       return dispatchCuni(name, args);
-    case "spl_compress": {
-      const raw = Buffer.from(String(args.data_b64 || ""), "base64");
-      const j = await compress(raw, { apiKey: args.api_key || args.apiKey });
-      return { ok: true, packed_b64: j.packed_b64, packed_bytes: j.packed_bytes, raw_bytes: j.raw_bytes, method: j.method };
-    }
-    case "spl_decompress": {
-      const j = await decompress({ packed_b64: args.packed_b64 }, { apiKey: args.api_key || args.apiKey });
-      return { ok: true, raw_b64: j.raw_b64, raw_bytes: j.raw_bytes };
-    }
-    case "spl_zip": {
-      const files = (Array.isArray(args.files) ? args.files : []).map((f) => ({
-        path: f.path || f.name,
-        dir: Boolean(f.dir),
-        data: f.dir ? Buffer.alloc(0) : Buffer.from(String(f.data_b64 || ""), "base64"),
-      }));
-      const j = await zip(files, { apiKey: args.api_key || args.apiKey });
-      return { ok: true, ext: j.ext, packed_b64: j.packed_b64, members: j.members };
-    }
-    case "spl_unzip": {
-      const packed = Buffer.from(String(args.packed_b64 || ""), "base64");
-      const j = await unzip(packed, { apiKey: args.api_key || args.apiKey });
-      return {
-        ok: true,
-        ext: ".pcc",
-        members: j.files.length,
-        files: j.files.map((f) => ({ path: f.path, dir: f.dir, data_b64: f.data.toString("base64") })),
-      };
-    }
-    case "spl_quote": {
-      return computeQuote({
-        product: args.product || "auto",
-        dataClass: args.dataClass || args.data_class || "unknown",
-        op: args.op || "compress",
-        bytes: args.bytes || 0,
-      });
-    }
     case "spl_lab_auth":
       return {
         signup: "https://www.slidphilabs.com/signup",
@@ -330,19 +136,16 @@ async function callTool(name, args = {}) {
         account: "https://www.slidphilabs.com/account",
         api: "POST https://www.slidphilabs.com/api/auth",
         body: { action: "signup|login", email: "", password: "", name: "" },
-        lead_product: "pcc",
+        lead_product: "cuni",
         cash_product: "gc-year",
       };
     case "spl_pps_info":
       return {
         service: SERVICE_NAME,
         site: SITE_PPS,
-        pricing: { ...SUITE_PRICING, free_cap_bytes: FREE_BYTES, min_paid_cents: MIN_PAID_CENTS },
         standing_skus_usd: {
           "chamber-month": 20,
           "chamber-year": 200,
-          "pcc-pro": 25,
-          "pcc-pro-year": 250,
           "rider-solo": 12,
           "rider-team": 49,
           "rider-fleet": 199,
@@ -360,13 +163,9 @@ async function callTool(name, args = {}) {
         catalog: X402_PRODUCTS_URL,
         pay_human: STRIPE_PAYMENT_LINK,
         pay_agent_products: X402_PRODUCTS_URL,
-        pay_agent_jobs: X402_SUITE_URL,
         rails: { human: "stripe", agent: "x402" },
-        suite_tools: Object.keys(PRODUCT_BASE),
-        data_classes: Object.keys(DATA_MULT),
-        ops: Object.keys(OP_MULT),
         npm: "spl-pay-per-suite",
-        cli: "npx spl-pay-per-suite quote|pay|job|x402|catalog|buy",
+        cli: "npx spl-pay-per-suite x402|catalog|buy|mcp",
         discovery: "https://www.slidphilabs.com/api/agent",
         pay_ui: "https://www.slidphilabs.com/pay",
         canonical_doc: "docs/NPM_PRICING.md",
@@ -391,40 +190,6 @@ async function callTool(name, args = {}) {
         }
         throw e;
       }
-    }
-    case "spl_pps_x402_requirements":
-      return x402Requirements({
-        product: args.product || "auto",
-        dataClass: args.dataClass || args.data_class || "unknown",
-        op: args.op || "compress",
-        bytes: args.bytes || 0,
-        email: args.email || "",
-        note: args.note || "",
-      });
-    case "spl_pps_x402_submit":
-      return x402SubmitJob(args);
-    case "spl_pps_quote": {
-      const opts = {
-        product: args.product || "auto",
-        dataClass: args.dataClass || args.data_class || "unknown",
-        op: args.op || "compress",
-        bytes: args.bytes || 0,
-      };
-      return args.remote ? await quoteRemote(opts) : computeQuote(opts);
-    }
-    case "spl_pps_checkout":
-      return createCheckout({
-        product: args.product || "auto",
-        dataClass: args.dataClass || args.data_class || "unknown",
-        op: args.op || "compress",
-        bytes: args.bytes || 0,
-        email: args.email || "",
-      });
-    case "spl_pps_submit_job":
-      return submitJob(args);
-    case "spl_pps_classify": {
-      const raw = Buffer.from(String(args.sample_base64 || ""), "base64");
-      return { service: SERVICE_NAME, ...classifyBytes(raw), bytes_sampled: raw.length };
     }
     default:
       throw new Error(`Unknown tool: ${name}`);

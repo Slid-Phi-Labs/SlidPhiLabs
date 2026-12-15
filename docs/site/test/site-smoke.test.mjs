@@ -13,7 +13,7 @@ test("v1 warrant paths rewrite to api handlers", () => {
 
 test("unknown paths and tools are refused without network", () => {
   assert.equal(siteRewrite("/nope-xyz"), null);
-  assert.equal(aliasTool("compress"), "spl_compress");
+  assert.equal(aliasTool("compress"), null);
   assert.equal(aliasTool("bogus-tool"), null);
 });
 

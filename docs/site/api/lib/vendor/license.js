@@ -13,6 +13,7 @@ import { join } from "node:path";
 
 export const Tiers = Object.freeze({
   BOX: "black-box-24h",
+  // Stored tier ids keep the legacy value so existing license files still parse.
   GATE: "pcc-pro-year",
   TRU8: "pcc-pro-year",
   CHAMBER: "chamber-year",
@@ -22,15 +23,15 @@ export const Tiers = Object.freeze({
 export const FREE_LICENSE_CAP = Infinity;
 export const BOX_MS = 24 * 3600 * 1000;
 export const BUY = {
-  pcc_pro_year: "https://www.slidphilabs.com/pay?sku=pcc-pro-year",
+  unified_grant: "https://www.slidphilabs.com/pay?sku=unified-grant",
   chamber_year: "https://www.slidphilabs.com/pay?sku=chamber-year",
   lab_pass: "https://www.slidphilabs.com/pay?sku=lab-pass",
 };
 
 export const LIMITS = Object.freeze({
   [Tiers.BOX]: { label: "24h try", priceUsd: 0, buyUrl: BUY.lab_pass },
-  [Tiers.GATE]: { label: "PCC Pro year", priceUsd: 250, buyUrl: BUY.pcc_pro_year },
-  [Tiers.TRU8]: { label: "PCC Pro year", priceUsd: 250, buyUrl: BUY.pcc_pro_year },
+  [Tiers.GATE]: { label: "Unified grant year", priceUsd: 490, buyUrl: BUY.unified_grant },
+  [Tiers.TRU8]: { label: "Unified grant year", priceUsd: 490, buyUrl: BUY.unified_grant },
   [Tiers.CHAMBER]: { label: "Chamber year license", priceUsd: 200, buyUrl: BUY.chamber_year },
   [Tiers.LAB]: { label: "Lab Pass Year", priceUsd: 495, buyUrl: BUY.lab_pass },
 });
@@ -93,7 +94,7 @@ export function assertLicense(_opts = {}) {
   const box = openLocalBox();
   if (box.open) return true;
   throw new Error(
-    `black box closed — buy a seat. Lab Pass $899 ${BUY.lab_pass} · PCC Pro $25/mo https://www.slidphilabs.com/pay?sku=pcc-pro`,
+    `black box closed — buy a seat. Lab Pass $899 ${BUY.lab_pass} · Unified grant $490 ${BUY.unified_grant}`,
   );
 }
 

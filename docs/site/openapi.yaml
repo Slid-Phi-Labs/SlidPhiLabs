@@ -300,66 +300,6 @@ paths:
           description: Payment required - pay accepts[] then retry with X-PAYMENT
         "200":
           description: Paid - order_id + access_url
-  /api/x402-suite:
-    post:
-      tags: [commerce]
-      summary: Metered suite compression job (x402)
-      operationId: suiteJob
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                product:
-                  type: string
-                  example: auto
-                dataClass:
-                  type: string
-                  example: zeros
-                op:
-                  type: string
-                  example: compress
-                bytes:
-                  type: integer
-                  example: 1048576
-                email:
-                  type: string
-      responses:
-        "402":
-          description: Pay metered quote
-        "200":
-          description: job_id issued
-  /v1/x402-suite:
-    post:
-      tags: [commerce]
-      summary: Metered suite compression job (x402)
-      operationId: suiteJob
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                product:
-                  type: string
-                  example: auto
-                dataClass:
-                  type: string
-                  example: zeros
-                op:
-                  type: string
-                  example: compress
-                bytes:
-                  type: integer
-                  example: 1048576
-                email:
-                  type: string
-      responses:
-        "402":
-          description: Pay metered quote
-        "200":
-          description: job_id issued
   /api/checkout:
     post:
       tags: [commerce]
@@ -402,44 +342,6 @@ paths:
       responses:
         "200":
           description: Checkout session or next-step response
-  /api/compress:
-    post:
-      tags: [compression]
-      summary: Lossless compression with PCC
-      operationId: hostedCompress
-      description: Authorization or an applicable paid access boundary is required.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: Compression result with recovery information
-        "401":
-          description: Authentication required
-        "402":
-          description: Applicable payment or access boundary
-  /v1/compress:
-    post:
-      tags: [compression]
-      summary: Lossless compression with PCC
-      operationId: hostedCompress
-      description: Authorization or an applicable paid access boundary is required.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: Compression result with recovery information
-        "401":
-          description: Authentication required
-        "402":
-          description: Applicable payment or access boundary
   /api/payments:
     get:
       tags: [commerce]
@@ -482,22 +384,6 @@ paths:
       responses:
         "200":
           description: Codec result
-  /api/ppp-quote:
-    post:
-      tags: [compression]
-      summary: Human/agent suite quote (metered)
-      operationId: pppQuote
-      responses:
-        "200":
-          description: Quote JSON
-  /v1/ppp-quote:
-    post:
-      tags: [compression]
-      summary: Human/agent suite quote (metered)
-      operationId: pppQuote
-      responses:
-        "200":
-          description: Quote JSON
 components:
   securitySchemes:
     x402Payment:

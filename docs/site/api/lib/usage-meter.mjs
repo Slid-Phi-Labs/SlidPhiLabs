@@ -1,7 +1,7 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * Byte counter for the hosted compressor.
- * Paid seats reset monthly. Everyone else draws a 1 GB lifetime allowance
+ * Input-byte allowance counter for the lab demo endpoints (bench, eval cards, JSON/web codec demos).
+ * Seat holders reset monthly. Everyone else draws a 1 GB lifetime allowance
  * keyed by IP (no monthly reset). Stored on the Fly volume (AUTH_DIR) so it survives restarts.
  *
  * Identity binding (anti-spoofing): the X-Forwarded-For / X-Real-IP header
@@ -348,13 +348,8 @@ export function meterSnapshot(req, extraBytes = 0) {
   };
 }
 
-const PAY_LINKS = {
-  gc_month: "https://www.slidphilabs.com/pay?sku=gc-month",
-  gc_year: "https://www.slidphilabs.com/pay?sku=gc-year",
-};
-
 /**
- * Usage gate for every hosted compression route (encode AND decode).
+ * Usage gate for the demo routes that count input bytes.
  * Returns null when the call may proceed, else { status, body } carrying
  * the 429 quota or 402 paywall envelope.
  *
@@ -375,7 +370,7 @@ export function usageGate(req, inputBytes) {
         error: "paywall",
         plain: usage.would_charge.plain,
         usage,
-        buy: { ...PAY_LINKS },
+        pricing: "https://www.slidphilabs.com/pricing",
       },
     };
   }

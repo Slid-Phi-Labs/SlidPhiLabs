@@ -139,25 +139,3 @@ test("M8: upstream responses are streamed with a cap and aborted past it", async
   assert.equal(overFallback.ok, false);
 });
 
-test("M8: handler-level — an oversized POST to /api/compress answers 413 (not 400, not a crash)", async () => {
-  process.env.X402_CLAIM_SECRET = process.env.X402_CLAIM_SECRET || "test-claim-secret-m8";
-  const handler = (await import("./compress.js")).default;
-  const chunks = Array.from({ length: 33 }, () => Buffer.alloc(1024 * 1024, 7));
-  const req = Readable.from(chunks);
-  req.method = "POST";
-  req.url = "/api/compress";
-  req.headers = { "x-api-key": "test-key-123456", "content-type": "application/octet-stream" };
-  req.body = undefined;
-  let status = 0;
-  let body = "";
-  const res = {
-    statusCode: 200,
-    headers: {},
-    setHeader(k, v) { this.headers[String(k).toLowerCase()] = String(v); },
-    end(d) { if (d !== undefined) body += String(d); },
-  };
-  await handler(req, res);
-  status = res.statusCode;
-  assert.equal(status, 413, `expected 413, got ${status}: ${body.slice(0, 200)}`);
-  assert.match(body, /body_too_large/);
-});

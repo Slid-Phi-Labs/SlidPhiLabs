@@ -71,7 +71,7 @@
           "samples": {
             "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta name=\"twitter:image\" content=\"https://www.slidphilabs.com/assets/slid-phi-labs-master.jpg\"/>\n\n<meta name=\"lab-pricing\" content=\"freemium_suite_v4_undercut\"/>\n<meta name=\"lab-eval-path\" content=\"https://www.slidphilabs.com/pps\"/>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>Agentic Minded - free sui",
             "title": "Agentic Minded - free suite under 100 GB | x402 | Slid Phi Labs",
-            "description": "Agent door: GET /api/agent, free x402-suite under 100 GB, usage rates after. License catalog. Try Gate retired.",
+            "description": "Agent door: GET /api/agent, License catalog. Try Gate retired.",
             "dual_door": {
               "human": true,
               "agent": true

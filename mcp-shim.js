@@ -4,8 +4,7 @@
  *
  * A tiny public proxy that Glama (or any MCP host) can build and start.
  * It speaks MCP over stdio and forwards tools/list + tools/call to the
- * hosted Slid Phi Labs endpoint. The encoder and all engines stay private
- * on the hosted side; this file contains no codec code.
+ * Slid Phi Labs MCP endpoint. This file contains no codec code.
  *
  * Upstream: https://www.slidphilabs.com/mcp (Streamable HTTP, auth optional)
  * Override: SLIDPHI_MCP_URL env var.

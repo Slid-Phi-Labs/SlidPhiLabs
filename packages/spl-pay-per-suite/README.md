@@ -1,6 +1,8 @@
 # spl-pay-per-suite
 
-Quote, checkout, MCP, and `compress()` / `decompress()` / `zip()` / `unzip()` for **PCC**, a lossless compression codec from Slid Phi Labs. Dual-licensed: AGPL-3.0-or-later or a paid grant.
+Standing-license catalog, x402 purchase, CuNi and Agent^Rider tools, and an MCP server for Slid Phi Labs. Dual-licensed: AGPL-3.0-or-later or a paid grant.
+
+PCC ships as a local codec. This package does not compress data and calls no compression service.
 
 Canonical catalog: [GET /api/x402-products](https://www.slidphilabs.com/api/x402-products)
 
@@ -8,21 +10,17 @@ Canonical catalog: [GET /api/x402-products](https://www.slidphilabs.com/api/x402
 
 ```bash
 npm i @slidphi/spl-pay-per-suite
-npx spl-pay-per-suite quote --bytes 500000000
+npx spl-pay-per-suite catalog
 npx -y @slidphi/spl-pay-per-suite mcp
 ```
 
 ```js
-import { compress, decompress, zip, unzip, computeQuote } from "spl-pay-per-suite";
+import { x402Catalog, agentDiscovery } from "spl-pay-per-suite";
 
-computeQuote({ bytes: 1 * 1024 ** 3 });
-const packed = await compress(Buffer.from("hello"));
-const { files } = await unzip(await zip([{ path: "a.txt", data: "hello" }]));
+const catalog = await x402Catalog();
 ```
 
-`.pcc` is our zip: many files, one container.
-
-MCP tools include `spl_compress`, `spl_decompress`, `spl_zip`, `spl_unzip`. Hosted catalog: `https://www.slidphilabs.com/mcp`.
+MCP tools include `cuni_bank`, `spl_pps_info`, `spl_pps_x402_catalog`, `spl_pps_x402_buy`. Tool catalog: `https://www.slidphilabs.com/mcp`.
 
 ## Agents: licenses
 

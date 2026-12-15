@@ -44,7 +44,7 @@ test("H5: valid claim token grants the seat; forged claim does not", () => {
   assert.equal(id.via, "seat");
   const snap = meterSnapshot({ headers: { authorization: `Bearer ${claim.token}` } }, 0);
   assert.equal(snap.identity, "paid");
-  assert.ok(snap.included_bytes >= 100 * GB, `claim seat included ${snap.included_bytes}`);
+  assert.ok(snap.included_bytes >= GB, `claim seat included ${snap.included_bytes}`);
   // Tampered claim signature: no seat.
   const parts = claim.token.split(".");
   const bad = `spl1.${parts[1]}.${"A".repeat(parts[2].length)}`;

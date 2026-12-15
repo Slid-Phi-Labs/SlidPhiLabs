@@ -17,7 +17,6 @@ process.env.ACCESS_LINK_SECRET = "test-access-link-secret-m1";
 
 const { skuPriceCheck } = await import("./access-verify.js");
 const accessVerify = (await import("./access-verify.js")).default;
-const pppCheckout = (await import("./ppp-checkout.js")).default;
 
 test("M1: skuPriceCheck refuses unpriced, retired, and not-for-sale SKUs at any amount", () => {
   // Retired gc-year (catalog amount_cents 0) — the hole: passed before.
@@ -85,29 +84,9 @@ test("M1: 50-cent session with gc-year metadata grants no seat; legacy full pric
     const legacy = await call(accessVerify, {
       method: "GET", headers: {}, query: { session: "cs_test_m1" }, url: "/api/access-verify?session=cs_test_m1",
     });
-    // Old $369 gc-year payment -> live successor pcc-pro-year ($250), not gc-year.
-    assert.equal(legacy.json.product_hint, "pcc-pro-year");
+    // PCC Pro is discontinued: a legacy gc-year payment maps to no seat.
+    assert.notEqual(legacy.json.product_hint, "pcc-pro-year");
+    assert.equal(legacy.json.deliverable?.sku, "unknown");
   } finally { globalThis.fetch = realFetch; }
 });
 
-test("M1: ppp-checkout never writes the client-chosen product into Stripe metadata", async () => {
-  const bodies = [];
-  globalThis.fetch = async (_url, opts) => {
-    bodies.push(String(opts?.body || ""));
-    return { ok: true, status: 200, json: async () => ({ id: "cs_test_ppp", url: "https://checkout.stripe.test/s/1" }) };
-  };
-  try {
-    const out = await call(pppCheckout, {
-      method: "POST",
-      headers: { host: "www.slidphilabs.com" },
-      body: { product: "gc-year", bytes: 2 * 1024 * 1024 * 1024, op: "compress" },
-      url: "/api/ppp-checkout",
-    });
-    assert.equal(out.status, 200);
-    assert.equal(out.json.mode, "checkout_session");
-    assert.ok(bodies.length >= 1, "expected a Stripe session create call");
-    const params = new URLSearchParams(bodies[0]);
-    assert.equal(params.get("metadata[product]"), "ppp");
-    assert.equal(params.get("metadata[sku]"), "ppp");
-  } finally { globalThis.fetch = realFetch; }
-});

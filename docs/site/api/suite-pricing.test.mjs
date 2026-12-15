@@ -1,7 +1,7 @@
 /** Suite pricing tests. Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE. */
 import assert from "node:assert/strict";
 import {
-  computeQuote, FREE_BYTES, FREE_GB, CENTS_PER_GB, PRO_CENTS_PER_GB, MIN_PAID_CENTS,
+  computeQuote, FREE_BYTES, FREE_GB, CENTS_PER_GB, MIN_PAID_CENTS,
   DEFAULT_CAP_CENTS, ALERT_FRACTION, capStatus, includedBytesForSku,
 } from "./suite-pricing.js";
 import { PRODUCT_CATALOG, SKU_ALIASES, resolveSku } from "./lib/payments-rails.js";
@@ -31,26 +31,24 @@ assert.equal(twenty.free, false);
 
 assert.equal(FREE_BYTES, Math.round(1 * gib));
 assert.equal(CENTS_PER_GB, 25);
-assert.equal(PRO_CENTS_PER_GB, 20);
 
-// Pro plan: 100 GB included, then 20c/GB
-const proUnder = computeQuote({ bytes: 10 * gib, used_bytes: 0, sku: "pcc-pro" });
-assert.equal(proUnder.free, true, "Pro includes 100 GB");
-const proOver = computeQuote({ bytes: 120 * gib, used_bytes: 0, sku: "pcc-pro" });
-assert.equal(proOver.breakdown.usage_cents, 400, "20 GB over at 20c = 400");
-assert.equal(proOver.amount_cents, 400);
-const proYear = computeQuote({ bytes: 10 * gib, used_bytes: 0, sku: "pcc-pro-year" });
-assert.equal(proYear.free, true, "Pro annual includes 100 GB/month");
+// PCC Pro is discontinued: the SKUs stay in the catalog only as parked, unsellable names
+for (const sku of ["pcc-pro", "pcc-pro-year", "tnssrc-bakeoff", "suite"]) {
+  assert.equal(PRODUCT_CATALOG[sku].parked, true, sku + " parked");
+  assert.equal(PRODUCT_CATALOG[sku].sell, false, sku + " not sellable");
+  assert.equal(PRODUCT_CATALOG[sku].list, false, sku + " not listed");
+  assert.equal(PRODUCT_CATALOG[sku].amount_cents, 0, sku + " no price");
+}
 
 // Lab Pass carries NO included GB (compression out of the bundle)
 const labPass = computeQuote({ bytes: 10 * gib, used_bytes: 0, sku: "lab-pass" });
-assert.equal(labPass.free, false, "Lab Pass unlocks no Pro allowance");
+assert.equal(labPass.free, false, "Lab Pass unlocks no extra allowance");
 assert.equal(labPass.breakdown.usage_cents, Math.round(((10 * gib - FREE_BYTES) / gib) * 25), "over first 1 GB free at 25c");
 assert.equal(includedBytesForSku("lab-pass"), FREE_BYTES);
 
 // Retired gc-* SKUs fall back to the unpaid free cap
 const gcYear = computeQuote({ bytes: 10 * gib, used_bytes: 0, sku: "gc-year" });
-assert.equal(gcYear.free, false, "Retired gc-year has no Pro allowance");
+assert.equal(gcYear.free, false, "Retired gc-year has no extra allowance");
 assert.equal(includedBytesForSku("gc-year"), FREE_BYTES);
 
 // Op does not change the price: single input rate
@@ -84,8 +82,6 @@ assert.equal(price("rider-fleet"), 19900);
 assert.equal(price("psi-meter"), 7900);
 assert.equal(price("psi-meter-year"), 79000);
 assert.equal(price("lab-check"), 5);
-assert.equal(price("pcc-pro"), 2500);
-assert.equal(price("pcc-pro-year"), 25000);
 assert.equal(price("cuni-exception"), 49000);
 assert.equal(price("pulsar-exception"), 49000);
 assert.equal(price("tnssrc-grant"), 36900);
@@ -128,7 +124,6 @@ assert.equal(price("unified-grant"), 49000);
 // Annual = 10x monthly, everywhere
 assert.equal(price("chamber-year"), price("chamber-month") * 10);
 assert.equal(price("psi-meter-year"), price("psi-meter") * 10);
-assert.equal(price("pcc-pro-year"), price("pcc-pro") * 10);
 assert.equal(price("teachaid-student-year"), price("teachaid-student") * 10);
 assert.equal(price("gitdepot-year"), price("gitdepot") * 10);
 assert.equal(price("warrant-addon-year"), price("warrant-addon") * 10);
@@ -149,20 +144,12 @@ assert.equal(price("lab-squeeze"), 10);
 assert.equal(price("rider-ops-month"), 3700);
 assert.equal(price("rider-ops-year"), 36900);
 assert.equal(price("psi-org"), 19900);
-assert.equal(price("tnssrc-bakeoff"), 1931);
 assert.equal(price("oss-support"), 19900);
 assert.equal(price("sponsor"), 2900);
 assert.equal(price("donate"), 2999);
 assert.equal(price("gao-entry"), 100);
 
-// Meter fields: unpaid free edge + Pro overage + cap default + 80% alert
-assert.equal(PRODUCT_CATALOG.suite.meter.rate_cents, 25);
-assert.equal(PRODUCT_CATALOG.suite.meter.free_gb, 1);
-assert.equal(PRODUCT_CATALOG.suite.meter.free_window, "lifetime-per-address");
-assert.equal(PRODUCT_CATALOG.suite.meter.bulk_rate_cents, 20);
-assert.equal(PRODUCT_CATALOG.suite.meter.min_paid_cents, 25);
-assert.equal(PRODUCT_CATALOG.suite.meter.cap_default_cents, 2500);
-assert.equal(PRODUCT_CATALOG.suite.meter.alert_fraction, 0.8);
+// Meter fields for the remaining metered products
 assert.equal(FREE_GB, 1);
 assert.equal(PRODUCT_CATALOG.quikgater.meter.rate_cents, 2);
 assert.equal(PRODUCT_CATALOG.quikgater.meter.cap_default_cents, 1000);
@@ -188,6 +175,5 @@ assert.ok(PRODUCT_CATALOG["tnssrc-grant"].blurb.includes("0.1.0"));
 
 console.log("suite-pricing + price-truth OK", {
   twenty: twenty.amount_display,
-  proOver: proOver.amount_display,
   labPass: labPass.amount_display,
 });

@@ -6,7 +6,7 @@
   "version": "2.6.1",
   "updated": "2026-12-03",
   "lead_product": "arn",
-  "cash_product": "pcc-pro",
+  "cash_product": "chamber-month",
   "agent_os": "https://spl-arn.fly.dev",
   "auth": {
     "signup": "https://www.slidphilabs.com/signup",
@@ -29,26 +29,11 @@
   "not_npm": [
     "pulsar"
   ],
-  "suite": {
-    "plain": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
-    "unpaid_gb": 1,
-    "window": "lifetime-per-address",
-    "free_window": "lifetime-per-address",
-    "usd_per_gb": 0.25,
-    "min_paid_usd": 0.25,
-    "cap_default_usd": 25,
-    "alert_at_pct": 80,
-    "quote": "POST /api/ppp-quote",
-    "mcp": "spl_quote",
-    "compare": "https://www.slidphilabs.com/compare"
-  },
   "flagship": {
     "bench": "zerosx10k int32",
     "zrw": "8B",
     "gzip-9": "73B",
-    "brotli-11": "13B",
-    "endpoint": "POST /api/compress",
-    "note": "POST /api/compress"
+    "brotli-11": "13B"
   },
   "retired": [
     "zrw-n00b",
@@ -380,24 +365,6 @@
         "sku": "chamber-year",
         "usd": 200,
         "human": "/pay?sku=chamber-year"
-      },
-      {
-        "sku": "pcc-meter",
-        "usd": 0.25,
-        "human": "/pps",
-        "note": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs."
-      },
-      {
-        "sku": "pcc-pro",
-        "usd": 25,
-        "human": "/pay?sku=pcc-pro",
-        "note": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs."
-      },
-      {
-        "sku": "pcc-pro-year",
-        "usd": 250,
-        "human": "/pay?sku=pcc-pro-year",
-        "note": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs."
       },
       {
         "sku": "tnssrc-grant",

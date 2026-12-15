@@ -267,38 +267,6 @@
       "updated": "2026-12-07"
     },
     {
-      "id": "math.pcc_meter_gb",
-      "text": "pricing math pcc_meter_gb = 0.25",
-      "label": "measured",
-      "source": "pricing.json:math.pcc_meter_gb",
-      "value": 0.25,
-      "updated": "2026-12-07"
-    },
-    {
-      "id": "math.pcc_pro_month",
-      "text": "pricing math pcc_pro_month = 25",
-      "label": "measured",
-      "source": "pricing.json:math.pcc_pro_month",
-      "value": 25,
-      "updated": "2026-12-07"
-    },
-    {
-      "id": "math.pcc_pro_overage_gb",
-      "text": "pricing math pcc_pro_overage_gb = 0.2",
-      "label": "measured",
-      "source": "pricing.json:math.pcc_pro_overage_gb",
-      "value": 0.2,
-      "updated": "2026-12-07"
-    },
-    {
-      "id": "math.pcc_pro_year",
-      "text": "pricing math pcc_pro_year = 250",
-      "label": "measured",
-      "source": "pricing.json:math.pcc_pro_year",
-      "value": 250,
-      "updated": "2026-12-07"
-    },
-    {
       "id": "math.persist_saved_per_1m_usd",
       "text": "pricing math persist_saved_per_1m_usd = 1",
       "label": "measured",
@@ -592,14 +560,6 @@
       "label": "measured",
       "source": "pricing.json:math.teachaid_voice_pack",
       "value": 8,
-      "updated": "2026-12-07"
-    },
-    {
-      "id": "math.tnssrc_bakeoff_month",
-      "text": "pricing math tnssrc_bakeoff_month = 19.31",
-      "label": "measured",
-      "source": "pricing.json:math.tnssrc_bakeoff_month",
-      "value": 19.31,
       "updated": "2026-12-07"
     },
     {

@@ -33,7 +33,7 @@ statuses below are as observed 2026-11-27; the lab reprices often.
 | 14 | tollkeeper | Metering middleware (toll shelf, flat prices) | Feature, not product; lives inside other checkouts |
 | 15 | awlpay | Multi-rail payment challenge (x402/mpp/ACP); depends on rail deals | Value follows Stripe enrollment + Solana volume |
 | 16 | lab-sdk | Devtool wrapper; distribution play, not revenue | Free accelerant for the paid products |
-| 17 | pcc (codec family) | The tech under spl-pay-per-suite; value is captured at the service layer | Keep as the engine; monetize via the hosted meter |
+| 17 | pcc (codec family) | The codec family, shipped as a local codec | Keep as the engine; value comes from licensed grants |
 | 18 | pulsar | Binary host for encodes; niche tooling | Useful, small; bundle with PCC |
 | 19 | trustream | Tiled stream codec; needs a killer ratio to matter | Bundle or benchmark-play |
 | 20 | quikgater | Named face/gateway; unclear standalone value | Fold into suite or gateway story |
