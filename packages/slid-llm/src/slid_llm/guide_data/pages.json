@@ -15,19 +15,19 @@
   "id": "pcc-mosaic-2",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "51.2 MB in, 16.7 MB out, every byte back This is one run, shown to scale. The compressed copy is about a third the size of the original, and it restores to exactly the file that went in. Original file51.2 MB After PCC: Mosaic16.7 MB Every byte back: yesChecked with a SHA-256 fingerprint Use it the way you already work The same codec, with npm and MCP clients. MCP is the plug-in standard that AI assistants use to call outside tools. Add the package and call compress() and decompress() from your own code. TerminalCopynpm install @slidphi/spl-pay-per-suite In Claude, Cursor or VS Code, add a connector and paste this address."
+  "text": "51.2 MB in, 16.7 MB out, every byte back This is one run, shown to scale. The compressed copy is about a third the size of the original, and it restores to exactly the file that went in. Original file51.2 MB After PCC: Mosaic16.7 MB Every byte back: yesChecked with a SHA-256 fingerprint Use it the way you already work Start with a free try on your own files. If you want to use it from your own code or an AI assistant, email us and we'll point you to the right setup. Open the try page and press Start. You get a one-day window in your browser to try PCC: Mosaic on your own files. Start the free 24-hour try"
  },
  {
   "id": "pcc-mosaic-3",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "MCP configCopy{ \"mcpServers\": { \"slid-phi-labs\": { \"url\": \"https://www.slidphilabs.com/mcp\" } } } TRUSTREAM is our log compressor. It's part of PCC: Mosaic, so you can shrink your files and your logs in one place. PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller. How do I know my file comes back exactly the same? PCC: Mosaic only keeps a result if it is smaller and it decodes back to an identical file. It checks that with a SHA-256 fingerprint, which is a short code that changes if even one byte is different. What if my file can't be made smaller?"
+  "text": "Want to use PCC: Mosaic from your own code or an AI assistant? Email corey@slidphilabs.com and we'll point you to the right setup. TRUSTREAM is our log compressor. It's part of PCC: Mosaic, so you can shrink your files and your logs in one place. PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller. How do I know my file comes back exactly the same? PCC: Mosaic only keeps a result if it is smaller and it decodes back to an identical file. It checks that with a SHA-256 fingerprint, which is a short code that changes if even one byte is different."
  },
  {
   "id": "pcc-mosaic-4",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "Then it is stored as-is. Files never come back bigger than they went in. From npm or through MCP. TRUSTREAM, the log compressor, is part of PCC: Mosaic. TRUSTREAM is our log compressor, and it is part of PCC: Mosaic. Ready to make something smaller? Lossless compression codec and research from Slid Phi Labs."
+  "text": "What if my file can't be made smaller? Then it is stored as-is. Files never come back bigger than they went in. Start with the free 24-hour try at /box. To use it from your own code or an AI assistant, email corey@slidphilabs.com. TRUSTREAM, the log compressor, is part of PCC: Mosaic. TRUSTREAM is our log compressor, and it is part of PCC: Mosaic. Ready to make something smaller? Lossless compression codec and research from Slid Phi Labs."
  },
  {
   "id": "pps-0",
@@ -112,6 +112,12 @@
   "title": "Contact",
   "url": "https://www.slidphilabs.com/contact",
   "text": "Contact | Cherry Hill, New Jersey Corey Ptaszenski. Email corey@slidphilabs.com. One inbox for a seat, a license, or a consulting booking at $175 an hour. Send email Consulting $175/hr Prices Buy tokens"
+ },
+ {
+  "id": "llms-1",
+  "title": "What is PCC?",
+  "url": "https://www.slidphilabs.com/llms.txt",
+  "text": "What is PCC? Door 1 onto the Shared Spine: a lossless compression codec from Slid Phi Labs. Restore every byte. PCC is the compressor."
  },
  {
   "id": "llms-6",

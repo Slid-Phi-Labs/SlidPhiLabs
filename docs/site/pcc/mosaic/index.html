@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"/>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.slidphilabs.com/pcc/mosaic#page","name":"PCC: Mosaic | Slid Phi Labs","description":"PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller.","url":"https://www.slidphilabs.com/pcc/mosaic","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"primaryImageOfPage":"https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Slid Phi Labs","item":"https://www.slidphilabs.com/"},{"@type":"ListItem","position":2,"name":"PCC","item":"https://www.slidphilabs.com/pcc"},{"@type":"ListItem","position":3,"name":"PCC: Mosaic","item":"https://www.slidphilabs.com/pcc/mosaic"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is PCC: Mosaic?","acceptedAnswer":{"@type":"Answer","text":"PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller."}},{"@type":"Question","name":"How do I know my file comes back exactly the same?","acceptedAnswer":{"@type":"Answer","text":"PCC: Mosaic only keeps a result if it is smaller and it decodes back to an identical file. It checks that with a SHA-256 fingerprint, which is a short code that changes if even one byte is different."}},{"@type":"Question","name":"What if my file can't be made smaller?","acceptedAnswer":{"@type":"Answer","text":"Then it is stored as-is. Files never come back bigger than they went in."}},{"@type":"Question","name":"How do I use it?","acceptedAnswer":{"@type":"Answer","text":"From npm or through MCP. TRUSTREAM, the log compressor, is part of PCC: Mosaic."}},{"@type":"Question","name":"What is TRUSTREAM?","acceptedAnswer":{"@type":"Answer","text":"TRUSTREAM is our log compressor, and it is part of PCC: Mosaic."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.slidphilabs.com/pcc/mosaic#page","name":"PCC: Mosaic | Slid Phi Labs","description":"PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller.","url":"https://www.slidphilabs.com/pcc/mosaic","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"primaryImageOfPage":"https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Slid Phi Labs","item":"https://www.slidphilabs.com/"},{"@type":"ListItem","position":2,"name":"PCC","item":"https://www.slidphilabs.com/pcc"},{"@type":"ListItem","position":3,"name":"PCC: Mosaic","item":"https://www.slidphilabs.com/pcc/mosaic"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is PCC: Mosaic?","acceptedAnswer":{"@type":"Answer","text":"PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller."}},{"@type":"Question","name":"How do I know my file comes back exactly the same?","acceptedAnswer":{"@type":"Answer","text":"PCC: Mosaic only keeps a result if it is smaller and it decodes back to an identical file. It checks that with a SHA-256 fingerprint, which is a short code that changes if even one byte is different."}},{"@type":"Question","name":"What if my file can't be made smaller?","acceptedAnswer":{"@type":"Answer","text":"Then it is stored as-is. Files never come back bigger than they went in."}},{"@type":"Question","name":"How do I use it?","acceptedAnswer":{"@type":"Answer","text":"Start with the free 24-hour try at https://www.slidphilabs.com/box. To use it from your own code or an AI assistant, email corey@slidphilabs.com. TRUSTREAM, the log compressor, is part of PCC: Mosaic."}},{"@type":"Question","name":"What is TRUSTREAM?","acceptedAnswer":{"@type":"Answer","text":"TRUSTREAM is our log compressor, and it is part of PCC: Mosaic."}}]}]}</script>
   <link rel="stylesheet" href="/assets/voice/voice.css?v=50"/>
 <link rel="stylesheet" href="/assets/chrome.css?v=54"/>
 <link rel="stylesheet" href="/assets/mosaic.css?v=1"/>
@@ -81,25 +81,16 @@
     <section class="mz-sec" id="use" aria-labelledby="use-h">
       <p class="mz-kicker">Ways to use it</p>
       <h2 id="use-h">Use it the way you already work</h2>
-      <p class="mz-lede">The same codec, with npm and MCP clients. MCP is the plug-in standard that AI assistants use to call outside tools.</p>
+      <p class="mz-lede">Start with a free try on your own files. If you want to use it from your own code or an AI assistant, email us and we'll point you to the right setup.</p>
       <div class="mz-grid mz-grid-use">
         <article class="mz-card">
-          <h3>From npm</h3>
-          <p>Add the package and call compress() and decompress() from your own code.</p>
-          <div class="mz-code"><div class="mz-code-bar"><span>Terminal</span><button type="button" class="mz-copy" data-copy>Copy</button></div><pre tabindex="0"><code>npm install @slidphi/spl-pay-per-suite</code></pre></div>
-          <p class="mz-more"><a href="/npm">See the npm packages</a></p>
+          <h3>Try it free for 24 hours</h3>
+          <p>Open the try page and press Start. You get a one-day window in your browser to try PCC: Mosaic on your own files.</p>
+          <p class="mz-actions"><a class="mz-btn mz-btn-primary" href="/box">Start the free 24-hour try</a></p>
         </article>
         <article class="mz-card">
-          <h3>Through MCP</h3>
-          <p>In Claude, Cursor or VS Code, add a connector and paste this address.</p>
-          <div class="mz-code"><div class="mz-code-bar"><span>MCP config</span><button type="button" class="mz-copy" data-copy>Copy</button></div><pre tabindex="0"><code>{
-  "mcpServers": {
-    "slid-phi-labs": {
-      "url": "https://www.slidphilabs.com/mcp"
-    }
-  }
-}</code></pre></div>
-          <p class="mz-more"><a href="/mcp-service">See the MCP setup</a></p>
+          <h3>Email us</h3>
+          <p>Want to use PCC: Mosaic from your own code or an AI assistant? Email <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> and we'll point you to the right setup.</p>
         </article>
       </div>
     </section>
@@ -121,7 +112,7 @@
         <details class="mz-q"><summary>What is PCC: Mosaic?</summary><p>PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller.</p></details>
         <details class="mz-q"><summary>How do I know my file comes back exactly the same?</summary><p>PCC: Mosaic only keeps a result if it is smaller and it decodes back to an identical file. It checks that with a SHA-256 fingerprint, which is a short code that changes if even one byte is different.</p></details>
         <details class="mz-q"><summary>What if my file can't be made smaller?</summary><p>Then it is stored as-is. Files never come back bigger than they went in.</p></details>
-        <details class="mz-q"><summary>How do I use it?</summary><p>From npm or through MCP. TRUSTREAM, the log compressor, is part of PCC: Mosaic.</p></details>
+        <details class="mz-q"><summary>How do I use it?</summary><p>Start with the free 24-hour try at <a href="/box">/box</a>. To use it from your own code or an AI assistant, email <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a>. TRUSTREAM, the log compressor, is part of PCC: Mosaic.</p></details>
         <details class="mz-q"><summary>What is TRUSTREAM?</summary><p>TRUSTREAM is our log compressor, and it is part of PCC: Mosaic.</p></details>
       </div>
     </section>

@@ -2,6 +2,8 @@
  *
  * One ledger: silesia.json totals. Every published surface must carry the
  * same four stamps, and the phantom 45,813,567 must not appear anywhere.
+ * Exception: agents.txt dropped the PCC stamp 51,498,645 because the Silesia
+ * total was withdrawn on 2026-11-26. TNSSRC 43,724,575 stays locked.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -45,7 +47,9 @@ const SURFACES = [
 
 for (const [engine, stamp] of Object.entries(STAMPS)) {
   test(`stamp ${engine} ${stamp} on every surface`, () => {
-    const missing = SURFACES.filter((f) => !text(f).includes(stamp));
+    // agents.txt no longer carries the withdrawn PCC Silesia stamp (2026-11-26).
+    const surfaces = engine === "pcc" ? SURFACES.filter((f) => f !== "agents.txt") : SURFACES;
+    const missing = surfaces.filter((f) => !text(f).includes(stamp));
     assert.deepEqual(missing, [], `${engine} stamp missing from: ${missing.join(",")}`);
   });
 }
@@ -73,4 +77,13 @@ test("phantom 45,813,567 appears nowhere", () => {
   };
   walk(site);
   assert.deepEqual(hits, []);
+});
+
+test("agents.txt drops the withdrawn PCC Silesia stamp and keeps the locked figures", () => {
+  for (const f of ["agents.txt", ".well-known/agents.txt"]) {
+    const t = text(f);
+    assert.ok(!t.includes("51,498,645"), f + " still has 51,498,645");
+    assert.ok(t.includes("43,724,575"), f + " lost TNSSRC 43,724,575");
+    assert.ok(t.includes("402 OK; live settle via XPay in flight"), f + " lost the locked line");
+  }
 });
