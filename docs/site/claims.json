@@ -744,7 +744,8 @@
       "label": "measured",
       "source": "pricing.json:measured.aware_xz1_retired",
       "value": 47752368,
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "status": "retired; withdrawn 2026-11-26"
     },
     {
       "id": "measured.bzip29",
@@ -768,7 +769,8 @@
       "label": "measured",
       "source": "pricing.json:measured.champ",
       "value": 50541135,
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "status": "withdrawn 2026-11-26"
     },
     {
       "id": "measured.gzip9",
@@ -800,7 +802,8 @@
       "label": "measured",
       "source": "pricing.json:measured.pcc",
       "value": 51498645,
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "status": "withdrawn 2026-11-26"
     },
     {
       "id": "measured.pulsar",
@@ -808,7 +811,8 @@
       "label": "measured",
       "source": "pricing.json:measured.pulsar",
       "value": 55745438,
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "status": "withdrawn 2026-11-26"
     },
     {
       "id": "measured.silesia_raw",

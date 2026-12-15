@@ -18,6 +18,13 @@
     "gzip9": 67631990,
     "bzip29": 54506769
   },
+  "measured_status": {
+    "pcc": "withdrawn 2026-11-26",
+    "pulsar": "withdrawn 2026-11-26",
+    "champ": "withdrawn 2026-11-26",
+    "aware_xz1_retired": "retired; withdrawn 2026-11-26",
+    "note": "Silesia totals for PCC, pulsar and champ were withdrawn on 2026-11-26 and are not a current claim. They are kept here as history only."
+  },
   "math": {
     "chamber_month": 20,
     "chamber_year": 200,

@@ -74,7 +74,7 @@ export const CATALOGS = [
     id: "pcc",
     title: "PCC",
     entries: [
-      { id: "engine", name: "PCC", note: "Lossless compression codec, tool-called only (MCP/API key, never browser uploads). Files and live 4 KiB pipe. Board stamp 51,498,645. Paid access, no source.", url: SITE + "/pcc" },
+      { id: "engine", name: "PCC", note: "Lossless compression codec, tool-called only (MCP/API key, never browser uploads). Files and live 4 KiB pipe. Paid access, no source.", url: SITE + "/pcc" },
       { id: "stream", name: "PCC stream", note: "4 KiB ZERO+STORE pipe for agent logs / SIEM. Part of PCC: Mosaic.", url: SITE + "/trustream" },
     ],
   },
@@ -82,9 +82,9 @@ export const CATALOGS = [
     id: "pulsar",
     title: "pulsar",
     entries: [
-      { id: "cousin", name: "Public compressor", note: "Free GPLv3 lossless compressor you run on your machine. Silesia 55,745,438. $490/yr to embed closed.", url: "https://github.com/ceedot-rock/pulsar-best" },
+      { id: "cousin", name: "Public compressor", note: "Free GPLv3 lossless compressor you run on your machine. $490/yr to embed closed.", url: "https://github.com/ceedot-rock/pulsar-best" },
       { id: "exception", name: "Closed-embed exception", note: "$490/yr. SKU pulsar-exception. One closed product, one year.", url: SITE + "/pay?sku=pulsar-exception" },
-      { id: "silesia", name: "Silesia 2.5.0", note: "Measured size: 55,745,438 of 211,938,580 raw bytes. Proof, not a SKU.", url: SITE + "/" },
+      { id: "silesia", name: "Silesia 2.5.0", note: "This Silesia size was withdrawn on 2026-11-26 and is not stated. Proof, not a SKU.", url: SITE + "/" },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const CATALOGS = [
     title: "How pulsar compares",
     entries: [
       { id: "silesia-gzip9", name: "gzip -9 Silesia", note: "Opponent size - 67,631,990 | 0.319. Cite silesia.json." },
-      { id: "silesia-pulsar", name: "pulsar 2.5.0 Silesia", note: "Public GPLv3 compressor - 55,745,438 | 0.263. Free to build; $490/yr to embed closed." },
+      { id: "silesia-pulsar", name: "pulsar 2.5.0 Silesia", note: "Public GPLv3 compressor. Free to build; $490/yr to embed closed." },
       { id: "silesia-xz6", name: "xz -6 Silesia", note: "Opponent size - 49,408,952 | 0.233." },
     ],
   },

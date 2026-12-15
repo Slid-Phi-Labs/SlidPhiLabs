@@ -67,7 +67,6 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - chamber.mcp: npx -y json-chamber-mcp (proof: https://www.npmjs.com/package/json-chamber-mcp)
 - chamber.source_url: https://github.com/Slid-Phi-Labs/json-chamber-mcp (proof: https://github.com/Slid-Phi-Labs/json-chamber-mcp)
 - tnssrc.name: TNSSRC 0.1.0 (proof: https://mattmahoney.net/dc/silesia.html)
-- tnssrc.bytes: 43,724,575 (proof: https://mattmahoney.net/dc/silesia.html)
 - tnssrc.board_url: https://mattmahoney.net/dc/silesia.html (proof: https://mattmahoney.net/dc/silesia.html)
 - pulsar.license: GPL-3.0-or-later (proof: https://github.com/ceedot-rock/pulsar-best)
 - pulsar.source_url: https://github.com/ceedot-rock/pulsar-best (proof: https://github.com/ceedot-rock/pulsar-best)

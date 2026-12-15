@@ -1,7 +1,7 @@
 # TNSSRC - LLM prompt pack (beta)
 
 TriNeural Shared Spine Row Compression, local `npcc` engine. Reference
-corpus Silesia (43,724,575 bytes, 12/12 decode + SHA-256 verified).
+corpus Silesia (12/12 decode + SHA-256 verified).
 AGPLv3 for open use; closed use needs the grant: $369 (sku `tnssrc-grant`,
 TNSSRC 0.1.0 only, one product, one year, written grant human-fulfilled).
 Founding $190 for the first 10 grants; 3+ products $390 each.

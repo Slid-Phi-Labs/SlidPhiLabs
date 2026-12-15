@@ -123,3 +123,43 @@ test("the guide dialog script loads only the guide URL from truth.json", () => {
   assert.ok(m, "GUIDE_URL constant");
   assert.equal(m[1], loadTruth().facts["guide.url"].value);
 });
+
+test("the TNSSRC figure stays in truth.json unchanged, unpublished, and off every built file", () => {
+  const t = loadTruth();
+  assert.equal(t.facts["tnssrc.bytes"].value, "43,724,575");
+  assert.equal(t.facts["tnssrc.bytes"].published, false);
+  assert.match(t.facts["tnssrc.bytes"].status, /withdrawn/);
+  for (const rel of Object.keys(buildAll(t))) {
+    const body = readFileSync(join(site, rel), "utf8");
+    assert.ok(!/43[,.]?724[,.]?575/.test(body), rel + " shows the unpublished TNSSRC figure");
+  }
+  const copy = clone(t);
+  copy.pages.find((p) => p.id === "about").sections[0].lede = "{{tnssrc.bytes}}";
+  assert.throws(() => buildAll(copy), /not published/);
+});
+
+test("withdrawn Silesia figures stay off other public files unless a data entry marks them withdrawn", async () => {
+  const { checkPublicFiles } = await import("../../scripts/check-truth.mjs");
+  assert.deepEqual(checkPublicFiles(), []);
+  assert.ok(checkPublicFiles(loadTruth(), { "press.txt": "PCC packs Silesia to 51,498,645 bytes." }).some((p) => p.startsWith("press.txt")));
+  assert.ok(checkPublicFiles(loadTruth(), { "agents.json": JSON.stringify({ note: "TNSSRC 43,724,575" }) }).some((p) => p.includes("unpublished")));
+  const unmarked = JSON.stringify({ totals: { pcc: { packed_bytes: 51498645 } } });
+  assert.ok(checkPublicFiles(loadTruth(), { "silesia.json": unmarked }).some((p) => p.includes("not marked withdrawn")));
+  const marked = JSON.stringify({ status: "withdrawn 2026-11-26", totals: { pcc: { packed_bytes: 51498645 } } });
+  assert.deepEqual(checkPublicFiles(loadTruth(), { "silesia.json": marked }), []);
+});
+
+test("agent discovery and MCP catalogs keep their shape and quote no withdrawn figure", async () => {
+  const agent = readFileSync(join(site, "api", "agent.js"), "utf8");
+  const catalogs = readFileSync(join(site, "api", "lib", "mcp-catalogs.mjs"), "utf8");
+  const mcp = readFileSync(join(site, "api", "mcp.js"), "utf8");
+  for (const [name, body] of [["agent.js", agent], ["mcp-catalogs.mjs", catalogs], ["mcp.js", mcp]]) {
+    assert.doesNotMatch(body, /51[,.]?498[,.]?645|55[,.]?745[,.]?438|50[,.]?541[,.]?135|Official Silesia|Board stamp/, name);
+  }
+  assert.match(agent, /flagship:/);
+  const { CATALOGS } = await import("./mcp-catalogs.mjs");
+  const ids = CATALOGS.map((c) => c.id);
+  for (const id of ["pcc", "pulsar", "measure"]) assert.ok(ids.includes(id), id);
+  const pulsar = CATALOGS.find((c) => c.id === "pulsar").entries.map((e) => e.id);
+  assert.deepEqual(pulsar, ["cousin", "exception", "silesia"]);
+});

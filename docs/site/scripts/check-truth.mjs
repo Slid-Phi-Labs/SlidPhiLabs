@@ -18,6 +18,8 @@
  *  redirects or sitemap entries that point nowhere.
  */
 import { readFileSync, existsSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { isPublicStaticPath } from "../api/lib/static-allowlist.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE, loadTruth, buildAll, plain, BUILD_MARK, sitemapPaths } from "./build-site.mjs";
@@ -138,12 +140,19 @@ export function checkTruth({ truth = loadTruth(), files = null } = {}) {
     rendered.push(norm(s));
   }
   for (const id of Object.keys(t.facts)) rendered.push(id);
+  // Unpublished facts stay in truth.json but may not be used or shown anywhere.
+  const unpublished = Object.entries(t.facts).filter(([, f]) => f.published === false);
+  const copyAll = JSON.stringify({ ui: t.ui, pages: t.pages, offers: t.offers || [], projects: t.projects });
+  for (const [id, f] of unpublished) {
+    if (copyAll.includes("{{" + id + "}}")) problems.push("fact " + id + " is not published but copy uses it");
+    if (f.status == null) problems.push("fact " + id + " is unpublished without a status saying why");
+  }
   for (const p of t.projects) rendered.push(p.id);
   const corpus = "\n" + rendered.join("\n") + "\n";
   // Figures a page may show: the numbers inside fact values, project names and
   // lines, and the build date. Proof locations (urls, paths, pointers) may show
   // their own digits only as a whole, on the sources page.
-  const figureSource = [...Object.values(t.facts).map((f) => f.value), ...t.projects.flatMap((p) => [p.name, p.line]), t.meta.updated];
+  const figureSource = [...Object.values(t.facts).filter((f) => f.published !== false).map((f) => f.value), ...t.projects.flatMap((p) => [p.name, p.line]), t.meta.updated];
   const figureSet = new Set(figureSource.flatMap((s) => String(s).match(NUM) || []));
   const proofStrings = new Set([...Object.values(t.facts).flatMap((f) => f.proof || []), ...t.projects.flatMap((p) => p.proof || [])]
     .flatMap((p) => [p.url, p.path, p.pointer, p.from, p.run].filter(Boolean).map(norm)));
@@ -213,6 +222,15 @@ export function checkTruth({ truth = loadTruth(), files = null } = {}) {
     const file = src.replace(/^\//, "");
     if (file.endsWith(".html") && existsSync(join(SITE, file)) && !kept.has(file)) problems.push("redirect " + src + " but the old file still exists");
   }
+  // (d) other public files, and unpublished facts anywhere public
+  problems.push(...checkPublicFiles(t));
+  const unpublishedVals = Object.entries(t.facts || {}).filter(([, f]) => f.published === false);
+  for (const [rel, body] of Object.entries(built)) {
+    for (const [id, f] of unpublishedVals) {
+      const re = new RegExp(String(f.value).replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/,/g, "[,.]?"));
+      if (re.test(body)) problems.push(rel + ": shows unpublished fact " + id);
+    }
+  }
   return problems;
 }
 
@@ -236,6 +254,93 @@ export async function checkOnline(t = loadTruth()) {
       if (res.status !== 200) problems.push(owner + ": " + target + " answered " + res.status);
       else if (!res.body.includes(norm(p.contains))) problems.push(owner + ": " + target + " does not contain " + JSON.stringify(p.contains));
     }
+  }
+  return problems;
+}
+
+
+// Other public files: anything the site server hands out that is not built
+// from truth.json, plus CITATION.cff in the repo root (linked from /sources).
+// A withdrawn Silesia figure may stay only in a data file, and only when the
+// entry that holds it is marked withdrawn.
+const FIGURE_PATTERNS = (t) => (t.banned || []).filter((b) => /withdrawn|Silesia/i.test(b.why) && !/ratio|%/.test(b.why)).map((b) => ({ re: new RegExp(b.pattern, "i"), why: b.why }));
+const WITHDRAWN_NOTE = /withdrawn/i;
+
+function markedWithdrawn(chain) {
+  // chain: the value's ancestors, innermost first
+  for (const node of chain) {
+    if (typeof node === "string" && WITHDRAWN_NOTE.test(node)) return true;
+    if (node && typeof node === "object" && !Array.isArray(node)) {
+      for (const [k, v] of Object.entries(node)) {
+        if (/status|withdrawn/i.test(k) && WITHDRAWN_NOTE.test(typeof v === "string" ? v : JSON.stringify(v))) return true;
+        if (typeof v === "string" && /note/i.test(k) && WITHDRAWN_NOTE.test(v)) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function jsonHits(value, pats, chain, out, path) {
+  if (value && typeof value === "object") {
+    const next = [value, ...chain];
+    for (const [k, v] of Object.entries(value)) jsonHits(v, pats, next, out, path + "/" + k);
+    return;
+  }
+  const s = String(value);
+  for (const p of pats) if (p.re.test(s) && !markedWithdrawn(chain)) out.push(path + " (" + p.why + ")");
+}
+
+function publicFileList() {
+  const repo = join(SITE, "..", "..");
+  try {
+    return execFileSync("git", ["ls-files", "docs/site", "CITATION.cff"], { cwd: repo, encoding: "utf8" })
+      .split("\n").filter(Boolean)
+      .map((f) => (f.startsWith("docs/site/") ? f.slice("docs/site/".length) : "../../" + f));
+  } catch {
+    return [];
+  }
+}
+
+export function checkPublicFiles(t = loadTruth(), overrides = {}) {
+  const problems = [];
+  // Only the figure patterns: phrase bans such as "Official Silesia" also match
+  // honest notes like bench.json's "Slice. Not official Silesia."
+  const pats = FIGURE_PATTERNS(t).filter((p) => /\d/.test(p.re.source));
+  const unpublished = Object.entries(t.facts || {}).filter(([, f]) => f.published === false);
+  const unpublishedRes = unpublished.map(([id, f]) => [id, new RegExp(String(f.value).replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/,/g, "[,.]?"))]);
+  const built = new Set(Object.keys(buildAll(t)));
+  const data = new Set((t.public_files && t.public_files.data) || []);
+  const files = new Set([...publicFileList(), ...Object.keys(overrides)]);
+  for (const rel of files) {
+    if (built.has(rel) || rel === "content/truth.json") continue;
+    if (!rel.startsWith("../../") && !isPublicStaticPath(rel)) continue;
+    if (/\.(test|spec)\.[cm]?js$/.test(rel)) continue;
+    let body;
+    if (rel in overrides) body = overrides[rel];
+    else { try { body = readFileSync(join(SITE, rel), "utf8"); } catch { continue; } }
+    if (body == null) continue;
+    const isData = data.has(rel);
+    if (rel.endsWith(".json")) {
+      let doc;
+      try { doc = JSON.parse(body); } catch { continue; }
+      const out = [];
+      jsonHits(doc, pats, [], out, "");
+      for (const o of out) problems.push(rel + ": withdrawn figure " + (isData ? "not marked withdrawn " : "") + "at " + o);
+      if (!isData) {
+        const flat = JSON.stringify(doc);
+        for (const [id, re] of unpublishedRes) if (re.test(flat)) problems.push(rel + ": shows unpublished fact " + id);
+      }
+      continue;
+    }
+    if (/\.(png|jpe?g|gif|webp|ico|woff2?|mp4|webm|pdf|pptx|bin|zip)$/i.test(rel)) continue;
+    // A generated copy of pricing.json (assets/pricing-data.mjs) carries the
+    // same measured_status block, so its withdrawn figures are marked too.
+    if (isData && /"measured_status"/.test(body) && /withdrawn/.test(body)) continue;
+    body.split("\n").forEach((line, i) => {
+      if (isData && WITHDRAWN_NOTE.test(line)) return;
+      for (const p of pats) if (p.re.test(line)) problems.push(rel + ":" + (i + 1) + ": withdrawn figure (" + p.why + ")");
+      if (!isData) for (const [id, re] of unpublishedRes) if (re.test(line)) problems.push(rel + ":" + (i + 1) + ": shows unpublished fact " + id);
+    });
   }
   return problems;
 }

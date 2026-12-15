@@ -520,7 +520,9 @@
           "raw": "https://mattmahoney.net/dc/silesia.html",
           "contains": "43724575"
         }
-      ]
+      ],
+      "published": false,
+      "status": "withdrawn 2026-11-26 pending re-proof (pricing.json products.tnssrc.silesia_status); kept unchanged here so it can be published again unchanged"
     },
     "tnssrc.board_url": {
       "value": "https://mattmahoney.net/dc/silesia.html",
@@ -1528,7 +1530,7 @@
           "type": "prose",
           "title": "Earlier compression work",
           "paragraphs": [
-            "{{tnssrc.name}}, an earlier lab compressor, is listed on [Matt Mahoney's public Silesia benchmark]({{tnssrc.board_url}}) at {{tnssrc.bytes}} bytes.",
+            "{{tnssrc.name}} is an earlier lab compressor.",
             "pulsar is a free compressor you can run on your own machine. [Its source]({{pulsar.source_url}}) is public under {{pulsar.license}}."
           ]
         },
@@ -2219,5 +2221,18 @@
         "cuni.closed_price"
       ]
     }
-  ]
+  ],
+  "public_files": {
+    "why": "Public data files may keep withdrawn Silesia figures as history only when the entry is marked withdrawn. Every other public file must not carry them.",
+    "data": [
+      "silesia.json",
+      "claims.json",
+      "blog.json",
+      "updates.json",
+      "pricing.json",
+      "licensing.json",
+      "assets/pricing-data.mjs",
+      "bench.json"
+    ]
+  }
 }

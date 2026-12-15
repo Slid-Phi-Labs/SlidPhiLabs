@@ -64,6 +64,14 @@
       "n": 12
     }
   },
+  "status": "withdrawn 2026-11-26",
+  "status_note": "Silesia totals for PCC, pulsar and champ were withdrawn on 2026-11-26 and are not a current claim. They are kept here as history only. pricing.json records the withdrawal.",
+  "withdrawn": {
+    "pcc": "withdrawn 2026-11-26",
+    "pulsar": "withdrawn 2026-11-26",
+    "champ": "withdrawn 2026-11-26",
+    "tnssrc": "withdrawn 2026-11-26 pending re-proof"
+  },
   "files": {
     "dickens": {
       "raw": 10192446,

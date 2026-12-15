@@ -34,6 +34,8 @@ export function subst(truth, str) {
   return String(str).replace(/\{\{([a-z0-9_.-]+)\}\}/gi, (_, id) => {
     const f = truth.facts[id];
     if (!f) throw new Error("unknown fact id: " + id);
+    // A fact kept in truth.json but marked unpublished never reaches a page.
+    if (f.published === false) throw new Error("fact " + id + " is not published (" + (f.status || "no status") + ")");
     return f.value;
   });
 }
@@ -169,7 +171,7 @@ const SECTION = {
       if (p.type === "command") return kind + "<code>" + esc(p.run) + "</code>";
       return kind;
     };
-    const rows = Object.entries(t.facts).map(([id, f]) =>
+    const rows = Object.entries(t.facts).filter(([, f]) => f.published !== false).map(([id, f]) =>
       "<tr><td><code>" + esc(id) + "</code></td><td>" + esc(f.value) + "</td><td>" + f.proof.map(proofCell).join("<br>") + "</td></tr>").join("");
     const prow = t.projects.map((p) =>
       "<tr><td><code>" + esc(p.id) + "</code></td><td>" + esc(p.name) + "</td><td>" + p.proof.map(proofCell).join("<br>") + "</td></tr>").join("");
@@ -311,6 +313,7 @@ export function renderLlms(t, full = false) {
   for (const p of t.pages) L.push("- [" + P(p.title) + "](" + pageUrl(t, p) + "): " + P(p.description));
   L.push("", "## " + P(d.facts));
   for (const [id, f] of Object.entries(t.facts)) {
+    if (f.published === false) continue;
     const p = (f.proof && f.proof[0]) || {};
     const where = p.type === "url" ? p.url : p.type === "derived" ? P(d.from) + " " + p.from : (p.path ? t.meta.repo + "/blob/main/" + p.path : "");
     L.push("- " + id + ": " + f.value + " (" + P(d.proof) + ": " + where + ")");

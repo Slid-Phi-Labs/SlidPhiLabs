@@ -1,128 +1,146 @@
 [
  {
+  "id": "home-0",
+  "title": "Slid Phi Labs",
+  "url": "https://www.slidphilabs.com/",
+  "text": "Smaller files. Every byte back. We build PCC: Mosaic, a lossless compressor for files and logs. What you restore is exactly what went in. Try it free for 24 hoursHow Mosaic works A lossless compressor. It keeps the smallest copy that restores to the exact original, byte for byte. Logs, traces and metrics pile up fast, and you often have to keep them. Mosaic keeps them exact. CuNi is a programming language that gives the same output on every target, or refuses. Chamber locks a JSON secret with two keys. This is a single run on one test file, with the receipt published as it came out. 51,220,480 bytes (51.2 MB) 16,708,129 bytes (16.7 MB)"
+ },
+ {
+  "id": "home-1",
+  "title": "Slid Phi Labs",
+  "url": "https://www.slidphilabs.com/",
+  "text": "Every number here has a source This whole site is built from one file of facts. Each fact points to its proof: a public page, a file in our code, or a command you can run. See the sourcesAsk the guide"
+ },
+ {
   "id": "pcc-mosaic-0",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "Lossless compression from Slid Phi Labs Your files come back exactly as they went in, just smaller. PCC: Mosaic is a lossless compression codec from Slid Phi Labs. It keeps the smallest copy it can make. Restore it later and every byte matches the original. If it can't make a file smaller, it leaves the file alone, so nothing ever comes back bigger. Byte for byteWhat you restore is exactly what went in. Never biggerIf nothing shrinks a file, it is stored as-is. CheckedA result is kept only if it decodes back to an identical file. Three things happen to every file"
+  "text": "A lossless compressor. Your files come back exactly as they went in, just smaller. Try it free for 24 hoursEmail us PCC tries each file several ways and keeps only a result that decodes back to the identical file. If nothing makes the file smaller, it is stored as-is. It tries your file several ways Different files shrink in different ways, so Mosaic doesn't bet on one method. It keeps a result only if it checks out A result is kept only if it decodes back to the identical file. It never makes a file bigger If nothing makes the file smaller, the file is stored as-is. One run on one test file. We publish the receipt as it came out."
  },
  {
   "id": "pcc-mosaic-1",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "You don't have to do any of them yourself. Here is what goes on behind the scenes. It tries your file several ways Different files shrink in different ways, so PCC: Mosaic doesn't bet on a single method. It tries each file several ways. It keeps the smallest copy, and checks it A result is only kept if it is smaller and decodes back to an identical file. The check is a SHA-256 fingerprint, a short code that changes if even one byte is different. Think of it as a tamper-proof seal. It never makes a file bigger If nothing shrinks the file, it is stored as-is. You get back a file that is smaller, or the same size you sent. Never larger."
+  "text": "51,220,480 bytes (51.2 MB) 16,708,129 bytes (16.7 MB) For logs that are still being written TRUSTREAM is the part of Mosaic built for live logs. It works through a log in 4 KiB tiles as the log grows. Read about telemetry. Hosted compression is retired. Mosaic isn't offered as a hosted service or an npm package right now. Start the free 24-hour try, or email corey@slidphilabs.com to talk about running Mosaic on your own data. Public source for the PCC tools is on GitHub, under AGPL-3.0-or-later, or a commercial license. It means nothing is thrown away. When you restore a file, you get back the exact bytes that went in."
  },
  {
   "id": "pcc-mosaic-2",
   "title": "PCC: Mosaic",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "51.2 MB in, 16.7 MB out, every byte back This is one run, shown to scale. The compressed copy is about a third the size of the original, and it restores to exactly the file that went in. Original file51.2 MB After PCC: Mosaic16.7 MB Every byte back: yesChecked with a SHA-256 fingerprint Use it the way you already work The same codec, with npm and MCP clients. MCP is the plug-in standard that AI assistants use to call outside tools. Add the package and call compress() and decompress() from your own code. TerminalCopynpm install @slidphi/spl-pay-per-suite In Claude, Cursor or VS Code, add a connector and paste this address."
+  "text": "What if my file can't be made smaller? Then it's stored as-is. Nothing comes back bigger than it went in. Do you have numbers for logs? Not yet. We haven't published a test on real logs, so we don't quote a savings number for them."
  },
  {
-  "id": "pcc-mosaic-3",
-  "title": "PCC: Mosaic",
-  "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "MCP configCopy{ \"mcpServers\": { \"slid-phi-labs\": { \"url\": \"https://www.slidphilabs.com/mcp\" } } } TRUSTREAM is our log compressor. It's part of PCC: Mosaic, so you can shrink your files and your logs in one place. PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Your files come back exactly as they went in, just smaller. How do I know my file comes back exactly the same? PCC: Mosaic only keeps a result if it is smaller and it decodes back to an identical file. It checks that with a SHA-256 fingerprint, which is a short code that changes if even one byte is different. What if my file can't be made smaller?"
+  "id": "telemetry-0",
+  "title": "Telemetry",
+  "url": "https://www.slidphilabs.com/telemetry",
+  "text": "Logs, traces and metrics are the notes your systems write about themselves. They pile up fast, and you usually have to keep them. Try it free for 24 hoursHow Mosaic works Why lossless matters for logs When you compress a log with PCC: Mosaic, you get back the exact log. Not a summary and not a sample. That matters when a log is evidence: an outage review, an audit, or a billing question. TRUSTREAM is the part of Mosaic for logs that are still being written. It works in 4 KiB tiles as the log grows, and playback gives you the original bytes in order. What we haven't proven yet"
  },
  {
-  "id": "pcc-mosaic-4",
-  "title": "PCC: Mosaic",
-  "url": "https://www.slidphilabs.com/pcc/mosaic",
-  "text": "Then it is stored as-is. Files never come back bigger than they went in. From npm or through MCP. TRUSTREAM, the log compressor, is part of PCC: Mosaic. TRUSTREAM is our log compressor, and it is part of PCC: Mosaic. Ready to make something smaller? Lossless compression codec and research from Slid Phi Labs."
- },
- {
-  "id": "pps-0",
-  "title": "PCC: Mosaic summary",
-  "url": "https://www.slidphilabs.com/pps",
-  "text": "Lossless compression from Slid Phi Labs PCC: Mosaic is a lossless compression codec and part of the lab's compression research. Every restored file matches the original byte for byte."
- },
- {
-  "id": "box-0",
-  "title": "Try PCC or Chamber for 24 hours",
-  "url": "https://www.slidphilabs.com/box",
-  "text": "Try PCC or Chamber for 24 hours Start 24-hour try Prices Buy a seat Lossless compression codec from the lab. Restore every byte. Engine stays in the lab. Two-key protocol. License $20/mo | $200/yr. Opening a sealed secret is keys, not another charge. Signed agent credentials L0-L4. No 24-hour try - Solo $12/mo | Team $49/mo | Fleet $199/mo. Playground is free. Closed-app exception $490 / year per product."
- },
- {
-  "id": "trustream-0",
-  "title": "TRUSTREAM, the log compressor",
-  "url": "https://www.slidphilabs.com/trustream",
-  "text": "TRUSTREAM | live logs Pack the stream as it arrives. TRUSTREAM compresses live logs, traces, and telemetry in 4 KiB tiles. Quiet tiles shrink. Busy tiles keep their size so the stream stays honest. Playback is the original bytes, in order. TRUSTREAM is compression for live data streams instead of files. Logs, traces, and telemetry flow through it in small 4 KB tiles as they arrive. Quiet stretches - the long runs of zeros and repetition that fill most logs - pack down small. Busy stretches pass through untouched, so the stream stays honest. Playback gives you the original bytes, in order."
- },
- {
-  "id": "trustream-1",
-  "title": "TRUSTREAM, the log compressor",
-  "url": "https://www.slidphilabs.com/trustream",
-  "text": "Each tile goes through a short pipeline: the easy patterns first, then the math, then phrase matching, then storage. The cheap wins are tried before the expensive ones, so the stream keeps up in real time. And because it is lossless, a replayed event is the exact event - byte for byte. It is aimed at agent fleets that log every tool call, observability stacks exporting packed telemetry, and on-device recorders - cars, drones, robots - that flush packed traces when they dock."
- },
- {
-  "id": "trustream-2",
-  "title": "TRUSTREAM, the log compressor",
-  "url": "https://www.slidphilabs.com/trustream",
-  "text": "A streaming compressor. Grain is 4 KiB. Pipeline on each tile: ZERO -> MATH -> PHRASE -> STORE. Quiet tiles pack small. Busy tiles keep their size so the stream stays honest. Restore is the original bytes in order. TRUSTREAM is part of PCC: Mosaic. Agent fleets that log every tool call without drowning object storage. Observability stacks (OpenTelemetry, journald, cloudwatch) with a packed export lane. On-device black boxes in cars, drones, and robots that flush packed traces when they dock. Live training traces for models - same bytes the agent saw, cheaper to keep."
+  "id": "telemetry-1",
+  "title": "Telemetry",
+  "url": "https://www.slidphilabs.com/telemetry",
+  "text": "We haven't published a test on real production logs yet, so we don't quote a savings number for logs. When we have one, it will go here with its receipt. Want to see it on your own logs? Email corey@slidphilabs.com and tell us what you're keeping. Start the free tryEmail us"
  },
  {
   "id": "cuni-0",
-  "title": "CuNi",
+  "title": "CuNi and Chamber",
   "url": "https://www.slidphilabs.com/cuni",
-  "text": "CuNi | nine hosted calls | Studio free Same program. Same output. Or refuse. Nine calls at /v1: check $0.05 per check (first 100 a month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. Same name on MCP and in the Python client. Studio stays free. A hosted translate bills. A local binary does not. CuNi is a programming language with one hard rule: write your code once, and it either behaves exactly the same in every language it builds for - or it refuses to build at all."
+  "text": "A programming language with one rule: one program either behaves exactly the same on every target it builds for, or it refuses to build. Open CuNi StudioSource on GitHub A program written in Python and the same program rewritten in JavaScript are rarely quite the same. Small differences creep in, like how numbers round. Most days nobody notices. Then money is on the line, and a rounding difference becomes a real loss. CuNi treats a difference as a failed build instead of something to paper over. Write one program and build it for every target in the catalog. Builds and runs every target and checks that the output matches, or refuses."
  },
  {
   "id": "cuni-1",
-  "title": "CuNi",
+  "title": "CuNi and Chamber",
   "url": "https://www.slidphilabs.com/cuni",
-  "text": "Here is why that matters. A program written in Python and the “same” program rewritten in JavaScript are never quite the same program. Tiny differences creep in: how numbers round, how text is handled, what happens at the edges. Most of the time nobody notices. Then money or data is on the line, and a rounding difference becomes a real loss."
+  "text": "Checks another implementation against your rule and gives you a signed receipt. The dec type does decimal math without floating point. The current release is 0.10.2. CuNi Studio is free to use in your browser. CuNi is open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Chamber locks a JSON secret with two keys, and you keep the file. Opening a sealed file takes both keys and costs nothing extra. It costs $20 a month or $200 a year, and you can try it free for 24 hours. It also runs as a tool for AI assistants. Source on GitHub."
  },
  {
-  "id": "cuni-2",
-  "title": "CuNi",
-  "url": "https://www.slidphilabs.com/cuni",
-  "text": "Two types carry the exactness. dec is fixed-point decimals - scale 10^4, truncation toward zero, no float anywhere. time is int64 unix epochs, UTC only, strict ISO-8601. And cuni audit lets you state a money law once and prove a foreign implementation matches byte-for-byte; the proof files as a signed Ed25519 receipt. The refusal is the product. Other tools try to paper over differences. CuNi treats a difference as a failed build. Logs are a claim. Receipts are proof. Write once. Same stdout on every seat - or refuse. Studio is free. One .cuni across a 53-entry catalog. Native seats run native; others emit and lower until they are."
+  "id": "pricing-0",
+  "title": "Pricing",
+  "url": "https://www.slidphilabs.com/pricing",
+  "text": "Start free. Pay when it earns it. Every price on this page comes from our price file, and each one links to its source. Start the try in your browser. To keep going after the try, or to run Mosaic on your own data, email us. Start the free tryEmail us Open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year. Open CuNi StudioAsk about a license $20 a month or $200 a year Try it free for 24 hours first. Opening a sealed file takes both keys and costs nothing extra. Our older projects have their own pages. See other lab projects."
  },
  {
-  "id": "cuni-3",
-  "title": "CuNi",
-  "url": "https://www.slidphilabs.com/cuni",
-  "text": "Every supported seat must print the same gold. If stdout would drift, CuNi stops and does not publish. Paste N->X: deposit with --from py|cuni, emit another catalog id, then prove. Tag cuni-bank-0.1.0. UI /bank | API POST /api/bank. Check, emit, Bank, and the py / go / js gate. Protocol 1.1.1. SKU cuni-exception: $490/year. Hosted calls: check $0.05 (first 100/month free), translate and ingest $0.10, money, time, and parity $0.25, chain and ship $0.50, audit $1.00. translate is the hosted call; it used to be called Bank. Write a .cuni program once. Check and emit across the catalog - same stdout, or refuse."
+  "id": "pricing-1",
+  "title": "Pricing",
+  "url": "https://www.slidphilabs.com/pricing",
+  "text": "Card payments go through Stripe. Questions about a bill go to corey@slidphilabs.com, and a person reads it. 402 OK; live settle via XPay in flight"
  },
  {
-  "id": "cuni-4",
-  "title": "CuNi",
-  "url": "https://www.slidphilabs.com/cuni",
-  "text": "Optional: Bank paste N -> emit X -> prove. Optional: Studio POST /api/pass (py / go / js) - exactness PASS or refuse. Native seats today: py, go, js, ts, c, cpp, rs, rb, lua, sol. Protocol: cuni-protocol.json (install v0.10.2 | 53 targets). Future use (not live yet): a tiny runtime that lands on any OS and emits the local seat; pricing and license rules printed into every language a company ships; CI that fails when Go and Python would disagree. What it is / what it isn't (c) 2026 Slid Phi Labs, Inc. All rights reserved."
+  "id": "projects-0",
+  "title": "Other lab projects",
+  "url": "https://www.slidphilabs.com/projects",
+  "text": "These are earlier things we built. Our focus now is PCC: Mosaic and CuNi. Questions about any of them go to corey@slidphilabs.com. Gives an AI agent a signed name, so a receipt shows which agent did the work. Set a spending limit, run an agent, and inspect its receipts. Watch the agents while they work. A price for each tool an agent calls. Signed hand-offs from one agent to the next. A campus app with a teacher that cites the textbook. When a web page asks to be paid first, Quikgater handles the pay step. The lab's shared depot for a team's build files. Invite only. A marketplace for builders and agents."
  },
  {
-  "id": "chamber-0",
-  "title": "Chamber",
-  "url": "https://www.slidphilabs.com/chamber",
-  "text": "Chamber | two-key JSON seal | $20/mo | $200/yr Two keys seal the JSON. Opening stays free. Buy Chamber $20/mo $200/yr How it's used Chamber is $20/month, $200/year ($20 | $200). 24-hour try. Opening already-sealed blobs is free forever. Sealing is not metered. Every envelope carries its custody level, so a verifier can distinguish a production-signed message from a test-signed one without taking anyone's word for it. The suite is 33/33 green."
+  "id": "projects-1",
+  "title": "Other lab projects",
+  "url": "https://www.slidphilabs.com/projects",
+  "text": "Odds math that gives the same answer everywhere it runs. A work network for gig workers in India, with signed skills and escrowed gigs. A one-year bundle of lab seats."
  },
  {
-  "id": "chamber-1",
-  "title": "Chamber",
-  "url": "https://www.slidphilabs.com/chamber",
-  "text": "One two-key vault, two modes: seal a JSON secret with AES-256-GCM and a two-of-two split, or sign an envelope with a custody-stamped key. Envelopes are signed, custody-stamped, and verifiable. Key rotation is signing.key -> signing.key.prev. 33/33 tests green. Any lab product that needs a verifier to know the custody level behind a signature. A signature says who. Attestation says how carefully. Chamber carries the custody level with the envelope, so the verifier never has to guess."
+  "id": "about-0",
+  "title": "About",
+  "url": "https://www.slidphilabs.com/about",
+  "text": "A small lab that shows its work Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression and telemetry, with CuNi as our second product. Email corey@slidphilabs.com. A person reads every message. pulsar is a free compressor you can run on your own machine. Its source is public under GPL-3.0-or-later. How we keep this site honest Every number and claim on this site comes from one source file. Each entry points to its proof. If we can't prove something, it doesn't go on the site. See the sources."
  },
  {
-  "id": "lab-pass-0",
-  "title": "Lab Pass",
-  "url": "https://www.slidphilabs.com/lab-pass",
-  "text": "Buy Lab Pass | $899 Compare seats Year license. Alone $200. Open existing seals with keys. 1 identity, 500 verifications/month. Alone $120/year. 1 seat, 500 sessions + 50M tokens saved/mo included. Alone $790/year. PCC: Mosaic compression is not in Lab Pass."
+  "id": "sources-0",
+  "title": "Sources",
+  "url": "https://www.slidphilabs.com/sources",
+  "text": "Where every number comes from This site is built from one file of facts. Here is each fact and its proof. Proof links to our own code point at the public repository. Download the whole source file."
  },
  {
-  "id": "contact-0",
-  "title": "Contact",
-  "url": "https://www.slidphilabs.com/contact",
-  "text": "Contact | Cherry Hill, New Jersey Corey Ptaszenski. Email corey@slidphilabs.com. One inbox for a seat, a license, or a consulting booking at $175 an hour. Send email Consulting $175/hr Prices Buy tokens"
+  "id": "explore-slid-llm-0",
+  "title": "Ask the guide",
+  "url": "https://www.slidphilabs.com/explore/slid-llm/",
+  "text": "The Slid Phi Labs product guide answers questions about PCC: Mosaic, CuNi and Chamber. It's free, and you don't need to sign in. Open the guide in its own window Guide not loading? Try the backup copy."
  },
  {
-  "id": "llms-6",
-  "title": "What is CuNi?",
-  "url": "https://www.slidphilabs.com/llms.txt",
-  "text": "What is CuNi? Nine hosted calls on https://www.slidphilabs.com/v1/ . check $0.05 (first 100 a month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. The keeper is https://github.com/ceedot-rock/CuNIverse . Studio at https://spl-cuni-studio.fly.dev/ is free. The closed-app grant is $490/yr. A local binary is unmetered."
+  "id": "box-0",
+  "title": "Try PCC: Mosaic free for {{try.hours}} hours",
+  "url": "https://www.slidphilabs.com/box",
+  "text": "Start the try on this page. It opens a one-day window in this browser for PCC: Mosaic and Chamber. CuNi Studio is always free and doesn't need a try. A lossless compressor. To see it on your own files or logs, email us during the try. Locks a JSON secret with two keys. After the try it's $20 a month or $200 a year."
  },
  {
-  "id": "llms-7",
-  "title": "What is CuNi Bank?",
-  "url": "https://www.slidphilabs.com/llms.txt",
-  "text": "What is CuNi Bank? The old name for translate. POST /v1/translate is $0.10 and returns 402 until paid. The Studio playground at https://spl-cuni-studio.fly.dev/bank stays free."
+  "id": "privacy-0",
+  "title": "Privacy",
+  "url": "https://www.slidphilabs.com/privacy",
+  "text": "What we collect, what we never see, and how to get deleted. Effective 2026-11-10, v1. To operate: request payloads while processing, account identifiers where you sign in, and a money-only sales ledger (SKU, amounts, order id - never email). To debug: minimal server logs, rotated, never full third-party content. Card and bank details - those go to Stripe, never our servers. Private keys and wallet secrets - signing happens on your side. No sale of personal data. No advertising profiles. Sub-processors are limited to hosting, payments, and the model rails a given product names."
+ },
+ {
+  "id": "privacy-1",
+  "title": "Privacy",
+  "url": "https://www.slidphilabs.com/privacy",
+  "text": "Write to corey@slidphilabs.com for a copy or deletion of your records. Sales-ledger lines required for tax records are kept as the law requires; everything else goes. Template v1 - counsel review pending. 402 OK; live settle via XPay in flight"
+ },
+ {
+  "id": "terms-0",
+  "title": "Terms",
+  "url": "https://www.slidphilabs.com/terms",
+  "text": "Use it well and it stays up. These terms cover the metered APIs, playgrounds, and products on this site. Effective 2026-11-10, v1. Paid endpoints quote a price before they run and settle through x402 or Stripe Checkout. Prices on the pricing page are the offer; the quote at call time is the record. You pay for what ran, nothing else. Build with it. Don't resell raw access as your own meter, don't hammer endpoints past their limits, and don't use outputs to break the law or other people's systems. Abuse loses access; paid credits already consumed aren't reissued on suspension."
+ },
+ {
+  "id": "terms-1",
+  "title": "Terms",
+  "url": "https://www.slidphilabs.com/terms",
+  "text": "Where sign-in applies, keep your credentials private. You are responsible for calls made with your keys until you revoke them. Metered endpoints depend on model, chain, and payment rails outside our control. Fallbacks are documented per product; uninterrupted service is not promised. The status page shows live state, not painted badges. Overcharges and failed deliveries are refunded under the refund policy. Contact corey@slidphilabs.com and a human reads it. Material changes post here with a new effective date. Continued use after that date is acceptance."
+ },
+ {
+  "id": "terms-2",
+  "title": "Terms",
+  "url": "https://www.slidphilabs.com/terms",
+  "text": "Template v1 - counsel review pending. If any page disagrees with these terms, the terms win. 402 OK; live settle via XPay in flight"
+ },
+ {
+  "id": "refund-policy-0",
+  "title": "Refund policy",
+  "url": "https://www.slidphilabs.com/refund-policy",
+  "text": "If we didn't earn it, it comes back. Payments made through our x402 endpoints can be refunded within 24 hours of settlement. The request must be signed by the wallet that paid. Window - 24 hours from the moment the payment settles on-chain. Partial refunds - yes. Ask for part of it; the rest stays settled. Only the payer - the refund request must carry a signature from the address that sent the original payment. Nobody else can claim it. Never more than settled - total refunds on a payment can't exceed what was paid. Paid from our funds - refunds come out of the lab's own wallet, not from other customers."
+ },
+ {
+  "id": "refund-policy-1",
+  "title": "Refund policy",
+  "url": "https://www.slidphilabs.com/refund-policy",
+  "text": "One key, one refund - every request carries an idempotency key, so retries and double-clicks can't double-pay you. POST a signed refund request to /x402/refund on the service you paid. You'll get a signed receipt back - proof the refund was issued, verifiable by anyone. Outside the 24 hours window, not signed by the payer, or more than was settled - the request is refused with the reason stated plainly. If something looks wrong beyond that, email corey@slidphilabs.com and a human reads it. 402 OK; live settle via XPay in flight"
  }
 ]

@@ -96,6 +96,8 @@
       "page": "https://www.slidphilabs.com/pulsar",
       "commercial_sku": "pulsar-exception",
       "silesia": "pulsar 2.5.0 official 55,745,438 / 211,938,580, 12/12 DECODE_OK",
+      "silesia_status": "withdrawn 2026-11-26",
+      "status_note": "The pulsar Silesia total in this lane was withdrawn on 2026-11-26 and is not a current claim. It is kept here as history only.",
       "plain": "pulsar is the free GPLv3 compressor (OSCB 55,745,438). STR1 is our structure transform on the PCC machine. $490/yr (SKU pulsar-exception, unified grant) to embed pulsar in one closed product.",
       "commercial": "GPLv3 in public for pulsar. Closed-source embed needs a written exception. STR1 rides the PCC year grant."
     },

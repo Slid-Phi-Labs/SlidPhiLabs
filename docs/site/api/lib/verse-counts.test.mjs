@@ -37,10 +37,11 @@ test("withdrawn totals stay off every built surface", () => {
   }
 });
 
-test("TNSSRC shows only the locked figure", () => {
+test("TNSSRC keeps the locked figure in truth.json, unpublished, and off the site", () => {
   const truth = loadTruth();
   assert.equal(truth.facts["tnssrc.bytes"].value, "43,724,575");
-  assert.ok(text("about.html").includes("43,724,575"));
+  assert.equal(truth.facts["tnssrc.bytes"].published, false);
+  assert.ok(!text("about.html").includes("43,724,575"));
 });
 
 test("phantom 45,813,567 appears nowhere", () => {
