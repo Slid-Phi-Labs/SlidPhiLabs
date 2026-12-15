@@ -1,5 +1,6 @@
 // Shared site behaviour: mobile menu and the product guide dialog.
 (() => {
+  const GUIDE_URL = "https://spl-slid-llm-well.fly.dev/";
   document.documentElement.classList.add("js");
   const header = document.getElementById("sp-header");
   const toggle = header && header.querySelector(".sp-menu-toggle");
@@ -25,7 +26,8 @@
     if (!link || onGuidePage) return;
     e.preventDefault();
     const frame = dialog.querySelector("iframe[data-src]");
-    if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.getAttribute("data-src"));
+    // Only ever load the open guide; the frame's data-src just has to agree.
+    if (frame && !frame.getAttribute("src") && frame.getAttribute("data-src") === GUIDE_URL) frame.src = GUIDE_URL;
     if (header) { header.classList.remove("sp-open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); }
     dialog.showModal();
   });

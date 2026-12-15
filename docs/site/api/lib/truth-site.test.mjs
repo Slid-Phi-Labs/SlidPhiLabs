@@ -116,3 +116,10 @@ test("built pages are served as-is; kept pages get the shared header", () => {
   assert.match(kept, /\/assets\/sp-site\.css/);
   assert.doesNotMatch(kept, /Use your Agent Rider Network account/);
 });
+
+test("the guide dialog script loads only the guide URL from truth.json", () => {
+  const js = readFileSync(join(site, "assets", "sp-site.js"), "utf8");
+  const m = js.match(/const GUIDE_URL = "([^"]+)"/);
+  assert.ok(m, "GUIDE_URL constant");
+  assert.equal(m[1], loadTruth().facts["guide.url"].value);
+});
