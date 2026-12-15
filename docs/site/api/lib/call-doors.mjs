@@ -8,11 +8,6 @@ import { readCappedResponse, readCappedText } from "./resource-limits.mjs";
 const DROP = ["payment", "paymentHeader", "api_key", "apiKey", "authorization", "merchant_key", "merchantKey"];
 
 export const SITE_REWRITES = Object.freeze({
-  "/v1/compress": "/api/compress",
-  "/v1/decompress": "/api/decompress",
-  "/v1/zip": "/api/archive",
-  "/v1/unzip": "/api/unarchive",
-  "/v1/quote": "/api/ppp-quote",
   "/v1/research": "/api/research",
   "/v1/seal": "/api/seal",
   "/v1/open": "/api/open",
@@ -76,11 +71,6 @@ export function tollUrl(name) {
 }
 
 const ALIAS = {
-  compress: "spl_compress",
-  decompress: "spl_decompress",
-  zip: "spl_zip",
-  unzip: "spl_unzip",
-  quote: "spl_quote",
   research: "spl_research",
   warrant_issue: "spl_warrant_issue",
   warrant_verify: "spl_warrant_verify",
@@ -135,46 +125,6 @@ const str = (description) => ({ type: "string", description });
 const num = (description) => ({ type: "number", description });
 
 export const CALL_TOOLS = [
-  tool(
-    "compress",
-    "PCC compress. POST /v1/compress. Same engine as spl_compress. A tool credential is required on the HTTP door. This is not Tollkeeper pcc-compress.",
-    { data_b64: str("Base64 bytes to compress.") },
-    ["data_b64"],
-    false,
-  ),
-  tool(
-    "decompress",
-    "PCC decompress. POST /v1/decompress. Restores bytes from compress. Same door as spl_decompress.",
-    { packed_b64: str("Base64 packed bytes from compress.") },
-    ["packed_b64"],
-    false,
-  ),
-  tool(
-    "zip",
-    "PCC zip. POST /v1/zip. Packs files into a .pcc archive. Same door as spl_zip and POST /api/archive.",
-    { files: { type: "array", description: "Files: path, data_b64, dir." } },
-    ["files"],
-    false,
-  ),
-  tool(
-    "unzip",
-    "PCC unzip. POST /v1/unzip. Restores a .pcc archive. Same door as spl_unzip and POST /api/unarchive.",
-    { packed_b64: str("Base64 .pcc archive from zip.") },
-    ["packed_b64"],
-    false,
-  ),
-  tool(
-    "quote",
-    "PCC quote. POST /v1/quote. Free. Same price function as spl_quote.",
-    {
-      bytes: num("Payload bytes."),
-      product: str("auto, zrw, blackjack, shard-zip, shard-tsdb, or slid-phi."),
-      op: str("compress, decompress, or roundtrip."),
-      dataClass: str("Data class, when known."),
-    },
-    [],
-    false,
-  ),
   tool(
     "research",
     "Lab web search. POST /v1/research. Same door as spl_research. Refuses when TAVILY_API_KEY is unset. No per-call SKU on this door.",

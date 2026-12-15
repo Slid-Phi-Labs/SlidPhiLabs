@@ -54,33 +54,6 @@ test("L3 rent-game: Stripe checkout failure returns a generic 503, never the ups
   } finally { globalThis.fetch = realFetch; delete process.env.STRIPE_SECRET_KEY; }
 });
 
-test("L3 x402-suite: RPC sendTransaction failure returns a stable reason, never the RPC text", async () => {
-  const dir = (await import("node:fs")).mkdtempSync((await import("node:os")).tmpdir() + "/l3-");
-  process.env.AUTH_DIR = dir;
-  process.env.X402_PAY_TO = "PayToWallet11111111111111111111111111111111";
-  process.env.X402_ASSET = "USDCMint1111111111111111111111111111111111";
-  process.env.X402_NETWORK = "solana-mainnet-beta";
-  process.env.SOLANA_RPC_URL = "https://rpc.example.invalid";
-  process.env.X402_DEV_BYPASS = "0";
-  process.env.X402_CLAIM_SECRET = "l3-fake-claim-secret";
-  delete process.env.X402_PAY_TO_BASE;
-  delete process.env.NOTION_TOKEN;
-  globalThis.fetch = async (_u, opts) => {
-    const { method } = JSON.parse(opts.body);
-    if (method === "sendTransaction") throw new Error(`rpc exploded ${CANARY}`);
-    throw new Error("unexpected rpc " + method);
-  };
-  try {
-    const { default: handler } = await import("./x402-suite.js");
-    const proof = Buffer.from(JSON.stringify({ x402Version: 1, network: "solana-mainnet-beta", payload: { serializedTransaction: "AAAA" } })).toString("base64");
-    const m = mockRes();
-    await handler({ method: "POST", headers: { "x-payment": proof }, query: {}, url: "/api/x402-suite", body: { product: "auto", op: "compress", bytes: 20e9, data_class: "text" } }, m.res);
-    assert.equal(m.res.statusCode, 402);
-    assert.equal(m.json().detail, "send_transaction_failed");
-    assert.ok(!m.text().includes(CANARY));
-  } finally { globalThis.fetch = realFetch; }
-});
-
 test("L3 gateway lib + solana verifier: upstream details never leave the lib", async () => {
   const { settleStripeRail } = await import("./lib/payment-gateway.mjs");
   const r = await settleStripeRail({
@@ -141,7 +114,6 @@ test("L3 regression guards: fixed sites use logInternal / stable codes, old leak
   assert.ok(read("mcp.js").includes('"internal_error"'));
   assert.ok(!read("mcp.js").includes("e.message || String(e)"));
   assert.ok(!read("x402-products.js").includes("reason: `sendTransaction"));
-  assert.ok(!read("x402-suite.js").includes("reason: `sendTransaction"));
   assert.ok(!read("join-work.js").includes("detail: t.slice"));
   assert.ok(read("payment-gateway.js").includes("logInternal(req, \"payment-gateway\", e)"));
 });

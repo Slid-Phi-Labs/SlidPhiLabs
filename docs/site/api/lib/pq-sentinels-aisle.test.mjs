@@ -53,16 +53,15 @@ test("betterment x100 keeps one hundred public pages off the sentinel door", () 
   }
 });
 
-test("the token ladder and PCC prices stay on the book", () => {
+test("the token ladder stays on the book", () => {
   const book = JSON.parse(fs.readFileSync(path.join(siteRoot, "pricing.json"), "utf8"));
   const packs = book.products.arn.packs;
   assert.equal(packs["arn-tokens-20"].tokens, 2100);
   assert.equal(packs["arn-tokens-20"].amount_cents, 2000);
   assert.equal(packs["arn-tokens-60"].tokens, 7500);
   assert.equal(packs["arn-tokens-60"].amount_cents, 6000);
-  assert.equal(book.products.pcc.plans.pro_month.usd, 25);
-  assert.equal(book.products.pcc.plans.pro_year.usd, 250);
-  assert.equal(book.products.pcc.meter.usd_per_gb_input, 0.25);
+  assert.equal(book.products.pcc.plans, undefined);
+  assert.equal(book.products.pcc.meter, undefined);
 });
 
 test("the gate does not claim a module certificate", () => {

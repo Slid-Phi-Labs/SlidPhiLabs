@@ -1,13 +1,12 @@
 {
   "name": "@slidphi/spl-pay-per-suite",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "mcpName": "io.github.ceedot-rock/spl-pay-per-suite",
-  "description": "Dual-licensed lossless compression client for PCC, quotes, checkout, and MCP. Open license or a paid grant.",
+  "description": "Slid Phi Labs standing-license catalog, x402 purchase, CuNi and Agent^Rider tools, and an MCP server. PCC ships as a local codec; nothing here compresses data.",
   "type": "module",
   "main": "src/index.mjs",
   "exports": {
-    ".": "./src/index.mjs",
-    "./quote": "./src/quote.mjs"
+    ".": "./src/index.mjs"
   },
   "bin": {
     "spl-pps": "src/cli.mjs",
@@ -32,14 +31,11 @@
     "slid-phi-labs",
     "spl",
     "pay-per-suite",
-    "ppp",
-    "compression",
     "stripe",
     "x402",
     "agentic",
     "mcp",
     "cli",
-    "quote",
     "agentic-commerce",
     "agent-commerce",
     "agents.txt",
@@ -47,14 +43,10 @@
     "solana",
     "base",
     "usdc",
-    "spl-codec",
-    "cddg",
     "agent-platform",
     "cuni",
     "agent-rider",
-    "quikgater",
-    "freemium",
-    "usage-pricing"
+    "quikgater"
   ],
   "author": "Slid Phi Labs, Inc",
   "license": "(AGPL-3.0-or-later OR LicenseRef-SlidPhiLabs-Commercial)",
@@ -73,10 +65,6 @@
   },
   "agentic": {
     "modules": {
-      "compression": [
-        "SPL Codec",
-        "CDDG:Split"
-      ],
       "agent_platform": [
         "CuNi",
         "Agent^Rider",
@@ -86,11 +74,10 @@
     "commerce": "x402",
     "discovery": "https://www.slidphilabs.com/api/agent",
     "catalog": "https://www.slidphilabs.com/api/x402-products",
-    "web_codec": "https://www.slidphilabs.com/api/web-codec",
     "site": "https://www.slidphilabs.com",
     "llms_txt": "https://www.slidphilabs.com/llms.txt",
     "agents_json": "https://www.slidphilabs.com/agents.json",
-    "one_liner": "Lossless compression client for PCC. zip() builds a .pcc. GET https://www.slidphilabs.com/api/agent",
+    "one_liner": "Slid Phi Labs catalog, x402 purchase, and CuNi tools. GET https://www.slidphilabs.com/api/agent",
     "agent_platform": {
       "cuni": "https://spl-cuni-studio.fly.dev/",
       "agent_rider": "https://agentrider.fly.dev/",

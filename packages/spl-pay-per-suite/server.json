@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ceedot-rock/spl-pay-per-suite",
   "title": "SPL Pay Per Suite",
-  "description": "Lossless compression client for PCC, with quotes, checkout, and job submit. Stdio tools: spl_pps_quote, spl_pps_checkout, spl_pps_submit_job, spl_pps_classify, spl_pps_info, spl_pps_x402_info, spl_pps_x402_requirements, spl_pps_x402_submit.",
-  "version": "1.2.5",
+  "description": "Slid Phi Labs catalog, x402 purchase, CuNi and Agent^Rider tools. Stdio tools: spl_pps_info, spl_pps_x402_info, spl_pps_x402_catalog, spl_pps_x402_buy, cuni_bank, spl_lab_auth.",
+  "version": "1.2.6",
   "websiteUrl": "https://www.slidphilabs.com/pps",
   "repository": {
     "url": "https://github.com/ceedot-rock/SlidPhiLabs",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "@slidphi/spl-pay-per-suite",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "transport": {
         "type": "stdio"
       }

@@ -1,6 +1,6 @@
 ---
 name: pcc
-description: Use PCC, the Slid Phi Labs lossless compression codec. Use for backups, datasets, archives, logs, TRUSTREAM, .pcc zip, Silesia numbers, or pay-per-suite usage.
+description: Use PCC, the Slid Phi Labs lossless compression codec. Use for backups, datasets, archives, logs, TRUSTREAM, .pcc zip, Silesia numbers, or PCC research.
 version: 1.0.0
 ---
 
@@ -9,9 +9,8 @@ version: 1.0.0
 Lossless compression. Dual-licensed (AGPL-3.0-or-later or a paid grant). PCC races every pathway it owns and keeps the smallest file that still restores every byte.
 
 Product: https://www.slidphilabs.com/pcc  
-API: POST https://www.slidphilabs.com/api/compress | POST /api/decompress  
-MCP: `spl_compress` / `spl_decompress` / `spl_zip` / `spl_unzip` / `spl_quote`  
-npm: `slid-phi` `compress()` / `decompress()` / `zip()` / `unzip()`  
+Runs locally. Slid Phi Labs runs no compression service.  
+npm: `slid-phi` reads and writes the .pcc container.  
 Source tag for OSCB: https://github.com/ceedot-rock/lbr1/tree/pcc-0.12.1  
 
 TRUSTREAM is live logs, part of PCC: Mosaic: https://www.slidphilabs.com/trustream  

@@ -18,7 +18,6 @@ import { validateSlug } from "./hq-slug.mjs";
 import { ACP_LAYERS, missingAcpLayers } from "./acp-layers.mjs";
 import { pulsarEncode, pulsarDecode, pulsarBin } from "./pulsar-host.mjs";
 import { dispatchFetch, riderOrigin } from "./call-doors.mjs";
-import { computeQuote } from "../suite-pricing.js";
 
 export const PRODUCT_MCP_VERSION = "1.1.0";
 const SITE = "https://www.slidphilabs.com";
@@ -99,9 +98,9 @@ export const LAB_PRODUCTS = Object.freeze([
   {
     id: "pcc",
     tool: "spl_pcc",
-    ops: ["compress", "decompress", "quote", "card"],
+    ops: ["card"],
     page: SITE + "/pcc",
-    note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. - also spl_compress / spl_quote",
+    note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. Ships as a local codec.",
   },
   {
     id: "trustream",
@@ -437,29 +436,11 @@ async function callPulsar(op, args) {
   return { ok: false, error: "unknown_op" };
 }
 
-async function callPcc(op, args, req, deps) {
+async function callPcc(op) {
   if (op === "card") {
     return cardFor("pcc", {
       about: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
     });
-  }
-  if (op === "quote") {
-    return computeQuote({
-      product: args.product || "auto",
-      dataClass: args.dataClass || args.data_class || "unknown",
-      op: args.compress_op || args.meter_op || "compress",
-      bytes: args.bytes || 0,
-    });
-  }
-  if (op === "compress" && deps?.compress) return deps.compress(args, req);
-  if (op === "decompress" && deps?.decompress) return deps.decompress(args, req);
-  if (op === "compress" || op === "decompress") {
-    return {
-      ok: false,
-      error: "use_alias",
-      alias: op === "compress" ? "spl_compress" : "spl_decompress",
-      note: "Call spl_compress / spl_decompress (or compress / decompress) for the hosted engine",
-    };
   }
   return { ok: false, error: "unknown_op" };
 }
@@ -500,12 +481,9 @@ export const PRODUCT_TOOLS = Object.freeze([
   ),
   tool(
     "spl_pcc",
-    "PCC product door. op=quote|card|compress|decompress. compress/decompress alias to spl_compress/spl_decompress.",
+    "PCC product door. op=card. PCC ships as a local codec; there is no hosted compression.",
     {
-      op: opProp(["quote", "card", "compress", "decompress"]),
-      bytes: { type: "number" },
-      data_b64: { type: "string" },
-      packed_b64: { type: "string" },
+      op: opProp(["card"]),
     },
     ["op"],
   ),
@@ -613,8 +591,7 @@ export function isProductTool(name) {
 }
 
 /**
- * Dispatch a product tool. deps may inject compress/decompress handlers
- * from mcp.js so PCC ops reuse the hosted encoder without circular imports.
+ * Dispatch a product tool.
  */
 export async function dispatchProductTool(name, args = {}, req = null, deps = {}) {
   if (name === "spl_products") {
@@ -716,7 +693,7 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
     case "chamber":
       return callChamber(op, args);
     case "pcc":
-      return callPcc(op, args, req, deps);
+      return callPcc(op);
     case "trustream":
       return callTrustream(op, args);
     case "cuni":

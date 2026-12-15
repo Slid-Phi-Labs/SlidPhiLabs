@@ -1,23 +1,18 @@
 /**
- * slid-phi - dual-licensed lossless compression client.
- * Open license or a paid grant. The host runs every pathway.
+ * slid-phi - PCC archive container helpers.
+ * Reads and writes the .pcc archive container locally.
+ * PCC compression ships as a local codec; Slid Phi Labs runs no compression service.
  */
-import { compress, decompress, zip, unzip, ORIGIN, asBuf, isPccz } from "./hosted.mjs";
+import { crc32, isPccz, packArchive, parseArchive } from "./pccz.mjs";
 
-export { compress, decompress, zip, unzip, ORIGIN, asBuf, isPccz };
-export const encode = compress;
-export const decodeFn = decompress;
+export { crc32, isPccz, packArchive, parseArchive };
 
 export const OMNI_META = {
   stub: false,
   dual_license: "AGPL-3.0-or-later OR Slid Phi Labs Commercial",
-  api: "https://www.slidphilabs.com/api/compress",
-  decompress: "https://www.slidphilabs.com/api/decompress",
   mcp: "https://www.slidphilabs.com/mcp",
   licensing: "https://www.slidphilabs.com/licensing.json",
   product: "https://www.slidphilabs.com/pcc",
 };
 
-export { decompress as decode };
-
-export default { compress, decompress, zip, unzip, encode, decode: decompress, OMNI_META, isPccz };
+export default { crc32, isPccz, packArchive, parseArchive, OMNI_META };

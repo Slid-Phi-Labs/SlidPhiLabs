@@ -2,7 +2,7 @@
   "name": "slid-phi",
   "private": true,
   "version": "2.3.2",
-  "description": "Dual-licensed client for PCC, a lossless compression codec from Slid Phi Labs. Open license or a paid grant. Every byte comes back.",
+  "description": "PCC .pcc archive container helpers from Slid Phi Labs. Dual-licensed: open license or a paid grant. PCC compression ships as a local codec; nothing here calls a compression service.",
   "type": "module",
   "main": "src/index.mjs",
   "exports": {
@@ -10,7 +10,6 @@
   },
   "files": [
     "src/index.mjs",
-    "src/hosted.mjs",
     "src/pccz.mjs",
     "README.md",
     "LICENSE",
@@ -76,20 +75,13 @@
     "site": "https://www.slidphilabs.com",
     "llms_txt": "https://www.slidphilabs.com/llms.txt",
     "agents_json": "https://www.slidphilabs.com/agents.json",
-    "one_liner": "Public discovery and HTTP client. GET https://www.slidphilabs.com/api/agent.",
+    "one_liner": "PCC .pcc archive helpers and public discovery. GET https://www.slidphilabs.com/api/agent.",
     "agent_platform": {
       "cuni": "https://spl-cuni-studio.fly.dev/",
       "agent_rider": "https://agentrider.fly.dev/",
       "quikgater": "https://github.com/ceedot-rock/quikgater"
     },
     "suite": "https://www.slidphilabs.com/pps",
-    "suite_pricing": {
-      "free_cap_gb": 1,
-      "free_window": "lifetime",
-      "usd_per_gb_after_free": 0.25,
-      "usd_per_gb_bulk": 0.2,
-      "min_paid_usd": 1
-    },
     "welcome": "https://www.slidphilabs.com/api/welcome",
     "platform_json": "https://www.slidphilabs.com/platform.json"
   },

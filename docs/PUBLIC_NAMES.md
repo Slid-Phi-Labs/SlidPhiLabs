@@ -11,4 +11,4 @@ Rankings may still name pulsar, PCC, champ, best, aware (scoreboard lanes). Cust
 
 AWARE is a retired alias for PCC. TRU8 is the zeros specialist. Gate URLs alias to PCC (`/gc` stays).
 
-TRUSTREAM is the live residual pipe (agent logs / SIEM / telemetry). PCC is the hosted archive compressor. Combined GC is the private engine tree. Do not print Combined GC on the products page.
+TRUSTREAM is the live residual pipe (agent logs / SIEM / telemetry). PCC is the archive compressor, shipped as a local codec. Combined GC is the private engine tree. Do not print Combined GC on the products page.

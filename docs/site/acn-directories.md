@@ -12,11 +12,6 @@ Source of truth for tool names: `docs/site/api/mcp.js` (TOOLS + COMMERCE).
 | spl_signup | free | none | account |
 | spl_agent_key | free | none | key id |
 | spl_catalog | free | none | none |
-| spl_compress | metered | receipt | signed |
-| spl_decompress | metered | receipt | signed |
-| spl_zip | metered | receipt | signed |
-| spl_unzip | metered | receipt | signed |
-| spl_quote | free | none | quote |
 | spl_warrant_issue | free lane | rider/JWT | warrant |
 | spl_warrant_verify | free | none | verdict |
 | spl_warrant_receipt | free lane | warrant | receipt |
@@ -25,7 +20,7 @@ Source of truth for tool names: `docs/site/api/mcp.js` (TOOLS + COMMERCE).
 
 ## 402 routes (pay-per-call, x402)
 
-- Suite and product metered endpoints under `docs/site/api` (see x402-products, x402-suite).
+- Suite and product metered endpoints under `docs/site/api` (see x402-products).
 - AWLpay quote/execute on the live app (`/api/pay/quote`, `/api/pay/execute`, 402-first).
 - Human checkout links (`/pay?sku=`).
 

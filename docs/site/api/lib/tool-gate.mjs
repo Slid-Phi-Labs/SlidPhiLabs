@@ -1,5 +1,5 @@
 /**
- * Tool gate: hosted compression runs only when called through a tool.
+ * Tool gate: tool-called-only check for demo endpoints.
  *
  * A call counts as tool-called when it carries a machine credential:
  * - a valid x402 claim (spl1....) -> via "claim" (verified, seat stamped)
@@ -57,14 +57,14 @@ export function warrantToolGate(req, input = {}, adapters = {}) {
   return { ok: true, via: gate.via, decision };
 }
 
-/** 402 body for anonymous (non-tool) calls to hosted compression. */
+/** 402 body for anonymous (non-tool) calls to a tool-only demo endpoint. */
 export function toolOnly402() {
   return {
     ok: false,
     error: "tool_called_only",
     message:
-      "Compression runs through tools, not browser uploads. " +
-      "Call via MCP (POST /mcp, spl_compress) or the API with a key " +
+      "This endpoint runs through tools, not browser uploads. " +
+      "Call via MCP (POST /mcp) or the API with a key " +
       "(Authorization: Bearer <key> or X-API-Key, CLI: apiKey).",
   };
 }

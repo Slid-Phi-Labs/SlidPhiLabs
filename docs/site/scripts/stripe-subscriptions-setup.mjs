@@ -40,7 +40,6 @@ const EVENTS = [
 const FAMILY = {
   "chamber-month": ["spl_chamber", "Chamber"], "chamber-year": ["spl_chamber", "Chamber"],
   "rider-solo": ["spl_rider_solo", "Rider Solo"], "rider-solo-year": ["spl_rider_solo", "Rider Solo"],
-  "pcc-pro": ["spl_pcc_pro", "PCC Pro"], "pcc-pro-year": ["spl_pcc_pro", "PCC Pro"],
   "psi-meter": ["spl_psi_meter", "PSI Meter"], "psi-meter-year": ["spl_psi_meter", "PSI Meter"],
   "psi-org": ["spl_psi_org", "PSI Org"],
   "warrant-addon": ["spl_warrant_addon", "Warrant add-on"], "warrant-addon-year": ["spl_warrant_addon", "Warrant add-on"],

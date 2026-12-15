@@ -15,20 +15,6 @@
       "interval": "year",
       "lookup_key": "spl_chamber_year"
     },
-    "pcc-pro": {
-      "price": "price_1UdYi4LehTFD59CG0ClpVbV4",
-      "product": "spl_pcc_pro",
-      "amount": 2500,
-      "interval": "month",
-      "lookup_key": "spl_pcc_pro"
-    },
-    "pcc-pro-year": {
-      "price": "price_1UdYi6LehTFD59CGV6rp1X90",
-      "product": "spl_pcc_pro",
-      "amount": 25000,
-      "interval": "year",
-      "lookup_key": "spl_pcc_pro_year"
-    },
     "psi-meter": {
       "price": "price_1UdYiKLehTFD59CGzRmZpKKf",
       "product": "spl_psi_meter",

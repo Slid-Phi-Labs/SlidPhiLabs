@@ -8,7 +8,7 @@
  *        -> policy (Rider/Warrant) -> exact-price settle -> receipt
  *
  * Protocols: x402 (Solana USDC, live here; Base stays on
- * /api/x402-suite), mpp + acp (Stripe capture when enabled),
+ * /api/x402-products), mpp + acp (Stripe capture when enabled),
  * ap2 (signed mandate when an issuer key is configured).
  * Unconfigured rails are never advertised and always fail closed.
  * See lib/payment-gateway.mjs for the guardrail order.
@@ -93,7 +93,7 @@ export default async function handler(req, res) {
       endpoint: "/api/payment-gateway",
       protocols: configuredProtocols(),
       rails: {
-        x402: "Solana USDC exact (Base via /api/x402-suite)",
+        x402: "Solana USDC exact (Base via /api/x402-products)",
         mpp: process.env.GW_MPP_ENABLED === "1" ? "stripe (enabled)" : "stripe (not enabled)",
         acp: process.env.GW_ACP_ENABLED === "1" ? "stripe (enabled)" : "stripe (not enabled)",
         ap2: process.env.GW_AP2_MERCHANT_ID ? "signed mandate" : "not configured",

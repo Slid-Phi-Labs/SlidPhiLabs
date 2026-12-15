@@ -84,7 +84,7 @@ chmod +x "$SITE/bin/lb"
 "$SITE/bin/lb" aware /path/to/corpora/walks/walk_10k_s5.i32le.bin /tmp/w5.out
 # expect: kind=walk_lcg  coded=22  DECODE_OK
 
-# /api/compress proof gate (after deploy, or locally with refreshed LB_BIN):
+# proof gate (locally with refreshed LB_BIN):
 # POST periodic fixtures -> program.model=repeat, program.seated=true,
 # program.aware_bytes=33|61, program.unit_len=24|52
 
@@ -97,4 +97,4 @@ Or: `bash scripts/refresh-lb-from-lbr1.sh /path/to/lbr1` from `docs/site/`
 
 Stale `bin/lb` may still compress via other seats (e.g. STR1 / pulsar) and will
 **not** report `program.model=repeat` / 33|61 B aware_bytes (or walk_lcg / 9 B)
-through `/api/compress`.
+through the local codec.

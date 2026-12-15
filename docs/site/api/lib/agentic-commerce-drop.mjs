@@ -36,7 +36,7 @@ const RAIL_REQUIREMENTS = {
   x402: {
     label: "x402 (Solana USDC)",
     env: ["X402_PAY_TO"],
-    enable: "Set X402_PAY_TO to the lab Solana USDC recipient. Base x402 settles on /api/x402-suite.",
+    enable: "Set X402_PAY_TO to the lab Solana USDC recipient. Base x402 settles on /api/x402-products.",
   },
   mpp: {
     label: "MPP (Stripe Shared Payment Token)",

@@ -85,18 +85,7 @@ export default async function handler(req, res) {
     const skuRaw = q.sku || q.product;
     if (skuRaw) {
       const sku = resolveSku(skuRaw);
-      if (!sku || sku === "suite") {
-        if (sku === "suite") {
-          return json(res, 200, {
-            sku: "suite",
-            name: "SPL Pay Per Suite",
-            note: "Metered freemium - quote then checkout",
-            quote: `POST ${origin}/api/ppp-quote`,
-            checkout: `POST ${origin}/api/ppp-checkout`,
-            agent: `POST ${origin}/api/x402-suite`,
-            ui: `${origin}/pps`,
-          });
-        }
+      if (!sku) {
         return json(res, 404, { error: "unknown_sku", sku: skuRaw });
       }
       return json(res, 200, productPayload(sku, origin));
@@ -119,15 +108,6 @@ export default async function handler(req, res) {
     const rail = String(body.rail || body.method || "stripe").toLowerCase();
     const email = String(body.email || "").trim().slice(0, 120);
     const customCents = body.amount_cents != null ? Number(body.amount_cents) : null;
-
-    if (sku === "suite") {
-      return json(res, 200, {
-        ok: true,
-        redirect: `${origin}/pps`,
-        quote: `POST ${origin}/api/ppp-checkout`,
-        message: "Use suite quote/checkout for metered jobs",
-      });
-    }
 
     let amount_cents;
     let name;

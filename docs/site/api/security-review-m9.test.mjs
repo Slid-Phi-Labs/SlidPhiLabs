@@ -103,7 +103,3 @@ test("M9: try-submit — 10/hour per IP", async () => {
     { name: "Tester", email: "t@example.com", path: "review", reviewUrl: "https://example.com/post", note: "hi" }, 200);
 });
 
-test("M9: ppp-job — 10/hour per IP", async () => {
-  await formLimitCase("ppp-job", pppJob, "198.51.100.65",
-    { email: "buyer@example.com", detail: "project metadata here" }, 200);
-});

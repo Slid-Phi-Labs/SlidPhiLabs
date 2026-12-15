@@ -101,11 +101,10 @@ for (const [sku, priceField] of [
   `public USD ${dollars}, catalog cents ${catalogCents}`);
 }
 
-const paid = await post("/api/compress", { data_b64: Buffer.alloc(8).toString("base64") });
-check("compression response",
-  (paid.status === 200 && paid.json?.ok === true) ||
-  (paid.status === 402 && paid.json?.ok === false && paid.json.error === "tool_called_only"),
-  `got ${paid.status} ${paid.text}`);
+const gone = await post("/api/compress", { data_b64: Buffer.alloc(8).toString("base64") });
+check("retired compress route answers 410 gone",
+  gone.status === 410 && gone.json?.ok === false && gone.json.error === "gone",
+  "got " + gone.status + " " + gone.text);
 
 if (failures.length) {
   console.error(`smoke FAILED: ${failures.join(", ")}`);

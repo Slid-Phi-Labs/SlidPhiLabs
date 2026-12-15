@@ -70,12 +70,12 @@ function retired(alias, name) {
 }
 
 /** Parked product: not listed, not for sale (no 402). Guards old SKUs with a clean 410. */
-function parked(name, blurb) {
+function parked(name, blurb, kind = "trugame") {
   return {
     name,
     amount_cents: 0,
     stripe: "https://www.slidphilabs.com/pricing",
-    kind: "trugame",
+    kind,
     list: false,
     sell: false,
     parked: true,
@@ -118,28 +118,8 @@ export const PRODUCT_CATALOG = {
   "gc-day": retired("suite", "PCC | 24-hour seat (legacy -> PCC meter)"),
   "gc-month": retired("pcc-pro", "PCC Pro | monthly (legacy -> PCC Pro $25/mo)"),
   "gc-year": retired("pcc-pro-year", "PCC Pro | 12 months prepaid (legacy -> PCC Pro annual)"),
-  "pcc-pro": {
-    recurring: "month",
-    lookup_key: "spl_pcc_pro",
-    name: "PCC Pro | monthly",
-    amount_cents: 2500,
-    stripe: "https://www.slidphilabs.com/pay?sku=pcc-pro",
-    kind: "pcc",
-    list: true,
-    blurb: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
-    meter: { unit: "GB input", included_gb: 100, overage_cents_per_gb: 20, alert_fraction: 0.8 },
-  },
-  "pcc-pro-year": {
-    recurring: "year",
-    lookup_key: "spl_pcc_pro_year",
-    name: "PCC Pro | 12 months prepaid",
-    amount_cents: 25000,
-    stripe: "https://www.slidphilabs.com/pay?sku=pcc-pro-year",
-    kind: "pcc",
-    list: true,
-    blurb: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
-    meter: { unit: "GB input", included_gb: 100, overage_cents_per_gb: 20, alert_fraction: 0.8 },
-  },
+  "pcc-pro": parked("PCC Pro (discontinued)", "Discontinued. Slid Phi Labs ships PCC as a local codec. Not for sale.", "discontinued"),
+  "pcc-pro-year": parked("PCC Pro annual (discontinued)", "Discontinued. Slid Phi Labs ships PCC as a local codec. Not for sale.", "discontinued"),
     "psi-meter": {
     recurring: "month",
     lookup_key: "spl_psi_meter",
@@ -584,14 +564,7 @@ export const PRODUCT_CATALOG = {
     list: true,
     blurb: "Closed grant for TNSSRC 0.1.0 for one year. Written grant, human-fulfilled. Covers build 0.1.0 only.",
   },
-  "tnssrc-bakeoff": {
-    name: "TNSSRC host bake-off, monthly",
-    amount_cents: 1931,
-    stripe: "https://www.slidphilabs.com/pay?sku=tnssrc-bakeoff",
-    kind: "seat",
-    list: true,
-    blurb: "Host bake-off per month, on a PCC seat. Human-scheduled.",
-  },
+  "tnssrc-bakeoff": parked("TNSSRC bake-off (discontinued)", "Discontinued. Slid Phi Labs ships PCC as a local codec. Not for sale.", "discontinued"),
   "foundry-plus": retired("lab-pass", "Foundry+ (retired - buy Lab Pass and the unified grant separately)"),
   "trugame-month": parked(
     "TruGame | monthly (parked)",
@@ -609,18 +582,7 @@ export const PRODUCT_CATALOG = {
     list: true,
     blurb: "$175/hour, 2-hour minimum, scoped SOW. Integration, benches, written grant, leftover math names.",
   },
-  suite: {
-    name: "PCC usage",
-    amount_cents: 0,
-    stripe: "https://www.slidphilabs.com/pps",
-    kind: "usage",
-    list: true,
-    sell: false,
-    page: "https://www.slidphilabs.com/pps",
-    x402: "POST https://www.slidphilabs.com/api/x402-suite",
-    blurb: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
-    meter: { unit: "GB input", free_gb: 1, free_window: "lifetime-per-address", rate_cents: 25, bulk_rate_cents: 20, min_paid_cents: 25, pro_rate_cents: 20, pro_included_gb: 100, cap_default_cents: 2500, alert_fraction: 0.8 },
-  },
+  suite: parked("PCC usage (discontinued)", "Discontinued. Slid Phi Labs ships PCC as a local codec. Not for sale.", "discontinued"),
   quikgater: {
     name: "Quikgater | pay-per-fact fetch",
     amount_cents: 0,
@@ -1152,20 +1114,6 @@ export function buildPaymentsMatrix(req) {
         wire ||
         `Email ${contact} with subject "Invoice request", SKU, company legal name, billing address, and preferred currency. We reply with ACH/wire or Stripe invoice. Net-15 default for approved accounts.`,
     },
-    {
-      id: "suite_metered",
-      name: "SPL Pay Per Suite (metered freemium)",
-      audience: ["humans", "agents"],
-      configured: true,
-      free_cap_gb: 1,
-      free_window: "lifetime-per-address",
-      after_free_usd_per_gb: 0.25,
-      bulk_usd_per_gb: 0.20,
-      min_paid_usd: 0.25,
-      human: `POST ${origin}/api/ppp-checkout`,
-      agent: `POST ${origin}/api/x402-suite`,
-      ui: `${origin}/pps`,
-    },
   ].filter(Boolean); // Solana rows only show once a Solana address is set.
 
   const configured = rails.filter((r) => r.configured).map((r) => r.id);
@@ -1184,9 +1132,6 @@ export function buildPaymentsMatrix(req) {
       matrix: `GET ${origin}/api/payments`,
       checkout: `POST ${origin}/api/checkout`,
       x402_products: `GET|POST ${origin}/api/x402-products`,
-      x402_suite: `POST ${origin}/api/x402-suite`,
-      ppp_quote: `POST ${origin}/api/ppp-quote`,
-      ppp_checkout: `POST ${origin}/api/ppp-checkout`,
       agent: `GET ${origin}/api/agent`,
     },
     rails,

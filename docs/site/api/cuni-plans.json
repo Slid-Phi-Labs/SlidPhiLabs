@@ -3,9 +3,6 @@
   "currency": "usd",
   "unit": "cents",
   "skus": {
-    "suite": 0,
-    "pcc-pro": 2500,
-    "pcc-pro-year": 25000,
     "chamber-month": 2000,
     "chamber-year": 20000,
     "rider-solo": 1200,

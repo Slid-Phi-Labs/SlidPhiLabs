@@ -88,16 +88,6 @@ export default async function handler(req, res) {
         ? Math.round(Number(body.amount_usd) * 100)
         : null;
 
-  if (sku === "suite") {
-    return json(res, 200, {
-      ok: true,
-      mode: "suite",
-      message: "Metered suite - use /pps or ppp-checkout",
-      ui: `${origin}/pps`,
-      checkout: `POST ${origin}/api/ppp-checkout`,
-    });
-  }
-
   if (sku && PRODUCT_CATALOG[sku]?.parked) {
     const p = PRODUCT_CATALOG[sku];
     return json(res, 410, {

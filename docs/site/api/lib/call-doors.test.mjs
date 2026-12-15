@@ -23,10 +23,8 @@ function mockRes() {
 }
 
 test("site rewrites land on the existing handlers", () => {
-  assert.equal(siteRewrite("/v1/compress"), "/api/compress");
-  assert.equal(siteRewrite("/v1/zip"), "/api/archive");
-  assert.equal(siteRewrite("/v1/unzip"), "/api/unarchive");
-  assert.equal(siteRewrite("/v1/quote"), "/api/ppp-quote");
+  assert.equal(siteRewrite("/v1/compress"), null);
+  assert.equal(siteRewrite("/v1/quote"), null);
   assert.equal(siteRewrite("/v1/warrant/issue"), "/api/warrant/issue");
   assert.equal(siteRewrite("/v1/seal"), "/api/seal");
   assert.equal(siteRewrite("/v1/fetch"), "/api/fetch");
@@ -45,14 +43,14 @@ test("toll shelf keeps the published flat prices", () => {
 });
 
 test("short names are aliases and the card list is unique", () => {
-  assert.equal(aliasTool("compress"), "spl_compress");
+  assert.equal(aliasTool("compress"), null);
   assert.equal(aliasTool("warrant_issue"), "spl_warrant_issue");
   assert.equal(aliasTool("seal"), null);
   const names = TOOLS.map((t) => t.name);
   assert.equal(new Set(names).size, names.length);
   for (const tool of CALL_TOOLS) assert.ok(names.includes(tool.name), tool.name);
   assert.ok(names.includes("check"));
-  assert.ok(names.includes("spl_compress"));
+  assert.equal(names.includes("spl_compress"), false);
 });
 
 test("seal is gated, open is free, and a key round-trips", async () => {

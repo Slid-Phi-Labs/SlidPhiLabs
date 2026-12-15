@@ -7,7 +7,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -60,13 +60,11 @@ test("agent catalog amounts match pricing.json math", () => {
   assert.match(agent, new RegExp(`"chamber-month"[\\s\\S]{0,200}usd: "${math.chamber_month}"`));
 });
 
-test("spl-pay-per-suite copy matches pricing.json suite (LAB50 step 41)", () => {
+test("spl-pay-per-suite copy carries no per-GB meter (LAB50 step 41)", () => {
   const pkgRoot = join(root, "..", "..", "packages", "spl-pay-per-suite");
   const readme = readFileSync(join(pkgRoot, "README.md"), "utf8");
-  const quote = readFileSync(join(pkgRoot, "src", "quote.mjs"), "utf8");
   assert.doesNotMatch(readme, /\$0\.25\/GB/, "README must not advertise a per-GB meter");
-  assert.match(quote, /export const FREE_GB = 1;/, "quote FREE_GB");
-  assert.match(quote, /export const FREE_WINDOW = "lifetime-per-address";/, "quote FREE_WINDOW");
+  assert.ok(!existsSync(join(pkgRoot, "src", "quote.mjs")), "per-GB quote module must stay removed");
   assert.ok(!readme.includes("2 GB/month") && !readme.includes("8c") && !readme.includes("100 GB free") && !readme.includes("6.9 GB") && !readme.includes("$0.05/GB"),
     "stale 2 GB / 8c / 100 GB free / 6.9 GB / 5c copy must not return");
 });

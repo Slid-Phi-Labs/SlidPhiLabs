@@ -4,7 +4,7 @@
   "origin": "https://www.slidphilabs.com",
   "at": "2026-09-09T13:41:23.536Z",
   "cap_bytes": 4194304,
-  "plain": "Live POST /api/compress then POST /api/decompress. gzip-9 and brotli-11 ran on the same bytes as opponents, not as occupants. Hosted cap 4 MiB. Silesia rows are slices, not the official 12-file total. AWARE is a retired alias. Not a #1 claim.",
+  "plain": "Measured on the lab machine. gzip-9 and brotli-11 ran on the same bytes as opponents, not as occupants. Cap 4 MiB. Silesia rows are slices, not the official 12-file total. AWARE is a retired alias. Not a #1 claim.",
   "decode_ok": 12,
   "n": 12,
   "rows": [

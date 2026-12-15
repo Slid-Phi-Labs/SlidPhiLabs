@@ -6,7 +6,7 @@
  * deployment can actually settle:
  *
  *   x402  Solana USDC exact-price proof (existing solana-verify +
- *         global spent-tx ledger). Base x402 stays on /api/x402-suite
+ *         global spent-tx ledger). Base x402 stays on /api/x402-products
  *         and /api/x402-products, which already settle it.
  *   mpp   Stripe Machine Payments style SPT credential -> PaymentIntent
  *         capture. Only advertised when STRIPE_SECRET_KEY is set and

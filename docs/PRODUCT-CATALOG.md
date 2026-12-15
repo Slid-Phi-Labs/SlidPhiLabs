@@ -258,7 +258,7 @@ Slid Phi Labs public site - Fly.io host (static + /api).
 Dual-licensed client for PCC, a lossless compression codec from Slid Phi Labs.
 Open license or paid grant. "Every byte comes back."
 
-- **Entry:** `src/index.mjs` (+ `src/hosted.mjs`, `src/pccz.mjs`,
+- **Entry:** `src/index.mjs` (+ `src/pccz.mjs`,
   `mcp-shim.js`, `slidphi-mcp` bin).
 - **Features:** pack/parse PCCZ roundtrip, cleanName traversal
   refusal, garbage-archive rejection, MCP shim.

@@ -17,7 +17,7 @@ with publisher creds pastes these; nothing here auto-posts.
 - Capability card: staged commerce runs (plan + run with receipts),
   identity-gated (Rider), spend-capped (Warrant), sealed artifacts
   (Chamber), blob handoffs (Depot)
-- Example call: `npx github:ceedot-rock/spl-acn call spl_quote '{"gb":10}'`
+- Example call: `npx github:ceedot-rock/spl-acn call spl_catalog '{}'`
 - Settlement: x402 USDC, AWLpay executes
 
 ## MCP registries
@@ -25,7 +25,7 @@ with publisher creds pastes these; nothing here auto-posts.
 - Server card: https://www.slidphilabs.com/api/mcp
 - Registry: io.github.ceedot-rock/slid-phi-labs
 - Client: @slidphi/spl-acn (npm, once published) / github:ceedot-rock/spl-acn
-- Tools: spl_discover, spl_catalog, spl_quote, spl_compress/decompress/zip,
+- Tools: spl_discover, spl_catalog,
   spl_warrant_issue/verify/receipt, spl_research (default Tavily web
   search), spl_agentic_plan/run, sku_*/license_*
 

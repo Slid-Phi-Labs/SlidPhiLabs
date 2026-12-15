@@ -17,7 +17,6 @@ export const MIN_PAID_CENTS = 100;
 export const SKU_PRICES = Object.freeze({
   "gitdepot": 1500,
   "gitdepot-year": 15000,
-  "pcc-pro": 2500,
   "chamber-month": 2000,
 });
 

@@ -29,7 +29,6 @@ const BASE_PAY_TO = process.env.X402_PAY_TO_BASE.toLowerCase();
 const BASE_ASSET = process.env.X402_ASSET_BASE.toLowerCase();
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 
-const suite = (await import("./x402-suite.js")).default;
 const products = (await import("./x402-products.js")).default;
 const {
   issuePaymentReference, verifyPaymentReference, txContainsMemo,
@@ -89,7 +88,7 @@ test("M3: memo/input carrying detection — parsed memo, base58 data, EVM input"
   assert.equal(txInputContainsReference({ input: "" }, ref), false);
 });
 
-// ---------- Solana front-running (x402-suite) ----------
+// ---------- Solana helpers ----------
 
 function solTx({ to, mint, amount, ref }) {
   return {
@@ -107,17 +106,6 @@ function solTx({ to, mint, amount, ref }) {
   };
 }
 
-async function suite402(email) {
-  const out = await call(suite, { method: "POST", headers: {}, query: {}, url: "/api/x402-suite",
-    body: { product: "auto", op: "compress", bytes: 20e9, data_class: "text", email } });
-  assert.equal(out.status, 402, JSON.stringify(out.json).slice(0, 200));
-  const sol = (out.json.accepts || []).find((a) => String(a.network).includes("solana"));
-  const need = BigInt(sol.maxAmountRequired);
-  const token = sol.extra.reference;
-  assert.ok(token, "402 must carry a signed reference");
-  return { need, token, ref: decodeRef(token).ref };
-}
-
 function installSolRpc(txBySig) {
   globalThis.fetch = async (_url, opts) => {
     const { method, params } = JSON.parse(opts.body);
@@ -131,57 +119,6 @@ function installSolRpc(txBySig) {
 const realFetch = globalThis.fetch;
 let sigN = 0;
 const sig = () => `SigM3${++sigN}AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`;
-
-test("M3: Solana signature-only proof without a reference is refused even when the tx is valid", async () => {
-  const s = sig();
-  const { need } = await suite402("buyer@example.com");
-  installSolRpc({ [s]: solTx({ to: PAY_TO, mint: MINT, amount: need, ref: "deadbeefdeadbeefdeadbeefdeadbeef" }) });
-  try {
-    const out = await call(suite, { method: "POST", headers: { "x-payment": proofB64({ x402Version: 1, network: "solana-mainnet-beta", payload: { signature: s } }) }, query: {}, url: "/api/x402-suite",
-      body: { product: "auto", op: "compress", bytes: 20e9, data_class: "text", email: "buyer@example.com" } });
-    assert.equal(out.status, 402);
-    assert.match(JSON.stringify(out.json), /payment_reference_required/);
-  } finally { globalThis.fetch = realFetch; }
-});
-
-test("M3: reference presented but memo missing from the tx is refused; with memo it pays; replay of the same reference is 409", async () => {
-  const s = sig();
-  const { need, token, ref } = await suite402("buyer@example.com");
-  // Memo missing: the tx pays correctly but carries no reference.
-  installSolRpc({ [s]: solTx({ to: PAY_TO, mint: MINT, amount: need }) });
-  try {
-    const noMemo = await call(suite, { method: "POST", headers: { "x-payment": proofB64({ x402Version: 1, network: "solana-mainnet-beta", reference: token, payload: { signature: s } }) }, query: {}, url: "/api/x402-suite",
-      body: { product: "auto", op: "compress", bytes: 20e9, data_class: "text", email: "buyer@example.com" } });
-    assert.equal(noMemo.status, 402);
-    assert.match(JSON.stringify(noMemo.json), /payment_reference_missing_from_tx/);
-  } finally { globalThis.fetch = realFetch; }
-
-  // With the memo, the same signature pays — and a front-runner replay
-  // of the same proof+reference gets 409 (reference already consumed).
-  const s2 = sig();
-  installSolRpc({ [s2]: solTx({ to: PAY_TO, mint: MINT, amount: need, ref }) });
-  try {
-    const ok = await call(suite, { method: "POST", headers: { "x-payment": proofB64({ x402Version: 1, network: "solana-mainnet-beta", reference: token, payload: { signature: s2 } }) }, query: {}, url: "/api/x402-suite",
-      body: { product: "auto", op: "compress", bytes: 20e9, data_class: "text", email: "buyer@example.com" } });
-    assert.equal(ok.status, 200, JSON.stringify(ok.json).slice(0, 300));
-    const replay = await call(suite, { method: "POST", headers: { "x-payment": proofB64({ x402Version: 1, network: "solana-mainnet-beta", reference: token, payload: { signature: s2 } }) }, query: {}, url: "/api/x402-suite",
-      body: { product: "auto", op: "compress", bytes: 20e9, data_class: "text", email: "buyer@example.com" } });
-    assert.equal(replay.status, 409);
-  } finally { globalThis.fetch = realFetch; }
-});
-
-test("M3: front-runner with their OWN reference cannot spend the buyer's memo-bound tx", async () => {
-  const s = sig();
-  const buyer = await suite402("buyer@example.com");
-  const attacker = await suite402("attacker@example.com");
-  installSolRpc({ [s]: solTx({ to: PAY_TO, mint: MINT, amount: buyer.need, ref: buyer.ref }) });
-  try {
-    const out = await call(suite, { method: "POST", headers: { "x-payment": proofB64({ x402Version: 1, network: "solana-mainnet-beta", reference: attacker.token, payload: { signature: s } }) }, query: {}, url: "/api/x402-suite",
-      body: { product: "auto", op: "compress", bytes: 20e9, data_class: "text", email: "attacker@example.com" } });
-    assert.equal(out.status, 402, "attacker's reference id is not in the buyer's memo");
-    assert.match(JSON.stringify(out.json), /payment_reference_missing_from_tx/);
-  } finally { globalThis.fetch = realFetch; }
-});
 
 // ---------- Base (x402-products) ----------
 

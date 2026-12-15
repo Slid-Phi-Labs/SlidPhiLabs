@@ -85,14 +85,6 @@
       "sku": "rider-fleet",
       "price_usd": 199
     },
-    "pcc-pro": {
-      "sku": "pcc-pro",
-      "price_usd": 25
-    },
-    "pcc-pro-year": {
-      "sku": "pcc-pro-year",
-      "price_usd": 250
-    },
     "rider-team": {
       "sku": "rider-team",
       "price_usd": 49

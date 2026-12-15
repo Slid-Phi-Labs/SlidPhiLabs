@@ -45,9 +45,6 @@ function expect(page, needle, label) {
 // ---------------------------------------------------------------- 1. canonical figures on live pages
 const EXPECT = [
   // pricing.html - the human-readable canonical page
-  ["pricing.html", "$0.25 / GB", "PCC meter"],
-  ["pricing.html", "$25 / month", "PCC Pro month"],
-  ["pricing.html", "$250 / year", "PCC Pro year"],
   ["pricing.html", "$20 / mo", "Chamber month"],
   ["pricing.html", "$200 / yr", "Chamber year"],
   ["pricing.html", "($12)/mo", "Rider Solo"],
@@ -74,8 +71,6 @@ const EXPECT = [
   ["index.html", "$20/mo | $200/yr", "Chamber card"],
   ["index.html", "parts sum $1,190", "Lab Pass card"],
   ["index.html", "check $0.05", "CuNi calls"],
-  ["index.html", "PCC meter $0.25/GB", "PCC meter"],
-  ["index.html", "Pro $25/mo", "PCC Pro"],
   // chamber.html
   ["chamber.html", "$20/mo | $200/yr", "Chamber price"],
   ["chamber.html", "24-hour try", "Chamber try"],
@@ -124,7 +119,6 @@ for (const [page, needle, label] of EXPECT) expect(page, needle, label);
 const pricing = JSON.parse(read("pricing.json"));
 const MATH_EXPECT = {
   chamber_month: 20, chamber_year: 200,
-  pcc_meter_gb: 0.25, pcc_pro_month: 25, pcc_pro_year: 250, pcc_pro_overage_gb: 0.2,
   rider_solo: 12, rider_team: 49, rider_fleet: 199,
   rider_solo_year: 120, rider_team_year: 490, rider_fleet_year: 1990,
   rider_ops_month: 37, rider_ops_year: 369,
@@ -134,7 +128,7 @@ const MATH_EXPECT = {
   cuni_check: 0.05, cuni_translate: 0.1, cuni_ingest: 0.1, cuni_money: 0.25,
   cuni_time: 0.25, cuni_parity: 0.25, cuni_chain: 0.5, cuni_ship: 0.5,
   cuni_audit: 1, cuni_squeeze: 0.1, cuni_exception_year: 490,
-  tnssrc_grant_year: 369, tnssrc_bakeoff_month: 19.31,
+  tnssrc_grant_year: 369,
   pulsar_embed_year: 490, pulsar_binary: 0,
   psi_meter_seat: 79, psi_meter_year: 790, psi_org: 199,
   gitdepot_seat: 15, gitdepot_seat_year: 150,

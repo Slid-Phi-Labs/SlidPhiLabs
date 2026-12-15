@@ -21,15 +21,11 @@
   "math": {
     "chamber_month": 20,
     "chamber_year": 200,
-    "pcc_pro_month": 25,
-    "pcc_pro_overage_gb": 0.2,
-    "pcc_meter_gb": 0.25,
     "lab_pass_year": 899,
     "rider_solo": 12,
     "rider_team": 49,
     "rider_fleet": 199,
     "tnssrc_grant_year": 369,
-    "tnssrc_bakeoff_month": 19.31,
     "pulsar_embed_year": 490,
     "cuni_exception_year": 490,
     "psi_meter_seat": 79,
@@ -47,7 +43,6 @@
     "cuni_audit": 1.0,
     "cuni_squeeze": 0.1,
     "quikgater_fetch": 0.02,
-    "pcc_pro_year": 250,
     "rider_solo_year": 120,
     "rider_team_year": 490,
     "rider_fleet_year": 1990,
@@ -121,43 +116,9 @@
     "pcc": {
       "name": "PCC",
       "acronym": "lossless compressor",
-      "engine": "served",
+      "engine": "local codec",
       "version": "1.19.2",
-      "page": "https://www.slidphilabs.com/pcc",
-      "meter": {
-        "usd_per_gb_input": 0.25,
-        "free_gb": 1,
-        "free_window": "lifetime",
-        "free_scope": "address",
-        "cap_default_usd": 25,
-        "alert_at_pct": 80,
-        "settlement": "x402 per-call for agents; Stripe monthly for humans"
-      },
-      "plans": {
-        "meter": {
-          "sku": "pcc-meter",
-          "usd_per_gb": 0.25,
-          "free_gb": 1,
-          "free_window": "lifetime",
-          "free_scope": "address",
-          "stripe": "https://www.slidphilabs.com/pps",
-          "plain": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs."
-        },
-        "pro_month": {
-          "sku": "pcc-pro",
-          "usd": 25,
-          "included_gb": 100,
-          "overage_usd_per_gb": 0.2,
-          "stripe": "https://www.slidphilabs.com/pay?sku=pcc-pro"
-        },
-        "pro_year": {
-          "sku": "pcc-pro-year",
-          "usd": 250,
-          "included_gb_per_month": 100,
-          "overage_usd_per_gb": 0.2,
-          "stripe": "https://www.slidphilabs.com/pay?sku=pcc-pro-year"
-        }
-      }
+      "page": "https://www.slidphilabs.com/pcc"
     },
     "chamber": {
       "name": "Chamber",
@@ -285,10 +246,6 @@
         "usd": 369,
         "stripe": "https://www.slidphilabs.com/pay?sku=tnssrc-grant",
         "plain": "Unified grant, one product, one year. TNSSRC 0.1.0 only. Written grant, human-fulfilled. Founding $190 for the first 10 grants; 3+ products $390 each; renewal at then-current schedule price."
-      },
-      "bakeoff": {
-        "usd_per_month": 19.31,
-        "plain": "TNSSRC bake-off $19.31/mo."
       }
     },
     "lab_pass": {
@@ -822,7 +779,7 @@
     }
   },
   "suite": {
-    "plain": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
+    "plain": "Input-byte meter for BenchHaus eval cards, agentic runs, and demo endpoints. Not a compression product.",
     "free_cap_gb": 1,
     "window": "lifetime-per-address",
     "free_window": "lifetime-per-address",
@@ -833,18 +790,10 @@
     "cap_default_usd": 25,
     "alert_at_pct": 80,
     "included_gb": {
-      "unpaid": 1,
-      "pcc-pro": 100
-    },
-    "page": "https://www.slidphilabs.com/pps"
+      "unpaid": 1
+    }
   },
   "aliases": {
-    "tru8": "pcc-pro-year",
-    "tru8-year": "pcc-pro-year",
-    "gate": "pcc-pro-year",
-    "gate-year": "pcc-pro-year",
-    "zrw": "pcc-pro-year",
-    "trustream": "pcc-pro-year",
     "psi": "psi-meter",
     "persist": "psi-meter",
     "cddg": "consulting",
@@ -860,9 +809,6 @@
     "rider-bundle": "rider-team",
     "rider-crew": "rider-team",
     "rider-shop": "rider-fleet",
-    "gc-month": "pcc-pro",
-    "gc-year": "pcc-pro-year",
-    "gc-day": "pcc-meter",
     "warrant-month": "warrant-addon",
     "warrant-year": "warrant-addon",
     "psi-month": "psi-embed-grant",

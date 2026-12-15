@@ -634,7 +634,6 @@ function catalogResponse() {
     protocol: "x402",
     rail: "agent",
     human_ui: "https://www.slidphilabs.com",
-    suite_jobs: "POST /api/x402-suite",
     buy_product: "POST /api/x402-products",
     payment_header: "X-PAYMENT",
     payment: rails[0] || {
@@ -719,7 +718,6 @@ export default async function handler(req, res) {
       error: "Unknown product sku",
       known: Object.keys(CATALOG).filter((k) => !CATALOG[k].retired && CATALOG[k].list),
       aliases: Object.keys(ALIASES),
-      suite_free: "Use POST /api/x402-suite with bytes <= 1GiB free - try-gate is retired",
     });
   }
   if (CATALOG[sku].retired) {
@@ -727,8 +725,6 @@ export default async function handler(req, res) {
       error: "product_retired",
       sku,
       message: CATALOG[sku].blurb || "Retired SKU. See /pricing.json.",
-      suite: "https://www.slidphilabs.com/pps",
-      x402_suite: "POST /api/x402-suite",
     });
   }
 
