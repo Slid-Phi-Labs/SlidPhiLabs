@@ -31,7 +31,7 @@ export const COMMERCE = [
   {
     name: "cuni_bank",
     description:
-      "CuNi translate, legacy name cuni_bank. Paste N, get X, or refuse. POST /v1/translate. SKU lab-translate $0.10. Pass payment or the lab returns 402. The Studio playground stays free. Use spl_compress for byte compression.",
+      "CuNi translate, legacy name cuni_bank. Paste N, get X, or refuse. POST /v1/translate. SKU lab-translate $0.10. Pass payment or the lab returns 402. The Studio playground stays free.",
     inputSchema: {
       type: "object",
       properties: {
