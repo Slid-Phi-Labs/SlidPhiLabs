@@ -22,20 +22,18 @@ CuNi's is $490/year. Chamber, Rider, and Warrant seats cover theirs. PSI is
 commercial-only (not an AGPL offer). PERsiST rates are unset and not collected.
 
 NPM CLIENTS (not the encoder)
-  slid-phi 2.3.0                 compress() / decompress()
-  spl-pay-per-suite 1.2.0        quotes, checkout, MCP, same compress path
-  blackjack-compression 1.6.0    same compression path
-  @cptasz13/tru8 0.2.0           zeros pack locally to 8 bytes; else PCC
+  slid-phi 2.3.0                 older client package
+  spl-pay-per-suite 1.2.0        quotes, checkout, MCP; does not compress files
+  blackjack-compression 1.6.0    dual-licensed client
+  @cptasz13/tru8 0.2.0           packs all-zero files locally to 8 bytes
 
-  npm i @slidphi/spl-pay-per-suite
-  npm i blackjack-compression
-  npm i @cptasz13/tru8
 
 .PCC ARCHIVE
 A .pcc file is our zip: many files, one container, our compression inside.
-POST /api/archive  -> archive.pcc
-POST /api/unarchive -> the files
-npm zip() / unzip() | lb zip out.pcc folder/
+lb zip out.pcc folder/
+
+To try PCC: Mosaic, use the free 24-hour try at https://www.slidphilabs.com/box
+or email corey@slidphilabs.com.
 
 TRUSTREAM
   TRUSTREAM live logs are part of PCC.

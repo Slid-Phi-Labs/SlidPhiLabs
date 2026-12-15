@@ -74,7 +74,7 @@ export const CATALOGS = [
     id: "pcc",
     title: "PCC",
     entries: [
-      { id: "engine", name: "PCC", note: "Lossless compression codec, tool-called only (MCP/API key, never browser uploads). Files and live 4 KiB pipe. Board stamp 51,498,645. Paid access, no source.", url: SITE + "/pcc" },
+      { id: "engine", name: "PCC", note: "Lossless compression codec, tool-called only (MCP/API key, never browser uploads). Files and live 4 KiB pipe. Paid access, no source.", url: SITE + "/pcc" },
       { id: "stream", name: "PCC stream", note: "4 KiB ZERO+STORE pipe for agent logs / SIEM. Part of PCC: Mosaic.", url: SITE + "/trustream" },
     ],
   },

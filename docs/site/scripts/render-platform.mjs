@@ -354,7 +354,7 @@ add({
   lede: "TNSSRC runs on your machine. The products page stamps Silesia at 43,724,575 bytes, 12 of 12 decoded, with SHA-256.",
   summary: "Local. 43,724,575 bytes. 12/12 decode.",
   sections: [
-    S("is", "What it is", `<p>TNSSRC is TriNeural Shared Spine Row Compression. You run it where the bytes stay. The products page records Silesia at 43,724,575 bytes, 12 of 12 files decoded, with SHA-256. The PCC stamp is a different measurement: 51,498,645. Each number belongs to its own engine. The board that shows both is <a href="/silesia">/silesia</a>.</p>`),
+    S("is", "What it is", `<p>TNSSRC is TriNeural Shared Spine Row Compression. You run it where the bytes stay. The products page records Silesia at 43,724,575 bytes, 12 of 12 files decoded, with SHA-256. The board is <a href="/silesia">/silesia</a>.</p>`),
     S("how", "How it works", `<ol><li>Read the Silesia board for the matrix you want to compare.</li><li>Run the local engine on the files you hold.</li><li>Decode and check the hash.</li><li>See PCC: Mosaic for the lab's codec.</li></ol>`),
     S("get", "What you receive", `<p>You receive a local pack, a decode, and a published stamp: 43,724,575 bytes on that Silesia run, 12/12. The open path is AGPL. The grant is the paid license.</p>`),
     S("price", "Price", `<p>Free under copyleft (AGPL) at $0. Commercial use is the unified grant: $490 a year for one product, $190 for the first 10 grants, $390 each for 3 or more products. Written, human-fulfilled, one product and one year, renewal at the then-current price. TNSSRC grants cover 0.1.0 only. No per-GB meter.</p>`),
@@ -368,12 +368,12 @@ add({
   title: "PCC",
   kicker: "Lossless compression",
   h1: "Pack the file. Receive the smaller copy. Restore every byte.",
-  lede: "PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Official Silesia 12 packs to 51,498,645 bytes. Decode returns the original.",
-  summary: "Lossless compression codec from the lab. Silesia 51,498,645. Every byte back.",
+  lede: "PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Decode returns the original.",
+  summary: "Lossless compression codec from the lab. Every byte back.",
   sections: [
-    S("is", "What it is", `<p>PCC takes a file and returns a smaller copy that restores the original. The spine packs a row only when the packed form is strictly shorter. Otherwise it stores the original raw. Decode returns every byte. On the official Silesia 12, the PCC packed size is 51,498,645. gzip-9 on that corpus is larger.</p><p>The specialist bench is <a href="/specialist">/specialist</a>.</p>`),
+    S("is", "What it is", `<p>PCC takes a file and returns a smaller copy that restores the original. The spine packs a row only when the packed form is strictly shorter. Otherwise it stores the original raw. Decode returns every byte.</p><p>The specialist bench is <a href="/specialist">/specialist</a>.</p>`),
     S("how", "How it works", `<ol><li>Pack the bytes with PCC.</li><li>Keep the packed copy.</li><li>Decompress when you need the original.</li><li>Compare the restored bytes to the file you sent.</li></ol><p>A Rider, when you want a named caller, is minted separately and sent as <code>X-Agent-Rider</code>.</p>`),
-    S("get", "What you receive", `<p>You receive a packed file and a decode that restores the original. You receive the official Silesia number 51,498,645 as the PCC stamp. The local engine publishes its own stamp on the TNSSRC booklet.</p>`),
+    S("get", "What you receive", `<p>You receive a packed file and a decode that restores the original. The local engine publishes its own stamp on the TNSSRC booklet.</p>`),
     S("with", "Works with", `<p><a href="/wiki/trustream">TRUSTREAM</a> packs live tiles. <a href="/wiki/tnssrc">TNSSRC</a> is the local engine. <a href="/wiki/pulsar">pulsar</a> is the free binary you run yourself. <a href="/wiki/tru8">TRU8</a> packs zeros.</p>`),
     S("open", "Open it", `<p><a href="/pcc">PCC page</a> | <a href="/silesia">Silesia board</a> | <a href="/bench">Bench</a> | <a href="/docs">API</a></p>`),
   ],
@@ -601,7 +601,7 @@ ${chrome("/")}
     <h2>Shrink the file. Get every byte back.</h2>
     <div class="pf-engines">
       <a href="/wiki/tnssrc"><strong>TNSSRC</strong><span>On your machine. Silesia 43,724,575, 12 of 12 back.</span></a>
-      <a href="/wiki/pcc"><strong>PCC: Mosaic</strong><span>Lossless codec. Silesia 51,498,645.</span></a>
+      <a href="/wiki/pcc"><strong>PCC: Mosaic</strong><span>Lossless codec.</span></a>
       <a href="/wiki/trustream"><strong>TRUSTREAM</strong><span>A live log, packed as it is written.</span></a>
       <a href="/wiki/pulsar"><strong>pulsar</strong><span>Free binary you run yourself.</span></a>
       <a href="/wiki/tru8"><strong>TRU8</strong><span>A million zeros, eight bytes.</span></a>

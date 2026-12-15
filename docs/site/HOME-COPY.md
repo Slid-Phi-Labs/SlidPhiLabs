@@ -69,7 +69,7 @@ The homepage no longer carries the full shipped ledger (it carries the four line
 
 | Product | Line |
 |---------|------|
-| **PCC** | Lossless compression codec and research from Slid Phi Labs. Restore every byte. Silesia 51,498,645 | lossless compression codec and research |
+| **PCC** | Lossless compression codec and research from Slid Phi Labs. Restore every byte. | lossless compression codec and research |
 | **TNSSRC** | The local engine. Compress where the file sits, verify with decode plus SHA-256. 43,724,575 | 12/12 DECODE_OK | AGPL $0 |
 | **pulsar** | Free GPLv3 binary for your own machine. No account, no phone-home. Silesia 55,745,438 | $0 |
 | **TRUSTREAM** | Live logs, part of PCC: Mosaic - agent traces, SIEM, telemetry in 4 KiB tiles. Empty shrinks | never inflates |

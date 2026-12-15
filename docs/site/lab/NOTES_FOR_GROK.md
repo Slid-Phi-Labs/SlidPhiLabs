@@ -27,7 +27,6 @@ Chamber $20/$200. Rider Solo $12, Team $49, Fleet $199. Warrant $8/$80. CuNi Stu
 ## Measured (do not invent)
 
 Official Silesia 12 (211,938,580, DECODE_OK):
-- PCC **51,498,645**
 - pulsar 2.5.0 **55,745,438**
 - gzip-9 67,631,990
 - bzip2-9 54,506,769

@@ -112,7 +112,7 @@
       "role": "compression",
       "url": "https://www.slidphilabs.com/pcc",
       "price": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
-      "note": "Door 1 onto the Shared Spine. PCC = lossless compressor only. AWARE is a retired alias. 51,498,645 Silesia bytes, 12/12 DECODE_OK."
+      "note": "Door 1 onto the Shared Spine. PCC = lossless compressor only. AWARE is a retired alias."
     },
     {
       "id": "quikgater",
@@ -136,7 +136,7 @@
       "role": "compression",
       "url": "https://www.slidphilabs.com/pcc",
       "price": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
-      "note": "Door 1 onto the Shared Spine. lossless compressor only (not payment). 51,498,645 Silesia bytes, 12/12 DECODE_OK."
+      "note": "Door 1 onto the Shared Spine. lossless compressor only (not payment)."
     },
     {
       "id": "pulsar",

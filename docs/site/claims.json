@@ -795,14 +795,6 @@
       "updated": "2026-12-07"
     },
     {
-      "id": "measured.pcc",
-      "text": "measured pcc = 51498645",
-      "label": "measured",
-      "source": "pricing.json:measured.pcc",
-      "value": 51498645,
-      "updated": "2026-12-07"
-    },
-    {
       "id": "measured.pulsar",
       "text": "measured pulsar = 55745438",
       "label": "measured",

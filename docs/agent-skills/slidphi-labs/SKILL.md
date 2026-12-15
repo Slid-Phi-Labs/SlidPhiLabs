@@ -44,7 +44,7 @@ curl -sL https://www.slidphilabs.com/.well-known/mcp/server-card.json
 | Warrant | Mandate + receipts bound to a Rider | $8/mo | $80/yr add-on to Solo, included in Team/Fleet |
 | CuNi | One program, 53 targets, same stdout or refuse. Bank paste N get X. | Studio $0 | closed-app $490/yr |
 
-Official Silesia 12 (211,938,580, DECODE_OK): pulsar 2.5.0 **55,745,438** | PCC pcc-0.12.1 **51,498,645**. gzip-9 67,631,990. xz-6 still smaller. Not a #1 claim.
+Official Silesia 12 (211,938,580, DECODE_OK): pulsar 2.5.0 **55,745,438**. gzip-9 67,631,990. xz-6 still smaller. Not a #1 claim.
 
 ## Agent pay
 

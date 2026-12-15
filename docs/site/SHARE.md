@@ -23,13 +23,9 @@
 
 > Slid Phi Labs opened PCC: lossless compression, dual-licensed. Four npm clients - slid-phi 2.3.1, spl-pay-per-suite 1.2.2, blackjack-compression 1.6.1, @cptasz13/tru8 0.2.1. https://www.slidphilabs.com/press
 
-## npm
+## Trying PCC
 
-```bash
-npm i @slidphi/spl-pay-per-suite
-npm i blackjack-compression
-npm i @cptasz13/tru8
-```
+To try PCC: Mosaic, use the free 24-hour try at https://www.slidphilabs.com/box or email corey@slidphilabs.com.
 
 ## Contact
 

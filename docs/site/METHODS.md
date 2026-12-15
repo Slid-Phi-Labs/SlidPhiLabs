@@ -9,7 +9,6 @@ SoT methods (this file)
 - Product face: PCC. Lossless compression. Dual-licensed public source (AGPL or paid grant). Host xz/gzip/bzip are opponents, not occupants.
 - Official Silesia 12, whole files, DECODE_OK, raw **211,938,580** (`pcc-0.12.1` matrix):
   - pulsar 2.5.0 **55,745,438** (matches OSCB)
-  - PCC **51,498,645** (4.25M inside pulsar; still loses to xz-6 ~49.4M)
   - champ **50,541,135** DECODE_OK 12/12
   - gzip-9 **67,631,990** (opponent)
   - bzip2-9 **54,506,769** (opponent)

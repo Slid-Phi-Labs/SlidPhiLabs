@@ -21,11 +21,6 @@
       "decode_ok": 12,
       "n": 12
     },
-    "pcc": {
-      "packed_bytes": 51498645,
-      "decode_ok": 12,
-      "n": 12
-    },
     "champ": {
       "packed_bytes": 50541135,
       "decode_ok": 12,
@@ -76,14 +71,6 @@
         "decode_ms": 7041,
         "error": null
       },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 2738073,
-        "encode_ms": 10803,
-        "decode_ms": 4308,
-        "error": null
-      },
       "champ": {
         "ok": true,
         "decode_ok": true,
@@ -112,14 +99,6 @@
         "decode_ms": 9077,
         "error": null
       },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 15970087,
-        "encode_ms": 851731,
-        "decode_ms": 6134,
-        "error": null
-      },
       "champ": {
         "ok": true,
         "decode_ok": true,
@@ -138,14 +117,6 @@
         "packed_bytes": 2596170,
         "encode_ms": 89330,
         "decode_ms": 2143,
-        "error": null
-      },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 2537416,
-        "encode_ms": 11096,
-        "decode_ms": 3678,
         "error": null
       },
       "champ": {
@@ -168,14 +139,6 @@
         "decode_ms": 8160,
         "error": null
       },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 1582235,
-        "encode_ms": 42225,
-        "decode_ms": 12579,
-        "error": null
-      },
       "champ": {
         "ok": true,
         "decode_ok": true,
@@ -194,14 +157,6 @@
         "packed_bytes": 2950568,
         "encode_ms": 18201,
         "decode_ms": 1380,
-        "error": null
-      },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 2670536,
-        "encode_ms": 66655,
-        "decode_ms": 1231,
         "error": null
       },
       "champ": {
@@ -224,14 +179,6 @@
         "decode_ms": 4621,
         "error": null
       },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 2761563,
-        "encode_ms": 18479,
-        "decode_ms": 14426,
-        "error": null
-      },
       "champ": {
         "ok": true,
         "decode_ok": true,
@@ -250,14 +197,6 @@
         "packed_bytes": 1331009,
         "encode_ms": 17213,
         "decode_ms": 1528,
-        "error": null
-      },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 1217202,
-        "encode_ms": 9334,
-        "decode_ms": 3478,
         "error": null
       },
       "champ": {
@@ -280,14 +219,6 @@
         "decode_ms": 4169,
         "error": null
       },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 4156202,
-        "encode_ms": 160779,
-        "decode_ms": 1185,
-        "error": null
-      },
       "champ": {
         "ok": true,
         "decode_ok": true,
@@ -306,14 +237,6 @@
         "packed_bytes": 5150474,
         "encode_ms": 18077,
         "decode_ms": 3404,
-        "error": null
-      },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 4992917,
-        "encode_ms": 101190,
-        "decode_ms": 1673,
         "error": null
       },
       "champ": {
@@ -336,14 +259,6 @@
         "decode_ms": 15089,
         "error": null
       },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 8169156,
-        "encode_ms": 48115,
-        "decode_ms": 13889,
-        "error": null
-      },
       "champ": {
         "ok": true,
         "decode_ok": true,
@@ -362,14 +277,6 @@
         "packed_bytes": 4307052,
         "encode_ms": 30502,
         "decode_ms": 4306,
-        "error": null
-      },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 4260093,
-        "encode_ms": 10955,
-        "decode_ms": 3753,
         "error": null
       },
       "champ": {
@@ -392,14 +299,6 @@
         "decode_ms": 858,
         "error": null
       },
-      "pcc": {
-        "ok": true,
-        "decode_ok": true,
-        "packed_bytes": 443165,
-        "encode_ms": 2966,
-        "decode_ms": 1085,
-        "error": null
-      },
       "champ": {
         "ok": true,
         "decode_ok": true,
@@ -412,7 +311,6 @@
   },
   "mahoney_lines": [
     "55745438   2834 18110  2596  1764  2950  2844  1331  4699  5150  8678  4307   478  pulsar",
-    "51498645   2738 15970  2537  1582  2670  2761  1217  4156  4992  8169  4260   443  pcc",
     "50541135   2738 15027  2537  1582  2670  2761  1217  4141  4992  8169  4260   443  champ"
   ],
   "oscb": "https://mattmahoney.net/dc/silesia.html"

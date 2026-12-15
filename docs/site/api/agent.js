@@ -175,7 +175,7 @@ export default async function handler(req, res) {
       "Public encode/decode compression leader on named domains (standings + RT). Pivot: Great Agentic Olympiad (gaming) + residual governance / agent security.",
     tagline: "Best encode & decode - gaming & security next.",
     flagship:
-      "Tools that check. Official Silesia 12: TNSSRC 43,724,575 | PCC pcc-0.12.1 51,498,645 | pulsar 55,745,438 | champ 50,541,135. Cite silesia.json. TRU8 zeros specialist is POST /api/specialist.",
+      "Tools that check. Official Silesia 12: TNSSRC 43,724,575 | pulsar 55,745,438 | champ 50,541,135. Cite silesia.json. TRU8 zeros specialist is POST /api/specialist.",
     pivot: {
       gaming: {
         name: "Great Agentic Olympiad",
