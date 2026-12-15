@@ -66,7 +66,9 @@ const shellTheme = '<link rel="stylesheet" href="/assets/site-shell.css?v=1">';
 export function renderLabPage(html) {
   if (!/<body\b/i.test(html) || !/<\/head>/i.test(html) || /<meta\b[^>]*http-equiv=["']refresh/i.test(html)) return html;
   if (/<body\b[^>]*data-lab-shell="none"/i.test(html)) return html;
-  let page = html.replace(legacyAsset, "");
+  // Repeat until nothing changes, so a tag can't be rebuilt from the pieces left behind.
+  let page = html;
+  for (let before = ""; before !== page;) { before = page; page = page.replace(legacyAsset, ""); }
   const landing = /<header class="mast">[\s\S]*?<\/header>/i;
   if (landing.test(page)) page = page.replace(landing, () => header);
   else if (legacyHeader.test(page)) page = page.replace(legacyHeader, () => header);
