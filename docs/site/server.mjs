@@ -186,8 +186,6 @@ const REWRITES = {
   "/rankings": "/silesia.html",
   "/pcc": "/pcc.html",
   "/pcc/": "/pcc.html",
-  "/pcc/mosaic": "/pcc-mosaic.html",
-  "/pcc/mosaic/": "/pcc-mosaic.html",
   "/press": "/press.html",
   "/press/": "/press.html",
   "/news": "/press.html",
