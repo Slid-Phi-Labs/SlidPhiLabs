@@ -25,6 +25,7 @@ train = [
 [project.scripts]
 slid-llm-host = "slid_llm.host:main"
 slid-llm-corpus = "slid_llm.corpus:main"
+slid-llm-guide = "slid_llm.server:main"
 slid-llm-train = "slid_llm.train_qlora:main"
 
 [build-system]
@@ -33,6 +34,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+slid_llm = ["chat.html", "guide_data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

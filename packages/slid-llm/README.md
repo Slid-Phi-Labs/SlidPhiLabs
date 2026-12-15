@@ -1,5 +1,36 @@
 # slid-llm
 
+## Public product guide (open to everyone)
+
+The chat page on the website is a plain product guide. Anyone can use it right away: no sign-in,
+no Agent Rider seat, no payment. It explains the lab's products (PCC: Mosaic first, then CuNi with
+Chamber), prices and how to try them, and links to the right page.
+
+Run it locally: `PYTHONPATH=src python3 -m slid_llm.server` (port 8080, or set `PORT`).
+
+**Where answers come from.** A short set of hand-checked answers (`src/slid_llm/guide_data/faq.json`)
+plus chunks of the site's own pages and `llms.txt` (`guide_data/pages.json`, rebuilt with
+`python3 scripts/build_guide_knowledge.py`; text on the withdrawn benchmark total is filtered out).
+Prices are checked against `docs/site/pricing.json` by the tests. Without a model, the guide shows the
+best-matching hand-checked answer. With a model it writes a short reply from those facts, and the reply is
+checked before it is shown (no withdrawn numbers, no promised savings on logs, no price that is not in the facts).
+
+**Settings** (environment only; nothing reaches the browser):
+
+| Variable | Default | What it does |
+|----------|---------|--------------|
+| `SLID_LLM_URL` | unset | Base address of any OpenAI-style chat endpoint. Unset means page-only answers. |
+| `SLID_LLM_MODEL` / `SLID_LLM_API_KEY` | `slid-llm` / none | Model name and optional key. |
+| `SLID_LLM_PER_IP_MINUTE` / `SLID_LLM_PER_IP_DAY` | 6 / 80 | Messages per visitor. |
+| `SLID_LLM_DAILY_REQUESTS` / `SLID_LLM_DAILY_TOKENS` | 1500 / 900000 | Daily model budget for the whole site (UTC day). When spent, answers come from the pages only. |
+| `SLID_LLM_ADMIN_TOKEN` | unset | Turns on `GET /api/usage` (Bearer token). Off when unset. |
+| `SLID_LLM_TRUST_PROXY` | 1 | Use the last `X-Forwarded-For` entry as the visitor address. Where the hosting platform supplies `Fly-Client-IP`, that header is used instead. |
+
+Messages are capped at 500 characters and request bodies at 8 KB. Tests: `PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py"`.
+
+The sections below describe the model itself (training and local Ollama host).
+
+
 Slid Phi Labs own local LLM. Fine-tune a 7B instruct model with QLoRA on public lab discovery text, then chat through a local Ollama (or OpenAI-compatible) host.
 
 **Product frame:** ArN is the product OS desk (`https://spl-arn.fly.dev`). **PSI** is the thrift/memory engine under ArN and the standalone shop at `/persist`. **CuNi** is the exactness co-lead. **Rider** / Warrant sit under ArN. This package is the lab's grounded chat model for that story.

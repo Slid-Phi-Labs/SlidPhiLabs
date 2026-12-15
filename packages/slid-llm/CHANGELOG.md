@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **Open product guide.** The chat page is now a plain chatbot for visitors: no Agent Rider seat,
+  no ArN token, no sign-in, no payment. It answers about PCC: Mosaic (compression, aimed at files,
+  logs and other telemetry) and CuNi with Chamber, using the lab's own pages, prices from
+  `pricing.json`, and a short hand-checked answer set. It does not quote the withdrawn benchmark
+  total and does not promise savings on logs or telemetry.
+- **Abuse limits:** per-visitor rate limit, message length cap, a daily cap on model calls and
+  tokens that falls back to page-only answers with a friendly note, and no keys in the browser.
+- Entry point is `python -m slid_llm.server` (`slid-llm-guide`). Rebuild the page chunks with
+  `scripts/build_guide_knowledge.py` after the site changes.
+
 ## 0.2.3 - 2026-12-07
 
 - **Betterment x34:** ArN pack prices (1k/10k/100k), Rider Solo/Team/Fleet, Warrant add-on,

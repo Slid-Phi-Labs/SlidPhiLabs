@@ -1,0 +1,32 @@
+name: slid-llm
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/slid-llm/**'
+      - '.github/workflows/slid-llm.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'packages/slid-llm/**'
+      - '.github/workflows/slid-llm.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: slid-llm tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+      - name: Run the slid-llm tests (standard library only)
+        working-directory: packages/slid-llm
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'
