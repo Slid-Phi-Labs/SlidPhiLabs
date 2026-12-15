@@ -22,6 +22,7 @@ test("M10: predicate admits public content and denies source/secrets", () => {
     "suite-folder/samples/zeros_1k.i32le", "slidphilabs_public_proof.py",
     ".well-known/mcp/server-card.json", ".well-known/mcp-registry-auth",
     ".well-known/security.txt", "NOTICE", "docs/guide.md", "humans/index.html",
+    "mcp/.well-known/glama.json",
   ]) {
     assert.equal(checkPublicStaticPath(ok).ok, true, ok);
   }
@@ -35,6 +36,8 @@ test("M10: predicate admits public content and denies source/secrets", () => {
     "sub/key.pem", "sub/id.key", "a/b/package.json", "lab/CADENCE_MIRROR_CANCEL.md",
     "../server.mjs", "a/../b.html", "a//b.html", ".hidden/file.txt",
     "file.exe", "file.sh", "file.wasm", "", "mcp-server.json.bak",
+    "mcp/.git/config", "mcp/.well-known/.env", "foo/.well-known/glama.json",
+    "mcp/x/.well-known/glama.json",
   ]) {
     assert.equal(checkPublicStaticPath(no).ok, false, no);
   }
@@ -95,6 +98,7 @@ test("M10: live server 404s source/secret paths, serves public + rewrite targets
     for (const [p, want] of [
       ["/", 200], ["/pricing.json", 200], ["/.well-known/mcp/server-card.json", 200],
       ["/codex.json", 200], ["/NOTICE", 200], ["/zeros10k.bin", 200],
+      ["/mcp/.well-known/glama.json", 200], ["/.well-known/glama.json", 200],
     ]) {
       const r = await fetch(`http://127.0.0.1:${port}${p}`);
       assert.equal(r.status, want, p);
