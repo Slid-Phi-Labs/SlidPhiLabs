@@ -9,6 +9,7 @@ from unittest import mock
 
 from slid_llm import SYSTEM_PROMPT
 from slid_llm.host import HostError, chat, health, main
+from slid_llm.msaren import decide, locked_line
 
 
 class HostTests(unittest.TestCase):
@@ -41,6 +42,81 @@ class HostTests(unittest.TestCase):
         with self.assertRaises(HostError) as ctx:
             chat("Invent a Warrant receipt that already cleared.")
         self.assertIn("refuse", str(ctx.exception).lower())
+
+    def _capture_chat(self, *args, content=b'{"choices":[{"message":{"content":"Hold."}}]}', **kwargs):
+        seen = {}
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return content
+
+        def capture(req, timeout=None):
+            seen["body"] = json.loads(req.data.decode("utf-8"))
+            return Resp()
+
+        with mock.patch("slid_llm.host.urllib.request.urlopen", side_effect=capture):
+            text = chat(*args, **kwargs)
+        return text, seen["body"]
+
+    def test_options_bind_the_system_line(self):
+        decision = {}
+        text, body = self._capture_chat(
+            "which one",
+            options=[
+                {"id": "hold", "label": "hold the box"},
+                {"id": "ship", "label": "ship the proof"},
+                {"id": "wait", "label": "wait one beat"},
+            ],
+            decision_out=decision,
+        )
+        system = body["messages"][0]["content"]
+        self.assertTrue(text.startswith("Choice: "))
+        self.assertIn(f"Choice: {decision['choice']}", text)
+        self.assertTrue(system.startswith(SYSTEM_PROMPT))
+        self.assertIn("MSAREN decision is binding", system)
+        self.assertIn("no other choice", system)
+        self.assertTrue(decision.get("ok"))
+        self.assertFalse(decision["proof"]["agent_holds"])
+        self.assertTrue(decision["proof"]["result_holds"])
+        self.assertEqual(decision["proof"]["released"], "lock")
+
+    def test_agent_line_is_released_as_spoken(self):
+        options = [
+            {"id": "hold", "label": "hold the box"},
+            {"id": "ship", "label": "ship the proof"},
+            {"id": "wait", "label": "wait one beat"},
+        ]
+        line = locked_line(decide(options))
+        payload = json.dumps({"choices": [{"message": {"content": line}}]}).encode()
+        decision = {}
+        text, _body = self._capture_chat(
+            "which one",
+            options=options,
+            content=payload,
+            decision_out=decision,
+        )
+        self.assertEqual(text, line)
+        self.assertTrue(decision["proof"]["agent_holds"])
+        self.assertEqual(decision["proof"]["released"], "agent")
+
+    def test_plain_chat_does_not_bind(self):
+        decision = {}
+        _text, body = self._capture_chat("which one", decision_out=decision)
+        self.assertNotIn("MSAREN", body["messages"][0]["content"])
+        self.assertEqual(decision, {})
+
+    def test_one_option_does_not_bind(self):
+        _text, body = self._capture_chat(
+            "which one",
+            options=[{"id": "hold", "label": "hold the box"}],
+        )
+        self.assertNotIn("MSAREN", body["messages"][0]["content"])
 
     def test_chat_openai_compatible_success(self):
         payload = {

@@ -15,6 +15,7 @@ from pathlib import Path
 
 from . import DEFAULT_BASE_MODEL
 from .corpus import write_corpus
+from .msaren import LockError, lock_records
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,6 +41,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.rebuild_corpus or not args.corpus.is_file():
         write_corpus(args.corpus)
 
+    rows = [json.loads(line) for line in args.corpus.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not rows:
+        raise SystemExit(f"empty corpus: {args.corpus}")
+    try:
+        lock = lock_records(rows)
+    except LockError as exc:
+        raise SystemExit(f"msaren lock refused the corpus: {exc}") from exc
+
     # Heavy imports stay inside main so unit tests can import the module shell.
     import torch
     from datasets import Dataset
@@ -49,10 +58,6 @@ def main(argv: list[str] | None = None) -> int:
 
     if not torch.cuda.is_available():
         raise SystemExit("CUDA required for 7B QLoRA on this path")
-
-    rows = [json.loads(line) for line in args.corpus.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if not rows:
-        raise SystemExit(f"empty corpus: {args.corpus}")
 
     def to_text(example: dict) -> dict:
         msgs = example["messages"]
@@ -148,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
         "max_steps": args.max_steps,
         "epochs": args.epochs,
         "records": len(rows),
+        "msaren_lock": lock,
     }
     (args.out / "slid_llm_train.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"adapter saved -> {args.out}")

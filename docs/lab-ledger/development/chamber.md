@@ -5,7 +5,7 @@ Updated 2026-11-02. Source: STATUS.md, residual ledger, wiki.
 - Chamber SDK dual-licensed (AGPL / chamber-year). Kernel secrets
   operator-only, never on site surface.
 - Smart-box deployed (min 1, 2 GB) - highest private burn, stop when idle.
-- Creator + army surfaces behind Chamber.
+- Creator + army surfaces behind Chamber. How he was made: [creator.md](./creator.md).
 - Next milestone: Lab Pass fulfillment path (access packs) exercised end to end.
 
 ## History

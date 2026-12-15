@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
-from .host import HostError, _args, _calls_from
+from .host import HostError
 from .tools import DRAWERS, ToolError, dispatch, schemas
 
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
@@ -62,6 +62,31 @@ def _post(body: dict[str, Any], key: str) -> dict[str, Any]:
         raise HostError(f"nvidia unreachable: {exc}") from exc
 
 
+def _args(raw: Any) -> dict[str, Any]:
+    if isinstance(raw, dict):
+        return raw
+    if isinstance(raw, str) and raw.strip():
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            return {}
+        return parsed if isinstance(parsed, dict) else {}
+    return {}
+
+
+def _calls_from(msg: dict[str, Any]) -> list[dict[str, Any]]:
+    calls: list[dict[str, Any]] = []
+    for call in msg.get("tool_calls") or []:
+        if not isinstance(call, dict):
+            continue
+        fn = call.get("function") if isinstance(call.get("function"), dict) else {}
+        name = str(fn.get("name") or "").strip()
+        if not name:
+            continue
+        calls.append({"name": name, "arguments": _args(fn.get("arguments"))})
+    return calls
+
+
 def _run_call(name: str, arguments: dict[str, Any], lanterns: list[str]) -> str:
     if name in {"web_fetch", "web_search", "read_file"}:
         result = dispatch(name, arguments, lanterns=lanterns)
@@ -72,7 +97,13 @@ def _run_call(name: str, arguments: dict[str, Any], lanterns: list[str]) -> str:
     return str(result.get("text") or "")[:8000]
 
 
-def meld(prompt: str, *, model: str | None = None, max_rounds: int = 4) -> dict[str, Any]:
+def meld(
+    prompt: str,
+    *,
+    model: str | None = None,
+    max_rounds: int = 4,
+    options: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     text = (prompt or "").strip()
     if not text:
         raise HostError("refuse empty prompt", "empty")
@@ -82,14 +113,19 @@ def meld(prompt: str, *, model: str | None = None, max_rounds: int = 4) -> dict[
     tag = model or os.environ.get("NVIDIA_MODEL") or DEFAULT_MODEL
     lanterns = lab_names()
     tools = meld_tools()
+    system = (
+        "You are Hasp on NVIDIA NIM. Call a tool when the answer depends on the lab, "
+        "the web, or a file. Do not invent tool results. Web pages stay quarantined."
+    )
+    decision: dict[str, Any] | None = None
+    if options:
+        from .msaren import binding, decide
+
+        decision = decide(options)
+        if decision.get("ok"):
+            system = system + "\n\n" + binding(decision)
     messages: list[dict[str, Any]] = [
-        {
-            "role": "system",
-            "content": (
-                "You are Hasp on NVIDIA NIM. Call a tool when the answer depends on the lab, "
-                "the web, or a file. Do not invent tool results. Web pages stay quarantined."
-            ),
-        },
+        {"role": "system", "content": system},
         {"role": "user", "content": text},
     ]
     used: list[str] = []
@@ -107,7 +143,16 @@ def meld(prompt: str, *, model: str | None = None, max_rounds: int = 4) -> dict[
         if not calls:
             if not (content or "").strip():
                 raise HostError("nvidia empty content", "empty")
-            return {"ok": True, "answer": content.strip(), "model": tag, "tools": used}
+            answer = content.strip()
+            proof = None
+            if isinstance(decision, dict) and decision.get("ok"):
+                from .msaren import release
+
+                answer, proof = release(answer, decision)
+            out: dict[str, Any] = {"ok": True, "answer": answer, "model": tag, "tools": used}
+            if proof is not None:
+                out["msaren"] = proof
+            return out
         messages.append({
             "role": "assistant",
             "content": content or "",
@@ -134,8 +179,22 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Meld lab tools through NVIDIA NIM")
     ap.add_argument("prompt", nargs="?", default="Which lab tool quotes a price?")
     ap.add_argument("--model", default=None)
+    ap.add_argument(
+        "--option",
+        action="append",
+        default=None,
+        help="One choice as id=label or id=label@weight. Repeat for each choice.",
+    )
     args = ap.parse_args(argv)
-    result = meld(args.prompt, model=args.model)
+    from .host import _parse_option
+
+    result = meld(
+        args.prompt,
+        model=args.model,
+        options=[_parse_option(raw) for raw in args.option] if args.option else None,
+    )
+    if result.get("msaren"):
+        print(json.dumps({"msaren": result["msaren"]}))
     print(result["answer"])
     if result["tools"]:
         print("tools: " + ", ".join(result["tools"]))

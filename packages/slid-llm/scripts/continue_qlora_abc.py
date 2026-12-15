@@ -1,7 +1,12 @@
 """Continue QLoRA from an existing PEFT adapter on a new corpus (AgentBibleCodec / coding)."""
 from __future__ import annotations
-import argparse, json, os
+import argparse, json, os, sys
 from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[1] / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+from slid_llm.msaren import LockError, lock_records
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -15,6 +20,14 @@ def main() -> int:
     ap.add_argument("--max-seq-len", type=int, default=1024)
     args = ap.parse_args()
 
+    rows = [json.loads(l) for l in args.corpus.read_text(encoding="utf-8").splitlines() if l.strip()]
+    if not rows:
+        raise SystemExit(f"empty corpus: {args.corpus}")
+    try:
+        lock = lock_records(rows)
+    except LockError as exc:
+        raise SystemExit(f"msaren lock refused the corpus: {exc}") from exc
+
     import torch
     from datasets import Dataset
     from peft import PeftModel, prepare_model_for_kbit_training
@@ -23,10 +36,6 @@ def main() -> int:
 
     if not torch.cuda.is_available():
         raise SystemExit("CUDA required")
-
-    rows = [json.loads(l) for l in args.corpus.read_text(encoding="utf-8").splitlines() if l.strip()]
-    if not rows:
-        raise SystemExit(f"empty corpus: {args.corpus}")
 
     bnb = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -89,6 +98,7 @@ def main() -> int:
         "epochs": args.epochs,
         "records": len(rows),
         "teach": "AgentBibleCodec-coding",
+        "msaren_lock": lock,
     }
     (args.out / "slid_llm_train.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"adapter saved -> {args.out}")

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from slid_llm import SYSTEM_PROMPT, __version__
 from slid_llm.corpus import build_records, find_repo_root, priced_lab_qas, write_corpus
+from slid_llm.msaren import lock_records
 
 
 class CorpusTests(unittest.TestCase):
@@ -62,6 +63,13 @@ class CorpusTests(unittest.TestCase):
         self.assertIn("CuNi", blob)
         self.assertIn("Warrant", blob)
         self.assertIn("TEACHAiD is suspended", blob)
+
+    def test_pinned_decisions_match_the_formula(self):
+        root = find_repo_root(Path(__file__))
+        rows = build_records(root)
+        lock = lock_records(rows)
+        self.assertGreaterEqual(lock["pinned"], 3)
+        self.assertIn("MSAREN decision is binding", json.dumps(rows))
 
     def test_built_corpus_rejects_stale_meter_and_persist(self):
         root = find_repo_root(Path(__file__))

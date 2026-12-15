@@ -57,6 +57,28 @@ class MeldTests(unittest.TestCase):
                     result = meld("quote ArN team")
         self.assertEqual(result["tools"], ["spl_quote"])
         self.assertIn("7 tokens ($0.07)", result["answer"])
+        self.assertNotIn("msaren", result)
+
+    def test_options_lock_the_nim_result(self):
+        options = [
+            {"id": "hold", "label": "hold the box"},
+            {"id": "ship", "label": "ship the proof"},
+            {"id": "wait", "label": "wait one beat"},
+        ]
+
+        def post(body, key):
+            system = body["messages"][0]["content"]
+            self.assertIn("MSAREN decision is binding", system)
+            self.assertIn("no other choice", system)
+            return {"choices": [{"message": {"content": "I would ship it."}}]}
+
+        with mock.patch.dict(os.environ, {"NVIDIA_API_KEY": "nvapi-test"}):
+            with mock.patch("slid_llm.meld._post", side_effect=post):
+                result = meld("which release", options=options)
+        self.assertTrue(result["answer"].startswith("Choice: "))
+        self.assertFalse(result["msaren"]["agent_holds"])
+        self.assertTrue(result["msaren"]["result_holds"])
+        self.assertEqual(result["msaren"]["released"], "lock")
 
 
 if __name__ == "__main__":

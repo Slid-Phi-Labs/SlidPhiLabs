@@ -102,8 +102,15 @@ def chat(
     temperature: float = 0.2,
     max_tokens: int | None = None,
     timeout: float = 120.0,
+    options: list[dict[str, Any]] | None = None,
+    decision_out: dict[str, Any] | None = None,
 ) -> str:
-    """Send one user turn. Refuses empty prompts and unsafe invent requests."""
+    """Send one user turn. Refuses empty prompts and unsafe invent requests.
+
+    When ``options`` has two or more choices, MSAREN picks one and the
+    system line binds slid-llm to that choice. The spoken text stays a
+    string. A filled ``decision_out`` receives the pick.
+    """
     text = (prompt or "").strip()
     if not text:
         raise HostError("refuse empty prompt")
@@ -115,14 +122,25 @@ def chat(
     host = (base_url or os.environ.get("SLID_LLM_URL") or "http://127.0.0.1:11434").rstrip("/")
     tag = model or os.environ.get("SLID_LLM_MODEL") or DEFAULT_OLLAMA_TAG
     sys_msg = system or SYSTEM_PROMPT
+    decision: dict[str, Any] | None = None
+    if options:
+        from .msaren import binding, decide
 
+        decision = decide(options)
+        if decision.get("ok"):
+            sys_msg = sys_msg + "\n\n" + binding(decision)
+            if isinstance(decision_out, dict):
+                decision_out.clear()
+                decision_out.update(decision)
+
+    messages = [
+        {"role": "system", "content": sys_msg},
+        {"role": "user", "content": text},
+    ]
     body: dict[str, Any] = {
         "model": tag,
         "temperature": temperature,
-        "messages": [
-            {"role": "system", "content": sys_msg},
-            {"role": "user", "content": text},
-        ],
+        "messages": messages,
     }
     if max_tokens is not None:
         body["max_tokens"] = int(max_tokens)
@@ -137,16 +155,13 @@ def chat(
         content = msg.get("content") if isinstance(msg, dict) else None
         if not isinstance(content, str) or not content.strip():
             raise HostError("invalid host response: empty content")
-        return content.strip()
+        return _release_result(content, decision, decision_out)
     except HostError:
         # Fall back to native Ollama /api/chat.
         ollama_body: dict[str, Any] = {
             "model": tag,
             "stream": False,
-            "messages": [
-                {"role": "system", "content": sys_msg},
-                {"role": "user", "content": text},
-            ],
+            "messages": messages,
             "options": {"temperature": temperature},
         }
         if max_tokens is not None:
@@ -156,7 +171,23 @@ def chat(
         content = msg.get("content") if isinstance(msg, dict) else None
         if not isinstance(content, str) or not content.strip():
             raise HostError("invalid ollama response: empty content")
-        return content.strip()
+        return _release_result(content, decision, decision_out)
+
+
+def _release_result(
+    content: str,
+    decision: dict[str, Any] | None,
+    decision_out: dict[str, Any] | None,
+) -> str:
+    text = content.strip()
+    if not (isinstance(decision, dict) and decision.get("ok")):
+        return text
+    from .msaren import release
+
+    released, proof = release(text, decision)
+    if isinstance(decision_out, dict):
+        decision_out["proof"] = proof
+    return released
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -168,22 +199,54 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--temperature", type=float, default=0.2)
     ap.add_argument("--timeout", type=float, default=120.0, help="HTTP timeout seconds")
     ap.add_argument("--health", action="store_true", help="Probe host tags and exit")
+    ap.add_argument(
+        "--option",
+        action="append",
+        default=None,
+        help="One choice as id=label or id=label@weight. Repeat for each choice.",
+    )
     args = ap.parse_args(argv)
     if args.health:
         result = health(args.base_url, timeout=min(args.timeout, 5.0))
         print(json.dumps(result, indent=2))
         return 0 if result.get("ok") else 1
-    print(
-        chat(
-            args.prompt,
-            model=args.model,
-            base_url=args.base_url,
-            max_tokens=args.max_tokens,
-            temperature=args.temperature,
-            timeout=args.timeout,
-        )
+    picked: dict[str, Any] = {}
+    text = chat(
+        args.prompt,
+        model=args.model,
+        base_url=args.base_url,
+        max_tokens=args.max_tokens,
+        temperature=args.temperature,
+        timeout=args.timeout,
+        options=[_parse_option(raw) for raw in args.option] if args.option else None,
+        decision_out=picked,
     )
+    if picked.get("ok"):
+        from .msaren import public
+
+        shown = public(picked)
+        if picked.get("proof"):
+            shown["proof"] = picked["proof"]
+        print(json.dumps({"msaren": shown}))
+    print(text)
     return 0
+
+
+def _parse_option(raw: str) -> dict[str, Any]:
+    text = (raw or "").strip()
+    weight = None
+    if "@" in text:
+        text, raw_weight = text.rsplit("@", 1)
+        weight = float(raw_weight)
+    if "=" not in text:
+        raise HostError("option must be id=label")
+    oid, label = text.split("=", 1)
+    row: dict[str, Any] = {"id": oid.strip(), "label": label.strip()}
+    if not row["id"] or not row["label"]:
+        raise HostError("option must be id=label")
+    if weight is not None:
+        row["weight"] = weight
+    return row
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 from . import SYSTEM_PROMPT
+from .msaren import decision_records
 
 ROOT_MARKERS = ("docs/site/llms.txt", "gid/products.registry.json")
 
@@ -211,6 +212,7 @@ def build_records(repo: Path) -> list[dict]:
             )
 
     records.extend(priced_lab_qas())
+    records.extend(decision_records(SYSTEM_PROMPT))
     return records
 
 
