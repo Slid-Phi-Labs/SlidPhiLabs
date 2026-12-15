@@ -1,0 +1,154 @@
+[
+ {
+  "id": "overview",
+  "title": "What Slid Phi Labs does",
+  "q": "What does Slid Phi Labs do? Who are you? What is this company?",
+  "url": "https://www.slidphilabs.com/pcc/mosaic",
+  "keywords": "slid phi labs company lab about what do you do who focus products overview cherry hill founder corey main flagship lead biggest primary which product your main one products",
+  "a": "Slid Phi Labs is a small lab in Cherry Hill, New Jersey. Right now we are focused on data compression, especially for logs, metrics and other machine-written records (often called telemetry) that pile up and cost money to store.\n\nOur main product is PCC: Mosaic. It makes a file smaller and gives back every byte exactly as it went in.\n\nOur second product is CuNi, a tool that checks a program gives the same result in every language. Chamber, a two-key lock for sensitive data, goes with it.\n\nWe have built some other projects over the years. Ask me and I will mention them. Want to start with PCC: Mosaic, or with CuNi?"
+ },
+ {
+  "id": "what-is-pcc",
+  "title": "What PCC: Mosaic is",
+  "q": "What is PCC? What is PCC Mosaic? How does compression work? Is it lossless?",
+  "url": "https://www.slidphilabs.com/pcc/mosaic",
+  "keywords": "pcc mosaic compression compress compressor codec lossless smaller file how it works byte",
+  "a": "PCC: Mosaic is a lossless compression codec. Lossless means the file you get back is exactly the file you put in, down to the last byte.\n\nIt tries each file several ways and keeps the smallest copy. A copy is only kept if it is smaller and restores to an identical file. If nothing makes the file smaller, it is stored as it is, so a file never comes back bigger.\n\nThere is a three-step walk-through on the Mosaic page."
+ },
+ {
+  "id": "exact-bytes",
+  "title": "How you know the file comes back exactly",
+  "q": "How do I know my file comes back exactly the same? Can it lose data? Is it safe? Does it check itself?",
+  "url": "https://www.slidphilabs.com/pcc/mosaic",
+  "keywords": "exact identical byte checksum sha-256 verify proof safe lose corrupt fingerprint tamper",
+  "a": "Every result is checked before it is kept. PCC: Mosaic restores the compressed copy and compares a SHA-256 fingerprint with the original. A SHA-256 fingerprint is a short code that changes if even one byte is different, like a tamper-proof seal. If the two codes don't match, the compressed copy is not kept."
+ },
+ {
+  "id": "pcc-price",
+  "title": "What PCC: Mosaic costs",
+  "q": "How much does PCC cost? What is the price of compression? Is PCC free? How much does Mosaic cost?",
+  "url": "https://www.slidphilabs.com/pricing",
+  "keywords": "price pricing cost how much pay per megabyte mb free trial cheap dollars charge compress verify gb gigabyte 1gb terabyte volume bulk",
+  "a": "You can try PCC: Mosaic free for 24 hours at https://www.slidphilabs.com/box, so you can test it on your own files.\n\nI don't have a price for PCC: Mosaic that I can quote you right now. For pricing, email corey@slidphilabs.com and you'll get a straight answer."
+ },
+ {
+  "id": "pricing-overview",
+  "title": "Prices at a glance",
+  "q": "What are your prices? Pricing overview. How much does everything cost? What are the plans?",
+  "url": "https://www.slidphilabs.com/pricing",
+  "keywords": "pricing prices price plans cost costs how much overview all products plan cheap expensive",
+  "a": "Here are the main prices:\n\nPCC: Mosaic: free 24-hour try at https://www.slidphilabs.com/box. For pricing, email corey@slidphilabs.com.\n\nCuNi: Studio is free. Hosted checks are $0.05 each (the first 100 a month are free). Using CuNi in a closed-source app is $490 per app per year.\n\nChamber: $20 a month or $200 a year.\n\nLab Pass: $899 a year (it does not include PCC: Mosaic).\n\nPayments are still being switched on, so for anything beyond the free try, email corey@slidphilabs.com."
+ },
+ {
+  "id": "try",
+  "title": "How to try it",
+  "q": "How do I try it? How do I get started? Where do I start? Can I test it? Is there a demo? /box /pps",
+  "url": "https://www.slidphilabs.com/box",
+  "keywords": "try trial demo start get started test box pps install npm mcp use how to sample free 24 hour",
+  "a": "The easiest way to start is the free 24-hour try: open https://www.slidphilabs.com/box and press Start. It gives you a one-day window in your browser to try PCC: Mosaic (and Chamber). CuNi Studio is free and needs no trial.\n\nThe short summary page is https://www.slidphilabs.com/pps and the full one is https://www.slidphilabs.com/pcc/mosaic. If you want to use it from your own code or an AI assistant, email corey@slidphilabs.com and we'll point you to the right setup."
+ },
+ {
+  "id": "logs",
+  "title": "Logs and telemetry",
+  "q": "Can it compress my logs? Does it work on logs, telemetry, metrics or event streams? How much will I save on my logs?",
+  "url": "https://www.slidphilabs.com/trustream",
+  "keywords": "logs log telemetry metrics event events stream streams trustream observability monitoring storage bill ratio savings compress my logs",
+  "a": "Possibly, but I can't promise a number. TRUSTREAM is our log compressor, and it is part of PCC: Mosaic. It cuts a live log into small 4 KiB pieces. Quiet pieces shrink, busy pieces are left alone so the stream never gets bigger, and the original stream comes back exactly.\n\nWhat we have not done is publish results on real logs, metrics or event streams.\n\nThe honest way to find out is to try a sample of your own logs in the free 24-hour try at https://www.slidphilabs.com/box, and you can read how it works at https://www.slidphilabs.com/pcc/mosaic. If you would like help running one, email corey@slidphilabs.com."
+ },
+ {
+  "id": "telemetry-explained",
+  "title": "What telemetry is",
+  "q": "What is telemetry? What does telemetry mean? What are metrics and events?",
+  "url": "https://www.slidphilabs.com/pcc/mosaic",
+  "keywords": "telemetry meaning defined explain metrics events running record",
+  "a": "Telemetry is the running record that software writes about itself: logs (what happened), metrics (numbers over time) and events (things that occurred). It adds up quickly, and companies pay to store it, copy it and move it around.\n\nCompression makes that record smaller, so it costs less to keep and send. Because PCC: Mosaic is lossless, nothing in the record is changed or lost."
+ },
+ {
+  "id": "proof-benchmarks",
+  "title": "Comparisons and benchmark claims",
+  "q": "How does it compare to zip, gzip, zstd or xz? Is it the best compressor? What about the Silesia benchmark? What are your benchmark numbers? TNSSRC",
+  "url": "https://www.slidphilabs.com/pcc/mosaic",
+  "keywords": "compare comparison benchmark benchmarks silesia tnssrc best fastest beats zstd gzip xz zip brotli ratio record number results proof",
+  "a": "I don't have a comparison I can stand behind right now, so I won't give you one. A benchmark total we published earlier was withdrawn on November 26 while we test it again, and we are not quoting it or any number built on it.\n\nWhat I can say is how it works and how it checks itself: every result is kept only if it is smaller and restores exactly. The best way to judge it is to try it on your own files at https://www.slidphilabs.com/box."
+ },
+ {
+  "id": "speed-privacy",
+  "title": "Speed, privacy and limits",
+  "q": "How fast is it? Do you keep my files? Is my data private? What size files can it handle? Is it secure?",
+  "url": "https://www.slidphilabs.com/contact",
+  "keywords": "fast speed slow performance private privacy keep store data secure security size limit throughput retention",
+  "a": "I don't have reliable numbers on speed, file-size limits or how long files are kept, and I don't want to guess about something this important. Please email corey@slidphilabs.com and you'll get a straight answer from the person who built it."
+ },
+ {
+  "id": "cuni",
+  "title": "What CuNi is",
+  "q": "What is CuNi? What does CuNi do? What is the second product?",
+  "url": "https://www.slidphilabs.com/cuni",
+  "keywords": "cuni check translate languages same result exact studio playground second compiler program code",
+  "a": "CuNi is our second product. You write a program once, and CuNi either produces the same result in every language it supports or tells you it can't. It checks 53 targets, and it refuses rather than guessing.\n\nCuNi Studio, the playground on our site, is free. See https://www.slidphilabs.com/cuni."
+ },
+ {
+  "id": "cuni-price",
+  "title": "What CuNi costs",
+  "q": "How much does CuNi cost? CuNi price? How much per check?",
+  "url": "https://www.slidphilabs.com/cuni",
+  "keywords": "cuni price pricing cost studio check translate ingest audit money time parity chain ship squeeze grant exception closed app per check free how much is cuni much much much",
+  "a": "CuNi Studio is free. Hosted calls are pay-per-use: a check is $0.05 (the first 100 each month are free), translate and ingest are $0.10 each, money, time and parity are $0.25 each, chain and ship are $0.50 each, and audit is $1.00. If you want to use CuNi inside a closed-source app, the grant is $490 per app per year.\n\nPayments are still being switched on, so email corey@slidphilabs.com if you want to buy now."
+ },
+ {
+  "id": "chamber",
+  "title": "What Chamber is and costs",
+  "q": "What is Chamber? How much does Chamber cost? JSON lock two keys sealed secrets",
+  "url": "https://www.slidphilabs.com/chamber",
+  "keywords": "chamber seal lock json secret keys two key encrypt price cost month year",
+  "a": "Chamber locks a piece of JSON, a common data format, so that opening it later takes two keys. It is $20 a month or $200 a year. There is a 24-hour try at https://www.slidphilabs.com/box. Opening something that is already sealed is free forever, and sealing is not metered."
+ },
+ {
+  "id": "lab-pass",
+  "title": "Lab Pass",
+  "q": "What is Lab Pass? Is there a bundle?",
+  "url": "https://www.slidphilabs.com/lab-pass",
+  "keywords": "lab pass bundle package yearly all",
+  "a": "Lab Pass is $899 a year. It bundles Chamber for a year, Rider Solo for a year, one seat of PSI Meter for a year and the Warrant add-on for a year. Those parts add up to $1,190 on their own. PCC: Mosaic and compression are not part of it."
+ },
+ {
+  "id": "other-projects",
+  "title": "Other lab projects",
+  "q": "What other products do you have? Tell me about Agent Rider, AwLPay, Tollkeeper, TEACHAiD, Quikgater, GitDepot. What else have you built?",
+  "url": "https://www.slidphilabs.com/products",
+  "keywords": "other products projects agent rider awlpay tollkeeper teachaid quikgater gitdepot arn psi warrant else built portfolio",
+  "a": "Over the years the lab has built other projects too, including Agent Rider (signed identity for AI agents), AwLPay (payment quotes), Tollkeeper (a pay-per-use meter), TEACHAiD (a study helper that follows a textbook), Quikgater (pay-per-fact web fetching) and GitDepot (shared file storage for teams).\n\nThey are not our focus right now. If one of them interests you, email corey@slidphilabs.com."
+ },
+ {
+  "id": "payments",
+  "title": "Payment status",
+  "q": "Can I pay? How do I buy? Is checkout live? x402 payments Stripe",
+  "url": "https://www.slidphilabs.com/box",
+  "keywords": "pay payment buy purchase checkout live settle x402 xpay stripe card usdc order",
+  "a": "Here is where live payments stand: 402 OK; live settle via XPay in flight.\n\nIn plain words, the payment request works, but real money settlement is still being switched on. The free 24-hour try at https://www.slidphilabs.com/box works now, and for anything else, email corey@slidphilabs.com."
+ },
+ {
+  "id": "contact",
+  "title": "Contact",
+  "q": "How do I contact you? Who do I email? Talk to a human. Where are you based?",
+  "url": "https://www.slidphilabs.com/contact",
+  "keywords": "contact email human person talk reach support sales phone address location cherry hill new jersey corey located location where are you based",
+  "a": "Email corey@slidphilabs.com. The lab is in Cherry Hill, New Jersey. The contact page is https://www.slidphilabs.com/contact."
+ },
+ {
+  "id": "about-guide",
+  "title": "About this guide",
+  "q": "Are you a bot? Are you AI? Who am I talking to? Can you be wrong?",
+  "url": "https://www.slidphilabs.com/",
+  "keywords": "bot ai assistant human robot model chatbot guide wrong accurate",
+  "a": "I'm the Slid Phi Labs product guide, an automated assistant. I answer from the lab's own pages, and I can still get things wrong, so check anything important on the page I link to or email corey@slidphilabs.com."
+ },
+ {
+  "id": "hello",
+  "title": "Greeting",
+  "q": "hello hi hey good morning help what can you do",
+  "url": "https://www.slidphilabs.com/",
+  "keywords": "hello hi hey help start menu",
+  "a": "Hi! I'm the Slid Phi Labs product guide. I can explain what PCC: Mosaic (our compression product) and CuNi do, what they cost, and how to try them. What would you like to know?"
+ }
+]
