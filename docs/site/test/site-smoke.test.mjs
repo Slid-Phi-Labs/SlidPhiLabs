@@ -50,3 +50,31 @@ test("lab navigation and FAQ are present before JavaScript runs", () => {
     assert.match(page, /<dialog id="lab-faq"/);
   }
 });
+
+test("PCC: Mosaic page is routed, redirected, linked and discoverable", () => {
+  const site = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const read = (f) => readFileSync(join(site, f), "utf8");
+  const server = read("server.mjs");
+  assert.ok(existsSync(join(site, "pcc", "mosaic", "index.html")));
+  assert.ok(!existsSync(join(site, "pcc-mosaic.html")));
+  assert.ok(!server.includes("pcc-mosaic"));
+  assert.match(server, /"\/mosaic": "\/pcc\/mosaic"/);
+  const page = read("pcc/mosaic/index.html");
+  assert.match(page, /<link rel="canonical" href="https:\/\/www\.slidphilabs\.com\/pcc\/mosaic"\/>/);
+  assert.match(page, /chrome\.js/);
+  assert.match(page, /"@type":"FAQPage"/);
+  assert.doesNotMatch(page, /silesia|x402|tollkeeper|scout|sniper|43\.72/i);
+  assert.ok(read("pcc.html").includes('href="/pcc/mosaic"'));
+  const base = "https://www.slidphilabs.com";
+  const paths = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => new URL(m[1].trim()))
+    .filter((u) => u.origin === base)
+    .map((u) => u.pathname);
+  assert.ok(paths.includes("/pcc/mosaic"));
+  assert.ok(!paths.includes("/pcc-mosaic") && !paths.includes("/pcc-mosaic.html"));
+  const llmsPaths = (read("llms.txt").match(/https?:\/\/[^\s<>()"'|`]+/g) || [])
+    .map((raw) => { try { return new URL(raw.replace(/[.,;:]+$/, "")); } catch { return null; } })
+    .filter((u) => u && u.origin === base)
+    .map((u) => u.pathname);
+  assert.ok(llmsPaths.includes("/pcc/mosaic"));
+});

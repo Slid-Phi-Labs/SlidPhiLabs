@@ -542,6 +542,7 @@ const server = http.createServer(async (req, res) => {
     }
     const p0 = url.pathname.replace(/\/$/, "") || "/";
     const gone = {
+      "/mosaic": "/pcc/mosaic", // short link for the PCC: Mosaic page
       "/gc": "/pcc",
       "/aware": "/pcc",
       "/tru8": "/specialist",

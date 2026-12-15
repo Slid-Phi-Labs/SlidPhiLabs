@@ -9,6 +9,7 @@ const destinations = [
   ] },
   { url: "/pcc", label: "PCC: Mosaic", links: [
     ["/pcc", "PCC: Mosaic", "Compress a file and recover its original bytes."],
+    ["/pcc/mosaic", "How it works", "Three steps, a real before and after, and the prices."],
     ["/pcc#diner-check", "Inspect a receipt", "See the evidence from a compression run."],
     ["/explore/trustream/", "TRUSTREAM", "Compress a log as it grows. Included with PCC: Mosaic."],
   ] },
