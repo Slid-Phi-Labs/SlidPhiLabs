@@ -72,5 +72,9 @@ test("PCC: Mosaic page is routed, redirected, linked and discoverable", () => {
     .map((u) => u.pathname);
   assert.ok(paths.includes("/pcc/mosaic"));
   assert.ok(!paths.includes("/pcc-mosaic") && !paths.includes("/pcc-mosaic.html"));
-  assert.ok(read("llms.txt").includes("https://www.slidphilabs.com/pcc/mosaic"));
+  const llmsPaths = (read("llms.txt").match(/https?:\/\/[^\s<>()"'|`]+/g) || [])
+    .map((raw) => { try { return new URL(raw.replace(/[.,;:]+$/, "")); } catch { return null; } })
+    .filter((u) => u && u.origin === base)
+    .map((u) => u.pathname);
+  assert.ok(llmsPaths.includes("/pcc/mosaic"));
 });
