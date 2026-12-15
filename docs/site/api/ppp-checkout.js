@@ -162,7 +162,7 @@ export default async function handler(req, res) {
         origin +
         "/access?product=suite-free&free=1&token=" +
         encodeURIComponent(token),
-      next: "First 1 GB of input is free once per IP - submit the job from /pps (no payment).",
+      next: "Submit the job from /pps.",
       instructions:
         "This quote is $0 (free showcase). Submit your project on the suite page without Stripe.",
     });

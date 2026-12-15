@@ -11,8 +11,8 @@
   "psi_license": "https://github.com/ceedot-rock/psi/blob/main/LICENSE",
   "machine": "https://www.slidphilabs.com/specialist",
   "api": "https://www.slidphilabs.com/api/specialist",
-  "plain": "Most public trees are dual-licensed: copyleft, or a paid grant to ship closed. PSI (Meter/Org/Embed) is commercial-only - not an AGPL offer. PERsiST is on sale ($0.25/session + $1.00 per 1M tokens saved). Compression through your tools runs every pathway we own and keeps the smallest file that still restores. Signing keys, Chamber kernel secrets, and live customer data stay operator-only.",
-  "rule": "Dual-license where listed in dual.copyleft_or_commercial. PSI is commercial-only. PERsiST on sale: $0.25/session + $1.00 per 1M tokens saved. Compression through your tools uses every own pathway. Keys, kernel secrets, and AUTH_DIR stay operator-only.",
+  "plain": "Most public trees are dual-licensed: copyleft, or a paid grant to ship closed. PSI (Meter/Org/Embed) is commercial-only - not an AGPL offer. PERsiST is on sale ($0.25/session + $1.00 per 1M tokens saved). Compression runs every pathway we own and keeps the smallest file that still restores. Signing keys, Chamber kernel secrets, and live customer data stay operator-only.",
+  "rule": "Dual-license where listed in dual.copyleft_or_commercial. PSI is commercial-only. PERsiST on sale: $0.25/session + $1.00 per 1M tokens saved. Compression uses every own pathway. Keys, kernel secrets, and AUTH_DIR stay operator-only.",
   "psi": {
     "model": "commercial_proprietary_seat",
     "why": "Best fit for a tokens-per-task / memory product sold as Meter/Org/Embed: copyright + trade secret + paid seat grant; no current-tree AGPL that would force source redistribution of the thrift/meter stack.",
@@ -55,7 +55,7 @@
     "chooser": "You pick copyleft or the commercial grant. Both are written.",
     "copyleft_or_commercial": [
       { "name": "pulsar", "copyleft": "GPL-3.0-or-later", "sku": "pulsar-exception", "usd": 490, "page": "https://www.slidphilabs.com/pulsar" },
-      { "name": "PCC", "copyleft": "AGPL-3.0-or-later", "sku": "pcc-pro", "usd": 25, "page": "https://www.slidphilabs.com/pcc", "hosted": true },
+      { "name": "PCC", "copyleft": "AGPL-3.0-or-later", "sku": "pcc-pro", "usd": 25, "page": "https://www.slidphilabs.com/pcc", "hosted": false },
       { "name": "CuNi", "copyleft": "AGPL-3.0-or-later", "sku": "cuni-exception", "usd": 490, "page": "https://www.slidphilabs.com/cuni" },
       { "name": "Chamber SDK", "copyleft": "AGPL-3.0-or-later", "sku": "chamber-year", "usd": 200, "page": "https://www.slidphilabs.com/chamber" },
       { "name": "Agent-Rider", "copyleft": "AGPL-3.0-or-later", "sku": "unified-grant", "usd": 490, "page": "https://www.slidphilabs.com/rider" },
@@ -108,15 +108,15 @@
       "engine": "PCC",
       "page": "https://www.slidphilabs.com/pcc",
       "skus": ["pcc-meter", "pcc-pro", "pcc-pro-year", "lab-pass"],
-      "plain": "Lossless compressor through your tools. Metered $0.25/GB of input, first 1 GB free once per IP address (lifetime, no monthly reset); Pro $25/mo (100 GB included, then $0.20/GB). Customer-set monthly spend cap (default $25), alert at 80%. Source is dual-licensed. Official 12-file numbers live on /silesia.",
+      "plain": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. Source is dual-licensed. Official 12-file numbers live on /silesia.",
       "commercial": "AGPL in public. Shipped-code grants follow the unified grant schedule. Keys stay operator-only."
     },
     "general": {
       "occupant": "LBR1 + LZW1 + LZM1",
       "license": "AGPL-3.0-or-later OR Commercial",
       "runs_here": true,
-      "plain": "LBR1, own LZ wrap (LZW1), and LZMA-style LZM1 run on PCC through your tools. Dual license: AGPL-3.0-or-later, or a PCC year seat. LZM1 is a reimplementation, not host xz.",
-      "commercial": "SKU pcc-pro-year. Compression through your tools already uses this pathway."
+      "plain": "LBR1, own LZ wrap (LZW1), and LZMA-style LZM1 run inside PCC. Dual license: AGPL-3.0-or-later, or a PCC year seat. LZM1 is a reimplementation, not host xz.",
+      "commercial": "PCC year seat for closed products."
     },
     "paq": {
       "occupant": "PCAQ + ZMX1 + NNC1",
@@ -128,8 +128,8 @@
     }
   },
   "caps": {
-    "pcc": "first 1 GB free once per IP address (lifetime, no monthly reset), then $0.25/GB of input; Pro includes 100 GB/month, then $0.20/GB; customer-set cap (default $25), alert at 80%",
-    "suite": "first 1 GB free once per address (lifetime), then $0.25/GB of input (bulk $0.20/GB after 100 paid GB), min $0.25; customer-set cap (default $25), alert at 80%",
+    "pcc": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
+    "suite": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
     "warrant": "3 warrants + 10 receipts/operator/day free, then the Warrant add-on to Rider Solo (included in Team and Fleet)",
     "chamber": "automated fair-use rate limits; bulk moves to metered/enterprise",
     "source_licenses": "no usage cap; one product, one term",
@@ -165,9 +165,9 @@
       "grants": "Written exception for one closed product using CuNi, one year.",
       "pay": "https://www.slidphilabs.com/pay?sku=cuni-exception"
     },
-    "pcc-meter": { "usd": 0.25, "plain": "PCC meter: $0.25/GB of input, first 1 GB free once per IP address (lifetime, no monthly reset). Customer-set monthly spend cap (default $25), alert at 80%. No source.", "pay": "https://www.slidphilabs.com/pps" },
-    "pcc-pro": { "usd": 25, "plain": "PCC Pro through your tools, one month of access, 100 GB included, then $0.20/GB. No source.", "pay": "https://www.slidphilabs.com/pay?sku=pcc-pro" },
-    "pcc-pro-year": { "usd": 250, "plain": "PCC Pro through your tools, one year of access, 100 GB/month included, then $0.20/GB. No source.", "pay": "https://www.slidphilabs.com/pay?sku=pcc-pro-year" },
+    "pcc-meter": { "usd": 0.25, "plain": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.", "pay": "https://www.slidphilabs.com/pps" },
+    "pcc-pro": { "usd": 25, "plain": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.", "pay": "https://www.slidphilabs.com/pay?sku=pcc-pro" },
+    "pcc-pro-year": { "usd": 250, "plain": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.", "pay": "https://www.slidphilabs.com/pay?sku=pcc-pro-year" },
     "unified-grant": { "usd": 490, "period": "year", "plain": "Unified closed-use grant: $490/product/year; founding $190 for the first 10 grants; 3+ products $390 each. Written grant, human-fulfilled, one product + one year per grant, renewal at then-current schedule price. Build-named: TNSSRC grants cover 0.1.0 only.", "pay": "https://www.slidphilabs.com/pay?sku=unified-grant" },
     "lab-pass": { "usd": 899, "plain": "One year of Chamber + Rider Solo + PSI Meter 1 seat + Warrant add-on for $899 (parts $1,190). PCC/compression out.", "pay": "https://www.slidphilabs.com/pay?sku=lab-pass", "includes": ["chamber", "rider-solo", "psi-meter", "warrant-addon"], "excludes": ["pcc"] },
     "oss-support": {

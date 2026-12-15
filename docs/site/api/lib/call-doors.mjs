@@ -137,7 +137,7 @@ const num = (description) => ({ type: "number", description });
 export const CALL_TOOLS = [
   tool(
     "compress",
-    "PCC compress. POST /v1/compress. Same engine as spl_compress. First 1 GB free once per IP, then $0.25/GB. A tool credential is required on the HTTP door. This is not Tollkeeper pcc-compress.",
+    "PCC compress. POST /v1/compress. Same engine as spl_compress. A tool credential is required on the HTTP door. This is not Tollkeeper pcc-compress.",
     { data_b64: str("Base64 bytes to compress.") },
     ["data_b64"],
     false,
@@ -165,7 +165,7 @@ export const CALL_TOOLS = [
   ),
   tool(
     "quote",
-    "PCC quote. POST /v1/quote. Free. First 1 GB free once per IP, then $0.25/GB, $1 card minimum. Same price function as spl_quote.",
+    "PCC quote. POST /v1/quote. Free. Same price function as spl_quote.",
     {
       bytes: num("Payload bytes."),
       product: str("auto, zrw, blackjack, shard-zip, shard-tsdb, or slid-phi."),

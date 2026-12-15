@@ -2,30 +2,30 @@ FOR IMMEDIATE RELEASE
 September 9, 2026
 Cherry Hill, New Jersey
 
-SLID PHI LABS OPENS DUAL-LICENSED HOSTED LOSSLESS COMPRESSION
-AND PUBLISHES NPM CLIENTS THAT CALL THE LIVE HOST
+SLID PHI LABS OPENS DUAL-LICENSED LOSSLESS COMPRESSION
+AND PUBLISHES NPM CLIENTS
 
-Slid Phi Labs today opened PCC, hosted lossless compression, under a dual
-license, and published four npm packages that call the live host.
+Slid Phi Labs today opened PCC, lossless compression, under a dual
+license, and published four npm packages.
 
 WHAT IT IS
-You send a file. The lab runs every compression pathway it owns on that
+PCC runs every compression pathway the lab owns on that
 machine and keeps the smallest copy that still restores every byte. All-zero
 files become 8 bytes. If nothing shrinks the file, it is stored as-is so it
-never comes back larger. Restore is the same host.
+never comes back larger. Restore returns every byte.
 
 DUAL LICENSE (compression family)
 PCC, pulsar, CuNi, and related public trees are available two ways: open
 terms, or a paid commercial grant to ship inside a closed product. A PCC
-seat is the grant for hosted use. pulsar's closed-product grant is $490/year.
+seat is the grant for PCC use. pulsar's closed-product grant is $490/year.
 CuNi's is $490/year. Chamber, Rider, and Warrant seats cover theirs. PSI is
 commercial-only (not an AGPL offer). PERsiST rates are unset and not collected.
 
 NPM CLIENTS (not the encoder)
   slid-phi 2.3.0                 compress() / decompress()
   spl-pay-per-suite 1.2.0        quotes, checkout, MCP, same compress path
-  blackjack-compression 1.6.0    same hosted path
-  @cptasz13/tru8 0.2.0           zeros pack locally to 8 bytes; else hosted PCC
+  blackjack-compression 1.6.0    same compression path
+  @cptasz13/tru8 0.2.0           zeros pack locally to 8 bytes; else PCC
 
   npm i @slidphi/spl-pay-per-suite
   npm i blackjack-compression
@@ -37,11 +37,8 @@ POST /api/archive  -> archive.pcc
 POST /api/unarchive -> the files
 npm zip() / unzip() | lb zip out.pcc folder/
 
-PRICE
-  First 1 GB free once per IP
-  Then: $0.25 per GB, $1 card minimum
-  PCC metered $0.25/GB | Pro $25/mo (100 GB) | Pro year $250
-  TRUSTREAM live logs sit on the same plan
+TRUSTREAM
+  TRUSTREAM live logs are part of PCC.
 
 PULSAR
 Free lossless compressor you run on your own machine (Linux binary and
@@ -66,8 +63,7 @@ corey@slidphilabs.com
 https://x.com/slidphilabs
 
 BOILERPLATE
-Slid Phi Labs is a computation lab in Cherry Hill, New Jersey. The lead
-product is hosted lossless compression. This release does not claim a ranking
+Slid Phi Labs is a computation lab in Cherry Hill, New Jersey. The lab builds lossless compression codecs and research. This release does not claim a ranking
 against other compressors and does not report customer counts or revenue.
 
 ###

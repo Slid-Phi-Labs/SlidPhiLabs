@@ -14,7 +14,7 @@ fail us. Our eleven employee agents run on warrants and ledgers, open
 source, with humans holding every consequential gate.
 
 What we've built: signed agent identity, a 53-target exactness
-language, chapter-by-chapter learning software, hosted compression -
+language, chapter-by-chapter learning software, lossless compression -
 measured across 5 operator sessions at 787.7M input / 6.35M output
 tokens with ~94% cache hit.
 

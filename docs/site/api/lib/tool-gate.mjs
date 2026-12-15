@@ -63,9 +63,8 @@ export function toolOnly402() {
     ok: false,
     error: "tool_called_only",
     message:
-      "Hosted compression runs through tools, not browser uploads. " +
-      "Call via MCP (POST /mcp, spl_compress), the API with a key " +
-      "(Authorization: Bearer <key> or X-API-Key, CLI: apiKey), or buy a " +
-      "seat: POST /api/x402-products {\"sku\":\"gc-day\"}.",
+      "Compression runs through tools, not browser uploads. " +
+      "Call via MCP (POST /mcp, spl_compress) or the API with a key " +
+      "(Authorization: Bearer <key> or X-API-Key, CLI: apiKey).",
   };
 }

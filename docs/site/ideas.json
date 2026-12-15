@@ -374,26 +374,13 @@
       "id": 18,
       "bucket": "product",
       "name": "ZRW tiers",
-      "blurb": "Retired SKU names. Buy PCC Pro at $25/mo or the meter at $0.25/GB.",
+      "blurb": "Retired SKU names.",
       "surface": "historical SKUs \u2192 PCC",
       "vehicle": [
         "product"
       ],
       "maturity": "solid",
-      "links": [
-        {
-          "label": "N00b",
-          "href": "https://www.slidphilabs.com/pay?sku=pcc-pro-year"
-        },
-        {
-          "label": "Pro",
-          "href": "https://www.slidphilabs.com/pay?sku=pcc-pro-year"
-        },
-        {
-          "label": "L33t",
-          "href": "https://www.slidphilabs.com/pay?sku=pcc-pro-year"
-        }
-      ],
+      "links": [],
       "pursued": "2026-08-05",
       "pursued_note": "ZRW N00b/Pro/L33t tiers",
       "pursued_approx": true
@@ -402,7 +389,7 @@
       "id": 19,
       "bucket": "product",
       "name": "SPL Pay Per Suite",
-      "blurb": "Live quote \u2192 pay \u2192 lab-run delivery. Suite meters encode/decode jobs. First 1 GB free once per address, then 8\u00a2/GB.",
+      "blurb": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
       "surface": "public",
       "vehicle": [
         "product",
@@ -423,7 +410,7 @@
       "id": 20,
       "bucket": "product",
       "name": "Freemium suite",
-      "blurb": "Metered encode/decode jobs. First 1 GB free once per address, then 8\u00a2/GB.",
+      "blurb": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
       "surface": "public",
       "vehicle": [
         "product",

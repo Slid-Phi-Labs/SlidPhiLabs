@@ -19,7 +19,7 @@ ratio	original size over compressed size
 silesia	standard lossless corpus used in bakeoffs
 calgary	older small lossless corpus
 canterbury	another small lossless corpus
-pcc	hosted lossless path at the lab
+pcc	lossless compression path at the lab
 zrw	zero range wave integer coder at the lab
 tru8	eight byte zeros and fill gene at the lab
 codec	paired compress and decompress program

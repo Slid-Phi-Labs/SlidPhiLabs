@@ -12,10 +12,10 @@
   "glossary": {
     "CuNi": "Nine hosted calls at /v1: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. cuni_bank is translate. Studio $0. Closed-app grant $490/yr. Keeper: CuNIverse.",
     "Chamber": "POST /v1/seal and POST /v1/open. Seats $20/mo and $200/yr. Open is free. seal adds no per-seal price. Tollkeeper chamber-seal is $0.02 and is a different door.",
-    "Agent-Rider": "signed agent identity L0\u2013L4. Solo $12 \u00b7 Team $49 \u00b7 Fleet $199 per month. Overage $0.025 per verification, customer-set cap, alert at 80%. Rider Solo included in Lab Pass.",
-    "PCC": "lossless compressor through your tools. POST /v1/compress. Metered $0.25/GB of input, first 1 GB free once per IP (lifetime); Pro $25/mo (100 GB included, then $0.20/GB). squeeze is $0.10.",
-    "TRUSTREAM": "live logs on the PCC plan.",
-    "Suite": "First 1 GB free once per address (lifetime), then $0.25/GB (bulk $0.20/GB), min $0.25. Customer-set cap (default $25), alert at 80%.",
+    "Agent-Rider": "signed agent identity L0–L4. Solo $12 · Team $49 · Fleet $199 per month. Overage $0.025 per verification, customer-set cap, alert at 80%. Rider Solo included in Lab Pass.",
+    "PCC": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. squeeze is $0.10.",
+    "TRUSTREAM": "live logs, part of PCC: Mosaic.",
+    "Suite": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
     "Lab Pass": "Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year for 365 days, $899. PCC/compression out.",
     "Access": "entitlement claim after Stripe or x402. Not a codec dump.",
     "pulsar": "free GPLv3 compressor you run on your own machine. Closed embed via unified grant $490/product/year.",
@@ -103,12 +103,12 @@
     }
   },
   "default": {
-    "title": "Slid Phi Labs - lossless compression through your tools",
-    "description": "PCC: send a file, get a smaller one, restore every byte. TRUSTREAM, Chamber, Agent-Rider, Warrant, CuNi.",
-    "og_title": "Slid Phi Labs - lossless compression through your tools",
-    "og_description": "PCC is lossless compression through your tools. We run it. You restore every byte.",
-    "twitter_title": "Slid Phi Labs - lossless compression through your tools",
-    "twitter_description": "PCC: send a file, restore every byte.",
+    "title": "Slid Phi Labs - lossless compression research",
+    "description": "PCC: Mosaic, lossless compression from Slid Phi Labs. Restore every byte. TRUSTREAM, Chamber, Agent-Rider, Warrant, CuNi.",
+    "og_title": "Slid Phi Labs - lossless compression research",
+    "og_description": "PCC: Mosaic is lossless compression from Slid Phi Labs. Restore every byte.",
+    "twitter_title": "Slid Phi Labs - lossless compression research",
+    "twitter_description": "PCC: Mosaic, lossless compression. Restore every byte.",
     "og_image": "https://www.slidphilabs.com/assets/now/og.jpg",
     "canonical": "https://www.slidphilabs.com/",
     "product_line": "PCC | TRUSTREAM | Chamber | Agent-Rider | Warrant | CuNi"
@@ -145,8 +145,8 @@
       "canonical": "https://www.slidphilabs.com/products"
     },
     "/pricing": {
-      "title": "Pricing \u2014 Slid Phi Labs",
-      "description": "CuNi $0, grant $490. Chamber $20/$200. Rider Solo $12-Fleet $199. PCC metered $0.25/GB, Pro $25/mo. Lab Pass $899. Stripe card checkout.",
+      "title": "Pricing — Slid Phi Labs",
+      "description": "CuNi $0, grant $490. Chamber $20/$200. Rider Solo $12-Fleet $199. Lab Pass $899. Stripe card checkout.",
       "canonical": "https://www.slidphilabs.com/pricing"
     },
     "/pay": {
@@ -160,14 +160,14 @@
       "canonical": "https://www.slidphilabs.com/box"
     },
     "/chamber": {
-      "title": "Chamber \u2014 two-key protocol for a JSON secret \u00b7 Slid Phi Labs",
-      "description": "License to seal new JSON. Opening an already-sealed secret takes both keys, not another payment. $20/mo \u00b7 $200/yr.",
+      "title": "Chamber — two-key protocol for a JSON secret · Slid Phi Labs",
+      "description": "License to seal new JSON. Opening an already-sealed secret takes both keys, not another payment. $20/mo · $200/yr.",
       "canonical": "https://www.slidphilabs.com/chamber",
       "product_line": "Chamber"
     },
     "/pcc": {
-      "title": "PCC \u2014 lossless compressor through your tools \u00b7 Slid Phi Labs",
-      "description": "POST /v1/compress. First 1 GB free once per address, then $0.25/GB. Pro $25/month, 100 GB included, then $0.20/GB.",
+      "title": "PCC: Mosaic - lossless compression · Slid Phi Labs",
+      "description": "PCC: Mosaic, lossless compression from Slid Phi Labs. Restore every byte.",
       "canonical": "https://www.slidphilabs.com/pcc",
       "product_line": "PCC"
     },
@@ -178,19 +178,19 @@
       "product_line": "Agent-Rider"
     },
     "/cuni": {
-      "title": "CuNi \u2014 write once, print many languages \u00b7 Slid Phi Labs",
+      "title": "CuNi — write once, print many languages · Slid Phi Labs",
       "description": "Nine hosted calls at /v1: check $0.05 (first 100 a month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. Studio is free. Closed-app grant $490/year.",
       "canonical": "https://www.slidphilabs.com/cuni",
       "product_line": "CuNi"
     },
     "/lab-pass": {
-      "title": "Lab Pass \u2014 Chamber + Rider Solo + PSI Meter + Warrant \u00b7 $899",
+      "title": "Lab Pass — Chamber + Rider Solo + PSI Meter + Warrant · $899",
       "description": "One year: Chamber, Rider Solo, PSI Meter 1 seat, Warrant add-on. PCC/compression out.",
       "canonical": "https://www.slidphilabs.com/lab-pass"
     },
     "/license": {
-      "title": "License \u2014 every product, every checkout \u00b7 Slid Phi Labs",
-      "description": "CuNi $0, grant $490. Chamber $20/$200. PCC metered $0.25/GB, Pro $25/mo. Rider Solo $12-Fleet $199. Lab Pass $899.",
+      "title": "License — every product, every checkout · Slid Phi Labs",
+      "description": "CuNi $0, grant $490. Chamber $20/$200. Rider Solo $12-Fleet $199. Lab Pass $899.",
       "canonical": "https://www.slidphilabs.com/license"
     },
     "/about": {
@@ -200,7 +200,7 @@
     },
     "/pps": {
       "title": "Suite - metered encode/decode | Slid Phi Labs",
-      "description": "Suite meters encode/decode jobs. First 1 GB free once per address (lifetime), then $0.25/GB (bulk $0.20/GB), min $0.25.",
+      "description": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
       "canonical": "https://www.slidphilabs.com/pps"
     },
     "/access": {

@@ -1,7 +1,7 @@
 {
   "id": "pcc",
   "name": "PCC",
-  "job": "Hosted lossless compress / decompress.",
+  "job": "Lossless compress / decompress codec and research.",
   "human": "https://www.slidphilabs.com/pcc",
   "api": {
     "compress": "POST https://www.slidphilabs.com/api/compress",

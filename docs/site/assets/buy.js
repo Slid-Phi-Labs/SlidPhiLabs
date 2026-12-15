@@ -36,21 +36,6 @@
         { sku: "chamber-year", cycle: "y", label: "Chamber license", sub: "Seal new JSON. Opening stays free." },
       ],
     },
-    pcc: {
-      name: "PCC Pro",
-      plans: [
-        { sku: "pcc-pro", cycle: "m", label: "PCC Pro", sub: "100 GB included, then 20 tokens ($0.20)/GB" },
-        { sku: "pcc-pro-year", cycle: "y", label: "PCC Pro", sub: "100 GB included each month, then 20 tokens ($0.20)/GB" },
-      ],
-      note: "Or pay as you go: first 1 GB free once per address, then 25 tokens ($0.25)/GB. Settles in lab meter tokens (1 token = $0.01).",
-    },
-    trustream: {
-      name: "TRUSTREAM",
-      plans: [
-        { sku: "pcc-pro", cycle: "m", label: "PCC Pro", sub: "TRUSTREAM runs on your PCC plan" },
-        { sku: "pcc-pro-year", cycle: "y", label: "PCC Pro", sub: "TRUSTREAM runs on your PCC plan" },
-      ],
-    },
     persist: {
       name: "PSI",
       plans: [
@@ -124,7 +109,7 @@
       ],
     },
   };
-  const ALL_ORDER = ["tokens", "arn", "rider", "warrant", "chamber", "pcc", "persist", "teachaid", "lab-pass", "cuni", "pulsar", "tnssrc", "rider-ops", "acp", "consulting"];
+  const ALL_ORDER = ["tokens", "arn", "rider", "warrant", "chamber", "persist", "teachaid", "lab-pass", "cuni", "pulsar", "tnssrc", "rider-ops", "acp", "consulting"];
 
   // Fallback prices (cents) if /api/payments is unreachable. The server's catalog wins.
   const FALLBACK = {

@@ -1,6 +1,6 @@
 ---
 name: slidphi-labs
-description: Discover and use Slid Phi Labs - PCC hosted lossless compression, TRUSTREAM, Chamber two-key JSON, Agent-Rider identity, Warrant mandates, CuNi exactness. Dual doors Stripe (humans) and x402 (agents). Use when an agent needs compress, seal JSON, sign identity, exact multi-language emit, or lab catalog/pay.
+description: Discover and use Slid Phi Labs - PCC lossless compression, TRUSTREAM, Chamber two-key JSON, Agent-Rider identity, Warrant mandates, CuNi exactness. Dual doors Stripe (humans) and x402 (agents). Use when an agent needs compress, seal JSON, sign identity, exact multi-language emit, or lab catalog/pay.
 version: 1.1.0
 ---
 
@@ -37,8 +37,8 @@ curl -sL https://www.slidphilabs.com/.well-known/mcp/server-card.json
 
 | Product | It is | Pay |
 |---------|-------|-----|
-| PCC | Lossless compressor served through your tools. Send a file, restore every byte. Dual-licensed. | Metered $0.25/GB, first 1 GB free once per IP (lifetime, no monthly reset), SKU `suite` **or** Pro $25/mo (100 GB included, then $0.20/GB), checkout sku `pcc-pro` |
-| TRUSTREAM | Live residual pipe for logs/SIEM on a PCC seat | Included with PCC |
+| PCC | Lossless compression codec and research from the lab. Restore every byte. Dual-licensed. | - |
+| TRUSTREAM | Live residual pipe for logs/SIEM, part of PCC: Mosaic | Part of PCC: Mosaic |
 | Chamber | Two-key JSON seal. AES-256-GCM. One share is useless. | $20/mo | $200/yr |
 | Agent-Rider | Signed agent identity, trust, credits, MCP. Official remote is Fly. | Solo $12/mo ($120/yr) | Team $49/mo ($490/yr) | Fleet $199/mo ($1,990/yr) |
 | Warrant | Mandate + receipts bound to a Rider | $8/mo | $80/yr add-on to Solo, included in Team/Fleet |

@@ -13,7 +13,7 @@ Updated 2026-11-02. Source: licensing.json, funding figures, STATUS.md.
 
 - 2026-07-29: Stripe links live from the first brand commit.
 - 2026-08-27: Combined-GC-as-SKU experiment ($9/$49/$490) - dropped.
-- 2026-09-09: hosted compression + press + npm clients (first sellable shape).
+- 2026-09-09: PCC compression + press + npm clients (first sellable shape).
 - 2026-09-21: blackjack + tru8 consolidated into slid-phi (fewer SKUs).
 - 2026-10-28: enterprise-on-request + caps written; funding figures set.
 - No quote, trial, or customer on record.

@@ -35,8 +35,8 @@ const STANDING = [
   { sku: "psi-meter-year", name: "PSI | Meter seat | annual", usd: "790", kind: "psi", blurb: "Year of PSI Meter. Same included sessions + tokens saved as monthly." },
   { sku: "psi-org", name: "PSI | Org", usd: "199", kind: "psi", blurb: "PSI Org seat at $199/month. Spend log + org controls." },
   { sku: "psi-embed-grant", name: "PSI | Embed grant", usd: "990", kind: "psi", blurb: "PSI Embed $990/product/year for shipped code. Commercial-only." },
-  { sku: "pcc-pro", name: "PCC Pro | monthly", usd: "25", kind: "pcc", blurb: "Compression through your tools. 100 GB included this month, then $0.20/GB. Meter: first 1 GB free once per address, then $0.25/GB of input; customer-set cap (default $25), alert at 80%." },
-  { sku: "suite", name: "PCC usage", usd: "meter", kind: "pcc", blurb: "First 1 GB free once per address, then $0.25/GB of input. Customer-set monthly spend cap (default $25), alert at 80%." },
+  { sku: "pcc-pro", name: "PCC Pro | monthly", usd: "25", kind: "pcc", blurb: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs." },
+  { sku: "suite", name: "PCC usage", usd: "meter", kind: "pcc", blurb: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs." },
   { sku: "lab-check", name: "CuNi check", usd: "0.05", kind: "cuni", blurb: "One exactness check. First 100 checks/month free, then $0.05 per check." },
   { sku: "lab-translate", name: "CuNi translate", usd: "0.10", kind: "cuni", blurb: "One Bank paste. Same call as translate." },
   { sku: "lab-ingest", name: "CuNi ingest", usd: "0.10", kind: "cuni", blurb: "One ingest. Foreign source to .cuni, or refuse." },
@@ -211,7 +211,7 @@ export default async function handler(req, res) {
       prove: "https://www.slidphilabs.com/standings.json",
     },
     one_liner:
-      "ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr; PERsiST on sale). CuNi co-lead (Studio $0; check $0.05). Lab meter tokens: base rate 100 per dollar; ladder $20=2,100, $30=3,300, $40=4,600, $50=6,000, $60=7,500 (arn-tokens-20/30/40/50/60). Rider Solo $12-Fleet $199. PCC $0.25/GB after 1 GB once per address; Pro $25/mo. Chamber $20/mo | $200/yr. Lab Pass $899/year.",
+      "ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr; PERsiST on sale). CuNi co-lead (Studio $0; check $0.05). Lab meter tokens: base rate 100 per dollar; ladder $20=2,100, $30=3,300, $40=4,600, $50=6,000, $60=7,500 (arn-tokens-20/30/40/50/60). Rider Solo $12-Fleet $199. Chamber $20/mo | $200/yr. Lab Pass $899/year.",
     starter_path: "https://www.slidphilabs.com/persist",
     suite_pricing: {
       free_cap_gb: 1,
@@ -228,7 +228,7 @@ export default async function handler(req, res) {
       try_gate: "retired",
       quote: "POST /api/ppp-quote",
       mcp_quote: "spl_quote on https://www.slidphilabs.com/mcp",
-      note: "First 1 GB free once per address (lifetime). Then $0.25/GB (bulk $0.20/GB), min $0.25. Pro plan: 100 GB included, then $0.20/GB.",
+      note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
     },
     npm: {
       catalog: "https://www.slidphilabs.com/npm",
@@ -357,8 +357,8 @@ export default async function handler(req, res) {
     x402_access_autoclaim: true,
     codec: {
         product: "PCC",
-        engine: "hosted",
-        public: "PCC is the hosted lossless compressor. TRU8 packs all-zero data to 8 bytes and restores it.",
+        engine: "pcc",
+        public: "PCC: Mosaic is a lossless compression codec from Slid Phi Labs. TRU8 packs all-zero data to 8 bytes and restores it.",
       api: "https://www.slidphilabs.com/api/compress",
       web: "https://www.slidphilabs.com/api/web-codec",
       github: "https://github.com/ceedot-rock/lbr1",
@@ -467,7 +467,6 @@ export default async function handler(req, res) {
       "POST /api/x402-products { sku, email? } -> 402 + accepts[]",
       "Pay maxAmountRequired (SPL) via x402-client payFetch",
       "Retry with X-PAYMENT -> 200 + order_id + claim_token + entitlement + access_url",
-      "claim_token is the API key: send as Authorization: Bearer <claim_token> on POST /api/compress and POST /api/decompress (or apiKey in the npm clients) - verified server-side, metered to the seat; no key = 1 GB free once per address (lifetime) tier",
       "GET /api/access-verify?claim=<claim_token>&product=<sku> -> Access deliverable",
     ],
     flow_suite_job: [

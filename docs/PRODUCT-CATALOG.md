@@ -15,15 +15,12 @@ under the 20-check rubric (20 checks x 5 pts).
 
 ### spl-pay-per-suite - v1.2.5 - 100/100
 
-Dual-licensed hosted compression client: quotes, checkout, hosted
+Dual-licensed lossless compression client: quotes, checkout,
 `compress()` / `decompress()` / `zip()` / `unzip()`, and MCP.
-First 1 GB free once per address (lifetime), then usage-metered
-(the model string is `lifetime_1gb_25c`).
 
 - **Entry:** `src/index.mjs` (+ `./quote`); bins `spl-pps`,
   `spl-pay-per-suite`, `pay-per-suite`, `spl-mcp`.
-- **Features:** lifetime meter gold (1 GB free, 25¢/GB over,
-  $1 card floor), Pro SKU (100 GB included, then 20¢/GB),
+- **Features:** quotes, checkout,
   suite-pricing + cap/alert engine, MCP server, invalid-input
   fallbacks (negative/NaN/unknown-product clamp instead of charging).
 - **Suite:** `node --test test/*.test.mjs` - 16 pass, 0 fail,
@@ -258,9 +255,8 @@ Slid Phi Labs public site - Fly.io host (static + /api).
 
 ### slid-phi (v2.3.2, repo root) - 100/100
 
-Dual-licensed client for PCC, the hosted lossless compressor.
-Open license or paid grant; first 1 GB free once per address, then
-metered. "Every byte comes back."
+Dual-licensed client for PCC, a lossless compression codec from Slid Phi Labs.
+Open license or paid grant. "Every byte comes back."
 
 - **Entry:** `src/index.mjs` (+ `src/hosted.mjs`, `src/pccz.mjs`,
   `mcp-shim.js`, `slidphi-mcp` bin).

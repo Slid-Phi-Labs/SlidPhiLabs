@@ -80,7 +80,7 @@ export const COMMERCE = [
   { name: "spl_catalog", description: "List the standing SKUs agents can buy via x402 (live product list from /v1/x402-products; pay Solana or Base USDC, retry with X-PAYMENT). Read-only; returns current prices and payment rails. Takes no arguments. Use for live purchase options; use sku_search and sku_get for the catalog's price notes and links.", annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true } },
   {
     name: "spl_compress",
-    description: "Compress bytes with the hosted lossless engine (PCC and sibling codecs). Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation - nothing is stored. Metered: first 1 GB free once per IP, then $0.25/GB; a paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
+    description: "Compress bytes with PCC and sibling codecs. Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation - nothing is stored. A paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
     inputSchema: {
       type: "object",
       properties: { data_b64: { type: "string", description: "Base64-encoded bytes to compress. Must be valid base64." } },
@@ -100,7 +100,7 @@ export const COMMERCE = [
   },
   {
     name: "spl_zip",
-    description: "Pack files into a .pcc archive (the lab's zip). Each file is compressed with the hosted engine; returns the archive as base64 plus packed size and member count. Read-only computation - nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
+    description: "Pack files into a .pcc archive (the lab's zip). Each file is compressed with PCC; returns the archive as base64 plus packed size and member count. Read-only computation - nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
     inputSchema: {
       type: "object",
       properties: {
@@ -133,11 +133,11 @@ export const COMMERCE = [
   },
   {
     name: "spl_quote",
-    description: "Quote a metered PCC job before running it: price in USD for the given byte count, product, and operation. Read-only and free; returns the quote without charging or reserving anything. First 1 GB free once per IP, then $0.25/GB of input, $1 card minimum. Use before spl_compress on large inputs; use spl_catalog for standing SKUs.",
+    description: "Quote a PCC job before running it: price in USD for the given byte count, product, and operation. Read-only and free; returns the quote without charging or reserving anything. Use before spl_compress on large inputs; use spl_catalog for standing SKUs.",
     inputSchema: {
       type: "object",
       properties: {
-        bytes: { type: "number", description: "Payload bytes. First 1 GB free once per IP." },
+        bytes: { type: "number", description: "Payload bytes." },
         product: { type: "string", description: "Product to price: auto, zrw, blackjack, shard-zip, shard-tsdb, or slid-phi. Defaults to auto." },
         op: { type: "string", description: "Operation: compress, decompress, or roundtrip. Defaults to compress." },
         dataClass: { type: "string", description: "Data class of the payload (e.g. text, logs, json) when known; used to pick the best product. Defaults to unknown." },

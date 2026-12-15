@@ -16,7 +16,7 @@
 | Field | Value |
 |--------|--------|
 | **Title** | Slid Phi Labs - tools that check |
-| **Description** | Slid Phi Labs: hosted lossless compression (PCC), signed agent identity (Rider), exact programs (CuNi), agent payments (AwLPay), and the TEACHAiD teaching campus. Proof before praise. |
+| **Description** | Slid Phi Labs: lossless compression (PCC), signed agent identity (Rider), exact programs (CuNi), agent payments (AwLPay), and the TEACHAiD teaching campus. Proof before praise. |
 | **Canonical** | https://www.slidphilabs.com/ |
 
 ---
@@ -69,10 +69,10 @@ The homepage no longer carries the full shipped ledger (it carries the four line
 
 | Product | Line |
 |---------|------|
-| **PCC** | Hosted lossless compression. Send a file, get a smaller one back, restore every byte. Nothing to install. Silesia 51,498,645 | metered $0.25/GB of input, first 1 GB free once per IP (lifetime, no monthly reset) | Pro $25/mo (100 GB included, then $0.20/GB) - per `pricing.json` |
+| **PCC** | Lossless compression codec and research from Slid Phi Labs. Restore every byte. Silesia 51,498,645 | lossless compression codec and research |
 | **TNSSRC** | The local engine. Compress where the file sits, verify with decode plus SHA-256. 43,724,575 | 12/12 DECODE_OK | AGPL $0 |
 | **pulsar** | Free GPLv3 binary for your own machine. No account, no phone-home. Silesia 55,745,438 | $0 |
-| **TRUSTREAM** | The PCC plan for live logs - agent traces, SIEM, telemetry in 4 KiB tiles. Empty shrinks | never inflates | on a PCC seat |
+| **TRUSTREAM** | Live logs, part of PCC: Mosaic - agent traces, SIEM, telemetry in 4 KiB tiles. Empty shrinks | never inflates |
 | **Agent-Rider** | Signed identity for AI agents - a name that lasts fifteen minutes and proves itself on public keys. Solo $12/mo | Team $49/mo | Fleet $199/mo - per `pricing.json` | live at agentrider.fly.dev |
 | **Warrant** | Signed mandates - these hosts, these actions, this spend cap - plus a receipt when the job runs. $8/mo add-on to Rider Solo ($80/yr); included in Team and Fleet; no standalone SKU |
 | **Tollkeeper** | Ten live metered tools behind the lab meter. Call it, meter ticks, receipt files. Pay per call |

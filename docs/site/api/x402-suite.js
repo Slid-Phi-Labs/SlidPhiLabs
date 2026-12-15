@@ -584,7 +584,7 @@ export default async function handler(req, res) {
       job_id: jobId,
       quote,
       message:
-        "First 1 GB of input is free once per IP - no payment. Job accepted for lab intake.",
+        "Job accepted for lab intake.",
       access_url: "https://www.slidphilabs.com/access?product=suite-free&free=1",
     });
   }

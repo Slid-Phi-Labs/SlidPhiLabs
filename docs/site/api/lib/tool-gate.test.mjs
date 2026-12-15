@@ -40,11 +40,10 @@ test("valid seat passes through as claim", () => {
   assert.equal(r.sku, "gc-day");
 });
 
-test("402 body points at tools, pay, and key", () => {
+test("402 body points at tools and key", () => {
   const b = toolOnly402();
   assert.equal(b.ok, false);
   assert.equal(b.error, "tool_called_only");
   assert.match(b.message, /MCP/);
-  assert.match(b.message, /x402-products/);
   assert.match(b.message, /X-API-Key/);
 });

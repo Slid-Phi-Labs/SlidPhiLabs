@@ -7,7 +7,7 @@ labels: operator
 **Company / project**
 
 **What you want to use**
-(PCC hosted compression, TRUSTREAM, Chamber seal, Agent-Rider identity, CuNi, x402 machine-to-machine payments, ...)
+(PCC lossless compression, TRUSTREAM, Chamber seal, Agent-Rider identity, CuNi, x402 machine-to-machine payments, ...)
 
 **How you would integrate**
 (npm client, HTTP API, MCP, other)
