@@ -5,7 +5,7 @@
   "q": "What does Slid Phi Labs do? Who are you? What is this company?",
   "url": "https://www.slidphilabs.com/pcc/mosaic",
   "keywords": "slid phi labs company lab about what do you do who focus products overview cherry hill founder corey main flagship lead biggest primary which product your main one products",
-  "a": "Slid Phi Labs is a small lab in Cherry Hill, New Jersey. Right now we are focused on data compression, especially for logs, metrics and other machine-written records (often called telemetry) that pile up and cost money to store.\n\nOur main product is PCC: Mosaic. It makes a file smaller and gives back every byte exactly as it went in.\n\nOur second product is CuNi, a tool that checks a program gives the same result in every language. Chamber, a two-key lock for sensitive data, goes with it, and it has a free 24-hour try.\n\nWe have built some other projects over the years, and they are for sale. Ask me and I will mention them. Want to start with PCC: Mosaic, or with CuNi?"
+  "a": "Slid Phi Labs is a small lab in Cherry Hill, New Jersey. Right now we focus on data compression, led by PCC: Mosaic, together with telemetry and inference, which are part of the same story.\n\nOur main product is PCC: Mosaic. It makes a file smaller and gives back every byte exactly as it went in.\n\nOur second product is CuNi, a tool that checks a program gives the same result in every language. Chamber, a two-key lock for sensitive data, goes with it, and it has a free 24-hour try.\n\nWe have built some other programs and apps over the years, and they are for sale in our App & Program Store at https://www.slidphilabs.com/store. Ask me and I will mention them. Want to start with PCC: Mosaic, or with CuNi?"
  },
  {
   "id": "what-is-pcc",
@@ -59,9 +59,17 @@
   "id": "telemetry-explained",
   "title": "What telemetry is",
   "q": "What is telemetry? What does telemetry mean? What are metrics and events?",
-  "url": "https://www.slidphilabs.com/pcc/mosaic",
+  "url": "https://www.slidphilabs.com/telemetry",
   "keywords": "telemetry meaning defined explain metrics events running record",
   "a": "Telemetry is the running record that software writes about itself: logs (what happened), metrics (numbers over time) and events (things that occurred). It adds up quickly, and companies pay to store it, copy it and move it around.\n\nCompression makes that record smaller, so it costs less to keep and send. Because PCC: Mosaic is lossless, nothing in the record is changed or lost."
+ },
+ {
+  "id": "inference",
+  "title": "Inference",
+  "q": "What is inference? How does inference relate to compression and telemetry? Do you work on AI models?",
+  "url": "https://www.slidphilabs.com/inference",
+  "keywords": "inference model models ai llm running weights machine learning connect related",
+  "a": "Inference is when a trained model runs and gives an answer. It sits next to compression and telemetry in our work, because all three deal with data you need to trust. Telemetry is the record of what systems did, and PCC: Mosaic keeps that record exact when it compresses it. A model is stored as data too, and if that data comes back changed, the answers can change.\n\nCuNi has a public proof for a small scoring step shaped like the heart of an inference pass: one scoring kernel, written once in CuNi, runs bit-identical on Python, Rust and C, using whole-number math only. PSI is our inference tool for agents, giving an agent memory that carries over between sessions.\n\nWe haven't published a test of Mosaic on model files or model memory, so we don't quote any numbers for inference. See https://www.slidphilabs.com/inference."
  },
  {
   "id": "proof-benchmarks",
@@ -113,11 +121,11 @@
  },
  {
   "id": "other-projects",
-  "title": "Other lab projects",
+  "title": "App & Program Store",
   "q": "What other products do you have? Tell me about Agent Rider, AwLPay, Tollkeeper, TEACHAiD, Quikgater, GitDepot. What else have you built?",
   "url": "https://www.slidphilabs.com/store",
-  "keywords": "other products projects agent rider awlpay tollkeeper teachaid quikgater gitdepot arn psi warrant else built portfolio",
-  "a": "Over the years the lab has built other projects too, including Agent Rider (signed identity for AI agents), AwLPay (payment quotes), Tollkeeper (a pay-per-use meter), TEACHAiD (a study helper that follows a textbook), Quikgater (pay-per-fact web fetching) and GitDepot (shared file storage for teams).\n\nThey are for sale. They are not our focus right now. If one of them interests you, email corey@slidphilabs.com and we can talk about you buying it."
+  "keywords": "other products projects agent rider awlpay tollkeeper teachaid quikgater gitdepot arn psi warrant else built portfolio store app program shop buy license take over",
+  "a": "Over the years the lab has built other projects too, including Agent Rider (signed identity for AI agents), AwLPay (payment quotes), Tollkeeper (a pay-per-use meter), TEACHAiD (a study helper that follows a textbook), Quikgater (pay-per-fact web fetching) and GitDepot (shared file storage for teams).\n\nThey are for sale in our App & Program Store: https://www.slidphilabs.com/store. You can buy one outright, license it, or take it over. Email corey@slidphilabs.com for a price.\n\nNeed something that doesn't exist yet? Tell us what you need and we'll build it. Email corey@slidphilabs.com."
  },
  {
   "id": "payments",
