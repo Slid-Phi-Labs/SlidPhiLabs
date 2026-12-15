@@ -105,7 +105,7 @@ x402 resource = same sku via POST /api/x402-products.
 - **TEACHAiD** - campus app with a teacher that cites the textbook. Suspended / residual: https://www.slidphilabs.com/teachaid
 - **Verses** (October 2026) - eighteen repos fused into five monorepos, histories intact. MemoryVerse is open source: https://github.com/ceedot-rock/MemoryVerse . WalletVerse, RiderVerse, BlokVerse, and L33tVerse are private R&D. CuNIverse is a public exactness monorepo: https://github.com/ceedot-rock/CuNIverse
 
-- **PCC: Mosaic** - our hosted lossless compressor. Files come back exactly as they went in, just smaller. It tries each file several ways, keeps the smallest copy only if it decodes back to an identical file (SHA-256 checked), and stores a file as-is if nothing shrinks it, so files never get bigger. Use it over HTTP with a key, from npm, or through MCP; TRUSTREAM is included. First 1 GB free once per address, then $0.25 per GB of input; Pro $25/mo (100 GB included, then $0.20/GB) or $250/yr. https://www.slidphilabs.com/pcc/mosaic
+- **PCC: Mosaic** - a lossless compression codec from Slid Phi Labs. Files come back exactly as they went in, just smaller. It tries each file several ways, keeps the smallest copy only if it decodes back to an identical file (SHA-256 checked), and stores a file as-is if nothing shrinks it, so files never get bigger. npm and MCP clients are available; TRUSTREAM is part of PCC: Mosaic. https://www.slidphilabs.com/pcc/mosaic
 
 PCC = lossless compressor only (it used to be called AWARE; that name is retired). TRU8 is the zeros specialist.
 
