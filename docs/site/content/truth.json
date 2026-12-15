@@ -1504,7 +1504,7 @@
           "title": "Everything else",
           "paragraphs": [
             "Our older projects have their own pages. See [other lab projects](/projects).",
-            "Card payments go through {{payments.stripe}}. Questions about a bill go to [{{contact.email}}](mailto:{{contact.email}}), and a person reads it."
+            "To buy Chamber, email [{{contact.email}}](mailto:{{contact.email}}). Questions about a bill go to the same address, and a person reads it."
           ]
         },
         {

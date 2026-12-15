@@ -217,7 +217,7 @@ $9 a month or $99 a year
 Try it free for 24 hours first. Opening a sealed file takes both keys and costs nothing extra. To buy it, email us.
 Everything else
 Our older projects have their own pages. See other lab projects.
-Card payments go through Stripe. Questions about a bill go to corey@slidphilabs.com, and a person reads it.
+To buy Chamber, email corey@slidphilabs.com. Questions about a bill go to the same address, and a person reads it.
 Agent payments
 402 OK; live settle via XPay in flight
 
