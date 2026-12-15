@@ -1,0 +1,116 @@
+name: Deploy Slid Phi Labs to AWS Lightsail
+
+# Manual only until the Fly -> AWS cutover is approved. Fly deploys keep
+# running from fly-deploy.yml until then.
+on:
+  workflow_dispatch:
+    inputs:
+      services:
+        description: "Which images to build and roll out"
+        type: choice
+        options: [site, lab-store, both]
+        default: both
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: aws-slidphilabs-production
+  cancel-in-progress: false
+
+env:
+  SITE_IMAGE: ghcr.io/slid-phi-labs/slidphilabs-site
+  LAB_STORE_IMAGE: ghcr.io/slid-phi-labs/slidphilabs-lab-store
+
+jobs:
+  deploy:
+    name: Build, push and roll out
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "20"
+
+      - name: Pre-deploy test gate
+        if: inputs.services != 'lab-store'
+        run: |
+          npm ci
+          npm run test:site
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build and push site image
+        if: inputs.services != 'lab-store'
+        working-directory: docs/site
+        run: |
+          docker build --platform linux/amd64 -t "$SITE_IMAGE:${{ github.sha }}" -t "$SITE_IMAGE:latest" .
+          docker push "$SITE_IMAGE:${{ github.sha }}"
+          docker push "$SITE_IMAGE:latest"
+
+      - name: Build and push lab-store image
+        if: inputs.services != 'site'
+        working-directory: lab-store
+        run: |
+          docker build --platform linux/amd64 -t "$LAB_STORE_IMAGE:${{ github.sha }}" -t "$LAB_STORE_IMAGE:latest" .
+          docker push "$LAB_STORE_IMAGE:${{ github.sha }}"
+          docker push "$LAB_STORE_IMAGE:latest"
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.LIGHTSAIL_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_lightsail
+          chmod 600 ~/.ssh/id_lightsail
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Roll out on the instance
+        env:
+          HOST: ${{ secrets.LIGHTSAIL_HOST }}
+          GHCR_READ_TOKEN: ${{ secrets.GHCR_READ_TOKEN }}
+          GHCR_READ_USER: ${{ secrets.GHCR_READ_USER }}
+          SHA: ${{ github.sha }}
+          SERVICES: ${{ inputs.services }}
+        run: |
+          case "$SERVICES" in
+            site) svc="site" ;;
+            lab-store) svc="lab-store" ;;
+            *) svc="site lab-store" ;;
+          esac
+          ssh -i ~/.ssh/id_lightsail "deploy@$HOST" \
+            "GHCR_READ_TOKEN='$GHCR_READ_TOKEN' GHCR_READ_USER='$GHCR_READ_USER' SHA='$SHA' SVC='$svc' bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd /srv/slidphilabs
+          echo "$GHCR_READ_TOKEN" | docker login ghcr.io -u "$GHCR_READ_USER" --password-stdin >/dev/null
+          for s in $SVC; do
+            if [ "$s" = site ]; then sed -i "s/^SITE_TAG=.*/SITE_TAG=$SHA/" .env; fi
+            if [ "$s" = lab-store ]; then sed -i "s/^LAB_STORE_TAG=.*/LAB_STORE_TAG=$SHA/" .env; fi
+          done
+          docker compose pull $SVC
+          docker compose up -d --remove-orphans
+          docker image prune -f >/dev/null
+          REMOTE
+
+      - name: Post-deploy smoke gate (inside the instance)
+        if: inputs.services != 'lab-store'
+        env:
+          HOST: ${{ secrets.LIGHTSAIL_HOST }}
+        run: |
+          for i in $(seq 1 12); do
+            if ssh -i ~/.ssh/id_lightsail "deploy@$HOST" \
+                 "cd /srv/slidphilabs && docker compose exec -T site node scripts/smoke.mjs http://127.0.0.1:8080"; then
+              exit 0
+            fi
+            echo "smoke attempt $i/12 failed; waiting 20s..."
+            sleep 20
+          done
+          echo "smoke gate FAILED after 12 attempts"
+          exit 1
