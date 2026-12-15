@@ -60,11 +60,12 @@ async function checkLabNavigation(origin) {
   const label = new URL(origin).hostname;
   const response = await fetch(new URL("/", origin), { signal: AbortSignal.timeout(20000), cache: "no-cache" });
   const html = await response.text();
-  const mast = html.match(/<header id="lab-mast">([\s\S]*?)<\/header>/)?.[1] || "";
-  const labels = [...mast.matchAll(/<a class="lab-destination" [^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
-  check(label + " homepage", response.ok && html.includes("We are <span>Agentic Ops</span>"), String(response.status));
-  check(label + " lab navigation", labels.join("|") === "PqueC|PCC: Mosaic|Agent Rider Network|PSi|Slid-llm/FAQ chatbox", labels.join(", "));
-  check(label + " chatbox", html.includes('title="Slid-LLM chatbox"') && html.includes('id="lab-faq"'));
+  const nav = html.match(/<nav class="sp-nav" id="sp-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
+  const labels = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((match) => match[1]);
+  check(label + " homepage", response.ok && html.includes("Smaller files. Every byte back."), String(response.status));
+  check(label + " lab navigation", labels.slice(0, 7).join("|") === "Mosaic|Telemetry|Inference|CuNi|Store|Pricing|About", labels.join(", "));
+  check(label + " guide", html.includes('id="sp-guide"'));
+  check(label + " footer hashtag", html.includes(">#ImpressiveCompression</a>") && html.includes(">@slidphilabs</a>"));
 }
 await checkLabNavigation(base);
 if (new URL(base).hostname === "spl-slidphilabs.fly.dev") {

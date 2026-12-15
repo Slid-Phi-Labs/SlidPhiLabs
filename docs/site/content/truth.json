@@ -719,6 +719,252 @@
           "said": "The Other lab projects page should say they're for sale."
         }
       ]
+    },
+    "social.hashtag": {
+      "value": "#ImpressiveCompression",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Tasz",
+          "on": "2026-12-15",
+          "said": "Mention #ImpressiveCompression on the footer @slidphilabs"
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/index.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/index.html",
+          "contains": "<strong>Impressive Compression</strong>"
+        }
+      ]
+    },
+    "store.name": {
+      "value": "App & Program Store",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Tasz",
+          "on": "2026-12-15",
+          "said": "put a link to App/Program Store and sell our programs and apps that arent in the spotlight"
+        }
+      ]
+    },
+    "store.custom": {
+      "value": "Need something that doesn't exist yet? Tell us what you need and we'll build it.",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Tasz",
+          "on": "2026-12-15",
+          "said": "also mention that we will create to suit any specified needed program"
+        },
+        {
+          "type": "owner",
+          "by": "Corey Tasz",
+          "on": "2026-12-15",
+          "said": "Need something that doesn't exist yet? Tell us what you need and we'll build it."
+        }
+      ]
+    },
+    "cuni.seats": {
+      "value": "45",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "45 native seats"
+        }
+      ]
+    },
+    "cuni.lowerings": {
+      "value": "5",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "5 Python lowerings"
+        }
+      ]
+    },
+    "cuni.onchain_profiles": {
+      "value": "3",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "3 onchain profiles"
+        }
+      ]
+    },
+    "cuni.chains": {
+      "value": "six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence, plus Solana and Solidity",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "The same source emits contracts for six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence — plus Solana and Solidity."
+        }
+      ]
+    },
+    "cuni.time": {
+      "value": "time",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "exact time (`time`, int64 unix timestamps, UTC only)"
+        }
+      ]
+    },
+    "cuni.run": {
+      "value": "cuni run",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
+          "contains": "cuni run law.cuni"
+        }
+      ]
+    },
+    "cuni.link": {
+      "value": "link",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/EXAMPLES.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/docs/EXAMPLES.md",
+          "contains": "One `link` contract → Go server + Python / JS / Go clients."
+        }
+      ]
+    },
+    "cuni.java_seat": {
+      "value": "Java",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/PROOF_PROFILES.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/docs/PROOF_PROFILES.md",
+          "contains": "**Java seat** (`--emit-java`, `javac`-compiled)"
+        }
+      ]
+    },
+    "cuni.sql_seat": {
+      "value": "SQL",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/PROOF_PROFILES.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/docs/PROOF_PROFILES.md",
+          "contains": "**SQL seat** (`--emit-sql`, verified against real `sqlite3`)"
+        }
+      ]
+    },
+    "cuni.stdlib": {
+      "value": "JSON, time, strings and SHA-256 hashing",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/STDLIB.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/docs/STDLIB.md",
+          "contains": "| Hash | `sha256(s) -> str` |"
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/STDLIB.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/docs/STDLIB.md",
+          "contains": "| JSON | `json.parse(str) -> map`, `json.emit(map) -> str` |"
+        }
+      ]
+    },
+    "cuni.receipts_log": {
+      "value": "cuni-transparency",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/llms.txt",
+          "contains": "append-only Merkle log for signed exactness receipts"
+        }
+      ]
+    },
+    "studio.features": {
+      "value": "Agent mode, Notelog and Critic Book",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://spl-cuni-studio.fly.dev/",
+          "contains": "Notelog lab journal"
+        },
+        {
+          "type": "url",
+          "url": "https://spl-cuni-studio.fly.dev/",
+          "contains": "Agent mode skill routing after PASS"
+        }
+      ]
+    },
+    "chamber.tools": {
+      "value": "seal and open JSON, key leases you can revoke, and reads checked against a transparency log",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/json-chamber-mcp",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/json-chamber-mcp/main/README.md",
+          "contains": "chamber_lease_revoke"
+        },
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/json-chamber-mcp",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/json-chamber-mcp/main/README.md",
+          "contains": "chamber_transparency_seal"
+        }
+      ]
+    },
+    "inference.mlparity": {
+      "value": "one scoring kernel, written once in CuNi, runs bit-identical on Python, Rust and C",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/examples/proof-mlparity/README.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/examples/proof-mlparity/README.md",
+          "contains": "bit-identical** on three different runtimes (Python, Rust, C)"
+        }
+      ]
+    },
+    "inference.mlparity_note": {
+      "value": "integer arithmetic only",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/examples/proof-mlparity/README.md",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/examples/proof-mlparity/README.md",
+          "contains": "This kernel uses **integer arithmetic only**"
+        }
+      ]
+    },
+    "psi.name": {
+      "value": "PSI",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/persist.html",
+          "contains": "PSI is an inference tool."
+        }
+      ]
+    },
+    "psi.url": {
+      "value": "/persist",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/persist.html",
+          "contains": "PSi | memory and meter"
+        }
+      ]
     }
   },
   "projects": [
@@ -897,6 +1143,34 @@
           "equals": "Lab Pass Year"
         }
       ]
+    },
+    {
+      "id": "hasp",
+      "name": "Hasp",
+      "line": "Talk to the lab's own language model on your computer, under the same account and the same rules as ArN.",
+      "href": "",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/index.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/index.html",
+          "contains": "Talk to the lab's own language model on your computer"
+        }
+      ]
+    },
+    {
+      "id": "pquec",
+      "name": "PqueC",
+      "line": "The lab's post-quantum suite, with an open call for validation and integration partners.",
+      "href": "/pquec/",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/index.html",
+          "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/SlidPhiLabs/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/index.html",
+          "contains": "Explore the lab's post-quantum suite"
+        }
+      ]
     }
   ],
   "ui": {
@@ -917,9 +1191,19 @@
         "href": "/telemetry"
       },
       {
+        "id": "inference",
+        "label": "Inference",
+        "href": "/inference"
+      },
+      {
         "id": "cuni",
-        "label": "CuNi and Chamber",
+        "label": "{{cuni.name}}",
         "href": "/cuni"
+      },
+      {
+        "id": "store",
+        "label": "Store",
+        "href": "/store"
       },
       {
         "id": "pricing",
@@ -950,8 +1234,16 @@
               "/telemetry"
             ],
             [
+              "Inference",
+              "/inference"
+            ],
+            [
               "{{cuni.name}} and {{chamber.name}}",
               "/cuni"
+            ],
+            [
+              "Store",
+              "/store"
             ],
             [
               "Pricing",
@@ -973,10 +1265,6 @@
             [
               "Contact",
               "/about#contact"
-            ],
-            [
-              "Other lab projects",
-              "/projects"
             ],
             [
               "Sources",
@@ -1005,7 +1293,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "social_hashtag": "{{social.hashtag}}",
+      "social_handle": "{{contact.x}}"
     },
     "chat": {
       "title": "Ask the guide",
@@ -1054,7 +1344,7 @@
       "facts": "Facts",
       "proof": "proof",
       "from": "worked out from",
-      "projects": "Other lab projects",
+      "projects": "{{store.name}}",
       "payments": "Agent payments",
       "page_text": "Page text",
       "site": "Site: {{site.url}}/",
@@ -1069,6 +1359,12 @@
       "from_place": "From: {{lab.place}}",
       "site_label": "Site",
       "robots_title": "{{lab.name}} robots.txt, built from /content/truth.json"
+    },
+    "store": {
+      "live": "See it live",
+      "get": "How to get it",
+      "get_text": "Buy it outright, license it, or take it over. Email {{contact.email}} for a price.",
+      "no_page": "No public page right now."
     }
   },
   "pages": [
@@ -1077,14 +1373,14 @@
       "path": "/",
       "file": "index.html",
       "nav": "",
-      "title": "Slid Phi Labs | Lossless compression for files and logs",
-      "description": "Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files and logs. Every byte comes back exactly. CuNi and Chamber are our second product, and Chamber has a free {{try.hours}}-hour try.",
+      "title": "Slid Phi Labs | Lossless compression, telemetry and inference",
+      "description": "Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.",
       "sections": [
         {
           "type": "hero",
           "kicker": "{{lab.name}}",
           "title": "Smaller files. Every byte back.",
-          "lede": "We build {{mosaic.name}}, a {{mosaic.kind}} for files and logs. What you restore is exactly what went in. Want to try it on your data? Email [{{contact.email}}](mailto:{{contact.email}}).",
+          "lede": "We build {{mosaic.name}}, a {{mosaic.kind}} for files and logs. What you restore is exactly what went in. Telemetry and inference are part of the same story. Want to try it on your data? Email [{{contact.email}}](mailto:{{contact.email}}).",
           "actions": [
             {
               "label": "Email us to try Mosaic",
@@ -1115,19 +1411,35 @@
               "cta": "See how it works"
             },
             {
-              "kicker": "Main product",
+              "kicker": "Compression",
               "title": "Telemetry",
-              "body": "Logs, traces and metrics pile up fast, and you often have to keep them. Mosaic keeps them exact.",
+              "body": "Logs, traces, metrics and events are what Mosaic is aimed at. You often have to keep them, and Mosaic keeps them exact.",
               "href": "/telemetry",
               "cta": "Read about telemetry"
             },
             {
+              "kicker": "Compression",
+              "title": "Inference",
+              "body": "Running a model is inference. We are working on how it connects to compression and telemetry, starting with keeping model data exact.",
+              "href": "/inference",
+              "cta": "Read about inference"
+            },
+            {
               "kicker": "Second product",
               "title": "{{cuni.name}} and {{chamber.name}}",
-              "body": "{{cuni.name}} is a programming language that gives the same output on every target, or refuses. {{chamber.name}} locks a JSON secret with two keys, and its free {{try.hours}}-hour try is open now.",
+              "body": "{{cuni.name}} is a programming language that gives the same output on every target, or refuses. It checks money math, blockchain contracts, device code and more. {{chamber.name}} locks a JSON secret with two keys.",
               "href": "/cuni",
-              "cta": "Meet CuNi"
+              "cta": "See everything CuNi can do"
             }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "How compression, telemetry and inference connect",
+          "paragraphs": [
+            "Telemetry is the stream of logs, metrics and events your systems write. Compression is how you keep that stream without losing any of it. {{mosaic.name}} is lossless, so a stored log comes back exactly as it was written.",
+            "Inference is when a model runs and gives an answer. Models are made of data too, and so are the logs of what they did. Our view is that data you rely on should come back exact, and that is the thread that ties the three together.",
+            "[Read about telemetry](/telemetry) · [Read about inference](/inference)"
           ]
         },
         {
@@ -1171,6 +1483,23 @@
             {
               "label": "Ask the guide",
               "href": "/explore/slid-llm/",
+              "style": "ghost"
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "title": "Need something that doesn't exist yet?",
+          "body": "{{store.custom}} Email [{{contact.email}}](mailto:{{contact.email}}). You can also see the programs and apps we already built in the [{{store.name}}](/store).",
+          "actions": [
+            {
+              "label": "Email us",
+              "href": "mailto:{{contact.email}}",
+              "style": "primary"
+            },
+            {
+              "label": "Visit the Store",
+              "href": "/store",
               "style": "ghost"
             }
           ]
@@ -1317,7 +1646,8 @@
           "title": "Why lossless matters for logs",
           "paragraphs": [
             "When you compress a log with {{mosaic.name}}, you get back the exact log. Not a summary and not a sample.",
-            "That matters when a log is evidence: an outage review, an audit, or a billing question."
+            "That matters when a log is evidence: an outage review, an audit, or a billing question.",
+            "Telemetry is part of one story with compression and inference. [See how they connect](/inference)."
           ]
         },
         {
@@ -1352,12 +1682,74 @@
       ]
     },
     {
+      "id": "inference",
+      "path": "/inference",
+      "file": "inference.html",
+      "nav": "inference",
+      "title": "Inference | Slid Phi Labs",
+      "description": "How inference connects to compression and telemetry at Slid Phi Labs. What we can prove today, and what we are still working on.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Compression",
+          "title": "Inference",
+          "lede": "Inference is when a trained model runs and gives an answer. It sits next to compression and telemetry in our work, because all three deal with data you need to trust.",
+          "actions": [
+            {
+              "label": "Email us",
+              "href": "mailto:{{contact.email}}",
+              "style": "primary"
+            },
+            {
+              "label": "How Mosaic works",
+              "href": "/pcc/mosaic",
+              "style": "ghost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "How it connects",
+          "paragraphs": [
+            "Telemetry is the record of what systems did: logs, metrics and events. Compression keeps that record smaller, and {{mosaic.name}} keeps it exact, so what you restore is what went in.",
+            "Inference adds model data to that picture. A model is stored as data, and the systems that run it write telemetry of their own. If that data comes back changed, the answers can change too. That is why we treat keeping data exact as the common thread.",
+            "[Read about telemetry](/telemetry) · [See how Mosaic works](/pcc/mosaic)"
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "What we can show today",
+          "paragraphs": [
+            "{{cuni.name}} has a public proof for a small scoring step shaped like the heart of an inference pass: {{inference.mlparity}}. The proof uses {{inference.mlparity_note}}, because results with decimals can differ between languages in ways nobody can fully rule out. [See the proof](https://github.com/Slid-Phi-Labs/cuni/blob/master/examples/proof-mlparity/README.md).",
+            "{{psi.name}} is our inference tool for agents. It gives an agent memory that carries over between sessions, so it does not start blank every time. [Open the {{psi.name}} page]({{psi.url}})."
+          ]
+        },
+        {
+          "type": "notice",
+          "title": "What we haven't proven yet",
+          "text": "We haven't published a test of Mosaic on model files or model memory, so we don't quote any numbers for inference. When we have a tested result, it will go here with its receipt."
+        },
+        {
+          "type": "cta",
+          "title": "Working on inference and want to talk?",
+          "body": "Email [{{contact.email}}](mailto:{{contact.email}}) and tell us what you are running.",
+          "actions": [
+            {
+              "label": "Email us",
+              "href": "mailto:{{contact.email}}",
+              "style": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cuni",
       "path": "/cuni",
       "file": "cuni.html",
       "nav": "cuni",
       "title": "CuNi and Chamber | Slid Phi Labs",
-      "description": "CuNi is a programming language: one program behaves exactly the same on every target it builds for, or it refuses to build. Chamber locks a JSON secret with two keys.",
+      "description": "CuNi is a programming language: one program behaves exactly the same on every target it builds for, or it refuses to build. See everything it can do, plus Chamber, which locks a JSON secret with two keys.",
       "sections": [
         {
           "type": "hero",
@@ -1387,23 +1779,88 @@
         },
         {
           "type": "cards",
-          "title": "What you get",
+          "title": "Everything CuNi can do",
           "items": [
             {
               "title": "{{cuni.targets}} catalog targets",
-              "body": "Write one program and build it for every target in the catalog."
+              "body": "{{cuni.seats}} native seats, {{cuni.lowerings}} Python lowerings and {{cuni.onchain_profiles}} onchain profiles. Write one program and build it for every target in the catalog."
             },
             {
               "title": "{{cuni.check}}",
-              "body": "Builds and runs every target and checks that the output matches, or refuses."
+              "body": "Builds and runs every target and checks that the output matches, byte for byte, or refuses."
+            },
+            {
+              "title": "{{cuni.run}}",
+              "body": "Runs a CuNi program directly."
             },
             {
               "title": "{{cuni.audit}}",
-              "body": "Checks another implementation against your rule and gives you a signed receipt."
+              "body": "Checks another implementation against your rule and gives you a signed receipt: pass or refuse."
             },
             {
               "title": "Exact money math",
-              "body": "The {{cuni.money}} type does decimal math without floating point."
+              "body": "The {{cuni.money}} type does decimal math without floating point, so money does not drift."
+            },
+            {
+              "title": "Exact time",
+              "body": "The {{cuni.time}} type keeps time as whole seconds, in UTC only."
+            },
+            {
+              "title": "Blockchain contracts",
+              "body": "The same source emits contracts for {{cuni.chains}}."
+            },
+            {
+              "title": "{{cuni.link}}",
+              "body": "One contract that becomes a Go server plus Python, JavaScript and Go clients that agree with it."
+            },
+            {
+              "title": "{{cuni.java_seat}} and {{cuni.sql_seat}} seats",
+              "body": "Build for Java, and for SQL checked against a real SQLite database."
+            },
+            {
+              "title": "Standard library",
+              "body": "Built-in tools for {{cuni.stdlib}}, each specified byte for byte."
+            },
+            {
+              "title": "Signed receipts log",
+              "body": "{{cuni.receipts_log}} keeps an append-only log of signed exactness receipts."
+            },
+            {
+              "title": "CuNi Studio",
+              "body": "A {{cuni.studio_price}} playground in your browser that runs the exactness check, with {{studio.features}}.",
+              "href": "{{cuni.studio_url}}",
+              "cta": "Open CuNi Studio"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Worked proofs",
+          "intro": "Each of these is a working example with a check you can run yourself.",
+          "items": [
+            {
+              "title": "Cross-chain escrow",
+              "body": "One escrow transfer rule, identical on every chain target before anything deploys."
+            },
+            {
+              "title": "Crypto conformance",
+              "body": "One reference digest and a small signature check, with three independent implementations in agreement."
+            },
+            {
+              "title": "Model scoring parity",
+              "body": "A small scoring step like the one inside inference, giving the same result on Python, Rust and C. [See inference](/inference)."
+            },
+            {
+              "title": "Device firmware",
+              "body": "One thermostat control rule, identical in C and Rust, or nothing ships."
+            },
+            {
+              "title": "Solana programs",
+              "body": "One escrow rule compiled into a Solana program, with its logic checked against the other targets."
+            },
+            {
+              "title": "Compressor rules",
+              "body": "CuNi versions of PCC compression rules that encode and decode, checked across the catalog."
             }
           ]
         },
@@ -1421,7 +1878,8 @@
           "id": "chamber",
           "title": "{{chamber.name}}",
           "paragraphs": [
-            "{{chamber.name}} locks a JSON secret with two keys, and you keep the file. {{chamber.open_rule}}",
+            "{{chamber.name}} is part of CuNi. It locks a JSON secret with two keys, and you keep the file. {{chamber.open_rule}}",
+            "It can {{chamber.tools}}.",
             "It costs {{chamber.month}} or {{chamber.year}}, and you can try it free for {{try.hours}} hours. To buy it, email [{{contact.email}}](mailto:{{contact.email}}). It also runs as a tool for AI assistants. [Source on GitHub]({{chamber.source_url}})."
           ],
           "code": "{{chamber.mcp}}"
@@ -1503,7 +1961,7 @@
           "type": "prose",
           "title": "Everything else",
           "paragraphs": [
-            "Our older projects have their own pages. See [other lab projects](/projects).",
+            "Our older projects have their own pages. See [the {{store.name}}](/store).",
             "To buy Chamber, email [{{contact.email}}](mailto:{{contact.email}}). Questions about a bill go to the same address, and a person reads it."
           ]
         },
@@ -1515,26 +1973,27 @@
       ]
     },
     {
-      "id": "projects",
-      "path": "/projects",
-      "file": "projects.html",
-      "nav": "",
-      "title": "Other lab projects | Slid Phi Labs",
-      "description": "Earlier projects from Slid Phi Labs, all {{projects.status}}. Email us to talk about buying one.",
+      "id": "store",
+      "path": "/store",
+      "file": "store.html",
+      "nav": "store",
+      "title": "App & Program Store | Slid Phi Labs",
+      "description": "Programs and apps from Slid Phi Labs that are for sale. Buy one outright, license it, or take it over. Email us for a price, or tell us what you need and we will build it.",
       "sections": [
         {
           "type": "hero",
-          "kicker": "The lab",
-          "title": "Other lab projects",
-          "lede": "These are earlier things we built, and they're {{projects.status}}. Our focus now is {{mosaic.name}} and {{cuni.name}}. If one looks useful to you, email [{{contact.email}}](mailto:{{contact.email}}) and we can talk about you buying it."
+          "kicker": "{{store.name}}",
+          "title": "Programs and apps for sale",
+          "lede": "These are programs and apps we built that aren't our main focus now. They're {{projects.status}}. You can buy one outright, license it, or take it over. Email [{{contact.email}}](mailto:{{contact.email}}) for a price."
         },
         {
           "type": "projects"
         },
         {
           "type": "cta",
-          "title": "Want one of these?",
-          "body": "They're {{projects.status}}. Email [{{contact.email}}](mailto:{{contact.email}}) and tell us which one, and we'll talk it over.",
+          "id": "custom",
+          "title": "Need something that doesn't exist yet?",
+          "body": "{{store.custom}} Tell us what it should do, and we'll talk it through with you. Email [{{contact.email}}](mailto:{{contact.email}}).",
           "actions": [
             {
               "label": "Email us",
@@ -1551,13 +2010,13 @@
       "file": "about.html",
       "nav": "about",
       "title": "About | Slid Phi Labs",
-      "description": "Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression and telemetry, with CuNi as our second product.",
+      "description": "Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression, telemetry and inference, with CuNi as our second product.",
       "sections": [
         {
           "type": "hero",
           "kicker": "About",
           "title": "A small lab that shows its work",
-          "lede": "{{lab.name}} is {{lab.founder}}'s lab in {{lab.place}}. We work on lossless compression and telemetry, with {{cuni.name}} as our second product."
+          "lede": "{{lab.name}} is {{lab.founder}}'s lab in {{lab.place}}. We work on lossless compression, telemetry and inference, with {{cuni.name}} as our second product."
         },
         {
           "type": "prose",
@@ -1956,24 +2415,24 @@
     ]
   },
   "redirects": {
-    "/acn": "/projects",
-    "/acn-protocol": "/projects",
-    "/acn-protocol/index.html": "/projects",
+    "/acn": "/store",
+    "/acn-protocol": "/store",
+    "/acn-protocol/index.html": "/store",
     "/agent-logs": "/telemetry",
-    "/agent-rider": "/projects",
-    "/agent-warrant": "/projects",
-    "/agentrider": "/projects",
+    "/agent-rider": "/store",
+    "/agent-warrant": "/store",
+    "/agentrider": "/store",
     "/agents": "/",
     "/agents.html": "/",
     "/agents/index.html": "/",
-    "/aos-ring": "/projects",
-    "/aos-ring.html": "/projects",
+    "/aos-ring": "/store",
+    "/aos-ring.html": "/store",
     "/archive": "/about",
     "/archive.html": "/about",
-    "/atlas": "/projects",
-    "/atlas/index.html": "/projects",
-    "/awlpay": "/projects",
-    "/awlpay.html": "/projects",
+    "/atlas": "/store",
+    "/atlas/index.html": "/store",
+    "/awlpay": "/store",
+    "/awlpay.html": "/store",
     "/bench": "/pcc/mosaic",
     "/bench.html": "/pcc/mosaic",
     "/bench/index.html": "/pcc/mosaic",
@@ -2021,8 +2480,8 @@
     "/compression-savings": "/telemetry",
     "/compression-savings-estimates": "/telemetry",
     "/compression-savings-estimates.html": "/telemetry",
-    "/conductor": "/projects",
-    "/conductor.html": "/projects",
+    "/conductor": "/store",
+    "/conductor.html": "/store",
     "/consulting": "/pricing",
     "/consulting.html": "/pricing",
     "/contact": "/about#contact",
@@ -2061,15 +2520,15 @@
     "/duos.html": "/pcc/mosaic",
     "/duos/index.html": "/pcc/mosaic",
     "/duosurface": "/pcc/mosaic",
-    "/exactodds": "/projects",
-    "/exactodds-paper": "/projects",
-    "/exactodds-paper.html": "/projects",
-    "/exactodds.html": "/projects",
+    "/exactodds": "/store",
+    "/exactodds-paper": "/store",
+    "/exactodds-paper.html": "/store",
+    "/exactodds.html": "/store",
     "/explore/cuni": "/cuni",
     "/explore/cuni/index.html": "/cuni",
     "/explore/trustream": "/telemetry",
     "/explore/trustream/index.html": "/telemetry",
-    "/fetchgate": "/projects",
+    "/fetchgate": "/store",
     "/gc.html": "/pcc/mosaic",
     "/gc/index.html": "/pcc/mosaic",
     "/humans": "/",
@@ -2080,15 +2539,15 @@
     "/ideas/index.html": "/pcc/mosaic",
     "/intertwine": "/cuni",
     "/intertwine.html": "/cuni",
-    "/l33tsaas": "/projects",
-    "/l33tsaas.html": "/projects",
-    "/lab-pass": "/projects",
-    "/lab-pass.html": "/projects",
+    "/l33tsaas": "/store",
+    "/l33tsaas.html": "/store",
+    "/lab-pass": "/store",
+    "/lab-pass.html": "/store",
     "/ledger.html": "/pcc/mosaic",
     "/licensing": "/pricing",
     "/licensing.html": "/pricing",
-    "/loops": "/projects",
-    "/loops/index.html": "/projects",
+    "/loops": "/store",
+    "/loops/index.html": "/store",
     "/mcp-service": "/about",
     "/mcp-service.html": "/about",
     "/news": "/about",
@@ -2118,21 +2577,21 @@
     "/proof.html": "/pcc/mosaic",
     "/pulsar": "/pcc/mosaic",
     "/pulsar.html": "/pcc/mosaic",
-    "/quikgater": "/projects",
-    "/quikgater.html": "/projects",
-    "/railway": "/projects",
-    "/railway.html": "/projects",
+    "/quikgater": "/store",
+    "/quikgater.html": "/store",
+    "/railway": "/store",
+    "/railway.html": "/store",
     "/rankings": "/pcc/mosaic",
     "/rcrc": "/pcc/mosaic",
     "/rcrc.html": "/pcc/mosaic",
-    "/rider": "/projects",
-    "/rider.html": "/projects",
-    "/saas": "/projects",
-    "/si-os": "/projects",
+    "/rider": "/store",
+    "/rider.html": "/store",
+    "/saas": "/store",
+    "/si-os": "/store",
     "/silesia": "/pcc/mosaic",
     "/silesia.html": "/pcc/mosaic",
-    "/sios": "/projects",
-    "/sios.html": "/projects",
+    "/sios": "/store",
+    "/sios.html": "/store",
     "/specialist": "/pcc/mosaic",
     "/specialist.html": "/pcc/mosaic",
     "/specialists": "/pcc/mosaic",
@@ -2143,13 +2602,13 @@
     "/standings/index.html": "/pcc/mosaic",
     "/suite": "/pcc/mosaic",
     "/suite.html": "/pcc/mosaic",
-    "/synthetic": "/projects",
-    "/teachaid": "/projects",
-    "/teachaid.html": "/projects",
+    "/synthetic": "/store",
+    "/teachaid": "/store",
+    "/teachaid.html": "/store",
     "/tnssrc": "/pcc/mosaic",
     "/tnssrc.html": "/pcc/mosaic",
-    "/tollkeeper": "/projects",
-    "/tollkeeper.html": "/projects",
+    "/tollkeeper": "/store",
+    "/tollkeeper.html": "/store",
     "/toys": "/pcc/mosaic",
     "/toys.html": "/pcc/mosaic",
     "/toys/index.html": "/pcc/mosaic",
@@ -2163,29 +2622,29 @@
     "/updates.html": "/about",
     "/updates/index.html": "/about",
     "/vs": "/pcc/mosaic",
-    "/warrant": "/projects",
-    "/warrant.html": "/projects",
+    "/warrant": "/store",
+    "/warrant.html": "/store",
     "/web": "/pcc/mosaic",
     "/web.html": "/pcc/mosaic",
     "/web/index.html": "/pcc/mosaic",
     "/weights-vs-files": "/pcc/mosaic",
     "/weights-vs-files.html": "/pcc/mosaic",
     "/wiki": "/about",
-    "/wiki/agent-rider": "/projects",
-    "/wiki/agent-rider.html": "/projects",
-    "/wiki/aos-ring": "/projects",
-    "/wiki/aos-ring.html": "/projects",
-    "/wiki/awlpay": "/projects",
-    "/wiki/awlpay.html": "/projects",
+    "/wiki/agent-rider": "/store",
+    "/wiki/agent-rider.html": "/store",
+    "/wiki/aos-ring": "/store",
+    "/wiki/aos-ring.html": "/store",
+    "/wiki/awlpay": "/store",
+    "/wiki/awlpay.html": "/store",
     "/wiki/chamber": "/cuni#chamber",
     "/wiki/chamber.html": "/cuni#chamber",
     "/wiki/cuni": "/cuni",
     "/wiki/cuni.html": "/cuni",
-    "/wiki/exactodds": "/projects",
-    "/wiki/exactodds.html": "/projects",
+    "/wiki/exactodds": "/store",
+    "/wiki/exactodds.html": "/store",
     "/wiki/index.html": "/about",
-    "/wiki/lab-pass": "/projects",
-    "/wiki/lab-pass.html": "/projects",
+    "/wiki/lab-pass": "/store",
+    "/wiki/lab-pass.html": "/store",
     "/wiki/packages": "/pcc/mosaic",
     "/wiki/packages.html": "/pcc/mosaic",
     "/wiki/pcc": "/pcc/mosaic",
@@ -2196,25 +2655,28 @@
     "/wiki/psi.html": "/telemetry",
     "/wiki/pulsar": "/pcc/mosaic",
     "/wiki/pulsar.html": "/pcc/mosaic",
-    "/wiki/quikgater": "/projects",
-    "/wiki/quikgater.html": "/projects",
+    "/wiki/quikgater": "/store",
+    "/wiki/quikgater.html": "/store",
     "/wiki/tnssrc": "/pcc/mosaic",
     "/wiki/tnssrc.html": "/pcc/mosaic",
-    "/wiki/tollkeeper": "/projects",
-    "/wiki/tollkeeper.html": "/projects",
+    "/wiki/tollkeeper": "/store",
+    "/wiki/tollkeeper.html": "/store",
     "/wiki/tru8": "/pcc/mosaic",
     "/wiki/tru8.html": "/pcc/mosaic",
     "/wiki/trustream": "/telemetry",
     "/wiki/trustream.html": "/telemetry",
-    "/wiki/warrant": "/projects",
-    "/wiki/warrant.html": "/projects",
-    "/wiki/x402": "/projects",
-    "/wiki/x402.html": "/projects",
-    "/x402": "/projects",
-    "/x402.html": "/projects",
+    "/wiki/warrant": "/store",
+    "/wiki/warrant.html": "/store",
+    "/wiki/x402": "/store",
+    "/wiki/x402.html": "/store",
+    "/x402": "/store",
+    "/x402.html": "/store",
     "/subs/pcc": "/pcc/mosaic",
     "/subs/pcc/": "/pcc/mosaic",
-    "/subs/pcc/index.html": "/pcc/mosaic"
+    "/subs/pcc/index.html": "/pcc/mosaic",
+    "/projects": "/store",
+    "/projects.html": "/store",
+    "/projects/": "/store"
   },
   "gone_updates": {
     "/gc": "/pcc/mosaic",

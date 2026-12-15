@@ -172,6 +172,10 @@ a.sp-card:hover { transform: translateY(-2px); border-color: var(--sp-gold); }
 .sp-footer-brand p { margin: 0 0 6px; }
 .sp-footer-note { border-top: 1px solid rgba(255,255,255,.1); margin: 40px 0 0; padding-top: 20px; font-size: 14px; }
 .sp-footer-note a { color: var(--sp-gold); }
+.sp-footer-social { margin: 10px 0 0; font-size: 14px; }
+.sp-footer-social a { color: var(--sp-gold); margin-right: 12px; font-weight: 600; }
+.sp-store-card .sp-store-live { margin-top: 12px; }
+.sp-store-card .sp-store-get { margin-top: 8px; font-size: 14px; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 900px) {

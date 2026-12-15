@@ -176,17 +176,17 @@
     },
     {
       "source": "/acn",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/acn-protocol",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/acn-protocol/index.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -196,17 +196,17 @@
     },
     {
       "source": "/agent-rider",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/agent-warrant",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/agentrider",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -226,12 +226,12 @@
     },
     {
       "source": "/aos-ring",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/aos-ring.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -246,22 +246,22 @@
     },
     {
       "source": "/atlas",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/atlas/index.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/awlpay",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/awlpay.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -506,12 +506,12 @@
     },
     {
       "source": "/conductor",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/conductor.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -701,22 +701,22 @@
     },
     {
       "source": "/exactodds",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/exactodds-paper",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/exactodds-paper.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/exactodds.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -741,7 +741,7 @@
     },
     {
       "source": "/fetchgate",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -801,22 +801,22 @@
     },
     {
       "source": "/l33tsaas",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/l33tsaas.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/lab-pass",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/lab-pass.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -841,12 +841,12 @@
     },
     {
       "source": "/loops",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/loops/index.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -991,22 +991,22 @@
     },
     {
       "source": "/quikgater",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/quikgater.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/railway",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/railway.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1026,22 +1026,22 @@
     },
     {
       "source": "/rider",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/rider.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/saas",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/si-os",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1056,12 +1056,12 @@
     },
     {
       "source": "/sios",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/sios.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1116,17 +1116,17 @@
     },
     {
       "source": "/synthetic",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/teachaid",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/teachaid.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1141,12 +1141,12 @@
     },
     {
       "source": "/tollkeeper",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/tollkeeper.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1211,12 +1211,12 @@
     },
     {
       "source": "/warrant",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/warrant.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1251,32 +1251,32 @@
     },
     {
       "source": "/wiki/agent-rider",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/agent-rider.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/aos-ring",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/aos-ring.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/awlpay",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/awlpay.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1301,12 +1301,12 @@
     },
     {
       "source": "/wiki/exactodds",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/exactodds.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1316,12 +1316,12 @@
     },
     {
       "source": "/wiki/lab-pass",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/lab-pass.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1376,12 +1376,12 @@
     },
     {
       "source": "/wiki/quikgater",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/quikgater.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1396,12 +1396,12 @@
     },
     {
       "source": "/wiki/tollkeeper",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/tollkeeper.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
@@ -1426,32 +1426,32 @@
     },
     {
       "source": "/wiki/warrant",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/warrant.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/x402",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/wiki/x402.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/x402",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     },
     {
       "source": "/x402.html",
-      "destination": "/projects",
+      "destination": "/store",
       "permanent": true
     }
   ],
