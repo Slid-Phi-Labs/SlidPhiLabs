@@ -7,18 +7,18 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
   <title>PCC: Mosaic | Slid Phi Labs</title>
-  <meta name="description" content="PCC: Mosaic, lossless compression from Slid Phi Labs. Silesia benchmark 51,498,645 bytes, every win proven by decode plus SHA-256. Restore every byte."/>
+  <meta name="description" content="PCC: Mosaic, lossless compression from Slid Phi Labs, built for logs, metrics and files. Every result is checked by a full decode and SHA-256. Every byte comes back."/>
   <link rel="canonical" href="https://www.slidphilabs.com/pcc"/>
   <meta property="og:title" content="PCC: Mosaic | Slid Phi Labs"/>
-  <meta property="og:description" content="PCC: Mosaic, lossless compression from Slid Phi Labs. Silesia benchmark 51,498,645 bytes, every win proven by decode plus SHA-256. Restore every byte."/>
+  <meta property="og:description" content="PCC: Mosaic, lossless compression from Slid Phi Labs, built for logs, metrics and files. Every result is checked by a full decode and SHA-256. Every byte comes back."/>
   <meta property="og:url" content="https://www.slidphilabs.com/pcc"/>
   <meta property="og:image" content="https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="PCC: Mosaic | Slid Phi Labs"/>
-  <meta name="twitter:description" content="PCC: Mosaic, lossless compression from Slid Phi Labs. Silesia benchmark 51,498,645 bytes, every win proven by decode plus SHA-256. Restore every byte."/>
+  <meta name="twitter:description" content="PCC: Mosaic, lossless compression from Slid Phi Labs, built for logs, metrics and files. Every result is checked by a full decode and SHA-256. Every byte comes back."/>
   <meta name="twitter:image" content="https://www.slidphilabs.com/assets/wings/og/slidphi-creator-og-1200.jpg"/>
   <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PCC: Mosaic | Slid Phi Labs","description":"PCC: Mosaic, lossless compression from Slid Phi Labs. Silesia benchmark 51,498,645 bytes, every win proven by decode plus SHA-256. Restore every byte.","url":"https://www.slidphilabs.com/pcc","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PCC: Mosaic | Slid Phi Labs","description":"PCC: Mosaic, lossless compression from Slid Phi Labs, built for logs, metrics and files. Every result is checked by a full decode and SHA-256. Every byte comes back.","url":"https://www.slidphilabs.com/pcc","isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"},"inLanguage":"en"}</script>
   <link rel="stylesheet" href="/assets/voice/voice.css?v=50"/>
 <link rel="stylesheet" href="/assets/chrome.css?v=54"/>
 <link rel="stylesheet" href="/assets/mosaic.css?v=1"/>
@@ -27,53 +27,41 @@
   <main class="spl-page" id="main">
     <p class="spl-kicker">PCC: Mosaic | lossless compression from Slid Phi Labs</p>
     <h1>PCC: Mosaic</h1>
-    <p class="lede">PCC: Mosaic is a lossless compression codec from Slid Phi Labs. A result is kept only when it is smaller and the restore matches, checked by decode plus SHA-256. Silesia stamp: 51,498,645 bytes, 12 of 12.</p>
+    <p class="lede">PCC: Mosaic is our lossless compressor. It makes files, logs and records smaller, and every byte comes back exactly as it went in. A result is kept only if it is smaller and a full decode matches the original, checked with a SHA-256 fingerprint.</p>
     <aside class="mz mz-promo" aria-labelledby="mz-promo-h">
       <div>
-        <p class="mz-kicker">New page</p>
+        <p class="mz-kicker">How it works</p>
         <h2 id="mz-promo-h">See how PCC: Mosaic works</h2>
-        <p>How it works in three steps, a real before and after, the ways to use it, all on one page.</p>
+        <p>Three steps, a real before and after, and the ways to use it, all on one page.</p>
       </div>
       <a class="mz-btn mz-btn-primary" href="/pcc/mosaic">Explore PCC: Mosaic</a>
     </aside>
-    <p><em>You are paying to store and move bytes you don't have to.</em></p>
-    <p>Data-center economics are footprint economics: every byte is stored, replicated, backed up, and shipped at a rate, forever. Our engines attack the footprint itself - and unlike most compression claims, ours are published where they can be checked. TNSSRC compressed the 211,938,580-byte Silesia corpus to 43,724,575 bytes - ~11% smaller than xz-6 and ~17.5% smaller than zstd-19 on identical input. <strong>Submitted result, listed on Matt Mahoney's Silesia benchmark as TNSSRC 0.1.0 at 43,724,575.</strong> For working data, PCC leads on ratio: 22.7:1 on text, 27:1 on JSON, 500:1 on code, lab-measured, fully lossless. Smaller archives, cheaper replication, lighter egress - a percentage point of footprint is a percentage point of every bill the footprint touches. And because the numbers are the pitch, we publish the caveats with them: the submitted mark is TNSSRC's headline; our current public build encodes larger, and we say so. That's what compression marketing looks like when the vendor isn't afraid of the measurement.</p>
     <p class="spl-actions">
-      <a class="spl-btn spl-btn-dark" href="/silesia">Silesia results</a>
+      <a class="spl-btn spl-btn-dark" href="/box">Try it free for 24 hours</a>
+      <a class="spl-btn spl-btn-line" href="/telemetry">Test it on your own logs</a>
     </p>
 <section class="spl-prose spl-full" id="what-pcc" aria-labelledby="what-pcc-h">
-<h2 id="what-pcc-h">What PCC: Mosaic is</h2>
-  <p>PCC: Mosaic is lossless compression for your files. It takes a file and returns the smallest faithful copy - and when you restore it, every single byte is identical to the original. A smaller file, guaranteed identical when unzipped.</p>
-  <p>Here is why that matters. Storage and bandwidth cost real money, and most files carry far more redundancy than they need to. PCC tries your file several ways and keeps whichever copy is smallest, then proves it by decoding it and checking every byte. In one live receipt, a 51&nbsp;MB file came back as 16.7&nbsp;MB, every byte verified on restore.</p>
-  <p>Lossless is a promise, not a hope. If nothing can shrink your file, PCC stores it as-is - it never makes a file bigger. And the proof is public: on the standard Silesia benchmark set, PCC pcc-0.12.1 packed the corpus to 51,498,645 bytes, 12 of 12 decoded. The local TNSSRC stamp on the same corpus is 43,724,575. Both numbers are on the board at /silesia.</p>
-  <p>TRUSTREAM, the lab's live log and telemetry codec, packs streams in small tiles while PCC handles files.</p>
+  <h2 id="what-pcc-h">What PCC: Mosaic is</h2>
+  <p>Storage and bandwidth cost money, and most files, logs and metrics carry a lot of repetition. PCC: Mosaic tries each file several ways, keeps whichever copy is smallest, then proves it by decoding that copy and checking every byte. If nothing can shrink a file, it is stored as it is, so nothing ever comes back bigger.</p>
+  <p>We are building it for teams that pay to keep logs, metrics and event streams. TRUSTREAM, which comes with it, packs a log as it grows, in small pieces you can read back one at a time. We have not published a log or metrics test yet, so we don't quote a ratio or a saving for that kind of data. <a href="/telemetry">Send us a sample</a> and we will run it.</p>
 </section>
-
-    <aside class="spl-card" id="diner-check" aria-label="Live receipt | mozilla">
-      <p class="spl-kicker">Live receipt | mozilla</p>
-      <p class="lede" style="margin:0.4rem 0 0.6rem"><strong>In</strong> 51,220,480 | <strong>Out</strong> 16,708,129 | <strong>Every byte back</strong> yes | <strong>vs zstd-9</strong> -27,834 (-28k)</p>
-      <p class="spl-note" style="margin:0">DECODE_OK. Machine receipt: <a href="/receipts/pcc-diner-dial-a-mozilla.json"><code>pcc-diner-dial-a-mozilla.json</code></a>.</p>
+    <section class="spl-prose spl-full" id="proof" aria-labelledby="proof-h">
+      <h2 id="proof-h">What has been tested</h2>
+      <p>On December 15, 2026 we ran PCC: Mosaic on enwik8, a standard 100 MB file of Wikipedia text. 100,000,000 bytes went in and 18,956,663 bytes came out, about 5.3 to 1, and a full decode gave back the original byte for byte. It ran at about 0.3 MB a second and used about 3 GB of memory. That is one file and one run on one machine, and it is text, not logs.</p>
+    </section>
+    <aside class="spl-card" id="diner-check" aria-label="Receipt | mozilla">
+      <p class="spl-kicker">An earlier receipt | mozilla</p>
+      <p class="lede" style="margin:0.4rem 0 0.6rem"><strong>In</strong> 51,220,480 | <strong>Out</strong> 16,708,129 | <strong>Every byte back</strong> yes</p>
+      <p class="spl-note" style="margin:0">One file from an earlier PCC build, decoded and checked. Machine receipt: <a href="/receipts/pcc-diner-dial-a-mozilla.json"><code>pcc-diner-dial-a-mozilla.json</code></a>.</p>
     </aside>
-    <div class="spl-prose spl-full">
-      <h2>What it is</h2>
-      <p>PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Lossless means the file you restore is the file you sent. If nothing shrinks the file, it is stored as-is - same size as the original. Silesia total: 51,498,645 bytes packed (PCC pcc-0.12.1), decode plus SHA-256 verified.</p>
-      <h2>How it works</h2>
-      <ol>
-        <li>A file is packed.</li>
-        <li>The smallest copy that restores exactly is kept.</li>
-        <li>Restore later with decompress. Every byte comes back.</li>
-      </ol>
-      <h2>Included</h2>
-      <p>TRUSTREAM is part of PCC: Mosaic.</p>
-    </div>
     <section class="spl-prose spl-full" id="compression-is-isnt" aria-labelledby="compression-is-isnt-h">
-  <h2 id="compression-is-isnt-h">What it is / what it isn't</h2>
-  <p><strong>What it is:</strong> Lossless compression engines built to be measured in public. TNSSRC holds a 43,724,575-byte Silesia result - <strong>submitted result, listed on Matt Mahoney's Silesia benchmark as TNSSRC 0.1.0 at 43,724,575</strong> - ~11% smaller than xz-6 and ~17.5% smaller than zstd-19 on the same corpus. PCC is the ratio leader for working data - 22.7:1 on text, 27:1 on JSON, 500:1 on code (lab-measured) - ready to put in a pipeline. Our neural compression program is the research frontier behind them.</p>
-  <p><strong>What it isn't:</strong> Not lossy - every byte round-trips, bit for bit; a ratio bought by discarding data is not compression, it's deletion. Not a benchmark trick - the headline result is a named corpus and a named benchmark - submitted result, listed on Matt Mahoney's Silesia benchmark as TNSSRC 0.1.0 at 43,724,575; where our current public build differs from the submitted mark, we say so in print. And the neural line isn't a product claim - it's research-stage, and its results get published when they're verified, not before.</p>
+  <h2 id="compression-is-isnt-h">What it is, and what it isn't</h2>
+  <p><strong>What it is:</strong> lossless compression. Every byte round-trips, bit for bit. It is slow today, so it suits data you keep for a long time and read back rarely.</p>
+  <p><strong>What it isn't:</strong> lossy. A smaller file bought by throwing data away is deletion, not compression. It also isn't a finished benchmark story. Our older Silesia benchmark total was withdrawn on November 26, 2026 while we re-check it, so we don't build claims on it. TNSSRC, the research engine PCC: Mosaic grew out of, keeps its submitted mark of TNSSRC 43.72M on the <a href="/silesia">Silesia page</a>.</p>
 </section>
-    <p class="spl-note"><a href="/pcc/mosaic">PCC: Mosaic overview</a> | <a href="/silesia">Silesia</a></p>
+    <p class="spl-note"><a href="/pcc/mosaic">PCC: Mosaic overview</a> | <a href="/trustream">TRUSTREAM</a> | <a href="/pricing">Pricing</a></p>
   </main>
-  <script src="/assets/chrome.js?v=54" defer></script>
+  <script src="/assets/chrome.js?v=55" defer></script>
   <script src="/assets/voice/voice.js?v=1" defer></script>
 </body>
 </html>

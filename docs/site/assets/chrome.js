@@ -1,32 +1,24 @@
 /** One header, footer, one logo - every page. */
 (function () {
   const NAV = [
-    ["/pquec", "PqueC"], ["/pcc", "PCC: Mosaic"],
-    ["https://spl-arn.fly.dev/", "Agent Rider Network"], ["/persist", "PSi"],
+    ["/pcc", "PCC: Mosaic"], ["/telemetry", "Telemetry"],
+    ["/cuni", "CuNi"], ["/pricing", "Pricing"],
     ["/explore/slid-llm/", "Slid-llm/FAQ chatbox"],
   ];
   const MORE = [
-    ["/products", "All products"],
-    ["/docs", "Docs"],
-    ["/wiki", "Wiki"],
-    ["/agents", "Agents"],
-    ["https://spl-arn.fly.dev/", "Agent Rider Network"],
-    ["/hq", "AgentHQ"],
-    ["/rider", "Agent-Rider"],
-    ["/warrant", "Warrant"],
-    ["/atlas", "ATLAS"],
-    ["/loops", "Measured Loops"],
-    ["/tollkeeper", "Tollkeeper"],
-    ["/persist", "PSi"],
-    ["/chamber", "Chamber"],
-    ["/cuni", "CuNi"],
     ["/pcc", "PCC: Mosaic"],
+    ["/pcc/mosaic", "How PCC: Mosaic works"],
     ["/trustream", "TRUSTREAM"],
-    ["/awlpay", "AwLPay"],
-    ["/quikgater", "Quikgater"],
-    ["/lab-pass", "Lab Pass"],
-    ["/silesia", "Silesia"],
-    ["/mcp-service", "MCP"],
+    ["/telemetry", "Telemetry"],
+    ["/persist", "PSi"],
+    ["/pulsar", "pulsar"],
+    ["/silesia", "TNSSRC"],
+    ["/mcp-service", "MCP connector"],
+    ["/npm", "npm packages"],
+    ["/cuni", "CuNi"],
+    ["/chamber", "Chamber"],
+    ["/docs", "Docs"],
+    ["/projects", "Other lab projects"],
     ["/about", "About"],
     ["/press", "Press"],
   ];
@@ -59,7 +51,7 @@
           <span>Slid Phi Labs</span>
         </a>
         <button class="spl-nav-toggle" type="button" aria-expanded="false" aria-controls="spl-nav" aria-label="Menu"></button>
-        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A-Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span><a class="spl-token-meter" id="splTokenMeter" href="/pricing#token-ladder" title="Token ladder: $20 buys 2,100, up to $60 buys 7,500"><span class="spl-token-count" data-spl-token-count>Lab tokens</span></a><a class="spl-claim-cta" href="/claim" title="Pilot trial SPL-ArN-pilot2026 - $20 tokens once">Claim $20</a><a class="spl-buy-cta" href="/pricing#token-ladder">Buy tokens</a></nav>
+        <nav class="spl-nav" id="spl-nav" aria-label="Primary">${links}<details class="spl-drop"><summary>Products A-Z</summary><div class="spl-drop-menu">${more}</div></details><span data-spl-auth></span></nav>
       </div>
     </header>`;
   }
@@ -111,55 +103,51 @@
     <div class="inner">
       <div class="spl-foot-brand">
         <img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO_2X} 2x" width="74" height="64" alt="Slid Phi Labs"/>
-        <p>We are Agentic Ops.</p>
+        <p>Lossless compression for logs, metrics and files.</p>
       </div>
       <div>
-        <h4>Agents</h4>
-        <a href="https://spl-arn.fly.dev/">Agent Rider Network</a>
-        <a href="/hq">AgentHQ</a>
-        <a href="/rider">Agent-Rider</a>
-        <a href="/warrant">Warrant</a>
-        <a href="/tollkeeper">Tollkeeper</a>
-        <a href="/persist">PSi</a>
-        <a href="/chamber">Chamber</a>
-        <a href="/awlpay">AwLPay</a>
-      </div>
-      <div>
-        <h4>Exact</h4>
-        <a href="/cuni">CuNi</a>
+        <h4>Compression</h4>
         <a href="/pcc">PCC: Mosaic</a>
+        <a href="/pcc/mosaic">How it works</a>
         <a href="/trustream">TRUSTREAM</a>
+        <a href="/pulsar">pulsar (free)</a>
+        <a href="/silesia">TNSSRC</a>
         <a href="/bench">Bench</a>
-        <a href="/pulsar">pulsar (OSS demo)</a>
+      </div>
+      <div>
+        <h4>Telemetry</h4>
+        <a href="/telemetry">Logs, metrics and events</a>
+        <a href="/persist">PSi</a>
+        <a href="/mcp-service">MCP connector</a>
+        <a href="/npm">npm packages</a>
+        <a href="/docs">Docs</a>
+      </div>
+      <div>
+        <h4>CuNi</h4>
+        <a href="/cuni">CuNi</a>
+        <a href="/cuni-studio">CuNi Studio</a>
+        <a href="/chamber">Chamber</a>
       </div>
       <div>
         <h4>Buy</h4>
-        <a href="/claim">Claim $20 tokens</a>
-        <a href="/hq">AgentHQ</a>
-        <a href="/pay">Checkout</a>
         <a href="/pricing">Pricing</a>
-        <a href="/lab-pass">Lab Pass</a>
         <a href="/box">Try 24 hours</a>
-      </div>
-      <div>
-        <h4>For agents</h4>
-        <a href="/agents">Start here</a>
-        <a href="/api/agent">/api/agent</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href="/mcp">/mcp</a>
-        <a href="/x402">x402</a>
+        <a href="/pay">Checkout</a>
+        <a href="/consulting">Consulting</a>
+        <a href="/licensing">Licensing</a>
       </div>
       <div>
         <h4>Company</h4>
         <a href="/about">About</a>
         <a href="/press">Press</a>
         <a href="/contact">Contact</a>
-        <a href="/consulting">Consulting</a>
+        <a href="/projects">Other lab projects</a>
         <a href="/status">Status</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
         <a href="/dpa">DPA</a>
         <a href="/refund-policy">Refunds</a>
+        <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
     <p class="legal">(c) ${new Date().getFullYear()} Slid Phi Labs, Inc. | Cherry Hill, New Jersey | <a href="mailto:corey@slidphilabs.com" style="display:inline;min-height:0;font-size:inherit">corey@slidphilabs.com</a></p>
@@ -175,7 +163,7 @@
     }
     if (shared) {
       document.querySelector("footer.spl-footer")?.insertAdjacentHTML("afterbegin",
-        '<nav class="lab-account" aria-label="Lab account"><a href="/products">Product catalog</a><a href="/pricing">Pricing</a><span data-spl-auth></span><a class="spl-token-meter" href="/pricing#token-ladder"><span data-spl-token-count>Lab tokens</span></a><a href="/claim">Claim tokens</a></nav>');
+        '<nav class="lab-account" aria-label="Lab account"><a href="/products">All products</a><a href="/pricing">Pricing</a><a href="/projects">Other lab projects</a><span data-spl-auth></span></nav>');
     }
     document.body.classList.add("spl-chrome");
     const BOOK = {

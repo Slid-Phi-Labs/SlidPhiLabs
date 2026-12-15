@@ -66,10 +66,10 @@ const EXPECT = [
   ["pricing.html", "Merchant Gate", "Merchant Gate pointer"],
   ["pricing.html", "$11.99/mo", "Merchant Gate price"],
   ["pricing.html", "2x plan price", "Rider cap wording"],
-  // index.html - homepage cards (tokenized)
-  ["index.html", "1,200 tokens ($12)", "Rider Solo card"],
+  // index.html - homepage price cards (compression first, CuNi second; 2026-12-15)
+  ["index.html", "$175 an hour", "consulting test card"],
+  ["index.html", "$490 a year for one product", "pulsar closed embed card"],
   ["index.html", "$20/mo | $200/yr", "Chamber card"],
-  ["index.html", "parts sum $1,190", "Lab Pass card"],
   ["index.html", "check $0.05", "CuNi calls"],
   // chamber.html
   ["chamber.html", "$20/mo | $200/yr", "Chamber price"],

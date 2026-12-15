@@ -96,22 +96,22 @@ try {
     await evaluate("document.querySelector('[data-lab-chat]').click()");
     assert.ok(await evaluate("document.querySelector('#lab-faq').open"));
     await key("Escape", 27);
-    await evaluate("document.querySelectorAll('.receipt, .collection').forEach(el => { if (el.open) el.querySelector('summary').click(); })");
-    await evaluate("document.querySelector('.receipt summary').click();document.querySelector('.collection summary').click()");
-    assert.ok(await evaluate("document.querySelector('.receipt').open && document.querySelector('.collection').open"));
+    assert.ok(await evaluate("!!document.querySelector('#proof') && !!document.querySelector('#pricing') && !!document.querySelector('#cuni')"), "homepage proof, pricing and CuNi sections");
     assert.ok(await evaluate("getComputedStyle(document.getElementById('lab-watermark')).position === 'fixed' && getComputedStyle(document.getElementById('lab-frame')).pointerEvents === 'none'"));
-    await evaluate("document.querySelector('#engines').scrollIntoView();document.activeElement?.blur()");
+    await evaluate("document.querySelector('#pricing').scrollIntoView();document.activeElement?.blur()");
     assert.ok(await evaluate("document.querySelector('#lab-watermark').getBoundingClientRect().top === 0"));
-    assert.ok(await evaluate("getComputedStyle(document.querySelector('.plate')).backgroundColor.startsWith('rgb')"));
+    assert.ok(await evaluate("!!document.querySelector('footer.spl-footer')"), "shared footer on the homepage");
+    assert.ok(await evaluate("![...document.querySelectorAll('#lab-mast a, footer.spl-footer a')].some(a => /x402|tollkeeper/i.test(a.getAttribute('href')))"), "no x402 or Tollkeeper links in the shared header and footer");
     await preview(width + "-catalog", width, height);
-    await send("Page.navigate", {url:origin + "/explore/arn/"});
+    await send("Page.navigate", {url:origin + "/pcc/mosaic"});
     for (let i=0;i<60;i++) {
-      if (await evaluate("location.pathname === '/explore/arn/' && document.readyState === 'complete' && !!document.querySelector('#lab-watermark')")) break;
+      if (await evaluate("location.pathname === '/pcc/mosaic' && document.readyState === 'complete' && !!document.querySelector('#lab-watermark') && !!document.querySelector('footer.spl-footer')")) break;
       await delay(100);
     }
-    assert.ok(await evaluate("getComputedStyle(document.querySelector('.hero')).backgroundColor.startsWith('rgba(')"));
+    assert.ok(await evaluate("getComputedStyle(document.querySelector('main')).backgroundColor.startsWith('rgba(')"));
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), "product page fits " + width);
     await preview(width + "-product", width, height);
-    console.log("Verified lab artwork, menu, focus, FAQ, receipt and catalog at " + width + "px.");
+    console.log("Verified lab artwork, menu, focus, FAQ, homepage sections and shared footer at " + width + "px.");
   }
 } finally {
   socket?.close();

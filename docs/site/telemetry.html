@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/sp-icon-32.png"/>
+  <link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png"/>
+  <title>Logs, metrics and events - Slid Phi Labs</title>
+  <meta name="description" content="What PCC: Mosaic is built for: logs, metrics and event streams you pay to keep. How to test it on your own data."/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="canonical" href="https://www.slidphilabs.com/telemetry"/>
+  <link rel="alternate" type="text/plain" href="https://www.slidphilabs.com/llms.txt" title="llms.txt"/>
+  <meta name="theme-color" content="#071525"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Slid Phi Labs"/>
+  <meta property="og:title" content="Logs, metrics and events - Slid Phi Labs"/>
+  <meta property="og:description" content="What PCC: Mosaic is built for: logs, metrics and event streams you pay to keep. How to test it on your own data."/>
+  <meta property="og:url" content="https://www.slidphilabs.com/telemetry"/>
+  <meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Logs, metrics and events - Slid Phi Labs"/>
+  <meta name="twitter:description" content="What PCC: Mosaic is built for: logs, metrics and event streams you pay to keep. How to test it on your own data."/>
+  <meta name="twitter:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png"/>
+  <link rel="stylesheet" href="/assets/chrome.css?v=55"/>
+</head>
+<body>
+  <main class="spl-page" id="main">
+    <p class="spl-kicker">Telemetry | PCC: Mosaic</p>
+    <h1>Logs, metrics and events, kept smaller</h1>
+    <p class="spl-lead">Teams pay every month to keep logs, metrics and event streams they rarely read but can't throw away. PCC: Mosaic is the lossless compressor we are building for that data. Whatever goes in comes back byte for byte.</p>
+    <p class="spl-actions">
+      <a class="spl-btn spl-btn-dark" href="/contact">Send us a sample</a>
+      <a class="spl-btn spl-btn-line" href="/box">Try it free for 24 hours</a>
+      <a class="spl-btn spl-btn-line" href="/pcc/mosaic">How it works</a>
+    </p>
+
+    <section class="home-section" aria-labelledby="where-title">
+      <h2 id="where-title">Where we are today</h2>
+      <p class="home-honest">We have not run a log or metrics test yet. So there is no ratio or saving on this page for your kind of data, and we won't guess one. The only published PCC: Mosaic test is a 100 MB Wikipedia text file: 18,956,663 bytes out, about 5.3 to 1, restored byte for byte, at about 0.3 MB a second using about 3 GB of memory.</p>
+      <p>That speed matters. Today PCC: Mosaic suits data you keep for a long time and read back rarely, like archived logs and old metrics, not data you need back in a hurry.</p>
+    </section>
+
+    <section class="home-section" aria-labelledby="built-title">
+      <h2 id="built-title">What it's built for</h2>
+      <div class="spl-grid">
+        <article class="spl-card">
+          <p class="spl-kicker">Logs</p>
+          <h3>Application and server logs</h3>
+          <p>TRUSTREAM, which comes with PCC: Mosaic, packs a log as it grows, in small pieces you can still read back one at a time. <a href="/trustream">About TRUSTREAM</a></p>
+        </article>
+        <article class="spl-card">
+          <p class="spl-kicker">Metrics</p>
+          <h3>Counters and time series</h3>
+          <p>Numbers sampled every few seconds on every machine repeat a lot. That is the kind of pattern a lossless compressor can find.</p>
+        </article>
+        <article class="spl-card">
+          <p class="spl-kicker">Events and records</p>
+          <h3>Things that must come back exactly</h3>
+          <p>Audit trails, replays and sealed records. A result is only kept if it decodes back to an identical file, checked with a SHA-256 fingerprint.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="test-title">
+      <h2 id="test-title">Test it on your own data</h2>
+      <ol class="home-steps">
+        <li><strong>Pick a sample.</strong> A day of logs or a week of metrics is plenty. Strip anything private first.</li>
+        <li><strong>Send it to us.</strong> Email <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> or use the <a href="/contact">contact page</a>.</li>
+        <li><strong>Get the receipt.</strong> Bytes in, bytes out, time taken, and proof that every byte came back.</li>
+      </ol>
+      <p>A short test is free to ask about. A full write-up of your data is lab consulting, $175 an hour with a two-hour minimum. <a href="/consulting">About consulting</a></p>
+    </section>
+
+    <section class="home-section" aria-labelledby="family-title">
+      <h2 id="family-title">The rest of the compression family</h2>
+      <ul class="home-list">
+        <li><a href="/persist">PSi</a> logs what AI agents did and what each task cost.</li>
+        <li><a href="/pulsar">pulsar</a> is our free, open-source compressor.</li>
+        <li><a href="/silesia">TNSSRC</a> is earlier research that PCC: Mosaic grew out of.</li>
+        <li><a href="/mcp-service">The MCP connector</a> and <a href="/npm">npm packages</a> let your tools talk to ours.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="/assets/chrome.js?v=55" defer></script>
+</body>
+</html>

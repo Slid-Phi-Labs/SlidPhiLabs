@@ -2,25 +2,29 @@ import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 
 const destinations = [
-  { url: "/pquec", label: "PqueC", links: [
-    ["/pquec", "The PqueC project", "Read the post-quantum partnership brief."],
-    ["/sentinel", "Sentinel Gate", "PqueC protection for a blue team."],
-    ["/contact", "Talk to the lab", "Discuss a validation or integration pilot."],
-  ] },
   { url: "/pcc", label: "PCC: Mosaic", links: [
-    ["/pcc", "PCC: Mosaic", "Compress a file and recover its original bytes."],
+    ["/pcc", "PCC: Mosaic", "Lossless compression. Every byte comes back."],
     ["/pcc/mosaic", "How it works", "Three steps, a real before and after, and the prices."],
-    ["/pcc#diner-check", "Inspect a receipt", "See the evidence from a compression run."],
-    ["/explore/trustream/", "TRUSTREAM", "Compress a log as it grows. Included with PCC: Mosaic."],
+    ["/trustream", "TRUSTREAM", "Compress a log as it grows. Included with PCC: Mosaic."],
+    ["/pulsar", "pulsar", "The free, open-source compressor."],
+    ["/box", "Try it for 24 hours", "Start a one-day try in your browser."],
   ] },
-  { url: "https://spl-arn.fly.dev/", label: "Agent Rider Network", links: [
-    ["/explore/arn/", "Agent Rider Network", "See how mandates, spending limits and receipts fit together."],
-    ["https://spl-arn.fly.dev/", "Open the workspace", "Sign in to work with your agents."],
-    ["/explore/hq/", "AgentHQ", "Follow the work while it runs."],
+  { url: "/telemetry", label: "Telemetry", links: [
+    ["/telemetry", "Logs, metrics and events", "What we are building it for, and how to test your own data."],
+    ["/persist", "PSi", "Trace what AI agents did and what each task cost."],
+    ["/mcp-service", "MCP connector", "Use the lab's tools from Claude, Cursor or VS Code."],
+    ["/contact", "Send us a sample", "Test PCC: Mosaic on your own logs."],
   ] },
-  { url: "/persist", label: "PSi", links: [
-    ["/persist", "PSi", "Trace what agents did and what each task cost."],
-    ["/pricing", "Plans and pricing", "Compare seats, meters and lab tokens."],
+  { url: "/cuni", label: "CuNi", links: [
+    ["/cuni", "CuNi", "Write the rules once. Every language gives the same answer, or refuses."],
+    ["/cuni-studio", "CuNi Studio", "Try CuNi free in your browser."],
+    ["/chamber", "Chamber", "Seal a JSON secret with two keys."],
+  ] },
+  { url: "/pricing", label: "Pricing", links: [
+    ["/pricing", "Plans and pricing", "Every price in one place."],
+    ["/docs", "Docs", "Install, connect and check your results."],
+    ["/projects", "Other lab projects", "Earlier products that are still online."],
+    ["/about", "About the lab", "Who we are and how to reach us."],
   ] },
   { url: "/explore/slid-llm/", label: "Slid-llm/FAQ chatbox", chat: true },
 ];
@@ -44,19 +48,53 @@ const faq = `<dialog id="lab-faq" aria-labelledby="lab-faq-title">
   <h2 id="lab-faq-title">Slid-llm/FAQ chatbox</h2>
   <iframe title="Slid-LLM chatbox" data-chat-src="https://spl-slid-llm-well.fly.dev/#prompt" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <p><a href="https://spl-slid-llm-well.fly.dev/#prompt" target="_blank" rel="noopener">Open chat in its own window</a></p>
-  <details><summary>Which account do I use?</summary><p>Use your Agent Rider Network account to access the private chat.</p></details>
-  <details><summary>What does a token cost?</summary><p>The base rate is 100 tokens per dollar. From $20 to $60, each step adds 5 percent: 2,100, 3,300, 4,600, 6,000, then 7,500 tokens. The ladder is on the pricing page.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. The chatbox is a free product guide anyone can ask, with no sign-in.</p></details>
+  <details><summary>What can I ask it?</summary><p>Anything about PCC: Mosaic, telemetry, CuNi, Chamber or pricing. If it doesn't know, it should say so.</p></details>
   <p><a href="/explore/slid-llm/#help-title">All Slid-LLM FAQs</a></p>
 </dialog>`;
 const assets = '<link rel="stylesheet" href="/assets/lab-nav.css?v=editorial-5"><script defer src="/assets/lab-nav.js?v=editorial-5"></script>';
 
+// Old page-level headers that the shared lab header replaces.
+const legacyHeader = /<header\b[^>]*class="(?:mast|site-nav|pf-top|site-header|spl-header)"[^>]*>[\s\S]*?<\/header>/i;
+// Stylesheets and scripts that drew those old headers.
+const legacyAsset = /\s*<link\b[^>]*href="\/assets\/(?:site-header|brand-header)\.css[^"]*"[^>]*>|\s*<script\b[^>]*src="\/assets\/site-header\.js[^"]*"[^>]*><\/script>/gi;
+const shellCss = '<link rel="stylesheet" href="/assets/chrome.css?v=55">';
+const shellJs = '<script src="/assets/chrome.js?v=55" defer><\/script>';
+const shellTheme = '<link rel="stylesheet" href="/assets/site-shell.css?v=1">';
+
+/** Puts every public page in the same shell: one header, one footer, one theme. */
 export function renderLabPage(html) {
   if (!/<body\b/i.test(html) || !/<\/head>/i.test(html) || /<meta\b[^>]*http-equiv=["']refresh/i.test(html)) return html;
+  if (/<body\b[^>]*data-lab-shell="none"/i.test(html)) return html;
+  let page = html.replace(legacyAsset, "");
   const landing = /<header class="mast">[\s\S]*?<\/header>/i;
-  const branded = landing.test(html)
-    ? html.replace(landing, () => header)
-    : html.replace(/<body\b[^>]*>/i, tag => tag + "\n" + header);
-  return branded.replace(/<\/head>/i, assets + "</head>").replace(/<\/body>/i, faq + "\n</body>");
+  if (landing.test(page)) page = page.replace(landing, () => header);
+  else if (legacyHeader.test(page)) page = page.replace(legacyHeader, () => header);
+  else page = page.replace(/<body\b[^>]*>/i, tag => tag + "\n" + header);
+  // An old page footer after the main content gives way to the shared footer.
+  const mainEnd = page.search(/<\/main>/i);
+  if (mainEnd >= 0) {
+    const tail = page.slice(mainEnd).replace(/<footer\b(?![^>]*class="[^"]*(?:spl-footer|terminal))[^>]*>[\s\S]*?<\/footer>/gi, "");
+    page = page.slice(0, mainEnd) + tail;
+  }
+  page = page.replace(/(<body\b[^>]*?)\s+data-agentic-landing(?:="[^"]*")?/i, "$1");
+  // A page hero that sat above the main content moves inside it, so every page has one content panel.
+  page = page.replace(/(<header class="hero">[\s\S]*?<\/header>)\s*(<main\b[^>]*>)/i, (all, hero, main) => main + "\n" + hero);
+  // A page with no main content element gets one, between the shared header and footer.
+  if (!/<main\b/i.test(page)) {
+    const start = page.indexOf('<div id="lab-frame" aria-hidden="true"></div>');
+    if (start >= 0) {
+      const from = start + '<div id="lab-frame" aria-hidden="true"></div>'.length;
+      const rest = page.slice(from);
+      const stop = rest.search(/<footer\b|<\/body>/i);
+      page = page.slice(0, from) + '\n<main class="spl-page" id="main">' + rest.slice(0, stop) + "</main>\n" + rest.slice(stop);
+    }
+  }
+  let headAssets = "";
+  if (!/\/assets\/chrome\.css/.test(page)) headAssets += shellCss;
+  headAssets += assets + shellTheme;
+  if (!/\/assets\/chrome\.js/.test(page)) headAssets += shellJs;
+  return page.replace(/<\/head>/i, headAssets + "</head>").replace(/<\/body>/i, faq + "\n</body>");
 }
 
 export function readSiteFile(file) {

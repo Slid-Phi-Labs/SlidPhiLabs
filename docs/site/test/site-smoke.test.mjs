@@ -28,15 +28,17 @@ test("new flagship destinations are routed and discoverable", () => {
   }
 });
 
-test("homepage introduces ArN, includes the sample receipt and links the catalog", () => {
+test("homepage leads with compression and telemetry, shows the proof and links the try path", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const home = readFileSync(join(site, "index.html"), "utf8");
-  assert.match(home, /We are <span>Agentic Ops<\/span>/);
-  assert.match(home, /<details class="receipt"(?:\s[^>]*)?>/);
+  assert.match(home, /Smaller logs\. Every byte back\./);
+  assert.match(home, /id="proof"/);
   assert.match(home, /id="pricing"/);
-  for (const slug of ["atlas", "loops", "explore/arn", "explore/cuni", "explore/slid-llm"]) {
-    assert.ok(home.includes('href="/' + slug + '/"'), slug);
-    assert.ok(existsSync(join(site, slug, "index.html")), slug);
+  assert.match(home, /id="cuni"/);
+  assert.match(home, /18,956,663 bytes/);
+  assert.doesNotMatch(home, /Agentic Ops/);
+  for (const slug of ["telemetry", "pcc/mosaic", "box", "cuni", "projects", "pricing"]) {
+    assert.ok(home.includes('href="/' + slug + '"'), slug);
   }
 });
 
@@ -46,7 +48,7 @@ test("lab navigation and FAQ are present before JavaScript runs", () => {
     const page = renderLabPage(readFileSync(join(site, route), "utf8"));
     const mast = page.match(/<header id="lab-mast">([\s\S]*?)<\/header>/)[1];
     const labels = [...mast.matchAll(/<a class="lab-destination" [^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
-    assert.deepEqual(labels, ["PqueC", "PCC: Mosaic", "Agent Rider Network", "PSi", "Slid-llm/FAQ chatbox"]);
+    assert.deepEqual(labels, ["PCC: Mosaic", "Telemetry", "CuNi", "Pricing", "Slid-llm/FAQ chatbox"]);
     assert.match(page, /<dialog id="lab-faq"/);
   }
 });
@@ -77,4 +79,47 @@ test("PCC: Mosaic page is routed, redirected, linked and discoverable", () => {
     .filter((u) => u && u.origin === base)
     .map((u) => u.pathname);
   assert.ok(llmsPaths.includes("/pcc/mosaic"));
+});
+
+test("every public page renders in the same shell: one header, shared theme and footer", async () => {
+  const { readdirSync, statSync } = await import("node:fs");
+  const site = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const skipDirs = new Set(["node_modules", "assets", "api", "test", "scripts", "lib", "subs", "arn-workspace", "x-oauth"]);
+  const files = [];
+  (function walk(dir) {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) { if (!skipDirs.has(name) && !name.startsWith(".")) walk(full); }
+      else if (name.endsWith(".html")) files.push(full);
+    }
+  })(site);
+  const problems = [];
+  for (const file of files) {
+    const raw = readFileSync(file, "utf8");
+    if (/<meta\b[^>]*http-equiv=["']refresh/i.test(raw) || !/<body\b/i.test(raw)) continue;
+    const page = renderLabPage(raw);
+    const rel = file.slice(site.length + 1);
+    if ((page.match(/<header id="lab-mast">/g) || []).length !== 1) problems.push(rel + ": header count");
+    if (!page.includes("/assets/site-shell.css")) problems.push(rel + ": no shared theme");
+    if (!/\/assets\/chrome\.js/.test(page)) problems.push(rel + ": no shared footer script");
+    if (!/<main\b/i.test(page)) problems.push(rel + ": no main content panel");
+    if (/<header\b[^>]*class="(?:site-nav|pf-top|site-header)"/i.test(page)) problems.push(rel + ": old page header");
+    if (/\/assets\/(?:site-header|brand-header)\.css/.test(page)) problems.push(rel + ": old header styles");
+  }
+  assert.deepEqual(problems, []);
+});
+
+test("shared header and footer leave out products that are no longer in focus", () => {
+  const site = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const page = renderLabPage(readFileSync(join(site, "pcc.html"), "utf8"));
+  const mast = page.match(/<header id="lab-mast">([\s\S]*?)<\/header>/)[1];
+  const chrome = readFileSync(join(site, "assets", "chrome.js"), "utf8");
+  const footer = chrome.slice(chrome.indexOf("function footer()"), chrome.indexOf("function inject()"));
+  for (const block of [mast, footer]) {
+    assert.doesNotMatch(block, /href="\/(?:x402|tollkeeper|warrant|rider|awlpay|hq|lab-pass)"/);
+    assert.doesNotMatch(block, /spl-arn\.fly\.dev/);
+  }
+  assert.match(footer, /href="\/projects"/);
+  assert.ok(existsSync(join(site, "projects.html")));
+  assert.ok(existsSync(join(site, "telemetry.html")));
 });
