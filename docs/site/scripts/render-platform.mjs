@@ -355,10 +355,10 @@ add({
   summary: "Local. 43,724,575 bytes. 12/12 decode.",
   sections: [
     S("is", "What it is", `<p>TNSSRC is TriNeural Shared Spine Row Compression. You run it where the bytes stay. The products page records Silesia at 43,724,575 bytes, 12 of 12 files decoded, with SHA-256. The PCC stamp is a different measurement: 51,498,645. Each number belongs to its own engine. The board that shows both is <a href="/silesia">/silesia</a>.</p>`),
-    S("how", "How it works", `<ol><li>Read the Silesia board for the matrix you want to compare.</li><li>Run the local engine on the files you hold.</li><li>Decode and check the hash.</li><li>Use PCC when the file should be packed through your tools instead.</li></ol>`),
+    S("how", "How it works", `<ol><li>Read the Silesia board for the matrix you want to compare.</li><li>Run the local engine on the files you hold.</li><li>Decode and check the hash.</li><li>See PCC: Mosaic for the lab's codec.</li></ol>`),
     S("get", "What you receive", `<p>You receive a local pack, a decode, and a published stamp: 43,724,575 bytes on that Silesia run, 12/12. The open path is AGPL. The grant is the paid license.</p>`),
     S("price", "Price", `<p>Free under copyleft (AGPL) at $0. Commercial use is the unified grant: $490 a year for one product, $190 for the first 10 grants, $390 each for 3 or more products. Written, human-fulfilled, one product and one year, renewal at the then-current price. TNSSRC grants cover 0.1.0 only. No per-GB meter.</p>`),
-    S("with", "Works with", `<p><a href="/wiki/pcc">PCC</a> is the service through your tools. <a href="/wiki/pulsar">pulsar</a> is the free demo binary. <a href="/wiki/cuni">CuNi</a> checks that a pathway prints the same stdout on the languages it claims.</p>`),
+    S("with", "Works with", `<p><a href="/wiki/pcc">PCC: Mosaic</a> is the lab's lossless compression codec. <a href="/wiki/pulsar">pulsar</a> is the free demo binary. <a href="/wiki/cuni">CuNi</a> checks that a pathway prints the same stdout on the languages it claims.</p>`),
     S("open", "Open it", `<p><a href="/silesia">Board</a> | <a href="/products">Products</a> | <a href="/compare">Compare</a></p>`),
   ],
 });
@@ -366,16 +366,15 @@ add({
 add({
   slug: "pcc", group: "Engines", door: "/pcc",
   title: "PCC",
-  kicker: "Compression through your tools",
-  h1: "Send the file. Receive the smaller copy. Restore every byte.",
-  lede: "PCC is lossless compression through your tools. Official Silesia 12 packs to 51,498,645 bytes. Decode returns the original.",
-  summary: "Lossless compression through your tools. Silesia 51,498,645. Every byte back.",
+  kicker: "Lossless compression",
+  h1: "Pack the file. Receive the smaller copy. Restore every byte.",
+  lede: "PCC: Mosaic is a lossless compression codec from Slid Phi Labs. Official Silesia 12 packs to 51,498,645 bytes. Decode returns the original.",
+  summary: "Lossless compression codec from the lab. Silesia 51,498,645. Every byte back.",
   sections: [
-    S("is", "What it is", `<p>PCC takes a file and returns a smaller copy that restores the original. The spine packs a row only when the packed form is strictly shorter. Otherwise it stores the original raw. Decode returns every byte. On the official Silesia 12, the PCC packed size is 51,498,645. gzip-9 on that corpus is larger.</p><p>You reach it from the website, from <code>POST /api/compress</code> and <code>POST /api/decompress</code>, from <code>@slidphi/spl-pay-per-suite</code>, and from <code>POST /mcp</code> on this site. The specialist bench is <a href="/specialist">/specialist</a>.</p>`),
-    S("how", "How it works", `<ol><li>Send the bytes to PCC through your tools.</li><li>Keep the packed copy.</li><li>Decompress when you need the original.</li><li>Compare the restored bytes to the file you sent.</li></ol><p>A Rider, when you want a named caller, is minted separately and sent as <code>X-Agent-Rider</code>.</p>`),
+    S("is", "What it is", `<p>PCC takes a file and returns a smaller copy that restores the original. The spine packs a row only when the packed form is strictly shorter. Otherwise it stores the original raw. Decode returns every byte. On the official Silesia 12, the PCC packed size is 51,498,645. gzip-9 on that corpus is larger.</p><p>The specialist bench is <a href="/specialist">/specialist</a>.</p>`),
+    S("how", "How it works", `<ol><li>Pack the bytes with PCC.</li><li>Keep the packed copy.</li><li>Decompress when you need the original.</li><li>Compare the restored bytes to the file you sent.</li></ol><p>A Rider, when you want a named caller, is minted separately and sent as <code>X-Agent-Rider</code>.</p>`),
     S("get", "What you receive", `<p>You receive a packed file and a decode that restores the original. You receive the official Silesia number 51,498,645 as the PCC stamp. The local engine publishes its own stamp on the TNSSRC booklet.</p>`),
-    S("price", "Price", `<p>Metered at $0.25 per GB of input; the first 1 GB a month is free. Pro is $25 a month including 100 GB, then $0.20 per GB. Customer-set monthly spend cap (default $25 pay-as-you-go), with an alert at 80% of the cap or allowance. Humans pay on Stripe. Agents pay the x402 SKU. Read <a href="/pricing">/pricing</a> for the current numbers.</p>`),
-    S("with", "Works with", `<p><a href="/wiki/trustream">TRUSTREAM</a> packs live tiles on the same plan. <a href="/wiki/tnssrc">TNSSRC</a> is the local engine. <a href="/wiki/pulsar">pulsar</a> is the free binary you run yourself. <a href="/wiki/tru8">TRU8</a> packs zeros.</p>`),
+    S("with", "Works with", `<p><a href="/wiki/trustream">TRUSTREAM</a> packs live tiles. <a href="/wiki/tnssrc">TNSSRC</a> is the local engine. <a href="/wiki/pulsar">pulsar</a> is the free binary you run yourself. <a href="/wiki/tru8">TRU8</a> packs zeros.</p>`),
     S("open", "Open it", `<p><a href="/pcc">PCC page</a> | <a href="/silesia">Silesia board</a> | <a href="/bench">Bench</a> | <a href="/docs">API</a></p>`),
   ],
 });
@@ -385,12 +384,12 @@ add({
   title: "TRUSTREAM",
   kicker: "Live logs",
   h1: "Pack the stream as the tiles arrive.",
-  lede: "TRUSTREAM cuts a live log into 4 KiB tiles on your PCC plan. Quiet tiles shrink. The original stream comes back.",
+  lede: "TRUSTREAM cuts a live log into 4 KiB tiles . Quiet tiles shrink. The original stream comes back.",
   summary: "4 KiB tiles. Included with PCC.",
   sections: [
     S("is", "What it is", `<p>TRUSTREAM is the live-log compressor on a PCC seat. Agent traces, SIEM lines, and telemetry arrive as a stream. TRUSTREAM slices that stream into 4 KiB tiles. Quiet tiles shrink. High-entropy tiles stay at their own size, stored as they are, so the stream stays honest. Restore returns the original bytes in order.</p>`),
     S("how", "How it works", `<ol><li>Open a PCC seat.</li><li>Point the live source at the TRUSTREAM door on the product page.</li><li>Keep the packed tiles.</li><li>Restore the stream when you need the original lines.</li></ol>`),
-    S("get", "What you receive", `<p>You receive a smaller stream where the data allowed it, and a restore of the original stream. The seat is the PCC plan you already hold.</p>`),
+    S("get", "What you receive", `<p>You receive a smaller stream where the data allowed it, and a restore of the original stream.</p>`),
     S("price", "Price", `<p>TRUSTREAM is included with PCC. The meter is the PCC meter on <a href="/pricing">/pricing</a>.</p>`),
     S("with", "Works with", `<p>Files go to <a href="/wiki/pcc">PCC</a>. The sender's name is a <a href="/wiki/agent-rider">Rider</a>. A secret inside the log can be sealed with <a href="/wiki/chamber">Chamber</a> before it hits the stream.</p>`),
     S("open", "Open it", `<p><a href="/trustream">TRUSTREAM page</a> | <a href="/pcc">PCC</a></p>`),
@@ -405,11 +404,11 @@ add({
   lede: "pulsar 2.5.0 ships as a Linux binary and source. You compress on your machine. You restore on your machine.",
   summary: "GPLv3. Linux binary and source.",
   sections: [
-    S("is", "What it is", `<p>pulsar is the free lossless compressor. Version 2.5.0 ships as a Linux binary and as source under GPLv3. You run it. The file stays on your machine. PCC is compression through your tools when you want the lab to pack the file. pulsar is the one you pack yourself.</p>`),
+    S("is", "What it is", `<p>pulsar is the free lossless compressor. Version 2.5.0 ships as a Linux binary and as source under GPLv3. You run it. The file stays on your machine. PCC: Mosaic is the lab's lossless compression codec. pulsar is the one you pack yourself.</p>`),
     S("how", "How it works", `<ol><li>Download the binary from the pulsar page.</li><li>Compress a file you control.</li><li>Restore it and compare the bytes.</li></ol>`),
     S("get", "What you receive", `<p>You receive a packed file and a restore, with the source you can read. A closed embed is the paid grant under the unified grant.</p>`),
     S("price", "Price", `<p>The binary and source are free, GPLv3. Closed-embed use is the unified grant: $490 a year for one product, $190 for the first 10 grants, $390 each for 3 or more products. Written, human-fulfilled, one product and one year, renewal at the then-current price.</p>`),
-    S("with", "Works with", `<p>Packs through your tools go to <a href="/wiki/pcc">PCC</a>. The local grant engine is <a href="/wiki/tnssrc">TNSSRC</a>.</p>`),
+    S("with", "Works with", `<p>The lab's codec is <a href="/wiki/pcc">PCC: Mosaic</a>. The local grant engine is <a href="/wiki/tnssrc">TNSSRC</a>.</p>`),
     S("open", "Open it", `<p><a href="/pulsar">pulsar page</a></p>`),
   ],
 });
@@ -456,7 +455,7 @@ add({
   lede: "The public packages live under the slidphi org. The older names still install and carry a moved-to note.",
   summary: "Scope @slidphi. Old names still install.",
   sections: [
-    S("is", "What it is", `<p>The npm org is <code>slidphi</code>. The publishing account is <code>cptasz13</code>. New installs use the scoped name. The packages you can install today:</p><ul><li><code>@slidphi/agent-rider</code> verifies a credential.</li><li><code>@slidphi/json-chamber-mcp</code> seals JSON.</li><li><code>@slidphi/exactodds</code> and <code>@slidphi/exactodds-mcp</code> roll the reference dice.</li><li><code>@slidphi/spl-pay-per-suite</code> calls PCC through your tools.</li><li><code>@slidphi/tru8</code> packs zeros.</li><li><code>@slidphi/slidphilabs</code> is the lab client.</li><li><code>@slidphi/blackjack-compression</code>, <code>@slidphi/zero-range-wave-compression</code>, <code>@slidphi/shard-zip</code>, <code>@slidphi/shard-tsdb</code>, and <code>@slidphi/residual-governance</code> are the rest of the shelf.</li></ul><p><code>@slidphi/shard-zip</code> loads as CommonJS and round-trips an array. The zero-range and residual packages install as the public stubs and tell you the commercial engine stays licensed.</p>`),
+    S("is", "What it is", `<p>The npm org is <code>slidphi</code>. The publishing account is <code>cptasz13</code>. New installs use the scoped name. The packages you can install today:</p><ul><li><code>@slidphi/agent-rider</code> verifies a credential.</li><li><code>@slidphi/json-chamber-mcp</code> seals JSON.</li><li><code>@slidphi/exactodds</code> and <code>@slidphi/exactodds-mcp</code> roll the reference dice.</li><li><code>@slidphi/spl-pay-per-suite</code> provides quotes, checkout, and MCP.</li><li><code>@slidphi/tru8</code> packs zeros.</li><li><code>@slidphi/slidphilabs</code> is the lab client.</li><li><code>@slidphi/blackjack-compression</code>, <code>@slidphi/zero-range-wave-compression</code>, <code>@slidphi/shard-zip</code>, <code>@slidphi/shard-tsdb</code>, and <code>@slidphi/residual-governance</code> are the rest of the shelf.</li></ul><p><code>@slidphi/shard-zip</code> loads as CommonJS and round-trips an array. The zero-range and residual packages install as the public stubs and tell you the commercial engine stays licensed.</p>`),
     S("how", "How it works", `<p class="pf-fact">npm install @slidphi/agent-rider</p><p>Use the scoped name in anything new. An old install keeps resolving. Its deprecation text points at the scoped package.</p>`),
     S("get", "What you receive", `<p>You receive a public package at the same version the old name published, under a name the org owns.</p>`),
     S("price", "Price", `<p>The packages are public. Seats and meters are the SKUs on <a href="/pricing">/pricing</a>.</p>`),
@@ -602,7 +601,7 @@ ${chrome("/")}
     <h2>Shrink the file. Get every byte back.</h2>
     <div class="pf-engines">
       <a href="/wiki/tnssrc"><strong>TNSSRC</strong><span>On your machine. Silesia 43,724,575, 12 of 12 back.</span></a>
-      <a href="/wiki/pcc"><strong>PCC</strong><span>On our machines. Silesia 51,498,645.</span></a>
+      <a href="/wiki/pcc"><strong>PCC: Mosaic</strong><span>Lossless codec. Silesia 51,498,645.</span></a>
       <a href="/wiki/trustream"><strong>TRUSTREAM</strong><span>A live log, packed as it is written.</span></a>
       <a href="/wiki/pulsar"><strong>pulsar</strong><span>Free binary you run yourself.</span></a>
       <a href="/wiki/tru8"><strong>TRU8</strong><span>A million zeros, eight bytes.</span></a>

@@ -10,7 +10,7 @@
   "cash_product": "pcc-pro",
   "agent_os": "https://spl-arn.fly.dev",
   "pricing_sot": "https://www.slidphilabs.com/pricing.json",
-  "one_liner": "Tools that check. ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr). CuNi co-lead (Studio $0; check $0.05). Rider Solo $12-Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $20/$200. PCC $0.25/GB after 1 GB once per address. AwLPay 0.5% free tier.",
+  "one_liner": "Tools that check. ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr). CuNi co-lead (Studio $0; check $0.05). Rider Solo $12-Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $20/$200. AwLPay 0.5% free tier.",
   "auth": {
     "signup": "https://www.slidphilabs.com/signup",
     "login": "https://www.slidphilabs.com/login",
@@ -45,7 +45,7 @@
       "specialists": [
         "TRU8"
       ],
-      "note": "PCC is lossless compression through your tools. TRUSTREAM is the same plan for live logs. pulsar is the public GPLv3 demo."
+      "note": "PCC: Mosaic is a lossless compression codec from the lab. TRUSTREAM is live logs, part of PCC: Mosaic. pulsar is the public GPLv3 demo."
     },
     "chamber": {
       "products": [

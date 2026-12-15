@@ -101,7 +101,7 @@ export const LAB_PRODUCTS = Object.freeze([
     tool: "spl_pcc",
     ops: ["compress", "decompress", "quote", "card"],
     page: SITE + "/pcc",
-    note: "Hosted lossless compression - also spl_compress / spl_quote",
+    note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. - also spl_compress / spl_quote",
   },
   {
     id: "trustream",
@@ -440,8 +440,7 @@ async function callPulsar(op, args) {
 async function callPcc(op, args, req, deps) {
   if (op === "card") {
     return cardFor("pcc", {
-      free: "first 1 GB once per address (lifetime)",
-      after: "$0.25/GB suite after-rate on pps; compress door may differ - use spl_quote",
+      about: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
     });
   }
   if (op === "quote") {

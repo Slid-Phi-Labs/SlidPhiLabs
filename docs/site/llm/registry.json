@@ -2,7 +2,7 @@
   "standard": "llm/STANDARD.md",
   "updated": "2026-11-06",
   "products": [
-    { "product": "pcc", "pack": "llm/packs/pcc.md", "actions": ["compress", "decompress", "zip", "unzip", "quote"], "via": "endpoint", "auth": "x402 per-call for agents; Stripe monthly for humans", "sku": "pcc-meter", "status": "live" },
+    { "product": "pcc", "pack": "llm/packs/pcc.md", "actions": ["compress", "decompress", "zip", "unzip", "quote"], "via": "codec", "status": "live" },
     { "product": "chamber", "pack": "llm/packs/chamber.md", "actions": ["seal", "open"], "via": "sdk", "auth": "chamber keys", "sku": "chamber-year", "status": "beta" },
     { "product": "rider", "pack": "llm/packs/rider.md", "actions": ["hire", "call"], "via": "sdk", "auth": "rider token + x402", "sku": null, "status": "beta" },
     { "product": "rider_ops", "pack": "llm/packs/rider_ops.md", "actions": ["operate"], "via": "sdk", "auth": "rider token", "sku": null, "status": "beta" },

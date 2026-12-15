@@ -92,7 +92,7 @@ const SEATS = {
     amount_cents: 900,
     product: "pcc",
     stack: "pcc",
-    includes: ["AWARE hosted compressor access"],
+    includes: ["PCC lossless compression codec"],
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "gc-month": {
@@ -102,7 +102,7 @@ const SEATS = {
     amount_cents: 3700,
     product: "pcc",
     stack: "pcc",
-    includes: ["AWARE hosted compressor access"],
+    includes: ["PCC lossless compression codec"],
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "gc-year": {
@@ -112,7 +112,7 @@ const SEATS = {
     amount_cents: 36900,
     product: "pcc",
     stack: "pcc",
-    includes: ["AWARE hosted compressor access"],
+    includes: ["PCC lossless compression codec"],
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "rider-solo": {
@@ -293,7 +293,7 @@ const SEATS = {
     amount_cents: 2500,
     product: "pcc",
     stack: "pcc",
-    includes: ["Compression through your tools: 100 GB input/month included, then $0.20/GB"],
+    includes: ["PCC: Mosaic, lossless compression codec and research from Slid Phi Labs."],
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "pcc-pro-year": {
@@ -304,7 +304,7 @@ const SEATS = {
     amount_cents: 25000,
     product: "pcc",
     stack: "pcc",
-    includes: ["Compression through your tools: 100 GB input/month included, then $0.20/GB"],
+    includes: ["PCC: Mosaic, lossless compression codec and research from Slid Phi Labs."],
     does_not_include: ["engine source", "Chamber", "Agent-Rider"],
   },
   "psi-meter": {
@@ -935,9 +935,9 @@ export function buildDeliverable({ paid, sku, sessionId, email, amountTotal, cur
         },
         {
           n: 2,
-          title: "Buy PCC Pro",
+          title: "PCC: Mosaic",
           href: "/pay?sku=pcc-pro",
-          detail: "$25/mo, 100 GB included, then $0.20/GB. Metered $0.25/GB without a plan.",
+          detail: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
         },
       ],
       next: "Download entitlement JSON, then consider a TRU8 or Chamber plan.",

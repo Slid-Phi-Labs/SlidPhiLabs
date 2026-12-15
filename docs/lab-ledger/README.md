@@ -12,7 +12,7 @@ One index + three areas. Each area holds one file per project.
 | Project | What | Canonical source |
 |---|---|---|
 | psi | Agent memory, 116 tweaks | `~/psi/SELL-KIT.md` |
-| pcc | Hosted lossless compressor | `docs/site/licensing.json` |
+| pcc | Lossless compression codec | `docs/site/licensing.json` |
 | pulsar | GPLv3 compressor + STR1 | `docs/site/licensing.json` |
 | cuni | CuNi Studio | `~/psi/goals.md` |
 | chamber | Chamber SDK + smart-box | `docs/site/licensing.json` |
@@ -36,7 +36,7 @@ One index + three areas. Each area holds one file per project.
 - 2026-08-20: rent retired; Rider + engine seats in catalog.
 - 2026-08-25: Stripe/x402 aligned, one price per SKU.
 - 2026-09-05/06: YC W27 draft + live draft, unsubmitted (video required).
-- 2026-09-09: hosted compression shipped; CuNi protocol published.
+- 2026-09-09: PCC compression shipped; CuNi protocol published.
 - 2026-09-21: tru8/blackjack consolidated into slid-phi.
 - 2026-09-23/24: TNSSRC honesty arc (43.72M).
 - 2026-10-16: psi born (116 wired, green gate, dual license).

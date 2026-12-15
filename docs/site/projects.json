@@ -6,16 +6,16 @@
       "id": "pcc",
       "name": "PCC",
       "status": "live",
-      "role": "lossless compressor through your tools",
-      "price": "Meter $0.25/GB after 1 GB once per address | Pro $25/mo | $790/yr",
+      "role": "lossless compression codec and research",
+      "price": "Lossless compression research from the lab",
       "url": "https://www.slidphilabs.com/pcc"
     },
     {
       "id": "trustream",
       "name": "TRUSTREAM",
       "status": "live",
-      "role": "live logs on the PCC plan",
-      "price": "Included with PCC",
+      "role": "live logs, part of PCC: Mosaic",
+      "price": "Part of PCC: Mosaic",
       "url": "https://www.slidphilabs.com/trustream"
     },
     {
@@ -62,8 +62,8 @@
       "id": "suite",
       "name": "Suite",
       "status": "live",
-      "role": "metered PCC encode/decode jobs. First 1 GB free once per address, then 8\u00a2/GB",
-      "price": "First 1 GB free once per address, then 8\u00a2/GB",
+      "role": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs",
+      "price": "Lossless compression research from the lab",
       "url": "https://www.slidphilabs.com/pps"
     },
     {

@@ -1,5 +1,5 @@
 /**
- * Dual-licensed hosted compression client.
+ * Dual-licensed lossless compression client.
  * Calls POST /api/compress and POST /api/decompress on the lab host.
  * Every pathway on that machine runs; the smallest restore-safe result wins.
  * zip()/unzip() build a .pcc archive (our zip).

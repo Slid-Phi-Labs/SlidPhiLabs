@@ -34,7 +34,6 @@ const PRODUCTS = {
   "chamber.html": ["20", "200"],
   "rider.html": ["12", "49", "199"],
   "lab-pass.html": ["899"],
-  "pps.html": ["0.25", "25"],
   "warrant.html": ["8", "80"],
   "cuni.html": ["0.05"],
 };

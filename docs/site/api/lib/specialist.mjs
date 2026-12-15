@@ -1,6 +1,6 @@
 /**
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
- * Hosted compression on this machine. Every own pathway is a candidate:
+ * Compression on this machine. Every own pathway is a candidate:
  * zeros, pulsar, PCC. Smallest DECODE_OK wins.
  * PCC programs (repeat / affine_i32 / walk_lcg / walk_d1): price via peel helpers; Kolmogorov
  * seating is rebuilt bin/lb (`lb aware`) from lbr1 main - not the JS twin alone.
@@ -229,13 +229,13 @@ export async function encodeHosted(raw) {
 
   let plain;
   if (seated?.model === "repeat") {
-    plain = `Hosted repeat priced the program {unit_len:${seated.unit_len},n:${seated.n}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
+    plain = `repeat priced the program {unit_len:${seated.unit_len},n:${seated.n}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
   } else if (seated?.model === "affine_i32") {
-    plain = `Hosted affine_i32 priced the program {start:${seated.start},step:${seated.step}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
+    plain = `affine_i32 priced the program {start:${seated.start},step:${seated.step}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
   } else if (seated?.model === "walk_lcg") {
-    plain = `Hosted walk_lcg priced the program {step:${seated.step},seed:${seated.seed}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
+    plain = `walk_lcg priced the program {step:${seated.step},seed:${seated.seed}} - ${seated.aware_bytes} B aware pack (${payload.length} B LBHX frame) on ${b.length} B. Restore with POST /api/decompress.`;
   } else if (win) {
-    plain = `Hosted ${method} compressed this file from ${b.length} bytes to ${payload.length} bytes. Restore with POST /api/decompress. First 1 GB of input is free, once per IP address, then $0.25/GB.`;
+    plain = `${method} compressed this file from ${b.length} bytes to ${payload.length} bytes. Restore with POST /api/decompress.`;
   } else {
     plain = `This file did not get smaller. We stored it as-is (our store path, not gzip). Restore with POST /api/decompress.`;
   }
@@ -297,7 +297,7 @@ export function machineCard() {
     ok: true,
     machine: "hosted-compression",
     job: "encode",
-    plain: "POST a file. Hosted lossless compression, dual-licensed. All-zero files become 8 bytes. Every pathway we own runs on this machine; we keep the smallest result that restores. First 1 GB of input is free, once per IP address, then $0.25/GB. npm: slid-phi. MCP: spl_compress.",
+    plain: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. All-zero files become 8 bytes. npm: slid-phi.",
     never: NEVER,
     seats: {
       fill: { occupant: "zeros", runs_here: true, license: "public-demo" },
@@ -311,7 +311,7 @@ export function machineCard() {
     how: "POST raw bytes or JSON { corpus:'zeros', n:1000000 } or { text } or { data_b64 }. Decode: POST { op:'decode', data_b64 } or POST /api/decompress.",
     curl: `python3 -c "open('z.bin','wb').write(bytes(1000000))" && curl -sS -X POST https://www.slidphilabs.com/api/compress -H 'content-type: application/octet-stream' --data-binary @z.bin`,
     meter: {
-      plain: "First 1 GB free once per address (lifetime). Then $0.05 per GB (bulk $0.04/GB), min $0.05.",
+      plain: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
       free_gb: 1,
       free_window: "lifetime-per-address",
       usd_per_gb: 0.05,

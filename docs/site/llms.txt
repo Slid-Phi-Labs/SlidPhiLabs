@@ -14,7 +14,7 @@ Product homes: https://www.slidphilabs.com/persist (PSI) | https://www.slidphila
 > Slid Phi Labs builds tools that check. **ArN** first (product OS powered by PSI thrift engine; https://spl-arn.fly.dev). **CuNi** co-lead. Engines under ArN include PSI Meter, Rider identity, Warrant, Tollkeeper, Chamber, PCC, AgentHQ. **CuNi 0.10.2** checks 53 targets or refuses. **Warrant** files the receipt. **Tollkeeper** meters ten live tools. Compression: TNSSRC / PCC / TRUSTREAM / pulsar. **AwLPay** quotes a payment. **TEACHAiD** is suspended.
 
 ## How compression works
-There are four public compression doors on one shared method: PCC hosted on our machines, TNSSRC on yours (Silesia 43.72M), TRUSTREAM for live tiles, and pulsar as the free demo. There is no fifth compression door. A file is packed only if it gets smaller, and every byte has to come back, or we store it as-is.
+There are four public compression doors on one shared method: PCC: Mosaic, a lossless compression codec from the lab, TNSSRC on your machine (Silesia 43.72M), TRUSTREAM for live tiles, and pulsar as the free demo. There is no fifth compression door. A file is packed only if it gets smaller, and every byte has to come back, or we store it as-is.
 
 ## Agent Quickstart
 1. Discover: GET https://www.slidphilabs.com/api/agent | GET /.well-known/mcp/server-card.json | GET /llms.txt
@@ -45,7 +45,6 @@ There are four public compression doors on one shared method: PCC hosted on our 
 | ship | 0.50 | SKU lab-ship |
 | audit | 1.00 | SKU lab-audit |
 | squeeze | 0.10 | SKU lab-squeeze. pccx_encode is this call |
-| compress, decompress, zip, unzip | meter | first 1 GB free once per address, then $0.25/GB. quote is free |
 | fetch | 0.02 | first 100/month free. The Quikgater worker returns 402 |
 | seal | seat | chamber-month $20, chamber-year $200. No per-seal price. Anonymous HTTP returns 402 |
 | open | 0 | free once both keys meet |
@@ -72,8 +71,6 @@ MCP card: 81 tools, 13 catalogs, 55 commerce tools. https://www.slidphilabs.com/
 | rider-fleet | 199 | /pay?sku=rider-fleet |
 | warrant-addon | 8/80 | /pay?sku=warrant-addon |
 | chamber-month/year | 20/200 | /pay?sku=chamber-month | /pay?sku=chamber-year |
-| pcc-meter | 0.25/GB | /pps | first 1 GB free once per address (lifetime, no monthly reset), cap default $25, alert at 80% |
-| pcc-pro/pro-year | 25/250 | /pay?sku=pcc-pro | /pay?sku=pcc-pro-year |
 | hq-month | 29.99 | /hq | Stripe Checkout via POST /api/hq?action=create (price_1UfxcLLehTFD59CGBhLOr1Cl / spl_hq_month) |
 | tnssrc-grant | 369 | /pay?sku=tnssrc-grant | TNSSRC 0.1.0 only |
 | pulsar-exception | 490 | /pay?sku=pulsar-exception |
@@ -118,9 +115,9 @@ Locality: Cherry Hill, New Jersey. No street address published.
 
 ## Catalog
 Four doors onto one Shared Spine. What it is, then what you pay.
-- Door 1 | PCC - file job through your tools. POST /v1/compress, /v1/decompress, /v1/zip, /v1/unzip, and free /v1/quote. The same paths answer at /api/compress, /api/decompress, /api/archive, /api/unarchive. Metered $0.25/GB of input, first 1 GB free once per address (lifetime, no monthly reset); Pro $25/mo (100 GB included, then $0.20/GB, checkout sku `pcc-pro`; Pro annual $250, sku `pcc-pro-year`). squeeze is POST /v1/squeeze at $0.10. Customer-set monthly spend cap (default $25), alert at 80%. Product: https://www.slidphilabs.com/pcc | prices: https://www.slidphilabs.com/pricing
+- Door 1 | PCC: Mosaic - lossless compression codec and research from Slid Phi Labs. Product: https://www.slidphilabs.com/pcc
 - Door 2 | TNSSRC - TriNeural Shared Spine Row Compression. Local `npcc` + closed grant. AGPL $0 | closed grant $369/yr (SKU tnssrc-grant; TNSSRC 0.1.0 only; founding $190 for the first 10 grants; 3+ products $390 each). Board: https://www.slidphilabs.com/silesia
-- Door 3 | TRUSTREAM - live pipe, same spine, 4 KiB tiles: ZERO -> MATH -> PHRASE -> STORE. Quiet tiles shrink; busy tiles stay put so the stream never inflates. Included with PCC, not a second bill. https://www.slidphilabs.com/trustream
+- Door 3 | TRUSTREAM - live pipe, same spine, 4 KiB tiles: ZERO -> MATH -> PHRASE -> STORE. Quiet tiles shrink; busy tiles stay put so the stream never inflates. Part of PCC: Mosaic. https://www.slidphilabs.com/trustream
 - Door 4 | pulsar - free GPLv3 binary demo you run on your own machine (Linux binary + source). $0 | closed embed $490/product/year via the unified grant (SKU pulsar-exception). https://www.slidphilabs.com/pulsar
 - TRU8 - all-zero data -> 8 bytes, round-trip. Free on POST /api/specialist.
 - Chamber - two-key JSON seal. AES-256-GCM. $20/mo | $200/yr. POST /v1/seal adds no per-seal price. POST /v1/open is free. Tollkeeper chamber-seal is $0.02 and is a different door. https://www.slidphilabs.com/chamber
@@ -139,7 +136,7 @@ Four doors onto one Shared Spine. What it is, then what you pay.
 - ArP - Agent Commerce Protocol. $0 open standard. Conformant certification $990 one-time, listed with test framing: 3 free pilot certifications, assessment criteria published. https://www.slidphilabs.com/acp
 - Consulting - $175/hour, 2-hour minimum, scoped SOW. OSS support $199/year per public library.
 
-Dual-licensed products (open terms or a paid grant) are listed in licensing.json. PSI Meter / Org / Embed are commercial-only - not an AGPL offer. Compression through your tools uses the pathways we own. npm packages and MCP are clients, not the encoder.
+Dual-licensed products (open terms or a paid grant) are listed in licensing.json. PSI Meter / Org / Embed are commercial-only - not an AGPL offer. Compression uses the pathways we own.
 
 Official Silesia 12 (211,938,580 in, whole files, DECODE_OK). Cite https://www.slidphilabs.com/silesia.json (measured 2026-09-11, PCC tag pcc-0.12.1): TNSSRC 0.1.0 43,724,575 (12/12 decode+SHA-256) | PCC 51,498,645 (12/12) | champ 50,541,135 (12/12) | pulsar 2.5.0 55,745,438 (12/12) | gzip-9 67,631,990 | bzip2-9 54,506,769 | xz-6 still ahead (~49.4M). Not a #1 claim. The citable PCC stamp is 51,498,645. Board: https://www.slidphilabs.com/silesia | https://www.slidphilabs.com/silesia.json
 Live bench (live POST /v1/compress, gzip-9 and brotli-11 as opponents, 4 MiB cap, not official Silesia): https://www.slidphilabs.com/bench | https://www.slidphilabs.com/bench.json
@@ -159,7 +156,7 @@ Q: What is Slid Phi Labs?
 A: A computation lab in Cherry Hill, New Jersey, built by Corey Ptaszenski. The public tools check a claim before they praise it: a signed agent name, an exact program, a restore-safe file, a payment quote, a receipt. Site https://www.slidphilabs.com . Inbox corey@slidphilabs.com.
 
 Q: What is PCC?
-A: Door 1 onto the Shared Spine: lossless compression through your tools. Send a file, restore every byte. Metered $0.25/GB of input, first 1 GB free once per address (lifetime, no monthly reset); Pro $25/mo (100 GB included, then $0.20/GB). Customer-set monthly spend cap (default $25), alert at 80%. Official Silesia board stamp: 51,498,645 bytes, 12/12 DECODE_OK, tag pcc-0.12.1, in silesia.json. PCC is the compressor.
+A: Door 1 onto the Shared Spine: a lossless compression codec from Slid Phi Labs. Restore every byte. Official Silesia board stamp: 51,498,645 bytes, 12/12 DECODE_OK, tag pcc-0.12.1, in silesia.json. PCC is the compressor.
 
 Q: What is TNSSRC?
 A: The local engine. AGPL, or closed grant $369/yr (SKU tnssrc-grant; TNSSRC 0.1.0 only; founding $190 for the first 10 grants; 3+ products $390 each).
@@ -169,9 +166,6 @@ A: All-zero data -> 8 bytes. Free at /specialist.
 
 Q: How do agents pay?
 A: POST /api/x402-products {sku} -> HTTP 402 with Solana USDC and Base USDC. Pay, retry with X-PAYMENT -> claim_token. 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight. Humans use Stripe POST /api/checkout or /pay?sku=.
-
-Q: How does an agent use its claim_token with the npm packages?
-A: The claim_token IS the API key. Pass it as apiKey: compress(buf, { apiKey: "<claim_token>" }) sends Authorization: Bearer spl1."| - /v1/compress and /v1/decompress verify the claim and meter against the seat's included bytes (Pro 100 GB/month included, then $0.20/GB; meter: first 1 GB free once per address, lifetime, then $0.25/GB of input). No key: first 1 GB free once per address (lifetime, no monthly reset) on the anonymous tier. Expired/forged claim: HTTP 401 invalid_claim, never a silent downgrade.
 
 Q: Where is the lab?
 A: Cherry Hill, New Jersey. Corey Ptaszenski. corey@slidphilabs.com.
@@ -214,7 +208,7 @@ Protocol (machine-readable): https://www.slidphilabs.com/acn-protocol/
 - SDK: `npx github:ceedot-rock/spl-acn card|catalog|call` (npm
   `@slidphi/spl-acn` once published); claim-token seats via bearer.
 - MCP: POST https://www.slidphilabs.com/mcp (card GET /v1/mcp).
-- Membership: free tier (1 GB lifetime per IP), founding seats
+- Membership: founding seats
   (seq 1-10 of the first 100 signups: 6 months, 10 GiB/mo, $25/mo
   ceiling), paid claim-token SKUs.
 - Plan/run: spl_agentic_plan + spl_agentic_run (confirm:true).

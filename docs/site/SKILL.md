@@ -6,8 +6,8 @@ description: Tools that check. Agent-Rider identity, CuNi 0.10.2 (53 targets), W
 # Slid Phi Labs
 
 **Updated 2026-11-19.** Cite https://www.slidphilabs.com/llms.txt and https://www.slidphilabs.com/silesia.json.  
-Rider Solo $12/mo ($120/yr) | Team $49/mo ($490/yr) | Fleet $199/mo ($1,990/yr) | Warrant $8/mo ($80/yr) add-on to Solo, included in Team/Fleet | Tollkeeper per call | Chamber $20/mo | $200/yr | PCC metered $0.25/GB (first 1 GB free once per IP) | Pro $25/mo (100 GB included, then $0.20/GB) | CuNi 0.10.2 Studio $0 | AwLPay 0.5% per payment, no fixed fee. AWARE is a retired alias for PCC.
-Stream: **TRUSTREAM** rides a PCC seat. Meter: first 1 GB free once per IP (lifetime, no monthly reset), then $0.25/GB (`POST /v1/ppp-quote` / MCP `spl_quote`).  
+Rider Solo $12/mo ($120/yr) | Team $49/mo ($490/yr) | Fleet $199/mo ($1,990/yr) | Warrant $8/mo ($80/yr) add-on to Solo, included in Team/Fleet | Tollkeeper per call | Chamber $20/mo | $200/yr | CuNi 0.10.2 Studio $0 | AwLPay 0.5% per payment, no fixed fee. AWARE is a retired alias for PCC.
+Stream: **TRUSTREAM** is part of PCC: Mosaic.  
 Lab Pass: **$899/yr** = Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year. Parts sum $1,190 (about 24% off). PCC/compression out. No monthly version.
 
 ## Agent Quickstart
@@ -33,7 +33,7 @@ Humans: POST /v1/auth `{"action":"signup","email","password","name"}` then passk
 Agents: POST /v1/auth `{"action":"agent_key","name":"my-agent"}` -> `api_key` once.
 
 ## Buy
-Agents: POST /v1/x402-products `{"sku":"rider-solo"}` (or chamber-year, pcc-pro, ...). If 402, pay USDC (Solana or Base) and retry with `X-PAYMENT`. Response includes `claim_token` and `access_url`. Open that URL or GET `/v1/access-verify?claim=<token>&product=<sku>`.  
+Agents: POST /v1/x402-products `{"sku":"rider-solo"}` (or chamber-year, ...). If 402, pay USDC (Solana or Base) and retry with `X-PAYMENT`. Response includes `claim_token` and `access_url`. Open that URL or GET `/v1/access-verify?claim=<token>&product=<sku>`.  
 Humans: https://www.slidphilabs.com/pay?sku=rider-solo  
 Honesty: 402 OK; live settle via XPay in flight. Do not invent a completed debit - XPay is in flight.
 

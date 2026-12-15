@@ -53,14 +53,14 @@ The primary hosted-compression client and agent-discovery entry point.
 
 ## blackjack-compression
 
-Alias client for the hosted PCC compression path. Same lab host as `slid-phi`.
+Alias client for the PCC compression path. Same endpoint as `slid-phi`.
 
 ### [1.6.1] - current
 - Minor fixes
 
 ### [1.6.0] - 2026-10
 - Full hosted-compression client replacing stub
-- `stub.mjs` entry; calls `POST /api/compress` on the lab host
+- `stub.mjs` entry; calls `POST /api/compress`
 - License: AGPL-3.0-or-later
 - Keywords narrowed to: `compression`, `pcc`, `archive`, `slid-phi-labs`, `blackjack`
 

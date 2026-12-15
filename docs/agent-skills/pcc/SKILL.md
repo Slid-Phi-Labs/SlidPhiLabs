@@ -1,12 +1,12 @@
 ---
 name: pcc
-description: Use PCC, the Slid Phi Labs hosted lossless compressor. Send a file, get a smaller restore-safe copy. MCP spl_compress / POST /api/compress. Use for backups, datasets, archives, logs, TRUSTREAM, .pcc zip, Silesia numbers, or pay-per-suite usage.
+description: Use PCC, the Slid Phi Labs lossless compression codec. Use for backups, datasets, archives, logs, TRUSTREAM, .pcc zip, Silesia numbers, or pay-per-suite usage.
 version: 1.0.0
 ---
 
 # PCC
 
-Hosted lossless compression. Dual-licensed (AGPL-3.0-or-later or a paid grant). The host races every pathway it owns and keeps the smallest file that still restores every byte.
+Lossless compression. Dual-licensed (AGPL-3.0-or-later or a paid grant). PCC races every pathway it owns and keeps the smallest file that still restores every byte.
 
 Product: https://www.slidphilabs.com/pcc  
 API: POST https://www.slidphilabs.com/api/compress | POST /api/decompress  
@@ -14,16 +14,12 @@ MCP: `spl_compress` / `spl_decompress` / `spl_zip` / `spl_unzip` / `spl_quote`
 npm: `slid-phi` `compress()` / `decompress()` / `zip()` / `unzip()`  
 Source tag for OSCB: https://github.com/ceedot-rock/lbr1/tree/pcc-0.12.1  
 
-TRUSTREAM is the same plan for live logs: https://www.slidphilabs.com/trustream  
+TRUSTREAM is live logs, part of PCC: Mosaic: https://www.slidphilabs.com/trustream  
 `.pcc` is the multi-file archive (our zip): https://www.slidphilabs.com/archive  
 
-## Pay
+## About
 
-- **Usage:** first 1 GB free once per IP (lifetime, no monthly reset), then $0.25/GB. SKU `suite` (meter; `pcc-meter` in pricing.json). $1 card minimum.
-- **Pro:** $25/mo, 100 GB included, then $0.20/GB. Checkout sku `pcc-pro`; Pro annual $250, sku `pcc-pro-year`.
-- Day / year seats retired: `gc-day` -> PCC meter, `gc-month` -> `pcc-pro`, `gc-year` -> `pcc-pro-year`.
-
-Agents: POST `/api/x402-products` `{"sku":"suite"}` or `{"sku":"pcc-pro"}`. Humans: `/pay?sku=pcc-pro`.
+PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.
 
 ## Official Silesia (12 whole files, 211,938,580, DECODE_OK)
 

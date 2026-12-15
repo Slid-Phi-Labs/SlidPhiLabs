@@ -4,7 +4,7 @@ info:
   description: |
     Public discovery, commerce, and integration surface for Slid Phi Labs.
     Start with GET /api/agent for catalog discovery or connect an MCP client to POST /mcp.
-    Suite is a metered hosted service (first 1 GB free once per IP address, lifetime with no monthly reset, then $0.25/GB of input; Pro $25/mo includes 100 GB, then $0.20/GB; customer-set monthly spend cap default $25, alert at 80%). Source of truth: /pricing.json.
+    PCC: Mosaic is a lossless compression codec and research from Slid Phi Labs.
     Public API and MCP catalog access do not expose protected compression engines or customer operations.
     Canonical API prefix is /v1/*; /api/* is a supported alias resolving to the same handlers.
   version: 1.7.1
@@ -405,9 +405,9 @@ paths:
   /api/compress:
     post:
       tags: [compression]
-      summary: Lossless compression through your tools on an authorized PCC seat
+      summary: Lossless compression with PCC
       operationId: hostedCompress
-      description: The protected encoder remains on lab machines. Authorization or an applicable paid access boundary is required.
+      description: Authorization or an applicable paid access boundary is required.
       requestBody:
         required: true
         content:
@@ -424,9 +424,9 @@ paths:
   /v1/compress:
     post:
       tags: [compression]
-      summary: Lossless compression through your tools on an authorized PCC seat
+      summary: Lossless compression with PCC
       operationId: hostedCompress
-      description: The protected encoder remains on lab machines. Authorization or an applicable paid access boundary is required.
+      description: Authorization or an applicable paid access boundary is required.
       requestBody:
         required: true
         content:

@@ -14,7 +14,7 @@ desk, and a ceiling we can feel. Our eleven employee agents deserve
 open models that match their ambitions.
 
 What we've built: signed agent identity, a 53-target exactness
-language, chapter-by-chapter learning software, hosted compression -
+language, chapter-by-chapter learning software, lossless compression -
 measured at 787.7M input / 6.35M output tokens with ~94% cache hit.
 
 What we'd build on Llama: the same weights local and cloud (real

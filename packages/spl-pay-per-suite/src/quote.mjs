@@ -40,7 +40,7 @@ export const SUITE_PRICING = {
   window: FREE_WINDOW,
   try_gate: "retired",
   human_one_liner:
-    "First 1 GB free once per address (lifetime) | then $0.25/GB | bulk $0.20/GB | min $0.25 | Pro: 100 GB included, then $0.20/GB",
+    "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
 };
 
 /** Included GB by plan SKU. Pro seats reset monthly; the free cap is lifetime-per-IP. */

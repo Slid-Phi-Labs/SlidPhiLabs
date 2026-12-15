@@ -14,7 +14,7 @@ one local 7B box. Our eleven employee agents do real work on warrants
 and ledgers, all AGPL open-core.
 
 What we've built: signed agent identity, a 53-target exactness
-language, chapter-by-chapter learning software, hosted compression -
+language, chapter-by-chapter learning software, lossless compression -
 measured at 787.7M input / 6.35M output tokens with ~94% cache hit.
 
 What we'd build on your models: our GitHub coding seats on

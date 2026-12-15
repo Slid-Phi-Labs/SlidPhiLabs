@@ -7,13 +7,13 @@ Public specialist machine: https://www.slidphilabs.com/specialist
 
 ## Plain English (read this first)
 
-**Dual-licensed products** (copyleft or a paid commercial grant) include pulsar, PCC, CuNi, Chamber SDK, Agent-Rider source, Warrant source, TNSSRC, and related public trees. You pick the open license, or you pay a commercial grant and ship closed. Compression through your tools runs every pathway we own on that grant. npm and MCP are clients.
+**Dual-licensed products** (copyleft or a paid commercial grant) include pulsar, PCC, CuNi, Chamber SDK, Agent-Rider source, Warrant source, TNSSRC, and related public trees. You pick the open license, or you pay a commercial grant and ship closed. Compression runs every pathway we own on that grant. npm and MCP are clients.
 
 **Exception - PSI is commercial-only.** PSI Meter, PSI Org, and PSI Embed are seats / grants, not an AGPL offer. Pre-2026-10-28 AGPL copies of psi stay AGPL for those versions only; current tree = Slid Phi Labs Commercial License. PERsiST usage rates are set: **$0.25/session** + **$1.00 per 1M tokens saved**. Meter **$79/mo | $790/yr**; Org **$199/mo**; Embed **$990/product/yr**; Lab Pass **$899/yr**. Free: 5,000 folded tokens/day. Do not advertise an AGPL lane for current PSI. Full machine terms: `/licensing.json`. Repo: https://github.com/ceedot-rock/psi/blob/main/LICENSE
 
 pulsar is GPL-3.0-or-later, or SKU `pulsar-exception` at **$490/year** for one closed product, one year, via the unified grant. CuNi is AGPL-3.0-or-later, or SKU `cuni-exception` at **$490/app/year** via the unified grant. Chamber SDK, Warrant, and Agent-Rider source are AGPL-3.0-or-later, or the unified grant at **$490/product/year**. Chooser files live in each repo as `LICENSE`.
 
-PCC is a compressor through your tools. You pay the meter ($0.25 per GB of input; first 1 GB free once per IP address (lifetime, no monthly reset)) or buy Pro ($25/month including 100 GB, then $0.20/GB). Every meter has a customer-set monthly spend cap (default $25 pay-as-you-go) with an alert at 80% of cap/allowance. Agents settle per call with x402; humans pay monthly with Stripe. You do **not** get the source.
+PCC: Mosaic is a lossless compression codec and research from Slid Phi Labs. Source is dual-licensed.
 
 Chamber ($20/month | $200/year; 24-hour try; opening already-sealed blobs free forever; sealing not metered), Agent-Rider (Solo $12/month, 1 identity, 500 verifications/month | Team $49/month, 10 identities, 5,000 verifications/month, Warrant included | Fleet $199/month, 100 identities, 50,000 verifications/month, Warrant + fleet watch included; overage $0.025 per verification, customer-set monthly cap default 2x plan price, alert at 80%), and Lab Pass ($899/year: Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts sum $1,190; PCC/compression out; no monthly version) are paid product seats. CuNi's playground is free; shipping CuNi in a closed app is $490/app/year (SKU `cuni-exception`).
 
@@ -34,7 +34,7 @@ Unified closed-use grant schedule for dual-licensed trees (TNSSRC, pulsar, CuNi,
 
    The public tree stays GPL / public. The exception is extra permission for one closed product, one year.
 
-3. **Hosted seat.** PCC, Chamber, Rider, Lab Pass, and related seats are **access**. You buy the right to run the product on our machines (or, for Chamber, to seal new JSON). You do not receive the production engine.
+3. **Access seat.** Chamber, Rider, Lab Pass, and related seats are **access**. You buy the right to use the product (or, for Chamber, to seal new JSON). You do not receive the production engine.
 
 ## What a pulsar exception grants
 
@@ -52,9 +52,6 @@ Without a matching invoice, you do not receive PCC encoder source, the Chamber k
 
 | Product | SKU | Price |
 |---|---|---|
-| PCC meter | `pcc-meter` | $0.25 / GB of input (first 1 GB free once per IP address (lifetime, no monthly reset); cap default $25, alert at 80%) |
-| PCC Pro | `pcc-pro` | $25 / month (100 GB included, then $0.20/GB) |
-| PCC Pro year | `pcc-pro-year` | $250 / year |
 | Lab Pass year | `lab-pass` | $899 (Chamber year + Rider Solo year + PSI Meter 1 seat year + Warrant add-on year; parts $1,190; PCC out) |
 | PSI Meter | `psi-meter` / `psi-meter-year` | $79 / month | $790 / year |
 | PSI Org | `psi-org` | $199 / month |
@@ -65,7 +62,7 @@ Without a matching invoice, you do not receive PCC encoder source, the Chamber k
 | Agent-Rider Solo / Team / Fleet | `rider-solo` / `rider-team` / `rider-fleet` | $12 / $49 / $199 per month |
 | Warrant add-on | `warrant-addon` | $8 / month to Solo ($80/year); included in Team and Fleet |
 
-Compression through your tools: the first 1 GB is free once per address, for life (it does not reset monthly). After that, $0.25 per GB of input. Pro includes 100 GB each month, then $0.20/GB. Every meter has a customer-set monthly spend cap (default $25 pay-as-you-go) with an alert at 80% of cap/allowance. That meter pays for the machines on the PCC plan.
+PCC: Mosaic is a lossless compression codec and research from Slid Phi Labs.
 
 After Stripe, claim on https://www.slidphilabs.com/access.
 
@@ -75,7 +72,7 @@ After Stripe, claim on https://www.slidphilabs.com/access.
 
 - A file of zeros: compressed here, free demo, 8 bytes, original restored.
 - Text you want to run yourself: download pulsar, or pay `pulsar-exception` to put it in a closed app.
-- Everyday files: buy PCC. You run it on our machines. Source is dual-licensed; the PCC year seat is the closed-product grant and the PCC grant.
+- Everyday files: PCC: Mosaic, a lossless compression codec from the lab. Source is dual-licensed.
 
 gzip, brotli, xz, and bzip2 are other compressors we publish numbers against. They are not included in what you buy.
 
@@ -88,8 +85,6 @@ product, one term, as written above.
 
 | Product | Allowance | Overage |
 |---|---|---|
-| PCC meter / Pro | first 1 GB free once per IP address (lifetime, no monthly reset); Pro 100 GB/mo included | $0.25/GB of input; Pro overage $0.20/GB; cap default $25, alert at 80% |
-| Suite meter | first 1 GB free once per IP address (lifetime, no monthly reset) | $0.25/GB of input; cap default $25, alert at 80% |
 | Warrant | 3 warrants + 10 receipts/operator/day free | Warrant add-on required above free tier |
 | Chamber | automated fair-use rate limits | sustained bulk use moves to metered/enterprise |
 | Rider identity | per-seat issuance | extra seats per tier |

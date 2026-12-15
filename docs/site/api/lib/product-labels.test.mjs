@@ -29,9 +29,9 @@ test("no Suite Pro label anywhere in published text", () => {
   assert.deepEqual(hits, []);
 });
 
-test("PCC Pro naming present where the plan is sold", () => {
+test("PCC Pro is not sold as a compression plan", () => {
   for (const f of ["pricing.html", "pay.html", "pps.html"]) {
-    assert.match(readFileSync(join(site, f), "utf8"), /PCC Pro/, `${f} must name PCC Pro`);
+    assert.doesNotMatch(readFileSync(join(site, f), "utf8"), /PCC Pro/, `${f} must not sell PCC Pro`);
   }
 });
 

@@ -27,8 +27,7 @@ Machine table: `llm/compression-matrix.json`.
   ramps shrink, everything else stores, never expands past framing.
 - **Integer telemetry / sequences** -> ZRW. Never bytes - it expands them.
 - **Zero-fill / sparse** -> T_ZERO, 8 bytes, free demo.
-- **Unknown bytes, no license, instant** -> served PCC (1 GB free/IP,
-  then $0.25/GB) or local pulsar (GPLv3).
+- **Unknown bytes, no license, instant** -> PCC: Mosaic, a lossless compression codec from the lab, or local pulsar (GPLv3).
 
 ## Never say
 

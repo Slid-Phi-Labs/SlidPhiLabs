@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "service": "PCC hosted lossless compression",
+  "service": "PCC lossless compression",
   "origin": "https://www.slidphilabs.com",
   "at": "2026-09-09T13:41:23.536Z",
   "cap_bytes": 4194304,

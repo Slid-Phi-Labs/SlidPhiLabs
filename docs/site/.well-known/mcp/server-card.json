@@ -397,7 +397,7 @@
     },
     {
       "name": "spl_compress",
-      "description": "Compress bytes with the hosted lossless engine (PCC and sibling codecs). Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation - nothing is stored. Metered: first 1 GB free once per IP, then $0.25/GB; a paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
+      "description": "Compress bytes with PCC and sibling codecs. Accepts base64 input; returns base64 packed bytes, sizes, and the method used. Read-only computation - nothing is stored. A paid seat or x402 payment may be required (402). Use to shrink data; use spl_decompress to restore it, spl_zip to pack files.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -441,7 +441,7 @@
     },
     {
       "name": "spl_zip",
-      "description": "Pack files into a .pcc archive (the lab's zip). Each file is compressed with the hosted engine; returns the archive as base64 plus packed size and member count. Read-only computation - nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
+      "description": "Pack files into a .pcc archive (the lab's zip). Each file is compressed with PCC; returns the archive as base64 plus packed size and member count. Read-only computation - nothing is stored. Use to bundle multiple files; use spl_compress for a single blob, spl_unzip to restore.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -502,13 +502,13 @@
     },
     {
       "name": "spl_quote",
-      "description": "Quote a metered PCC job before running it: price in USD for the given byte count, product, and operation. Read-only and free; returns the quote without charging or reserving anything. First 1 GB free once per IP, then $0.25/GB of input, $1 card minimum. Use before spl_compress on large inputs; use spl_catalog for standing SKUs.",
+      "description": "Quote a PCC job before running it: price in USD for the given byte count, product, and operation. Read-only and free; returns the quote without charging or reserving anything. Use before spl_compress on large inputs; use spl_catalog for standing SKUs.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "bytes": {
             "type": "number",
-            "description": "Payload bytes. First 1 GB free once per IP."
+            "description": "Payload bytes."
           },
           "product": {
             "type": "string",
@@ -678,6 +678,10 @@
           "reservation_id": {
             "type": "string",
             "description": "Reservation id returned by spl_warrant_reserve. Required."
+          },
+          "warrant": {
+            "type": "string",
+            "description": "Warrant token the reservation was made against. Required — the reservation id alone cannot release a hold."
           }
         }
       },
@@ -737,7 +741,7 @@
     },
     {
       "name": "compress",
-      "description": "PCC compress. POST /v1/compress. Same engine as spl_compress. First 1 GB free once per IP, then $0.25/GB. A tool credential is required on the HTTP door. This is not Tollkeeper pcc-compress.",
+      "description": "PCC compress. POST /v1/compress. Same engine as spl_compress. A tool credential is required on the HTTP door. This is not Tollkeeper pcc-compress.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -873,7 +877,7 @@
     },
     {
       "name": "quote",
-      "description": "PCC quote. POST /v1/quote. Free. First 1 GB free once per IP, then $0.25/GB, $1 card minimum. Same price function as spl_quote.",
+      "description": "PCC quote. POST /v1/quote. Free. Same price function as spl_quote.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2875,7 +2879,7 @@
     },
     {
       "name": "sku_search",
-      "description": "Search the Prices catalog by free text - PCC Pro, Chamber, Rider seats, Lab Pass, consulting, and OSS support. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use sku_get when you already know the entry id."
+      "description": "Search the Prices catalog by free text - Chamber, Rider seats, Lab Pass, consulting, and OSS support. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use sku_get when you already know the entry id."
     },
     {
       "name": "sku_get",
@@ -2883,7 +2887,7 @@
     },
     {
       "name": "license_search",
-      "description": "Search the License catalog by free text - public licenses (GPLv3, AGPL), hosted seats, and closed-app exceptions. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use license_get when you already know the entry id."
+      "description": "Search the License catalog by free text - public licenses (GPLv3, AGPL), access seats, and closed-app exceptions. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use license_get when you already know the entry id."
     },
     {
       "name": "license_get",
@@ -2923,7 +2927,7 @@
     },
     {
       "name": "pcc_search",
-      "description": "Search the PCC catalog by free text - PCC compression served through your tools - the engine, the 4 KiB stream pipe, and the meter. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use pcc_get when you already know the entry id."
+      "description": "Search the PCC catalog by free text - PCC: Mosaic lossless compression codec - the engine and the 4 KiB stream pipe. Read-only; returns matching entries with name, price, notes, and links. Use to find an entry by keyword; use pcc_get when you already know the entry id."
     },
     {
       "name": "pcc_get",

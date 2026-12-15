@@ -11,7 +11,7 @@ Hi Meta team,
 
 Slid Phi Labs builds open-core agent infrastructure (AGPL-3.0-or-later):
 signed agent identity (Agent Rider), a 53-target exactness language
-(CuNi), chapter-by-chapter learning (TeachAid), and hosted lossless
+(CuNi), chapter-by-chapter learning (TeachAid), and lossless
 compression (PCC). Our operators talk to nine employee agents daily
 through a local qwen2.5:7b-instruct box - it works, and it is the
 quality ceiling on everything we ship.

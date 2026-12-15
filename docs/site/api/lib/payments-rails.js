@@ -126,7 +126,7 @@ export const PRODUCT_CATALOG = {
     stripe: "https://www.slidphilabs.com/pay?sku=pcc-pro",
     kind: "pcc",
     list: true,
-    blurb: "Compression through your tools. 100 GB of input included each month, then $0.20/GB. Pay-as-you-go without a plan is $0.25/GB; first 1 GB free once per IP.",
+    blurb: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
     meter: { unit: "GB input", included_gb: 100, overage_cents_per_gb: 20, alert_fraction: 0.8 },
   },
   "pcc-pro-year": {
@@ -137,7 +137,7 @@ export const PRODUCT_CATALOG = {
     stripe: "https://www.slidphilabs.com/pay?sku=pcc-pro-year",
     kind: "pcc",
     list: true,
-    blurb: "PCC Pro for 12 months. 100 GB of input included each month, then $0.20/GB.",
+    blurb: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
     meter: { unit: "GB input", included_gb: 100, overage_cents_per_gb: 20, alert_fraction: 0.8 },
   },
     "psi-meter": {
@@ -618,7 +618,7 @@ export const PRODUCT_CATALOG = {
     sell: false,
     page: "https://www.slidphilabs.com/pps",
     x402: "POST https://www.slidphilabs.com/api/x402-suite",
-    blurb: "Suite: first 1 GB free once per address (lifetime), then $0.25/GB (bulk $0.20/GB), min $0.25. Pro $25/month includes 100 GB, then $0.20/GB. Customer-set monthly cap (default $25), 80% alert. Agents: POST /api/x402-suite. Not a seat SKU.",
+    blurb: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.",
     meter: { unit: "GB input", free_gb: 1, free_window: "lifetime-per-address", rate_cents: 25, bulk_rate_cents: 20, min_paid_cents: 25, pro_rate_cents: 20, pro_included_gb: 100, cap_default_cents: 2500, alert_fraction: 0.8 },
   },
   quikgater: {

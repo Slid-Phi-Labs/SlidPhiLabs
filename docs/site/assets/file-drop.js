@@ -1,4 +1,4 @@
-/* Slid Phi Labs file drop - compress a file with the hosted PCC engine.
+/* Slid Phi Labs file drop - compress a file with the PCC engine.
  * POSTs raw bytes to /api/compress, shows the result, offers download
  * and a byte-for-byte proof via /api/decompress. Free tier, no account.
  */

@@ -56,7 +56,7 @@ import {
 } from "./index.mjs";
 
 const SUITE_LINE =
-  "First 1 GB free once per address (lifetime) | then $0.25/GB | bulk $0.20/GB | min $0.25 | Pro: 100 GB included, then $0.20/GB";
+  "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.";
 
 const TOOLS = [
   {
@@ -78,7 +78,7 @@ const TOOLS = [
   {
     name: "spl_compress",
     description:
-      "Hosted lossless compression. Every dual-licensed pathway on the lab machine. Args: data_b64. Returns packed_b64. First 1 GB free once per IP, then $0.25/GB.",
+      "Lossless compression with PCC. Every dual-licensed pathway. Args: data_b64. Returns packed_b64.",
     inputSchema: {
       type: "object",
       properties: { data_b64: { type: "string", description: "Base64 of the file to shrink" } },
@@ -111,7 +111,7 @@ const TOOLS = [
   {
     name: "spl_pps_x402_info",
     description:
-      "Agentic commerce discovery: standing product catalog + freemium suite jobs (free first 1 GB once per IP), headers, flow. Stripe remains for humans.",
+      "Agentic commerce discovery: standing product catalog + PCC jobs, headers, flow. Stripe remains for humans.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -143,7 +143,7 @@ const TOOLS = [
   {
     name: "spl_pps_x402_requirements",
     description:
-      "Probe POST /api/x402-suite. Free first 1 GB once per IP (no pay). Over free -> 402 accepts[] for usage ($0.25/GB of input | $1 card minimum).",
+      "Probe POST /api/x402-suite. Payment, when required, answers 402 with accepts[].",
     inputSchema: {
       type: "object",
       properties: {
@@ -152,7 +152,7 @@ const TOOLS = [
         op: { type: "string" },
         bytes: {
           type: "number",
-          description: "Payload bytes (1 GB lifetime free per IP; over cap requires payment)",
+          description: "Payload bytes",
         },
         email: { type: "string" },
         note: { type: "string" },
@@ -162,7 +162,7 @@ const TOOLS = [
   {
     name: "spl_pps_x402_submit",
     description:
-      "Submit freemium suite job via x402. First 1 GB free once per IP (no paymentHeader). Over free: pass paymentHeader after paying, or devBypass for staging.",
+      "Submit a suite job via x402. If payment is required, pass paymentHeader after paying, or devBypass for staging.",
     inputSchema: {
       type: "object",
       properties: {
@@ -175,7 +175,7 @@ const TOOLS = [
         fileName: { type: "string" },
         paymentHeader: {
           type: "string",
-          description: "Base64 X-PAYMENT proof (only if over the free 1 GB lifetime cap)",
+          description: "Base64 X-PAYMENT proof (only if payment is required)",
         },
         devBypass: { type: "boolean", description: "Staging only if server allows" },
       },
@@ -184,7 +184,7 @@ const TOOLS = [
   {
     name: "spl_pps_quote",
     description:
-      "Instant quote: free first 1 GB once per IP ($0), then $0.25/GB of input | $1 card minimum. Inputs: product, dataClass, op, bytes.",
+      "Instant quote for a PCC job. Inputs: product, dataClass, op, bytes.",
     inputSchema: {
       type: "object",
       properties: {
@@ -200,7 +200,7 @@ const TOOLS = [
         op: { type: "string", description: "compress | decompress | roundtrip" },
         bytes: {
           type: "number",
-          description: "Payload size in bytes (1 GB lifetime free per IP = $0)",
+          description: "Payload size in bytes",
         },
         remote: { type: "boolean", description: "If true, use live site API" },
       },
@@ -209,7 +209,7 @@ const TOOLS = [
   {
     name: "spl_pps_checkout",
     description:
-      "Checkout for suite quote. First 1 GB once per IP returns free_showcase (no Stripe). Over free returns Stripe Checkout URL.",
+      "Checkout for a suite quote. Returns Stripe Checkout URL when payment is due.",
     inputSchema: {
       type: "object",
       properties: {
@@ -224,7 +224,7 @@ const TOOLS = [
   {
     name: "spl_pps_submit_job",
     description:
-      "Submit a Pay Per Suite job (free for the first 1 GB once per IP after free_showcase, or after paid). Lab runs best tool and emails results. Requires email.",
+      "Submit a Pay Per Suite job. Lab runs best tool and emails results. Requires email.",
     inputSchema: {
       type: "object",
       properties: {

@@ -4,7 +4,7 @@ Do not blast. Do not attach Combined GC.
 
 ## Angel / intro
 
-Subject: Slid Phi Labs - hosted lossless jobs, DECODE_OK
+Subject: Slid Phi Labs - lossless compression, DECODE_OK
 
 I'm Corey Ptaszenski. One-person lab in Cherry Hill. We host a lossless compressor (PCC) and sell Chamber (two-key JSON) and Agent-Rider (signed agents). Humans Stripe, agents x402.
 

@@ -20,9 +20,8 @@ Public product is **PCC**. AWARE is a retired alias. Combined GC 1.19.2 is a pri
 | Methods | `docs/site/METHODS.md` |
 | Discovery | https://www.slidphilabs.com/llms.txt |
 
-Suite free edge: unpaid **1 GB free once per address (lifetime)**, then **$0.25/GB** (bulk **$0.20/GB**), min **$0.25**. Do not advertise 100 GB free or 2 GB free.
 Lab Pass: **$668/yr**. Not $1088.
-PCC meter: first 1 GB free once per address, then $0.25/GB. Pro $25/mo (100 GB, then $0.20/GB) or $250/yr. Checkout SKUs: pcc-pro, pcc-pro-year.
+PCC: Mosaic is a lossless compression codec and research from Slid Phi Labs.
 Chamber $20/$200. Rider Solo $12, Team $49, Fleet $199. Warrant $8/$80. CuNi Studio $0. Closed-app grant $490/yr.
 
 ## Measured (do not invent)
@@ -55,7 +54,6 @@ Private: combined-gc engine, lab dumps.
 
 - Combined GC 1.19.2 as the product name
 - AWARE as a current SKU
-- 1 GB free once per address (lifetime) cap
 - Lab Pass $1088
 - AWARE+XZ1 47,752,368 as a live spec
 - Side Vercel shop as canonical

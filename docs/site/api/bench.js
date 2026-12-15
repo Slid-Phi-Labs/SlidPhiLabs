@@ -511,7 +511,7 @@ async function handler(req, res) {
       })),
       cta: {
         suite: "https://www.slidphilabs.com/pps",
-        note: "First 1 GB free once per address (lifetime), then 25c/GB - proof is above.",
+        note: "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. Proof is above.",
       },
     });
     recordMeteredBytes(req, benchBytes);

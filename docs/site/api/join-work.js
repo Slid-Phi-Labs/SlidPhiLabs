@@ -249,7 +249,7 @@ export default async function handler(req, res) {
     grants: grants(),
     next: [
       "Save your token offline",
-      "Open /pps for Suite (first 1 GB free, once per IP)",
+      "Open /pcc for PCC: Mosaic, lossless compression from the lab",
       "Open /standings for ZRW 8 B proof",
       "Open /web to compress",
       "Walk the lattice - do not seek private lab keys",

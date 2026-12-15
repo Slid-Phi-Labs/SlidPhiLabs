@@ -15,7 +15,7 @@ The live book is https://www.slidphilabs.com/pricing.json. The October seat ladd
 | CuNi chain, ship | $0.50 |
 | CuNi audit | $1.00 |
 | CuNi closed-app grant | $490/yr |
-| PCC meter | first 1 GB free once per address, then $0.25/GB. Card charges start at $1 |
+| PCC | PCC: Mosaic, lossless compression codec and research from the lab |
 | PCC Pro | $25/mo (100 GB, then $0.20/GB) | $250/yr |
 | Chamber | $20/mo | $200/yr |
 | Rider | Solo $12/mo | Team $49/mo | Fleet $199/mo |
@@ -41,7 +41,7 @@ The October table (100 seats at $36,900 ARR, and the rows under it) used the ret
 | Funded (salary $10k + compute $3.3k + ops ~$1.7k) | ~$15,000 | The old "~490 seats" count used the retired $37 seat |
 | Lean (compute ~$500 + fees, no draw) | ~$800 | The old "~27 seats" count used the retired $37 seat |
 
-Compute budget: $60k / 18 mo from `USE_OF_FUNDS.md`. The PCC meter is $0.25/GB of input after the first 1 GB once per address. Pro overage is $0.20/GB. Card charges start at $1.
+Compute budget: $60k / 18 mo from `USE_OF_FUNDS.md`. PCC: Mosaic is a lossless compression codec and research from the lab.
 
 ## Milestone mapping (18 mo, per USE_OF_FUNDS.md)
 

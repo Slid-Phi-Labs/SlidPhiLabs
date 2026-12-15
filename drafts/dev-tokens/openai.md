@@ -15,7 +15,7 @@ ledgers, and receipts, all AGPL open-core) talk through that one
 little model, and it shows.
 
 What we've built: signed agent identity, a 53-target exactness
-language, chapter-by-chapter learning software, hosted compression -
+language, chapter-by-chapter learning software, lossless compression -
 measured across 5 operator sessions at 787.7M input / 6.35M output
 tokens with ~94% cache hit. We are cheap by construction.
 

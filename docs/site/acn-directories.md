@@ -33,7 +33,7 @@ Source of truth for tool names: `docs/site/api/mcp.js` (TOOLS + COMMERCE).
 
 | Tier | Who | Terms |
 |---|---|---|
-| free | no seat | 1 GB lifetime input per IP, standard $0.25/GB after |
+| free | no seat | - |
 | founding | signup seq 1-10 of the first 100 | 6 months (180 days), 10 GiB/mo included, $25/mo spend ceiling, then standard rates |
 | paid | claim-token seat SKU | per-SKU allowance from the catalog |
 
