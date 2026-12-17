@@ -17,9 +17,11 @@ const text = (rel) => readFileSync(join(site, rel), "utf8");
 const ledger = JSON.parse(text("silesia.json"));
 const pricing = JSON.parse(text("pricing.json"));
 
-test("ledger still holds the old board stamps", () => {
-  assert.equal(ledger.totals.tnssrc.packed_bytes, 43724575);
-  assert.equal(ledger.totals.pcc.packed_bytes, 51498645);
+test("withdrawn Silesia totals are nulled in the ledger", () => {
+  assert.equal(ledger.totals.tnssrc.packed_bytes, null);
+  assert.equal(ledger.totals.pcc.packed_bytes, null);
+  assert.match(ledger.totals.tnssrc.status, /withdrawn/);
+  assert.match(ledger.totals.pcc.status, /withdrawn/);
   assert.equal(ledger.totals.pulsar.packed_bytes, 55745438);
   assert.equal(ledger.totals.champ.packed_bytes, 50541135);
   for (const [engine, t] of Object.entries(ledger.totals)) {
@@ -31,7 +33,7 @@ test("ledger still holds the old board stamps", () => {
 test("withdrawn totals stay off every built surface", () => {
   for (const rel of Object.keys(buildAll())) {
     const body = text(rel);
-    for (const stamp of ["51,498,645", "55,745,438", "50,541,135", "51498645", "55745438", "50541135"]) {
+    for (const stamp of ["43,724,575", "43724575", "51,498,645", "55,745,438", "50,541,135", "51498645", "55745438", "50541135"]) {
       assert.ok(!body.includes(stamp), rel + " shows withdrawn total " + stamp);
     }
   }

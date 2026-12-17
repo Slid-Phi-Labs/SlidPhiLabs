@@ -14,7 +14,7 @@ export const PRICING = {
     "loom_hangry": 980769,
     "gzip9_calgary": 1017680,
     "aware_xz1_retired": 47752368,
-    "pcc": 51498645,
+    "pcc": null,
     "pulsar": 55745438,
     "champ": 50541135,
     "gzip9": 67631990,
@@ -467,7 +467,6 @@ export const PRICING = {
       "acronym": "spend log for agents",
       "engine": "usage-line meter + 23-rule token economy + quarterly audits",
       "measured": {
-        "input_output_ratio": "124:1",
         "cache_share": 0.94,
         "profiled_cost_fraction": 0.19,
         "basis": "5 sessions, 787.7M in / 6.35M out, Oct 2026; live provider rates",

@@ -1052,7 +1052,6 @@
       "id": "teachaid",
       "name": "TEACHAiD",
       "line": "A campus app with a teacher that cites the textbook.",
-      "href": "https://teachaid.fly.dev/",
       "proof": [
         {
           "type": "url",
@@ -1060,7 +1059,8 @@
           "raw": "https://api.github.com/repos/Slid-Phi-Labs/TeachAid",
           "contains": "a teacher that cites the textbook"
         }
-      ]
+      ],
+      "suspended": "Suspended. Not on sale. Host stopped; restart-or-sunset pending."
     },
     {
       "id": "quikgater",

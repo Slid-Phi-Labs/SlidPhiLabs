@@ -42,6 +42,6 @@ Private session dumps created 2026-08-29. **Not products.** Archive them in GitH
 - **Guts:** LBR1 / `lb aware` strong path behind `/api/compress` (unchanged bake-off preference).
 - **AWARE:** legacy alias / seat synonym only - not the main name.
 - **Crowns:** unchanged. Do not invent crowns. Do not sell Gale. Quiet doors 8/9 stay deep shelf.
-- **Silesia:** PCC board **51,498,645** (12/12) stays; honesty vs xz unchanged. Total claim withdrawn pending re-proof.
+- **Silesia:** PCC Silesia total withdrawn pending re-proof; no verified total is stated.
 - Ship: merge/deploy https://github.com/ceedot-rock/SlidPhiLabs/pull/12 ; refresh `docs/site/bin/lb` from ceedot-rock/lbr1 if peels need seating.
 

@@ -153,10 +153,12 @@ const SECTION = {
   projects(t) {
     const st = t.ui.store || {};
     const items = t.projects.map((p) => {
-      const live = p.href
+      const live = p.suspended
+        ? '<p class="sp-store-live">' + esc(p.suspended) + '</p>'
+        : p.href
         ? '<p class="sp-store-live"><a href="' + esc(p.href) + '"' + linkAttrs(p.href) + '>' + esc(plain(t, st.live || '')) + '</a></p>'
         : '<p class="sp-store-live">' + esc(plain(t, st.no_page || '')) + '</p>';
-      const get = st.get_text ? '<p class="sp-store-get"><strong>' + esc(plain(t, st.get || '')) + '</strong> ' + rich(t, st.get_text) + '</p>' : '';
+      const get = !p.suspended && st.get_text ? '<p class="sp-store-get"><strong>' + esc(plain(t, st.get || '')) + '</strong> ' + rich(t, st.get_text) + '</p>' : '';
       return '<div class="sp-card sp-card-plain sp-store-card"><h3>' + esc(p.name) + '</h3><p>' + esc(p.line) + '</p>' + live + get + '</div>';
     }).join('');
     return '<section class="sp-section"><div class="sp-wrap"><div class="sp-grid">' + items + '</div></div></section>';

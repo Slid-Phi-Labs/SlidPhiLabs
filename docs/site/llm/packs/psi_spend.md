@@ -16,6 +16,6 @@ python psi/persist/usage-line.py --log
 ```
 
 Rules: log every session's line at session end; profiled cost uses live
-provider rates with the measured 124:1 in/out ratio and 94% cache share
+provider rates with the measured in/out mix and 94% cache share
 assumed only when your run matches those conditions - otherwise measure.
 Status beta: local meter verified, served org API not yet verified by us.

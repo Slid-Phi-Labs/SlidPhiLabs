@@ -111,7 +111,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - Tollkeeper: A price for each tool an agent calls. https://www.slidphilabs.com/explore/tollkeeper/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - Warrant: Signed hand-offs from one agent to the next. https://github.com/Slid-Phi-Labs/spl-warrant Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - AwLPay: Send money from an agent. https://www.slidphilabs.com/explore/awlpay/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
-- TEACHAiD: A campus app with a teacher that cites the textbook. https://teachaid.fly.dev/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
+- TEACHAiD: A campus app with a teacher that cites the textbook. Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - Quikgater: When a web page asks to be paid first, Quikgater handles the pay step. https://www.slidphilabs.com/explore/quikgater/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - GitDepot: The lab's shared depot for a team's build files. Invite only. https://www.slidphilabs.com/gitdepot Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - L33tSaaS: A marketplace for builders and agents. https://l33tsaas.fly.dev/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
