@@ -1379,7 +1379,7 @@
         {
           "type": "hero",
           "kicker": "{{lab.name}}",
-          "title": "Smaller files. Every byte back.",
+          "title": "Smaller files. Every byte back. **FAST!**",
           "lede": "We build {{mosaic.name}}, a {{mosaic.kind}} for files and logs. What you restore is exactly what went in. Telemetry and inference are part of the same story. Want to try it on your data? Email [{{contact.email}}](mailto:{{contact.email}}).",
           "actions": [
             {

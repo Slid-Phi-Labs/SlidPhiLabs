@@ -74,6 +74,7 @@
 .sp-hero .sp-wrap { position: relative; z-index: 1; }
 .sp-hero h1 { color: #fff; font-size: clamp(40px, 6.4vw, 76px); font-weight: 700; margin: 0 0 20px; max-width: 16ch; letter-spacing: -.035em; line-height: 1.02; }
 .sp-hero .sp-kicker { color: var(--sp-gold); }
+.sp-hero h1 strong { color: var(--sp-gold); font-weight: inherit; }
 .sp-lede { font-size: clamp(18px, 2vw, 22px); color: #d9d4c8; max-width: 60ch; margin: 0 0 28px; }
 .sp-lede a { color: var(--sp-gold); }
 .sp-hero .sp-btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); }
