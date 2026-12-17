@@ -44,6 +44,14 @@ jobs:
           flyctl volumes create spl_auth_rescue --snapshot-id "$snap" --size "${size:-1}" \
             --region iad -a "$APP" --yes --json | jq -r '[.id,.name,.size_gb,.state,.region] | @tsv'
 
+      - name: Also keep the Dec 12 snapshot (much larger than later ones; expires Dec 17)
+        run: |
+          if flyctl volumes list -a "$APP" --json | jq -e '.[] | select(.name=="spl_auth_dec12")' >/dev/null; then
+            echo "spl_auth_dec12 already exists"; exit 0
+          fi
+          flyctl volumes create spl_auth_dec12 --snapshot-id vs_gggQ2oMVPxv7s1LGwZlB0 --size 1 \
+            --region iad -a "$APP" --yes --json | jq -r '[.id,.name,.size_gb,.state,.region] | @tsv'
+
       - name: Other Fly apps this token can see
         continue-on-error: true
         run: flyctl apps list --json | jq -r '.[] | [.Name,.Status,(.Organization.Slug // "")] | @tsv'
