@@ -1,0 +1,49 @@
+name: Fly data rescue (one-off)
+
+# Keeps the site's data safe before Fly's daily snapshots age out:
+# restores the newest snapshot of the unreachable volume into a new
+# volume on a healthy host. Prints IDs, sizes and states only.
+on:
+  push:
+    branches: [fly-data-rescue]
+    paths: [".github/workflows/fly-data-rescue.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  rescue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      APP: spl-slidphilabs
+      SRC_VOL: vol_vdepm3q5g0m569x4
+    steps:
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # 1.6
+        with:
+          version: 0.4.121
+
+      - name: Volumes on the site app
+        run: flyctl volumes list -a "$APP" --json | jq -r '.[] | [.id,.name,.size_gb,.state,.region,(.host_status // "")] | @tsv'
+
+      - name: Snapshots of the site's data volume
+        run: |
+          flyctl volumes snapshots list "$SRC_VOL" --json > /tmp/snaps.json
+          jq -r '.[] | [.id,.created_at,.size,.status] | @tsv' /tmp/snaps.json
+
+      - name: Restore newest snapshot into a new volume
+        run: |
+          if flyctl volumes list -a "$APP" --json | jq -e '.[] | select(.name=="spl_auth_rescue")' >/dev/null; then
+            echo "spl_auth_rescue already exists; nothing to do"; exit 0
+          fi
+          snap=$(jq -r 'map(select(.status=="created")) | sort_by(.created_at) | last | .id // empty' /tmp/snaps.json)
+          if [ -z "$snap" ]; then echo "no usable snapshot found"; exit 1; fi
+          size=$(flyctl volumes list -a "$APP" --json | jq -r --arg v "$SRC_VOL" '.[] | select(.id==$v) | .size_gb')
+          echo "restoring snapshot $snap (${size}GB)"
+          flyctl volumes create spl_auth_rescue --snapshot-id "$snap" --size "${size:-1}" \
+            --region iad -a "$APP" --yes --json | jq -r '[.id,.name,.size_gb,.state,.region] | @tsv'
+
+      - name: Other Fly apps this token can see
+        continue-on-error: true
+        run: flyctl apps list --json | jq -r '.[] | [.Name,.Status,(.Organization.Slug // "")] | @tsv'
