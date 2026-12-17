@@ -128,7 +128,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 
 ### Slid Phi Labs | Lossless compression, telemetry and inference (https://www.slidphilabs.com/)
 Slid Phi Labs
-Smaller files. Every byte back.
+Smaller files. Every byte back. FAST!
 We build PCC: Mosaic, a lossless compressor for files and logs. What you restore is exactly what went in. Telemetry and inference are part of the same story. Want to try it on your data? Email corey@slidphilabs.com.
 What we work on
 PCC: Mosaic
