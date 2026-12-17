@@ -31,12 +31,15 @@ const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
 const notes = [];
 
+const missingPages = new Set();
 function read(rel) {
-  return readFileSync(join(SITE, rel), "utf8");
+  try { return readFileSync(join(SITE, rel), "utf8"); }
+  catch { if (!missingPages.has(rel)) { missingPages.add(rel); failures.push(`${rel}: page missing`); } return ""; }
 }
 
 function expect(page, needle, label) {
-  const text = read(page);
+  let text;
+  try { text = read(page); } catch { failures.push(`${page}: page missing (expected canonical figure ${label})`); return; }
   if (!text.includes(needle)) {
     failures.push(`${page}: missing canonical figure (${label}): ${JSON.stringify(needle)}`);
   }
@@ -56,7 +59,7 @@ const EXPECT = [
   ["pricing.html", "($199) / month", "PSI Org"],
   ["pricing.html", "($990)/product/yr", "PSI Embed"],
   ["pay.html", "$79/mo | $790/yr per seat | PSI Org $199/mo", "pay price-list PSI"],
-  ["pps.html", "$0.25/GB (bulk $0.20/GB), min $0.25", "suite meter 25c"],
+  // pps/chamber/lab-pass/quikgater/rider/tollkeeper/warrant.html deleted; expects removed 2026-12-17 (F-029: guard reports missing pages, never crashes)
   // NEW 2026-11-22: Rider annuals + Merchant Gate pointer on /pricing
   ["pricing.html", "Solo $120/yr", "Rider Solo year"],
   ["pricing.html", "($490)/yr", "Rider Team year"],
@@ -72,41 +75,11 @@ const EXPECT = [
   ["index.html", "parts sum $1,089", "Lab Pass card"],
   ["index.html", "check $0.05", "CuNi calls"],
   // chamber.html
-  ["chamber.html", "$9/mo | $99/yr", "Chamber price"],
-  ["chamber.html", "24-hour try", "Chamber try"],
-  ["chamber.html", "free forever", "Chamber open policy"],
   // rider.html (tokenized)
-  ["rider.html", "($12)/mo", "Rider Solo month"],
-  ["rider.html", "($120)/year", "Rider Solo year"],
-  ["rider.html", "($49) / mo", "Rider Team month"],
-  ["rider.html", "($490)/year", "Rider Team year"],
-  ["rider.html", "($199) / mo", "Rider Fleet month"],
-  ["rider.html", "($1,990)/year", "Rider Fleet year"],
   // warrant.html
-  ["warrant.html", "$8/month add-on to Rider Solo ($80/year)", "Warrant add-on"],
   // lab-pass.html - composition verbatim from the live page
-  ["lab-pass.html", "Lab Pass $899/year: Chamber (1 year) + Rider Solo (1 year) + PSI Meter 1 seat (1 year) + Warrant add-on (1 year)", "Lab Pass composition"],
-  ["lab-pass.html", "Parts sum $1,089; the bundle is $899 (about 17% off)", "Lab Pass parts sum"],
   // tollkeeper.html - Toll 5 at the ruled $0.05; attest-exactness tool excluded too
-  ["tollkeeper.html", "$0.005 <span class=\"spl-note\">per check | 100/mo free</span>", "Toll 1 identity"],
-  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per lookup | listing free</span>", "Toll 2 lookup"],
-  ["tollkeeper.html", "1% <span class=\"spl-note\">escrow routing</span>", "Toll 3 escrow"],
-  ["tollkeeper.html", "$0.01 <span class=\"spl-note\">issue | $0.005 check</span>", "Toll 4 grant"],
-  ["tollkeeper.html", "$0.05 <span class=\"spl-note\">per check</span>", "Toll 5 exactness"],
-  ["tollkeeper.html", "1% <span class=\"spl-note\">at stake</span>", "Toll 6 bond"],
-  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">hosted transfer | format free</span>", "Toll 7 memory transfer"],
-  ["tollkeeper.html", "$0.01 <span class=\"spl-note\">per MB in</span>", "tool pcc-compress / trustream-pack"],
-  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per check</span>", "tool pcc-verify"],
-  ["tollkeeper.html", "$0.01 <span class=\"spl-note\">per notarization</span>", "tool attest-notarize"],
-  ["tollkeeper.html", "$0.01 <span class=\"spl-note\">per draw</span>", "tool exactodds-draw"],
-  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per resolution</span>", "tool exactodds-resolve"],
-  ["tollkeeper.html", "$0.10 <span class=\"spl-note\">per proof</span>", "tool cuni-proof"],
-  ["tollkeeper.html", "$0.02 <span class=\"spl-note\">per seal</span>", "tool chamber-seal"],
-  ["tollkeeper.html", "$0.005 <span class=\"spl-note\">per quote</span>", "tool awlpay-quote"],
   // quikgater.html
-  ["quikgater.html", "$0.02 per fetch", "Quikgater fetch"],
-  ["quikgater.html", "First 100 fetches/month free", "Quikgater free"],
-  ["quikgater.html", "default $10", "Quikgater cap"],
   // cuni.html
   ["cuni.html", "Closed-app $490/yr", "CuNi closed-app grant"],
   ["cuni.html", "$0.05 per check", "CuNi per-check"],

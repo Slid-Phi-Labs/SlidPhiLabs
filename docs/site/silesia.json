@@ -22,9 +22,10 @@
       "n": 12
     },
     "pcc": {
-      "packed_bytes": 51498645,
-      "decode_ok": 12,
-      "n": 12
+      "packed_bytes": null,
+      "decode_ok": null,
+      "n": 12,
+      "status": "withdrawn 2026-11-26 pending re-proof; no verified total is stated"
     },
     "champ": {
       "packed_bytes": 50541135,
@@ -32,9 +33,10 @@
       "n": 12
     },
     "tnssrc": {
-      "packed_bytes": 43724575,
-      "decode_ok": 12,
-      "n": 12
+      "packed_bytes": null,
+      "decode_ok": null,
+      "n": 12,
+      "status": "withdrawn 2026-11-26 pending re-proof; no verified total is stated"
     },
     "best": {
       "packed_bytes": null,
@@ -420,7 +422,6 @@
   },
   "mahoney_lines": [
     "55745438   2834 18110  2596  1764  2950  2844  1331  4699  5150  8678  4307   478  pulsar",
-    "51498645   2738 15970  2537  1582  2670  2761  1217  4156  4992  8169  4260   443  pcc",
     "50541135   2738 15027  2537  1582  2670  2761  1217  4141  4992  8169  4260   443  champ"
   ],
   "oscb": "https://mattmahoney.net/dc/silesia.html"

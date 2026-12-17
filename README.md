@@ -33,7 +33,7 @@ Prices below match https://www.slidphilabs.com/pricing.json as of 2026-12-02. If
 | **Chamber** | A two-key lock for JSON. One key alone opens nothing. You keep the sealed file. | $9/mo | $99/yr | opening a sealed file is free |
 | **Lab Pass** | Chamber, Rider Solo, a PSI Meter seat, and the Warrant add-on, all for a year. Compression is not included. | $899/yr (parts sum $1,190) |
 | **PCC** | Lossless compression codec and research from the lab. Restore every byte. | - | - |
-| **TNSSRC** | Our compressor that runs on your own machine. Silesia: 43,724,575 bytes (about 43.72M). Beats xz-9. Not a #1 claim. | AGPL $0 | closed grant $369/yr |
+| **TNSSRC** | Our compressor that runs on your own machine. Silesia total withdrawn 2026-11-26 pending re-proof; no verified total is stated. | AGPL $0 | closed grant $369/yr |
 | **TRUSTREAM** | The same compression, for live logs and streams. | Part of PCC: Mosaic |
 | **pulsar** | Free GPLv3 compressor you run yourself (binary and source). | Free | $490/yr to embed in a closed product |
 

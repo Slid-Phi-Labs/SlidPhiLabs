@@ -14,7 +14,7 @@ export const PRICING = {
     "loom_hangry": 980769,
     "gzip9_calgary": 1017680,
     "aware_xz1_retired": 47752368,
-    "pcc": 51498645,
+    "pcc": null,
     "pulsar": 55745438,
     "champ": 50541135,
     "gzip9": 67631990,
