@@ -59,11 +59,16 @@ function check(name, cond, detail = "") {
 async function checkLabNavigation(origin) {
   const label = new URL(origin).hostname;
   const response = await fetch(new URL("/", origin), { signal: AbortSignal.timeout(20000), cache: "no-cache" });
-  const html = await response.text();
+  const entrance = await response.text();
+  check(label + " entrance", response.ok && entrance.includes('href="/pcc-data"') && entrance.includes('href="/agentic-ops"'));
+  const ops = await fetch(new URL("/agentic-ops", origin), { signal: AbortSignal.timeout(20000) });
+  check(label + " Agentic Ops", ops.ok && (await ops.text()).includes('id="projects"'));
+  const data = await fetch(new URL("/pcc-data", origin), { signal: AbortSignal.timeout(20000) });
+  const html = await data.text();
   const nav = html.match(/<nav class="sp-nav" id="sp-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
   const labels = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((match) => match[1]);
-  check(label + " homepage", response.ok && html.includes("Smaller files. Every byte back."), String(response.status));
-  check(label + " lab navigation", labels.slice(0, 7).join("|") === "Mosaic|Telemetry|Inference|CuNi|Store|Pricing|About", labels.join(", "));
+  check(label + " PCC Data Division", data.ok && html.includes("Smaller files. Every byte back."), String(data.status));
+  check(label + " lab navigation", labels.slice(0, 6).join("|") === "Mosaic|Telemetry|Inference|CuNi|Agentic Ops|About", labels.join(", "));
   check(label + " guide", html.includes('id="sp-guide"'));
   check(label + " footer hashtag", html.includes(">#ImpressiveCompression</a>") && html.includes(">@slidphilabs</a>"));
 }

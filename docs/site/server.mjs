@@ -496,7 +496,8 @@ function resolveStatic(pathname) {
   // gated by the static allowlist before it is served.
   const viaRewrite = Boolean(REWRITES[p] || REWRITES[p + "/"]);
   if (viaRewrite) p = REWRITES[p] || REWRITES[p + "/"];
-  const allowed = (file) => file && isPublicStaticPath(path.relative(ROOT, file), { viaRewrite });
+  // The allowlist expects URL separators even when the filesystem uses Windows paths.
+  const allowed = (file) => file && isPublicStaticPath(path.relative(ROOT, file).split(path.sep).join("/"), { viaRewrite });
   let file = safeJoin(ROOT, p === "/" ? "index.html" : p.replace(/^\//, ""));
   if (file && fs.existsSync(file) && fs.statSync(file).isFile()) return allowed(file) ? file : null;
   if (file && fs.existsSync(file) && fs.statSync(file).isDirectory()) {

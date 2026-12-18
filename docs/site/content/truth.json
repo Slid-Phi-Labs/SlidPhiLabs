@@ -1373,12 +1373,85 @@
       "path": "/",
       "file": "index.html",
       "nav": "",
-      "title": "Slid Phi Labs | Lossless compression, telemetry and inference",
+      "title": "Slid Phi Labs | PCC Data Division and Agentic Ops",
+      "description": "Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.",
+      "sections": [{
+        "type": "entrance",
+        "title": "{{lab.name}}",
+        "intro": "Choose a division",
+        "items": [
+          {"title": "PCC Data Division", "href": "/pcc-data"},
+          {"title": "Agentic Ops", "href": "/agentic-ops"}
+        ],
+        "body": "My goal for this lab is simple. When you trust us with your data, we should be able to give you every byte back. When you put an agent to work, you should decide what it can do, see what it did, and be able to stop it.",
+        "name": "Corey R. Ptaszenski",
+        "company": "Slid Phi Labs, Inc."
+      }]
+    },
+    {
+      "id": "ops",
+      "path": "/agentic-ops",
+      "file": "agentic-ops.html",
+      "nav": "",
+      "title": "Agentic Ops | Slid Phi Labs",
+      "description": "Explore Slid Code, Agent Rider Network and AgentHQ. Set limits, follow agent work and review receipts.",
+      "links": [
+        {"label": "Projects", "href": "#projects"},
+        {"label": "Agent Rider Network", "href": "/explore/arn/"},
+        {"label": "AgentHQ", "href": "/explore/hq/"},
+        {"label": "PCC Data Division", "href": "/pcc-data"},
+        {"label": "About", "href": "/about"}
+      ],
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Agentic Ops",
+          "title": "You decide what an agent **can do.**",
+          "lede": "Give an agent a task, set a spending limit and follow the work. When the task is over, use the receipts to check what happened.",
+          "actions": [
+            {"href": "/explore/arn/", "label": "Explore Agent Rider Network"},
+            {"href": "#projects", "label": "Browse projects", "style": "ghost"}
+          ]
+        },
+        {
+          "type": "cards",
+          "id": "projects",
+          "title": "Tools for working with agents",
+          "items": [
+            {"kicker": "Development", "title": "Slid Code", "body": "Work with a coding agent by voice or text. Start with the public edition and connect your own tools.", "href": "https://github.com/Slid-Phi-Labs/slid-code-public-edition", "cta": "Open the public repository"},
+            {"kicker": "Spending limits", "title": "Agent Rider Network", "body": "Set a budget before a run and review the receipts afterward.", "href": "/explore/arn/", "cta": "Explore the network"},
+            {"kicker": "Supervision", "title": "AgentHQ", "body": "Watch agents work in a shared room and follow the progress of a task.", "href": "/explore/hq/", "cta": "Explore AgentHQ"}
+          ]
+        },
+        {
+          "type": "prose",
+          "title": "Where people stay in control",
+          "paragraphs": [
+            "Before giving an agent access, decide which files it may change and which actions need your approval. Start with a small task you can check by hand.",
+            "If the work drifts, pause it. Compare the changes with your request and check the receipts before expanding access. [Talk to the lab](/about#contact) about the controls your team needs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "path": "/pcc-data",
+      "file": "pcc-data.html",
+      "nav": "",
+      "links": [
+        {"label": "Mosaic", "href": "/pcc/mosaic"},
+        {"label": "Telemetry", "href": "/telemetry"},
+        {"label": "Inference", "href": "/inference"},
+        {"label": "{{cuni.name}}", "href": "/cuni"},
+        {"label": "Agentic Ops", "href": "/agentic-ops"},
+        {"label": "About", "href": "/about"}
+      ],
+      "title": "PCC Data Division | Slid Phi Labs",
       "description": "Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.",
       "sections": [
         {
           "type": "hero",
-          "kicker": "{{lab.name}}",
+          "kicker": "PCC Data Division",
           "title": "Smaller files. Every byte back. **FAST!**",
           "lede": "We build {{mosaic.name}}, a {{mosaic.kind}} for files and logs. What you restore is exactly what went in. Telemetry and inference are part of the same story. Want to try it on your data? Email [{{contact.email}}](mailto:{{contact.email}}).",
           "actions": [

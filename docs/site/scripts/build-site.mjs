@@ -89,7 +89,26 @@ function bytesOf(truth, id) {
   return Number(String(truth.facts[id].value).replace(/[^0-9]/g, ""));
 }
 
+function seal(data) {
+  const art = data
+    ? Array.from({length: 19}, (_, i) => '<path d="M2 ' + (38+i*1.4) + ' C36 ' + (108-i*5) + ' 64 ' + (-8+i*5) + ' 98 ' + (62-i*1.4) + '"/>').join("")
+    : [0,60,120].map(a => '<ellipse cx="50" cy="50" rx="42" ry="17" transform="rotate(' + a + ' 50 50)"/>').join("") +
+      '<g fill="currentColor"><circle cx="50" cy="50" r="5"/><circle cx="92" cy="50" r="3"/><circle cx="29" cy="14" r="3"/><circle cx="29" cy="86" r="3"/></g>';
+  return '<svg viewBox="0 0 100 100" stroke="currentColor" stroke-width="' + (data ? '.7' : '1.3') + '" fill="none"><circle cx="50" cy="50" r="49" stroke-dasharray="1 3" opacity=".6"/>' + art + '</svg>';
+}
+
 const SECTION = {
+  entrance(t, s) {
+    const doors = s.items.map((item, i) =>
+      '<a class="portal" href="' + esc(item.href) + '"><span class="frame" aria-hidden="true">' +
+      '<span class="leaf">' + seal(i === 0) + '<i></i></span></span><span class="destination">' +
+      esc(item.title) + '</span></a>').join("");
+    return '<div class="atrium"><header id="sp-header"><h1><img src="/assets/brand/sp-logo-240.png" width="276" height="240" alt="' +
+      esc(plain(t,s.title)) + '"></h1></header><p class="invitation">' + esc(s.intro) + '</p>' +
+      '<nav class="doors" aria-label="' + esc(s.intro) + '">' + doors + '</nav>' +
+      '<figure><blockquote>' + rich(t,s.body) + '</blockquote><figcaption>' + esc(s.name) +
+      '<span>' + esc(s.company) + '</span></figcaption></figure></div>';
+  },
   hero(t, s) {
     return '<section class="sp-hero"><div class="sp-wrap">' +
       (s.kicker ? '<p class="sp-kicker">' + rich(t, s.kicker) + "</p>" : "") +
@@ -216,8 +235,8 @@ const SECTION = {
   },
 };
 
-export function headerHtml(t, active = "") {
-  const nav = t.ui.nav.map((n) => '<a href="' + esc(n.href) + '"' + (n.id === active ? ' aria-current="page"' : "") + ">" + esc(plain(t, n.label)) + "</a>").join("");
+export function headerHtml(t, active = "", links = t.ui.nav) {
+  const nav = links.map((n) => '<a href="' + esc(n.href) + '"' + (n.id === active ? ' aria-current="page"' : "") + ">" + esc(plain(t, n.label)) + "</a>").join("");
   return '<a class="sp-skip" href="#main">' + esc(plain(t, t.ui.skip)) + "</a>" +
     '<header class="sp-header" id="sp-header"><div class="sp-wrap sp-header-row">' +
     '<a class="sp-brand" href="/" aria-label="' + esc(plain(t, t.ui.home_label)) + '"><img src="/assets/brand/sp-icon-48.png" width="36" height="36" alt=""><span>' + esc(plain(t, t.ui.brand)) + "</span></a>" +
@@ -300,8 +319,9 @@ export function renderPage(t, page) {
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#111013">\n' +
     '<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">\n<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png">\n' +
     '<link rel="preload" href="/assets/fonts/plex/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +
-    SHELL_ASSETS + "\n" + extra + "\n" + jsonLd(t, page) + "\n</head>\n" +
-    '<body class="sp-body sp-page-' + esc(page.id) + '">\n' + headerHtml(t, page.nav) + '\n<main id="main">\n' + body + "\n</main>\n" + footerHtml(t) + "\n" + dialogHtml(t) + "\n</body>\n</html>\n";
+    SHELL_ASSETS + "\n" + (page.id === "home" || page.links ? '<link rel="stylesheet" href="/assets/divisions.css">' : '') +
+    extra + "\n" + jsonLd(t, page) + "\n</head>\n" +
+    '<body class="sp-body sp-page-' + esc(page.id) + '">\n' + (page.id === "home" ? "" : headerHtml(t, page.nav, page.links)) + '\n<main id="main">\n' + body + "\n</main>\n" + footerHtml(t) + "\n" + dialogHtml(t) + "\n</body>\n</html>\n";
 }
 
 function pageUrl(t, p) {
@@ -343,6 +363,7 @@ function sectionText(t, s) {
   const out = [];
   const add = (x) => { if (x) out.push(plain(t, x)); };
   add(s.kicker); add(s.title); add(s.lede); add(s.intro); add(s.text); add(s.body);
+  if (s.type === "entrance") { add(s.name); add(s.company); }
   for (const p of s.paragraphs || []) add(p);
   if (s.code) add(s.code);
   for (const i of s.items || []) { add(i.title); add(i.name); add(i.price); add(i.body); add(i.q); add(i.a); }
