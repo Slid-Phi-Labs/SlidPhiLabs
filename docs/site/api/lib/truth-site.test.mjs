@@ -193,7 +193,7 @@ test("the free try opens Chamber everywhere it is described", () => {
   const t = loadTruth();
   assert.equal(t.facts["try.opens"].value, "Chamber");
   const files = buildAll(t);
-  for (const f of ["index.html", "pricing.html", "pcc/mosaic/index.html", "box.html"]) {
+  for (const f of ["agentic-ops.html", "pcc-data.html", "pricing.html", "pcc/mosaic/index.html", "box.html"]) {
     const text = pageText(files[f]).all.join(" ");
     assert.match(text, /opens Chamber|Chamber free|Try Chamber/, f);
   }
