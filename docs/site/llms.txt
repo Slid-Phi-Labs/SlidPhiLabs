@@ -1,13 +1,15 @@
 # Slid Phi Labs
 
-> Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.
+> Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.
 
 Built from https://www.slidphilabs.com/content/truth.json. Every fact links to its proof at https://www.slidphilabs.com/sources.
 Contact: corey@slidphilabs.com
 Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 
 ## Pages
-- [Slid Phi Labs | Lossless compression, telemetry and inference](https://www.slidphilabs.com/): Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.
+- [Slid Phi Labs | PCC Data Division and Agentic Ops](https://www.slidphilabs.com/): Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.
+- [Agentic Ops | Slid Phi Labs](https://www.slidphilabs.com/agentic-ops): Explore Slid Code, Agent Rider Network and AgentHQ. Set limits, follow agent work and review receipts.
+- [PCC Data Division | Slid Phi Labs](https://www.slidphilabs.com/pcc-data): Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.
 - [PCC: Mosaic | Lossless compression | Slid Phi Labs](https://www.slidphilabs.com/pcc/mosaic): PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Want to try it on your data? Email us.
 - [Telemetry | PCC: Mosaic | Slid Phi Labs](https://www.slidphilabs.com/telemetry): Logs, traces and metrics pile up fast. PCC: Mosaic is lossless, so a compressed log restores to the exact original. No savings claims until we test real logs.
 - [Inference | Slid Phi Labs](https://www.slidphilabs.com/inference): How inference connects to compression and telemetry at Slid Phi Labs. What we can prove today, and what we are still working on.

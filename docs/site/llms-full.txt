@@ -1,13 +1,15 @@
 # Slid Phi Labs
 
-> Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.
+> Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.
 
 Built from https://www.slidphilabs.com/content/truth.json. Every fact links to its proof at https://www.slidphilabs.com/sources.
 Contact: corey@slidphilabs.com
 Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 
 ## Pages
-- [Slid Phi Labs | Lossless compression, telemetry and inference](https://www.slidphilabs.com/): Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.
+- [Slid Phi Labs | PCC Data Division and Agentic Ops](https://www.slidphilabs.com/): Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.
+- [Agentic Ops | Slid Phi Labs](https://www.slidphilabs.com/agentic-ops): Explore Slid Code, Agent Rider Network and AgentHQ. Set limits, follow agent work and review receipts.
+- [PCC Data Division | Slid Phi Labs](https://www.slidphilabs.com/pcc-data): Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.
 - [PCC: Mosaic | Lossless compression | Slid Phi Labs](https://www.slidphilabs.com/pcc/mosaic): PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Want to try it on your data? Email us.
 - [Telemetry | PCC: Mosaic | Slid Phi Labs](https://www.slidphilabs.com/telemetry): Logs, traces and metrics pile up fast. PCC: Mosaic is lossless, so a compressed log restores to the exact original. No savings claims until we test real logs.
 - [Inference | Slid Phi Labs](https://www.slidphilabs.com/inference): How inference connects to compression and telemetry at Slid Phi Labs. What we can prove today, and what we are still working on.
@@ -126,8 +128,32 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 
 ## Page text
 
-### Slid Phi Labs | Lossless compression, telemetry and inference (https://www.slidphilabs.com/)
+### Slid Phi Labs | PCC Data Division and Agentic Ops (https://www.slidphilabs.com/)
 Slid Phi Labs
+Choose a division
+My goal for this lab is simple. When you trust us with your data, we should be able to give you every byte back. When you put an agent to work, you should decide what it can do, see what it did, and be able to stop it.
+Corey R. Ptaszenski
+Slid Phi Labs, Inc.
+PCC Data Division
+Agentic Ops
+
+### Agentic Ops | Slid Phi Labs (https://www.slidphilabs.com/agentic-ops)
+Agentic Ops
+You decide what an agent can do.
+Give an agent a task, set a spending limit and follow the work. When the task is over, use the receipts to check what happened.
+Tools for working with agents
+Slid Code
+Work with a coding agent by voice or text. Start with the public edition and connect your own tools.
+Agent Rider Network
+Set a budget before a run and review the receipts afterward.
+AgentHQ
+Watch agents work in a shared room and follow the progress of a task.
+Where people stay in control
+Before giving an agent access, decide which files it may change and which actions need your approval. Start with a small task you can check by hand.
+If the work drifts, pause it. Compare the changes with your request and check the receipts before expanding access. Talk to the lab about the controls your team needs.
+
+### PCC Data Division | Slid Phi Labs (https://www.slidphilabs.com/pcc-data)
+PCC Data Division
 Smaller files. Every byte back. FAST!
 We build PCC: Mosaic, a lossless compressor for files and logs. What you restore is exactly what went in. Telemetry and inference are part of the same story. Want to try it on your data? Email corey@slidphilabs.com.
 What we work on

@@ -85,9 +85,13 @@ try {
       await open(origin + page.path);
       assert.equal(await evaluate("document.querySelectorAll('#sp-header').length"), 1, page.path + " has one header");
       assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), page.path + " fits " + width + "px");
+      if (page.id === "home") {
+        assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.portal'), a => a.pathname)"), ["/pcc-data", "/agentic-ops"]);
+        await evaluate("Promise.all(document.getAnimations().map(a => a.finished)).then(() => true)");
+      }
       if (name !== "small") await fullShot(page.id + "-" + name + ".png");
     }
-    await open(origin + "/");
+    await open(origin + "/pcc-data");
     const navShown = "getComputedStyle(document.getElementById('sp-nav')).display !== 'none'";
     if (mobile) {
       assert.ok(!(await evaluate(navShown)), "menu starts closed at " + width);
