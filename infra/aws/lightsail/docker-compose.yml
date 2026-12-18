@@ -1,0 +1,62 @@
+# Slid Phi Labs on one Amazon Lightsail instance (replaces Fly apps
+# spl-slidphilabs and spl-lab-agent2). Secrets live in ./site.env and
+# ./lab-store.env on the instance only; they are never committed.
+name: slidphilabs
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    depends_on:
+      - site
+
+  site:
+    image: ghcr.io/slid-phi-labs/slidphilabs-site:${SITE_TAG:-latest}
+    restart: unless-stopped
+    env_file: ./site.env
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      HOST: 0.0.0.0
+      AUTH_DIR: /data
+      RIDER_URL: https://agentrider.fly.dev
+      LAB_AGENT_URL: https://spl-lab-agent.fly.dev
+      # Was https://spl-lab-agent2.fly.dev; now the container next door.
+      LAB_CALLS_URL: http://lab-store:8788
+      GIT_SHA: ${SITE_TAG:-unknown}
+    volumes:
+      # Same files that lived on Fly volume spl_auth. Owned by uid 1000 (node).
+      - /srv/slidphilabs/data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  lab-store:
+    image: ghcr.io/slid-phi-labs/slidphilabs-lab-store:${LAB_STORE_TAG:-latest}
+    restart: unless-stopped
+    env_file: ./lab-store.env
+    environment:
+      PIN_CHECK: v0.1.10
+      PIN_BANK: cuni-bank-0.1.0
+      PIN_PCCX: e72528b
+      LAB_REQUIRE_PAY: "1"
+    mem_limit: 2g
+    # Not published to the internet; only the site reaches it.
+    expose:
+      - "8788"
+
+volumes:
+  caddy_data:
+  caddy_config:
