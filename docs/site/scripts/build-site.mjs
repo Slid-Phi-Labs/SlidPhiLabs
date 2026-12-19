@@ -309,7 +309,7 @@ export function renderPage(t, page) {
   const extra = page.sections.some((s) => s.type === "box") ? '<script defer src="/assets/sp-box.js?v=' + ASSET_V + '"><\/script>' : "";
   return "<!doctype html>\n" +
     '<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-    BUILD_MARK + "\n" +
+    BUILD_MARK + "\n" + (page.id === "home" ? '<meta name="business-profile-verification" content="b-GLbbwaSl6Etw02xOFSSrNLHPrwkbl19l4htJdr6iI">\n' : "") +
     "<title>" + esc(title) + "</title>\n" +
     '<meta name="description" content="' + esc(desc) + '">\n' +
     '<link rel="canonical" href="' + esc(url) + '"/>\n' +
