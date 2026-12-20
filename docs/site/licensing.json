@@ -10,6 +10,27 @@
   "terms": "https://www.slidphilabs.com/COMMERCIAL-LICENSE.md",
   "psi_license": "https://github.com/ceedot-rock/psi/blob/main/LICENSE",
   "machine": "https://www.slidphilabs.com/specialist",
+  "tier_guide": {
+    "scope": "This guide applies across the lab. Each release license, service agreement or written grant controls. Some products offer only a subset of these tiers. PSI is commercial-only. Private engines, credentials and customer data remain excluded.",
+    "tiers": [
+      {
+        "name": "Developer",
+        "title": "Adapt public code",
+        "description": "Study, modify and share published code under the license for that release. Businesses can use this tier when they meet those terms. For hosted tools, use the listed demo or trial where available."
+      },
+      {
+        "name": "Commercial",
+        "title": "Use a service or ship a closed product",
+        "description": "Choose a seat or metered plan for hosted use. For closed distribution beyond the public license, request a written grant covering your product and version. A subscription alone gives no embedding rights."
+      },
+      {
+        "name": "Enterprise",
+        "title": "Arrange a custom agreement",
+        "description": "Ask about 10 or more seats, private deployment, support commitments or multi-product distribution. Availability, pricing and rights depend on the signed agreement."
+      }
+    ],
+    "contact": "corey@slidphilabs.com"
+  },
   "plain": "Most public trees are dual-licensed: copyleft, or a paid grant to ship closed. PSI (Meter/Org/Embed) is commercial-only - not an AGPL offer. PERsiST is on sale ($0.25/session + $1.00 per 1M tokens saved). Compression runs every pathway we own and keeps the smallest file that still restores. Signing keys, Chamber kernel secrets, and live customer data stay operator-only.",
   "rule": "Dual-license where listed in dual.copyleft_or_commercial. PSI is commercial-only. PERsiST on sale: $0.25/session + $1.00 per 1M tokens saved. Compression uses every own pathway. Keys, kernel secrets, and AUTH_DIR stay operator-only.",
   "psi": {
