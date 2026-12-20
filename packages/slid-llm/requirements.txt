@@ -1,2 +1,2 @@
 requests>=2.31,<3
-pytest>=8,<9
+pytest>=9.2.0,<10
