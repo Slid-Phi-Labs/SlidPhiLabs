@@ -568,6 +568,29 @@ const server = http.createServer(async (req, res) => {
       });
       return res.end();
     }
+    // SEO coverage fix 2026-12-20: collapse duplicate URL variants with
+    // permanent redirects instead of serving 200s that Google files as
+    // "Alternate page with proper canonical tag" (823 pages in Search
+    // Console). /x.html -> /x, /index.html -> /, /dir/index.html -> /dir/,
+    // and trailing slash -> clean URL except /explore/*/ whose canonicals
+    // keep the slash. Retired-page redirects win and resolve in one hop.
+    if ((req.method === "GET" || req.method === "HEAD") && !url.pathname.startsWith("/api/")) {
+      let canon = null;
+      if (url.pathname === "/index.html") canon = "/";
+      else if (url.pathname.endsWith("/index.html")) canon = url.pathname.slice(0, -"index.html".length);
+      else if (url.pathname.endsWith(".html")) canon = url.pathname.slice(0, -".html".length) || "/";
+      else if (url.pathname.length > 1 && url.pathname.endsWith("/") && !url.pathname.startsWith("/explore/")) canon = url.pathname.replace(/\/+$/, "") || "/";
+      if (canon && canon !== url.pathname) {
+        const final = SITE_REDIRECTS[canon.replace(/\/$/, "") || "/"] || gone[canon.replace(/\/$/, "") || "/"] || canon;
+        const [finalPath, finalHash] = final.split("#");
+        res.writeHead(301, {
+          Location: "https://www.slidphilabs.com" + finalPath + url.search + (finalHash ? "#" + finalHash : ""),
+          "Cache-Control": "public, max-age=3600",
+          ...trustHeaders(),
+        });
+        return res.end();
+      }
+    }
     // H4: protected paths require a VERIFIED credential (owner token,
     // valid x402 claim, or verified Rider JWT) — a non-empty header
     // alone no longer opens them.

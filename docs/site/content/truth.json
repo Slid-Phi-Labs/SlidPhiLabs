@@ -2484,7 +2484,10 @@
       "persist.html",
       "dpa.html",
       "license.html",
-      "status.html"
+      "status.html",
+      "claim.html",
+      "hq.html",
+      "join.html"
     ]
   },
   "redirects": {
@@ -2767,12 +2770,7 @@
       "/codex",
       "/ideas",
       "/METHODS.md",
-      "/api/",
-      "/account",
-      "/access",
-      "/login",
-      "/signup",
-      "/pay"
+      "/api/"
     ],
     "extra": [
       "# IndexNow key: https://www.slidphilabs.com/6ad6371582d44dcdb023883f84035004.txt"
