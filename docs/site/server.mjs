@@ -94,6 +94,8 @@ const REWRITES = {
   "/specialists": "/specialist.html",
   "/specialists/": "/specialist.html",
   "/about": "/about.html",
+  "/benchmarks": "/benchmarks.html",
+  "/benchmarks/": "/benchmarks.html",
   "/about/": "/about.html",
   "/chamber": "/chamber.html",
   "/railway": "/railway.html",
