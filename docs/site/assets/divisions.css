@@ -88,3 +88,26 @@
   .frame { width:min(71%,150px); }
   .destination { font-size:clamp(14px,4vw,21px); }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .atrium { transition:opacity .32s ease .46s; }
+  .atrium .leaf { transition:transform .68s cubic-bezier(.25,.6,.26,1); }
+  .atrium .leaf svg { animation:seal-glow 5s ease-in-out infinite alternate; }
+  .atrium .frame::after { animation:floor-light 4s ease-in-out infinite alternate; transform-origin:top; }
+  .atrium .portal:nth-child(2) .frame::after { animation-delay:-2s; }
+  .atrium .portal:nth-child(2) .leaf svg { animation-delay:-3s; }
+  .atrium .frame { transition:transform .78s cubic-bezier(.4,0,.4,1); }
+  .atrium .frame::before { transition:filter .65s ease; }
+  .atrium .portal:is(:hover,:focus-visible,.entering) .frame::before { filter:brightness(1.45); }
+  .atrium .portal.entering .leaf {
+    transform:rotateY(calc(var(--swing) * 89deg));
+    transition:transform .66s cubic-bezier(.24,.52,.28,1);
+  }
+  .atrium .entering .frame { transform:scale(1.19); }
+  .atrium.departing { opacity:.22; }
+  .atrium .invitation, .atrium figure { animation:atrium-rise .8s .32s ease-out backwards; }
+  .atrium figure { animation-delay:.55s; }
+  @keyframes atrium-rise { from { opacity:0; transform:translateY(12px); } }
+  @keyframes seal-glow { to { filter:drop-shadow(0 0 12px currentColor); } }
+  @keyframes floor-light { from { opacity:.55; transform:scaleY(.82); } to { opacity:1; transform:scaleY(1.13); } }
+}

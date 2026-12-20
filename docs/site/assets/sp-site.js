@@ -33,3 +33,27 @@
   });
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 })();
+
+// Finish the door swing before following a normal same-tab link.
+(() => {
+  const hall = document.querySelector(".atrium");
+  if (!hall) return;
+  let timer;
+  const reset = () => {
+    clearTimeout(timer);
+    hall.classList.remove("departing");
+    hall.querySelector(".entering")?.classList.remove("entering");
+  };
+  window.addEventListener("pageshow", reset);
+  hall.addEventListener("click", event => {
+    const door = event.target.closest("a.portal");
+    if (!door || event.defaultPrevented || event.button || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey || door.target ||
+        door.hasAttribute("download") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    event.preventDefault();
+    if (hall.classList.contains("departing")) return;
+    door.classList.add("entering");
+    hall.classList.add("departing");
+    timer = setTimeout(() => location.assign(door.href), 800);
+  });
+})();
