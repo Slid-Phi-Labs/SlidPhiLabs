@@ -19,11 +19,19 @@ Chamber ($9/month | $99/year; 24-hour try; opening already-sealed blobs free for
 
 The production engine is private. A $199 OSS-support SKU is help, not a license, unless the invoice says otherwise.
 
-## Three lanes
+## Choose a licensing tier
 
-1. **Public demo / copyleft.** pulsar is GPL-3.0-or-later. CuNi is public. The zeros demo (all-zero data -> 8 bytes) is a public specialist on `POST /api/specialist`. You may run, study, and share those trees under their own licenses.
+- **Developer** — Study, modify and share published code under the license for that release. Businesses can use this tier when they meet those terms. For hosted tools, use the listed demo or trial where available.
+- **Commercial** — Choose a seat or metered plan for hosted use. For closed distribution beyond the public license, request a written grant covering your product and version. A subscription alone gives no embedding rights.
+- **Enterprise** — Ask about 10 or more seats, private deployment, support commitments or multi-product distribution. Availability, pricing and rights depend on the signed agreement.
 
-2. **Paid closed-source exception.** To ship pulsar or CuNi **inside a closed-source product**, you need a written exception. Pay the matching SKU; the invoice is the grant.
+This guide applies across the lab. Each release license, service agreement or written grant controls. Some products offer only a subset of these tiers. PSI is commercial-only. Private engines, credentials and customer data remain excluded.
+
+## Product-specific terms
+
+**Public demo / copyleft.** pulsar is GPL-3.0-or-later. CuNi is public. The zeros demo (all-zero data -> 8 bytes) is a public specialist on `POST /api/specialist`. You may run, study, and share those trees under their own licenses.
+
+**Paid closed-source exception.** To ship pulsar or CuNi **inside a closed-source product**, you need a written exception. Pay the matching SKU; the invoice is the grant.
 
    - pulsar exception: `$490 / year` | SKU `pulsar-exception` | https://www.slidphilabs.com/pay?sku=pulsar-exception
    - CuNi exception: `$490 / year` | SKU `cuni-exception` | https://www.slidphilabs.com/pay?sku=cuni-exception
@@ -34,7 +42,7 @@ Unified closed-use grant schedule for dual-licensed trees (TNSSRC, pulsar, CuNi,
 
    The public tree stays GPL / public. The exception is extra permission for one closed product, one year.
 
-3. **Access seat.** Chamber, Rider, Lab Pass, and related seats are **access**. You buy the right to use the product (or, for Chamber, to seal new JSON). You do not receive the production engine.
+**Access seat.** Chamber, Rider, Lab Pass, and related seats are **access**. You buy the right to use the product (or, for Chamber, to seal new JSON). You do not receive the production engine.
 
 ## What a pulsar exception grants
 
