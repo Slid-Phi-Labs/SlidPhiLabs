@@ -805,7 +805,7 @@
           "type": "url",
           "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
           "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
-          "contains": "The same source emits contracts for six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence — plus Solana and Solidity."
+          "contains": "The same source emits contracts for six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence \u2014 plus Solana and Solidity."
         }
       ]
     },
@@ -838,7 +838,7 @@
           "type": "url",
           "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/EXAMPLES.md",
           "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/docs/EXAMPLES.md",
-          "contains": "One `link` contract → Go server + Python / JS / Go clients."
+          "contains": "One `link` contract \u2192 Go server + Python / JS / Go clients."
         }
       ]
     },
@@ -1375,18 +1375,26 @@
       "nav": "",
       "title": "Slid Phi Labs | PCC Data Division and Agentic Ops",
       "description": "Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.",
-      "sections": [{
-        "type": "entrance",
-        "title": "{{lab.name}}",
-        "intro": "Choose a division",
-        "items": [
-          {"title": "PCC Data Division", "href": "/pcc-data"},
-          {"title": "Agentic Ops", "href": "/agentic-ops"}
-        ],
-        "body": "My goal for this lab is simple. When you trust us with your data, we should be able to give you every byte back. When you put an agent to work, you should decide what it can do, see what it did, and be able to stop it.",
-        "name": "Corey R. Ptaszenski",
-        "company": "Slid Phi Labs, Inc."
-      }]
+      "sections": [
+        {
+          "type": "entrance",
+          "title": "{{lab.name}}",
+          "intro": "Choose a division",
+          "items": [
+            {
+              "title": "PCC Data Division",
+              "href": "/pcc-data"
+            },
+            {
+              "title": "Agentic Ops",
+              "href": "/agentic-ops"
+            }
+          ],
+          "body": "My goal for this lab is simple. When you trust us with your data, we should be able to give you every byte back. When you put an agent to work, you should decide what it can do, see what it did, and be able to stop it.",
+          "name": "Corey R. Ptaszenski",
+          "company": "Slid Phi Labs, Inc."
+        }
+      ]
     },
     {
       "id": "ops",
@@ -1396,11 +1404,26 @@
       "title": "Agentic Ops | Slid Phi Labs",
       "description": "Explore Slid Code, Agent Rider Network and AgentHQ. Set limits, follow agent work and review receipts.",
       "links": [
-        {"label": "Projects", "href": "#projects"},
-        {"label": "Agent Rider Network", "href": "/explore/arn/"},
-        {"label": "AgentHQ", "href": "/explore/hq/"},
-        {"label": "PCC Data Division", "href": "/pcc-data"},
-        {"label": "About", "href": "/about"}
+        {
+          "label": "Projects",
+          "href": "#projects"
+        },
+        {
+          "label": "Agent Rider Network",
+          "href": "/explore/arn/"
+        },
+        {
+          "label": "AgentHQ",
+          "href": "/explore/hq/"
+        },
+        {
+          "label": "PCC Data Division",
+          "href": "/pcc-data"
+        },
+        {
+          "label": "About",
+          "href": "/about"
+        }
       ],
       "sections": [
         {
@@ -1409,8 +1432,15 @@
           "title": "You decide what an agent **can do.**",
           "lede": "Give an agent a task, set a spending limit and follow the work. When the task is over, use the receipts to check what happened.",
           "actions": [
-            {"href": "/explore/arn/", "label": "Explore Agent Rider Network"},
-            {"href": "#projects", "label": "Browse projects", "style": "ghost"}
+            {
+              "href": "/explore/arn/",
+              "label": "Explore Agent Rider Network"
+            },
+            {
+              "href": "#projects",
+              "label": "Browse projects",
+              "style": "ghost"
+            }
           ]
         },
         {
@@ -1418,9 +1448,27 @@
           "id": "projects",
           "title": "Tools for working with agents",
           "items": [
-            {"kicker": "Development", "title": "Slid Code", "body": "Work with a coding agent by voice or text. Start with the public edition and connect your own tools.", "href": "https://github.com/Slid-Phi-Labs/slid-code-public-edition", "cta": "Open the public repository"},
-            {"kicker": "Spending limits", "title": "Agent Rider Network", "body": "Set a budget before a run and review the receipts afterward.", "href": "/explore/arn/", "cta": "Explore the network"},
-            {"kicker": "Supervision", "title": "AgentHQ", "body": "Watch agents work in a shared room and follow the progress of a task.", "href": "/explore/hq/", "cta": "Explore AgentHQ"}
+            {
+              "kicker": "Development",
+              "title": "Slid Code",
+              "body": "Work with a coding agent by voice or text. Start with the public edition and connect your own tools.",
+              "href": "https://github.com/Slid-Phi-Labs/slid-code-public-edition",
+              "cta": "Open the public repository"
+            },
+            {
+              "kicker": "Spending limits",
+              "title": "Agent Rider Network",
+              "body": "Set a budget before a run and review the receipts afterward.",
+              "href": "/explore/arn/",
+              "cta": "Explore the network"
+            },
+            {
+              "kicker": "Supervision",
+              "title": "AgentHQ",
+              "body": "Watch agents work in a shared room and follow the progress of a task.",
+              "href": "/explore/hq/",
+              "cta": "Explore AgentHQ"
+            }
           ]
         },
         {
@@ -1439,12 +1487,30 @@
       "file": "pcc-data.html",
       "nav": "",
       "links": [
-        {"label": "Mosaic", "href": "/pcc/mosaic"},
-        {"label": "Telemetry", "href": "/telemetry"},
-        {"label": "Inference", "href": "/inference"},
-        {"label": "{{cuni.name}}", "href": "/cuni"},
-        {"label": "Agentic Ops", "href": "/agentic-ops"},
-        {"label": "About", "href": "/about"}
+        {
+          "label": "Mosaic",
+          "href": "/pcc/mosaic"
+        },
+        {
+          "label": "Telemetry",
+          "href": "/telemetry"
+        },
+        {
+          "label": "Inference",
+          "href": "/inference"
+        },
+        {
+          "label": "{{cuni.name}}",
+          "href": "/cuni"
+        },
+        {
+          "label": "Agentic Ops",
+          "href": "/agentic-ops"
+        },
+        {
+          "label": "About",
+          "href": "/about"
+        }
       ],
       "title": "PCC Data Division | Slid Phi Labs",
       "description": "Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.",
@@ -1512,7 +1578,7 @@
           "paragraphs": [
             "Telemetry is the stream of logs, metrics and events your systems write. Compression is how you keep that stream without losing any of it. {{mosaic.name}} is lossless, so a stored log comes back exactly as it was written.",
             "Inference is when a model runs and gives an answer. Models are made of data too, and so are the logs of what they did. Our view is that data you rely on should come back exact, and that is the thread that ties the three together.",
-            "[Read about telemetry](/telemetry) · [Read about inference](/inference)"
+            "[Read about telemetry](/telemetry) \u00b7 [Read about inference](/inference)"
           ]
         },
         {
@@ -1786,7 +1852,7 @@
           "paragraphs": [
             "Telemetry is the record of what systems did: logs, metrics and events. Compression keeps that record smaller, and {{mosaic.name}} keeps it exact, so what you restore is what went in.",
             "Inference adds model data to that picture. A model is stored as data, and the systems that run it write telemetry of their own. If that data comes back changed, the answers can change too. That is why we treat keeping data exact as the common thread.",
-            "[Read about telemetry](/telemetry) · [See how Mosaic works](/pcc/mosaic)"
+            "[Read about telemetry](/telemetry) \u00b7 [See how Mosaic works](/pcc/mosaic)"
           ]
         },
         {
@@ -2397,15 +2463,15 @@
       "why": "enwik8 Mosaic result has no public receipt yet"
     },
     {
-      "pattern": "5\\.2\\d*\\s*(:|x|×)\\s*1?",
+      "pattern": "5\\.2\\d*\\s*(:|x|\u00d7)\\s*1?",
       "why": "enwik8 ratio has no public receipt yet"
     },
     {
-      "pattern": "5\\.3\\s*(:|x|×)",
+      "pattern": "5\\.3\\s*(:|x|\u00d7)",
       "why": "enwik8 ratio has no public receipt yet"
     },
     {
-      "pattern": "\\b\\d+(\\.\\d+)?\\s?(%|×|:1\\b)",
+      "pattern": "\\b\\d+(\\.\\d+)?\\s?(%|\u00d7|:1\\b)",
       "why": "no ratio or percent savings claims until a real test on logs exists"
     },
     {
@@ -2472,7 +2538,8 @@
       "subs/gitdepot/index.html",
       "subs/psi/index.html",
       "welcome.html",
-      "x-oauth/callback/index.html"
+      "x-oauth/callback/index.html",
+      "benchmarks.html"
     ],
     "sitemap": [
       "explore/arn/index.html",
@@ -2487,7 +2554,8 @@
       "status.html",
       "claim.html",
       "hq.html",
-      "join.html"
+      "join.html",
+      "benchmarks.html"
     ]
   },
   "redirects": {

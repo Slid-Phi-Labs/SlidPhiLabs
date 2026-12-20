@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compression Benchmarks | Slid Phi Labs</title>
+<meta name="description" content="Measured lossless compression legal totals, exact roundtrip, with honest caveats. December 20, 2026.">
+<link rel="canonical" href="https://www.slidphilabs.com/benchmarks">
+<meta property="og:title" content="Compression Benchmarks | Slid Phi Labs"><meta property="og:url" content="https://www.slidphilabs.com/benchmarks">
+<meta name="theme-color" content="#111013"><link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/sp-site.css?v=1"><script defer src="/assets/sp-site.js?v=1"></script>
+<style>table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9em}th,td{border:1px solid #444;padding:.35em .5em;text-align:right}th:first-child,td:first-child{text-align:left}</style>
+</head><body class="sp-body"><main id="main"><section class="sp-hero"><div class="sp-wrap">
+<p class="sp-kicker">Benchmarks · December 20, 2026</p><h1>Smaller files. Every byte back. Measured.</h1>
+<p class="sp-lede">Legal total = archive + decompressor/model bundle. Roundtrip exact = decoded bytes identical to input (cmp + sha256). Speeds are MB/s encode/decode separately, single-thread VM, lanes ran in parallel so speeds are contended lower bounds; sizes and bits per byte are deterministic.</p>
+<p><strong>Honest scope:</strong> In our measured tests, Spotless and Mosaic legal totals beat the xz -9 archive-only reference on Canterbury, Calgary, E. coli DNA, synthetic JSON, and enwik8. That is not an official public leaderboard claim. On enwik8, cmix v21 (14,623,723 bytes legal) still leads us. On Silesia, xz -9 still beats every lab legal total measured. Canterbury/Calgary corpora are mirrors (primary site unavailable), JSON is synthetic. Ratio is real; Spotless/Mosaic speed (~0.03 MB/s) is far slower than xz.</p>
+<h2>Canterbury 2,810,784 B (mirror corpus, re-verify vs primary before canonical citation)</h2>
+<table>
+<tr><th>codec</th><th>archive</th><th>legal</th><th>bpb</th><th>enc/dec</th></tr>
+<tr><td>Mosaic</td><td>369,280</td><td>378,688</td><td>1.0778</td><td>0.037/0.039</td></tr>
+<tr><td>Spotless</td><td>350,661</td><td>386,021</td><td>1.0987</td><td>0.029/0.029 cpu</td></tr>
+<tr><td>TNSSRC</td><td>517,737</td><td>717,860</td><td>2.0432</td><td>1.02/6.89</td></tr>
+<tr><td>Sweet</td><td>693,135</td><td>719,449</td><td>2.0477</td><td>4.73/81.41</td></tr>
+<tr><td>Spotless-Fast</td><td>751,057</td><td>766,493</td><td>2.1816</td><td>0.86/0.71</td></tr>
+<tr><td>Mosaic-Fast</td><td>1,088,837</td><td>1,104,273</td><td>3.1430</td><td>7.01/14.27</td></tr>
+<tr><td>xz -9 reference (archive-only)</td><td>485,192</td><td>—</td><td>1.3809</td><td>0.60/27.57</td></tr>
+</table>
+<h2>Calgary 3,141,622 B (mirror)</h2>
+<table>
+<tr><th>codec</th><th>archive</th><th>legal</th><th>bpb</th><th>enc/dec</th></tr>
+<tr><td>Spotless</td><td>634,021</td><td>669,381</td><td>1.7045</td><td>0.028/0.027 cpu</td></tr>
+<tr><td>Mosaic</td><td>661,802</td><td>671,210</td><td>1.7092</td><td>0.032/0.032</td></tr>
+<tr><td>Sweet</td><td>992,436</td><td>1,018,750</td><td>2.5942</td><td>8.23/47.69</td></tr>
+<tr><td>TNSSRC</td><td>864,021</td><td>1,064,144</td><td>2.7098</td><td>0.58/1.68</td></tr>
+<tr><td>Spotless-Fast</td><td>1,110,382</td><td>1,125,818</td><td>2.8668</td><td>1.26/0.62</td></tr>
+<tr><td>Mosaic-Fast</td><td>1,409,107</td><td>1,424,543</td><td>3.6275</td><td>4.63/11.71</td></tr>
+<tr><td>xz -9 reference (archive-only)</td><td>821,356</td><td>—</td><td>2.0915</td><td>0.77/19.43</td></tr>
+</table>
+<h2>E. coli DNA 4,699,745 B</h2>
+<table>
+<tr><th>codec</th><th>archive</th><th>legal</th><th>bpb</th><th>enc/dec</th></tr>
+<tr><td>Spotless</td><td>1,122,308</td><td>1,157,668</td><td>1.9706</td><td>0.029/0.028 cpu</td></tr>
+<tr><td>Mosaic</td><td>1,166,446</td><td>1,175,854</td><td>2.0016</td><td>0.041/0.046</td></tr>
+<tr><td>TNSSRC</td><td>1,321,033</td><td>1,521,156</td><td>2.5893</td><td>0.39/1.33</td></tr>
+<tr><td>Sweet</td><td>1,525,121</td><td>1,551,435</td><td>2.6409</td><td>1.87/18.19</td></tr>
+<tr><td>Spotless-Fast</td><td>1,545,063</td><td>1,560,499</td><td>2.6563</td><td>0.48/0.29</td></tr>
+<tr><td>Mosaic-Fast</td><td>2,278,896</td><td>2,294,332</td><td>3.9055</td><td>3.57/5.41</td></tr>
+<tr><td>xz -9 reference (archive-only)</td><td>1,261,688</td><td>—</td><td>2.1477</td><td>0.54/30.55</td></tr>
+</table>
+<h2>JSON logs synthetic 10,000,066 B (synthetic, labeled)</h2>
+<table>
+<tr><th>codec</th><th>archive</th><th>legal</th><th>bpb</th><th>enc/dec</th></tr>
+<tr><td>Spotless</td><td>765,318</td><td>800,678</td><td>0.6405</td><td>0.030/0.030 cpu</td></tr>
+<tr><td>Mosaic</td><td>829,495</td><td>838,903</td><td>0.6711</td><td>0.029/0.029</td></tr>
+<tr><td>TNSSRC</td><td>985,150</td><td>1,185,273</td><td>0.9482</td><td>0.71/1.58</td></tr>
+<tr><td>Sweet</td><td>1,609,132</td><td>1,635,446</td><td>1.3083</td><td>6.19/49.11</td></tr>
+<tr><td>Spotless-Fast</td><td>1,690,961</td><td>1,706,397</td><td>1.3651</td><td>0.72/0.40</td></tr>
+<tr><td>Mosaic-Fast</td><td>2,549,763</td><td>2,565,199</td><td>2.0521</td><td>9.01/14.32</td></tr>
+<tr><td>bzip2 -9 reference (archive-only, best ref)</td><td>1,044,775</td><td>—</td><td>0.8358</td><td>3.46/17.01</td></tr>
+</table>
+<h2>enwik8 100,000,000 B</h2>
+<p>Prior measured legal (Dec 20): cmix v21 reference 14,623,723 (1.170) < Spotless 17,506,774 (1.401, 0.0057/0.0060) < Mosaic 17,750,005 (1.420) < QAT int4 19,865,968 < CMX 20,849,702 < small int8 21,028,129. Today lane A: TNSSRC legal 24,736,951 (1.9790, 0.30/1.11), Sweet 34,015,140 (2.7212, 1.79/27.03), Spotless-Fast 38,719,967, Mosaic-Fast 50,217,250. xz -9 archive-only 24,865,244 (0.48/26.68). Note TNSSRC/Sweet today differ from prior enwik8 legal figures (24,612,114 / 33,009,375) — different config/bundle accounting; both recorded, do not merge.</p>
+<h2>Silesia 211,938,580 B</h2>
+<p>TNSSRC legal 52,018,442 (1.9635, 0.45/3.07) today single-config; prior parallel packed archive 50,980,236 at 22.9/25.1 on c7i box. Sweet legal 64,308,305 (2.4274, 2.77/32.10), Spotless-Fast 73,231,004, Mosaic-Fast 89,355,405 (14.65/25.04). Spotless/Mosaic Silesia unmeasured (multi-hour at ~0.03 MB/s). xz -9 archive-only 48,755,320 (0.58/15.38) — beats every lab Silesia legal today.</p>
+<h2>MN1-T telemetry (legal now measured; bundle 15,920 B; tests 78/78)</h2>
+<p>Appliances 2,210,320 B: edge legal 331,953 (1.2015, 7.68/16.76), archive-config 357,679. Beijing PM2.5 1,169,196: edge 146,839 (1.0047, 6.03/10.88), archive 157,436. Gas Drift 921,600: legal 495,773 (4.3036, ~4.3/4.4). CALCE 965,616: edge 50,640 (0.4195, 40.20/66.24), archive 47,383 (0.3926, 16.16/49.40). All exact; archive sizes reproduce Dec 17 exactly.</p>
+<h2>Honest read</h2>
+<p>Spotless/Mosaic legal totals beat xz -9 archive-only on Canterbury, Calgary, DNA, JSON, and enwik8 — ratio is real, speed is not: ~0.03 MB/s vs xz 0.48-0.77 enc and 15-31 dec. Fast lanes lose ratio to references. Silesia: xz still wins. Canterbury/Calgary corpora are mirrors (primary 503), JSON synthetic — re-verify before canonical public citation. Nothing published; held for Corey's tap.</p>
+<p>Contact: <a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a> · <a href="/">Slid Phi Labs</a></p>
+</div></section></main></body></html>
