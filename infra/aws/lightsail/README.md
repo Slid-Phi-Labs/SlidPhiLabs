@@ -37,15 +37,21 @@ because the app trusts that header first and nothing off Fly sets it.
 
 ## Steps (each needs an explicit yes from the owner)
 
-1. Create the instance in AWS account 669958787203, us-east-1, Ubuntu 24.04,
-   4 GB plan. Attach a static IP. Open ports 22, 80, 443.
+Target (owner's pick, Dec 19): the existing `slidphilabs-web` server in AWS
+account ending 9255 (us-east-1, 4 GB, static IP 34.205.59.32, ports 22/80/443
+open). A second server, `slidphilabs-apps` (52.206.165.222), also exists.
+Both were made Dec 15; what runs on them must be checked before step 2.
+
+1. Log in (Lightsail's short-lived SSH key) and record what already runs.
 2. Run `bootstrap.sh` as root. Copy this folder's files to `/srv/slidphilabs`.
 3. Write `site.env` (NAME=value lines) for the names `fly secrets list -a spl-slidphilabs` shows; `site.env.names` lists the ones the code reads.
 4. Add repo secrets `LIGHTSAIL_HOST`, `LIGHTSAIL_SSH_KEY`, `LIGHTSAIL_KNOWN_HOSTS`,
    `GHCR_READ_USER`, `GHCR_READ_TOKEN` (read:packages only).
 5. Run the "Deploy Slid Phi Labs to AWS Lightsail" workflow by hand.
-6. Get the data off Fly. The live volume `vol_vdepm3q5g0m569x4` sits on an
-   unreachable host, so restore from a snapshot:
+6. Get the data off Fly. Saved Dec 17 on two Fly volumes that don't expire:
+   `spl_auth_rescue` (from the Dec 16 snapshot) and `spl_auth_dec12`.
+   `copy-data-from-fly.sh` streams one to the server and restores it.
+   Manual version, from a snapshot:
    ```
    fly volumes snapshots list vol_vdepm3q5g0m569x4
    fly volumes create spl_auth_restore --snapshot-id <newest id> -s <size> -a spl-slidphilabs -r iad
