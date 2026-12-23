@@ -128,7 +128,7 @@ export const PRODUCT_CATALOG = {
     stripe: "https://www.slidphilabs.com/pay?sku=psi-meter",
     kind: "psi",
     list: true,
-    blurb: "Lead memory/meter seat. $79/seat/month ($790/yr) includes 500 sessions + 50M tokens saved/mo. PERsiST usage $0.25/session + $1.00 per 1M tokens saved beyond included; free 5,000 folded tokens/day.",
+    blurb: "Lead memory/meter seat. $79/seat/month ($790/yr) includes 500 sessions + 50M tokens saved/mo. PERsiST usage $0.25/session + $1.00 per 1M tokens saved beyond included; free 5,000 tokens/day written to memory.",
     meter: { unit: "sessions + tokens saved", included_sessions: 500, included_tokens_saved: 50000000, alert_fraction: 0.8 },
   },
   "psi-org": {

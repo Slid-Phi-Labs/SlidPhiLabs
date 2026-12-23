@@ -17,7 +17,7 @@ Scout = Dial A / PCC via `lb pcc`, then Sniper = TNSSRC `npcc`. Honest labels - 
 | Seat | How to point at it | Role |
 |------|--------------------|------|
 | scout | `bin/scout-dial-a` (or `OHD_SCOUT`); needs `lb` via `SCOUT_LB` / `LB` / PATH | Dial A / PCC |
-| sniper | `npcc` on PATH, or `OHD_SNIPER` / `SNIPER_BIN` | TNSSRC E tip **43,724,575** ([tnssrc](https://github.com/ceedot-rock/tnssrc)) |
+| sniper | `npcc` on PATH, or `OHD_SNIPER` / `SNIPER_BIN` | TNSSRC E tip **43,724,575 (withdrawn 2026-11-26, history only)** ([tnssrc](https://github.com/ceedot-rock/tnssrc)) |
 
 Private seat binaries are **not** shipped in this tree. Build or install them yourself.
 

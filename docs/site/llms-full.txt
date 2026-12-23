@@ -14,12 +14,12 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - [Telemetry | PCC: Mosaic | Slid Phi Labs](https://www.slidphilabs.com/telemetry): Logs, traces and metrics pile up fast. PCC: Mosaic is lossless, so a compressed log restores to the exact original. No savings claims until we test real logs.
 - [Inference | Slid Phi Labs](https://www.slidphilabs.com/inference): How inference connects to compression and telemetry at Slid Phi Labs. What we can prove today, and what we are still working on.
 - [CuNi and Chamber | Slid Phi Labs](https://www.slidphilabs.com/cuni): CuNi is a programming language: one program behaves exactly the same on every target it builds for, or it refuses to build. See everything it can do, plus Chamber, which locks a JSON secret with two keys.
-- [Pricing | Slid Phi Labs](https://www.slidphilabs.com/pricing): The free 24-hour try opens Chamber. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is free. Chamber is $9 a month or $99 a year. Every price links to its source.
+- [Pricing | Slid Phi Labs](https://www.slidphilabs.com/pricing): The free 24-hour try opens Chamber. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is trial; hosted calls metered. Chamber is $9 a month or $99 a year. Every price links to its source.
 - [App & Program Store | Slid Phi Labs](https://www.slidphilabs.com/store): Programs and apps from Slid Phi Labs that are for sale. Buy one outright, license it, or take it over. Email us for a price, or tell us what you need and we will build it.
 - [About | Slid Phi Labs](https://www.slidphilabs.com/about): Slid Phi Labs is Corey Ptaszenski's lab in Cherry Hill, New Jersey. We work on lossless compression, telemetry and inference, with CuNi as our second product.
 - [Sources | Slid Phi Labs](https://www.slidphilabs.com/sources): Every number and claim on the Slid Phi Labs site, and where each one comes from.
 - [Ask the guide | Slid Phi Labs](https://www.slidphilabs.com/explore/slid-llm/): The Slid Phi Labs product guide answers questions about PCC: Mosaic, CuNi and Chamber. It's free and needs no sign-in.
-- [Try Chamber free for 24 hours | Slid Phi Labs](https://www.slidphilabs.com/box): Start a free 24-hour try of Chamber in your browser. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is always free.
+- [Try Chamber free for 24 hours | Slid Phi Labs](https://www.slidphilabs.com/box): Start a free 24-hour try of Chamber in your browser. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is always trial; hosted calls metered.
 - [Privacy | Slid Phi Labs](https://www.slidphilabs.com/privacy): What Slid Phi Labs collects, what we never see, and how to get your records deleted.
 - [Terms | Slid Phi Labs](https://www.slidphilabs.com/terms): The terms that cover the metered APIs, playgrounds, and products on the Slid Phi Labs site.
 - [Refund policy | Slid Phi Labs](https://www.slidphilabs.com/refund-policy): How refunds work for payments made through the Slid Phi Labs x402 endpoints.
@@ -59,7 +59,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - cuni.source_url: https://github.com/Slid-Phi-Labs/cuni (proof: https://github.com/Slid-Phi-Labs/cuni)
 - cuni.license: AGPL-3.0-or-later, or a commercial grant (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt)
 - cuni.studio_url: https://spl-cuni-studio.fly.dev/ (proof: https://spl-cuni-studio.fly.dev/)
-- cuni.studio_price: free (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
+- cuni.studio_price: trial; hosted calls metered (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - cuni.closed_price: $490 a year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - chamber.name: Chamber (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - chamber.open_rule: Opening a sealed file takes both keys and costs nothing extra. (proof: https://github.com/Slid-Phi-Labs/json-chamber-mcp)
@@ -91,7 +91,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - cuni.seats: 45 (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
 - cuni.lowerings: 5 (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
 - cuni.onchain_profiles: 3 (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
-- cuni.chains: six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence, plus Solana and Solidity (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
+- cuni.chains: eight chains: ink!, Move, Vyper, Cairo, Clarity, Cadence, plus Solana and Solidity (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
 - cuni.time: time (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
 - cuni.run: cuni run (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md)
 - cuni.link: link (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/EXAMPLES.md)
@@ -105,6 +105,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - inference.mlparity_note: integer arithmetic only (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/examples/proof-mlparity/README.md)
 - psi.name: PSI (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/persist.html)
 - psi.url: /persist (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/persist.html)
+- compression.tiers: Tier 1 $0.25/GB after 1 GB free, or $25/month Pro. Tier 2 $15,000-$50,000/year plus per-TB. Tier 3 $100,000-$500,000+ plus 1-3 percent. (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/licensing.json)
 
 ## App & Program Store
 - Agent Rider: Gives an AI agent a signed name, so a receipt shows which agent did the work. https://www.slidphilabs.com/explore/rider/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
@@ -272,7 +273,7 @@ The dec type does decimal math without floating point, so money does not drift.
 Exact time
 The time type keeps time as whole seconds, in UTC only.
 Blockchain contracts
-The same source emits contracts for six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence, plus Solana and Solidity.
+The same source emits contracts for eight chains: ink!, Move, Vyper, Cairo, Clarity, Cadence, plus Solana and Solidity.
 link
 One contract that becomes a Go server plus Python, JavaScript and Go clients that agree with it.
 Java and SQL seats
@@ -282,7 +283,7 @@ Built-in tools for JSON, time, strings and SHA-256 hashing, each specified byte 
 Signed receipts log
 cuni-transparency keeps an append-only log of signed exactness receipts.
 CuNi Studio
-A free playground in your browser that runs the exactness check, with Agent mode, Notelog and Critic Book.
+A trial; hosted calls metered playground in your browser that runs the exactness check, with Agent mode, Notelog and Critic Book.
 Worked proofs
 Each of these is a working example with a check you can run yourself.
 Cross-chain escrow
@@ -298,7 +299,7 @@ One escrow rule compiled into a Solana program, with its logic checked against t
 Compressor rules
 CuNi versions of PCC compression rules that encode and decode, checked across the catalog.
 Get it
-The current release is 0.10.2. CuNi Studio is free to use in your browser.
+The current release is 0.10.2. CuNi Studio is trial; hosted calls metered to use in your browser.
 CuNi is open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year.
 cargo install cuni
 Chamber
@@ -313,9 +314,9 @@ Start free. Pay when it earns it.
 Every price on this page comes from our price file, and each one links to its source. The free 24-hour try opens Chamber.
 PCC: Mosaic
 Email us to try it
-Want to try it on your data? Email us. The free 24-hour try opens Chamber for now, not Mosaic.
+Want to try it on your data? Email us. Compression tiers: Tier 1 $0.25/GB after 1 GB free, or $25/month Pro. Tier 2 $15,000-$50,000/year plus per-TB. Tier 3 $100,000-$500,000+ plus 1-3 percent.
 CuNi
-Studio is free
+Studio is trial; hosted calls metered
 Open source under AGPL-3.0-or-later, or a commercial grant. A closed-app license is $490 a year.
 Chamber
 $9 a month or $99 a year
@@ -330,6 +331,8 @@ Agent payments
 App & Program Store
 Programs and apps for sale
 These are programs and apps we built that aren't our main focus now. They're for sale. You can buy one outright, license it, or take it over. Email corey@slidphilabs.com for a price.
+Agent Rider enforcement
+Enforcement is ON and fail-closed on the AWS/public-hostname deployment (unauthenticated spend is refused); the canonical agentrider.fly.dev hostname still runs with enforcement OFF.
 Agent Rider: Gives an AI agent a signed name, so a receipt shows which agent did the work.
 Agent Rider Network: Set a spending limit, run an agent, and inspect its receipts.
 AgentHQ: Watch the agents while they work.
@@ -374,7 +377,7 @@ The Slid Phi Labs product guide answers questions about PCC: Mosaic, CuNi and Ch
 ### Try Chamber free for 24 hours | Slid Phi Labs (https://www.slidphilabs.com/box)
 Free try
 Try Chamber free for 24 hours
-Start the try on this page. It opens a one-day window in this browser for Chamber only, for now. Want to try PCC: Mosaic on your data? Email corey@slidphilabs.com. CuNi Studio is always free and doesn't need a try.
+Start the try on this page. It opens a one-day window in this browser for Chamber only, for now. Want to try PCC: Mosaic on your data? Email corey@slidphilabs.com. CuNi Studio is always trial; hosted calls metered and doesn't need a try.
 PCC: Mosaic
 A lossless compressor. Want to try it on your data? Email us.
 Chamber

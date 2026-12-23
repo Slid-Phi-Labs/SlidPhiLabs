@@ -31,7 +31,7 @@ const STANDING = [
   { sku: "cuni-exception", name: "CuNi | closed-app grant", usd: "490", kind: "exception", blurb: "Unified grant $490/app/year: ship CuNi inside one closed product for one year. Not the compressor." },
   { sku: "chamber-month", name: "Chamber | monthly cloak license", usd: "9", kind: "chamber", blurb: "License to seal new JSON for 30 days. 24-hour try. Open already-sealed blobs with both keys; opening is free forever." },
   { sku: "chamber-year", name: "Chamber | annual cloak license", usd: "99", kind: "chamber", blurb: "License to seal new JSON for a year. Stored secrets do not expire." },
-  { sku: "psi-meter", name: "PSI | Meter seat", usd: "79", kind: "psi", blurb: "Lead memory/meter seat. $79/seat/month or $790/year. Includes 500 sessions + 50M tokens saved/mo. PERsiST usage $0.25/session + $1.00 per 1M tokens saved beyond included; free 5,000 folded tokens/day." },
+  { sku: "psi-meter", name: "PSI | Meter seat", usd: "79", kind: "psi", blurb: "Lead memory/meter seat. $79/seat/month or $790/year. Includes 500 sessions + 50M tokens saved/mo. PERsiST usage $0.25/session + $1.00 per 1M tokens saved beyond included; free 5,000 tokens/day written to memory." },
   { sku: "psi-meter-year", name: "PSI | Meter seat | annual", usd: "790", kind: "psi", blurb: "Year of PSI Meter. Same included sessions + tokens saved as monthly." },
   { sku: "psi-org", name: "PSI | Org", usd: "199", kind: "psi", blurb: "PSI Org seat at $199/month. Spend log + org controls." },
   { sku: "psi-embed-grant", name: "PSI | Embed grant", usd: "990", kind: "psi", blurb: "PSI Embed $990/product/year for shipped code. Commercial-only." },

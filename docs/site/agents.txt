@@ -14,7 +14,7 @@ Contact: corey@slidphilabs.com
 - Inference | Slid Phi Labs: https://www.slidphilabs.com/inference - How inference connects to compression and telemetry at Slid Phi Labs. What we can prove today, and what we are still working on.
 - CuNi and Chamber | Slid Phi Labs: https://www.slidphilabs.com/cuni - CuNi is a programming language: one program behaves exactly the same on every target it builds for, or it refuses to build. See everything it can do, plus Chamber, which locks a JSON secret with two keys.
 - App & Program Store | Slid Phi Labs: https://www.slidphilabs.com/store - Programs and apps from Slid Phi Labs that are for sale. Buy one outright, license it, or take it over. Email us for a price, or tell us what you need and we will build it.
-- Pricing | Slid Phi Labs: https://www.slidphilabs.com/pricing - The free 24-hour try opens Chamber. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is free. Chamber is $9 a month or $99 a year. Every price links to its source.
+- Pricing | Slid Phi Labs: https://www.slidphilabs.com/pricing - The free 24-hour try opens Chamber. Want to try PCC: Mosaic on your data? Email us. CuNi Studio is trial; hosted calls metered. Chamber is $9 a month or $99 a year. Every price links to its source.
 - Free try (opens Chamber): https://www.slidphilabs.com/box
 
 ## Agent payments

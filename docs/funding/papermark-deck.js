@@ -99,7 +99,7 @@ async function main() {
       x: 7.15, y: 3.4, w: 5.2, h: 1.0,
       fontFace: "Calibri", fontSize: 18, color: C.mute, margin: 0,
     });
-    s.addText("Five of our sessions.  787.7M input.  6.35M output.  124:1.  Longest session: 288.8M of 304.3M input tokens cache-served, 94%.", {
+    s.addText("Five of our sessions.  787.7M input.  6.35M output.  cache-served ratio withdrawn pending re-proof.  Longest session: 288.8M of 304.3M input tokens cache-served, 94%.", {
       x: 0.5, y: 5.15, w: 12.3, h: 0.7,
       fontFace: "Calibri", fontSize: 16, color: C.ink, margin: 0,
     });
@@ -304,9 +304,9 @@ async function main() {
       });
     });
     const rows = [
-      ["PCC", "Everyday files", "51,498,645. 12/12 restored."],
-      ["pulsar", "GPLv3 binary you run", "55,745,438. Beats gzip-9. Loses to xz."],
-      ["TNSSRC", "Local rows, AGPL", "43,724,575. 12/12 decode and SHA-256."],
+      ["PCC", "Everyday files", "Silesia total withdrawn 2026-11-26 pending re-proof. 12/12 restored."],
+      ["pulsar", "GPLv3 binary you run", "Silesia total withdrawn 2026-11-26 pending re-proof. Beats gzip-9. Loses to xz."],
+      ["TNSSRC", "Local rows, AGPL", "Silesia total withdrawn 2026-11-26 pending re-proof. 12/12 decode and SHA-256."],
       ["TRUSTREAM", "Live logs", "4 KiB tiles. Quiet tiles shrink. The stream returns."],
       ["TRU8", "Zeros", "A million zeros round-trip to 8 bytes."],
       ["champ", "Scoreboard lane", "50,541,135. 12/12 restored."],

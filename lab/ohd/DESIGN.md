@@ -14,7 +14,7 @@
 2. **Smallest DECODE_OK wins** - race every available seat; keep the shortest blob that passed the gate. Ties go to `scout`. `OHD_PICK=first` restores v0 first-win.
 3. **No soft-route** - every winning path must pass the DECODE gate; no "looks smaller so ship it." A DECODE_OK blob that does not shrink vs raw is dropped.
 4. **Honest labels** - never claim Fast for Sniper; seat id in the frame is the truth.
-5. **Don't wait on under-40** - Sniper tip already **43,724,575** (TNSSRC E stacked). That number is Sniper alone, not an OHD output. Do not print it as the PCC product row.
+5. **Don't wait on under-40** - Sniper tip already **43,724,575 (withdrawn 2026-11-26, history only)** (TNSSRC E stacked). That number is Sniper alone, not an OHD output. Do not print it as the PCC product row.
 6. **Genes only** - host gzip / xz / brotli are opponents, not seats. Do not substitute them for a missing Scout binary.
 7. **Router does not compress** - seats-are-jobs (see OmniWave prior art). Packer does not parse.
 8. **Sniper is capped on the host path** - default `OHD_SNIPER_MAX_BYTES=4194304` and `OHD_SNIPER_TIMEOUT_SEC=30`. `OHD_SNIPER_FORCE=1` ignores the size cap. Scout timeout is `OHD_SCOUT_TIMEOUT_SEC` (default 30).
@@ -59,7 +59,7 @@ Peek may **order** or **skip** seats; it never picks a winner without DECODE_OK.
 | Seat id | Role | Binary / status | Claim |
 |---------|------|-----------------|-------|
 | `scout` | Dial A / PCC (`lb pcc`) | **UNPARKED** - `bin/scout-dial-a` (env -> `lb`; override with `OHD_SCOUT` / `SCOUT_LB`) | Fast when Scout wins DECODE_OK |
-| `sniper` | TNSSRC E stacked | `npcc` on PATH, or `OHD_SNIPER` / `SNIPER_BIN` | Sniper - **not** Fast; tip **43,724,575** ([tnssrc](https://github.com/ceedot-rock/tnssrc) `b5d2a88`) |
+| `sniper` | TNSSRC E stacked | `npcc` on PATH, or `OHD_SNIPER` / `SNIPER_BIN` | Sniper - **not** Fast; tip **43,724,575 (withdrawn 2026-11-26, history only)** ([tnssrc](https://github.com/ceedot-rock/tnssrc) `b5d2a88`) |
 
 CLI contract (Sniper):
 
@@ -152,7 +152,7 @@ POST /v1/decompress body: OHD1 frame -> 200 + raw octets
 - Do not publish private engine guts beyond seat names.
 - No Fast claim for Sniper.
 - No host gzip/xz/brotli as gene substitutes.
-- Do not print 43,724,575 as the PCC product number. That lock is Sniper alone.
+- Do not print 43,724,575 (withdrawn 2026-11-26, history only) as the PCC product number. That lock is Sniper alone.
 - Do not rename the paid SKU. PCC stays the storefront.
 
 ---

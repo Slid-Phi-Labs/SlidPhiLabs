@@ -17,9 +17,10 @@
   },
   "totals": {
     "pulsar": {
-      "packed_bytes": 55745438,
+      "packed_bytes": null,
       "decode_ok": 12,
-      "n": 12
+      "n": 12,
+      "status": "withdrawn 2026-11-26 pending re-proof; no verified total is stated"
     },
     "pcc": {
       "packed_bytes": null,
@@ -421,7 +422,6 @@
     }
   },
   "mahoney_lines": [
-    "55745438   2834 18110  2596  1764  2950  2844  1331  4699  5150  8678  4307   478  pulsar",
     "50541135   2738 15027  2537  1582  2670  2761  1217  4141  4992  8169  4260   443  champ"
   ],
   "oscb": "https://mattmahoney.net/dc/silesia.html"

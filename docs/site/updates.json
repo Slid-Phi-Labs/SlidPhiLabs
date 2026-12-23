@@ -40,7 +40,7 @@
       "date": "2026-09-11",
       "type": "product",
       "title": "CuNi 0.1.9 \u2014 119 languages, same stdout or refuse",
-      "body": "cuni check emit+runs the 119-language catalog. Native seats: Python, Go, JavaScript, TypeScript, C, C++, Rust. Other ids emit+run via Python lowering. Studio is free. Closed-app exception $490/year.",
+      "body": "cuni check emit+runs the 119-language catalog. Native seats: Python, Go, JavaScript, TypeScript, C, C++, Rust. Other ids emit+run via Python lowering. Studio trial in your browser; hosted calls metered, every call costs something except trial usage. Closed-app exception $490/year.",
       "href": "https://www.slidphilabs.com/cuni",
       "href_label": "CuNi",
       "tags": [
@@ -70,7 +70,7 @@
       "date": "2026-09-09",
       "type": "product",
       "title": "CuNi 0.1.8 \u2014 write once, print many languages",
-      "body": "CuNi now emits a catalog of coding languages from one source. Python, Go, and JavaScript still have to print the same thing, or the compiler refuses. Studio is free. Closed-app exception $490/year.",
+      "body": "CuNi now emits a catalog of coding languages from one source. Python, Go, and JavaScript still have to print the same thing, or the compiler refuses. Studio trial in your browser; hosted calls metered, every call costs something except trial usage. Closed-app exception $490/year.",
       "href": "https://www.slidphilabs.com/cuni",
       "href_label": "CuNi",
       "tags": [
