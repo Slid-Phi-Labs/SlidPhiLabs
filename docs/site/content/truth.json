@@ -385,13 +385,13 @@
       ]
     },
     "cuni.studio_price": {
-      "value": "free",
+      "value": "trial; hosted calls metered",
       "proof": [
         {
           "type": "repo-json",
           "path": "docs/site/pricing.json",
           "pointer": "/products/cuni/studio",
-          "equals": 0
+          "equals": "trial; hosted calls metered"
         }
       ]
     },
@@ -799,13 +799,13 @@
       ]
     },
     "cuni.chains": {
-      "value": "six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence, plus Solana and Solidity",
+      "value": "eight chains: ink!, Move, Vyper, Cairo, Clarity, Cadence, plus Solana and Solidity",
       "proof": [
         {
           "type": "url",
           "url": "https://github.com/Slid-Phi-Labs/cuni/blob/master/ABOUT.md",
           "raw": "https://raw.githubusercontent.com/Slid-Phi-Labs/cuni/master/ABOUT.md",
-          "contains": "The same source emits contracts for six chains: ink!, Move, Vyper, Cairo, Clarity, Cadence \u2014 plus Solana and Solidity."
+          "contains": "The same source emits contracts for eight chains: ink!, Move, Vyper, Cairo, Clarity, Cadence \u2014 plus Solana and Solidity."
         }
       ]
     },
@@ -963,6 +963,16 @@
           "type": "repo-file",
           "path": "docs/site/persist.html",
           "contains": "PSi | memory and meter"
+        }
+      ]
+    },
+    "compression.tiers": {
+      "value": "Tier 1 $0.25/GB after 1 GB free, or $25/month Pro. Tier 2 $15,000-$50,000/year plus per-TB. Tier 3 $100,000-$500,000+ plus 1-3 percent.",
+      "proof": [
+        {
+          "type": "repo-file",
+          "path": "docs/site/licensing.json",
+          "contains": "compression_tiers"
         }
       ]
     }
@@ -2045,7 +2055,7 @@
             {
               "name": "{{mosaic.name}}",
               "price": "Email us to try it",
-              "body": "Want to try it on your data? Email us. The free {{try.hours}}-hour try opens {{try.opens}} for now, not Mosaic.",
+              "body": "Want to try it on your data? Email us. Compression tiers: {{compression.tiers}}",
               "actions": [
                 {
                   "label": "Email us",
@@ -2124,6 +2134,11 @@
           "kicker": "{{store.name}}",
           "title": "Programs and apps for sale",
           "lede": "These are programs and apps we built that aren't our main focus now. They're {{projects.status}}. You can buy one outright, license it, or take it over. Email [{{contact.email}}](mailto:{{contact.email}}) for a price."
+        },
+        {
+          "type": "notice",
+          "title": "Agent Rider enforcement",
+          "text": "Enforcement is ON and fail-closed on the AWS/public-hostname deployment (unauthenticated spend is refused); the canonical agentrider.fly.dev hostname still runs with enforcement OFF."
         },
         {
           "type": "projects"

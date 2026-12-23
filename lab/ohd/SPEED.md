@@ -3,7 +3,7 @@
 Locked: first DECODE_OK wins. Never claim Fast for Sniper.
 PCCX Op 13/14 do **not** beat current Sniper on Silesia (sao 4.21M vs E 3.66M).
 
-## Where the bytes are (Sniper E tip 43,724,575)
+## Where the bytes are (Sniper E tip 43,724,575 (withdrawn 2026-11-26, history only))
 
 | file | raw | E packed | % raw | next lever |
 |---|---:|---:|---:|---|
@@ -20,7 +20,7 @@ PCCX Op 13/14 do **not** beat current Sniper on Silesia (sao 4.21M vs E 3.66M).
 | mr | 9,970,564 | 2,111,392 | 21.2 | MRIMG |
 | reymont | 6,627,202 | 1,096,419 | 16.5 | leave |
 
-Scout official line is still **pcc-0.12.1 = 51,498,645**. Do not retag from a mixer pass.
+Scout official line is still **pcc-0.12.1 = 51,498,645 (withdrawn 2026-11-26, history only)**. Do not retag from a mixer pass.
 
 ## Faster Scout (Dial A)
 
@@ -88,4 +88,4 @@ SCOUT_PROFILE=quality ./bin/scout-dial-a c testdata/hello.txt /tmp/h2.pcc
 ```
 
 Silesia: do not publish a new official PCC line from Fast profile.
-Sniper: any race prune must keep VERIFY.json 12/12 and packed ≤ 43,724,575.
+Sniper: any race prune must keep VERIFY.json 12/12 and packed ≤ 43,724,575 (withdrawn 2026-11-26, history only).

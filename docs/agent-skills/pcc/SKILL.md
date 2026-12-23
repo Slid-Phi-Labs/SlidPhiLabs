@@ -24,8 +24,8 @@ PCC: Mosaic, lossless compression codec and research from Slid Phi Labs.
 
 | Program | Packed |
 |---------|-------:|
-| pulsar 2.5.0 | 55,745,438 |
-| PCC pcc-0.12.1 | 51,498,645 |
+| pulsar 2.5.0 | Silesia total withdrawn 2026-11-26 pending re-proof |
+| PCC pcc-0.12.1 | Silesia total withdrawn 2026-11-26 pending re-proof |
 | gzip-9 | 67,631,990 |
 | bzip2-9 | 54,506,769 |
 

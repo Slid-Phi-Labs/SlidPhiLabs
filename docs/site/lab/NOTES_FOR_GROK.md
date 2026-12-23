@@ -28,7 +28,7 @@ Chamber $9/$99. Rider Solo $12, Team $49, Fleet $199. Warrant $8/$80. CuNi Studi
 
 Official Silesia 12 (211,938,580, DECODE_OK):
 - PCC: disputed figure withdrawn, do not cite
-- pulsar 2.5.0 **55,745,438**
+- pulsar 2.5.0 **Silesia total withdrawn 2026-11-26 pending re-proof**
 - gzip-9 67,631,990
 - bzip2-9 54,506,769
 - xz-6 still ahead (~49.4M)

@@ -1,7 +1,7 @@
 # PERsiST - LLM prompt pack (beta)
 
 Persistent memory: psi + spl-heart engine (LZMA-9 + PCC-CAE) + Warrant gate
-+ CuNi receipts. Free: first 5,000 tokens/day folded, no plan. PERsiST
++ CuNi receipts. Free: first 5,000 tokens/day written to memory, no plan. PERsiST
 usage is on sale: $0.25/session + $1.00 per 1M tokens saved. For metering LLM
 spend today: PSI Meter $79/seat/month ($790/year, sku `psi-meter`) or PSI
 Org $199/month (sku `psi-org`). Embed $990/product/year (sku `psi-embed-grant`).

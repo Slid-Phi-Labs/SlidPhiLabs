@@ -188,7 +188,7 @@ PCC law maps onto that: parse = find repeats; encode = one gene; pack = magics; 
 
 ### 5.2 pulsar 2.5.0 (public OSCB toy)
 
-**Is:** BWT + MTF + rANS. Matt lists **55,745,438**. Lab toy. Knows **text-ish / BWT-friendly**. Beats gzip-9 12/12. Loses to bzip2 (~1.24 M) and xz-6 (~6.3 M), mostly mozilla.
+**Is:** BWT + MTF + rANS. Matt lists **Silesia total withdrawn 2026-11-26 pending re-proof**. Lab toy. Knows **text-ish / BWT-friendly**. Beats gzip-9 12/12. Loses to bzip2 (~1.24 M) and xz-6 (~6.3 M), mostly mozilla.
 
 **Miss:** not NCA. BWT does not want a cellular automaton in the middle of the transform. If you add "smart," add **better predictors after BWT** (PAQ-land) or **don't** - keep it the fast OSCB gene.
 

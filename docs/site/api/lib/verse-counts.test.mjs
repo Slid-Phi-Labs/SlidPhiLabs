@@ -22,7 +22,7 @@ test("withdrawn Silesia totals are nulled in the ledger", () => {
   assert.equal(ledger.totals.pcc.packed_bytes, null);
   assert.match(ledger.totals.tnssrc.status, /withdrawn/);
   assert.match(ledger.totals.pcc.status, /withdrawn/);
-  assert.equal(ledger.totals.pulsar.packed_bytes, 55745438);
+  assert.equal(ledger.totals.pulsar.packed_bytes, null); // withdrawn 2026-11-26
   assert.equal(ledger.totals.champ.packed_bytes, 50541135);
   for (const [engine, t] of Object.entries(ledger.totals)) {
     if (typeof t.packed_bytes === "number") assert.equal(t.decode_ok, 12, engine);

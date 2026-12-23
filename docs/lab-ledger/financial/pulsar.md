@@ -2,7 +2,7 @@
 
 Updated 2026-11-02. Source: `licensing.json`.
 
-- Free: GPL-3.0-or-later, public source. Silesia 55,745,438 / 211,938,580.
+- Free: GPL-3.0-or-later, public source. Silesia 55,745,438 (withdrawn 2026-11-26, history only) / 211,938,580.
 - Closed embed: **$369/yr** (`pulsar-exception`), one product, one year.
 - STR1 structure transform rides the PCC machine / PCC year grant.
 - Revenue to date: $0 exceptions sold.

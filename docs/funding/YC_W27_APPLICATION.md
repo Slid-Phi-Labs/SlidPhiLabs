@@ -38,7 +38,7 @@ We build lossless compression codecs (PCC) and two adjacent seats: Chamber (two-
 
 ## How far along are you?
 
-Live site, live checkout, live MCP, live npm clients. PCC: Mosaic, lossless compression codec and research. Public pulsar 2.5.0: Silesia 55,745,438 of 211,938,580; beats gzip-9, loses to xz-6. Zeros: 1e6 zeros -> 8 bytes round-trip. Solo founder, Cherry Hill NJ. Revenue last 30 days: `[STRIPE - Host fills, or write $0]`.
+Live site, live checkout, live MCP, live npm clients. PCC: Mosaic, lossless compression codec and research. Public pulsar 2.5.0: Silesia Silesia total withdrawn 2026-11-26 pending re-proof of 211,938,580; beats gzip-9, loses to xz-6. Zeros: 1e6 zeros -> 8 bytes round-trip. Solo founder, Cherry Hill NJ. Revenue last 30 days: `[STRIPE - Host fills, or write $0]`.
 
 ---
 
