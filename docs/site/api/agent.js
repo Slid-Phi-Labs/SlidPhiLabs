@@ -207,7 +207,7 @@ export default async function handler(req, res) {
       prove: "https://www.slidphilabs.com/standings.json",
     },
     one_liner:
-      "ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr; PERsiST on sale). CuNi co-lead (Studio $0; check $0.05). Lab meter tokens: base rate 100 per dollar; ladder $20=2,100, $30=3,300, $40=4,600, $50=6,000, $60=7,500 (arn-tokens-20/30/40/50/60). Rider Solo $12-Fleet $199. Chamber $20/mo | $200/yr. Lab Pass $899/year.",
+      "ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr; PERsiST on sale). CuNi co-lead (Studio trial; hosted calls metered; check $0.05). Lab meter tokens: base rate 100 per dollar; ladder $20=2,100, $30=3,300, $40=4,600, $50=6,000, $60=7,500 (arn-tokens-20/30/40/50/60). Rider Solo $12-Fleet $199. Chamber $9/mo | $99/yr. Lab Pass $899/year.",
     starter_path: "https://www.slidphilabs.com/persist",
     npm: {
       catalog: "https://www.slidphilabs.com/npm",

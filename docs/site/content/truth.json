@@ -2862,7 +2862,8 @@
   "offers": [
     {
       "name": "{{chamber.name}}",
-      "description": "{{chamber.open_rule}}",
+      "sku": "chamber-month",
+      "description": "Chamber: {{chamber.open_rule}}",
       "pages": [
         "cuni",
         "pricing"
@@ -2874,7 +2875,8 @@
     },
     {
       "name": "{{cuni.name}}",
-      "description": "A closed-app license for CuNi.",
+      "sku": "cuni-exception",
+      "description": "CuNi closed-app license (not Chamber).",
       "pages": [
         "cuni",
         "pricing"

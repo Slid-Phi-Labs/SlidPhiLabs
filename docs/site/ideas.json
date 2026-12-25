@@ -451,7 +451,7 @@
       "id": 22,
       "bucket": "platform",
       "name": "CuNi",
-      "blurb": "53 targets. One program. Same stdout on every catalog seat, or it refuses. Native: Python, Go, JS, TS, C, C++, Rust. Studio free.",
+      "blurb": "53 targets. One program. Same stdout on every catalog seat, or it refuses. Native: Python, Go, JS, TS, C, C++, Rust. Studio trial; hosted calls metered.",
       "surface": "public",
       "vehicle": [
         "platform"
