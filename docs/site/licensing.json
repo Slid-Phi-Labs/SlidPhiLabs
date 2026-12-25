@@ -68,7 +68,6 @@
     },
     "free": {
       "tokens_written_to_memory_per_day": 5000,
-      "folded_tokens_per_day": 5000,
       "meter_calls_per_month": 10000,
       "seats": 1,
       "retention_days": 7,

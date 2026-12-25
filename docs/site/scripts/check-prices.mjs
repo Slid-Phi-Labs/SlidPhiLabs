@@ -48,8 +48,8 @@ function expect(page, needle, label) {
 // ---------------------------------------------------------------- 1. canonical figures on live pages
 const EXPECT = [
   // pricing.html - the human-readable canonical page
-  ["pricing.html", "$20 / mo", "Chamber month"],
-  ["pricing.html", "$200 / yr", "Chamber year"],
+  ["pricing.html", "$9 a month", "Chamber month"],
+  ["pricing.html", "$99 a year", "Chamber year"],
   ["pricing.html", "($12)/mo", "Rider Solo"],
   ["pricing.html", "($49)/mo", "Rider Team"],
   ["pricing.html", "($199)/mo", "Rider Fleet"],
@@ -83,7 +83,7 @@ const EXPECT = [
   // cuni.html
   ["cuni.html", "Closed-app $490/yr", "CuNi closed-app grant"],
   ["cuni.html", "$0.05 per check", "CuNi per-check"],
-  ["cuni.html", "Studio free", "CuNi Studio"],
+  ["cuni.html", "Studio is trial; hosted calls metered", "CuNi Studio"],
   // teachaid.html is EXCLUDED for price (disputed tier question - see pricing.json disputed).
 ];
 for (const [page, needle, label] of EXPECT) expect(page, needle, label);

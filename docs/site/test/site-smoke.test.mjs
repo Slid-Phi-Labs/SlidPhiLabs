@@ -26,19 +26,18 @@ test("the truth-built pages are routed and in the sitemap", () => {
   }
 });
 
-test("homepage leads with Mosaic, shows the receipt and links the free try", () => {
+test("homepage leads with the two division doors and links the store and pricing", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const home = readFileSync(join(site, "index.html"), "utf8");
   assert.match(home, /<meta name="spl-build" content="truth">/);
-  assert.match(home, /Mosaic/);
-  assert.match(home, /16,708,129/);
-  for (const href of ["/box", "/pcc/mosaic", "/cuni", "/pricing"]) assert.ok(home.includes('href="' + href + '"'), href);
-  assert.doesNotMatch(home, /Agentic Ops/);
+  assert.match(home, /PCC Data Division/);
+  assert.match(home, /Agentic Ops/);
+  for (const href of ["/pcc-data", "/agentic-ops", "/cuni", "/store", "/pricing", "/box"]) assert.ok(home.includes('href="' + href + '"'), href);
 });
 
 test("site navigation and the guide are present before JavaScript runs", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
-  for (const route of ["index.html", "pricing.html", "pquec/index.html", "pay.html", "explore/arn/index.html", "subs/psi/index.html"]) {
+  for (const route of ["pricing.html", "pquec/index.html", "pay.html", "explore/arn/index.html", "subs/psi/index.html"]) {
     const page = renderLabPage(readFileSync(join(site, route), "utf8"));
     const nav = page.match(/<nav class="sp-nav" id="sp-nav"[^>]*>([\s\S]*?)<\/nav>/);
     assert.ok(nav, route + " has the site nav");

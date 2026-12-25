@@ -10,8 +10,8 @@
   "theme_color": "#0f1c2e",
   "twitter": "@slidphilabs",
   "glossary": {
-    "CuNi": "Nine hosted calls at /v1: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. cuni_bank is translate. Studio $0. Closed-app grant $490/yr. Keeper: CuNIverse.",
-    "Chamber": "POST /v1/seal and POST /v1/open. Seats $20/mo and $200/yr. Open is free. seal adds no per-seal price. Tollkeeper chamber-seal is $0.02 and is a different door.",
+    "CuNi": "Nine hosted calls at /v1: check $0.05 (first 100/month free), translate $0.10, ingest $0.10, money $0.25, time $0.25, parity $0.25, chain $0.50, ship $0.50, audit $1.00. cuni_bank is translate. Studio trial; hosted calls metered. Closed-app grant $490/yr. Keeper: CuNIverse.",
+    "Chamber": "POST /v1/seal and POST /v1/open. Seats $9/mo and $99/yr. Open is free. seal adds no per-seal price. Tollkeeper chamber-seal is $0.02 and is a different door.",
     "Agent-Rider": "signed agent identity L0–L4. Solo $12 · Team $49 · Fleet $199 per month. Overage $0.025 per verification, customer-set cap, alert at 80%. Rider Solo included in Lab Pass.",
     "PCC": "PCC: Mosaic, lossless compression codec and research from Slid Phi Labs. squeeze is $0.10.",
     "TRUSTREAM": "live logs, part of PCC: Mosaic.",

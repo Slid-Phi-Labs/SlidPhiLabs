@@ -289,7 +289,7 @@ function jsonLd(t, page) {
       return [{ "@type": "Offer", price: String(proof.equals), priceCurrency: "USD", url: url, description: plain(t, "{{" + id + "}}") }];
     });
     if (!offers.length) continue;
-    graph.push({ "@type": "Product", name: plain(t, o.name), description: plain(t, o.description), brand: { "@id": site + "/#org" }, offers });
+    graph.push({ "@type": "Product", name: plain(t, o.name), ...(o.sku ? { sku: o.sku } : {}), description: plain(t, o.description), brand: { "@id": site + "/#org" }, offers });
   }
   const faq = page.sections.find((s) => s.type === "faq");
   if (faq) graph.push({ "@type": "FAQPage", mainEntity: faq.items.map((q) => ({ "@type": "Question", name: plain(t, q.q), acceptedAnswer: { "@type": "Answer", text: plain(t, q.a) } })) });

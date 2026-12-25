@@ -8,7 +8,7 @@
  *   x402    - HMAC claim token issued after X-PAYMENT verify
  *
  * Primary SKUs (SoT: /pricing.json; blank-slate pricing 2026-10-30):
- *   Chamber: chamber-month $20 | chamber-year $200  (open is keys-only)
+ *   Chamber: chamber-month $9 | chamber-year $99  (open is keys-only)
  *   PCC: metered $0.25/GB input, 1 GB free once per IP | Pro $25/mo (100 GB incl., then $0.20/GB)
  *   Rider: Solo $12 | Team $49 | Fleet $199 (per month; annual 10x) | Ops $37/$369 (unchanged)
  *   Lab Pass $899 (Chamber + Rider Solo + PSI Meter seat + Warrant add-on; NO compression)
