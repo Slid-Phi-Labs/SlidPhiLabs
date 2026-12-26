@@ -1,0 +1,138 @@
+name: Fly data export to private S3 (one-off)
+
+# Copies the site's data volumes off Fly before the account is suspended.
+# Data goes Fly -> this runner -> a private S3 bucket. Nothing is written to
+# the repo except a public key, file sizes and checksums. The upload URLs
+# arrive encrypted to a key that exists only on this runner.
+on:
+  push:
+    branches: [fly-export-s3]
+    paths: [".github/workflows/fly-export-s3.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fly-export-s3
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      APP: spl-slidphilabs
+      HS: fly-export-handshake
+    steps:
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # 1.6
+        with:
+          version: 0.4.121
+
+      - name: Volumes and machines on the site app
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          flyctl volumes list -a "$APP" --json > "$RUNNER_TEMP/vols.json"
+          jq -r '.[] | [.id,.name,.size_gb,.state,.region,(.attached_machine_id // "-")] | @tsv' "$RUNNER_TEMP/vols.json"
+          flyctl machine list -a "$APP" --json > "$RUNNER_TEMP/machines.json"
+          jq -r '.[] | [.id,.name,.state,.region,([.config.mounts[]?.volume]|join(","))] | @tsv' "$RUNNER_TEMP/machines.json"
+
+      - name: Copy live data from the running site machine
+        continue-on-error: true
+        run: |
+          M=$(jq -r '[.[] | select(.state=="started") | select([.config.mounts[]?.path]|index("/data"))][0].id // empty' "$RUNNER_TEMP/machines.json")
+          if [ -z "$M" ]; then echo "no running machine with /data; skipping live copy"; exit 0; fi
+          echo "live machine $M"
+          flyctl ssh console -a "$APP" --machine "$M" -C "sh -c 'tar -czf /tmp/spl-live.tgz -C /data . && ls -l /tmp/spl-live.tgz'"
+          flyctl ssh sftp get -a "$APP" --machine "$M" /tmp/spl-live.tgz "$RUNNER_TEMP/out/spl-live.tgz"
+          flyctl ssh console -a "$APP" --machine "$M" -C "rm -f /tmp/spl-live.tgz" || true
+
+      - name: Copy the rescued backup volumes (Dec 16 and Dec 12)
+        run: |
+          set -u
+          for NAME in spl_auth_rescue spl_auth_dec12; do
+            VID=$(jq -r --arg n "$NAME" '.[] | select(.name==$n) | .id' "$RUNNER_TEMP/vols.json" | head -1)
+            if [ -z "$VID" ]; then echo "$NAME not found"; continue; fi
+            MN="copy-${NAME//_/-}"
+            old=$(flyctl machine list -a "$APP" --json | jq -r --arg n "$MN" '.[] | select(.name==$n) | .id')
+            for o in $old; do flyctl machine destroy "$o" -a "$APP" --force || true; done
+            flyctl machine run alpine:3 sleep 3600 -a "$APP" -r iad -v "$VID:/data" \
+              --name "$MN" --restart no --vm-memory 256 --detach
+            MID=""
+            for i in $(seq 1 40); do
+              MID=$(flyctl machine list -a "$APP" --json | jq -r --arg n "$MN" '.[] | select(.name==$n and .state=="started") | .id' | head -1)
+              [ -n "$MID" ] && break; sleep 5
+            done
+            if [ -z "$MID" ]; then echo "$MN did not start"; continue; fi
+            sleep 10
+            ok=0
+            for i in 1 2 3; do
+              if flyctl ssh console -a "$APP" --machine "$MID" -C "sh -c 'tar -czf /tmp/d.tgz -C /data . && ls -l /tmp/d.tgz'"; then ok=1; break; fi
+              sleep 10
+            done
+            [ "$ok" = 1 ] && flyctl ssh sftp get -a "$APP" --machine "$MID" /tmp/d.tgz "$RUNNER_TEMP/out/$NAME.tgz" || echo "copy of $NAME failed"
+            flyctl machine destroy "$MID" -a "$APP" --force || true
+          done
+
+      - name: Manifest (names, sizes, checksums only)
+        run: |
+          cd "$RUNNER_TEMP/out"
+          ls -l
+          for f in *.tgz; do
+            [ -s "$f" ] || continue
+            printf '%s %s %s %s\n' "$f" "$(stat -c %s "$f")" "$(sha256sum "$f" | cut -d' ' -f1)" "$(tar -tzf "$f" | wc -l)"
+          done > "$RUNNER_TEMP/manifest.txt"
+          cat "$RUNNER_TEMP/manifest.txt"
+          test -s "$RUNNER_TEMP/manifest.txt"
+
+      - name: Post a one-time public key and wait for encrypted upload URLs
+        run: |
+          set -u
+          cd "$RUNNER_TEMP"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out priv.pem 2>/dev/null
+          openssl pkey -in priv.pem -pubout -out pub.pem
+          mkdir hs && cd hs && git init -q -b "$HS"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp ../pub.pem ../manifest.txt .
+          echo "run ${GITHUB_RUN_ID}" > status.txt
+          git add . && git commit -qm "Fly export: public key and manifest (run ${GITHUB_RUN_ID})"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/$HS"
+          echo "waiting for bundle.json on $HS"
+          for i in $(seq 1 150); do
+            if gh api "repos/$REPO/contents/bundle.json?ref=$HS" --jq .content 2>/dev/null | base64 -d > ../bundle.json 2>/dev/null && [ -s ../bundle.json ]; then
+              echo "bundle received"; exit 0
+            fi
+            sleep 10
+          done
+          echo "no bundle after 25 minutes"; exit 1
+
+      - name: Decrypt and upload to S3
+        run: |
+          set -u
+          cd "$RUNNER_TEMP"
+          jq -r .key bundle.json | base64 -d > key.enc
+          openssl pkeyutl -decrypt -inkey priv.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in key.enc -out k
+          jq -r .data bundle.json | base64 -d | openssl enc -d -aes-256-cbc -pbkdf2 -pass file:k -out urls.txt
+          : > results.txt
+          while read -r NAME URL; do
+            F="out/$NAME.tgz"
+            if [ ! -s "$F" ]; then echo "$NAME missing" >> results.txt; continue; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 2 -T "$F" "$URL" || echo fail)
+            echo "$NAME $code" >> results.txt
+          done < urls.txt
+          rm -f urls.txt k key.enc priv.pem
+          cat results.txt
+          cd hs && cp ../results.txt . && git add results.txt && git commit -qm "Fly export: upload results" && \
+            git push -q "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/$HS" || true
+          ! grep -qv ' 200$' ../results.txt
+
+      - name: Clean up helper machines
+        if: always()
+        run: |
+          for id in $(flyctl machine list -a "$APP" --json | jq -r '.[] | select(.name|startswith("copy-spl-")) | .id'); do
+            flyctl machine destroy "$id" -a "$APP" --force || true
+          done
+          rm -rf "$RUNNER_TEMP/out"
