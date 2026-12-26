@@ -50,6 +50,7 @@ jobs:
           flyctl ssh console -a "$APP" --machine "$M" -C "rm -f /tmp/spl-live.tgz" || true
 
       - name: Copy the rescued backup volumes (Dec 16 and Dec 12)
+        continue-on-error: true
         run: |
           set -u
           for NAME in spl_auth_rescue spl_auth_dec12; do
@@ -58,8 +59,11 @@ jobs:
             MN="copy-${NAME//_/-}"
             old=$(flyctl machine list -a "$APP" --json | jq -r --arg n "$MN" '.[] | select(.name==$n) | .id')
             for o in $old; do flyctl machine destroy "$o" -a "$APP" --force || true; done
-            flyctl machine run alpine:3 sleep 3600 -a "$APP" -r iad -v "$VID:/data" \
-              --name "$MN" --restart no --vm-memory 256 --detach
+            if ! LOG_LEVEL=debug flyctl machine run alpine:3 sleep 3600 -a "$APP" -v "$VID:/data" \
+              --name "$MN" --restart no --vm-memory 256 --detach > run.log 2>&1; then
+              grep -iE 'error|reason|insufficient|capacity|suspend|billing|"message"' run.log | grep -viE 'authorization|token' | tail -15
+              echo "could not start a helper machine for $NAME"; continue
+            fi
             MID=""
             for i in $(seq 1 40); do
               MID=$(flyctl machine list -a "$APP" --json | jq -r --arg n "$MN" '.[] | select(.name==$n and .state=="started") | .id' | head -1)
