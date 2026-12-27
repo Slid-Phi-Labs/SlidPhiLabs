@@ -9,7 +9,7 @@
  *      dispatches a retry to the rail its credential belongs to.
  *   2. Configures: reports per-rail readiness (booleans + missing env
  *      NAMES only, never values) and generates the env template +
- *      fly secrets commands an operator pastes to turn a rail on.
+ *      env secrets commands an operator pastes to turn a rail on.
  *
  * The drop never invents prices: every charge is the catalog price
  * from payments-rails (PRODUCT_CATALOG via priceForSku).
@@ -81,12 +81,12 @@ export function railReadiness(env = process.env) {
   return rails;
 }
 
-/** Copy-paste env template + fly commands to configure the new rails. */
+/** Copy-paste env template + host env notes to configure the new rails. */
 export function configTemplate(env = process.env) {
   const readiness = railReadiness(env);
   const lines = [
     "# Agentic Commerce Drop - rail configuration",
-    "# Values are secrets: set them in the Fly app, never commit them.",
+    "# Values are secrets: set them in the AWS app, never commit them.",
     "",
     "# x402 (already live when X402_PAY_TO is set)",
     "X402_PAY_TO=",
@@ -109,9 +109,9 @@ export function configTemplate(env = process.env) {
   ];
   const missing = Object.values(readiness).flatMap((r) => r.missing);
   const commands = [
-    "fly secrets set STRIPE_SECRET_KEY=<key> GW_MPP_ENABLED=1 GW_ACP_ENABLED=1 -a spl-slidphilabs",
-    "fly secrets set AP2_ISSUER_PUBLIC_KEY=<pem> GW_AP2_MERCHANT_ID=<merchant> -a spl-slidphilabs",
-    "fly secrets set X402_PAY_TO=<solana-usdc-recipient> -a spl-slidphilabs",
+    "set in the AWS host env file (never commit values)",
+    "set in the AWS host env file (never commit values)",
+    "set in the AWS host env file (never commit values)",
   ];
   return { template: lines.join("\n"), commands, missing_env: [...new Set(missing)], readiness };
 }

@@ -111,7 +111,7 @@ export default async function handler(req, res) {
     suite: "https://www.slidphilabs.com/pps",
     agent: "https://www.slidphilabs.com/api/agent",
     omniwave: "https://www.slidphilabs.com/api/omniwave",
-    university: "https://teachaid.fly.dev",
+    university: "https://teachaid.slidphilabs.com",
     contact: "corey@slidphilabs.com",
     ts: new Date().toISOString(),
   };

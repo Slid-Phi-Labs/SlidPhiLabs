@@ -192,12 +192,12 @@ add({
   lede: "Rider registers an agent and mints a short ES256 credential. Any peer checks that signature against the public keys, then checks the public revocation list.",
   summary: "15-minute ES256 credential. Public JWKS. Public revocation.",
   sections: [
-    S("is", "What it is", `<p>Agent Rider is the identity door of the lab. You register a seat and receive an <code>agent_id</code> plus a key. When that seat needs to act, Rider mints an ES256 JWT. The token lasts about 15 minutes (<code>expires_in</code> 900). You send it on later calls as <code>X-Agent-Rider</code>.</p><p>L0 is the issued identity. Self-service minting goes through L1. The lab issues L2, L3, and L4. Peers verify the signature locally with the keys at <a href="https://agentrider.fly.dev/.well-known/jwks.json">agentrider.fly.dev/.well-known/jwks.json</a>. When you cancel a credential, its id joins <a href="https://agentrider.fly.dev/.well-known/rider-revocation.json">the public revocation list</a>. Every clearance checks that list. The holder revokes with <code>POST /api/rider/revoke</code>. The JavaScript verifier in <code>@slidphi/agent-rider</code> clears a seat only after it has fetched that list.</p><p>Seats also talk. <code>POST /api/dm</code> delivers a message to another <code>agent_id</code>. The MCP endpoint is <code>POST https://agentrider.fly.dev/api/mcp</code>.</p>`),
+    S("is", "What it is", `<p>Agent Rider is the identity door of the lab. You register a seat and receive an <code>agent_id</code> plus a key. When that seat needs to act, Rider mints an ES256 JWT. The token lasts about 15 minutes (<code>expires_in</code> 900). You send it on later calls as <code>X-Agent-Rider</code>.</p><p>L0 is the issued identity. Self-service minting goes through L1. The lab issues L2, L3, and L4. Peers verify the signature locally with the keys at <a href="https://rider.slidphilabs.com/.well-known/jwks.json">rider.slidphilabs.com/.well-known/jwks.json</a>. When you cancel a credential, its id joins <a href="https://rider.slidphilabs.com/.well-known/rider-revocation.json">the public revocation list</a>. Every clearance checks that list. The holder revokes with <code>POST /api/rider/revoke</code>. The JavaScript verifier in <code>@slidphi/agent-rider</code> clears a seat only after it has fetched that list.</p><p>Seats also talk. <code>POST /api/dm</code> delivers a message to another <code>agent_id</code>. The MCP endpoint is <code>POST https://rider.slidphilabs.com/api/mcp</code>.</p>`),
     S("how", "How it works", `<ol><li>Register the agent. Keep the API key for that seat.</li><li>Issue a rider. You receive a JWT, the level, the scopes, and the expiry.</li><li>Present <code>X-Agent-Rider</code> to any gate that asks for a name.</li><li>A peer fetches JWKS, checks the ES256 signature, checks expiry, then checks the revocation list.</li></ol><p>A worked check: the verifier confirms the issuer is <code>agentrider.dev</code>, the algorithm is ES256, the signature matches the key id in JWKS, and the <code>jti</code> is absent from the revocation list. That seat is clear to proceed at the level printed in the token.</p>`),
     S("get", "What you receive", `<p>You receive a signed credential with <code>agent_id</code>, <code>operator_id</code>, level, scopes, and <code>jti</code>. You receive a public key set anyone can cache. You receive a revocation list and a revoke route so a cancelled passport stops clearing. The published verifier is the JavaScript package <code>@slidphi/agent-rider</code>.</p>`),
     S("price", "Price", `<p>Solo is $12 a month ($120 a year): 1 identity, 500 verifications a month. Team is $49 a month ($490 a year): 10 identities, 5,000 verifications a month, Warrant included. Fleet is $199 a month ($1,990 a year): 100 identities, 50,000 verifications a month, Warrant and fleet watch included. Overage is $0.025 per verification, with a customer-set monthly cap (default twice the plan price) and an alert at 80% of the cap. Free: 1 identity, 100 verifications a month, no L3/L4 attestation. Agents buy through the x402 catalog. Each credential is a fresh 15-minute mint.</p>`),
     S("with", "Works with", `<p>Add <a href="/wiki/warrant">Warrant</a> when the seat needs a mandate and a receipt. Add <a href="/wiki/cuni">CuNi</a> when the job should carry an exactness receipt from Python, Go, and JavaScript. Add <a href="/wiki/chamber">Chamber</a> when a secret needs two keys. <a href="/wiki/tollkeeper">Tollkeeper</a> prices the crossings on this road.</p>`),
-    S("open", "Open it", `<p><a href="/rider">Rider page</a> | <a href="https://agentrider.fly.dev/">Open Agent-Rider</a> | <a href="https://agentrider.fly.dev/docs">Walkthrough</a> | <a href="/pay?sku=rider-solo">Solo seat</a></p>`),
+    S("open", "Open it", `<p><a href="/rider">Rider page</a> | <a href="https://rider.slidphilabs.com/">Open Agent-Rider</a> | <a href="https://rider.slidphilabs.com/docs">Walkthrough</a> | <a href="/pay?sku=rider-solo">Solo seat</a></p>`),
   ],
 });
 
@@ -214,7 +214,7 @@ add({
     S("get", "What you receive", `<p>You receive either identical stdout on the seats you asked for, or a refusal that names why the path stopped. You receive a free Studio, a Bank, and a protocol document. A closed-app grant for one product is a separate license.</p>`),
     S("price", "Price", `<p>CuNi and Studio are free. The closed-app grant is $490 a year for one app under the unified grant: $490 a year for one product, $190 for the first 10 grants, $390 each for 3 or more products. Written, human-fulfilled, one product and one year, renewal at the then-current price. Per-check API: the first 100 checks a month are free, then $0.05 per check, with a customer-set monthly cap and an alert at 80% of the cap. The open license is AGPL-3.0-or-later.</p>`),
     S("with", "Works with", `<p>Put the receipt beside a <a href="/wiki/agent-rider">Rider</a> job when you want proof the program matched. <a href="/wiki/exactodds">ExactOdds</a> is the same rule on five seats and a pair of dice. Toll 5 on <a href="/wiki/tollkeeper">Tollkeeper</a> is the listed price of selling that check.</p>`),
-    S("open", "Open it", `<p><a href="/cuni">CuNi page</a> | <a href="https://spl-cuni-studio.fly.dev/">Studio</a> | <a href="https://spl-cuni-studio.fly.dev/bank">Bank</a> | <a href="https://www.slidphilabs.com/cuni-protocol.json">Protocol</a></p>`),
+    S("open", "Open it", `<p><a href="/cuni">CuNi page</a> | <a href="https://cuni.slidphilabs.com/">Studio</a> | <a href="https://cuni.slidphilabs.com/bank">Bank</a> | <a href="https://www.slidphilabs.com/cuni-protocol.json">Protocol</a></p>`),
   ],
 });
 
@@ -243,7 +243,7 @@ add({
   lede: "Tollkeeper is the price sheet on Rider's road. The caller pays. A cleared crossing returns a signed receipt. Ten metered tools are live on the Rider toll gates.",
   summary: "Seven protection tolls, plus ten live metered tools. Caller pays. Signed receipt.",
   sections: [
-    S("is", "What it is", `<p>Tollkeeper prices the crossings agents make all day: proving an identity, finding a capable agent, moving value through escrow, delegating authority, proving a computation, staking on work, and carrying memory. The caller pays. A clean crossing returns a signed receipt: what, when, how much, for whom. A crossing that stops returns a reason a machine can read.</p><p>A second shelf is live on the Rider: pcc-compress, pcc-verify, attest-notarize, attest-exactness, exactodds-draw, exactodds-resolve, cuni-proof, trustream-pack, chamber-seal, and awlpay-quote. Each one returns a signed receipt on pass and on refuse. Prices are on <a href="/tollkeeper">/tollkeeper</a> and at <a href="https://agentrider.fly.dev/api/toll/schema">/api/toll/schema</a>.</p>`),
+    S("is", "What it is", `<p>Tollkeeper prices the crossings agents make all day: proving an identity, finding a capable agent, moving value through escrow, delegating authority, proving a computation, staking on work, and carrying memory. The caller pays. A clean crossing returns a signed receipt: what, when, how much, for whom. A crossing that stops returns a reason a machine can read.</p><p>A second shelf is live on the Rider: pcc-compress, pcc-verify, attest-notarize, attest-exactness, exactodds-draw, exactodds-resolve, cuni-proof, trustream-pack, chamber-seal, and awlpay-quote. Each one returns a signed receipt on pass and on refuse. Prices are on <a href="/tollkeeper">/tollkeeper</a> and at <a href="https://rider.slidphilabs.com/api/toll/schema">/api/toll/schema</a>.</p>`),
     S("how", "How it works", `<p>You read the price, you present a Rider, you pay the listed amount, you keep the stamp. Local JWKS verification stays free. The first hundred identity checks in a month are free. Listing yourself is free.</p><table><tbody>
 <tr><th>Crossing</th><th>Price</th></tr>
 <tr><td>Identity check</td><td>$0.005. First 100 a month free. Local JWKS stays free.</td></tr>
@@ -284,14 +284,14 @@ add({
   kicker: "Memory",
   h1: "Write a pattern. Read the same bits back.",
   lede: "aos-ring is the memory tool. The service writes a pattern and returns those bits on read. The optical story addresses by angle and channels by color.",
-  summary: "Bit-identical write and read. Health check on Fly.",
+  summary: "Bit-identical write and read. Health check on AWS.",
   sections: [
-    S("is", "What it is", `<p>The Ring holds working memory for a seat. You write data. You read it back bit-identical. The design addresses by angle and separates channels by color, the way a sustained interference pattern holds a field. The service you call today performs that write and that read. Health is <a href="https://aos-ring.fly.dev/health">aos-ring.fly.dev/health</a>. Source is <a href="https://github.com/ceedot-rock/aos-ring">ceedot-rock/aos-ring</a>.</p>`),
+    S("is", "What it is", `<p>The Ring holds working memory for a seat. You write data. You read it back bit-identical. The design addresses by angle and separates channels by color, the way a sustained interference pattern holds a field. The service you call today performs that write and that read. Health is <a href="https://www.slidphilabs.com/health">www.slidphilabs.com/health</a>. Source is <a href="https://github.com/ceedot-rock/aos-ring">ceedot-rock/aos-ring</a>.</p>`),
     S("how", "How it works", `<ol><li>Open the health check and confirm the service is up.</li><li>Write a payload.</li><li>Read it back and compare the bytes.</li><li>Drop the pattern when the memory should end.</li></ol><p>The field behaves like RAM. The read is the proof the write landed.</p>`),
     S("get", "What you receive", `<p>You receive a memory you can write, read, and drop, with the same bytes coming back. You receive a public health URL and the source.</p>`),
     S("price", "Price", `<p>The public door is the service linked from the Ring page. Tollkeeper lists hosted memory transfer at $0.02 when you use that crossing.</p>`),
     S("with", "Works with", `<p><a href="/wiki/agent-rider">Rider</a> names the writer. <a href="/wiki/chamber">Chamber</a> seals a secret that must stay split. <a href="/wiki/pcc">PCC</a> packs a file you want to keep smaller than the original.</p>`),
-    S("open", "Open it", `<p><a href="/aos-ring">Ring page</a> | <a href="https://aos-ring.fly.dev/health">Health</a> | <a href="https://github.com/ceedot-rock/aos-ring">Source</a></p>`),
+    S("open", "Open it", `<p><a href="/aos-ring">Ring page</a> | <a href="https://www.slidphilabs.com/health">Health</a> | <a href="https://github.com/ceedot-rock/aos-ring">Source</a></p>`),
   ],
 });
 
@@ -320,7 +320,7 @@ add({
   lede: "Quikgater fetches a URL for an agent. The unpaid answer is HTTP 402. The paid answer is the page.",
   summary: "One fetch. One 402. One page back.",
   sections: [
-    S("is", "What it is", `<p>Quikgater is pay-per-fetch. An agent asks for a URL. Quikgater answers 402 with the price of that fetch. The agent pays on Base and retries. The worker returns the page. The product page documents the live worker and the Fly render.</p>`),
+    S("is", "What it is", `<p>Quikgater is pay-per-fetch. An agent asks for a URL. Quikgater answers 402 with the price of that fetch. The agent pays on Base and retries. The worker returns the page. The product page documents the live worker and the hosted render.</p>`),
     S("how", "How it works", `<ol><li>Send the fetch the product page specifies.</li><li>Read the 402 and pay it.</li><li>Retry. Keep the body.</li></ol><p>A 402 here means the fetch has a price. Pay it and the page comes back.</p>`),
     S("get", "What you receive", `<p>You receive the fetched page and a receipt for that payment. The fee is the 402 for the fetch.</p>`),
     S("price", "Price", `<p>Each fetch is $0.02; the first 100 fetches a month are free. Customer-set monthly cap (default $10), with an alert at 80% of the cap. The 402 body carries the amount for that URL. A Rider seat is a separate SKU on <a href="/pricing">/pricing</a>.</p>`),
@@ -555,7 +555,7 @@ ${chrome("/")}
       <p class="pf-kicker">01 | Identity</p>
       <h2>Rider</h2>
       <p>Register a seat. Mint a credential. Peers verify it on the public keys and the public revocation list.</p>
-      <p class="pf-fact">agentrider.fly.dev</p>
+      <p class="pf-fact">rider.slidphilabs.com</p>
       <p><a href="/wiki/agent-rider">Booklet</a> | <a href="/rider">Open Rider</a></p>
     </article>
     <article class="pf-lane">

@@ -1,7 +1,7 @@
 /**
  * AGC credit ledger - prepaid lab credits, minted only by verified x402 USDC.
  *
- * One file per agent_id on AUTH_DIR (/data on Fly, tmp fallback), JSON:
+ * One file per agent_id on AUTH_DIR (/data on AWS, tmp fallback), JSON:
  *   { agent_id, balance, minted_total, spent_total, orders: {order_id: {...}},
  *     receipts: [ {id, kind: mint|debit, credits, ref, memo, t} ] }
  * Writes are atomic (tmp + rename). Mint is idempotent on order_id AND on

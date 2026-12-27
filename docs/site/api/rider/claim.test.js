@@ -72,7 +72,7 @@ function stubFetch({ stripeSession = null, issued = null } = {}) {
       if (stripeSession && stripeSession.notFound) return { ok: false };
       return { ok: true, json: async () => stripeSession };
     }
-    if (u.includes("agentrider.fly.dev")) {
+    if (u.includes("rider.slidphilabs.com")) {
       calls.mint += 1;
       if (issued instanceof Error) throw issued;
       return { ok: true, json: async () => issued };

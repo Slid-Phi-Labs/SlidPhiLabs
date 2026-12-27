@@ -51,11 +51,11 @@ export const TOLL_USD = Object.freeze({
 });
 
 export function riderOrigin() {
-  return (process.env.RIDER_URL || "https://agentrider.fly.dev").replace(/\/$/, "");
+  return (process.env.RIDER_URL || "https://rider.slidphilabs.com").replace(/\/$/, "");
 }
 
 export function labOrigin() {
-  return (process.env.LAB_AGENT_URL || "https://spl-lab-agent.fly.dev").replace(/\/$/, "");
+  return (process.env.LAB_AGENT_URL || "https://agent2.slidphilabs.com").replace(/\/$/, "");
 }
 
 export function siteOrigin() {

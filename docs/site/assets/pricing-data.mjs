@@ -635,7 +635,7 @@ export const PRICING = {
           "days": 1,
           "messages_per_day": 12,
           "then": "student_month",
-          "checkout": "https://teachaid.fly.dev/pricing.html"
+          "checkout": "https://teachaid.slidphilabs.com/pricing.html"
         },
         "student_month": {
           "usd": 6,
@@ -667,7 +667,7 @@ export const PRICING = {
           "usd_per_student_school": 18.68,
           "usd_per_student_district": 16.01,
           "usd_live_classroom_per_campus": 133.4,
-          "checkout": "https://teachaid.fly.dev/pricing"
+          "checkout": "https://teachaid.slidphilabs.com/pricing"
         }
       },
       "free": {
@@ -679,7 +679,7 @@ export const PRICING = {
     },
     "arn": {
       "name": "Agent Rider Network (ArN) product OS",
-      "page": "https://spl-arn.fly.dev",
+      "page": "https://arn.slidphilabs.com",
       "lab_page": "https://www.slidphilabs.com/rider",
       "unit_of_account": "ARN meter tokens",
       "peg": {
@@ -898,7 +898,7 @@ export const PRICING = {
     "usd_per_token": 0.01,
     "plain": "1 ARN meter token = $0.01 USD at pack purchase price. Off-chain ledger; Stripe/x402/AwLPay buy packs or seat refills only.",
     "on_chain": false,
-    "os": "https://spl-arn.fly.dev",
+    "os": "https://arn.slidphilabs.com",
     "starter_grant": 500,
     "pilot_promo": {
       "code": "SPL-ArN-pilot2026",

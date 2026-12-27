@@ -512,8 +512,8 @@
       "product": "Slid Phi University / TEACHAiD",
       "links": {
         "pay": "https://www.slidphilabs.com/pay",
-        "desk": "https://teachaid.fly.dev/campus-hub.html#school",
-        "api": "https://teachaid.fly.dev/api/school"
+        "desk": "https://teachaid.slidphilabs.com/campus-hub.html#school",
+        "api": "https://teachaid.slidphilabs.com/api/school"
       }
     }
   ],
@@ -622,9 +622,9 @@
     "standings_json": "https://www.slidphilabs.com/standings.json",
     "web": "https://www.slidphilabs.com/web",
     "phi_metrics": "https://www.slidphilabs.com/api/phi/metrics",
-    "mesh": "https://spl-team-mesh.fly.dev",
-    "teachaid": "https://teachaid.fly.dev",
-    "school_factory": "https://teachaid.fly.dev/campus-hub.html#school",
+    "mesh": "https://www.slidphilabs.com",
+    "teachaid": "https://teachaid.slidphilabs.com",
+    "school_factory": "https://teachaid.slidphilabs.com/campus-hub.html#school",
     "olympiad": "https://www.slidphilabs.com/olympiad"
   },
   "product_lock": {
@@ -659,12 +659,12 @@
     "university": {
       "name": "Slid Phi University",
       "engine": "TEACHAiD",
-      "url": "https://teachaid.fly.dev",
-      "motis": "https://teachaid.fly.dev/motis.html",
+      "url": "https://teachaid.slidphilabs.com",
+      "motis": "https://teachaid.slidphilabs.com/motis.html",
       "school_create_usd": 275,
       "forever_cut": true
     },
-    "mesh": "https://spl-team-mesh.fly.dev",
+    "mesh": "https://www.slidphilabs.com",
     "olympiad": "https://www.slidphilabs.com/olympiad"
   },
   "publish_policy": {

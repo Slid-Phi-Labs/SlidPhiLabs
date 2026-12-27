@@ -18,7 +18,7 @@
     "agent-rider": {
       "description": "Agent-Rider signed identity MCP.",
       "websiteUrl": "https://www.slidphilabs.com/rider",
-      "url": "https://agentrider.fly.dev/api/mcp",
+      "url": "https://rider.slidphilabs.com/api/mcp",
       "transport": "http"
     }
   }

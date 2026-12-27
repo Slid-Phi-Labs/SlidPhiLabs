@@ -27,14 +27,14 @@
     "eip155:8453"
   ],
   "ecosystem": {
-    "cuni_studio": "https://spl-cuni-studio.fly.dev/",
-    "agent_rider": "https://agentrider.fly.dev/",
+    "cuni_studio": "https://cuni.slidphilabs.com/",
+    "agent_rider": "https://rider.slidphilabs.com/",
     "quikgater_worker": "https://quikgater-worker.ceedotrock.workers.dev"
   },
   "products": {
     "cuni": {
       "price": "$0",
-      "url": "https://spl-cuni-studio.fly.dev/"
+      "url": "https://cuni.slidphilabs.com/"
     },
     "chamber": {
       "month": 20,
@@ -53,7 +53,7 @@
       "solo": 12,
       "team": 49,
       "fleet": 199,
-      "url": "https://agentrider.fly.dev/"
+      "url": "https://rider.slidphilabs.com/"
     },
     "warrant": {
       "addon_month": 8,

@@ -8,7 +8,7 @@
  * Configuration (env, never invented defaults):
  *   RIDER_JWKS_JSON       JWKS document as a JSON string (preferred in tests
  *                         and when the operator pins keys), or
- *   RIDER_JWKS_URL        JWKS endpoint (default https://agentrider.fly.dev/.well-known/jwks.json)
+ *   RIDER_JWKS_URL        JWKS endpoint (default https://rider.slidphilabs.com/.well-known/jwks.json)
  *   RIDER_TOKEN_AUDIENCE  required audience (aud claim must contain it)
  *   RIDER_TOKEN_ISSUER    required issuer (iss claim must equal it)
  * Verification fails closed when any of these is unconfigured, when the
@@ -20,7 +20,7 @@
 import { createPublicKey, createVerify } from "node:crypto";
 
 export const DEFAULT_RIDER_JWKS_URL =
-  "https://agentrider.fly.dev/.well-known/jwks.json";
+  "https://rider.slidphilabs.com/.well-known/jwks.json";
 const JWKS_CACHE_TTL_MS = 5 * 60 * 1000;
 
 let jwksCache = { url: null, at: 0, jwks: null };

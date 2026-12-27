@@ -25,7 +25,7 @@
 
 ## 1 | Fixed costs (known from stack | Host fills $)
 
-### 1.1 Compute hosts (Fly.io) - always-on or stoppable
+### 1.1 Compute hosts (AWS) - always-on or stoppable
 
 | App | Role | Status (2026-08-09) | Cost class (order of magnitude) | Host $ / mo |
 |-----|------|---------------------|----------------------------------|-------------|
@@ -43,7 +43,7 @@
 | Surface | Purpose | Key present | Host $ / mo |
 |---------|---------|-------------|-------------|
 | **Stripe** | Suite + ZRW SKUs + webhooks | `STRIPE_*` | `ZRW_STRIPE_*` | fee on volume only |
-| **x402 / Base / Solana rails** | Agent pay | `X402_*` | pay addresses on Fly | gas residual |
+| **x402 / Base / Solana rails** | Agent pay | `X402_*` | pay addresses on AWS | gas residual |
 | **xAI / Grok** | TEACHAiD | Chamber speech | `XAI_API_KEY` | usage **___** |
 | **Notion** | Clergy / notes | `NOTION_*` | plan **___** |
 | **Domain / DNS / Wix face** | Marketing apex | Wix + Fly certs | **___** |
@@ -117,7 +117,7 @@ Mirror law: cutting 33% on spend without cutting the **proof surface** (`/standi
 |----------|------------|------|
 | Freemium micro-product (retired) | `/pps` + `/api/*` suite | - | - |
 | Open proof | `/bench` | `/standings` | self-serve before pay |
-| Stripe | live restricted key on Fly | human $ |
+| Stripe | live restricted key on AWS | human $ |
 | x402 | pay addresses + suite x402 routes | agent $ |
 
 **Do not invent a second payments stack.** Surplus only through these pipes.
@@ -129,7 +129,7 @@ Mirror law: cutting 33% on spend without cutting the **proof surface** (`/standi
 - [ ] List every subscription (password manager export or bank)
 - [ ] Tag: keeps proof live / vanity / idle
 - [ ] Cancel vanity if marginal value &lt; cost of 1 billable GB at 5c
-- [ ] Suspend Fly apps with no 7-day traffic (except Chamber if daily Host use)
+- [ ] Suspend AWS apps with no 7-day traffic (except Chamber if daily Host use)
 
 ---
 

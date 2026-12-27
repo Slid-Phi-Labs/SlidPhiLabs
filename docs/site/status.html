@@ -71,7 +71,7 @@ a { color:#0f766e; }
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">ArN OS</span><br>
-      <span class="svc-endpoint">spl-arn.fly.dev/healthz</span></div>
+      <span class="svc-endpoint">arn.slidphilabs.com/healthz</span></div>
       <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">Product OS | version from healthz</div>
@@ -87,7 +87,7 @@ a { color:#0f766e; }
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">CuNi Studio</span><br>
-      <span class="svc-endpoint">spl-cuni-studio.fly.dev/api/health</span></div>
+      <span class="svc-endpoint">cuni.slidphilabs.com/api/health</span></div>
       <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">53-target exactness studio</div>
@@ -95,7 +95,7 @@ a { color:#0f766e; }
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">Agent-Rider</span><br>
-      <span class="svc-endpoint">agentrider.fly.dev</span></div>
+      <span class="svc-endpoint">rider.slidphilabs.com</span></div>
       <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">Signed agent identity host (shallow homepage probe)</div>
@@ -111,7 +111,7 @@ a { color:#0f766e; }
   <div class="svc">
     <div class="svc-head">
       <div><span class="svc-name">TeachAid</span><br>
-      <span class="svc-endpoint">teachaid.fly.dev</span></div>
+      <span class="svc-endpoint">teachaid.slidphilabs.com</span></div>
       <span class="badge none">Checking - live</span>
     </div>
     <div class="meta">Teaching app (shallow homepage probe)</div>
@@ -130,7 +130,7 @@ a { color:#0f766e; }
       <span class="svc-endpoint">spl-teachaid | spl-exactodds-api | spl-lab-agent2</span></div>
       <span class="badge warn">Retired 2026-12-07</span>
     </div>
-    <div class="meta">Deliberately retired duplicates/orphans - not monitored, not coming back as separate apps. TeachAid lives at teachaid.fly.dev above.</div>
+    <div class="meta">Deliberately retired duplicates/orphans - not monitored, not coming back as separate apps. TeachAid lives at teachaid.slidphilabs.com above.</div>
   </div>
   <div class="svc">
     <div class="svc-head">
@@ -156,12 +156,12 @@ a { color:#0f766e; }
 <script>
 (function () {
   var rows = [
-    { name: "ArN OS", probe: "https://spl-arn.fly.dev/healthz", cors: true, version: true },
+    { name: "ArN OS", probe: "https://arn.slidphilabs.com/healthz", cors: true, version: true },
     { name: "Lab www", probe: "/api/health", same: true },
-    { name: "CuNi Studio", probe: "https://spl-cuni-studio.fly.dev/api/health", cors: true },
-    { name: "Agent-Rider", probe: "https://agentrider.fly.dev/", shallow: true },
+    { name: "CuNi Studio", probe: "https://cuni.slidphilabs.com/api/health", cors: true },
+    { name: "Agent-Rider", probe: "https://rider.slidphilabs.com/", shallow: true },
     { name: "AgentHQ", probe: "/api/hq?action=status&name=status-probe", same: true, hq: true },
-    { name: "TeachAid", probe: "https://teachaid.fly.dev/", shallow: true },
+    { name: "TeachAid", probe: "https://teachaid.slidphilabs.com/", shallow: true },
     { name: "slid-llm", probe: "https://ollama.slidphilabs.com/api/tags", shallow: true },
     { name: "Network", probe: "/api/health", same: true, stages: true }
   ];

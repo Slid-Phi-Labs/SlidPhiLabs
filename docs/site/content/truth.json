@@ -374,12 +374,12 @@
       ]
     },
     "cuni.studio_url": {
-      "value": "https://spl-cuni-studio.fly.dev/",
+      "value": "https://cuni.slidphilabs.com/",
       "proof": [
         {
           "type": "url",
-          "url": "https://spl-cuni-studio.fly.dev/",
-          "raw": "https://spl-cuni-studio.fly.dev/",
+          "url": "https://cuni.slidphilabs.com/",
+          "raw": "https://cuni.slidphilabs.com/",
           "contains": "CuNi"
         }
       ]
@@ -560,18 +560,18 @@
       ]
     },
     "guide.url": {
-      "value": "https://spl-slid-llm-well.fly.dev/",
+      "value": "https://llm.slidphilabs.com/",
       "proof": [
         {
           "type": "url",
-          "url": "https://spl-slid-llm-well.fly.dev/",
-          "raw": "https://spl-slid-llm-well.fly.dev/",
+          "url": "https://llm.slidphilabs.com/",
+          "raw": "https://llm.slidphilabs.com/",
           "contains": "Slid"
         },
         {
           "type": "repo-file",
           "path": "docs/site/api/lib/security-headers.mjs",
-          "contains": "frame-src 'self' https://spl-slid-llm-well.fly.dev"
+          "contains": "frame-src 'self' https://llm.slidphilabs.com"
         }
       ]
     },
@@ -897,12 +897,12 @@
       "proof": [
         {
           "type": "url",
-          "url": "https://spl-cuni-studio.fly.dev/",
+          "url": "https://cuni.slidphilabs.com/",
           "contains": "Notelog lab journal"
         },
         {
           "type": "url",
-          "url": "https://spl-cuni-studio.fly.dev/",
+          "url": "https://cuni.slidphilabs.com/",
           "contains": "Agent mode skill routing after PASS"
         }
       ]
@@ -1102,7 +1102,7 @@
       "id": "l33tsaas",
       "name": "L33tSaaS",
       "line": "A marketplace for builders and agents.",
-      "href": "https://l33tsaas.fly.dev/",
+      "href": "https://l33t.slidphilabs.com/",
       "proof": [
         {
           "type": "url",
@@ -2138,7 +2138,7 @@
         {
           "type": "notice",
           "title": "Agent Rider enforcement",
-          "text": "Enforcement is ON and fail-closed on the AWS/public-hostname deployment (unauthenticated spend is refused); the canonical agentrider.fly.dev hostname still runs with enforcement OFF."
+          "text": "Enforcement is ON and fail-closed on the AWS/public-hostname deployment (unauthenticated spend is refused); the canonical rider.slidphilabs.com hostname still runs with enforcement OFF."
         },
         {
           "type": "projects"

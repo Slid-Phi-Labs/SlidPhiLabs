@@ -1,6 +1,6 @@
 # Site API - AgentHQ and hosted handlers
 
-Handlers under `docs/site/api/` serve the Slid Phi Labs site on Fly
+Handlers under `docs/site/api/` serve the Slid Phi Labs site on AWS
 (`spl-slidphilabs`). This README is the assurance surface for the
 **AgentHQ** GID product (`hq.js`, `lib/hq-slug.mjs`, `hq.test.mjs`).
 

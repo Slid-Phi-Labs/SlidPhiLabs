@@ -158,13 +158,13 @@
     "x402_access_autoclaim": true,
     "sisters": {
       "agent_rider": {
-        "url": "https://agentrider.fly.dev/",
+        "url": "https://rider.slidphilabs.com/",
         "status": "paused",
         "note": "2026-08-12: Vercel Deployment Paused (DEPLOYMENT_DISABLED / HTTP 402)."
       },
       "cuni_studio": {
-        "url": "https://spl-cuni-studio.fly.dev/",
-        "health": "https://spl-cuni-studio.fly.dev/api/health",
+        "url": "https://cuni.slidphilabs.com/",
+        "health": "https://cuni.slidphilabs.com/api/health",
         "status": "live",
         "note": "2026-08-12: GET /api/health returned ok:true."
       },

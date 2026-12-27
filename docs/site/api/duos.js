@@ -113,7 +113,7 @@ async function handler(req, res) {
           /\/$/,
           ""
         );
-      // Prefer public host when behind fly
+      // Prefer public host when behind the proxy
       const runBase =
         process.env.DUOS_BASE ||
         process.env.PUBLIC_BASE ||

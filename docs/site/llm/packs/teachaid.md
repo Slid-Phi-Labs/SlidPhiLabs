@@ -1,7 +1,7 @@
 # TEACHAiD - LLM prompt pack
 
 Status: **suspended / not on sale / residual**. Host stopped. Do not
-offer checkout or cite teachaid.fly.dev as live. Historical plan sheet
+offer checkout or cite teachaid.slidphilabs.com as live. Historical plan sheet
 below is archive only.
 
 Teaching assistant: cited answers per course. (Archive) Student $6/month, $60/year.

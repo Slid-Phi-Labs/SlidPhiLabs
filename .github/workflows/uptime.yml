@@ -49,9 +49,9 @@ jobs:
           }
           check "https://www.slidphilabs.com/api/health" "site-readiness" '.ok == true'
           check "https://www.slidphilabs.com/api/ops?action=health" "site-ops" '.ok == true'
-          check "https://spl-arn.fly.dev/healthz" "arn" '.ok == true'
-          check "https://spl-cuni-studio.fly.dev/api/health" "cuni-studio" '.ok == true'
-          check "https://agentrider.fly.dev/.well-known/jwks.json" "rider-identity" '.keys | type == "array" and length > 0'
+          check "https://arn.slidphilabs.com/healthz" "arn" '.ok == true'
+          check "https://cuni.slidphilabs.com/api/health" "cuni-studio" '.ok == true'
+          check "https://rider.slidphilabs.com/.well-known/jwks.json" "rider-identity" '.keys | type == "array" and length > 0'
           check "https://www.slidphilabs.com/pay?sku=psi-meter" "checkout-page" ""
           echo "fail=$fail" >> "$GITHUB_OUTPUT"
           exit $fail
@@ -80,6 +80,4 @@ jobs:
           echo "apex -> $code $redir"
           test "$code" = "301" -o "$code" = "308"
           case "$redir" in https://www.slidphilabs.com/*) ;; *) exit 1;; esac
-          fly=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 https://slidphilabs.fly.dev/api/health) || fly="000"
-          echo "fly.dev alternate -> $fly (informational)"
           echo "canonical host checks passed"

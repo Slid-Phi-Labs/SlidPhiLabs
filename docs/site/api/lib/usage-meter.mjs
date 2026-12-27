@@ -2,7 +2,7 @@
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  * Input-byte allowance counter for the lab demo endpoints (bench, eval cards, JSON/web codec demos).
  * Seat holders reset monthly. Everyone else draws a 1 GB lifetime allowance
- * keyed by IP (no monthly reset). Stored on the Fly volume (AUTH_DIR) so it survives restarts.
+ * keyed by IP (no monthly reset). Stored on the AWS volume (AUTH_DIR) so it survives restarts.
  *
  * Identity binding (anti-spoofing): the X-Forwarded-For / X-Real-IP header
  * is client-controlled, so the raw IP is NEVER used as a storage key or
@@ -76,7 +76,7 @@ function hmac32(secret, text) {
 
 // Cloudflare publishes these ranges at https://www.cloudflare.com/ips-v4 and /ips-v6.
 // Fly-Client-IP is the address that connected to the app. When that address is
-// Cloudflare, CF-Connecting-IP is the visitor. A caller who hits fly.dev directly
+// Cloudflare, CF-Connecting-IP is the visitor. A caller who hits the origin directly
 // can send a forged CF-Connecting-IP, so that header is ignored unless the
 // connection itself came from Cloudflare.
 const CLOUDFLARE_V4 = [
@@ -169,7 +169,7 @@ function isCloudflareEdge(ip) {
  * 2026-11-22 anti-spoofing fix:
  *   1. CF-Connecting-IP, only with CF-Ray present and Fly-Client-IP
  *      inside a published Cloudflare range (a direct caller can forge it).
- *   2. Fly-Client-IP, set by Fly's edge over any client value.
+ *   2. Fly-Client-IP, set by the host edge over any client value.
  *   3. The LAST X-Forwarded-For entry, the hop our proxy appended.
  *      The first entry and X-Real-IP are client-controlled: never used.
  *   4. The socket peer address (local/dev). */

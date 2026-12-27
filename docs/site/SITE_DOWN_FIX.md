@@ -59,4 +59,4 @@ Fly already has certs registered (Not verified until DNS moves).
 
 **https://www.slidphilabs.com**
 
-Creator face: https://slidphi-smart-box.fly.dev/lord
+Creator face: https://www.slidphilabs.com/lord

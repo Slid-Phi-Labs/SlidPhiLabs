@@ -174,7 +174,7 @@
     try {
       const arnTok = localStorage.getItem("arn_token");
       if (arnTok) {
-        const r = await fetch("https://spl-arn.fly.dev/api/tokens/balance", {
+        const r = await fetch("https://arn.slidphilabs.com/api/tokens/balance", {
           headers: { Authorization: "Bearer " + arnTok },
           cache: "no-store",
         });

@@ -253,7 +253,7 @@ async function callGitdepot(op, args) {
     return cardFor("gitdepot", {
       free_bytes: DEPOT_FREE_BYTES,
       ops_receipt: DEPOT_OPS.slice(),
-      hub: text(process.env.GITDEPOT_URL) || "https://gitdepot-hub.fly.dev",
+      hub: text(process.env.GITDEPOT_URL) || "https://gitdepot.slidphilabs.com",
       live_adapter: Boolean(text(process.env.GITDEPOT_URL) && text(process.env.GITDEPOT_KEY)),
     });
   }
@@ -700,7 +700,7 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
       if (op === "card" || op === "tools" || op === "studio") {
         return cardFor("cuni", {
           tools: ["cuni_bank", "translate", "check", "audit", "ingest", "money", "time", "chain", "ship", "parity"],
-          studio: "https://spl-cuni-studio.fly.dev/",
+          studio: "https://cuni.slidphilabs.com/",
           seats: {
             "cuni-exception": { usd: 490, period: "year", pay: SITE + "/pay?sku=cuni-exception" },
           },
@@ -756,7 +756,7 @@ export async function dispatchProductTool(name, args = {}, req = null, deps = {}
     case "teachaid":
       if (op === "card") {
         return cardFor("teachaid", {
-          fly: "teachaid (historical)",
+          host: "teachaid (historical)",
           status: "suspended",
           on_sale: false,
           note: "Residual campus app - host stopped; not on sale",

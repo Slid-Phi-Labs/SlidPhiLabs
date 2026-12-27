@@ -460,7 +460,7 @@
       "links": [
         {
           "label": "Studio",
-          "href": "https://spl-cuni-studio.fly.dev/"
+          "href": "https://cuni.slidphilabs.com/"
         },
         {
           "label": "GitHub",
@@ -475,7 +475,7 @@
       "id": 23,
       "bucket": "platform",
       "name": "Agent^Rider",
-      "blurb": "Signed agent identity. Live on Fly: https://agentrider.fly.dev MCP /api/mcp. Vercel 402 is a dead door.",
+      "blurb": "Signed agent identity. Live on AWS: https://rider.slidphilabs.com MCP /api/mcp. Vercel 402 is a dead door.",
       "surface": "public",
       "vehicle": [
         "platform"
@@ -484,15 +484,15 @@
       "links": [
         {
           "label": "Open Rider",
-          "href": "https://agentrider.fly.dev/"
+          "href": "https://rider.slidphilabs.com/"
         },
         {
           "label": "Agent JSON",
-          "href": "https://agentrider.fly.dev/.well-known/agent.json"
+          "href": "https://rider.slidphilabs.com/.well-known/agent.json"
         },
         {
           "label": "MCP",
-          "href": "https://agentrider.fly.dev/api/mcp"
+          "href": "https://rider.slidphilabs.com/api/mcp"
         }
       ],
       "pursued": "2026-06-15",
@@ -513,11 +513,11 @@
       "links": [
         {
           "label": "Rider",
-          "href": "https://agentrider.fly.dev/"
+          "href": "https://rider.slidphilabs.com/"
         },
         {
           "label": "Studio",
-          "href": "https://spl-cuni-studio.fly.dev/"
+          "href": "https://cuni.slidphilabs.com/"
         }
       ],
       "pursued": "2026-08-01",
@@ -537,7 +537,7 @@
       "links": [
         {
           "label": "Studio",
-          "href": "https://spl-cuni-studio.fly.dev/"
+          "href": "https://cuni.slidphilabs.com/"
         }
       ],
       "pursued": "2026-07-01",

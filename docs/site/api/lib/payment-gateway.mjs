@@ -22,7 +22,7 @@
  *      always when GW_REQUIRE_RIDER=1) and Warrant budget/action via
  *      the existing warrant.mjs verify + reserve.
  *   2. Replay: the challenge nonce is single-use (exclusive-create
- *      files on the Fly volume, same pattern as x402-spent-ledger),
+ *      files on the AWS volume, same pattern as x402-spent-ledger),
  *      and x402 tx proofs go through the global spent ledger.
  *   3. Exact price: settled amount must equal the catalog price.
  *      Card rails also enforce GW_MIN_CARD_SETTLE_CENTS (default 50)

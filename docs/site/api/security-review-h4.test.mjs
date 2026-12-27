@@ -14,7 +14,7 @@ import { signClaim } from "./lib/x402-claim.mjs";
 import handler from "./rider.js";
 
 const AUD = "https://www.slidphilabs.com";
-const ISS = "https://agentrider.fly.dev";
+const ISS = "https://rider.slidphilabs.com";
 const NOW = 1780000000;
 
 function b64url(buf) {

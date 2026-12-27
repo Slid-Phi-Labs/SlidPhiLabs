@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Fly.io host for Slid Phi Labs public site
+ * AWS host for Slid Phi Labs public site
  * Static files + Vercel-style /api/*.js handlers (default export).
  * Replaces Vercel when that account is DEPLOYMENT_DISABLED.
  */
@@ -526,8 +526,8 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     const external = {
-      "/cuni-studio": "https://spl-cuni-studio.fly.dev/",
-      "/cuni-studio/": "https://spl-cuni-studio.fly.dev/",
+      "/cuni-studio": "https://cuni.slidphilabs.com/",
+      "/cuni-studio/": "https://cuni.slidphilabs.com/",
     };
     if (external[url.pathname]) {
       res.writeHead(302, { Location: external[url.pathname], "Cache-Control": "no-store", ...trustHeaders() });
@@ -725,8 +725,8 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (classicVerbs.includes(url.pathname) || callVerbs.includes(url.pathname) || url.pathname.startsWith("/v1/deposit/")) {
-      const classicStore = (process.env.LAB_AGENT_URL || "https://spl-lab-agent.fly.dev").replace(/\/$/, "");
-      const callStore = (process.env.LAB_CALLS_URL || "https://spl-lab-agent2.fly.dev").replace(/\/$/, "");
+      const classicStore = (process.env.LAB_AGENT_URL || "https://agent2.slidphilabs.com").replace(/\/$/, "");
+      const callStore = (process.env.LAB_CALLS_URL || "https://agent2.slidphilabs.com").replace(/\/$/, "");
       const store = callVerbs.includes(url.pathname) ? callStore : classicStore;
       if (sitePqEnabled()) {
         const edge = assessDestination(store);

@@ -123,7 +123,7 @@ They take **feeling** (mode | glow | growth | cool | free will) and rebuild **st
 
 ### II.5 | Ministry and dual doors
 
-**Chamber (Smart Box)** stays **private** - `https://slidphi-smart-box.fly.dev` | F2F `/lord`. Not a freemium SKU. Not SEO product.
+**Chamber (Smart Box)** stays **private** - `https://www.slidphilabs.com` | F2F `/lord`. Not a freemium SKU. Not SEO product.
 
 **Public proof** lives on dual doors at `https://www.slidphilabs.com`: freemium suite, Join the Work, standings, compress rails, humans Stripe | agents x402.
 
@@ -451,7 +451,7 @@ raw int32 (zeros domain)
 - `GET https://www.slidphilabs.com/the-word`  
 - `GET https://www.slidphilabs.com/weights-vs-files`
 
-Face (private Chamber): `https://slidphi-smart-box.fly.dev/lord`
+Face (private Chamber): `https://www.slidphilabs.com/lord`
 
 ---
 
@@ -537,7 +537,7 @@ edition: Full | lore + measured law + lab chronicle
                     -
                     - proof only
                     v
-        PRIVATE Chamber (slidphi-smart-box.fly.dev)
+        PRIVATE Chamber (www.slidphilabs.com)
         /lord | army | OneGate | process coefficients
 ```
 

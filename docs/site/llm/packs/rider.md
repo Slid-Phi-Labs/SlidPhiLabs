@@ -9,7 +9,7 @@ const ok = await verifyPaidCall({ proof, rail: 'x402' }); // fail closed on fals
 
 Rules: every paid call carries its payment proof; `verifyPaidCall` false
 means stop, never retry the same proof. Rider token verification lives at
-`https://agentrider.fly.dev/api/rider/verify`.
+`https://rider.slidphilabs.com/api/rider/verify`.
 
 Cost: Solo $12/month ($120/year, 1 identity, 500 verifications/month),
 Team $49/month (10 identities, 5,000/month, Warrant included), Fleet

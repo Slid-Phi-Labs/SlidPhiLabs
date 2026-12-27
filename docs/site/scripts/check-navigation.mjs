@@ -108,7 +108,7 @@ try {
     }
     await evaluate("document.querySelector('#sp-nav [data-guide]').click()");
     assert.ok(await evaluate("document.getElementById('sp-guide').open"), "guide dialog opens at " + width);
-    assert.ok(await evaluate("/spl-slid-llm-well\\.fly\\.dev/.test(document.querySelector('#sp-guide iframe').src)"), "guide frame points at the open guide");
+    assert.ok(await evaluate("/llm\\.slidphilabs\\.com/.test(document.querySelector('#sp-guide iframe').src)"), "guide frame points at the open guide");
     await key("Escape", 27);
     assert.ok(!(await evaluate("document.getElementById('sp-guide').open")), "Escape closes the guide");
     for (const kept of ["/pay", "/explore/arn/", "/persist"]) {

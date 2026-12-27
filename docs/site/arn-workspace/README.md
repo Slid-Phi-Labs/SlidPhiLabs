@@ -55,7 +55,7 @@ canonical schemas + shared fixtures read from `acn-protocol/schemas/`
 Demo fixtures (labeled `demo-fixture` in state and UI): mandate text,
 warrant/JWKS status (`fixture-only` - no live JWKS is fetched and no
 credential is issued or verified), budget spend, and traces. Production
-rider verification lives in Agent-Rider (`agentrider.fly.dev`, see
+rider verification lives in Agent-Rider (`rider.slidphilabs.com`, see
 `psi/reports/arn-producthunt-draft.md`: "Signed agent credentials any gate
 verifies for free"); wiring this UI to it is a separate, ratified step.
 

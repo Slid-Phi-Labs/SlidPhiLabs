@@ -23,14 +23,14 @@ Do not recolor the mark without asking. Ledger paper `#f7f6f2`, ink `#141413`, s
 
 | File | What |
 |------|------|
-| `arn-home.png` | ArN OS home (spl-arn.fly.dev) |
+| `arn-home.png` | ArN OS home (arn.slidphilabs.com) |
 | `arn-healthz.png` | `/healthz` JSON |
 | `arn-llms.png` | `/llms.txt` facts |
 | `psi-persist.png` | PSI `/persist` shop |
 
 ## Live links
 
-- Product OS: https://spl-arn.fly.dev
+- Product OS: https://arn.slidphilabs.com
 - Lab: https://www.slidphilabs.com
 - Pilot claim: https://www.slidphilabs.com/claim
 - Blog: https://www.slidphilabs.com/blog

@@ -106,8 +106,8 @@
     },
     "chamber": {
       "role": "private Smart Box",
-      "url": "https://slidphi-smart-box.fly.dev",
-      "lord": "https://slidphi-smart-box.fly.dev/lord",
+      "url": "https://www.slidphilabs.com",
+      "lord": "https://www.slidphilabs.com/lord",
       "public_product": "https://www.slidphilabs.com",
       "note": "Chamber is NOT freemium/catalog SEO product"
     },
@@ -683,8 +683,8 @@
     ],
     "faces": {
       "public": "https://www.slidphilabs.com",
-      "chamber_private": "https://slidphi-smart-box.fly.dev",
-      "lord": "https://slidphi-smart-box.fly.dev/lord"
+      "chamber_private": "https://www.slidphilabs.com",
+      "lord": "https://www.slidphilabs.com/lord"
     }
   },
   "html_face": "/codex.html",

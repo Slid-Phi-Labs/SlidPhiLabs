@@ -5,7 +5,7 @@
  * Every customer-facing agent (MCP spl_research, hired runners, research
  * jobs) searches through here: one default, keyed by the TAVILY_API_KEY
  * environment secret, fail-closed when the key is absent. No key is ever
- * committed - set it in Fly secrets or Vercel project env.
+ * committed - set it in host env secrets or Vercel project env.
  * Pure except through the injectable fetchFn (global fetch by default).
  */
 
@@ -53,7 +53,7 @@ export async function searchTavily(opts = {}) {
     return {
       ok: false,
       error: "tavily_unset",
-      hint: "Set TAVILY_API_KEY in Fly secrets or Vercel project env. Tavily is the lab default - no fallback provider.",
+      hint: "Set TAVILY_API_KEY in host env secrets or Vercel project env. Tavily is the lab default - no fallback provider.",
     };
   }
   const depth = opts.search_depth === "advanced" ? "advanced" : "basic";

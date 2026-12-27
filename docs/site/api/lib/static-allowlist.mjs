@@ -3,7 +3,7 @@
  *
  * The site server used to serve ANY file under the site root except a
  * short deny-list, so source (lib/, scripts/, test/), package.json, and
- * — on a local `fly deploy` from a machine with a data/ directory —
+ * — on a local deploy from a machine with a data/ directory —
  * data/auth-secret.txt and data/lab-users.json were public. This
  * predicate is the single decision point: a resolved static path is
  * served only if every rule below passes.

@@ -37,14 +37,14 @@
     "agent_api": "https://www.slidphilabs.com/api/agent",
     "catalog": "https://www.slidphilabs.com/api/x402-products",
     "suite_job": "https://www.slidphilabs.com/api/x402-suite",
-    "one_liner": "Agent commerce: GET https://www.slidphilabs.com/api/agent then pay via x402 on Solana or Base mainnet (X-PAYMENT). Identity/MCP: https://agentrider.fly.dev/.well-known/agent.json \u00b7 CuNi: https://spl-cuni-studio.fly.dev/",
+    "one_liner": "Agent commerce: GET https://www.slidphilabs.com/api/agent then pay via x402 on Solana or Base mainnet (X-PAYMENT). Identity/MCP: https://rider.slidphilabs.com/.well-known/agent.json \u00b7 CuNi: https://cuni.slidphilabs.com/",
     "ecosystem": {
-      "cuni_studio": "https://spl-cuni-studio.fly.dev/",
-      "cuni_agents_json": "https://spl-cuni-studio.fly.dev/agents.json",
-      "agent_rider": "https://agentrider.fly.dev/",
-      "agent_rider_manifest": "https://agentrider.fly.dev/.well-known/agent.json",
-      "agent_rider_mcp": "https://agentrider.fly.dev/api/mcp",
-      "agent_rider_discovery": "https://agentrider.fly.dev/api/discovery"
+      "cuni_studio": "https://cuni.slidphilabs.com/",
+      "cuni_agents_json": "https://cuni.slidphilabs.com/agents.json",
+      "agent_rider": "https://rider.slidphilabs.com/",
+      "agent_rider_manifest": "https://rider.slidphilabs.com/.well-known/agent.json",
+      "agent_rider_mcp": "https://rider.slidphilabs.com/api/mcp",
+      "agent_rider_discovery": "https://rider.slidphilabs.com/api/discovery"
     },
     "idea_lab": "https://www.slidphilabs.com/ideas",
     "idea_lab_json": "https://www.slidphilabs.com/ideas.json",

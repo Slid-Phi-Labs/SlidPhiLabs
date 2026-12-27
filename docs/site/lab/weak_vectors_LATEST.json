@@ -1,7 +1,7 @@
 {
   "schema": "spl.weak_vector_battery.v1",
   "at": "2026-08-09T19:52:52Z",
-  "base": "https://slidphilabs.fly.dev",
+  "base": "https://www.slidphilabs.com",
   "raw_per_vector": 16384,
   "law": "claimable only with exact roundtrip; dE+dC\u22480",
   "vectors": [

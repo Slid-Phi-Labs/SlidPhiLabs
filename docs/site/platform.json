@@ -8,9 +8,9 @@
   "slogan": "Same result or refuse",
   "lead_product": "arn",
   "cash_product": "pcc-pro",
-  "agent_os": "https://spl-arn.fly.dev",
+  "agent_os": "https://arn.slidphilabs.com",
   "pricing_sot": "https://www.slidphilabs.com/pricing.json",
-  "one_liner": "Tools that check. ArN product OS https://spl-arn.fly.dev (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr). CuNi co-lead (Studio trial; hosted calls metered; check $0.05). Rider Solo $12-Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $9/$99. AwLPay 0.5% free tier.",
+  "one_liner": "Tools that check. ArN product OS https://arn.slidphilabs.com (0.9.8-os live) powered by PSI thrift engine (Meter $79/seat/mo | Org $199 | Embed $990/product/yr). CuNi co-lead (Studio trial; hosted calls metered; check $0.05). Rider Solo $12-Fleet $199. Lab meter tokens 1=$0.01. Warrant $8/mo Solo add-on. Chamber $9/$99. AwLPay 0.5% free tier.",
   "auth": {
     "signup": "https://www.slidphilabs.com/signup",
     "login": "https://www.slidphilabs.com/login",
@@ -100,7 +100,7 @@
         "AgentHQ"
       ],
       "lead": "PSI",
-      "agent_os": "https://spl-arn.fly.dev",
+      "agent_os": "https://arn.slidphilabs.com",
       "note": "Lead order: PSI, then Rider. ArN is the product OS (0.9.8-os live: Warrant, Tollkeeper, PERsiST memory, AgentHQ coord in-OS). Lab meter tokens: base 100 per dollar; ladder arn-tokens-20/30/40/50/60 ($20=2,100 through $60=7,500)."
     },
     "toy_store": {

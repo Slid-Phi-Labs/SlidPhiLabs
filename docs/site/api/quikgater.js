@@ -5,7 +5,7 @@ export function quikgaterLive({ missing, unpaid, health }) {
 
 /** GET /api/quikgater - live status of the fetch worker + render box. */
 const WORKER = "https://quikgater-worker.ceedotrock.workers.dev";
-const RENDER = "https://quikgater-browser-worker.fly.dev";
+const RENDER = "https://quikgater.slidphilabs.com";
 
 export async function ping(url, init) {
   const ac = new AbortController();
