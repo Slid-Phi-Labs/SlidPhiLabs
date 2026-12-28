@@ -34,7 +34,7 @@ describe("drop - readiness + config", () => {
     assert.deepEqual(r.mpp.missing, ["STRIPE_SECRET_KEY", "GW_MPP_ENABLED=1"]);
     const c = configTemplate(process.env);
     assert.match(c.template, /GW_MPP_ENABLED=1/);
-    assert.ok(c.commands.some((x) => x.includes("env secrets set")));
+    assert.ok(c.commands.some((x) => x.includes("AWS host env file")));
     assert.ok(!JSON.stringify(c).includes(PAYTO) || c.missing_env.length > 0);
   });
 
