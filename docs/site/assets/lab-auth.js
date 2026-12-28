@@ -22,11 +22,11 @@
   const LAB_ORIGINS = [
     "https://www.slidphilabs.com",
     "https://slidphilabs.com",
-    "https://agentrider.fly.dev",
-    "https://teachaid.fly.dev",
-    "https://spl-cuni-studio.fly.dev",
-    "https://spl-arn.fly.dev",
-    "https://l33tsaas.fly.dev",
+    "https://rider.slidphilabs.com",
+    "https://teachaid.slidphilabs.com",
+    "https://cuni.slidphilabs.com",
+    "https://arn.slidphilabs.com",
+    "https://l33t.slidphilabs.com",
   ];
   function isLabOrigin(u) {
     return u.origin === location.origin || LAB_ORIGINS.indexOf(u.origin) !== -1;
@@ -187,7 +187,7 @@
   }
 
   async function provisionRider(user) {
-    if (!/agentrider\.(fly\.dev|vercel\.app)$/.test(location.hostname)) return;
+    if (!/rider\.slidphilabs\.com$/.test(location.hostname)) return;
     if (localStorage.getItem(AR)) return;
     try {
       const r = await fetch("/api/agents", {

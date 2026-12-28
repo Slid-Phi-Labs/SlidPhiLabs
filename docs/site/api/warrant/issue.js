@@ -43,13 +43,13 @@ export default async function handler(req, res) {
     if (!riderTok) {
       return json(res, 401, {
         error: "missing_rider",
-        hint: "Send X-Agent-Rider from Agent-Rider (POST https://agentrider.fly.dev/api/rider/issue). Or { demo: true } for a 10-minute shape check.",
-        rider: "https://agentrider.fly.dev",
+        hint: "Send X-Agent-Rider from Agent-Rider (POST https://rider.slidphilabs.com/api/rider/issue). Or { demo: true } for a 10-minute shape check.",
+        rider: "https://rider.slidphilabs.com",
       });
     }
     const v = await verifyRiderToken(riderTok);
     if (!v.valid) {
-      return json(res, 401, { error: "rider_invalid", reason: v.reason, rider: "https://agentrider.fly.dev/api/rider/verify" });
+      return json(res, 401, { error: "rider_invalid", reason: v.reason, rider: "https://rider.slidphilabs.com/api/rider/verify" });
     }
     rider = v.rider;
   }

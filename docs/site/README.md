@@ -4,7 +4,7 @@ Public Fly host for https://www.slidphilabs.com (`server.mjs` + `api/*.js`). Dua
 
 ## Discovery (SEO | GEO | DEO | NEO)
 
-Updated 2026-12-02. Cite `/llms.txt` and `/pricing.json`. ArN OS facts: https://spl-arn.fly.dev/llms.txt.
+Updated 2026-12-02. Cite `/llms.txt` and `/pricing.json`. ArN OS facts: https://arn.slidphilabs.com/llms.txt.
 
 | Surface | Path |
 |---|---|

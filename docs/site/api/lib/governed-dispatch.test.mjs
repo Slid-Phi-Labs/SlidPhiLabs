@@ -25,7 +25,7 @@ const baseArgs = { task_id: "t1", run_id: "r1", agent_id: "a1", warrant: "tok", 
 test("governed dispatch: authorize -> reserve -> dispatch -> receipt -> trajectory + outcome pass", async () => {
   const { d, calls, ledger } = dispatcher();
   const out = await d.governedDispatch({
-    tool: "attest-notarize", args: baseArgs, usd: 0.01, host: "spl-agentrider.fly.dev",
+    tool: "attest-notarize", args: baseArgs, usd: 0.01, host: "rider.slidphilabs.com",
     requireWarrant: true,
     dispatch: async () => { calls.dispatched++; return { ok: true, stamped: true }; },
   });

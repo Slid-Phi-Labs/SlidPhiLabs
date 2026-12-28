@@ -61,11 +61,11 @@ Formulas, fills, and order. House genes.
 
 | Surface | URL |
 |---------|-----|
-| Studio | https://spl-cuni-studio.fly.dev/ |
+| Studio | https://cuni.slidphilabs.com/ |
 | Canonical JSON | https://www.slidphilabs.com/cuni-protocol.json |
 | Site well-known | https://www.slidphilabs.com/.well-known/cuni-protocol.json |
-| Agent-Rider MCP | https://agentrider.fly.dev/api/mcp |
-| Agent-Rider card | https://agentrider.fly.dev/.well-known/agent.json |
+| Agent-Rider MCP | https://rider.slidphilabs.com/api/mcp |
+| Agent-Rider card | https://rider.slidphilabs.com/.well-known/agent.json |
 | GitHub | https://github.com/ceedot-rock/cuni |
 
 Not an RFC. Not an MCP server by itself. This is the exactness protocol agents and humans can fetch.

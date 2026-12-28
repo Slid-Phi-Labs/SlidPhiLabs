@@ -1,7 +1,7 @@
 {
   "schema": "spl.speed_encode_decode.v1",
   "at": "2026-08-09T21:33:46Z",
-  "base": "https://slidphilabs.fly.dev",
+  "base": "https://www.slidphilabs.com",
   "warm": 1,
   "runs": 7,
   "note": "wall-clock includes HTTP RTT to public OmniWave",

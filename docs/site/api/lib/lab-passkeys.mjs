@@ -98,7 +98,7 @@ export function publicKeyCredentialCreationOptions({ user, email, name }) {
 
 function parseClientData(clientDataJSON) {
   const json = JSON.parse(fromB64url(clientDataJSON).toString("utf8"));
-  if (json.origin !== ORIGIN && json.origin !== "https://slidphilabs.fly.dev") return null;
+  if (json.origin !== ORIGIN && json.origin !== "https://www.slidphilabs.com") return null;
   return json;
 }
 

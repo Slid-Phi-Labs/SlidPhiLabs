@@ -11,13 +11,13 @@ const scryptAsync = promisify(scryptCb);
 
 const ORIGINS = [
   "https://www.slidphilabs.com",
-  "https://slidphilabs.fly.dev",
-  "https://agentrider.fly.dev",
-  "https://agentrider.fly.dev",
-  "https://spl-cuni-studio.fly.dev",
-  "https://l33tsaas.fly.dev",
-  "https://overlord-eye.fly.dev",
-  "https://teachaid.fly.dev",
+  "https://www.slidphilabs.com",
+  "https://rider.slidphilabs.com",
+  "https://rider.slidphilabs.com",
+  "https://cuni.slidphilabs.com",
+  "https://l33t.slidphilabs.com",
+  "https://www.slidphilabs.com",
+  "https://teachaid.slidphilabs.com",
 ];
 
 function dir() {
@@ -95,13 +95,13 @@ export function publicUser(u) {
     created: u.created,
     has_passkey: Array.isArray(u.passkeys) && u.passkeys.length > 0,
     doors: {
-      studio: "https://spl-cuni-studio.fly.dev/",
-      rider: "https://agentrider.fly.dev/",
+      studio: "https://cuni.slidphilabs.com/",
+      rider: "https://rider.slidphilabs.com/",
       chamber: "https://www.slidphilabs.com/chamber",
       box: "https://www.slidphilabs.com/box",
-      l33tsaas: "https://l33tsaas.fly.dev/",
-      overlord: "https://overlord-eye.fly.dev/",
-      teachaid: "https://teachaid.fly.dev/",
+      l33tsaas: "https://l33t.slidphilabs.com/",
+      overlord: "https://www.slidphilabs.com/",
+      teachaid: "https://teachaid.slidphilabs.com/",
     },
   };
 }

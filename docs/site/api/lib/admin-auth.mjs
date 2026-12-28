@@ -5,7 +5,7 @@
  * session ids) plus audit packs. Fail closed: when OPS_ADMIN_TOKEN is
  * unset every non-OPTIONS request is refused — there is no in-repo
  * browser caller of these routes, so fail-closed cannot lock the owner
- * out of a live view; the owner sets the token as a Fly secret.
+ * out of a live view; the owner sets the token as a host secret.
  * Never invent a default token. Comparison is timing-safe.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.
  */

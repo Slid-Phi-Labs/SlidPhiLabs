@@ -141,13 +141,13 @@
   "liveness": {
     "checked": "2026-08-12",
     "agent_rider": {
-      "url": "https://agentrider.fly.dev/",
+      "url": "https://rider.slidphilabs.com/",
       "status": "paused",
       "note": "Vercel Deployment Paused (DEPLOYMENT_DISABLED / HTTP 402). Do not delete the URL."
     },
     "cuni_studio": {
-      "url": "https://spl-cuni-studio.fly.dev/",
-      "health": "https://spl-cuni-studio.fly.dev/api/health",
+      "url": "https://cuni.slidphilabs.com/",
+      "health": "https://cuni.slidphilabs.com/api/health",
       "status": "live",
       "note": "GET /api/health returned ok:true."
     },
@@ -157,7 +157,7 @@
       "note": "Worker responds (bare GET 400 MISSING_URL_PARAM - expected)."
     },
     "team_mesh": {
-      "url": "https://spl-team-mesh.fly.dev",
+      "url": "https://www.slidphilabs.com",
       "status": "live",
       "note": "Headers present (x-team-mesh-version 1.2.0-smrt)."
     }
@@ -168,14 +168,14 @@
     "engines_coefficients_process": "do not publish"
   },
   "sisters": {
-    "cuni": "https://spl-cuni-studio.fly.dev/",
-    "agent_rider": "https://agentrider.fly.dev/",
+    "cuni": "https://cuni.slidphilabs.com/",
+    "agent_rider": "https://rider.slidphilabs.com/",
     "quikgater": "https://www.slidphilabs.com/quikgater",
     "quikgater_worker": "https://quikgater-worker.ceedotrock.workers.dev",
-    "team_mesh": "https://spl-team-mesh.fly.dev"
+    "team_mesh": "https://www.slidphilabs.com"
   },
   "host": {
     "canonical": "https://www.slidphilabs.com",
-    "alternate": "https://slidphilabs.fly.dev"
+    "alternate": "https://www.slidphilabs.com"
   }
 }

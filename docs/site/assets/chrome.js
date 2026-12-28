@@ -2,7 +2,7 @@
 (function () {
   const NAV = [
     ["/pquec", "PqueC"], ["/pcc", "PCC: Mosaic"],
-    ["https://spl-arn.fly.dev/", "Agent Rider Network"], ["/persist", "PSi"],
+    ["https://arn.slidphilabs.com/", "Agent Rider Network"], ["/persist", "PSi"],
     ["/explore/slid-llm/", "Slid-llm/FAQ chatbox"],
   ];
   const MORE = [
@@ -10,7 +10,7 @@
     ["/docs", "Docs"],
     ["/wiki", "Wiki"],
     ["/agents", "Agents"],
-    ["https://spl-arn.fly.dev/", "Agent Rider Network"],
+    ["https://arn.slidphilabs.com/", "Agent Rider Network"],
     ["/hq", "AgentHQ"],
     ["/rider", "Agent-Rider"],
     ["/warrant", "Warrant"],
@@ -83,7 +83,7 @@
     try {
       const arnTok = localStorage.getItem("arn_token");
       if (arnTok) {
-        const r = await fetch("https://spl-arn.fly.dev/api/tokens/balance", {
+        const r = await fetch("https://arn.slidphilabs.com/api/tokens/balance", {
           headers: { Authorization: "Bearer " + arnTok },
           cache: "no-store",
         });
@@ -115,7 +115,7 @@
       </div>
       <div>
         <h4>Agents</h4>
-        <a href="https://spl-arn.fly.dev/">Agent Rider Network</a>
+        <a href="https://arn.slidphilabs.com/">Agent Rider Network</a>
         <a href="/hq">AgentHQ</a>
         <a href="/rider">Agent-Rider</a>
         <a href="/warrant">Warrant</a>

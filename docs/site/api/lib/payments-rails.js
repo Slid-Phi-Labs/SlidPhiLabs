@@ -1145,7 +1145,7 @@ export function buildPaymentsMatrix(req) {
       agent: evm || sol ? (evm ? "x402_base_usdc" : "x402_solana_usdc") : "stripe_checkout",
       enterprise: "wire_invoice_ach",
     },
-    note: `Payment Links and Checkout Sessions settle in USD on Stripe. Agents: x402 ${x402ChainsLabel()}, auto-claim ON (claim_token on paid POST). Notion order log needs NOTION_TOKEN on Fly.`,
+    note: `Payment Links and Checkout Sessions settle in USD on Stripe. Agents: x402 ${x402ChainsLabel()}, auto-claim ON (claim_token on paid POST). Notion order log needs NOTION_TOKEN on AWS.`,
   };
 }
 

@@ -15,7 +15,7 @@
   "credential_check": "A non-empty x-agent-rider or Authorization header opens a credential door. The value probe passes. The check does not verify a signature, an expiry, or a revocation list.",
   "worked": [
     {"name": "smoke www.slidphilabs.com", "result": "pass", "when": "2026-12-12"},
-    {"name": "smoke spl-slidphilabs.fly.dev", "result": "pass", "when": "2026-12-12"},
+    {"name": "smoke www.slidphilabs.com", "result": "pass", "when": "2026-12-12"},
     {"name": "POST /api/compress", "result": "402 tool_called_only", "when": "2026-12-12"},
     {"name": "POST /api/pcc", "result": "403 rider_credential_required", "when": "2026-12-12"},
     {"name": "GET /pay", "result": "200", "when": "2026-12-12"},

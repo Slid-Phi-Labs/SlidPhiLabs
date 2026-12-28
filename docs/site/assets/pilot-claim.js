@@ -1,6 +1,6 @@
 /** Claim ArN pilot trial tokens from the lab site (CORS * on spl-arn). */
 (function () {
-  const ARN = "https://spl-arn.fly.dev";
+  const ARN = "https://arn.slidphilabs.com";
   const DEFAULT_CODE = "SPL-ArN-pilot2026";
   const TOKENS = 2000;
 

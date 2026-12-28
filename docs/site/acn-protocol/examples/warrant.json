@@ -6,7 +6,7 @@
   "rider_jti": null,
   "level": "L0",
   "actions": ["invoke"],
-  "allow_hosts": ["www.slidphilabs.com", "slidphilabs.fly.dev"],
+  "allow_hosts": ["www.slidphilabs.com", "www.slidphilabs.com"],
   "chain": [],
   "max_usd": 1,
   "max_calls": 20,

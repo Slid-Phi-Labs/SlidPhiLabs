@@ -73,7 +73,7 @@ async function checkLabNavigation(origin) {
   check(label + " footer hashtag", html.includes(">#ImpressiveCompression</a>") && html.includes(">@slidphilabs</a>"));
 }
 await checkLabNavigation(base);
-if (new URL(base).hostname === "spl-slidphilabs.fly.dev") {
+if (new URL(base).hostname === "www.slidphilabs.com") {
   await checkLabNavigation("https://www.slidphilabs.com");
 }
 

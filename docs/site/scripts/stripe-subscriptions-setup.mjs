@@ -115,7 +115,7 @@ async function ensurePortal(prices) {
 
 async function ensureWebhook() {
   const list = await api("GET", "/webhook_endpoints?limit=50");
-  const urls = [WEBHOOK_URL, WEBHOOK_URL.replace("www.slidphilabs.com", "spl-slidphilabs.fly.dev")];
+  const urls = [WEBHOOK_URL, WEBHOOK_URL.replace("www.slidphilabs.com", "www.slidphilabs.com")];
   const mine = (list.data || []).find((w) => urls.includes(w.url));
   if (mine) {
     const events = [...new Set([...(mine.enabled_events || []), ...EVENTS])];

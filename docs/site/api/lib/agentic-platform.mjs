@@ -46,7 +46,7 @@ import { verifyPaidCall, RIDER_PAID_CALL_VERSION } from "./rider-paid-call.mjs";
 export const AGENTIC_VERSION = "0.1.0";
 export const PLATFORM_NAME = "ACN";
 export const PLATFORM_FULL_NAME = "Agent Commerce Network";
-export const AWLPAY_BASE = "https://awlpay.fly.dev";
+export const AWLPAY_BASE = "https://www.slidphilabs.com/explore/awlpay";
 
 /**
  * agenTill counterpart map (read from WalletVerse source, no code copied).

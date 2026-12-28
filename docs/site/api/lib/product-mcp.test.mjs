@@ -117,7 +117,7 @@ test("catalog page depth: rider/warrant/cuni/arn/labpass/persist ops", async () 
   assert.equal(warrant.seats["warrant-addon"].usd, 8);
   const cuni = await dispatchProductTool("spl_cuni", { op: "studio" });
   assert.equal(cuni.ok, true);
-  assert.match(cuni.studio, /cuni-studio/);
+  assert.match(cuni.studio, /cuni\.slidphilabs\.com/);
   assert.ok(cuni.tools.includes("translate"));
   const arn = await dispatchProductTool("spl_arn", { op: "discover" });
   assert.equal(arn.ok, true);

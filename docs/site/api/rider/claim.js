@@ -10,7 +10,7 @@
  *    AND persisted to AUTH_DIR/rider-claims.json (the /data volume), so a
  *    restart or a second instance never re-mints for the same session.
  * 5. Uses X-Platform-Key (RIDER_PLATFORM_KEY env) to mint directly via
- *    POST https://agentrider.fly.dev/api/rider/issue - no dependency on
+ *    POST https://rider.slidphilabs.com/api/rider/issue - no dependency on
  *    the Rider host's Stripe account.
  * Returns { ok, jwt, expires_in } or { ok:false, message, detail }.
  */
@@ -88,7 +88,7 @@ async function readJson(req) {
   return JSON.parse(buf.toString("utf8"));
 }
 
-const RIDER_HOST = "https://agentrider.fly.dev";
+const RIDER_HOST = "https://rider.slidphilabs.com";
 
 export default async function handler(req, res) {
   if (req.method === "OPTIONS") {

@@ -10,7 +10,7 @@ import { isOwnerAgent } from "./owner-gratis.mjs";
 import { issueCapException, verifyCapException, effectiveCaps } from "./cap-exception.mjs";
 
 export const RIDER_VERIFY_URL =
-  process.env.RIDER_VERIFY_URL || "https://agentrider.fly.dev/api/rider/verify";
+  process.env.RIDER_VERIFY_URL || "https://rider.slidphilabs.com/api/rider/verify";
 export const FREE_RECEIPTS_PER_DAY = 10;
 export const FREE_ISSUES_PER_DAY = 3;
 export const ACTIONS = Object.freeze(["spend", "fetch", "publish", "compress", "invoke"]);
@@ -347,7 +347,7 @@ export function issueWarrant({
     rider_jti: rider?.jti || null,
     level: rider?.level || (demo ? "L0" : null),
     actions: demo ? ["invoke"] : cleanActions(actions),
-    allow_hosts: demo ? ["www.slidphilabs.com", "slidphilabs.fly.dev"] : cleanHosts(allow_hosts),
+    allow_hosts: demo ? ["www.slidphilabs.com", "www.slidphilabs.com"] : cleanHosts(allow_hosts),
     chain,
     max_usd: Math.max(0, Number(max_usd) || 0),
     max_calls: Math.max(1, Math.min(Number(max_calls) || 20, 10000)),
@@ -666,7 +666,7 @@ export function productCard() {
   return {
     name: "Warrant",
     job: "Signed mandate + receipts for a Rider identity.",
-    rider: "https://agentrider.fly.dev",
+    rider: "https://rider.slidphilabs.com",
     page: "https://www.slidphilabs.com/warrant",
     issue: "POST /api/warrant/issue",
     verify: "POST /api/warrant/verify",

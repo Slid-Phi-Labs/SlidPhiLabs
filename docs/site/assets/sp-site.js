@@ -1,6 +1,6 @@
 // Shared site behaviour: mobile menu and the product guide dialog.
 (() => {
-  const GUIDE_URL = "https://spl-slid-llm-well.fly.dev/";
+  const GUIDE_URL = "https://llm.slidphilabs.com/";
   document.documentElement.classList.add("js");
   const header = document.getElementById("sp-header");
   const toggle = header && header.querySelector(".sp-menu-toggle");

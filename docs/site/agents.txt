@@ -5,7 +5,7 @@ Site: https://www.slidphilabs.com/
 Facts with proofs: https://www.slidphilabs.com/sources
 Full list: https://www.slidphilabs.com/llms.txt
 Discovery: https://www.slidphilabs.com/api/agent
-Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
+Product guide, free and no sign-in: https://llm.slidphilabs.com/
 Contact: corey@slidphilabs.com
 
 ## Products

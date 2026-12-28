@@ -31,7 +31,7 @@ SoT methods (this file)
 | door | URL |
 |---|---|
 | site | https://www.slidphilabs.com |
-| Fly | https://slidphilabs.fly.dev (alias, not a second store) |
+| Fly | https://www.slidphilabs.com (alias, not a second store) |
 | npm | package slid-phi homepage www.slidphilabs.com |
 | MCP/agents | /api/agent | /llms.txt | /agents.json |
 | measurements | https://www.slidphilabs.com/pcc |

@@ -91,8 +91,8 @@ export default async function handler(req, res) {
     product: "TRU8",
     x402_access_autoclaim: false,
     ecosystem: {
-      cuni: "https://spl-cuni-studio.fly.dev/",
-      agent_rider: "https://agentrider.fly.dev/",
+      cuni: "https://cuni.slidphilabs.com/",
+      agent_rider: "https://rider.slidphilabs.com/",
       agent_rider_status: "paused",
       quikgater: "https://www.slidphilabs.com/quikgater",
     },

@@ -84,12 +84,12 @@ function demoInspector() {
     label: DEMO,
     jwks: {
       status: "fixture-only",
-      detail: "No live JWKS fetched by this prototype. Production verify lives in Agent-Rider (agentrider.fly.dev) - see README.",
+      detail: "No live JWKS fetched by this prototype. Production verify lives in Agent-Rider (rider.slidphilabs.com) - see README.",
       kid: "demo-kid-001", alg: "EdDSA",
     },
     credential: {
       warrant_id: "wrt_demo_0a1b2c", level: "L2", rider_jti: "demo-jti-001",
-      actions: ["fetch", "invoke"], allow_hosts: ["agentrider.fly.dev"],
+      actions: ["fetch", "invoke"], allow_hosts: ["rider.slidphilabs.com"],
       max_usd: 5, max_calls: 20, exp_label: "demo expiry (not a live token)",
     },
     budget: { cap_cents: 500, spent_cents: 137, calls_used: 6, calls_cap: 20 },

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "main": "server.mjs",
-  "description": "Slid Phi Labs public site \u2014 Fly.io host (static + /api)",
+  "description": "Slid Phi Labs public site \u2014 AWS host (static + /api)",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",

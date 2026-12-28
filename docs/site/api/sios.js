@@ -1,9 +1,9 @@
 /**
- * Proxy /api/sios and /api/sios/* to the Fly SiOS runtime.
+ * Proxy /api/sios and /api/sios/* to the hosted SiOS runtime.
  */
 import { withProductBox } from "./lib/spl-box-gate.js";
 
-const UP = (process.env.SIOS_URL || "https://slidphi-sios.fly.dev").replace(/\/+$/, "");
+const UP = (process.env.SIOS_URL || "https://www.slidphilabs.com").replace(/\/+$/, "");
 
 function cors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");

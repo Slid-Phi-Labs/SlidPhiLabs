@@ -32,7 +32,7 @@ Config:
 }
 
 Chamber stdio MCP: npx -y @slidphi/json-chamber-mcp
-Agent-Rider MCP: https://agentrider.fly.dev/api/mcp
+Agent-Rider MCP: https://rider.slidphilabs.com/api/mcp
 npm MCP helper: npx -y @slidphi/spl-pay-per-suite mcp
 
 There is no public engine repository for the seats - this is a hosted service, so the

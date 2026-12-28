@@ -1,6 +1,6 @@
 # Slid Phi Labs - Home (copy source of truth)
 
-**Hosting:** Fly app `slidphilabs` (`docs/site/`, deploys on push to `main`). Wix is retired; do not paste copy into Wix.
+**Hosting:** AWS app `slidphilabs` (`docs/site/`, deploys on push to `main`). Wix is retired; do not paste copy into Wix.
 **Canonical site:** https://www.slidphilabs.com  
 **Tagline:** Tools that check. Proof before praise. (Small label only, not the headline.)
 
@@ -73,7 +73,7 @@ The homepage no longer carries the full shipped ledger (it carries the four line
 | **TNSSRC** | The local engine. Compress where the file sits, verify with decode plus SHA-256. | 12/12 DECODE_OK | AGPL $0 |
 | **pulsar** | Free GPLv3 binary for your own machine. No account, no phone-home. | $0 |
 | **TRUSTREAM** | Live logs, part of PCC: Mosaic - agent traces, SIEM, telemetry in 4 KiB tiles. Empty shrinks | never inflates |
-| **Agent-Rider** | Signed identity for AI agents - a name that lasts fifteen minutes and proves itself on public keys. Solo $12/mo | Team $49/mo | Fleet $199/mo - per `pricing.json` | live at agentrider.fly.dev |
+| **Agent-Rider** | Signed identity for AI agents - a name that lasts fifteen minutes and proves itself on public keys. Solo $12/mo | Team $49/mo | Fleet $199/mo - per `pricing.json` | live at rider.slidphilabs.com |
 | **Warrant** | Signed mandates - these hosts, these actions, this spend cap - plus a receipt when the job runs. $8/mo add-on to Rider Solo ($80/yr); included in Team and Fleet; no standalone SKU |
 | **Tollkeeper** | Ten live metered tools behind the lab meter. Call it, meter ticks, receipt files. Pay per call |
 | **CuNi** | One program, 53 targets. Python, Go, and JS must print the same stdout, or it refuses. Studio trial; hosted calls metered | signed Ed25519 audit receipts |

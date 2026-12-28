@@ -5,7 +5,7 @@
  * fails closed ({ ok:false, error:"bad_amount" }) instead of coercing to $0.
  * Needs no third party, no secret, no user action - the server already sees
  * every paid verification (Stripe + x402), so it writes its own receipt book.
- * Totals: fly ssh console --app slidphilabs -C "cat /data/sales.jsonl".
+ * Totals: cat on the AWS host: "cat /data/sales.jsonl".
  * No PII: sku, amounts, order id, rail, timestamp only - never email.
  *
  * The ledger path resolves at call time from SALES_LEDGER_PATH so tests and

@@ -37,9 +37,9 @@
 - corey@slidphilabs.com
 
 ## Ecosystem platforms (same lab)
-- CuNi Studio (exact multi-runtime): https://spl-cuni-studio.fly.dev/
-- CuNi agents.json: https://spl-cuni-studio.fly.dev/agents.json
-- Agent^Rider (identity | trust | MCP): https://agentrider.fly.dev/
-- Agent^Rider manifest: https://agentrider.fly.dev/.well-known/agent.json
-- Agent^Rider discovery: https://agentrider.fly.dev/api/discovery
-- Agent^Rider MCP: https://agentrider.fly.dev/api/mcp
+- CuNi Studio (exact multi-runtime): https://cuni.slidphilabs.com/
+- CuNi agents.json: https://cuni.slidphilabs.com/agents.json
+- Agent^Rider (identity | trust | MCP): https://rider.slidphilabs.com/
+- Agent^Rider manifest: https://rider.slidphilabs.com/.well-known/agent.json
+- Agent^Rider discovery: https://rider.slidphilabs.com/api/discovery
+- Agent^Rider MCP: https://rider.slidphilabs.com/api/mcp

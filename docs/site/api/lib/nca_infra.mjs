@@ -10,7 +10,7 @@
  *   - tick() advances coat when a process reports
  *
  * Full cloaked agent NCA lives in agent_nca.mjs (chamber).
- * This module is the **portable coat** for every Fly app.
+ * This module is the **portable coat** for every AWS app.
  * Dashboard automaton only - does not encode files. Not a Silesia gene.
  *
  * Decorative-only status: this coat drives display seats/planes stamped onto

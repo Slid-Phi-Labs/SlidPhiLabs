@@ -47,7 +47,7 @@ const blockedDestinations = [
 
 const openDestinations = [
   "",
-  "https://spl-arn.fly.dev/healthz",
+  "https://arn.slidphilabs.com/healthz",
   "https://example.com/",
   "https://8.8.8.8/",
 ];

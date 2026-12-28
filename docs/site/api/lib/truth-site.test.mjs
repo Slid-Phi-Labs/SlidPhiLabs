@@ -81,7 +81,7 @@ test("the guide is open: no sign-in, no Rider, no account wording", () => {
     assert.doesNotMatch(text, /Rider|account|log in|sign in with/i, f);
   }
   const html = readFileSync(join(site, "explore/slid-llm/index.html"), "utf8");
-  assert.match(html, /src="https:\/\/spl-slid-llm-well\.fly\.dev\/"/);
+  assert.match(html, /src="https:\/\/llm\.slidphilabs\.com\/"/);
 });
 
 test("enwik8 numbers stay off until a public receipt exists", () => {

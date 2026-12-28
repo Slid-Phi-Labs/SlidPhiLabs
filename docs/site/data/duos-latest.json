@@ -592,7 +592,7 @@
             "Link header present"
           ],
           "samples": {
-            "head": "{\n  \"ok\": true,\n  \"name\": \"Slid Phi Labs - Platform Discovery\",\n  \"version\": \"1.11.0\",\n  \"updated\": \"2026-08-11\",\n  \"site\": \"https://www.slidphilabs.com\",\n  \"brand\": \"https://www.slidphilabs.com\",\n  \"dual_doors\": {\n    \"brand\": \"https://www.slidphilabs.com\",\n    \"product\": \"https://www.slidphilabs.com\",\n    \"mesh\": \"https://spl-team-mesh.fly.dev\",\n    \"humans\": \"https://www.slidphilabs.com/humans\"",
+            "head": "{\n  \"ok\": true,\n  \"name\": \"Slid Phi Labs - Platform Discovery\",\n  \"version\": \"1.11.0\",\n  \"updated\": \"2026-08-11\",\n  \"site\": \"https://www.slidphilabs.com\",\n  \"brand\": \"https://www.slidphilabs.com\",\n  \"dual_doors\": {\n    \"brand\": \"https://www.slidphilabs.com\",\n    \"product\": \"https://www.slidphilabs.com\",\n    \"mesh\": \"https://www.slidphilabs.com\",\n    \"humans\": \"https://www.slidphilabs.com/humans\"",
             "json_keys": [
               "ok",
               "name",

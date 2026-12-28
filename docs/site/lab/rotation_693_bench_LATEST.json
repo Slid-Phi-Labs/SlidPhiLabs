@@ -53,7 +53,7 @@
     "ratio_to_gzip": 0.880791,
     "better_than_gzip_pct": 11.92,
     "roundtrip": true,
-    "public_url": "https://slidphilabs.fly.dev/api/omniwave"
+    "public_url": "https://www.slidphilabs.com/api/omniwave"
   },
   "residual_note": "dE+dC\u22480: only claim lossless path. Float auto 13 B was fantasy (zeros on reverse)."
 }

@@ -58,11 +58,11 @@ test("seven verses resolve to honest crossings", () => {
 });
 
 test("plan accepts verse, explicit crossing wins, unknown verse fails", () => {
-  const w = planAgenticRun({ demo: true, action: "spend", host: "awlpay.fly.dev", verse: "wallet" });
+  const w = planAgenticRun({ demo: true, action: "spend", host: "www.slidphilabs.com/explore/awlpay", verse: "wallet" });
   assert.equal(w.ok, true);
   assert.equal(w.plan.crossing, "escrow");
   assert.equal(w.plan.verse, "wallet");
-  const over = planAgenticRun({ demo: true, action: "spend", host: "awlpay.fly.dev", verse: "wallet", crossing: "delegate" });
+  const over = planAgenticRun({ demo: true, action: "spend", host: "www.slidphilabs.com/explore/awlpay", verse: "wallet", crossing: "delegate" });
   assert.equal(over.plan.crossing, "delegate");
   assert.equal(over.plan.verse, "wallet");
   assert.equal(planAgenticRun({ demo: true, action: "spend", host: "h.test", verse: "nope" }).reason, "unknown_verse");

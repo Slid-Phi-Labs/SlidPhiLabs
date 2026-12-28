@@ -2,7 +2,7 @@
  * Tiny in-process fixed-window rate limiter for unauthenticated routes
  * (security review Dec 12, 2026: M2, M4, M7, M9). No storage, no PII on
  * disk: counts live in a Map keyed by an opaque caller key and expire
- * with the window. Single-process only — a second Fly machine keeps its
+ * with the window. Single-process only — a second host instance keeps its
  * own counts, so limits are per-instance, not global. That is the
  * documented bound; a shared store is an owner decision.
  * Dual license: AGPL-3.0-or-later OR Slid Phi Labs Commercial. See /LICENSE.

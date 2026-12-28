@@ -64,7 +64,7 @@
           out.innerHTML =
             '<div class="claim-jwt" id="jwtText">' + escapeHtml(j.jwt) + "</div>" +
             '<p><button type="button" class="pf-btn pf-btn-solid" id="copyJwt">Copy credential</button> ' +
-            '<a class="pf-btn pf-btn-line" href="https://agentrider.fly.dev/verify">Verify it</a></p>' +
+            '<a class="pf-btn pf-btn-line" href="https://rider.slidphilabs.com/verify">Verify it</a></p>' +
             '<p class="spl-note">Send this as the <code>X-Agent-Rider</code> header. It expires in 15 minutes - come back here to mint a fresh one.</p>';
           document.getElementById("copyJwt").addEventListener("click", function () {
             navigator.clipboard.writeText(j.jwt).then(function () {

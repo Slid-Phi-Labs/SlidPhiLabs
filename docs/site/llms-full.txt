@@ -4,7 +4,7 @@
 
 Built from https://www.slidphilabs.com/content/truth.json. Every fact links to its proof at https://www.slidphilabs.com/sources.
 Contact: corey@slidphilabs.com
-Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
+Product guide, free and no sign-in: https://llm.slidphilabs.com/
 
 ## Pages
 - [Slid Phi Labs | PCC Data Division and Agentic Ops](https://www.slidphilabs.com/): Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.
@@ -58,7 +58,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - cuni.version: 0.10.2 (proof: https://crates.io/crates/cuni)
 - cuni.source_url: https://github.com/Slid-Phi-Labs/cuni (proof: https://github.com/Slid-Phi-Labs/cuni)
 - cuni.license: AGPL-3.0-or-later, or a commercial grant (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt)
-- cuni.studio_url: https://spl-cuni-studio.fly.dev/ (proof: https://spl-cuni-studio.fly.dev/)
+- cuni.studio_url: https://cuni.slidphilabs.com/ (proof: https://cuni.slidphilabs.com/)
 - cuni.studio_price: trial; hosted calls metered (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - cuni.closed_price: $490 a year (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - chamber.name: Chamber (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
@@ -71,7 +71,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - tnssrc.board_url: https://mattmahoney.net/dc/silesia.html (proof: https://mattmahoney.net/dc/silesia.html)
 - pulsar.license: GPL-3.0-or-later (proof: https://github.com/ceedot-rock/pulsar-best)
 - pulsar.source_url: https://github.com/ceedot-rock/pulsar-best (proof: https://github.com/ceedot-rock/pulsar-best)
-- guide.url: https://spl-slid-llm-well.fly.dev/ (proof: https://spl-slid-llm-well.fly.dev/)
+- guide.url: https://llm.slidphilabs.com/ (proof: https://llm.slidphilabs.com/)
 - guide.backup_url: https://llm-well.52-206-165-222.sslip.io/ (proof: https://llm-well.52-206-165-222.sslip.io/)
 - payments.locked_line: 402 OK; live settle via XPay in flight (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/llms.txt)
 - payments.x402: x402 (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/refund-policy.html)
@@ -99,7 +99,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - cuni.sql_seat: SQL (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/PROOF_PROFILES.md)
 - cuni.stdlib: JSON, time, strings and SHA-256 hashing (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/docs/STDLIB.md)
 - cuni.receipts_log: cuni-transparency (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/llms.txt)
-- studio.features: Agent mode, Notelog and Critic Book (proof: https://spl-cuni-studio.fly.dev/)
+- studio.features: Agent mode, Notelog and Critic Book (proof: https://cuni.slidphilabs.com/)
 - chamber.tools: seal and open JSON, key leases you can revoke, and reads checked against a transparency log (proof: https://github.com/Slid-Phi-Labs/json-chamber-mcp)
 - inference.mlparity: one scoring kernel, written once in CuNi, runs bit-identical on Python, Rust and C (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/examples/proof-mlparity/README.md)
 - inference.mlparity_note: integer arithmetic only (proof: https://github.com/Slid-Phi-Labs/cuni/blob/master/examples/proof-mlparity/README.md)
@@ -117,7 +117,7 @@ Product guide, free and no sign-in: https://spl-slid-llm-well.fly.dev/
 - TEACHAiD: A campus app with a teacher that cites the textbook. Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - Quikgater: When a web page asks to be paid first, Quikgater handles the pay step. https://www.slidphilabs.com/explore/quikgater/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - GitDepot: The lab's shared depot for a team's build files. Invite only. https://www.slidphilabs.com/gitdepot Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
-- L33tSaaS: A marketplace for builders and agents. https://l33tsaas.fly.dev/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
+- L33tSaaS: A marketplace for builders and agents. https://l33t.slidphilabs.com/ Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - ExactOdds: Odds math that gives the same answer everywhere it runs. Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - Rozgar: A work network for gig workers in India, with signed skills and escrowed gigs. https://github.com/ceedot-rock/rozgar Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 - Lab Pass: A one-year bundle of lab seats. Buy it outright, license it, or take it over. Email corey@slidphilabs.com for a price.
@@ -332,7 +332,7 @@ App & Program Store
 Programs and apps for sale
 These are programs and apps we built that aren't our main focus now. They're for sale. You can buy one outright, license it, or take it over. Email corey@slidphilabs.com for a price.
 Agent Rider enforcement
-Enforcement is ON and fail-closed on the AWS/public-hostname deployment (unauthenticated spend is refused); the canonical agentrider.fly.dev hostname still runs with enforcement OFF.
+Enforcement is ON and fail-closed on the AWS/public-hostname deployment (unauthenticated spend is refused); the canonical rider.slidphilabs.com hostname still runs with enforcement OFF.
 Agent Rider: Gives an AI agent a signed name, so a receipt shows which agent did the work.
 Agent Rider Network: Set a spending limit, run an agent, and inspect its receipts.
 AgentHQ: Watch the agents while they work.
