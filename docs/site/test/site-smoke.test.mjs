@@ -26,10 +26,14 @@ test("the truth-built pages are routed and in the sitemap", () => {
   }
 });
 
-test("homepage leads with the two division doors and links the store and pricing", () => {
+test("homepage leads with the research engines above the two division doors", () => {
   const site = join(dirname(fileURLToPath(import.meta.url)), "..");
   const home = readFileSync(join(site, "index.html"), "utf8");
   assert.match(home, /<meta name="spl-build" content="truth">/);
+  assert.match(home, /<h1 id="engine-heading" class="engine-identity">/);
+  assert.match(home, /C\.U\.B\.E\. OmNi × CR3aT0r/);
+  assert.ok(home.indexOf('id="engine-heading"') < home.indexOf('<nav class="doors"'));
+  for (const src of ["/assets/brand/sp-logo-240.png", "/assets/brand/cube-omni.png", "/assets/brand/creator-mark.png"]) assert.ok(home.includes('src="' + src + '"'), src);
   assert.match(home, /PCC Data Division/);
   assert.match(home, /Agentic Ops/);
   for (const href of ["/pcc-data", "/agentic-ops", "/cuni", "/store", "/pricing", "/box"]) assert.ok(home.includes('href="' + href + '"'), href);

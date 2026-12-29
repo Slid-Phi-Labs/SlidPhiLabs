@@ -1,13 +1,13 @@
 # Slid Phi Labs
 
-> Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.
+> Discover C.U.B.E. OmNi × CR3aT0r, our mathematical search and verification research, then explore PCC Data Division and Agentic Ops.
 
 Built from https://www.slidphilabs.com/content/truth.json. Every fact links to its proof at https://www.slidphilabs.com/sources.
 Contact: corey@slidphilabs.com
 Product guide, free and no sign-in: https://llm.slidphilabs.com/
 
 ## Pages
-- [Slid Phi Labs | PCC Data Division and Agentic Ops](https://www.slidphilabs.com/): Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.
+- [Slid Phi Labs | C.U.B.E. OmNi × CR3aT0r](https://www.slidphilabs.com/): Discover C.U.B.E. OmNi × CR3aT0r, our mathematical search and verification research, then explore PCC Data Division and Agentic Ops.
 - [Agentic Ops | Slid Phi Labs](https://www.slidphilabs.com/agentic-ops): Explore Slid Code, Agent Rider Network and AgentHQ. Set limits, follow agent work and review receipts.
 - [PCC Data Division | Slid Phi Labs](https://www.slidphilabs.com/pcc-data): Slid Phi Labs builds PCC: Mosaic, a lossless compressor for files, logs and metrics, and works on how compression, telemetry and inference fit together. CuNi, with Chamber, is our second product.
 - [PCC: Mosaic | Lossless compression | Slid Phi Labs](https://www.slidphilabs.com/pcc/mosaic): PCC: Mosaic is a lossless compressor from Slid Phi Labs. Your files come back exactly as they went in, just smaller. Want to try it on your data? Email us.
@@ -25,6 +25,9 @@ Product guide, free and no sign-in: https://llm.slidphilabs.com/
 - [Refund policy | Slid Phi Labs](https://www.slidphilabs.com/refund-policy): How refunds work for payments made through the Slid Phi Labs x402 endpoints.
 
 ## Facts
+- engine.combined_name: C.U.B.E. OmNi × CR3aT0r (proof: confirmed by Corey Ptaszenski on 2026-12-28)
+- engine.brand_date: December 28, 2026 (proof: confirmed by Corey Ptaszenski on 2026-12-28)
+- engine.public_covering: Published combinatorial covering research (proof: https://github.com/ceedot-rock/covering-94-13-5/releases/tag/v4.2.0)
 - lab.name: Slid Phi Labs (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/docs/site/pricing.json)
 - lab.founder: Corey Ptaszenski (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/main/CITATION.cff)
 - lab.place: Cherry Hill, New Jersey (proof: https://github.com/Slid-Phi-Labs/SlidPhiLabs/blob/e6565fb0736de6b2ea3889383668b564866ac568/docs/site/about.html)
@@ -129,10 +132,14 @@ Product guide, free and no sign-in: https://llm.slidphilabs.com/
 
 ## Page text
 
-### Slid Phi Labs | PCC Data Division and Agentic Ops (https://www.slidphilabs.com/)
+### Slid Phi Labs | C.U.B.E. OmNi × CR3aT0r (https://www.slidphilabs.com/)
 Slid Phi Labs
 Choose a division
 My goal for this lab is simple. When you trust us with your data, we should be able to give you every byte back. When you put an agent to work, you should decide what it can do, see what it did, and be able to stop it.
+Mathematical research at Slid Phi Labs
+C.U.B.E. OmNi × CR3aT0r
+Searching for stronger mathematical constructions and solutions, with results you can independently check.
+Published combinatorial covering research
 Corey R. Ptaszenski
 Slid Phi Labs, Inc.
 PCC Data Division

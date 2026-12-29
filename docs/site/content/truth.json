@@ -6,6 +6,38 @@
     "repo": "https://github.com/Slid-Phi-Labs/SlidPhiLabs"
   },
   "facts": {
+    "engine.combined_name": {
+      "value": "C.U.B.E. OmNi × CR3aT0r",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Ptaszenski",
+          "on": "2026-12-28",
+          "said": "Use C.U.B.E. OmNi and CR3aT0r as the main attraction on the landing page."
+        }
+      ]
+    },
+    "engine.brand_date": {
+      "value": "December 28, 2026",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Ptaszenski",
+          "on": "2026-12-28",
+          "said": "Requested the mathematical engines as the main landing-page attraction while retaining the two existing division doors."
+        }
+      ]
+    },
+    "engine.public_covering": {
+      "value": "Published combinatorial covering research",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/ceedot-rock/covering-94-13-5/releases/tag/v4.2.0",
+          "contains": "79,541"
+        }
+      ]
+    },
     "lab.name": {
       "value": "Slid Phi Labs",
       "proof": [
@@ -1383,12 +1415,18 @@
       "path": "/",
       "file": "index.html",
       "nav": "",
-      "title": "Slid Phi Labs | PCC Data Division and Agentic Ops",
-      "description": "Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.",
+      "title": "Slid Phi Labs | {{engine.combined_name}}",
+      "description": "Discover {{engine.combined_name}}, our mathematical search and verification research, then explore PCC Data Division and Agentic Ops.",
       "sections": [
         {
           "type": "entrance",
           "title": "{{lab.name}}",
+          "engine": {
+            "title": "{{engine.combined_name}}",
+            "kicker": "Mathematical research at Slid Phi Labs",
+            "lede": "Searching for stronger mathematical constructions and solutions, with results you can independently check.",
+            "research": "[{{engine.public_covering}}](https://github.com/ceedot-rock/covering-94-13-5/releases/tag/v4.2.0)"
+          },
           "intro": "Choose a division",
           "items": [
             {

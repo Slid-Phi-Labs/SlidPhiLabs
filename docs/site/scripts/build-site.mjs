@@ -103,8 +103,13 @@ const SECTION = {
       '<a class="portal" href="' + esc(item.href) + '"><span class="frame" aria-hidden="true">' +
       '<span class="leaf">' + seal(i === 0) + '<i></i></span></span><span class="destination">' +
       esc(item.title) + '</span></a>').join("");
-    return '<div class="atrium"><header id="sp-header"><h1><img src="/assets/brand/sp-logo-240.png" width="276" height="240" alt="' +
-      esc(plain(t,s.title)) + '"></h1></header><p class="invitation">' + esc(s.intro) + '</p>' +
+    const engine = s.engine ? '<section class="engine-hero" aria-labelledby="engine-heading"><p class="engine-kicker">' +
+      rich(t, s.engine.kicker) + '</p><h1 id="engine-heading" class="engine-identity"><span class="engine-sr-only">' +
+      esc(plain(t, s.engine.title)) + '</span><img class="engine-mark" src="/assets/brand/cube-omni.png" width="1254" height="1254" alt="">' +
+      '<span class="engine-cross" aria-hidden="true">×</span><img class="engine-mark" src="/assets/brand/creator-mark.png" width="1254" height="1254" alt=""></h1>' +
+      '<p class="engine-lede">' + rich(t, s.engine.lede) + '</p><p class="engine-proof">' + rich(t, s.engine.research) + '</p></section>' : "";
+    return '<div class="atrium"><header class="atrium-brand" id="sp-header"><img src="/assets/brand/sp-logo-240.png" width="276" height="240" alt="' +
+      esc(plain(t,s.title)) + '"></header>' + engine + '<p class="invitation">' + esc(s.intro) + '</p>' +
       '<nav class="doors" aria-label="' + esc(s.intro) + '">' + doors + '</nav>' +
       '<figure><blockquote>' + rich(t,s.body) + '</blockquote><figcaption>' + esc(s.name) +
       '<span>' + esc(s.company) + '</span></figcaption></figure></div>';
@@ -363,7 +368,10 @@ function sectionText(t, s) {
   const out = [];
   const add = (x) => { if (x) out.push(plain(t, x)); };
   add(s.kicker); add(s.title); add(s.lede); add(s.intro); add(s.text); add(s.body);
-  if (s.type === "entrance") { add(s.name); add(s.company); }
+  if (s.type === "entrance") {
+    if (s.engine) { add(s.engine.kicker); add(s.engine.title); add(s.engine.lede); add(s.engine.research); }
+    add(s.name); add(s.company);
+  }
   for (const p of s.paragraphs || []) add(p);
   if (s.code) add(s.code);
   for (const i of s.items || []) { add(i.title); add(i.name); add(i.price); add(i.body); add(i.q); add(i.a); }
