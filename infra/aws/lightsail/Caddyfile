@@ -1,0 +1,22 @@
+# TLS certificates come from Let's Encrypt automatically once DNS points here.
+{
+	email {$ACME_EMAIL}
+}
+
+(site_proxy) {
+	reverse_proxy site:8080 {
+		# The app trusts Fly-Client-IP first. Off Fly nothing sets it, so a
+		# client could forge it: drop it and let the app use X-Forwarded-For.
+		header_up -Fly-Client-IP
+	}
+}
+
+www.slidphilabs.com, persist.slidphilabs.com {
+	import site_proxy
+}
+
+# The app itself 301s the apex to www (and serves
+# /.well-known/mcp-registry-auth there), so pass the apex through too.
+slidphilabs.com {
+	import site_proxy
+}
