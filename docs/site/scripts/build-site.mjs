@@ -100,17 +100,17 @@ function seal(data) {
 const SECTION = {
   entrance(t, s) {
     const doors = s.items.map((item, i) =>
-      '<a class="portal" href="' + esc(item.href) + '"><span class="frame" aria-hidden="true">' +
+      '<a class="portal portal-' + (i === 0 ? 'data' : 'ops') + '" href="' + esc(item.href) + '"><span class="frame" aria-hidden="true">' +
       '<span class="leaf">' + seal(i === 0) + '<i></i></span></span><span class="destination">' +
       esc(item.title) + '</span></a>').join("");
-    const engine = s.engine ? '<section class="engine-hero" aria-labelledby="engine-heading"><p class="engine-kicker">' +
-      rich(t, s.engine.kicker) + '</p><h1 id="engine-heading" class="engine-identity"><span class="engine-sr-only">' +
-      esc(plain(t, s.engine.title)) + '</span><img class="engine-mark" src="/assets/brand/cube-omni.png" width="1254" height="1254" alt="">' +
-      '<span class="engine-cross" aria-hidden="true">×</span><img class="engine-mark" src="/assets/brand/creator-mark.png" width="1254" height="1254" alt=""></h1>' +
-      '<p class="engine-lede">' + rich(t, s.engine.lede) + '</p><p class="engine-proof">' + rich(t, s.engine.research) + '</p></section>' : "";
+    const engine = s.engine ? '<a class="portal portal-engine" href="' + esc(s.engine.href) + '">' +
+      '<span class="frame engine-frame"><span class="leaf engine-leaf" aria-hidden="true"><span class="engine-identity">' +
+      '<img class="engine-mark" src="/assets/brand/cube-omni.png" width="1254" height="1254" alt="">' +
+      '<span class="engine-cross">×</span><img class="engine-mark" src="/assets/brand/creator-mark.png" width="1254" height="1254" alt=""></span></span></span>' +
+      '<h1 id="engine-heading" class="destination engine-label">' + esc(plain(t, s.engine.title)) + '</h1></a>' : "";
     return '<div class="atrium"><header class="atrium-brand" id="sp-header"><img src="/assets/brand/sp-logo-240.png" width="276" height="240" alt="' +
-      esc(plain(t,s.title)) + '"></header>' + engine + '<p class="invitation">' + esc(s.intro) + '</p>' +
-      '<nav class="doors" aria-label="' + esc(s.intro) + '">' + doors + '</nav>' +
+      esc(plain(t,s.title)) + '"></header>' + (s.engine ? '' : '<p class="invitation">' + esc(s.intro) + '</p>') +
+      '<nav class="doors" aria-label="' + esc(s.intro) + '">' + engine + doors + '</nav>' +
       '<figure><blockquote>' + rich(t,s.body) + '</blockquote><figcaption>' + esc(s.name) +
       '<span>' + esc(s.company) + '</span></figcaption></figure></div>';
   },
