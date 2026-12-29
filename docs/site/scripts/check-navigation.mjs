@@ -87,7 +87,9 @@ try {
       assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), page.path + " fits " + width + "px");
       if (page.id === "home") {
         assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.portal'), a => a.pathname)"), ["/pcc-data", "/agentic-ops"]);
-        await evaluate("Promise.all(document.getAnimations().map(a => a.finished)).then(() => true)");
+        // Decorative infinite animations never resolve their finished promises.
+        // Keep waiting for all finite entrance transitions before screenshots.
+        await evaluate("Promise.all(document.getAnimations().filter(a => Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a => a.finished)).then(() => true)");
       }
       if (name !== "small") await fullShot(page.id + "-" + name + ".png");
     }
