@@ -2554,7 +2554,8 @@
       "subs/psi/index.html",
       "welcome.html",
       "x-oauth/callback/index.html",
-      "benchmarks.html"
+      "benchmarks.html",
+      "research/yarotsky-su2-strong-coupling-gap.html"
     ],
     "sitemap": [
       "explore/arn/index.html",
@@ -2570,7 +2571,8 @@
       "claim.html",
       "hq.html",
       "join.html",
-      "benchmarks.html"
+      "benchmarks.html",
+      "research/yarotsky-su2-strong-coupling-gap.html"
     ]
   },
   "redirects": {
