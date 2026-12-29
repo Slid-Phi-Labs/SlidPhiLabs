@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="spl-build" content="truth">
+<title>Yarotsky and the SU(2) strong-coupling gap | Slid Phi Labs</title>
+<meta name="description" content="A hypothesis-by-hypothesis check showing how Yarotsky's local perturbation theorem applies to SU(2) Kogut-Susskind lattice gauge theory at sufficiently strong coupling, with explicit normalization, gauge restriction, and limitations.">
+<link rel="canonical" href="https://www.slidphilabs.com/research/yarotsky-su2-strong-coupling-gap">
+<meta property="og:type" content="article">
+<meta property="og:site<sub>n</sub>ame" content="Slid Phi Labs">
+<meta property="og:title" content="Yarotsky and the SU(2) strong-coupling gap">
+<meta property="og:description" content="A rigorous qualitative strong-coupling gap check: exact hypotheses, patch construction, normalization, gauge restriction, and what is not claimed.">
+<meta property="og:url" content="https://www.slidphilabs.com/research/yarotsky-su2-strong-coupling-gap">
+<meta property="og:image" content="https://www.slidphilabs.com/assets/brand/sp-og.png">
+<meta name="twitter:card" content="summary<sub>l</sub>arge<sub>i</sub>mage">
+<meta name="theme-color" content="#111013">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/brand/sp-icon-180.png">
+<link rel="preload" href="/assets/fonts/plex/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sp-site.css?v=1"><script defer src="/assets/sp-site.js?v=1"></script>
+<style>
+.math{overflow-x:auto;padding:1rem 1.1rem;margin:1rem 0;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-family:Georgia,'Times New Roman',serif;font-size:1.05rem;line-height:1.65}
+.callout{padding:1rem 1.1rem;margin:1.25rem 0;border-left:4px solid currentColor;background:rgba(127,127,127,.08)}
+.small{font-size:.94rem;opacity:.86}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.slidphilabs.com/#org","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/","email":"corey@slidphilabs.com","logo":"https://www.slidphilabs.com/assets/brand/sp-logo-240.png"},{"@type":"Article","@id":"https://www.slidphilabs.com/research/yarotsky-su2-strong-coupling-gap","url":"https://www.slidphilabs.com/research/yarotsky-su2-strong-coupling-gap","headline":"Yarotsky and the SU(2) strong-coupling gap","description":"A hypothesis-by-hypothesis check showing how Yarotsky's local perturbation theorem applies to SU(2) Kogut-Susskind lattice gauge theory at sufficiently strong coupling.","datePublished":"2026-12-29","author":{"@type":"Organization","name":"Slid Phi Labs"},"isPartOf":{"@type":"WebSite","name":"Slid Phi Labs","url":"https://www.slidphilabs.com/"}}]}</script>
+</head>
+<body class="sp-body sp-page-research">
+<a class="sp-skip" href="#main">Skip to content</a><header class="sp-header" id="sp-header"><div class="sp-wrap sp-header-row"><a class="sp-brand" href="/" aria-label="Slid Phi Labs home"><img src="/assets/brand/sp-icon-48.png" width="36" height="36" alt=""><span>Slid Phi Labs</span></a><button type="button" class="sp-menu-toggle" aria-expanded="false" aria-controls="sp-nav">Menu</button><nav class="sp-nav" id="sp-nav" aria-label="Main"><a href="/pcc/mosaic">Mosaic</a><a href="/telemetry">Telemetry</a><a href="/inference">Inference</a><a href="/cuni">CuNi</a><a href="/store">Store</a><a href="/pricing">Pricing</a><a href="/about">About</a><span class="sp-nav-actions"><a class="sp-btn sp-btn-ghost sp-btn-sm" href="/explore/slid-llm/" data-guide>Ask the guide</a><a class="sp-btn sp-btn-sm" href="/box">Try Chamber free</a></span></nav></div></header>
+<main id="main">
+<section class="sp-hero"><div class="sp-wrap"><p class="sp-kicker">Research note · December 29, 2026</p><h1>Yarotsky and the SU(2) strong-coupling gap</h1><p class="sp-lede">A hypothesis-by-hypothesis check of a qualitative, volume-independent spectral gap for SU(2) Kogut–Susskind lattice gauge theory at sufficiently strong coupling.</p></div></section>
+
+<section class="sp-section"><div class="sp-wrap sp-prose">
+<div class="callout"><strong>Verdict.</strong> The bare statement “each grouped perturbation has norm at most 16λ, therefore Yarotsky gives a gap” is incomplete. With the patch term, local-gap normalization, plaquette assignment, and overlap multiplicity made explicit below, Yarotsky’s theorem does apply. The infinite-dimensional link Hilbert space and Gauss’s law do not block the argument. The result is qualitative, strong-coupling only, and not a continuum-limit or novelty claim.</div>
+
+<h2>1. The theorem being used</h2>
+<p>We use Theorem 1 of D. A. Yarotsky, <em>Ground states in relatively bounded quantum perturbations of classical lattice systems</em> (<a href="https://arxiv.org/abs/math-ph/0412040" rel="noopener">arXiv:math-ph/0412040</a>). In the form needed here, its hypotheses are:</p>
+<ol>
+<li>The lattice is ℤ<sup>ν</sup>, interactions are translation invariant, and each site Hilbert space ℋ<sub>x</sub> may be infinite-dimensional.</li>
+<li>There is a finite interaction-range set Λ<sub>0</sub>⊂ℤ<sup>ν</sup> and a preferred unit vector Ω<sub>x</sub>∈ℋ<sub>x</sub>.</li>
+<li>The unperturbed Hamiltonian is H<sub>0</sub>=Σ<sub>x</sub> h<sub>x</sub>, where h<sub>x</sub> is self-adjoint, possibly unbounded, supported on Λ<sub>0</sub>+x, and classical with respect to an orthogonal partition of unity on each ℋ<sub>x</sub> containing the projection onto Ω<sub>x</sub>.</li>
+<li>The product vector Ω<sub>Λ<sub>0</sub>+x,0</sub>=⊗<sub>y∈Λ<sub>0</sub>+x</sub>Ω<sub>y</sub> is the unique ground state of h<sub>x</sub>, normalized by
+<div class="math">h<sub>x</sub>Ω<sub>Λ<sub>0</sub>+x,0</sub>=0; h<sub>x</sub> restricted to ℋ<sub>Λ<sub>0</sub>+x</sub> ⊖ ℂΩ<sub>Λ<sub>0</sub>+x,0</sub>≥ 1.</div></li>
+<li>The perturbation is Φ=Σ<sub>x</sub>φ<sub>x</sub>, with φ<sub>x</sub> supported on Λ<sub>0</sub>+x and satisfying the quadratic-form bound
+<div class="math">|φ<sub>x</sub>(v,v)|≤ α‖h<sub>x</sub><sup>1/2</sup>v‖<sup>2</sup>+β‖v‖<sup>2</sup>; v∈Dom(h<sub>x</sub><sup>1/2</sup>).</div></li>
+</ol>
+<p>Yarotsky proves that there are positive α<sup>*</sup>,β<sup>*</sup>, depending only on ν and Λ<sub>0</sub>, such that if the bound holds with α≤α<sup>*</sup> and β≤β<sup>*</sup> on periodic cubic volumes, then the perturbed Hamiltonian has a unique ground state and a positive spectral gap γ independent of the volume. His Theorem 2 also explicitly separates a purely relatively bounded part from a bounded part. In our application the perturbation is bounded, so we may take α=0 and β=‖φ<sub>x</sub>‖.</p>
+
+<h2>2. SU(2) link variables as site variables</h2>
+<p>Take spatial dimension ν=3. Assign the three outgoing links at x to site x:</p>
+<div class="math">ℋ<sub>x</sub>=⊗<sub>i=1</sub><sup>3</sup> L<sup>2</sup>(SU(2))<sub>x,i</sub>.</div>
+<p>Thus every lattice link occurs exactly once in the full tensor product. The preferred vector Ω<sub>x</sub> is the constant wavefunction on the three outgoing links, equivalently the state with representation label j=0 on each of them.</p>
+<p>Partition ℋ<sub>x</sub> by the triple of outgoing representation labels (j<sub>1</sub>,j<sub>2</sub>,j<sub>3</sub>). This is an orthogonal partition of unity and contains the projection onto Ω<sub>x</sub>.</p>
+
+<h2>3. The four-site patch and the classical term</h2>
+<p>Choose the explicit finite range</p>
+<div class="math">Λ<sub>0</sub>={0,e<sub>1</sub>,e<sub>2</sub>,e<sub>3</sub>}.</div>
+<p>For a plaquette anchored at x in the i-j plane, the four links are outgoing from x, x+e<sub>i</sub>, and x+e<sub>j</sub>. Hence every anchored plaquette is supported inside Λ<sub>0</sub>+x.</p>
+<p>Let C<sub>y,i</sub> be the SU(2) Casimir on link (y,i), with eigenvalues j(j+1). Define</p>
+<div class="math">h<sub>x</sub>=4/3Σ<sub>y∈Λ<sub>0</sub>+x</sub>Σ<sub>i=1</sub><sup>3</sup> C<sub>y,i</sub>.</div>
+<p>Then:</p>
+<ul>
+<li>h<sub>x</sub> is a function of the product representation-label partition, so it is classical in Yarotsky’s sense.</li>
+<li>Its unique ground state is Ω<sub>Λ<sub>0</sub>+x,0</sub>, with every link in the patch in representation j=0.</li>
+<li>The smallest nonzero Casimir eigenvalue is (1/2)(1/2+1)=3/4. Therefore the local gap of h<sub>x</sub> is exactly 4/3·3/4=1, as required.</li>
+<li>Each link belongs to exactly four translated patches. Consequently,
+<div class="math">Σ<sub>x</sub> h<sub>x</sub>=16/3Σ<sub>e</sub> C<sub>e</sub>.</div>
+The overlap multiplicity is the fixed number |Λ<sub>0</sub>|=4; it does not grow with volume.</li>
+</ul>
+
+<h2>4. Normalization of the Kogut–Susskind Hamiltonian</h2>
+<p>Fix the convention</p>
+<div class="math">H=aΣ<sub>e</sub> C<sub>e</sub>-bΣ<sub>p</sub>Re Tr U<sub>p</sub>; a,b&gt;0.</div>
+<p>Other common conventions move constants between a, b, and an additive constant; the argument only needs a,b&gt;0 and the ratio below. Rescaling by the electric coefficient in Σ<sub>x</sub>h<sub>x</sub> gives</p>
+<div class="math">H/((16/3)a)=Σ<sub>x</sub>h<sub>x</sub>-λΣ<sub>p</sub>Re Tr U<sub>p</sub>; λ=3b/(16a).</div>
+<p>Assign each plaquette once, by anchor x and orientation. There are three orientations per anchor, so define</p>
+<div class="math">φ<sub>x</sub> = −λ Σ<sub>p anchored at x, three orientations</sub> Re Tr U<sub>p</sub>.</div>
+<p>Each φ<sub>x</sub> is supported on Λ<sub>0</sub>+x, the family is translation invariant, and |Tr U<sub>p</sub>|≤2. Hence</p>
+<div class="math">‖φ<sub>x</sub>‖≤ 6λ.</div>
+<p>Therefore Yarotsky’s form bound holds with α=0 and β=6λ. If</p>
+<div class="math">λ&lt;β<sup>*</sup>(3,Λ<sub>0</sub>)/6,</div>
+<p>then the rescaled Hamiltonian has a unique ground state and a volume-independent gap γ&gt;0 on the periodic cubic volumes covered by the theorem. In the original normalization the gap is (16a/3)γ.</p>
+<p class="small">This replaces the unexplained 16λ grouping bound with an explicit assignment and constant for the conventions above. A different grouping can change the numerical constant; it cannot omit the local-gap normalization.</p>
+
+<h2>5. Gauss’s law</h2>
+<p>The preceding argument is on the full link Hilbert space. Both the electric Casimir terms and plaquette traces commute with lattice gauge transformations, so H preserves the gauge-invariant physical subspace.</p>
+<p>Yarotsky gives a unique full-space ground state. Uniqueness plus commutation with the connected SU(2) gauge group implies that this ground state is gauge invariant; SU(2) has no nontrivial one-dimensional characters that could supply a phase. Restricting to the physical subspace removes excited states but does not move the ground state, so the physical spectral gap is at least the full-space gap.</p>
+
+<h2>6. What is proved, and what is not</h2>
+<ul>
+<li><strong>Proved:</strong> for each fixed sufficiently small normalized coupling λ above, a positive spectral gap independent of volume, in the periodic-volume setting of Yarotsky’s theorem and for volumes large enough that the fixed patch construction is non-degenerate.</li>
+<li><strong>Not explicit:</strong> Yarotsky’s β<sup>*</sup> is existential in the cited theorem. This note does not produce a numerical strong-coupling threshold.</li>
+<li><strong>Not continuum:</strong> λ≪1 is the strong-coupling regime. The continuum limit requires the opposite coupling direction together with a scaling limit; nothing here reaches it.</li>
+<li><strong>Not new physics:</strong> qualitative strong-coupling gaps and expansions for lattice gauge theory are already in the cluster-expansion literature, including Osterwalder–Seiler. This note is a hypothesis check and normalization record, not a novelty claim.</li>
+<li><strong>Small tori:</strong> if “every volume” is meant literally, tori small enough for the patch or plaquette assignment to wrap degenerately require a separate finite-size check. The volume-independence statement above is for the non-degenerate periodic volumes to which the construction applies.</li>
+</ul>
+
+<h2>Reference</h2>
+<p>D. A. Yarotsky, <em>Ground states in relatively bounded quantum perturbations of classical lattice systems</em>, arXiv:math-ph/0412040. <a href="https://arxiv.org/abs/math-ph/0412040" rel="noopener">Abstract</a> · <a href="https://arxiv.org/pdf/math-ph/0412040" rel="noopener">Full text PDF</a>.</p>
+</div></section>
+</main>
+<footer class="sp-footer"><div class="sp-wrap"><div class="sp-footer-grid"><div class="sp-footer-brand"><img src="/assets/brand/sp-logo-120.png" width="120" height="105" alt="Slid Phi Labs"><p>Lossless compression for files and logs.</p><p><a href="mailto:corey@slidphilabs.com">corey@slidphilabs.com</a></p></div><div><h2>Products</h2><ul><li><a href="/pcc/mosaic">PCC: Mosaic</a></li><li><a href="/telemetry">Telemetry</a></li><li><a href="/inference">Inference</a></li><li><a href="/cuni">CuNi and Chamber</a></li><li><a href="/store">Store</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/box">Free try</a></li></ul></div><div><h2>The lab</h2><ul><li><a href="/about">About</a></li><li><a href="/about#contact">Contact</a></li><li><a href="/sources">Sources</a></li><li><a href="/explore/slid-llm/">Ask the guide</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund-policy">Refunds</a></li></ul></div></div><p class="sp-footer-note"><a href="/sources">Every number on this site links to its source.</a></p><p class="sp-footer-social"><a href="https://x.com/slidphilabs" rel="noopener">#ImpressiveCompression</a> <a href="https://x.com/slidphilabs" rel="noopener">@slidphilabs</a></p></div></footer>
+<dialog class="sp-dialog" id="sp-guide" aria-labelledby="sp-guide-title"><div class="sp-dialog-head"><h2 id="sp-guide-title">Ask the guide</h2><form method="dialog"><button type="submit" class="sp-dialog-close">Close</button></form></div><p class="sp-dialog-intro">Questions about Mosaic, CuNi or Chamber? The guide is free, and you don&#39;t need to sign in.</p><iframe class="sp-guide-frame" title="Slid Phi Labs product guide" data-src="https://llm.slidphilabs.com/" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="sp-chat-links"><a href="https://llm.slidphilabs.com/" rel="noopener" target="_blank">Open the guide in its own window</a> <a href="https://llm-well.52-206-165-222.sslip.io/" rel="noopener" target="_blank">Guide not loading? Try the backup copy.</a></p></dialog>
+</body>
+</html>
