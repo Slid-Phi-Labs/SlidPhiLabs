@@ -111,3 +111,66 @@
   @keyframes seal-glow { to { filter:drop-shadow(0 0 12px currentColor); } }
   @keyframes floor-light { from { opacity:.55; transform:scaleY(.82); } to { opacity:1; transform:scaleY(1.13); } }
 }
+
+/* Home: three entrances, with the research engine as the central door. */
+.atrium {
+  min-height:100svh; justify-content:flex-start; position:relative;
+  padding:clamp(26px,5vh,54px) 16px 48px;
+  background:radial-gradient(ellipse at 50% 28%,#14202c,transparent 58%),#050912;
+}
+.atrium-brand {
+  position:absolute; z-index:-1; top:clamp(6px,2vh,24px); left:50%;
+  transform:translateX(-50%); pointer-events:none;
+}
+.atrium-brand img { display:block; width:clamp(280px,38vw,480px); height:auto; filter:none; opacity:.065; }
+.atrium .doors {
+  width:min(100%,900px); margin:clamp(64px,15vh,150px) auto 0;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);
+  grid-template-areas:"data engine ops"; gap:clamp(12px,3vw,36px); align-items:end;
+}
+.atrium .portal { gap:15px; align-content:start; }
+.atrium .portal-data { grid-area:data; --tone:255 198 93; --swing:-1; --angle:-158deg; --hinge:left; }
+.atrium .portal-ops { grid-area:ops; --tone:101 236 238; --swing:1; --angle:158deg; --hinge:right; }
+.atrium .portal-engine { grid-area:engine; --tone:157 178 219; --swing:-1; --angle:0deg; --hinge:left; }
+.atrium .frame {
+  width:min(100%,15.8vh,142px);
+  box-shadow:0 0 0 3px #080d13,0 0 0 4px rgb(var(--tone) / .34),
+    0 0 0 8px #10151d,0 0 0 9px rgb(var(--tone) / .18);
+}
+.atrium .frame::after { display:none; }
+.atrium .leaf svg { animation:none; filter:none; }
+.atrium .engine-frame { width:100%; aspect-ratio:1.28; border-color:#77889e; background:#08101a; }
+.atrium .engine-frame .leaf { box-shadow:inset 0 0 0 4px #101722; background:linear-gradient(130deg,#101b2b,#070e18); }
+.atrium .engine-frame .leaf::before,.atrium .engine-frame::before { display:none; }
+.atrium .engine-frame .leaf::after {
+  inset:auto auto 7% 50%; transform:translateX(-50%);
+  width:14px; height:18px; border:0; border-inline:2px solid #8a9bb2;
+  box-shadow:none; opacity:.8;
+}
+.atrium .portal-data i { left:auto; right:4%; }
+.atrium .portal-ops i { right:auto; left:4%; }
+.atrium .engine-identity { width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:2px; }
+.atrium .engine-mark {
+  display:block; width:100%; height:auto; filter:none; mix-blend-mode:screen;
+  mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),
+    linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+  mask-composite:intersect;
+}
+.engine-cross { color:#9aa5b4; font:300 clamp(18px,3vw,32px)/1 Plex,sans-serif; }
+.atrium .destination { font-size:clamp(15px,2vw,19px); }
+.atrium .engine-label { color:#eef0f7; font-size:clamp(16px,2vw,22px); font-weight:500; margin:0; }
+.atrium figure { margin:clamp(120px,34vh,330px) auto 0; }
+@media (max-width:650px) {
+  .atrium { padding-inline:15px; padding-top:28px; }
+  .atrium-brand img { width:min(78vw,330px); }
+  .atrium .doors {
+    width:min(100%,390px); margin-top:39px;
+    grid-template-columns:1fr 1fr; grid-template-areas:"engine engine" "data ops";
+    gap:30px 18px;
+  }
+  .atrium .portal-engine { width:min(100%,340px); justify-self:center; }
+  .atrium .frame { width:min(70%,110px); }
+  .atrium .engine-frame { width:100%; }
+  .atrium .portal { gap:13px; }
+  .atrium figure { margin-top:160px; }
+}

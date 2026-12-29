@@ -86,8 +86,10 @@ try {
       assert.equal(await evaluate("document.querySelectorAll('#sp-header').length"), 1, page.path + " has one header");
       assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), page.path + " fits " + width + "px");
       if (page.id === "home") {
-        assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.portal'), a => a.pathname)"), ["/pcc-data", "/agentic-ops"]);
-        await evaluate("Promise.all(document.getAnimations().map(a => a.finished)).then(() => true)");
+        assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.portal'), a => a.pathname)"), ["/math-research", "/pcc-data", "/agentic-ops"]);
+        // Decorative infinite animations never resolve their finished promises.
+        // Keep waiting for all finite entrance transitions before screenshots.
+        await evaluate("Promise.all(document.getAnimations().filter(a => Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a => a.finished)).then(() => true)");
       }
       if (name !== "small") await fullShot(page.id + "-" + name + ".png");
     }

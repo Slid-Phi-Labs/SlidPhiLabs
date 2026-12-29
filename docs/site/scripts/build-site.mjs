@@ -100,12 +100,17 @@ function seal(data) {
 const SECTION = {
   entrance(t, s) {
     const doors = s.items.map((item, i) =>
-      '<a class="portal" href="' + esc(item.href) + '"><span class="frame" aria-hidden="true">' +
+      '<a class="portal portal-' + (i === 0 ? 'data' : 'ops') + '" href="' + esc(item.href) + '"><span class="frame" aria-hidden="true">' +
       '<span class="leaf">' + seal(i === 0) + '<i></i></span></span><span class="destination">' +
       esc(item.title) + '</span></a>').join("");
-    return '<div class="atrium"><header id="sp-header"><h1><img src="/assets/brand/sp-logo-240.png" width="276" height="240" alt="' +
-      esc(plain(t,s.title)) + '"></h1></header><p class="invitation">' + esc(s.intro) + '</p>' +
-      '<nav class="doors" aria-label="' + esc(s.intro) + '">' + doors + '</nav>' +
+    const engine = s.engine ? '<a class="portal portal-engine" href="' + esc(s.engine.href) + '">' +
+      '<span class="frame engine-frame"><span class="leaf engine-leaf" aria-hidden="true"><span class="engine-identity">' +
+      '<img class="engine-mark" src="/assets/brand/cube-omni.png" width="1254" height="1254" alt="">' +
+      '<span class="engine-cross">×</span><img class="engine-mark" src="/assets/brand/creator-mark.png" width="1254" height="1254" alt=""></span></span></span>' +
+      '<h1 id="engine-heading" class="destination engine-label">' + esc(plain(t, s.engine.title)) + '</h1></a>' : "";
+    return '<div class="atrium"><header class="atrium-brand" id="sp-header"><img src="/assets/brand/sp-logo-240.png" width="276" height="240" alt="' +
+      esc(plain(t,s.title)) + '"></header>' + (s.engine ? '' : '<p class="invitation">' + esc(s.intro) + '</p>') +
+      '<nav class="doors" aria-label="' + esc(s.intro) + '">' + engine + doors + '</nav>' +
       '<figure><blockquote>' + rich(t,s.body) + '</blockquote><figcaption>' + esc(s.name) +
       '<span>' + esc(s.company) + '</span></figcaption></figure></div>';
   },
@@ -363,7 +368,10 @@ function sectionText(t, s) {
   const out = [];
   const add = (x) => { if (x) out.push(plain(t, x)); };
   add(s.kicker); add(s.title); add(s.lede); add(s.intro); add(s.text); add(s.body);
-  if (s.type === "entrance") { add(s.name); add(s.company); }
+  if (s.type === "entrance") {
+    if (s.engine) { add(s.engine.kicker); add(s.engine.title); add(s.engine.lede); add(s.engine.research); }
+    add(s.name); add(s.company);
+  }
   for (const p of s.paragraphs || []) add(p);
   if (s.code) add(s.code);
   for (const i of s.items || []) { add(i.title); add(i.name); add(i.price); add(i.body); add(i.q); add(i.a); }

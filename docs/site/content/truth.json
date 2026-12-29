@@ -6,6 +6,38 @@
     "repo": "https://github.com/Slid-Phi-Labs/SlidPhiLabs"
   },
   "facts": {
+    "engine.combined_name": {
+      "value": "C.U.B.E. OmNi \u00d7 CR3aT0r",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Ptaszenski",
+          "on": "2026-12-28",
+          "said": "Use C.U.B.E. OmNi and CR3aT0r as the main attraction on the landing page."
+        }
+      ]
+    },
+    "engine.brand_date": {
+      "value": "December 28, 2026",
+      "proof": [
+        {
+          "type": "owner",
+          "by": "Corey Ptaszenski",
+          "on": "2026-12-28",
+          "said": "Requested the mathematical engines as the main landing-page attraction while retaining the two existing division doors."
+        }
+      ]
+    },
+    "engine.public_covering": {
+      "value": "Published combinatorial covering research",
+      "proof": [
+        {
+          "type": "url",
+          "url": "https://github.com/ceedot-rock/covering-94-13-5/releases/tag/v4.2.0",
+          "contains": "79,541"
+        }
+      ]
+    },
     "lab.name": {
       "value": "Slid Phi Labs",
       "proof": [
@@ -1383,13 +1415,20 @@
       "path": "/",
       "file": "index.html",
       "nav": "",
-      "title": "Slid Phi Labs | PCC Data Division and Agentic Ops",
-      "description": "Explore lossless compression, telemetry and inference in PCC Data Division, or see how Agentic Ops puts people in control of agent actions.",
+      "title": "Slid Phi Labs | {{engine.combined_name}}",
+      "description": "Discover {{engine.combined_name}}, our mathematical search and verification research, then explore PCC Data Division and Agentic Ops.",
       "sections": [
         {
           "type": "entrance",
           "title": "{{lab.name}}",
-          "intro": "Choose a division",
+          "engine": {
+            "title": "{{engine.combined_name}}",
+            "kicker": "Mathematical research",
+            "lede": "Searching for stronger mathematical constructions and solutions, with results you can independently check.",
+            "research": "[{{engine.public_covering}}](https://github.com/ceedot-rock/covering-94-13-5/releases/tag/v4.2.0)",
+            "href": "/math-research"
+          },
+          "intro": "Choose a division or explore mathematical research",
           "items": [
             {
               "title": "PCC Data Division",
@@ -1403,6 +1442,40 @@
           "body": "My goal for this lab is simple. When you trust us with your data, we should be able to give you every byte back. When you put an agent to work, you should decide what it can do, see what it did, and be able to stop it.",
           "name": "Corey R. Ptaszenski",
           "company": "Slid Phi Labs, Inc."
+        }
+      ]
+    },
+    {
+      "id": "math-research",
+      "path": "/math-research",
+      "file": "math-research.html",
+      "nav": "",
+      "title": "Mathematical Research | {{engine.combined_name}}",
+      "description": "Explore published mathematical research and independently checkable constructions from Slid Phi Labs.",
+      "sections": [
+        {
+          "type": "hero",
+          "kicker": "Mathematical research",
+          "title": "{{engine.combined_name}}",
+          "lede": "Searching for stronger mathematical constructions and solutions, with results you can independently check."
+        },
+        {
+          "type": "cards",
+          "title": "Public research evidence",
+          "items": [
+            {
+              "title": "{{engine.public_covering}}",
+              "body": "Explore the public release and its supporting evidence.",
+              "href": "https://github.com/ceedot-rock/covering-94-13-5/releases/tag/v4.2.0",
+              "cta": "View public research"
+            },
+            {
+              "title": "Research sources",
+              "body": "Check the published references behind the research and website claims.",
+              "href": "/sources",
+              "cta": "View sources"
+            }
+          ]
         }
       ]
     },
